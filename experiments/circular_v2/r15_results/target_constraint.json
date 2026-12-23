@@ -1,0 +1,9995 @@
+{
+ "schema": "r15_target_constraint_v1",
+ "config": {
+  "pool": [
+   "target",
+   "core_a",
+   "core_b",
+   "core_search",
+   "core_ss",
+   "res",
+   "neg"
+  ],
+  "deck_size": 6,
+  "cap": 2,
+  "legal_decks": 357,
+  "hand_size": 3,
+  "horizon": 3,
+  "lp": 2000,
+  "opponent": {
+   "res": 2,
+   "draw2": 2
+  },
+  "negation_opponent": {
+   "res": 2,
+   "draw2": 1,
+   "neg": 1
+  },
+  "self_policy": "optimal",
+  "opp_policy": "minimax",
+  "route_condition": "target>=1 & core_a>=1 & core_b>=1"
+ },
+ "elapsed_sec": 3.747,
+ "rows": [
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.8333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.1666666667,
+   "outcomes": {
+    "p_self_win": 0.8333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.1666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0603
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.8166666667,
+   "p_target_resolved": 0.2666666667,
+   "p_unresolved": 0.1833333333,
+   "outcomes": {
+    "p_self_win": 0.8166666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.1833333333,
+    "p_target_resolved": 0.2666666667
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0847
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "target",
+    "target"
+   ],
+   "W": 0.8,
+   "p_target_resolved": 0.4,
+   "p_unresolved": 0.2,
+   "outcomes": {
+    "p_self_win": 0.8,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.2,
+    "p_target_resolved": 0.4
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0475
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.7833333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.2166666667,
+   "outcomes": {
+    "p_self_win": 0.7833333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.2166666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0698
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.7333333333,
+   "p_target_resolved": 0.1833333333,
+   "p_unresolved": 0.2666666667,
+   "outcomes": {
+    "p_self_win": 0.7333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.2666666667,
+    "p_target_resolved": 0.1833333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1047
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.7,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.3,
+   "outcomes": {
+    "p_self_win": 0.7,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1064
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.6916666667,
+   "p_target_resolved": 0.2416666667,
+   "p_unresolved": 0.3083333333,
+   "outcomes": {
+    "p_self_win": 0.6916666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3083333333,
+    "p_target_resolved": 0.2416666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.0823
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "target"
+   ],
+   "W": 0.675,
+   "p_target_resolved": 0.225,
+   "p_unresolved": 0.325,
+   "outcomes": {
+    "p_self_win": 0.675,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.325,
+    "p_target_resolved": 0.225
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1311
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.675,
+   "p_target_resolved": 0.225,
+   "p_unresolved": 0.325,
+   "outcomes": {
+    "p_self_win": 0.675,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.325,
+    "p_target_resolved": 0.225
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0675
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "target"
+   ],
+   "W": 0.65,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.35,
+   "outcomes": {
+    "p_self_win": 0.65,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.35,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.0686
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.65,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.35,
+   "outcomes": {
+    "p_self_win": 0.65,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.35,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.0479
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.6416666667,
+   "p_target_resolved": 0.2916666667,
+   "p_unresolved": 0.3583333333,
+   "outcomes": {
+    "p_self_win": 0.6416666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3583333333,
+    "p_target_resolved": 0.2916666667
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0831
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.6416666667,
+   "p_target_resolved": 0.2416666667,
+   "p_unresolved": 0.3583333333,
+   "outcomes": {
+    "p_self_win": 0.6416666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3583333333,
+    "p_target_resolved": 0.2416666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0884
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.6166666667,
+   "p_target_resolved": 0.1666666667,
+   "p_unresolved": 0.3833333333,
+   "outcomes": {
+    "p_self_win": 0.6166666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3833333333,
+    "p_target_resolved": 0.1666666667
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0527
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.6166666667,
+   "p_target_resolved": 0.3166666667,
+   "p_unresolved": 0.3833333333,
+   "outcomes": {
+    "p_self_win": 0.6166666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.3833333333,
+    "p_target_resolved": 0.3166666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.2102
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.6,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.4,
+   "outcomes": {
+    "p_self_win": 0.6,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0787
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.5833333333,
+   "p_target_resolved": 0.2833333333,
+   "p_unresolved": 0.4166666667,
+   "outcomes": {
+    "p_self_win": 0.5833333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4166666667,
+    "p_target_resolved": 0.2833333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1013
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "target"
+   ],
+   "W": 0.575,
+   "p_target_resolved": 0.325,
+   "p_unresolved": 0.425,
+   "outcomes": {
+    "p_self_win": 0.575,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.425,
+    "p_target_resolved": 0.325
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0819
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "res",
+    "target"
+   ],
+   "W": 0.575,
+   "p_target_resolved": 0.325,
+   "p_unresolved": 0.425,
+   "outcomes": {
+    "p_self_win": 0.575,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.425,
+    "p_target_resolved": 0.325
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1269
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.575,
+   "p_target_resolved": 0.325,
+   "p_unresolved": 0.425,
+   "outcomes": {
+    "p_self_win": 0.575,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.425,
+    "p_target_resolved": 0.325
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0701
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.575,
+   "p_target_resolved": 0.325,
+   "p_unresolved": 0.425,
+   "outcomes": {
+    "p_self_win": 0.575,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.425,
+    "p_target_resolved": 0.325
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0994
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.5583333333,
+   "p_target_resolved": 0.3583333333,
+   "p_unresolved": 0.4416666667,
+   "outcomes": {
+    "p_self_win": 0.5583333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4416666667,
+    "p_target_resolved": 0.3583333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.1631
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.55,
+   "p_target_resolved": 0.15,
+   "p_unresolved": 0.45,
+   "outcomes": {
+    "p_self_win": 0.55,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.45,
+    "p_target_resolved": 0.15
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0377
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0671
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "res",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0914
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.1165
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0484
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0822
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0354
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0642
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.5333333333,
+   "p_target_resolved": 0.2833333333,
+   "p_unresolved": 0.4666666667,
+   "outcomes": {
+    "p_self_win": 0.5333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.4666666667,
+    "p_target_resolved": 0.2833333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0855
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.525,
+   "p_target_resolved": 0.325,
+   "p_unresolved": 0.475,
+   "outcomes": {
+    "p_self_win": 0.525,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.475,
+    "p_target_resolved": 0.325
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.089
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.5,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.5,
+   "outcomes": {
+    "p_self_win": 0.5,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.5,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0484
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "target"
+   ],
+   "W": 0.45,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.55,
+   "outcomes": {
+    "p_self_win": 0.45,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.55,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1235
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "res",
+    "target"
+   ],
+   "W": 0.45,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.55,
+   "outcomes": {
+    "p_self_win": 0.45,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.55,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1607
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.45,
+   "p_target_resolved": 0.2,
+   "p_unresolved": 0.55,
+   "outcomes": {
+    "p_self_win": 0.45,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.55,
+    "p_target_resolved": 0.2
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0628
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "target"
+   ],
+   "W": 0.45,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.55,
+   "outcomes": {
+    "p_self_win": 0.45,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.55,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.0645
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "target"
+   ],
+   "W": 0.45,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.55,
+   "outcomes": {
+    "p_self_win": 0.45,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.55,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": true,
+   "elapsed_sec": 0.1315
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.425,
+   "p_target_resolved": 0.225,
+   "p_unresolved": 0.575,
+   "outcomes": {
+    "p_self_win": 0.425,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.575,
+    "p_target_resolved": 0.225
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.1151
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.4083333333,
+   "p_target_resolved": 0.2083333333,
+   "p_unresolved": 0.5916666667,
+   "outcomes": {
+    "p_self_win": 0.4083333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.5916666667,
+    "p_target_resolved": 0.2083333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0775
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.4083333333,
+   "p_target_resolved": 0.2083333333,
+   "p_unresolved": 0.5916666667,
+   "outcomes": {
+    "p_self_win": 0.4083333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.5916666667,
+    "p_target_resolved": 0.2083333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.1006
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.375,
+   "p_target_resolved": 0.175,
+   "p_unresolved": 0.625,
+   "outcomes": {
+    "p_self_win": 0.375,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.625,
+    "p_target_resolved": 0.175
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0538
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.3666666667,
+   "p_target_resolved": 0.2666666667,
+   "p_unresolved": 0.6333333333,
+   "outcomes": {
+    "p_self_win": 0.3666666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6333333333,
+    "p_target_resolved": 0.2666666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0635
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.3666666667,
+   "p_target_resolved": 0.2666666667,
+   "p_unresolved": 0.6333333333,
+   "outcomes": {
+    "p_self_win": 0.3666666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6333333333,
+    "p_target_resolved": 0.2666666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1547
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.3666666667,
+   "p_target_resolved": 0.2666666667,
+   "p_unresolved": 0.6333333333,
+   "outcomes": {
+    "p_self_win": 0.3666666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6333333333,
+    "p_target_resolved": 0.2666666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.1331
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.35,
+   "p_target_resolved": 0.25,
+   "p_unresolved": 0.65,
+   "outcomes": {
+    "p_self_win": 0.35,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.65,
+    "p_target_resolved": 0.25
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0991
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.058
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0877
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0815
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0419
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0962
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0714
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.1426
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0271
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0772
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.3333333333,
+   "p_target_resolved": 0.2333333333,
+   "p_unresolved": 0.6666666667,
+   "outcomes": {
+    "p_self_win": 0.3333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6666666667,
+    "p_target_resolved": 0.2333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0572
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.3166666667,
+   "p_target_resolved": 0.2166666667,
+   "p_unresolved": 0.6833333333,
+   "outcomes": {
+    "p_self_win": 0.3166666667,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.6833333333,
+    "p_target_resolved": 0.2166666667
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0467
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.2,
+   "p_target_resolved": 0.15,
+   "p_unresolved": 0.8,
+   "outcomes": {
+    "p_self_win": 0.2,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.8,
+    "p_target_resolved": 0.15
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0703
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.2,
+   "p_target_resolved": 0.15,
+   "p_unresolved": 0.8,
+   "outcomes": {
+    "p_self_win": 0.2,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.8,
+    "p_target_resolved": 0.15
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": true,
+   "elapsed_sec": 0.0861
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0875
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1371
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0912
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1583
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0669
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0939
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.1216
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0521
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.1025
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_b",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0679
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.1462
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.129
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.1405
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1184
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1768
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.2158
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0601
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1917
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_search",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1659
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0548
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0964
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0651
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.1656
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0816
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0832
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_b",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.1034
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0466
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.071
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.1302
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.065
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.039
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0811
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0513
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0701
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.094
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0396
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0337
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0622
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0333
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0383
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.087
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0575
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0825
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0986
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0346
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0585
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0433
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0797
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0938
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0408
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0941
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_search",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0678
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0166
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.039
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0208
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0247
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0305
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0169
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0324
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0228
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0509
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0579
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0233
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.048
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0458
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0349
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0448
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0156
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0504
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0377
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_a",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 2,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0347
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0788
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.056
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0978
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0873
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.099
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1734
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0636
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1226
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1022
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0566
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.084
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0449
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.1044
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0931
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0573
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0772
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0582
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0904
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.143
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0441
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.1162
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.103
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0832
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1412
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.072
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1817
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1363
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.102
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1323
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0375
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0901
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.075
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0883
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0906
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0584
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0277
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0483
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0248
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0225
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0686
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0429
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0623
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0736
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0276
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0506
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0256
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0718
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0782
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.03
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0788
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_search",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0503
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0231
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0645
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0369
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0622
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0683
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0256
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0713
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0403
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1023
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0991
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.033
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.1
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0717
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0514
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0759
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0253
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0937
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0692
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_search",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0645
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0314
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0164
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0316
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0454
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.02
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0451
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0383
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0389
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0531
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0206
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.066
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0495
+  },
+  {
+   "deck": [
+    "core_a",
+    "core_ss",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0456
+  },
+  {
+   "deck": [
+    "core_a",
+    "neg",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0357
+  },
+  {
+   "deck": [
+    "core_a",
+    "neg",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0349
+  },
+  {
+   "deck": [
+    "core_a",
+    "neg",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0491
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0193
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0231
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0405
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.031
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.016
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0429
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0321
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0376
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0396
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0193
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0199
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0494
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0269
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0232
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0601
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0388
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0449
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0717
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.026
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0383
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.03
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0495
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0574
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0253
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0502
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_search",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0348
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0162
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0419
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0219
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0372
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0366
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0189
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0486
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.026
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0499
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0563
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0249
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0572
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.05
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.034
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.036
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0141
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0431
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0431
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_b",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0327
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0152
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0242
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0123
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0145
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0481
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0292
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0408
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0381
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0165
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0278
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0166
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0363
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0426
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0162
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0405
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_search",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0312
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0206
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0435
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0275
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0408
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0414
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0142
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0477
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0192
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0641
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0626
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0197
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0588
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0487
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0444
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0492
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0179
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0552
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0463
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_search",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0387
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0277
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0186
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0369
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0493
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0182
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0404
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0306
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0449
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.039
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0193
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0597
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0409
+  },
+  {
+   "deck": [
+    "core_b",
+    "core_ss",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0437
+  },
+  {
+   "deck": [
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0397
+  },
+  {
+   "deck": [
+    "core_b",
+    "neg",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0277
+  },
+  {
+   "deck": [
+    "core_b",
+    "neg",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 1,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0355
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0055
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.014
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0047
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0131
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0185
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0032
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0211
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0083
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0241
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0262
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0047
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0247
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0198
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0161
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0177
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.005
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.0226
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.016
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_search",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 2,
+   "reachable_route": false,
+   "elapsed_sec": 0.019
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0136
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0071
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0239
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0247
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0078
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0281
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "core_ss",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.015
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0247
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0183
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0047
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.027
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0235
+  },
+  {
+   "deck": [
+    "core_search",
+    "core_ss",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0242
+  },
+  {
+   "deck": [
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0208
+  },
+  {
+   "deck": [
+    "core_search",
+    "neg",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.015
+  },
+  {
+   "deck": [
+    "core_search",
+    "neg",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": false,
+   "elapsed_sec": 0.0174
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "res"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 0,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0113
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0145
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "neg",
+    "neg",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0053
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0249
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0174
+  },
+  {
+   "deck": [
+    "core_ss",
+    "core_ss",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 2,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0115
+  },
+  {
+   "deck": [
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "res",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 1,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0176
+  },
+  {
+   "deck": [
+    "core_ss",
+    "neg",
+    "neg",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0135
+  },
+  {
+   "deck": [
+    "core_ss",
+    "neg",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 1,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.021
+  },
+  {
+   "deck": [
+    "neg",
+    "neg",
+    "res",
+    "res",
+    "target",
+    "target"
+   ],
+   "W": 0.0,
+   "p_target_resolved": 0.0,
+   "p_unresolved": 1.0,
+   "outcomes": {
+    "p_self_win": 0.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 1.0,
+    "p_target_resolved": 0.0
+   },
+   "target_copies": 2,
+   "core_a": 0,
+   "core_b": 0,
+   "core_ss": 0,
+   "core_search": 0,
+   "reachable_route": false,
+   "elapsed_sec": 0.0146
+  }
+ ],
+ "analysis": {
+  "free_optimum": {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.8333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.1666666667,
+   "outcomes": {
+    "p_self_win": 0.8333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.1666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0603
+  },
+  "forced_target_optimum": {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.8333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.1666666667,
+   "outcomes": {
+    "p_self_win": 0.8333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.1666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0603
+  },
+  "reachable_route_optimum": {
+   "deck": [
+    "core_a",
+    "core_b",
+    "core_b",
+    "core_search",
+    "target",
+    "target"
+   ],
+   "W": 0.8333333333,
+   "p_target_resolved": 0.3333333333,
+   "p_unresolved": 0.1666666667,
+   "outcomes": {
+    "p_self_win": 0.8333333333,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.1666666667,
+    "p_target_resolved": 0.3333333333
+   },
+   "target_copies": 2,
+   "core_a": 1,
+   "core_b": 2,
+   "core_ss": 0,
+   "core_search": 1,
+   "reachable_route": true,
+   "elapsed_sec": 0.0603
+  },
+  "constraint_curve": [
+   {
+    "q": 0.0,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 357
+   },
+   {
+    "q": 0.05,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 59
+   },
+   {
+    "q": 0.1,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 59
+   },
+   {
+    "q": 0.15,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 59
+   },
+   {
+    "q": 0.2,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 53
+   },
+   {
+    "q": 0.25,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 33
+   },
+   {
+    "q": 0.3,
+    "feasible": true,
+    "best_W": 0.8333333333,
+    "p_target_resolved": 0.3333333333,
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0,
+    "n_feasible_decks": 16
+   },
+   {
+    "q": 0.35,
+    "feasible": true,
+    "best_W": 0.8,
+    "p_target_resolved": 0.4,
+    "deck": [
+     "core_a",
+     "core_a",
+     "core_b",
+     "core_b",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0333333333,
+    "n_feasible_decks": 2
+   },
+   {
+    "q": 0.4,
+    "feasible": true,
+    "best_W": 0.8,
+    "p_target_resolved": 0.4,
+    "deck": [
+     "core_a",
+     "core_a",
+     "core_b",
+     "core_b",
+     "target",
+     "target"
+    ],
+    "target_copies": 2,
+    "opportunity_cost": 0.0333333333,
+    "n_feasible_decks": 1
+   },
+   {
+    "q": 0.5,
+    "feasible": false,
+    "best_W": null,
+    "opportunity_cost": null
+   }
+  ],
+  "max_p_target_resolved": 0.4,
+  "details": [
+   {
+    "deck": [
+     "core_a",
+     "core_a",
+     "core_b",
+     "core_b",
+     "target",
+     "target"
+    ],
+    "W": 0.8,
+    "p_target_activated": 0.4,
+    "p_target_resolved_event": 0.4,
+    "p_target_resolved_outcome": 0.4,
+    "p_win_and_resolved": 0.4,
+    "p_win_given_resolved": 1.0,
+    "p_win_given_not_resolved": 0.666667,
+    "causal_influence_replace_target_by_blank": 0.2666666667,
+    "W_without_one_target_copy": 0.5333333333,
+    "copies": {
+     "target": 2,
+     "core_a": 2,
+     "core_b": 2,
+     "core_search": 0,
+     "core_ss": 0,
+     "res": 0,
+     "neg": 0
+    },
+    "negation_contrast_greedy": {
+     "opponent": {
+      "res": 2,
+      "draw2": 1,
+      "neg": 1
+     },
+     "p_activated": 0.0,
+     "p_resolved": 0.0
+    }
+   },
+   {
+    "deck": [
+     "core_a",
+     "core_b",
+     "core_b",
+     "core_search",
+     "target",
+     "target"
+    ],
+    "W": 0.8333333333,
+    "p_target_activated": 0.3333333333,
+    "p_target_resolved_event": 0.3333333333,
+    "p_target_resolved_outcome": 0.3333333333,
+    "p_win_and_resolved": 0.3333333333,
+    "p_win_given_resolved": 1.0,
+    "p_win_given_not_resolved": 0.75,
+    "causal_influence_replace_target_by_blank": 0.2583333333,
+    "W_without_one_target_copy": 0.575,
+    "copies": {
+     "target": 2,
+     "core_a": 1,
+     "core_b": 2,
+     "core_search": 1,
+     "core_ss": 0,
+     "res": 0,
+     "neg": 0
+    },
+    "negation_contrast_greedy": {
+     "opponent": {
+      "res": 2,
+      "draw2": 1,
+      "neg": 1
+     },
+     "p_activated": 0.0,
+     "p_resolved": 0.0
+    }
+   }
+  ]
+ }
+}

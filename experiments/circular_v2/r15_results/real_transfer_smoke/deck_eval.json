@@ -1,0 +1,1891 @@
+{
+ "schema": "r11_deck_eval_v1",
+ "goal": "full",
+ "extra": [
+  5914858,
+  42302563,
+  73580471,
+  93125329,
+  79606837,
+  33158448,
+  98506199,
+  84815190,
+  87188910,
+  22850702,
+  60465049,
+  78693036,
+  50954680,
+  37675907,
+  5559570
+ ],
+ "seeds": [
+  950000,
+  950001
+ ],
+ "config": {
+  "max_expansions": 1500,
+  "time_limit": 8.0,
+  "algorithm": "greedy/goal_count"
+ },
+ "variants": {
+  "original": {
+   "info": "human original ratios",
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 1,
+    "12375297": 2,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 2,
+    "70088809": 3,
+    "70488851": 2,
+    "85976588": 1,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 15.0,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2
+   },
+   "mean_hand_verified": 2.5,
+   "normal_retained_verified": 0.0
+  },
+  "program_r9": {
+   "info": "R9 program (975x2, no 102/704/256)",
+   "main_counts": {
+    "9742784": 1,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 13.5,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2,
+    "85976588": 1
+   },
+   "mean_hand_verified": 2.0,
+   "normal_retained_verified": 0.0
+  },
+  "expanded_full": {
+   "info": "R10 full (102x2, 240x3, 123x3, no 975)",
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 2,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 12.5,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2
+   },
+   "mean_hand_verified": 1.5,
+   "normal_retained_verified": 0.0
+  },
+  "corrected_consistency": {
+   "info": "R10 corrected_consistency",
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 2,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 12.5,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2
+   },
+   "mean_hand_verified": 1.5,
+   "normal_retained_verified": 0.0
+  },
+  "expanded_full_2hong_plus_975": {
+   "info": "3rd 24092792 swapped for 97556336",
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 2,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 2,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 1
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 13.5,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2
+   },
+   "mean_hand_verified": 2.5,
+   "normal_retained_verified": 0.0
+  },
+  "program_r9_3rd_102": {
+   "info": "program_r9 with one 123->102 swap",
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 1,
+    "12375297": 2,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "n": 2,
+   "verified": 2,
+   "rate": 1.0,
+   "ci95": [
+    0.342372,
+    1.0
+   ],
+   "outcomes": {
+    "engine_verified": 2
+   },
+   "mean_steps_verified": 13.5,
+   "field_codes_verified": {
+    "50954680": 2,
+    "84815190": 2,
+    "85976588": 1
+   },
+   "mean_hand_verified": 2.0,
+   "normal_retained_verified": 0.0
+  }
+ },
+ "elapsed_sec": 8.776,
+ "records": [
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 16,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     59438930,
+     56651978
+    ],
+    "hand_codes": [
+     56651978,
+     59438930
+    ],
+    "grave": [
+     42141493,
+     13597785,
+     85976588,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     70488851,
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     31,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 436,
+    "generated": 2006,
+    "solved": true,
+    "plan_length": 16,
+    "plan_cost": 16.0,
+    "abstract_seconds": 0.32083520013839006,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "original",
+   "seed": 950000,
+   "hand": [
+    13597785,
+    42141493,
+    59438930,
+    70488851,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 14,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "0": 50954680,
+     "1": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     94145021,
+     14558127,
+     56651978
+    ],
+    "hand_codes": [
+     14558127,
+     56651978,
+     94145021
+    ],
+    "grave": [
+     13597785,
+     70088809,
+     97556336,
+     12375297,
+     85976588,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     30,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 986,
+    "generated": 4487,
+    "solved": true,
+    "plan_length": 14,
+    "plan_cost": 14.0,
+    "abstract_seconds": 0.875596099998802,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "original",
+   "seed": 950001,
+   "hand": [
+    13597785,
+    14558127,
+    70088809,
+    94145021,
+    97556336
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 13,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 85976588,
+      "sequence": 2,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190,
+     85976588
+    ],
+    "field_slots": {
+     "2": 85976588,
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     56651978
+    ],
+    "hand_codes": [
+     56651978
+    ],
+    "grave": [
+     59581480,
+     13597785,
+     85976588,
+     12375297,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     31,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 407,
+    "generated": 2238,
+    "solved": true,
+    "plan_length": 13,
+    "plan_cost": 13.0,
+    "abstract_seconds": 0.3622635998763144,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 4.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "program_r9",
+   "seed": 950000,
+   "hand": [
+    13597785,
+    56651978,
+    59581480,
+    85976588,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 14,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "0": 50954680,
+     "1": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     94145021,
+     14558127,
+     56651978
+    ],
+    "hand_codes": [
+     14558127,
+     56651978,
+     94145021
+    ],
+    "grave": [
+     13597785,
+     70088809,
+     97556336,
+     12375297,
+     85976588,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     30,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 933,
+    "generated": 4388,
+    "solved": true,
+    "plan_length": 14,
+    "plan_cost": 14.0,
+    "abstract_seconds": 1.1367305000312626,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "program_r9",
+   "seed": 950001,
+   "hand": [
+    13597785,
+    14558127,
+    70088809,
+    94145021,
+    97556336
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 12,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     56651978
+    ],
+    "hand_codes": [
+     56651978
+    ],
+    "grave": [
+     42141493,
+     12375297,
+     85976588,
+     70088809,
+     85976588,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     32,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 371,
+    "generated": 1121,
+    "solved": true,
+    "plan_length": 12,
+    "plan_cost": 12.0,
+    "abstract_seconds": 0.35587320011109114,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 4.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "expanded_full",
+   "seed": 950000,
+   "hand": [
+    12375297,
+    42141493,
+    56651978,
+    70088809,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 13,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     97268402,
+     56651978
+    ],
+    "hand_codes": [
+     56651978,
+     97268402
+    ],
+    "grave": [
+     12375297,
+     85976588,
+     70088809,
+     13597785,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     32,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 249,
+    "generated": 1180,
+    "solved": true,
+    "plan_length": 13,
+    "plan_cost": 13.0,
+    "abstract_seconds": 0.2508836998604238,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "expanded_full",
+   "seed": 950001,
+   "hand": [
+    12375297,
+    13597785,
+    70088809,
+    85976588,
+    97268402
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 12,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     56651978
+    ],
+    "hand_codes": [
+     56651978
+    ],
+    "grave": [
+     42141493,
+     12375297,
+     85976588,
+     70088809,
+     85976588,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     32,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 371,
+    "generated": 1121,
+    "solved": true,
+    "plan_length": 12,
+    "plan_cost": 12.0,
+    "abstract_seconds": 0.34175590006634593,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 4.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "corrected_consistency",
+   "seed": 950000,
+   "hand": [
+    12375297,
+    42141493,
+    56651978,
+    70088809,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 13,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     97268402,
+     56651978
+    ],
+    "hand_codes": [
+     56651978,
+     97268402
+    ],
+    "grave": [
+     12375297,
+     85976588,
+     70088809,
+     13597785,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     32,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 249,
+    "generated": 1180,
+    "solved": true,
+    "plan_length": 13,
+    "plan_cost": 13.0,
+    "abstract_seconds": 0.30437099980190396,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "corrected_consistency",
+   "seed": 950001,
+   "hand": [
+    12375297,
+    13597785,
+    70088809,
+    85976588,
+    97268402
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 14,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     42141493,
+     70088809,
+     56651978
+    ],
+    "hand_codes": [
+     42141493,
+     56651978,
+     70088809
+    ],
+    "grave": [
+     59438930,
+     12375297,
+     85976588,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     31,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 192,
+    "generated": 431,
+    "solved": true,
+    "plan_length": 14,
+    "plan_cost": 14.0,
+    "abstract_seconds": 0.11078420002013445,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "expanded_full_2hong_plus_975",
+   "seed": 950000,
+   "hand": [
+    12375297,
+    42141493,
+    59438930,
+    70088809,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 13,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     97556336,
+     56651978
+    ],
+    "hand_codes": [
+     56651978,
+     97556336
+    ],
+    "grave": [
+     12375297,
+     94145021,
+     70088809,
+     13597785,
+     85976588,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     31,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 767,
+    "generated": 3721,
+    "solved": true,
+    "plan_length": 13,
+    "plan_cost": 13.0,
+    "abstract_seconds": 0.9868982001207769,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "expanded_full_2hong_plus_975",
+   "seed": 950001,
+   "hand": [
+    12375297,
+    13597785,
+    70088809,
+    94145021,
+    97556336
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 13,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 85976588,
+      "sequence": 2,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 50954680,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190,
+     85976588
+    ],
+    "field_slots": {
+     "2": 85976588,
+     "1": 50954680,
+     "0": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     56651978
+    ],
+    "hand_codes": [
+     56651978
+    ],
+    "grave": [
+     59581480,
+     13597785,
+     85976588,
+     12375297,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     37675907,
+     22850702,
+     5559570,
+     73580471,
+     98506199,
+     93125329,
+     5914858,
+     87188910,
+     78693036,
+     33158448,
+     60465049,
+     79606837
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     31,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 536,
+    "generated": 2997,
+    "solved": true,
+    "plan_length": 13,
+    "plan_cost": 13.0,
+    "abstract_seconds": 0.6716760001145303,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 4.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "program_r9_3rd_102",
+   "seed": 950000,
+   "hand": [
+    13597785,
+    56651978,
+    59581480,
+    85976588,
+    85976588
+   ]
+  },
+  {
+   "status": "engine_verified",
+   "verified": true,
+   "steps": 14,
+   "final": {
+    "turn_player": 0,
+    "turn_count": 1,
+    "phase": 4,
+    "field": [
+     {
+      "code": 50954680,
+      "sequence": 0,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 84815190,
+      "sequence": 1,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "field_codes": [
+     50954680,
+     84815190
+    ],
+    "field_slots": {
+     "0": 50954680,
+     "1": 84815190
+    },
+    "szone": [
+     {
+      "code": 24092792,
+      "sequence": 1,
+      "position": 5,
+      "faceup": true
+     },
+     {
+      "code": 64491754,
+      "sequence": 0,
+      "position": 5,
+      "faceup": true
+     }
+    ],
+    "faceup_szone": [
+     24092792,
+     64491754
+    ],
+    "set_szone": [],
+    "hand": [
+     94145021,
+     14558127,
+     56651978
+    ],
+    "hand_codes": [
+     14558127,
+     56651978,
+     94145021
+    ],
+    "grave": [
+     13597785,
+     70088809,
+     97556336,
+     85976588,
+     12375297,
+     42302563
+    ],
+    "removed": [],
+    "extra": [
+     5559570,
+     33158448,
+     60465049,
+     79606837,
+     78693036,
+     5914858,
+     73580471,
+     22850702,
+     37675907,
+     98506199,
+     93125329,
+     87188910
+    ],
+    "extra_codes": [],
+    "overlays": [],
+    "normal_activity": [
+     1,
+     0
+    ],
+    "normal_used": true,
+    "deck_counts": [
+     30,
+     0
+    ],
+    "locks": {
+     "0": {
+      "cannot_ss": true,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    }
+   },
+   "stats": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "label": "greedy_best_first_goal_count",
+    "expansions": 984,
+    "generated": 4481,
+    "solved": true,
+    "plan_length": 14,
+    "plan_cost": 14.0,
+    "abstract_seconds": 1.2428433997556567,
+    "stop_reason": "goal",
+    "heuristic_info": {
+     "name": "goal_count"
+    },
+    "initial_h": 5.0,
+    "final_h": 2.0,
+    "best_h": 2.0,
+    "reopened_lower_g": 0,
+    "stale_skipped": 0
+   },
+   "deck": "program_r9_3rd_102",
+   "seed": 950001,
+   "hand": [
+    13597785,
+    14558127,
+    70088809,
+    94145021,
+    97556336
+   ]
+  }
+ ]
+}

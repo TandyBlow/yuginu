@@ -1,0 +1,1664 @@
+{
+ "schema": "r15_synergy_experiment_v1",
+ "config": {
+  "base_deck": [
+   "big",
+   "big",
+   "big",
+   "burn2",
+   "burn2",
+   "starter"
+  ],
+  "opponent": {
+   "res": 2,
+   "big": 1,
+   "burn2": 1,
+   "neg": 1
+  },
+  "hand_size": 3,
+  "horizon": 2,
+  "lp": 2000,
+  "candidate_cards": [
+   "syn_a",
+   "syn_b",
+   "syn_c",
+   "pair_a",
+   "pair_b",
+   "catalyst",
+   "reactor",
+   "draw2",
+   "altwin",
+   "search_start"
+  ],
+  "pair_decks_evaluated": 45
+ },
+ "counterexample": {
+  "D": [
+   "big",
+   "big",
+   "big",
+   "burn2",
+   "burn2",
+   "starter"
+  ],
+  "W_D": 0.68,
+  "replacement_slots": "two of the three 'big' copies",
+  "common_reference_card": "big (two symmetric copies)",
+  "A": "syn_a",
+  "B": "syn_b",
+  "D_A": [
+   "big",
+   "big",
+   "burn2",
+   "burn2",
+   "starter",
+   "syn_a"
+  ],
+  "W_D_A": 0.66,
+  "D_B": [
+   "big",
+   "big",
+   "burn2",
+   "burn2",
+   "starter",
+   "syn_b"
+  ],
+  "W_D_B": 0.66,
+  "D_AB": [
+   "big",
+   "burn2",
+   "burn2",
+   "starter",
+   "syn_a",
+   "syn_b"
+  ],
+  "W_D_AB": 0.69,
+  "I_AB": 0.05,
+  "condition_A_alone_lowers": true,
+  "condition_B_alone_lowers": true,
+  "condition_AB_alone_raises": true
+ },
+ "single_card_deltas": {
+  "syn_a": -0.02,
+  "syn_b": -0.02,
+  "syn_c": -0.02,
+  "pair_a": -0.02,
+  "pair_b": -0.02,
+  "catalyst": -0.02,
+  "reactor": -0.02,
+  "draw2": 0.14,
+  "altwin": -0.02,
+  "search_start": 0.1
+ },
+ "single_card_deltas_recomputed": {
+  "syn_a": -0.02,
+  "syn_b": -0.02,
+  "syn_c": -0.02,
+  "pair_a": -0.02,
+  "pair_b": -0.02,
+  "catalyst": -0.02,
+  "reactor": -0.02,
+  "draw2": 0.14,
+  "altwin": -0.02,
+  "search_start": 0.1
+ },
+ "pairs": [
+  {
+   "pair": [
+    "catalyst",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "reactor",
+    "starter"
+   ],
+   "W": 0.69,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": 0.05,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_a",
+    "syn_b"
+   ],
+   "W": 0.69,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": 0.05,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_a",
+    "pair_b"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "pair_b",
+    "starter"
+   ],
+   "W": 0.67,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": 0.03,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "catalyst",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_a",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_a",
+    "catalyst"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "pair_a",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_a",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "reactor",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_b",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_b",
+    "catalyst"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "pair_b",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_b",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "reactor",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "reactor",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "reactor",
+    "starter"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "catalyst"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "pair_a"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "pair_b"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "reactor",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_a",
+    "syn_c"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_a",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "catalyst"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "pair_a"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "pair_b"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "reactor",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_b",
+    "syn_c"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_b",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_c",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_c",
+    "catalyst"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_c",
+    "pair_a"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_c",
+    "pair_b"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "syn_c",
+    "reactor"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "reactor",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.58,
+   "W_A": 0.66,
+   "W_B": 0.66,
+   "I": -0.06,
+   "single_A_delta": -0.02,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "catalyst",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "draw2",
+    "starter"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "draw2",
+    "altwin"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "starter"
+   ],
+   "W": 0.73,
+   "W_A": 0.82,
+   "W_B": 0.66,
+   "I": -0.07,
+   "single_A_delta": 0.14,
+   "single_B_delta": -0.02
+  },
+  {
+   "pair": [
+    "pair_a",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "pair_a",
+    "starter"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "pair_b",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "pair_b",
+    "starter"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "reactor",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "reactor",
+    "starter"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "syn_a",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "syn_b",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "syn_c",
+    "draw2"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.73,
+   "W_A": 0.66,
+   "W_B": 0.82,
+   "I": -0.07,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.14
+  },
+  {
+   "pair": [
+    "altwin",
+    "search_start"
+   ],
+   "deck": [
+    "altwin",
+    "big",
+    "burn2",
+    "burn2",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "catalyst",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "catalyst",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "pair_a",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_a",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "pair_b",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "pair_b",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "reactor",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "reactor",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "syn_a",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "search_start",
+    "starter",
+    "syn_a"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "syn_b",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "search_start",
+    "starter",
+    "syn_b"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "syn_c",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "search_start",
+    "starter",
+    "syn_c"
+   ],
+   "W": 0.64,
+   "W_A": 0.66,
+   "W_B": 0.78,
+   "I": -0.12,
+   "single_A_delta": -0.02,
+   "single_B_delta": 0.1
+  },
+  {
+   "pair": [
+    "draw2",
+    "search_start"
+   ],
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "search_start",
+    "starter"
+   ],
+   "W": 0.75,
+   "W_A": 0.82,
+   "W_B": 0.78,
+   "I": -0.17,
+   "single_A_delta": 0.14,
+   "single_B_delta": 0.1
+  }
+ ],
+ "good_pairs_I_gt_0": [
+  [
+   "catalyst",
+   "reactor"
+  ],
+  [
+   "pair_a",
+   "pair_b"
+  ],
+  [
+   "syn_a",
+   "syn_b"
+  ]
+ ],
+ "improving_pairs_W_gt_base": [
+  [
+   "catalyst",
+   "draw2"
+  ],
+  [
+   "catalyst",
+   "reactor"
+  ],
+  [
+   "draw2",
+   "altwin"
+  ],
+  [
+   "draw2",
+   "search_start"
+  ],
+  [
+   "pair_a",
+   "draw2"
+  ],
+  [
+   "pair_b",
+   "draw2"
+  ],
+  [
+   "reactor",
+   "draw2"
+  ],
+  [
+   "syn_a",
+   "draw2"
+  ],
+  [
+   "syn_a",
+   "syn_b"
+  ],
+  [
+   "syn_b",
+   "draw2"
+  ],
+  [
+   "syn_c",
+   "draw2"
+  ]
+ ],
+ "best_pair": {
+  "pair": [
+   "draw2",
+   "search_start"
+  ],
+  "W": 0.75
+ },
+ "search_comparison": [
+  {
+   "method": "exhaustive",
+   "budget_pairs": 1,
+   "pair_solves": 1,
+   "total_deck_solves": 1,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 2,
+   "pair_solves": 2,
+   "total_deck_solves": 2,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 3,
+   "pair_solves": 3,
+   "total_deck_solves": 3,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 5,
+   "pair_solves": 5,
+   "total_deck_solves": 5,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 8,
+   "pair_solves": 8,
+   "total_deck_solves": 8,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.181818,
+   "best_pair_W": 0.73,
+   "best_pair": [
+    "syn_a",
+    "draw2"
+   ],
+   "gap_to_best_single_pair": 0.02
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 12,
+   "pair_solves": 12,
+   "total_deck_solves": 12,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.181818,
+   "best_pair_W": 0.73,
+   "best_pair": [
+    "syn_a",
+    "draw2"
+   ],
+   "gap_to_best_single_pair": 0.02
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 18,
+   "pair_solves": 18,
+   "total_deck_solves": 18,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.272727,
+   "best_pair_W": 0.73,
+   "best_pair": [
+    "syn_b",
+    "draw2"
+   ],
+   "gap_to_best_single_pair": 0.02
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 28,
+   "pair_solves": 28,
+   "total_deck_solves": 28,
+   "good_found": 2,
+   "good_total": 3,
+   "recall": 0.666667,
+   "recall_improving_pair": 0.454545,
+   "best_pair_W": 0.73,
+   "best_pair": [
+    "syn_c",
+    "draw2"
+   ],
+   "gap_to_best_single_pair": 0.02
+  },
+  {
+   "method": "exhaustive",
+   "budget_pairs": 45,
+   "pair_solves": 45,
+   "total_deck_solves": 45,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 1.0,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 1,
+   "pair_solves": 1,
+   "total_deck_solves": 1,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "catalyst",
+    "reactor"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 2,
+   "pair_solves": 2,
+   "total_deck_solves": 2,
+   "good_found": 2,
+   "good_total": 3,
+   "recall": 0.666667,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "catalyst",
+    "reactor"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 3,
+   "pair_solves": 3,
+   "total_deck_solves": 3,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.181818,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 5,
+   "pair_solves": 5,
+   "total_deck_solves": 5,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.181818,
+   "best_pair_W": 0.69,
+   "best_pair": [
+    "syn_a",
+    "syn_b"
+   ],
+   "gap_to_best_single_pair": 0.06
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 8,
+   "pair_solves": 8,
+   "total_deck_solves": 8,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.272727,
+   "best_pair_W": 0.73,
+   "best_pair": [
+    "catalyst",
+    "draw2"
+   ],
+   "gap_to_best_single_pair": 0.02
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 12,
+   "pair_solves": 12,
+   "total_deck_solves": 12,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.454545,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 18,
+   "pair_solves": 18,
+   "total_deck_solves": 18,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.545455,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 28,
+   "pair_solves": 28,
+   "total_deck_solves": 28,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 0.818182,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "semantic_guided",
+   "budget_pairs": 45,
+   "pair_solves": 45,
+   "total_deck_solves": 45,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 1.0,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 1,
+   "pair_solves": 1,
+   "total_deck_solves": 11,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.090909,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 2,
+   "pair_solves": 2,
+   "total_deck_solves": 12,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.181818,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 3,
+   "pair_solves": 3,
+   "total_deck_solves": 13,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.272727,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 5,
+   "pair_solves": 5,
+   "total_deck_solves": 15,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.363636,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 8,
+   "pair_solves": 8,
+   "total_deck_solves": 18,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.363636,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 12,
+   "pair_solves": 12,
+   "total_deck_solves": 22,
+   "good_found": 0,
+   "good_total": 3,
+   "recall": 0.0,
+   "recall_improving_pair": 0.363636,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 18,
+   "pair_solves": 18,
+   "total_deck_solves": 28,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.454545,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 28,
+   "pair_solves": 28,
+   "total_deck_solves": 38,
+   "good_found": 1,
+   "good_total": 3,
+   "recall": 0.333333,
+   "recall_improving_pair": 0.909091,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "single_contribution_no_exclusion",
+   "budget_pairs": 45,
+   "pair_solves": 45,
+   "total_deck_solves": 55,
+   "good_found": 3,
+   "good_total": 3,
+   "recall": 1.0,
+   "recall_improving_pair": 1.0,
+   "best_pair_W": 0.75,
+   "best_pair": [
+    "draw2",
+    "search_start"
+   ],
+   "gap_to_best_single_pair": 0.0
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 1,
+   "pair_solves": 1,
+   "total_deck_solves": 1,
+   "recall": 0.016667,
+   "recall_improving_pair": 0.018182,
+   "best_pair_W": 0.73,
+   "gap_to_best_single_pair": 0.02,
+   "seed_mean_recall": 0.016667,
+   "seed_max_best_W": 0.73
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 2,
+   "pair_solves": 2,
+   "total_deck_solves": 2,
+   "recall": 0.033333,
+   "recall_improving_pair": 0.040909,
+   "best_pair_W": 0.73,
+   "gap_to_best_single_pair": 0.02,
+   "seed_mean_recall": 0.033333,
+   "seed_max_best_W": 0.73
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 3,
+   "pair_solves": 3,
+   "total_deck_solves": 3,
+   "recall": 0.033333,
+   "recall_improving_pair": 0.063636,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.033333,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 5,
+   "pair_solves": 5,
+   "total_deck_solves": 5,
+   "recall": 0.116667,
+   "recall_improving_pair": 0.145455,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.116667,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 8,
+   "pair_solves": 8,
+   "total_deck_solves": 8,
+   "recall": 0.166667,
+   "recall_improving_pair": 0.195455,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.166667,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 12,
+   "pair_solves": 12,
+   "total_deck_solves": 12,
+   "recall": 0.216667,
+   "recall_improving_pair": 0.268182,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.216667,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 18,
+   "pair_solves": 18,
+   "total_deck_solves": 18,
+   "recall": 0.383333,
+   "recall_improving_pair": 0.427273,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.383333,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 28,
+   "pair_solves": 28,
+   "total_deck_solves": 28,
+   "recall": 0.683333,
+   "recall_improving_pair": 0.672727,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 0.683333,
+   "seed_max_best_W": 0.75
+  },
+  {
+   "method": "random_20_seeds",
+   "budget_pairs": 45,
+   "pair_solves": 45,
+   "total_deck_solves": 45,
+   "recall": 1.0,
+   "recall_improving_pair": 1.0,
+   "best_pair_W": 0.75,
+   "gap_to_best_single_pair": 0.0,
+   "seed_mean_recall": 1.0,
+   "seed_max_best_W": 0.75
+  }
+ ],
+ "triple_extension": {
+  "syn_c": {
+   "C_card": "syn_c",
+   "W": {
+    "D": 0.68,
+    "A": 0.66,
+    "B": 0.66,
+    "C": 0.66,
+    "AB": 0.69,
+    "AC": 0.58,
+    "BC": 0.58,
+    "ABC": 0.54
+   },
+   "I_pair_AB": 0.05,
+   "I_three_way_inclusion_exclusion": -0.01
+  },
+  "pair_a": {
+   "C_card": "pair_a",
+   "W": {
+    "D": 0.68,
+    "A": 0.66,
+    "B": 0.66,
+    "C": 0.66,
+    "AB": 0.69,
+    "AC": 0.58,
+    "BC": 0.58,
+    "ABC": 0.54
+   },
+   "I_pair_AB": 0.05,
+   "I_three_way_inclusion_exclusion": -0.01
+  },
+  "draw2": {
+   "C_card": "draw2",
+   "W": {
+    "D": 0.68,
+    "A": 0.66,
+    "B": 0.66,
+    "C": 0.82,
+    "AB": 0.69,
+    "AC": 0.73,
+    "BC": 0.73,
+    "ABC": 0.79
+   },
+   "I_pair_AB": 0.05,
+   "I_three_way_inclusion_exclusion": 0.1
+  }
+ },
+ "negative_single_not_excluded": "single_contribution_no_exclusion alternates high- and low-single-contribution pairs; syn_a/syn_b have negative single deltas but remain searchable."
+}

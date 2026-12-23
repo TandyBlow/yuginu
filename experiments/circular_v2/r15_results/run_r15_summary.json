@@ -1,0 +1,39 @@
+{
+  "schema": "r15_run_summary_v1",
+  "stages_run": [
+    "r14",
+    "r14_regression",
+    "ref",
+    "interval",
+    "paired",
+    "paired_mc",
+    "paired_interval",
+    "incremental",
+    "budget",
+    "adaptive",
+    "anytime",
+    "autobuild",
+    "synergy",
+    "multi_opponent",
+    "target",
+    "real",
+    "hidden_info"
+  ],
+  "stages_skipped": [],
+  "workers": 8,
+  "out_dir": "experiments/circular_v2/r15_results",
+  "wall_seconds": 202.207,
+  "cpu_seconds": 48.813,
+  "peak_rss_mb": 33.3,
+  "full_pipeline_log_seconds": {
+    "wall": 200.445,
+    "cpu": 47.094,
+    "peak_rss_mb": 33.3
+  },
+  "hidden_info_stage_seconds": {
+    "wall": 1.762,
+    "cpu": 1.719,
+    "peak_rss_mb": 27.3
+  },
+  "note": "Full pipeline run logged in run_r15_all.log (ignored by git); hidden_info stage was run separately after the pipeline."
+}

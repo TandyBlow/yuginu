@@ -1,0 +1,1092 @@
+{
+ "schema": "r15_reference_scenarios_v1",
+ "semantics": {
+  "horizon": "winner=3 (unresolved) at horizon; never counted as loss",
+  "rule_draw": "winner=2 only from simultaneous-LP<=0 rule",
+  "fixed_decks": "remaining decks after hand/field setup",
+  "policies": "optimal=max own win; minimax=opp min self win; greedy=public-view deterministic; random=uniform legal"
+ },
+ "fixed_scenarios": [
+  {
+   "name": "combat_damage",
+   "hand0": {
+    "big": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "normal battle damage",
+    "special summon from hand"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "effect_damage",
+   "hand0": {
+    "burn2": 2
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 4000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "effect damage"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:burn2",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "special_victory",
+   "hand0": {
+    "altwin": 1,
+    "res": 1,
+    "ss_res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 1,
+    "blank": 1
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 4000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "special victory",
+    "special summon from deck"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:ss_res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "rule_draw",
+   "hand0": {
+    "double_burn": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "rule draw"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 1.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:double_burn",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "deck_out_opp_loses",
+   "hand0": {
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {},
+   "deck1": {},
+   "horizon": 2,
+   "lp": 4000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "deck out"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "deck_out_self_loses",
+   "hand0": {
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {},
+   "deck1": {
+    "res": 1
+   },
+   "horizon": 4,
+   "lp": 4000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "deck out"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 1.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "search_and_draw",
+   "hand0": {
+    "search_start": 1,
+    "draw2": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "starter": 1,
+    "big": 2,
+    "blank": 3
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "search",
+    "draw"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:draw2",
+    "activate:search_start",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "special_summon_ss_res",
+   "hand0": {
+    "ss_res": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 1000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "special summon"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:ss_res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "gy_res_payoff",
+   "hand0": {
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "gy_res": 1,
+    "res": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "gy0": {
+    "gy_res": 1
+   },
+   "horizon": 2,
+   "lp": 1000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "GY payoff",
+    "banish cost"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "gy_res",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "revive_big_payoff",
+   "hand0": {
+    "revive_big": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "gy0": {
+    "big": 1
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "GY payoff"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:revive_big",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "delayed_future_ss",
+   "hand0": {
+    "future_ss": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "big": 1,
+    "blank": 3
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 3,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "delayed payoff"
+   ],
+   "p_self_win": 0.75,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.25,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:future_ss",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "negate_single_neg",
+   "hand0": {
+    "burn2": 2
+   },
+   "hand1": {
+    "neg": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "one negation"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:burn2",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "negate_two_neg",
+   "hand0": {
+    "burn2": 2
+   },
+   "hand1": {
+    "neg": 2
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "multiple negation"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:burn2",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "destroy_gift_triggers",
+   "hand0": {
+    "destroy": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 1,
+    "blank": 1
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "field1": {
+    "gift": 1
+   },
+   "horizon": 2,
+   "lp": 1000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "effect destruction",
+    "destroy benefit"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:destroy:target=gift",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "banish_gift_no_trigger",
+   "hand0": {
+    "banish": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 1,
+    "blank": 1
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "field1": {
+    "gift": 1
+   },
+   "horizon": 2,
+   "lp": 1000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "banish"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:banish:target=gift",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "bounce_gift_no_trigger",
+   "hand0": {
+    "bounce": 1,
+    "res": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 1,
+    "blank": 1
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "field1": {
+    "gift": 1
+   },
+   "horizon": 2,
+   "lp": 1000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "bounce"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:res",
+    "activate:bounce:target=gift",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "lock_draw_self_restriction",
+   "hand0": {
+    "lock_draw": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "starter": 1,
+    "big": 1,
+    "res": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "self-restriction",
+    "draw"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:lock_draw",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "draw2_no_restriction",
+   "hand0": {
+    "draw2": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "starter": 1,
+    "big": 1,
+    "res": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "draw"
+   ],
+   "p_self_win": 0.4,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.6,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:draw2",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "hopt_same_turn_blocked",
+   "hand0": {
+    "hopt_burn": 2
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2400,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "HOPT",
+    "same name duplicates"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:hopt_burn",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "hopt_next_turn_allowed",
+   "hand0": {
+    "hopt_burn": 2
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 3,
+   "lp": 2400,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "HOPT",
+    "next turn reset"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:hopt_burn",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "pair_a_b_combo",
+   "hand0": {
+    "pair_a": 1,
+    "pair_b": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "big": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "multi-card synergy"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:pair_b",
+    "activate:pair_a",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "pair_a_alone_dead",
+   "hand0": {
+    "pair_a": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "pair_b": 1,
+    "big": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "brick / dead card"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "end_turn"
+   ]
+  },
+  {
+   "name": "catalyst_reactor_combo",
+   "hand0": {
+    "catalyst": 1,
+    "reactor": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2500,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "multi-card synergy",
+    "effect damage"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "normal:catalyst",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "reactor_alone_dead",
+   "hand0": {
+    "reactor": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "catalyst": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2500,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "brick / dead card"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "end_turn"
+   ]
+  },
+  {
+   "name": "alternative_starter",
+   "hand0": {
+    "starter": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "big": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "alternative card"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:starter",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "alternative_starter2",
+   "hand0": {
+    "starter2": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "big": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "alternative card"
+   ],
+   "p_self_win": 1.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "activate:starter2",
+    "end_turn"
+   ]
+  },
+  {
+   "name": "necessary_brick_big_in_hand",
+   "hand0": {
+    "starter": 1,
+    "big": 1
+   },
+   "hand1": {
+    "res": 1
+   },
+   "deck0": {
+    "res": 2,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 1,
+    "blank": 2
+   },
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "covers": [
+    "necessary brick"
+   ],
+   "p_self_win": 0.0,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 1.0,
+   "p_target_resolved": 0.0,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true,
+   "initial_legal_actions": [
+    "end_turn"
+   ]
+  }
+ ],
+ "opening_scenarios": [
+  {
+   "name": "open_basic",
+   "deck0": {
+    "starter": 1,
+    "big": 1,
+    "res": 2,
+    "blank": 2
+   },
+   "deck1": {
+    "res": 2,
+    "big": 1,
+    "burn2": 1,
+    "neg": 1,
+    "starter": 1
+   },
+   "hand_size": 2,
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "greedy",
+   "opp_policy": "greedy",
+   "p_self_win": 0.2222222222,
+   "p_opp_win": 0.5766666667,
+   "p_draw": 0.0,
+   "p_unresolved": 0.2011111111,
+   "p_target_resolved": 0.0,
+   "weight_sum": 1.0,
+   "opening_states": 88,
+   "memo_states": 1536,
+   "active": 0,
+   "elapsed_sec": 0.22589,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true
+  },
+  {
+   "name": "open_combo",
+   "deck0": {
+    "pair_a": 1,
+    "pair_b": 1,
+    "big": 1,
+    "res": 2,
+    "blank": 1
+   },
+   "deck1": {
+    "res": 2,
+    "big": 1,
+    "burn2": 1,
+    "neg": 1,
+    "starter": 1
+   },
+   "hand_size": 2,
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "p_self_win": 0.1777777778,
+   "p_opp_win": 0.7377777778,
+   "p_draw": 0.0,
+   "p_unresolved": 0.0844444444,
+   "p_target_resolved": 0.0,
+   "weight_sum": 1.0,
+   "opening_states": 121,
+   "memo_states": 2026,
+   "active": 0,
+   "elapsed_sec": 0.18704,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true
+  },
+  {
+   "name": "open_interference",
+   "deck0": {
+    "burn2": 2,
+    "res": 1,
+    "blank": 2
+   },
+   "deck1": {
+    "neg": 1,
+    "res": 2,
+    "blank": 2
+   },
+   "hand_size": 2,
+   "horizon": 2,
+   "lp": 2000,
+   "self_policy": "optimal",
+   "opp_policy": "optimal",
+   "p_self_win": 0.46,
+   "p_opp_win": 0.0,
+   "p_draw": 0.0,
+   "p_unresolved": 0.54,
+   "p_target_resolved": 0.0,
+   "weight_sum": 1.0,
+   "opening_states": 25,
+   "memo_states": 217,
+   "active": 0,
+   "elapsed_sec": 0.01589,
+   "sum_outcomes": 1.0,
+   "exact_sum_ok": true
+  }
+ ],
+ "timing": {
+  "elapsed_sec": 0.0324,
+  "rss_start_mb": 27.1,
+  "rss_end_mb": 27.1,
+  "peak_rss_mb": 27.1
+ },
+ "elapsed_sec": 0.5313
+}

@@ -45,7 +45,7 @@ def spearman(xs, ys):
     return num / den if den else None
 
 
-def pairwise_agreement(mv, tv, names, tol=1e-4):
+def pairwise_agreement(mv, tv, names, tol=1e-9):
     inv = ties = pairs = 0
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
@@ -53,8 +53,7 @@ def pairwise_agreement(mv, tv, names, tol=1e-4):
             dm = mv[a] - mv[b]
             dt = tv[a] - tv[b]
             if abs(dm) <= tol:
-                if abs(dt) > tol:
-                    ties += 1
+                ties += 1
                 continue
             if abs(dt) <= tol:
                 continue
@@ -64,57 +63,66 @@ def pairwise_agreement(mv, tv, names, tol=1e-4):
     return None, inv, ties, pairs
 
 
+def _pair_examples(a, b, ra, rb, out):
+    eps = 1e-9
+    targets = [("random", "true_win_vs_random"),
+               ("adversarial", "true_win_vs_adversarial"),
+               ("full_info", "true_win_public_minimax")]
+    for short, cfg in targets:
+        wa = ra["true"][cfg]["p_self_win"]
+        wb = rb["true"][cfg]["p_self_win"]
+        if wa < wb - eps:
+            hi, lo, rh, rl = a, b, ra, rb
+        elif wb < wa - eps:
+            hi, lo, rh, rl = b, a, rb, ra
+        else:
+            hi = None
+        if hi is not None:
+            fh = rh["tactical"]["F_hand3"]; fl = rl["tactical"]["F_hand3"]
+            if fh > fl + eps:
+                out.setdefault("higher_expansion_lower_%s_win" % short, []).append({
+                    "high_expansion_deck": hi, "winning_deck": lo,
+                    "F_high": fh, "F_low": fl,
+                    "win_high": rh["true"][cfg]["p_self_win"],
+                    "win_winning": rl["true"][cfg]["p_self_win"]})
+            if short == "adversarial" and fh > fl + eps:
+                gh = (rh["true"]["true_win_vs_random"]["p_self_win"] -
+                      rh["true"]["true_win_vs_adversarial"]["p_self_win"])
+                gl = (rl["true"]["true_win_vs_random"]["p_self_win"] -
+                      rl["true"]["true_win_vs_adversarial"]["p_self_win"])
+                if gh > gl + eps:
+                    out.setdefault(
+                        "higher_expansion_lower_adversarial_win_larger_opponent_policy_gap",
+                        []).append({
+                            "high_expansion_deck": hi, "resilient_deck": lo,
+                            "F_high": fh, "F_resilient": fl,
+                            "opponent_policy_gap_high": round(gh, 6),
+                            "opponent_policy_gap_resilient": round(gl, 6)})
+            ca_h = rh["true"][cfg]["expected_terminal_visible_ca"]
+            ca_l = rl["true"][cfg]["expected_terminal_visible_ca"]
+            if ca_h > ca_l + eps:
+                out.setdefault("higher_ca_lower_%s_win" % short, []).append({
+                    "high_ca_deck": hi, "winning_deck": lo,
+                    "ca_high": ca_h, "ca_low": ca_l,
+                    "win_high": rh["true"][cfg]["p_self_win"],
+                    "win_winning": rl["true"][cfg]["p_self_win"]})
+            wr_h = rh["tactical"]["R_H"]["4"]; wr_l = rl["tactical"]["R_H"]["4"]
+            if wr_h < wr_l - eps:
+                out.setdefault("faster_wait4_lower_%s_win" % short, []).append({
+                    "faster_wait_deck": hi, "slower_wait_deck": lo,
+                    "R_H4_faster": wr_h, "R_H4_slower": wr_l,
+                    "win_faster": rh["true"][cfg]["p_self_win"],
+                    "win_slower": rl["true"][cfg]["p_self_win"]})
+
+
 def find_counterexamples(results, names):
-    out = {"faster_wait_lower_win": [], "higher_expansion_more_interruptible": [],
-           "higher_ca_lower_win": []}
+    """Symmetric (both orientations per unordered pair) corrected counters."""
+    out = {}
+    names = sorted(names)
     for i in range(len(names)):
         for j in range(i + 1, len(names)):
-            a, b = names[i], names[j]
-            ra, rb = results[a], results[b]
-            wa = ra["tactical"]["R_H"]["4"]
-            wb = rb["tactical"]["R_H"]["4"]
-            wa_win_r = ra["true"]["true_win_vs_random"]["p_self_win"]
-            wb_win_r = rb["true"]["true_win_vs_random"]["p_self_win"]
-            wa_win_a = ra["true"]["true_win_vs_adversarial"]["p_self_win"]
-            wb_win_a = rb["true"]["true_win_vs_adversarial"]["p_self_win"]
-            # faster wait (lower R_H) but lower win vs random or adversarial
-            if (wa < wb - 1e-9 and wa_win_a < wb_win_a - 1e-9) or \
-                    (wb < wa - 1e-9 and wb_win_a < wa_win_a - 1e-9):
-                faster, slower = (a, b) if wa < wb else (b, a)
-                out["faster_wait_lower_win"].append({
-                    "faster_wait_deck": faster, "slower_wait_deck": slower,
-                    "R_H4_faster": results[faster]["tactical"]["R_H"]["4"],
-                    "R_H4_slower": results[slower]["tactical"]["R_H"]["4"],
-                    "win_adv_faster": results[faster]["true"]["true_win_vs_adversarial"]["p_self_win"],
-                    "win_adv_slower": results[slower]["true"]["true_win_vs_adversarial"]["p_self_win"],
-                })
-            # higher F but lower adversarial win / larger interruption drop
-            fa = ra["tactical"]["F_hand3"]; fb = rb["tactical"]["F_hand3"]
-            dropa = wa_win_r - wa_win_a; dropb = wb_win_r - wb_win_a
-            if fa > fb + 1e-9 and wa_win_a < wb_win_a - 1e-9 and dropa > dropb:
-                out["higher_expansion_more_interruptible"].append({
-                    "high_expansion_deck": a, "resilient_deck": b,
-                    "F_high": fa, "F_resilient": fb,
-                    "win_random_high": wa_win_r, "win_random_resilient": wb_win_r,
-                    "win_adv_high": wa_win_a, "win_adv_resilient": wb_win_a,
-                    "interruption_drop_high": round(dropa, 6),
-                    "interruption_drop_resilient": round(dropb, 6),
-                })
-            # higher visible CA but lower win
-            caa = ra["true"]["true_win_vs_random"]["expected_terminal_visible_ca"]
-            cab = rb["true"]["true_win_vs_random"]["expected_terminal_visible_ca"]
-            if caa > cab + 1e-9 and wa_win_r < wb_win_r - 1e-9:
-                out["higher_ca_lower_win"].append({
-                    "high_ca_deck": a, "winning_deck": b,
-                    "ca_high": caa, "ca_winning": cab,
-                    "win_random_high": wa_win_r, "win_random_winning": wb_win_r,
-                })
-            if cab > caa + 1e-9 and wb_win_r < wa_win_r - 1e-9:
-                out["higher_ca_lower_win"].append({
-                    "high_ca_deck": b, "winning_deck": a,
-                    "ca_high": cab, "ca_winning": caa,
-                    "win_random_high": wb_win_r, "win_random_winning": wa_win_r,
-                })
+            _pair_examples(names[i], names[j], results[names[i]],
+                           results[names[j]], out)
     return out
 
 

@@ -3,7 +3,8 @@ import time
 from math import comb
 
 from . import common
-from .duel_analysis import (_write_csv, _write_plot, find_counterexamples)
+from .duel_analysis import (_write_csv, _write_plot, find_counterexamples,
+                            pairwise_agreement)
 from .duel_actions import legal_decisions
 from .duel_decks import (CANDIDATE_DECKS, OPPONENT_DECK, REFERENCE_DECK)
 from .duel_solver import evaluate_opening
@@ -116,19 +117,17 @@ def run_suite(out_dir=None, decks=None, verbose=True):
 
 
 def analyze(results):
-    # Build per-deck scalar metrics with higher-is-better convention.
+    from .duel_analysis import spearman as _sp
     metrics = {
-        "visible_ca": lambda r: r["true"]["true_win_vs_random"][
-            "expected_terminal_visible_ca"],
-        "F_hand3": lambda r: r["tactical"]["F_hand3"],
-        "K_lower_better": lambda r: (
+        "F_hand3": lambda r, cfg: r["tactical"]["F_hand3"],
+        "K_lower_better": lambda r, cfg: (
             -float(r["tactical"]["K"])
             if r["tactical"]["K"] is not None else None),
-        "equiv_hand_lower_better": lambda r: (
+        "equiv_hand_lower_better": lambda r, cfg: (
             -r["tactical"]["equiv_hand_needed"]
             if r["tactical"]["equiv_hand_needed"] is not None else None),
-        "R_H4_lower_better": lambda r: -r["tactical"]["R_H"]["4"],
-        "legal_actions": lambda r: r["tactical"]["legal_action_count"],
+        "R_H4_lower_better": lambda r, cfg: -r["tactical"]["R_H"]["4"],
+        "legal_actions": lambda r, cfg: r["tactical"]["legal_action_count"],
     }
     targets = {
         "true_win_vs_random": lambda r: r["true"]["true_win_vs_random"]["p_self_win"],
@@ -139,18 +138,18 @@ def analyze(results):
     ranking = {}
     for tname, tf in targets.items():
         tv = {n: tf(results[n]) for n in names}
+        mset = dict(metrics)
+        mset["visible_ca_matched_config"] = lambda r, cfg: r["true"][cfg][
+            "expected_terminal_visible_ca"]
         ranking[tname] = {}
-        for mname, mf in metrics.items():
-            mv = {}
-            for n in names:
-                val = mf(results[n])
-                if val is not None:
-                    mv[n] = val
+        for mname, mf in mset.items():
+            mv = {n: mf(results[n], tname) for n in names
+                  if mf(results[n], tname) is not None}
             common_names = sorted(set(mv) & set(tv))
-            sp = spearman([mv[n] for n in common_names],
-                          [tv[n] for n in common_names])
+            sp = _sp([mv[n] for n in common_names],
+                     [tv[n] for n in common_names])
             kd, inv, ties, pairs = pairwise_agreement(
-                mv, tv, common_names, tol=1e-4)
+                mv, tv, common_names, tol=1e-9)
             ranking[tname][mname] = {
                 "spearman": round(sp, 6) if sp is not None else None,
                 "pairs_compared": pairs, "pairs_opposite": inv,

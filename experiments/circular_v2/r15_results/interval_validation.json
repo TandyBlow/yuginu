@@ -1,0 +1,1312 @@
+{
+ "schema": "r15_interval_validation_v1",
+ "graphs": [
+  {
+   "name": "pair_a_b_combo",
+   "states": 53,
+   "profiles": {
+    "max_vs_min": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.528302,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.056604,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.031447,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.031447,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.018868,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 1.0,
+       "mean_width": 0.018868,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 14,
+     "full_nodes_per_state_mean": 1.358,
+     "full_violations": 0
+    },
+    "greedy_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.528302,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.358491,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.188679,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.037736,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.666667,
+       "mean_width": 0.025157,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 8,
+     "full_nodes_per_state_mean": 1.245,
+     "full_violations": 0
+    },
+    "random_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.528302,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.216981,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.099057,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.05739,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.958333,
+       "mean_width": 0.043239,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.861111,
+       "mean_width": 0.025681,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.722222,
+       "mean_width": 0.015199,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.361111,
+       "mean_width": 0.006813,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 28,
+     "full_nodes_per_state_mean": 1.962,
+     "full_violations": 0
+    },
+    "max_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.528302,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.358491,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.188679,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.037736,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.031447,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 1.0,
+       "mean_width": 0.018868,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.666667,
+       "mean_width": 0.012579,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 14,
+     "full_nodes_per_state_mean": 1.358,
+     "full_violations": 0
+    },
+    "greedy_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.528302,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.207547,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.072327,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 0.833333,
+       "mean_width": 0.029874,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.666667,
+       "mean_width": 0.018868,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 8,
+     "full_nodes_per_state_mean": 1.245,
+     "full_violations": 0
+    }
+   },
+   "violations": [],
+   "checks": 2915,
+   "full_mismatches": []
+  },
+  {
+   "name": "delayed_future_ss",
+   "states": 80,
+   "profiles": {
+    "max_vs_min": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.55,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.25,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.15625,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.13125,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.05,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 1.0,
+       "mean_width": 0.023958,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.75,
+       "mean_width": 0.017708,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.25,
+       "mean_width": 0.003125,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 32,
+     "full_nodes_per_state_mean": 1.913,
+     "full_violations": 0
+    },
+    "greedy_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.55,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.25,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.15625,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.1125,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.028125,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.666667,
+       "mean_width": 0.016667,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 12,
+     "full_nodes_per_state_mean": 1.413,
+     "full_violations": 0
+    },
+    "random_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.55,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.2125,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.146875,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.117188,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.078906,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.927083,
+       "mean_width": 0.039193,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.833333,
+       "mean_width": 0.01875,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.5,
+       "mean_width": 0.00625,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.333333,
+       "mean_width": 0.004167,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 44,
+     "full_nodes_per_state_mean": 2.288,
+     "full_violations": 0
+    },
+    "max_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.55,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.25,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.15625,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.1125,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.028125,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.75,
+       "mean_width": 0.017708,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.25,
+       "mean_width": 0.003125,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 24,
+     "full_nodes_per_state_mean": 1.562,
+     "full_violations": 0
+    },
+    "greedy_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.55,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.25,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.15625,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.121875,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.078906,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.854167,
+       "mean_width": 0.038281,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.666667,
+       "mean_width": 0.016667,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 20,
+     "full_nodes_per_state_mean": 1.988,
+     "full_violations": 0
+    }
+   },
+   "violations": [],
+   "checks": 4400,
+   "full_mismatches": []
+  },
+  {
+   "name": "search_and_draw",
+   "states": 200,
+   "profiles": {
+    "max_vs_min": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.525,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.05,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.028333,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.015833,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.0095,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 1.0,
+       "mean_width": 0.007833,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.066667,
+       "mean_width": 0.000333,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.066667,
+       "mean_width": 0.000333,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 27,
+     "full_nodes_per_state_mean": 1.3,
+     "full_violations": 0
+    },
+    "greedy_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.525,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.35,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.18,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.0175,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.8,
+       "mean_width": 0.011167,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.466667,
+       "mean_width": 0.002833,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.066667,
+       "mean_width": 0.000333,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 19,
+     "full_nodes_per_state_mean": 1.225,
+     "full_violations": 0
+    },
+    "random_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.525,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.213333,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.092917,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 0.983333,
+       "mean_width": 0.051389,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.979167,
+       "mean_width": 0.043455,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.969444,
+       "mean_width": 0.032326,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.944444,
+       "mean_width": 0.019028,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.922222,
+       "mean_width": 0.008694,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.877778,
+       "mean_width": 0.007778,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.801389,
+       "mean_width": 0.004007,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.277778,
+       "mean_width": 0.001389,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 105,
+     "full_nodes_per_state_mean": 2.51,
+     "full_violations": 0
+    },
+    "max_vs_greedy": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.525,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.35,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.18,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 1.0,
+       "mean_width": 0.0175,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 1.0,
+       "mean_width": 0.012833,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 1.0,
+       "mean_width": 0.007833,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.666667,
+       "mean_width": 0.003667,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.066667,
+       "mean_width": 0.000333,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 27,
+     "full_nodes_per_state_mean": 1.3,
+     "full_violations": 0
+    },
+    "greedy_vs_random": {
+     "exact_node_min": null,
+     "budget_rows": [
+      {
+       "budget": 0,
+       "max_width": 1.0,
+       "mean_width": 0.525,
+       "violations": 0
+      },
+      {
+       "budget": 1,
+       "max_width": 1.0,
+       "mean_width": 0.2,
+       "violations": 0
+      },
+      {
+       "budget": 2,
+       "max_width": 1.0,
+       "mean_width": 0.066667,
+       "violations": 0
+      },
+      {
+       "budget": 3,
+       "max_width": 0.833333,
+       "mean_width": 0.015417,
+       "violations": 0
+      },
+      {
+       "budget": 5,
+       "max_width": 0.8,
+       "mean_width": 0.0095,
+       "violations": 0
+      },
+      {
+       "budget": 8,
+       "max_width": 0.466667,
+       "mean_width": 0.002708,
+       "violations": 0
+      },
+      {
+       "budget": 13,
+       "max_width": 0.066667,
+       "mean_width": 0.000333,
+       "violations": 0
+      },
+      {
+       "budget": 21,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 34,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 55,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      },
+      {
+       "budget": 100,
+       "max_width": 0.0,
+       "mean_width": 0.0,
+       "violations": 0
+      }
+     ],
+     "max_width": 1.0,
+     "full_nodes_per_state_max": 19,
+     "full_nodes_per_state_mean": 1.225,
+     "full_violations": 0
+    }
+   },
+   "violations": [],
+   "checks": 11000,
+   "full_mismatches": []
+  }
+ ],
+ "opening_decks": [
+  {
+   "name": "open_basic",
+   "profile": "max_vs_min",
+   "opening_states": 88,
+   "W_exact": 0.311111111111,
+   "full": {
+    "L": 0.311111111111,
+    "U": 0.311111111111,
+    "exact_match": true,
+    "nodes_used": 635
+   },
+   "budget_rows": [
+    {
+     "fraction": 0.0,
+     "budget_nodes": 0,
+     "L": 0.0,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 0,
+     "states_exact": 0,
+     "states_partial": 88
+    },
+    {
+     "fraction": 0.001,
+     "budget_nodes": 0,
+     "L": 0.0,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 0,
+     "states_exact": 0,
+     "states_partial": 88
+    },
+    {
+     "fraction": 0.01,
+     "budget_nodes": 6,
+     "L": 0.0,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 6,
+     "states_exact": 0,
+     "states_partial": 88
+    },
+    {
+     "fraction": 0.1,
+     "budget_nodes": 63,
+     "L": 0.0,
+     "U": 0.902222222222,
+     "contains_exact": true,
+     "nodes_used": 63,
+     "states_exact": 2,
+     "states_partial": 86
+    },
+    {
+     "fraction": 0.5,
+     "budget_nodes": 317,
+     "L": 0.177777777778,
+     "U": 0.608888888889,
+     "contains_exact": true,
+     "nodes_used": 317,
+     "states_exact": 29,
+     "states_partial": 59
+    },
+    {
+     "fraction": 1.0,
+     "budget_nodes": null,
+     "L": 0.311111111111,
+     "U": 0.311111111111,
+     "contains_exact": true,
+     "nodes_used": 635,
+     "states_exact": 88,
+     "states_partial": 0
+    }
+   ],
+   "violations": []
+  },
+  {
+   "name": "open_combo",
+   "profile": "max_vs_min",
+   "opening_states": 121,
+   "W_exact": 0.177777777778,
+   "full": {
+    "L": 0.177777777778,
+    "U": 0.177777777778,
+    "exact_match": true,
+    "nodes_used": 1020
+   },
+   "budget_rows": [
+    {
+     "fraction": 0.0,
+     "budget_nodes": 0,
+     "L": 0.0,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 0,
+     "states_exact": 0,
+     "states_partial": 121
+    },
+    {
+     "fraction": 0.001,
+     "budget_nodes": 1,
+     "L": 0.0,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 1,
+     "states_exact": 0,
+     "states_partial": 121
+    },
+    {
+     "fraction": 0.01,
+     "budget_nodes": 10,
+     "L": 0.053333333333,
+     "U": 1.0,
+     "contains_exact": true,
+     "nodes_used": 10,
+     "states_exact": 3,
+     "states_partial": 118
+    },
+    {
+     "fraction": 0.1,
+     "budget_nodes": 102,
+     "L": 0.071111111111,
+     "U": 0.928888888889,
+     "contains_exact": true,
+     "nodes_used": 102,
+     "states_exact": 8,
+     "states_partial": 113
+    },
+    {
+     "fraction": 0.5,
+     "budget_nodes": 510,
+     "L": 0.133333333333,
+     "U": 0.644444444444,
+     "contains_exact": true,
+     "nodes_used": 510,
+     "states_exact": 39,
+     "states_partial": 82
+    },
+    {
+     "fraction": 1.0,
+     "budget_nodes": null,
+     "L": 0.177777777778,
+     "U": 0.177777777778,
+     "contains_exact": true,
+     "nodes_used": 1020,
+     "states_exact": 121,
+     "states_partial": 0
+    }
+   ],
+   "violations": []
+  }
+ ],
+ "all_graph_checks_ok": true,
+ "all_deck_checks_ok": true,
+ "elapsed_sec": 2.3136
+}

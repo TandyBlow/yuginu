@@ -1,0 +1,4570 @@
+{
+ "schema": "r15_autobuild_v1",
+ "config": {
+  "pool": [
+   "starter",
+   "big",
+   "res",
+   "burn2",
+   "neg",
+   "draw2",
+   "syn_a",
+   "syn_b"
+  ],
+  "deck_size": 6,
+  "cap": 3,
+  "opponent": {
+   "res": 2,
+   "big": 1,
+   "burn2": 1,
+   "neg": 1
+  },
+  "hand_size": 3,
+  "horizon": 2,
+  "lp": 2000,
+  "self_policy": "optimal",
+  "opp_policy": "minimax",
+  "legal_decks": 1428,
+  "objective": "maximize W=P(self win within horizon); no diversity reward, no duplicate penalty, no card strength table"
+ },
+ "reference_rows": 1428,
+ "reference_top_rows": [
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 511,
+   "elapsed_sec": 0.05704
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 1375,
+   "elapsed_sec": 0.15909
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "res"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1935,
+   "elapsed_sec": 0.19656
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "draw2"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 28,
+   "memo_states": 352,
+   "elapsed_sec": 0.04073
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "neg"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 753,
+   "elapsed_sec": 0.0759
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "res"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 989,
+   "elapsed_sec": 0.11518
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "starter"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 511,
+   "elapsed_sec": 0.05744
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "syn_a"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 511,
+   "elapsed_sec": 0.0577
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "syn_b"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 866,
+   "elapsed_sec": 0.10647
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "syn_a",
+    "syn_b"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 1027,
+   "elapsed_sec": 0.11225
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "syn_a",
+    "syn_b"
+   ],
+   "W": 1.0,
+   "outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1422,
+   "elapsed_sec": 0.17205
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "res"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 605,
+   "elapsed_sec": 0.05863
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1632,
+   "elapsed_sec": 0.16377
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "res",
+    "res"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 687,
+   "elapsed_sec": 0.07248
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "res",
+    "starter"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 1057,
+   "elapsed_sec": 0.10982
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res",
+    "res"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1878,
+   "elapsed_sec": 0.19342
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res",
+    "starter"
+   ],
+   "W": 0.91,
+   "outcomes": {
+    "p_self_win": 0.91,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 98,
+   "memo_states": 3015,
+   "elapsed_sec": 0.3082
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "big",
+    "res",
+    "res",
+    "res"
+   ],
+   "W": 0.9,
+   "outcomes": {
+    "p_self_win": 0.9,
+    "p_opp_win": 0.1,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 28,
+   "memo_states": 332,
+   "elapsed_sec": 0.03144
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "burn2",
+    "res",
+    "starter"
+   ],
+   "W": 0.89,
+   "outcomes": {
+    "p_self_win": 0.89,
+    "p_opp_win": 0.11,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1502,
+   "elapsed_sec": 0.13274
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 410,
+   "elapsed_sec": 0.04495
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "burn2",
+    "res",
+    "res"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 49,
+   "memo_states": 806,
+   "elapsed_sec": 0.07716
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "burn2",
+    "draw2",
+    "res",
+    "res"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 70,
+   "memo_states": 1839,
+   "elapsed_sec": 0.1824
+  },
+  {
+   "deck": [
+    "big",
+    "big",
+    "draw2",
+    "draw2",
+    "res",
+    "res"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 49,
+   "memo_states": 1325,
+   "elapsed_sec": 0.12362
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "neg"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.03,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 837,
+   "elapsed_sec": 0.07879
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "starter"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 808,
+   "elapsed_sec": 0.09175
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "syn_a"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 569,
+   "elapsed_sec": 0.06706
+  },
+  {
+   "deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "syn_b"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.12,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 964,
+   "elapsed_sec": 0.11806
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "neg",
+    "neg"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.03,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 42,
+   "memo_states": 678,
+   "elapsed_sec": 0.06416
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "neg",
+    "res"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.03,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 1583,
+   "elapsed_sec": 0.15491
+  },
+  {
+   "deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "neg",
+    "starter"
+   ],
+   "W": 0.88,
+   "outcomes": {
+    "p_self_win": 0.88,
+    "p_opp_win": 0.09,
+    "p_draw": 0.0,
+    "p_unresolved": 0.03,
+    "p_target_resolved": 0.0
+   },
+   "opening_states": 56,
+   "memo_states": 837,
+   "elapsed_sec": 0.07277
+  }
+ ],
+ "reference_elapsed_sec": 0.016,
+ "builder_elapsed_sec": 17.268,
+ "total_elapsed_sec": 17.414,
+ "jobs": [
+  {
+   "start_name": "copies_3_heavy",
+   "seed": 0,
+   "start_deck": [
+    "res",
+    "res",
+    "res",
+    "syn_a",
+    "syn_a",
+    "syn_a"
+   ],
+   "initial_W": 0.0,
+   "single_stage": {
+    "final": [
+     "big",
+     "big",
+     "big",
+     "res",
+     "res",
+     "res"
+    ],
+    "W": 0.9,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "res",
+       "res",
+       "res",
+       "syn_a",
+       "syn_a",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "res",
+       "res",
+       "res",
+       "syn_a",
+       "syn_a"
+      ],
+      "removed": [],
+      "added": [
+       "big"
+      ],
+      "before_L": 0.0,
+      "before_U": 0.0,
+      "after_L": 0.45,
+      "after_U": 0.45,
+      "delta_exact": 0.45,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 19,
+       "w11": 0,
+       "w00": 21,
+       "merged": 0,
+       "mc_delta": 0.475
+      },
+      "replanning": {
+       "opening_states_before": 28,
+       "opening_states_after": 42,
+       "nodes_before": 130,
+       "nodes_after": 172,
+       "memo_states_after": 172,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "res",
+       "res",
+       "res",
+       "syn_a",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "big",
+       "res",
+       "res",
+       "res",
+       "syn_a"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.45,
+      "before_U": 0.45,
+      "after_L": 0.75,
+      "after_U": 0.75,
+      "delta_exact": 0.3,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 1,
+       "w01_loss_to_win": 13,
+       "w11": 19,
+       "w00": 7,
+       "merged": 0,
+       "mc_delta": 0.3
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 42,
+       "nodes_before": 172,
+       "nodes_after": 154,
+       "memo_states_after": 154,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "res",
+       "res",
+       "res",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "big",
+       "big",
+       "res",
+       "res",
+       "res"
+      ],
+      "removed": [
+       "syn_a"
+      ],
+      "added": [],
+      "before_L": 0.75,
+      "before_U": 0.75,
+      "after_L": 0.9,
+      "after_U": 0.9,
+      "delta_exact": 0.15,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 1,
+       "w01_loss_to_win": 9,
+       "w11": 27,
+       "w00": 3,
+       "merged": 0,
+       "mc_delta": 0.2
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 28,
+       "nodes_before": 154,
+       "nodes_after": 94,
+       "memo_states_after": 94,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 62,
+     "proven_improve": 20,
+     "rejected_proven": 42,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 0.9,
+     "U": 0.9,
+     "opening_states": 28,
+     "nodes_used": 94,
+     "memo_size": 94,
+     "elapsed_sec": 0.0109
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "big",
+     "big",
+     "res",
+     "res",
+     "res"
+    ],
+    "W": 0.9,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 13,
+     "proven_improve": 0,
+     "full_resolved": 19,
+     "rejected_after_full": 19,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 0.9,
+     "U": 0.9,
+     "opening_states": 28,
+     "nodes_used": 94,
+     "memo_size": 94,
+     "elapsed_sec": 0.0088
+    }
+   },
+   "final": [
+    "big",
+    "big",
+    "big",
+    "res",
+    "res",
+    "res"
+   ],
+   "final_W": 0.9,
+   "elapsed_sec": 3.6677
+  },
+  {
+   "start_name": "diverse",
+   "seed": 0,
+   "start_deck": [
+    "big",
+    "burn2",
+    "draw2",
+    "neg",
+    "res",
+    "starter"
+   ],
+   "initial_W": 0.72,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "burn2",
+       "draw2",
+       "neg",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res",
+       "starter"
+      ],
+      "removed": [
+       "neg"
+      ],
+      "added": [],
+      "before_L": 0.72,
+      "before_U": 0.72,
+      "after_L": 0.91,
+      "after_U": 0.91,
+      "delta_exact": 0.19,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 13,
+       "w11": 21,
+       "w00": 6,
+       "merged": 0,
+       "mc_delta": 0.325
+      },
+      "replanning": {
+       "opening_states_before": 140,
+       "opening_states_after": 98,
+       "nodes_before": 1312,
+       "nodes_after": 450,
+       "memo_states_after": 450,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res"
+      ],
+      "removed": [
+       "starter"
+      ],
+      "added": [],
+      "before_L": 0.91,
+      "before_U": 0.91,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.09,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 6,
+       "w11": 34,
+       "w00": 0,
+       "merged": 0,
+       "mc_delta": 0.15
+      },
+      "replanning": {
+       "opening_states_before": 98,
+       "opening_states_after": 56,
+       "nodes_before": 450,
+       "nodes_after": 158,
+       "memo_states_after": 158,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 102,
+     "proven_improve": 10,
+     "rejected_proven": 92,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.02955
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.02474
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 9.4354
+  },
+  {
+   "start_name": "existing_strong",
+   "seed": 0,
+   "start_deck": [
+    "big",
+    "burn2",
+    "neg",
+    "res",
+    "res",
+    "starter"
+   ],
+   "initial_W": 0.66,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "burn2",
+       "neg",
+       "res",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "res",
+       "res",
+       "starter"
+      ],
+      "removed": [
+       "neg"
+      ],
+      "added": [],
+      "before_L": 0.66,
+      "before_U": 0.66,
+      "after_L": 0.86,
+      "after_U": 0.86,
+      "delta_exact": 0.2,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 8,
+       "w11": 24,
+       "w00": 8,
+       "merged": 0,
+       "mc_delta": 0.2
+      },
+      "replanning": {
+       "opening_states_before": 98,
+       "opening_states_after": 70,
+       "nodes_before": 738,
+       "nodes_after": 341,
+       "memo_states_after": 341,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "res",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "res",
+       "starter"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.86,
+      "before_U": 0.86,
+      "after_L": 0.89,
+      "after_U": 0.89,
+      "delta_exact": 0.03,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 5,
+       "w01_loss_to_win": 3,
+       "w11": 28,
+       "w00": 4,
+       "merged": 0,
+       "mc_delta": -0.05
+      },
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 70,
+       "nodes_before": 341,
+       "nodes_after": 208,
+       "memo_states_after": 208,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "res"
+      ],
+      "removed": [
+       "starter"
+      ],
+      "added": [],
+      "before_L": 0.89,
+      "before_U": 0.89,
+      "after_L": 0.91,
+      "after_U": 0.91,
+      "delta_exact": 0.02,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 1,
+       "w01_loss_to_win": 2,
+       "w11": 35,
+       "w00": 2,
+       "merged": 0,
+       "mc_delta": 0.025
+      },
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 42,
+       "nodes_before": 208,
+       "nodes_after": 114,
+       "memo_states_after": 114,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "res"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res"
+      ],
+      "removed": [],
+      "added": [
+       "draw2"
+      ],
+      "before_L": 0.91,
+      "before_U": 0.91,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.09,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 3,
+       "w11": 37,
+       "w00": 0,
+       "merged": 0,
+       "mc_delta": 0.075
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 56,
+       "nodes_before": 114,
+       "nodes_after": 158,
+       "memo_states_after": 158,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 135,
+     "proven_improve": 23,
+     "rejected_proven": 112,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.02692
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.02769
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 7.532
+  },
+  {
+   "start_name": "low_win",
+   "seed": 0,
+   "start_deck": [
+    "burn2",
+    "neg",
+    "syn_a",
+    "syn_a",
+    "syn_a",
+    "syn_b"
+   ],
+   "initial_W": 0.41,
+   "single_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "syn_a",
+     "syn_b"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "burn2",
+       "neg",
+       "syn_a",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "removed": [
+       "neg"
+      ],
+      "added": [],
+      "before_L": 0.41,
+      "before_U": 0.41,
+      "after_L": 0.68,
+      "after_U": 0.68,
+      "delta_exact": 0.27,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 8,
+       "w11": 16,
+       "w00": 16,
+       "merged": 0,
+       "mc_delta": 0.2
+      },
+      "replanning": {
+       "opening_states_before": 56,
+       "opening_states_after": 42,
+       "nodes_before": 310,
+       "nodes_after": 121,
+       "memo_states_after": 121,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.68,
+      "before_U": 0.68,
+      "after_L": 0.88,
+      "after_U": 0.88,
+      "delta_exact": 0.2,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 10,
+       "w11": 26,
+       "w00": 4,
+       "merged": 0,
+       "mc_delta": 0.25
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 42,
+       "nodes_before": 121,
+       "nodes_after": 123,
+       "memo_states_after": 123,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "syn_a",
+       "syn_b"
+      ],
+      "removed": [],
+      "added": [
+       "draw2"
+      ],
+      "before_L": 0.88,
+      "before_U": 0.88,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.12,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 6,
+       "w11": 34,
+       "w00": 0,
+       "merged": 0,
+       "mc_delta": 0.15
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 56,
+       "nodes_before": 123,
+       "nodes_after": 136,
+       "memo_states_after": 136,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 88,
+     "proven_improve": 11,
+     "rejected_proven": 77,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 136,
+     "memo_size": 136,
+     "elapsed_sec": 0.02174
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "syn_a",
+     "syn_b"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 136,
+     "memo_size": 136,
+     "elapsed_sec": 0.02483
+    }
+   },
+   "final": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "syn_a",
+    "syn_b"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 3.549
+  },
+  {
+   "start_name": "random_seed_1",
+   "seed": 1,
+   "start_deck": [
+    "big",
+    "big",
+    "starter",
+    "starter",
+    "starter",
+    "syn_a"
+   ],
+   "initial_W": 0.62,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "big",
+       "starter",
+       "starter",
+       "starter",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "big",
+       "res",
+       "starter",
+       "starter",
+       "starter"
+      ],
+      "removed": [
+       "syn_a"
+      ],
+      "added": [
+       "res"
+      ],
+      "before_L": 0.62,
+      "before_U": 0.62,
+      "after_L": 0.85,
+      "after_U": 0.85,
+      "delta_exact": 0.23,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 42,
+       "nodes_before": 132,
+       "nodes_after": 193,
+       "memo_states_after": 193,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "res",
+       "starter",
+       "starter",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "res",
+       "starter",
+       "starter"
+      ],
+      "removed": [],
+      "added": [
+       "burn2"
+      ],
+      "before_L": 0.85,
+      "before_U": 0.85,
+      "after_L": 0.87,
+      "after_U": 0.87,
+      "delta_exact": 0.02,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 70,
+       "nodes_before": 193,
+       "nodes_after": 294,
+       "memo_states_after": 294,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "res",
+       "starter",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "res",
+       "starter"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.87,
+      "before_U": 0.87,
+      "after_L": 0.89,
+      "after_U": 0.89,
+      "delta_exact": 0.02,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 70,
+       "nodes_before": 294,
+       "nodes_after": 208,
+       "memo_states_after": 208,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "res"
+      ],
+      "removed": [
+       "starter"
+      ],
+      "added": [],
+      "before_L": 0.89,
+      "before_U": 0.89,
+      "after_L": 0.91,
+      "after_U": 0.91,
+      "delta_exact": 0.02,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 42,
+       "nodes_before": 208,
+       "nodes_after": 114,
+       "memo_states_after": 114,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "res"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res"
+      ],
+      "removed": [],
+      "added": [
+       "draw2"
+      ],
+      "before_L": 0.91,
+      "before_U": 0.91,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.09,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 56,
+       "nodes_before": 114,
+       "nodes_after": 158,
+       "memo_states_after": 158,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 138,
+     "proven_improve": 13,
+     "rejected_proven": 125,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.03026
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.02706
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 5.7441
+  },
+  {
+   "start_name": "random_seed_2",
+   "seed": 2,
+   "start_deck": [
+    "big",
+    "big",
+    "burn2",
+    "draw2",
+    "draw2",
+    "syn_a"
+   ],
+   "initial_W": 0.32,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "draw2",
+       "draw2",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "big",
+       "burn2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "removed": [
+       "syn_a"
+      ],
+      "added": [
+       "res"
+      ],
+      "before_L": 0.32,
+      "before_U": 0.32,
+      "after_L": 0.84,
+      "after_U": 0.84,
+      "delta_exact": 0.52,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 70,
+       "nodes_before": 371,
+       "nodes_after": 522,
+       "memo_states_after": 522,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "big",
+       "burn2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.84,
+      "before_U": 0.84,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.16,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 70,
+       "opening_states_after": 70,
+       "nodes_before": 522,
+       "nodes_after": 358,
+       "memo_states_after": 358,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 84,
+     "proven_improve": 20,
+     "rejected_proven": 64,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 70,
+     "nodes_used": 358,
+     "memo_size": 358,
+     "elapsed_sec": 0.05679
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 70,
+     "nodes_used": 358,
+     "memo_size": 358,
+     "elapsed_sec": 0.06341
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 6.6051
+  },
+  {
+   "start_name": "random_seed_3",
+   "seed": 3,
+   "start_deck": [
+    "big",
+    "draw2",
+    "draw2",
+    "draw2",
+    "neg",
+    "syn_a"
+   ],
+   "initial_W": 0.0,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "draw2",
+       "draw2",
+       "draw2",
+       "neg",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "draw2",
+       "draw2",
+       "draw2",
+       "neg",
+       "res"
+      ],
+      "removed": [
+       "syn_a"
+      ],
+      "added": [
+       "res"
+      ],
+      "before_L": 0.0,
+      "before_U": 0.0,
+      "after_L": 0.546666666667,
+      "after_U": 0.546666666667,
+      "delta_exact": 0.5466666667,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 56,
+       "opening_states_after": 56,
+       "nodes_before": 399,
+       "nodes_after": 755,
+       "memo_states_after": 755,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "draw2",
+       "draw2",
+       "draw2",
+       "neg",
+       "res"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "draw2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "removed": [
+       "neg"
+      ],
+      "added": [
+       "burn2"
+      ],
+      "before_L": 0.546666666667,
+      "before_U": 0.546666666667,
+      "after_L": 0.8,
+      "after_U": 0.8,
+      "delta_exact": 0.2533333333,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 56,
+       "opening_states_after": 56,
+       "nodes_before": 755,
+       "nodes_after": 599,
+       "memo_states_after": 599,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "burn2",
+       "draw2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "res"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.8,
+      "before_U": 0.8,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.2,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 56,
+       "opening_states_after": 70,
+       "nodes_before": 599,
+       "nodes_after": 358,
+       "memo_states_after": 358,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 103,
+     "proven_improve": 25,
+     "rejected_proven": 78,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 70,
+     "nodes_used": 358,
+     "memo_size": 358,
+     "elapsed_sec": 0.05671
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 70,
+     "nodes_used": 358,
+     "memo_size": 358,
+     "elapsed_sec": 0.05054
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 8.2734
+  },
+  {
+   "start_name": "random_seed_4",
+   "seed": 4,
+   "start_deck": [
+    "big",
+    "burn2",
+    "syn_a",
+    "syn_b",
+    "syn_b",
+    "syn_b"
+   ],
+   "initial_W": 0.41,
+   "single_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "syn_a",
+     "syn_b"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "big",
+       "burn2",
+       "syn_a",
+       "syn_b",
+       "syn_b",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_b",
+       "syn_b",
+       "syn_b"
+      ],
+      "removed": [
+       "big"
+      ],
+      "added": [],
+      "before_L": 0.41,
+      "before_U": 0.41,
+      "after_L": 0.68,
+      "after_U": 0.68,
+      "delta_exact": 0.27,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 56,
+       "opening_states_after": 42,
+       "nodes_before": 321,
+       "nodes_after": 196,
+       "memo_states_after": 196,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_b",
+       "syn_b",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_b",
+       "syn_b"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.68,
+      "before_U": 0.68,
+      "after_L": 0.88,
+      "after_U": 0.88,
+      "delta_exact": 0.2,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 42,
+       "nodes_before": 196,
+       "nodes_after": 178,
+       "memo_states_after": 178,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "syn_a",
+       "syn_b",
+       "syn_b"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "syn_a",
+       "syn_b"
+      ],
+      "removed": [],
+      "added": [
+       "draw2"
+      ],
+      "before_L": 0.88,
+      "before_U": 0.88,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.12,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 56,
+       "nodes_before": 178,
+       "nodes_after": 136,
+       "memo_states_after": 136,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 88,
+     "proven_improve": 13,
+     "rejected_proven": 75,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 136,
+     "memo_size": 136,
+     "elapsed_sec": 0.02469
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "syn_a",
+     "syn_b"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 136,
+     "memo_size": 136,
+     "elapsed_sec": 0.02179
+    }
+   },
+   "final": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "syn_a",
+    "syn_b"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 4.0861
+  },
+  {
+   "start_name": "random_seed_5",
+   "seed": 5,
+   "start_deck": [
+    "draw2",
+    "res",
+    "starter",
+    "syn_a",
+    "syn_a",
+    "syn_b"
+   ],
+   "initial_W": 0.26,
+   "single_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "draw2",
+       "res",
+       "starter",
+       "syn_a",
+       "syn_a",
+       "syn_b"
+      ],
+      "to": [
+       "big",
+       "draw2",
+       "res",
+       "starter",
+       "syn_a",
+       "syn_b"
+      ],
+      "removed": [],
+      "added": [
+       "big"
+      ],
+      "before_L": 0.26,
+      "before_U": 0.26,
+      "after_L": 0.62,
+      "after_U": 0.62,
+      "delta_exact": 0.36,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 98,
+       "opening_states_after": 140,
+       "nodes_before": 992,
+       "nodes_after": 1271,
+       "memo_states_after": 1271,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "draw2",
+       "res",
+       "starter",
+       "syn_a",
+       "syn_b"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "draw2",
+       "res",
+       "starter",
+       "syn_a"
+      ],
+      "removed": [
+       "syn_b"
+      ],
+      "added": [
+       "burn2"
+      ],
+      "before_L": 0.62,
+      "before_U": 0.62,
+      "after_L": 0.72,
+      "after_U": 0.72,
+      "delta_exact": 0.1,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 140,
+       "opening_states_after": 140,
+       "nodes_before": 1271,
+       "nodes_after": 996,
+       "memo_states_after": 996,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "burn2",
+       "draw2",
+       "res",
+       "starter",
+       "syn_a"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res",
+       "starter"
+      ],
+      "removed": [
+       "syn_a"
+      ],
+      "added": [],
+      "before_L": 0.72,
+      "before_U": 0.72,
+      "after_L": 0.91,
+      "after_U": 0.91,
+      "delta_exact": 0.19,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 140,
+       "opening_states_after": 98,
+       "nodes_before": 996,
+       "nodes_after": 450,
+       "memo_states_after": 450,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res",
+       "starter"
+      ],
+      "to": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "res"
+      ],
+      "removed": [
+       "starter"
+      ],
+      "added": [],
+      "before_L": 0.91,
+      "before_U": 0.91,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.09,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": null,
+      "replanning": {
+       "opening_states_before": 98,
+       "opening_states_after": 56,
+       "nodes_before": 450,
+       "nodes_after": 158,
+       "memo_states_after": 158,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 179,
+     "proven_improve": 37,
+     "rejected_proven": 142,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.01833
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "big",
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "res"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 56,
+     "nodes_used": 158,
+     "memo_size": 158,
+     "elapsed_sec": 0.01883
+    }
+   },
+   "final": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 13.4366
+  },
+  {
+   "start_name": "single_tactic",
+   "seed": 0,
+   "start_deck": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "neg",
+    "neg",
+    "neg"
+   ],
+   "initial_W": 0.68,
+   "single_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "neg"
+    ],
+    "W": 1.0,
+    "outcomes": null,
+    "steps": [
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "neg",
+       "neg",
+       "neg"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "neg"
+      ],
+      "removed": [],
+      "added": [
+       "draw2"
+      ],
+      "before_L": 0.68,
+      "before_U": 0.68,
+      "after_L": 0.88,
+      "after_U": 0.88,
+      "delta_exact": 0.2,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 8,
+       "w11": 30,
+       "w00": 2,
+       "merged": 0,
+       "mc_delta": 0.2
+      },
+      "replanning": {
+       "opening_states_before": 28,
+       "opening_states_after": 42,
+       "nodes_before": 96,
+       "nodes_after": 153,
+       "memo_states_after": 153,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     },
+     {
+      "from": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "neg"
+      ],
+      "to": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "neg"
+      ],
+      "removed": [],
+      "added": [],
+      "before_L": 0.88,
+      "before_U": 0.88,
+      "after_L": 1.0,
+      "after_U": 1.0,
+      "delta_exact": 0.12,
+      "proof": "proven_by_interval_bounds",
+      "paired_samples": {
+       "trials": 40,
+       "w10_win_to_loss": 0,
+       "w01_loss_to_win": 8,
+       "w11": 32,
+       "w00": 0,
+       "merged": 0,
+       "mc_delta": 0.2
+      },
+      "replanning": {
+       "opening_states_before": 42,
+       "opening_states_after": 42,
+       "nodes_before": 153,
+       "nodes_after": 117,
+       "memo_states_after": 117,
+       "solver": "full interval DP re-solve of candidate deck"
+      }
+     }
+    ],
+    "proof": {
+     "evaluated": 50,
+     "proven_improve": 2,
+     "rejected_proven": 48,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 42,
+     "nodes_used": 117,
+     "memo_size": 117,
+     "elapsed_sec": 0.01625
+    }
+   },
+   "mixed_stage": {
+    "final": [
+     "burn2",
+     "burn2",
+     "burn2",
+     "draw2",
+     "draw2",
+     "neg"
+    ],
+    "W": 1.0,
+    "steps": [],
+    "stats": {
+     "sampled2": 16,
+     "sampled3": 16,
+     "budget_evals": 32,
+     "pruned_by_upper": 32,
+     "proven_improve": 0,
+     "full_resolved": 0,
+     "rejected_after_full": 0,
+     "undecided": 0
+    },
+    "final_eval": {
+     "L": 1.0,
+     "U": 1.0,
+     "opening_states": 42,
+     "nodes_used": 117,
+     "memo_size": 117,
+     "elapsed_sec": 0.01709
+    }
+   },
+   "final": [
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2",
+    "neg"
+   ],
+   "final_W": 1.0,
+   "elapsed_sec": 2.1626
+  }
+ ],
+ "analysis": {
+  "reference": {
+   "legal_decks": 1428,
+   "top_W": 1.0,
+   "top_deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "draw2"
+   ],
+   "top_counts": {
+    "big": 1,
+    "burn2": 3,
+    "draw2": 2
+   },
+   "top_outcomes": {
+    "p_self_win": 1.0,
+    "p_opp_win": 0.0,
+    "p_draw": 0.0,
+    "p_unresolved": 0.0,
+    "p_target_resolved": 0.0
+   },
+   "count_at_top_W": 11,
+   "mean_W": 0.3649439776,
+   "median_W": 0.3333333333,
+   "min_W": 0.0,
+   "top_supports_distinct": [
+    {
+     "support": [
+      "big",
+      "burn2",
+      "draw2"
+     ],
+     "deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2"
+     ],
+     "W": 1.0,
+     "distinct_cards": 3
+    },
+    {
+     "support": [
+      "big",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "W": 1.0,
+     "distinct_cards": 4
+    },
+    {
+     "support": [
+      "burn2",
+      "draw2"
+     ],
+     "deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "draw2"
+     ],
+     "W": 1.0,
+     "distinct_cards": 2
+    },
+    {
+     "support": [
+      "burn2",
+      "draw2",
+      "neg"
+     ],
+     "deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "neg"
+     ],
+     "W": 1.0,
+     "distinct_cards": 3
+    },
+    {
+     "support": [
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "res"
+     ],
+     "W": 1.0,
+     "distinct_cards": 3
+    }
+   ],
+   "best_by_copies": {
+    "starter": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.88,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.85,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    },
+    "big": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.91,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.9,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    },
+    "res": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.91,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.9,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    },
+    "burn2": {
+     "by_copies": {
+      "0": {
+       "best_W": 0.9,
+       "count": 728
+      },
+      "1": {
+       "best_W": 0.88,
+       "count": 413
+      },
+      "2": {
+       "best_W": 1.0,
+       "count": 203
+      },
+      "3": {
+       "best_W": 1.0,
+       "count": 84
+      }
+     },
+     "best_copies": 2
+    },
+    "neg": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.88,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.68,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    },
+    "draw2": {
+     "by_copies": {
+      "0": {
+       "best_W": 0.91,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 1.0,
+       "count": 203
+      },
+      "3": {
+       "best_W": 1.0,
+       "count": 84
+      }
+     },
+     "best_copies": 1
+    },
+    "syn_a": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.88,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.68,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    },
+    "syn_b": {
+     "by_copies": {
+      "0": {
+       "best_W": 1.0,
+       "count": 728
+      },
+      "1": {
+       "best_W": 1.0,
+       "count": 413
+      },
+      "2": {
+       "best_W": 0.88,
+       "count": 203
+      },
+      "3": {
+       "best_W": 0.68,
+       "count": 84
+      }
+     },
+     "best_copies": 0
+    }
+   },
+   "synergy": {
+    "top_deck_with_pair": {
+     "best_pair_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "syn_a",
+      "syn_b"
+     ],
+     "best_pair_W": 1.0,
+     "best_without_pair_W": 1.0,
+     "best_a_only_W": 1.0,
+     "best_b_only_W": 1.0,
+     "best_pair_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "replace_one_syn_copy": [
+      {
+       "removed": "syn_a",
+       "added": "draw2",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "draw2",
+        "syn_b"
+       ],
+       "W": 1.0,
+       "delta": 0.0
+      },
+      {
+       "removed": "syn_b",
+       "added": "draw2",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "draw2",
+        "syn_a"
+       ],
+       "W": 1.0,
+       "delta": 0.0
+      },
+      {
+       "removed": "syn_a",
+       "added": "starter",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "starter",
+        "syn_b"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_a",
+       "added": "big",
+       "cand": [
+        "big",
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "syn_b"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_a",
+       "added": "res",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "res",
+        "syn_b"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_a",
+       "added": "neg",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "neg",
+        "syn_b"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_b",
+       "added": "starter",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "starter",
+        "syn_a"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_b",
+       "added": "big",
+       "cand": [
+        "big",
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "syn_a"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_b",
+       "added": "res",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "res",
+        "syn_a"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      },
+      {
+       "removed": "syn_b",
+       "added": "neg",
+       "cand": [
+        "burn2",
+        "burn2",
+        "burn2",
+        "draw2",
+        "neg",
+        "syn_a"
+       ],
+       "W": 0.88,
+       "delta": -0.12
+      }
+     ],
+     "all_replacements_lower": false
+    },
+    "strict_counterexamples_in_pool": [
+     {
+      "D": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "starter"
+      ],
+      "W_D": 0.8,
+      "slots_replaced": [
+       "big",
+       "starter"
+      ],
+      "D_A": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "starter",
+       "syn_a"
+      ],
+      "W_A": 0.74,
+      "D_B": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "syn_b"
+      ],
+      "W_B": 0.74,
+      "D_AB": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "draw2",
+       "syn_a",
+       "syn_b"
+      ],
+      "W_AB": 1.0,
+      "interaction_I": 0.32
+     },
+     {
+      "D": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "neg",
+       "starter"
+      ],
+      "W_D": 0.77,
+      "slots_replaced": [
+       "big",
+       "starter"
+      ],
+      "D_A": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "neg",
+       "starter",
+       "syn_a"
+      ],
+      "W_A": 0.68,
+      "D_B": [
+       "big",
+       "burn2",
+       "burn2",
+       "burn2",
+       "neg",
+       "syn_b"
+      ],
+      "W_B": 0.68,
+      "D_AB": [
+       "burn2",
+       "burn2",
+       "burn2",
+       "neg",
+       "syn_a",
+       "syn_b"
+      ],
+      "W_AB": 0.79,
+      "interaction_I": 0.2
+     },
+     {
+      "D": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "starter"
+      ],
+      "W_D": 0.75,
+      "slots_replaced": [
+       "big",
+       "starter"
+      ],
+      "D_A": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "starter",
+       "syn_a"
+      ],
+      "W_A": 0.62,
+      "D_B": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "syn_b"
+      ],
+      "W_B": 0.73,
+      "D_AB": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "syn_a",
+       "syn_b"
+      ],
+      "W_AB": 0.79,
+      "interaction_I": 0.19
+     },
+     {
+      "D": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "starter"
+      ],
+      "W_D": 0.75,
+      "slots_replaced": [
+       "starter",
+       "starter"
+      ],
+      "D_A": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "syn_a"
+      ],
+      "W_A": 0.73,
+      "D_B": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "starter",
+       "syn_b"
+      ],
+      "W_B": 0.73,
+      "D_AB": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "syn_a",
+       "syn_b"
+      ],
+      "W_AB": 0.79,
+      "interaction_I": 0.08
+     },
+     {
+      "D": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "starter"
+      ],
+      "W_D": 0.73,
+      "slots_replaced": [
+       "big",
+       "starter"
+      ],
+      "D_A": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "starter",
+       "syn_a"
+      ],
+      "W_A": 0.62,
+      "D_B": [
+       "big",
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "syn_b"
+      ],
+      "W_B": 0.62,
+      "D_AB": [
+       "burn2",
+       "burn2",
+       "draw2",
+       "neg",
+       "syn_a",
+       "syn_b"
+      ],
+      "W_AB": 0.79,
+      "interaction_I": 0.28
+     }
+    ]
+   }
+  },
+  "builder": {
+   "jobs": [
+    {
+     "start_name": "copies_3_heavy",
+     "seed": 0,
+     "start_deck": [
+      "res",
+      "res",
+      "res",
+      "syn_a",
+      "syn_a",
+      "syn_a"
+     ],
+     "initial_W": 0.0,
+     "final_deck": [
+      "big",
+      "big",
+      "big",
+      "res",
+      "res",
+      "res"
+     ],
+     "final_W": 0.9,
+     "gain": 0.9,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.1,
+     "reference_rank": 18,
+     "is_global_optimum": false,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 94,
+     "enumeration_fraction_pct": 6.583,
+     "proof_counts": {
+      "evaluated": 62,
+      "proven_improve": 20,
+      "rejected_proven": 42,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 13,
+      "proven_improve": 0,
+      "full_resolved": 19,
+      "rejected_after_full": 19,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 0.9,
+      "p_opp_win": 0.1,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 3.6677
+    },
+    {
+     "start_name": "diverse",
+     "seed": 0,
+     "start_deck": [
+      "big",
+      "burn2",
+      "draw2",
+      "neg",
+      "res",
+      "starter"
+     ],
+     "initial_W": 0.72,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.28,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 134,
+     "enumeration_fraction_pct": 9.384,
+     "proof_counts": {
+      "evaluated": 102,
+      "proven_improve": 10,
+      "rejected_proven": 92,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 9.4354
+    },
+    {
+     "start_name": "existing_strong",
+     "seed": 0,
+     "start_deck": [
+      "big",
+      "burn2",
+      "neg",
+      "res",
+      "res",
+      "starter"
+     ],
+     "initial_W": 0.66,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.34,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 4,
+     "candidate_evaluations": 167,
+     "enumeration_fraction_pct": 11.695,
+     "proof_counts": {
+      "evaluated": 135,
+      "proven_improve": 23,
+      "rejected_proven": 112,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 7.532
+    },
+    {
+     "start_name": "low_win",
+     "seed": 0,
+     "start_deck": [
+      "burn2",
+      "neg",
+      "syn_a",
+      "syn_a",
+      "syn_a",
+      "syn_b"
+     ],
+     "initial_W": 0.41,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "syn_a",
+      "syn_b"
+     ],
+     "final_W": 1.0,
+     "gain": 0.59,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 120,
+     "enumeration_fraction_pct": 8.403,
+     "proof_counts": {
+      "evaluated": 88,
+      "proven_improve": 11,
+      "rejected_proven": 77,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 3.549
+    },
+    {
+     "start_name": "random_seed_1",
+     "seed": 1,
+     "start_deck": [
+      "big",
+      "big",
+      "starter",
+      "starter",
+      "starter",
+      "syn_a"
+     ],
+     "initial_W": 0.62,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.38,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 5,
+     "candidate_evaluations": 170,
+     "enumeration_fraction_pct": 11.905,
+     "proof_counts": {
+      "evaluated": 138,
+      "proven_improve": 13,
+      "rejected_proven": 125,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 5.7441
+    },
+    {
+     "start_name": "random_seed_2",
+     "seed": 2,
+     "start_deck": [
+      "big",
+      "big",
+      "burn2",
+      "draw2",
+      "draw2",
+      "syn_a"
+     ],
+     "initial_W": 0.32,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.68,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 116,
+     "enumeration_fraction_pct": 8.123,
+     "proof_counts": {
+      "evaluated": 84,
+      "proven_improve": 20,
+      "rejected_proven": 64,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 6.6051
+    },
+    {
+     "start_name": "random_seed_3",
+     "seed": 3,
+     "start_deck": [
+      "big",
+      "draw2",
+      "draw2",
+      "draw2",
+      "neg",
+      "syn_a"
+     ],
+     "initial_W": 0.0,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 1.0,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 135,
+     "enumeration_fraction_pct": 9.454,
+     "proof_counts": {
+      "evaluated": 103,
+      "proven_improve": 25,
+      "rejected_proven": 78,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 8.2734
+    },
+    {
+     "start_name": "random_seed_4",
+     "seed": 4,
+     "start_deck": [
+      "big",
+      "burn2",
+      "syn_a",
+      "syn_b",
+      "syn_b",
+      "syn_b"
+     ],
+     "initial_W": 0.41,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "syn_a",
+      "syn_b"
+     ],
+     "final_W": 1.0,
+     "gain": 0.59,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 120,
+     "enumeration_fraction_pct": 8.403,
+     "proof_counts": {
+      "evaluated": 88,
+      "proven_improve": 13,
+      "rejected_proven": 75,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 4.0861
+    },
+    {
+     "start_name": "random_seed_5",
+     "seed": 5,
+     "start_deck": [
+      "draw2",
+      "res",
+      "starter",
+      "syn_a",
+      "syn_a",
+      "syn_b"
+     ],
+     "initial_W": 0.26,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.74,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 4,
+     "candidate_evaluations": 211,
+     "enumeration_fraction_pct": 14.776,
+     "proof_counts": {
+      "evaluated": 179,
+      "proven_improve": 37,
+      "rejected_proven": 142,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 13.4366
+    },
+    {
+     "start_name": "single_tactic",
+     "seed": 0,
+     "start_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "neg",
+      "neg",
+      "neg"
+     ],
+     "initial_W": 0.68,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "neg"
+     ],
+     "final_W": 1.0,
+     "gain": 0.32,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 82,
+     "enumeration_fraction_pct": 5.742,
+     "proof_counts": {
+      "evaluated": 50,
+      "proven_improve": 2,
+      "rejected_proven": 48,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 2.1626
+    }
+   ],
+   "fixed_starts": [
+    {
+     "start_name": "copies_3_heavy",
+     "seed": 0,
+     "start_deck": [
+      "res",
+      "res",
+      "res",
+      "syn_a",
+      "syn_a",
+      "syn_a"
+     ],
+     "initial_W": 0.0,
+     "final_deck": [
+      "big",
+      "big",
+      "big",
+      "res",
+      "res",
+      "res"
+     ],
+     "final_W": 0.9,
+     "gain": 0.9,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.1,
+     "reference_rank": 18,
+     "is_global_optimum": false,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 94,
+     "enumeration_fraction_pct": 6.583,
+     "proof_counts": {
+      "evaluated": 62,
+      "proven_improve": 20,
+      "rejected_proven": 42,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 13,
+      "proven_improve": 0,
+      "full_resolved": 19,
+      "rejected_after_full": 19,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 0.9,
+      "p_opp_win": 0.1,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 3.6677
+    },
+    {
+     "start_name": "diverse",
+     "seed": 0,
+     "start_deck": [
+      "big",
+      "burn2",
+      "draw2",
+      "neg",
+      "res",
+      "starter"
+     ],
+     "initial_W": 0.72,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.28,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 134,
+     "enumeration_fraction_pct": 9.384,
+     "proof_counts": {
+      "evaluated": 102,
+      "proven_improve": 10,
+      "rejected_proven": 92,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 9.4354
+    },
+    {
+     "start_name": "existing_strong",
+     "seed": 0,
+     "start_deck": [
+      "big",
+      "burn2",
+      "neg",
+      "res",
+      "res",
+      "starter"
+     ],
+     "initial_W": 0.66,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.34,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 4,
+     "candidate_evaluations": 167,
+     "enumeration_fraction_pct": 11.695,
+     "proof_counts": {
+      "evaluated": 135,
+      "proven_improve": 23,
+      "rejected_proven": 112,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 7.532
+    },
+    {
+     "start_name": "low_win",
+     "seed": 0,
+     "start_deck": [
+      "burn2",
+      "neg",
+      "syn_a",
+      "syn_a",
+      "syn_a",
+      "syn_b"
+     ],
+     "initial_W": 0.41,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "syn_a",
+      "syn_b"
+     ],
+     "final_W": 1.0,
+     "gain": 0.59,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 120,
+     "enumeration_fraction_pct": 8.403,
+     "proof_counts": {
+      "evaluated": 88,
+      "proven_improve": 11,
+      "rejected_proven": 77,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 3.549
+    },
+    {
+     "start_name": "single_tactic",
+     "seed": 0,
+     "start_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "neg",
+      "neg",
+      "neg"
+     ],
+     "initial_W": 0.68,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "neg"
+     ],
+     "final_W": 1.0,
+     "gain": 0.32,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 82,
+     "enumeration_fraction_pct": 5.742,
+     "proof_counts": {
+      "evaluated": 50,
+      "proven_improve": 2,
+      "rejected_proven": 48,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 2.1626
+    }
+   ],
+   "random_starts": [
+    {
+     "start_name": "random_seed_1",
+     "seed": 1,
+     "start_deck": [
+      "big",
+      "big",
+      "starter",
+      "starter",
+      "starter",
+      "syn_a"
+     ],
+     "initial_W": 0.62,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.38,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 5,
+     "candidate_evaluations": 170,
+     "enumeration_fraction_pct": 11.905,
+     "proof_counts": {
+      "evaluated": 138,
+      "proven_improve": 13,
+      "rejected_proven": 125,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 5.7441
+    },
+    {
+     "start_name": "random_seed_2",
+     "seed": 2,
+     "start_deck": [
+      "big",
+      "big",
+      "burn2",
+      "draw2",
+      "draw2",
+      "syn_a"
+     ],
+     "initial_W": 0.32,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.68,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 2,
+     "candidate_evaluations": 116,
+     "enumeration_fraction_pct": 8.123,
+     "proof_counts": {
+      "evaluated": 84,
+      "proven_improve": 20,
+      "rejected_proven": 64,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 6.6051
+    },
+    {
+     "start_name": "random_seed_3",
+     "seed": 3,
+     "start_deck": [
+      "big",
+      "draw2",
+      "draw2",
+      "draw2",
+      "neg",
+      "syn_a"
+     ],
+     "initial_W": 0.0,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "draw2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 1.0,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 135,
+     "enumeration_fraction_pct": 9.454,
+     "proof_counts": {
+      "evaluated": 103,
+      "proven_improve": 25,
+      "rejected_proven": 78,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 8.2734
+    },
+    {
+     "start_name": "random_seed_4",
+     "seed": 4,
+     "start_deck": [
+      "big",
+      "burn2",
+      "syn_a",
+      "syn_b",
+      "syn_b",
+      "syn_b"
+     ],
+     "initial_W": 0.41,
+     "final_deck": [
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "syn_a",
+      "syn_b"
+     ],
+     "final_W": 1.0,
+     "gain": 0.59,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 3,
+     "candidate_evaluations": 120,
+     "enumeration_fraction_pct": 8.403,
+     "proof_counts": {
+      "evaluated": 88,
+      "proven_improve": 13,
+      "rejected_proven": 75,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 4.0861
+    },
+    {
+     "start_name": "random_seed_5",
+     "seed": 5,
+     "start_deck": [
+      "draw2",
+      "res",
+      "starter",
+      "syn_a",
+      "syn_a",
+      "syn_b"
+     ],
+     "initial_W": 0.26,
+     "final_deck": [
+      "big",
+      "burn2",
+      "burn2",
+      "burn2",
+      "draw2",
+      "res"
+     ],
+     "final_W": 1.0,
+     "gain": 0.74,
+     "reference_top_W": 1.0,
+     "gap_to_global_opt": 0.0,
+     "reference_rank": 1,
+     "is_global_optimum": true,
+     "is_single_swap_local_opt": true,
+     "better_neighbor": null,
+     "accepted_steps": 4,
+     "candidate_evaluations": 211,
+     "enumeration_fraction_pct": 14.776,
+     "proof_counts": {
+      "evaluated": 179,
+      "proven_improve": 37,
+      "rejected_proven": 142,
+      "undecided": 0
+     },
+     "mixed_stats": {
+      "sampled2": 16,
+      "sampled3": 16,
+      "budget_evals": 32,
+      "pruned_by_upper": 32,
+      "proven_improve": 0,
+      "full_resolved": 0,
+      "rejected_after_full": 0,
+      "undecided": 0
+     },
+     "final_outcomes": {
+      "p_self_win": 1.0,
+      "p_opp_win": 0.0,
+      "p_draw": 0.0,
+      "p_unresolved": 0.0,
+      "p_target_resolved": 0.0
+     },
+     "elapsed_sec": 13.4366
+    }
+   ],
+   "total_accepted_steps": 31,
+   "total_candidate_evaluations": 1349,
+   "aggregate_enumeration_fraction_pct": 94.468,
+   "mean_candidate_evaluations_per_job": 134.9,
+   "mean_enumeration_fraction_pct": 9.447,
+   "local_optima_distinct_decks": 5,
+   "single_local_opt_count": 10,
+   "global_opt_count": 9,
+   "paired_diagnostics_total": {
+    "trials": 560,
+    "w10_win_to_loss": 8,
+    "w01_loss_to_win": 116,
+    "w11": 363,
+    "w00": 73,
+    "merged": 0
+   },
+   "seed_stability": {
+    "random_start_jobs": 5,
+    "final_W_values": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean_final_W": 1.0,
+    "stdev_final_W": 0.0,
+    "min_final_W": 1.0,
+    "max_final_W": 1.0,
+    "distinct_final_decks": 3,
+    "distinct_final_W": 1
+   },
+   "best_final_W": 1.0,
+   "best_final_deck": [
+    "big",
+    "burn2",
+    "burn2",
+    "burn2",
+    "draw2",
+    "res"
+   ]
+  }
+ }
+}

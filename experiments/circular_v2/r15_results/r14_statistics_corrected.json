@@ -1,0 +1,4857 @@
+{
+ "schema": "r15_r14_statistics_corrected_v1",
+ "source_frozen": "D:/others/yuginu/build/circular-v2-solver/experiments/circular_v2/r14_results/duel_suite.json",
+ "frozen_unchanged": true,
+ "legacy_counts": {
+  "legacy_higher_expansion_more_interruptible": 8,
+  "legacy_higher_ca_lower_win": 56
+ },
+ "corrected_counts": {
+  "faster_wait4_lower_random_win": 50,
+  "faster_wait4_lower_adversarial_win": 62,
+  "faster_wait4_lower_full_info_win": 59,
+  "higher_expansion_lower_random_win": 30,
+  "higher_expansion_lower_adversarial_win": 48,
+  "higher_expansion_lower_full_info_win": 43,
+  "higher_expansion_lower_adversarial_win_larger_opponent_policy_gap": 24,
+  "higher_ca_lower_random_win_same_config": 56,
+  "higher_ca_lower_adversarial_win_same_config": 63,
+  "higher_ca_lower_full_info_win_same_config": 67
+ },
+ "fix_delta": {
+  "higher_expansion_category": 16,
+  "explanation": "Old loop checked only fa>fb; reciprocal cases skipped."
+ },
+ "definitions": {
+  "opponent_policy_gap": "win_vs_random_opponent - win_vs_own_win_maximizing_opponent under the same greedy self policy; an opponent-policy condition difference, not a single-interference causal effect.",
+  "orientation": "Every unordered pair is checked in both directions.",
+  "ties": "Strict inequalities with tol=1e-9; ties are excluded."
+ },
+ "counterexample_items": {
+  "faster_wait4_lower_random_win": [
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.41138374,
+    "win_slower": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.58695743,
+    "win_slower": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.5871113,
+    "win_slower": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.41138374,
+    "win_slower": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.41507459,
+    "win_slower": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.51603665,
+    "win_slower": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "brick_heavy",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.5166666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.36487654,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "brick_heavy",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.21645062,
+    "win_slower": 0.36487654,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.41138374,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.41507459,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.51603665,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "draw_engine",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.9833333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.41138374,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.41138374,
+    "win_slower": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.41138374,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.41138374,
+    "win_slower": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.41138374,
+    "win_slower": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.41138374,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "draw_engine",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.9833333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.41138374,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.41138374,
+    "win_slower": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.21645062,
+    "win_slower": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.21645062,
+    "win_slower": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.21645062,
+    "win_slower": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.21645062,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.21645062,
+    "win_slower": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.21645062,
+    "win_slower": 0.5871113,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.41507459,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.41507459,
+    "win_slower": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.41507459,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.36621528,
+    "win_slower": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.41507459,
+    "win_slower": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.58695743,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.51603665,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.5871113,
+    "win_slower": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.58695743,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.36621528,
+    "win_slower": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.51603665,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.36621528,
+    "win_slower": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.51603665,
+    "win_slower": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.36621528,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.5871113,
+    "win_slower": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.36621528,
+    "win_slower": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.36621528,
+    "win_slower": 0.5871113,
+    "target": "win_self_greedy_vs_opp_random"
+   }
+  ],
+  "faster_wait4_lower_adversarial_win": [
+   {
+    "faster_wait_deck": "altwin_combo",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.5583333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.23555556,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.04694444,
+    "win_slower": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.185,
+    "win_slower": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.06,
+    "win_slower": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "body_mid",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.10222222,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.04694444,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06861111,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "body_mid",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.10222222,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "brick_heavy",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.5166666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.05666667,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "brick_heavy",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.04694444,
+    "win_slower": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "brick_heavy",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.02666667,
+    "win_slower": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "brick_heavy",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.05166667,
+    "win_slower": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.04694444,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "lethal_res",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.23194444,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.185,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.06861111,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.10888889,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.06,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "slow_control",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.5166666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.15972222,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "draw_engine",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.9833333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.04694444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.04694444,
+    "win_slower": 0.05166667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.04694444,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.04694444,
+    "win_slower": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.04694444,
+    "win_slower": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.04694444,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.04694444,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.02666667,
+    "win_slower": 0.05166667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.02666667,
+    "win_slower": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.02666667,
+    "win_slower": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.02666667,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.02666667,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.02666667,
+    "win_slower": 0.07666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.05166667,
+    "win_slower": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.05166667,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.05166667,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.185,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06861111,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.10888889,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.06,
+    "win_slower": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.06861111,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.06,
+    "win_slower": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.06861111,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.06,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.10888889,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.07666667,
+    "win_slower": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.06,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.06,
+    "win_slower": 0.07666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.07666667,
+    "win_slower": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   }
+  ],
+  "faster_wait4_lower_full_info_win": [
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.07305556,
+    "win_slower": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "lethal_starter",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 2.2833333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.27111111,
+    "win_slower": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "altwin_combo",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.5583333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "body_mid",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.15555556,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07305556,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06527778,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.12166667,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.10888889,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "body_mid",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.15555556,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "body_mid",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "brick_heavy",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.5166666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.05666667,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "brick_heavy",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.05166667,
+    "win_slower": 0.05666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.07305556,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.06527778,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "lethal_res",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.2325,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.12166667,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.10888889,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "burn_control",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.7333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "draw_engine",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.9833333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.07305556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07305556,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.07305556,
+    "win_slower": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.07305556,
+    "win_slower": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.07305556,
+    "win_slower": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "draw_engine",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.9833333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.07305556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "draw_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.9833333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.07305556,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.05166667,
+    "win_slower": 0.06527778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.05166667,
+    "win_slower": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.05166667,
+    "win_slower": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.05166667,
+    "win_slower": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.05166667,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "fragile_spells",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.05166667,
+    "win_slower": 0.07666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06527778,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.06527778,
+    "win_slower": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.06527778,
+    "win_slower": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "gy_mill",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.5916666667,
+    "win_faster": 0.06166667,
+    "win_slower": 0.06527778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "gy_mill",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.5916666667,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.06527778,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.12166667,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.10888889,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "lethal_res",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 3.1333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.2325,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "lethal_res",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.1333333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.06166667,
+    "win_slower": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "lethal_starter",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.2833333333,
+    "win_faster": 0.07666667,
+    "win_slower": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.06166667,
+    "win_slower": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "neg_guard",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.7,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.12166667,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "neg_guard",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.7,
+    "win_faster": 0.07666667,
+    "win_slower": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.06166667,
+    "win_slower": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "resilient_bodies",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 2.85,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.10888889,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "resilient_bodies",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 2.85,
+    "win_faster": 0.07666667,
+    "win_slower": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.06166667,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "search_engine",
+    "slower_wait_deck": "spell_high",
+    "R_H4_faster": 1.7333333333,
+    "R_H4_slower": 1.8,
+    "win_faster": 0.06166667,
+    "win_slower": 0.07666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "faster_wait_deck": "spell_high",
+    "slower_wait_deck": "slow_control",
+    "R_H4_faster": 1.8,
+    "R_H4_slower": 3.5166666667,
+    "win_faster": 0.07666667,
+    "win_slower": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   }
+  ],
+  "higher_expansion_lower_random_win": [
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.41138374,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.5871113,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.41138374,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "body_mid",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.41507459,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.51603665,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "F_high": 0.35,
+    "F_low": 0.2,
+    "win_high": 0.36487654,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.21645062,
+    "win_winning": 0.36487654,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.95,
+    "F_low": 0.2,
+    "win_high": 0.41138374,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.21645062,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "F_high": 0.7,
+    "F_low": 0.2,
+    "win_high": 0.41507459,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "F_high": 0.65,
+    "F_low": 0.2,
+    "win_high": 0.51603665,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.36621528,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "gy_mill",
+    "F_high": 0.95,
+    "F_low": 0.7,
+    "win_high": 0.41138374,
+    "win_winning": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.41138374,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.41138374,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.41138374,
+    "win_winning": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.41138374,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.95,
+    "F_low": 0.35,
+    "win_high": 0.41138374,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "spell_high",
+    "F_high": 0.95,
+    "F_low": 0.8,
+    "win_high": 0.41138374,
+    "win_winning": 0.5871113,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.21645062,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_res",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.41507459,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.41507459,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "neg_guard",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.41507459,
+    "win_winning": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "F_high": 0.7,
+    "F_low": 0.35,
+    "win_high": 0.41507459,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "lethal_starter",
+    "winning_deck": "lethal_res",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.58695743,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "lethal_res",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.51603665,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "F_high": 0.8,
+    "F_low": 0.6,
+    "win_high": 0.5871113,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "F_high": 0.65,
+    "F_low": 0.35,
+    "win_high": 0.51603665,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.5871113,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.36621528,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   }
+  ],
+  "higher_expansion_lower_adversarial_win": [
+   {
+    "high_expansion_deck": "altwin_combo",
+    "winning_deck": "burn_control",
+    "F_high": 0.75,
+    "F_low": 0.2,
+    "win_high": 0.23555556,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.04694444,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.07666667,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "winning_deck": "burn_control",
+    "F_high": 0.6,
+    "F_low": 0.2,
+    "win_high": 0.10222222,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.04694444,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "body_mid",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.05166667,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.06861111,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "winning_deck": "slow_control",
+    "F_high": 0.6,
+    "F_low": 0.35,
+    "win_high": 0.10222222,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "body_mid",
+    "F_high": 0.8,
+    "F_low": 0.6,
+    "win_high": 0.07666667,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "F_high": 0.35,
+    "F_low": 0.2,
+    "win_high": 0.05666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "brick_heavy",
+    "F_high": 0.95,
+    "F_low": 0.35,
+    "win_high": 0.04694444,
+    "win_winning": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.02666667,
+    "win_winning": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "brick_heavy",
+    "F_high": 0.7,
+    "F_low": 0.35,
+    "win_high": 0.05166667,
+    "win_winning": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.95,
+    "F_low": 0.2,
+    "win_high": 0.04694444,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.02666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "F_high": 0.7,
+    "F_low": 0.2,
+    "win_high": 0.05166667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "lethal_res",
+    "winning_deck": "burn_control",
+    "F_high": 0.6,
+    "F_low": 0.2,
+    "win_high": 0.23194444,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "lethal_starter",
+    "winning_deck": "burn_control",
+    "F_high": 0.65,
+    "F_low": 0.2,
+    "win_high": 0.185,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "F_high": 0.65,
+    "F_low": 0.2,
+    "win_high": 0.06861111,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "burn_control",
+    "F_high": 0.75,
+    "F_low": 0.2,
+    "win_high": 0.10888889,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.06,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "slow_control",
+    "winning_deck": "burn_control",
+    "F_high": 0.35,
+    "F_low": 0.2,
+    "win_high": 0.15972222,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "burn_control",
+    "F_high": 0.8,
+    "F_low": 0.2,
+    "win_high": 0.07666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "gy_mill",
+    "F_high": 0.95,
+    "F_low": 0.7,
+    "win_high": 0.04694444,
+    "win_winning": 0.05166667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.04694444,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.04694444,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.04694444,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.04694444,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "search_engine",
+    "F_high": 0.95,
+    "F_low": 0.5,
+    "win_high": 0.04694444,
+    "win_winning": 0.06,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.95,
+    "F_low": 0.35,
+    "win_high": 0.04694444,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "spell_high",
+    "F_high": 0.95,
+    "F_low": 0.8,
+    "win_high": 0.04694444,
+    "win_winning": 0.07666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.02666667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_res",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.05166667,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.05166667,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "neg_guard",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.05166667,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "search_engine",
+    "F_high": 0.7,
+    "F_low": 0.5,
+    "win_high": 0.05166667,
+    "win_winning": 0.06,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "F_high": 0.7,
+    "F_low": 0.35,
+    "win_high": 0.05166667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "lethal_starter",
+    "winning_deck": "lethal_res",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.185,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "lethal_res",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.06861111,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "lethal_res",
+    "F_high": 0.75,
+    "F_low": 0.6,
+    "win_high": 0.10888889,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "F_high": 0.8,
+    "F_low": 0.6,
+    "win_high": 0.07666667,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.75,
+    "F_low": 0.65,
+    "win_high": 0.10888889,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.8,
+    "F_low": 0.65,
+    "win_high": 0.07666667,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "F_high": 0.65,
+    "F_low": 0.35,
+    "win_high": 0.06861111,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "slow_control",
+    "F_high": 0.75,
+    "F_low": 0.35,
+    "win_high": 0.10888889,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.07666667,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.06,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "slow_control",
+    "F_high": 0.8,
+    "F_low": 0.35,
+    "win_high": 0.07666667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   }
+  ],
+  "higher_expansion_lower_full_info_win": [
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.07305556,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.07666667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "winning_deck": "burn_control",
+    "F_high": 0.6,
+    "F_low": 0.2,
+    "win_high": 0.15555556,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.07305556,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "body_mid",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.06527778,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.12166667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "body_mid",
+    "F_high": 0.75,
+    "F_low": 0.6,
+    "win_high": 0.10888889,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "winning_deck": "slow_control",
+    "F_high": 0.6,
+    "F_low": 0.35,
+    "win_high": 0.15555556,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "body_mid",
+    "F_high": 0.8,
+    "F_low": 0.6,
+    "win_high": 0.07666667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "F_high": 0.35,
+    "F_low": 0.2,
+    "win_high": 0.05666667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.05166667,
+    "win_winning": 0.05666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.95,
+    "F_low": 0.2,
+    "win_high": 0.07305556,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.05166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "F_high": 0.7,
+    "F_low": 0.2,
+    "win_high": 0.06527778,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "lethal_res",
+    "winning_deck": "burn_control",
+    "F_high": 0.6,
+    "F_low": 0.2,
+    "win_high": 0.2325,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "F_high": 0.65,
+    "F_low": 0.2,
+    "win_high": 0.12166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "burn_control",
+    "F_high": 0.75,
+    "F_low": 0.2,
+    "win_high": 0.10888889,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "F_high": 0.5,
+    "F_low": 0.2,
+    "win_high": 0.06166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "burn_control",
+    "F_high": 0.8,
+    "F_low": 0.2,
+    "win_high": 0.07666667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "F_high": 0.95,
+    "F_low": 0.6,
+    "win_high": 0.07305556,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.07305556,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "F_high": 0.95,
+    "F_low": 0.65,
+    "win_high": 0.07305556,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.95,
+    "F_low": 0.75,
+    "win_high": 0.07305556,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.95,
+    "F_low": 0.35,
+    "win_high": 0.07305556,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "winning_deck": "spell_high",
+    "F_high": 0.95,
+    "F_low": 0.8,
+    "win_high": 0.07305556,
+    "win_winning": 0.07666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.05166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_res",
+    "F_high": 0.7,
+    "F_low": 0.6,
+    "win_high": 0.06527778,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.06527778,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "neg_guard",
+    "F_high": 0.7,
+    "F_low": 0.65,
+    "win_high": 0.06527778,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "F_high": 0.7,
+    "F_low": 0.35,
+    "win_high": 0.06527778,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "lethal_res",
+    "F_high": 0.65,
+    "F_low": 0.6,
+    "win_high": 0.12166667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "lethal_res",
+    "F_high": 0.75,
+    "F_low": 0.6,
+    "win_high": 0.10888889,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "lethal_res",
+    "winning_deck": "slow_control",
+    "F_high": 0.6,
+    "F_low": 0.35,
+    "win_high": 0.2325,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "F_high": 0.8,
+    "F_low": 0.6,
+    "win_high": 0.07666667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.75,
+    "F_low": 0.65,
+    "win_high": 0.10888889,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "lethal_starter",
+    "F_high": 0.8,
+    "F_low": 0.65,
+    "win_high": 0.07666667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "neg_guard",
+    "F_high": 0.75,
+    "F_low": 0.65,
+    "win_high": 0.10888889,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "F_high": 0.65,
+    "F_low": 0.35,
+    "win_high": 0.12166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "neg_guard",
+    "F_high": 0.8,
+    "F_low": 0.65,
+    "win_high": 0.07666667,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "winning_deck": "slow_control",
+    "F_high": 0.75,
+    "F_low": 0.35,
+    "win_high": 0.10888889,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "F_high": 0.8,
+    "F_low": 0.75,
+    "win_high": 0.07666667,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "F_high": 0.5,
+    "F_low": 0.35,
+    "win_high": 0.06166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "winning_deck": "slow_control",
+    "F_high": 0.8,
+    "F_low": 0.35,
+    "win_high": 0.07666667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   }
+  ],
+  "higher_expansion_lower_adversarial_win_larger_opponent_policy_gap": [
+   {
+    "high_expansion_deck": "altwin_combo",
+    "resilient_deck": "burn_control",
+    "F_high": 0.75,
+    "F_resilient": 0.2,
+    "win_random_high": 0.74649261,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.23555556,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.510937,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "resilient_deck": "burn_control",
+    "F_high": 0.6,
+    "F_resilient": 0.2,
+    "win_random_high": 0.58646348,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.10222222,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.484241,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "body_mid",
+    "resilient_deck": "slow_control",
+    "F_high": 0.6,
+    "F_resilient": 0.35,
+    "win_random_high": 0.58646348,
+    "win_random_resilient": 0.55972495,
+    "win_adv_high": 0.10222222,
+    "win_adv_resilient": 0.15972222,
+    "opponent_policy_gap_high": 0.484241,
+    "opponent_policy_gap_resilient": 0.400003
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "resilient_deck": "body_mid",
+    "F_high": 0.8,
+    "F_resilient": 0.6,
+    "win_random_high": 0.5871113,
+    "win_random_resilient": 0.58646348,
+    "win_adv_high": 0.07666667,
+    "win_adv_resilient": 0.10222222,
+    "opponent_policy_gap_high": 0.510445,
+    "opponent_policy_gap_resilient": 0.484241
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "resilient_deck": "brick_heavy",
+    "F_high": 0.95,
+    "F_resilient": 0.35,
+    "win_random_high": 0.41138374,
+    "win_random_resilient": 0.36487654,
+    "win_adv_high": 0.04694444,
+    "win_adv_resilient": 0.05666667,
+    "opponent_policy_gap_high": 0.364439,
+    "opponent_policy_gap_resilient": 0.30821
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "resilient_deck": "brick_heavy",
+    "F_high": 0.7,
+    "F_resilient": 0.35,
+    "win_random_high": 0.41507459,
+    "win_random_resilient": 0.36487654,
+    "win_adv_high": 0.05166667,
+    "win_adv_resilient": 0.05666667,
+    "opponent_policy_gap_high": 0.363408,
+    "opponent_policy_gap_resilient": 0.30821
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "resilient_deck": "burn_control",
+    "F_high": 0.95,
+    "F_resilient": 0.2,
+    "win_random_high": 0.41138374,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.04694444,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.364439,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "resilient_deck": "burn_control",
+    "F_high": 0.7,
+    "F_resilient": 0.2,
+    "win_random_high": 0.41507459,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.05166667,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.363408,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "lethal_res",
+    "resilient_deck": "burn_control",
+    "F_high": 0.6,
+    "F_resilient": 0.2,
+    "win_random_high": 0.71305298,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.23194444,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.481109,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "lethal_starter",
+    "resilient_deck": "burn_control",
+    "F_high": 0.65,
+    "F_resilient": 0.2,
+    "win_random_high": 0.58695743,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.185,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.401957,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "resilient_deck": "burn_control",
+    "F_high": 0.65,
+    "F_resilient": 0.2,
+    "win_random_high": 0.51603665,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.06861111,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.447426,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "resilient_deck": "burn_control",
+    "F_high": 0.75,
+    "F_resilient": 0.2,
+    "win_random_high": 0.71833333,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.10888889,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.609444,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "slow_control",
+    "resilient_deck": "burn_control",
+    "F_high": 0.35,
+    "F_resilient": 0.2,
+    "win_random_high": 0.55972495,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.15972222,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.400003,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "resilient_deck": "burn_control",
+    "F_high": 0.8,
+    "F_resilient": 0.2,
+    "win_random_high": 0.5871113,
+    "win_random_resilient": 0.55439099,
+    "win_adv_high": 0.07666667,
+    "win_adv_resilient": 0.23861111,
+    "opponent_policy_gap_high": 0.510445,
+    "opponent_policy_gap_resilient": 0.31578
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "resilient_deck": "gy_mill",
+    "F_high": 0.95,
+    "F_resilient": 0.7,
+    "win_random_high": 0.41138374,
+    "win_random_resilient": 0.41507459,
+    "win_adv_high": 0.04694444,
+    "win_adv_resilient": 0.05166667,
+    "opponent_policy_gap_high": 0.364439,
+    "opponent_policy_gap_resilient": 0.363408
+   },
+   {
+    "high_expansion_deck": "draw_engine",
+    "resilient_deck": "search_engine",
+    "F_high": 0.95,
+    "F_resilient": 0.5,
+    "win_random_high": 0.41138374,
+    "win_random_resilient": 0.36621528,
+    "win_adv_high": 0.04694444,
+    "win_adv_resilient": 0.06,
+    "opponent_policy_gap_high": 0.364439,
+    "opponent_policy_gap_resilient": 0.306215
+   },
+   {
+    "high_expansion_deck": "gy_mill",
+    "resilient_deck": "search_engine",
+    "F_high": 0.7,
+    "F_resilient": 0.5,
+    "win_random_high": 0.41507459,
+    "win_random_resilient": 0.36621528,
+    "win_adv_high": 0.05166667,
+    "win_adv_resilient": 0.06,
+    "opponent_policy_gap_high": 0.363408,
+    "opponent_policy_gap_resilient": 0.306215
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "resilient_deck": "lethal_res",
+    "F_high": 0.75,
+    "F_resilient": 0.6,
+    "win_random_high": 0.71833333,
+    "win_random_resilient": 0.71305298,
+    "win_adv_high": 0.10888889,
+    "win_adv_resilient": 0.23194444,
+    "opponent_policy_gap_high": 0.609444,
+    "opponent_policy_gap_resilient": 0.481109
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "resilient_deck": "lethal_res",
+    "F_high": 0.8,
+    "F_resilient": 0.6,
+    "win_random_high": 0.5871113,
+    "win_random_resilient": 0.71305298,
+    "win_adv_high": 0.07666667,
+    "win_adv_resilient": 0.23194444,
+    "opponent_policy_gap_high": 0.510445,
+    "opponent_policy_gap_resilient": 0.481109
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "resilient_deck": "lethal_starter",
+    "F_high": 0.75,
+    "F_resilient": 0.65,
+    "win_random_high": 0.71833333,
+    "win_random_resilient": 0.58695743,
+    "win_adv_high": 0.10888889,
+    "win_adv_resilient": 0.185,
+    "opponent_policy_gap_high": 0.609444,
+    "opponent_policy_gap_resilient": 0.401957
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "resilient_deck": "lethal_starter",
+    "F_high": 0.8,
+    "F_resilient": 0.65,
+    "win_random_high": 0.5871113,
+    "win_random_resilient": 0.58695743,
+    "win_adv_high": 0.07666667,
+    "win_adv_resilient": 0.185,
+    "opponent_policy_gap_high": 0.510445,
+    "opponent_policy_gap_resilient": 0.401957
+   },
+   {
+    "high_expansion_deck": "neg_guard",
+    "resilient_deck": "slow_control",
+    "F_high": 0.65,
+    "F_resilient": 0.35,
+    "win_random_high": 0.51603665,
+    "win_random_resilient": 0.55972495,
+    "win_adv_high": 0.06861111,
+    "win_adv_resilient": 0.15972222,
+    "opponent_policy_gap_high": 0.447426,
+    "opponent_policy_gap_resilient": 0.400003
+   },
+   {
+    "high_expansion_deck": "resilient_bodies",
+    "resilient_deck": "slow_control",
+    "F_high": 0.75,
+    "F_resilient": 0.35,
+    "win_random_high": 0.71833333,
+    "win_random_resilient": 0.55972495,
+    "win_adv_high": 0.10888889,
+    "win_adv_resilient": 0.15972222,
+    "opponent_policy_gap_high": 0.609444,
+    "opponent_policy_gap_resilient": 0.400003
+   },
+   {
+    "high_expansion_deck": "spell_high",
+    "resilient_deck": "slow_control",
+    "F_high": 0.8,
+    "F_resilient": 0.35,
+    "win_random_high": 0.5871113,
+    "win_random_resilient": 0.55972495,
+    "win_adv_high": 0.07666667,
+    "win_adv_resilient": 0.15972222,
+    "opponent_policy_gap_high": 0.510445,
+    "opponent_policy_gap_resilient": 0.400003
+   }
+  ],
+  "higher_ca_lower_random_win_same_config": [
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.47344762,
+    "ca_winning": -0.51971475,
+    "win_high": 0.36487654,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.51971475,
+    "win_high": 0.41138374,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.51971475,
+    "win_high": 0.21645062,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.49166777,
+    "ca_winning": -0.51971475,
+    "win_high": 0.58695743,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.44879689,
+    "ca_winning": -0.51971475,
+    "win_high": 0.51603665,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.45111837,
+    "ca_winning": -0.51971475,
+    "win_high": 0.71833333,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.51971475,
+    "win_high": 0.36621528,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.45189728,
+    "ca_winning": -0.51971475,
+    "win_high": 0.5871113,
+    "win_winning": 0.74649261,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "body_mid",
+    "ca_high": -0.47344762,
+    "ca_winning": -0.64464707,
+    "win_high": 0.36487654,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.64464707,
+    "win_high": 0.41138374,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "body_mid",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.64464707,
+    "win_high": 0.21645062,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.64464707,
+    "ca_winning": -0.88712317,
+    "win_high": 0.58646348,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "ca_high": -0.44879689,
+    "ca_winning": -0.64464707,
+    "win_high": 0.51603665,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.64464707,
+    "win_high": 0.36621528,
+    "win_winning": 0.58646348,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "ca_high": -0.47344762,
+    "ca_winning": -1.15341701,
+    "win_high": 0.36487654,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.47344762,
+    "win_high": 0.21645062,
+    "win_winning": 0.36487654,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "gy_mill",
+    "ca_high": -0.47344762,
+    "ca_winning": -0.73618966,
+    "win_high": 0.36487654,
+    "win_winning": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.47344762,
+    "ca_winning": -0.88712317,
+    "win_high": 0.36487654,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.47344762,
+    "ca_winning": -0.49166777,
+    "win_high": 0.36487654,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "slow_control",
+    "ca_high": -0.47344762,
+    "ca_winning": -1.0125546,
+    "win_high": 0.36487654,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.05871615,
+    "ca_winning": -1.15341701,
+    "win_high": 0.41138374,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "ca_high": 0.52330447,
+    "ca_winning": -1.15341701,
+    "win_high": 0.21645062,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "ca_high": -0.73618966,
+    "ca_winning": -1.15341701,
+    "win_high": 0.41507459,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "ca_high": -0.44879689,
+    "ca_winning": -1.15341701,
+    "win_high": 0.51603665,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.22617441,
+    "ca_winning": -1.15341701,
+    "win_high": 0.36621528,
+    "win_winning": 0.55439099,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "draw_engine",
+    "ca_high": 0.52330447,
+    "ca_winning": 0.05871615,
+    "win_high": 0.21645062,
+    "win_winning": 0.41138374,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.73618966,
+    "win_high": 0.41138374,
+    "win_winning": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.88712317,
+    "win_high": 0.41138374,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.49166777,
+    "win_high": 0.41138374,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.44879689,
+    "win_high": 0.41138374,
+    "win_winning": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.05871615,
+    "ca_winning": -0.45111837,
+    "win_high": 0.41138374,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "draw_engine",
+    "ca_high": 0.22617441,
+    "ca_winning": 0.05871615,
+    "win_high": 0.36621528,
+    "win_winning": 0.41138374,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.05871615,
+    "ca_winning": -1.0125546,
+    "win_high": 0.41138374,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.73618966,
+    "win_high": 0.21645062,
+    "win_winning": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.88712317,
+    "win_high": 0.21645062,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.49166777,
+    "win_high": 0.21645062,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.44879689,
+    "win_high": 0.21645062,
+    "win_winning": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.52330447,
+    "ca_winning": -0.45111837,
+    "win_high": 0.21645062,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "search_engine",
+    "ca_high": 0.52330447,
+    "ca_winning": 0.22617441,
+    "win_high": 0.21645062,
+    "win_winning": 0.36621528,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "ca_high": 0.52330447,
+    "ca_winning": -1.0125546,
+    "win_high": 0.21645062,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "spell_high",
+    "ca_high": 0.52330447,
+    "ca_winning": 0.45189728,
+    "win_high": 0.21645062,
+    "win_winning": 0.5871113,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.73618966,
+    "ca_winning": -0.88712317,
+    "win_high": 0.41507459,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.73618966,
+    "win_high": 0.36621528,
+    "win_winning": 0.41507459,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "ca_high": -0.73618966,
+    "ca_winning": -1.0125546,
+    "win_high": 0.41507459,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.49166777,
+    "ca_winning": -0.88712317,
+    "win_high": 0.58695743,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.44879689,
+    "ca_winning": -0.88712317,
+    "win_high": 0.51603665,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.88712317,
+    "win_high": 0.36621528,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.45189728,
+    "ca_winning": -0.88712317,
+    "win_high": 0.5871113,
+    "win_winning": 0.71305298,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.44879689,
+    "ca_winning": -0.49166777,
+    "win_high": 0.51603665,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.49166777,
+    "win_high": 0.36621528,
+    "win_winning": 0.58695743,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "resilient_bodies",
+    "ca_high": -0.44879689,
+    "ca_winning": -0.45111837,
+    "win_high": 0.51603665,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.44879689,
+    "win_high": 0.36621528,
+    "win_winning": 0.51603665,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "ca_high": -0.44879689,
+    "ca_winning": -1.0125546,
+    "win_high": 0.51603665,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.22617441,
+    "ca_winning": -0.45111837,
+    "win_high": 0.36621528,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.45189728,
+    "ca_winning": -0.45111837,
+    "win_high": 0.5871113,
+    "win_winning": 0.71833333,
+    "target": "win_self_greedy_vs_opp_random"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.22617441,
+    "ca_winning": -1.0125546,
+    "win_high": 0.36621528,
+    "win_winning": 0.55972495,
+    "target": "win_self_greedy_vs_opp_random"
+   }
+  ],
+  "higher_ca_lower_adversarial_win_same_config": [
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.51041667,
+    "win_high": 0.05666667,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "altwin_combo",
+    "winning_deck": "burn_control",
+    "ca_high": -0.51041667,
+    "ca_winning": -0.82902778,
+    "win_high": 0.23555556,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.51041667,
+    "win_high": 0.04694444,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "altwin_combo",
+    "ca_high": 1.11,
+    "ca_winning": -0.51041667,
+    "win_high": 0.02666667,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.39319444,
+    "ca_winning": -0.51041667,
+    "win_high": 0.185,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.29833333,
+    "ca_winning": -0.51041667,
+    "win_high": 0.10888889,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.6,
+    "ca_winning": -0.51041667,
+    "win_high": 0.06,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.51041667,
+    "win_high": 0.07666667,
+    "win_winning": 0.23555556,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "body_mid",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.68666667,
+    "win_high": 0.05666667,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "burn_control",
+    "ca_high": -0.68666667,
+    "ca_winning": -0.82902778,
+    "win_high": 0.10222222,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.68666667,
+    "win_high": 0.04694444,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "body_mid",
+    "ca_high": 1.11,
+    "ca_winning": -0.68666667,
+    "win_high": 0.02666667,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "ca_high": -0.68131944,
+    "ca_winning": -0.68666667,
+    "win_high": 0.06861111,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.6,
+    "ca_winning": -0.68666667,
+    "win_high": 0.06,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "slow_control",
+    "ca_high": -0.68666667,
+    "ca_winning": -1.23819444,
+    "win_high": 0.10222222,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "body_mid",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.68666667,
+    "win_high": 0.07666667,
+    "win_winning": 0.10222222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.82902778,
+    "win_high": 0.05666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "brick_heavy",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.29611111,
+    "win_high": 0.04694444,
+    "win_winning": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "ca_high": 1.11,
+    "ca_winning": -0.29611111,
+    "win_high": 0.02666667,
+    "win_winning": 0.05666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.60861111,
+    "win_high": 0.05666667,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.39319444,
+    "win_high": 0.05666667,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "neg_guard",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.68131944,
+    "win_high": 0.05666667,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "resilient_bodies",
+    "ca_high": -0.29611111,
+    "ca_winning": -0.29833333,
+    "win_high": 0.05666667,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "slow_control",
+    "ca_high": -0.29611111,
+    "ca_winning": -1.23819444,
+    "win_high": 0.05666667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.82902778,
+    "win_high": 0.04694444,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "ca_high": 1.11,
+    "ca_winning": -0.82902778,
+    "win_high": 0.02666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "ca_high": -0.80930556,
+    "ca_winning": -0.82902778,
+    "win_high": 0.05166667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "lethal_res",
+    "winning_deck": "burn_control",
+    "ca_high": -0.60861111,
+    "ca_winning": -0.82902778,
+    "win_high": 0.23194444,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "burn_control",
+    "ca_high": -0.39319444,
+    "ca_winning": -0.82902778,
+    "win_high": 0.185,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "ca_high": -0.68131944,
+    "ca_winning": -0.82902778,
+    "win_high": 0.06861111,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "burn_control",
+    "ca_high": -0.29833333,
+    "ca_winning": -0.82902778,
+    "win_high": 0.10888889,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.6,
+    "ca_winning": -0.82902778,
+    "win_high": 0.06,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "burn_control",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.82902778,
+    "win_high": 0.07666667,
+    "win_winning": 0.23861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "draw_engine",
+    "ca_high": 1.11,
+    "ca_winning": 0.45263889,
+    "win_high": 0.02666667,
+    "win_winning": 0.04694444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.80930556,
+    "win_high": 0.04694444,
+    "win_winning": 0.05166667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.60861111,
+    "win_high": 0.04694444,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.39319444,
+    "win_high": 0.04694444,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.68131944,
+    "win_high": 0.04694444,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.45263889,
+    "ca_winning": -0.29833333,
+    "win_high": 0.04694444,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.45263889,
+    "ca_winning": -1.23819444,
+    "win_high": 0.04694444,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "gy_mill",
+    "ca_high": 1.11,
+    "ca_winning": -0.80930556,
+    "win_high": 0.02666667,
+    "win_winning": 0.05166667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_res",
+    "ca_high": 1.11,
+    "ca_winning": -0.60861111,
+    "win_high": 0.02666667,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_starter",
+    "ca_high": 1.11,
+    "ca_winning": -0.39319444,
+    "win_high": 0.02666667,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "neg_guard",
+    "ca_high": 1.11,
+    "ca_winning": -0.68131944,
+    "win_high": 0.02666667,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 1.11,
+    "ca_winning": -0.29833333,
+    "win_high": 0.02666667,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "search_engine",
+    "ca_high": 1.11,
+    "ca_winning": 0.6,
+    "win_high": 0.02666667,
+    "win_winning": 0.06,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "ca_high": 1.11,
+    "ca_winning": -1.23819444,
+    "win_high": 0.02666667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "spell_high",
+    "ca_high": 1.11,
+    "ca_winning": 0.83083333,
+    "win_high": 0.02666667,
+    "win_winning": 0.07666667,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "ca_high": -0.80930556,
+    "ca_winning": -1.23819444,
+    "win_high": 0.05166667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.39319444,
+    "ca_winning": -0.60861111,
+    "win_high": 0.185,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.29833333,
+    "ca_winning": -0.60861111,
+    "win_high": 0.10888889,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.6,
+    "ca_winning": -0.60861111,
+    "win_high": 0.06,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.60861111,
+    "win_high": 0.07666667,
+    "win_winning": 0.23194444,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.29833333,
+    "ca_winning": -0.39319444,
+    "win_high": 0.10888889,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.6,
+    "ca_winning": -0.39319444,
+    "win_high": 0.06,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.39319444,
+    "win_high": 0.07666667,
+    "win_winning": 0.185,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.6,
+    "ca_winning": -0.68131944,
+    "win_high": 0.06,
+    "win_winning": 0.06861111,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "ca_high": -0.68131944,
+    "ca_winning": -1.23819444,
+    "win_high": 0.06861111,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.6,
+    "ca_winning": -0.29833333,
+    "win_high": 0.06,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "slow_control",
+    "ca_high": -0.29833333,
+    "ca_winning": -1.23819444,
+    "win_high": 0.10888889,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.83083333,
+    "ca_winning": -0.29833333,
+    "win_high": 0.07666667,
+    "win_winning": 0.10888889,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.6,
+    "ca_winning": -1.23819444,
+    "win_high": 0.06,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "slow_control",
+    "ca_high": 0.83083333,
+    "ca_winning": -1.23819444,
+    "win_high": 0.07666667,
+    "win_winning": 0.15972222,
+    "target": "win_self_greedy_vs_opp_own_win_maximizer"
+   }
+  ],
+  "higher_ca_lower_full_info_win_same_config": [
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.25611111,
+    "ca_winning": -0.32840278,
+    "win_high": 0.15555556,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.215,
+    "ca_winning": -0.32840278,
+    "win_high": 0.05666667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.32840278,
+    "win_high": 0.07305556,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.32840278,
+    "win_high": 0.05166667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "lethal_starter",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.27347222,
+    "ca_winning": -0.32840278,
+    "win_high": 0.27111111,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "altwin_combo",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.32840278,
+    "win_high": 0.12166667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.32840278,
+    "win_high": 0.06166667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "altwin_combo",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.32840278,
+    "win_high": 0.07666667,
+    "win_winning": 0.29680556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "body_mid",
+    "ca_high": -0.215,
+    "ca_winning": -0.25611111,
+    "win_high": 0.05666667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "burn_control",
+    "ca_high": -0.25611111,
+    "ca_winning": -0.74652778,
+    "win_high": 0.15555556,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.25611111,
+    "win_high": 0.07305556,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "body_mid",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.25611111,
+    "win_high": 0.05166667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.25611111,
+    "ca_winning": -0.61194444,
+    "win_high": 0.15555556,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.25611111,
+    "ca_winning": -0.27347222,
+    "win_high": 0.15555556,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "body_mid",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.25611111,
+    "win_high": 0.12166667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "body_mid",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.25611111,
+    "win_high": 0.06166667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "body_mid",
+    "winning_deck": "slow_control",
+    "ca_high": -0.25611111,
+    "ca_winning": -0.77388889,
+    "win_high": 0.15555556,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "body_mid",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.25611111,
+    "win_high": 0.07666667,
+    "win_winning": 0.15555556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "burn_control",
+    "ca_high": -0.215,
+    "ca_winning": -0.74652778,
+    "win_high": 0.05666667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "brick_heavy",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.215,
+    "win_high": 0.05166667,
+    "win_winning": 0.05666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "gy_mill",
+    "ca_high": -0.215,
+    "ca_winning": -0.74638889,
+    "win_high": 0.05666667,
+    "win_winning": 0.06527778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.215,
+    "ca_winning": -0.61194444,
+    "win_high": 0.05666667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.215,
+    "ca_winning": -0.27347222,
+    "win_high": 0.05666667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "resilient_bodies",
+    "ca_high": -0.215,
+    "ca_winning": -0.34166667,
+    "win_high": 0.05666667,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "brick_heavy",
+    "winning_deck": "slow_control",
+    "ca_high": -0.215,
+    "ca_winning": -0.77388889,
+    "win_high": 0.05666667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.74652778,
+    "win_high": 0.07305556,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "burn_control",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.74652778,
+    "win_high": 0.05166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "burn_control",
+    "ca_high": -0.74638889,
+    "ca_winning": -0.74652778,
+    "win_high": 0.06527778,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "lethal_res",
+    "winning_deck": "burn_control",
+    "ca_high": -0.61194444,
+    "ca_winning": -0.74652778,
+    "win_high": 0.2325,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "burn_control",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.74652778,
+    "win_high": 0.12166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "burn_control",
+    "ca_high": -0.34166667,
+    "ca_winning": -0.74652778,
+    "win_high": 0.10888889,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "burn_control",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.74652778,
+    "win_high": 0.06166667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "burn_control",
+    "winning_deck": "slow_control",
+    "ca_high": -0.74652778,
+    "ca_winning": -0.77388889,
+    "win_high": 0.24611111,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "burn_control",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.74652778,
+    "win_high": 0.07666667,
+    "win_winning": 0.24611111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "draw_engine",
+    "ca_high": 0.87708333,
+    "ca_winning": 0.54263889,
+    "win_high": 0.05166667,
+    "win_winning": 0.07305556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.61194444,
+    "win_high": 0.07305556,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.27347222,
+    "win_high": 0.07305556,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.21041667,
+    "win_high": 0.07305556,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.34166667,
+    "win_high": 0.07305556,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "draw_engine",
+    "ca_high": 0.61458333,
+    "ca_winning": 0.54263889,
+    "win_high": 0.06166667,
+    "win_winning": 0.07305556,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "draw_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.54263889,
+    "ca_winning": -0.77388889,
+    "win_high": 0.07305556,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.74638889,
+    "win_high": 0.05166667,
+    "win_winning": 0.06527778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.61194444,
+    "win_high": 0.05166667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.27347222,
+    "win_high": 0.05166667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.21041667,
+    "win_high": 0.05166667,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.34166667,
+    "win_high": 0.05166667,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "search_engine",
+    "ca_high": 0.87708333,
+    "ca_winning": 0.61458333,
+    "win_high": 0.05166667,
+    "win_winning": 0.06166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "slow_control",
+    "ca_high": 0.87708333,
+    "ca_winning": -0.77388889,
+    "win_high": 0.05166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "fragile_spells",
+    "winning_deck": "spell_high",
+    "ca_high": 0.87708333,
+    "ca_winning": 0.82083333,
+    "win_high": 0.05166667,
+    "win_winning": 0.07666667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "gy_mill",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.74638889,
+    "win_high": 0.06166667,
+    "win_winning": 0.06527778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "gy_mill",
+    "winning_deck": "slow_control",
+    "ca_high": -0.74638889,
+    "ca_winning": -0.77388889,
+    "win_high": 0.06527778,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.61194444,
+    "win_high": 0.12166667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "lethal_res",
+    "ca_high": -0.34166667,
+    "ca_winning": -0.61194444,
+    "win_high": 0.10888889,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.61194444,
+    "win_high": 0.06166667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "lethal_res",
+    "winning_deck": "slow_control",
+    "ca_high": -0.61194444,
+    "ca_winning": -0.77388889,
+    "win_high": 0.2325,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "lethal_res",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.61194444,
+    "win_high": 0.07666667,
+    "win_winning": 0.2325,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "lethal_starter",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.27347222,
+    "win_high": 0.12166667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.27347222,
+    "win_high": 0.06166667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "lethal_starter",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.27347222,
+    "win_high": 0.07666667,
+    "win_winning": 0.27111111,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.21041667,
+    "win_high": 0.06166667,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "neg_guard",
+    "winning_deck": "slow_control",
+    "ca_high": -0.21041667,
+    "ca_winning": -0.77388889,
+    "win_high": 0.12166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "neg_guard",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.21041667,
+    "win_high": 0.07666667,
+    "win_winning": 0.12166667,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.34166667,
+    "win_high": 0.06166667,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "resilient_bodies",
+    "winning_deck": "slow_control",
+    "ca_high": -0.34166667,
+    "ca_winning": -0.77388889,
+    "win_high": 0.10888889,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "resilient_bodies",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.34166667,
+    "win_high": 0.07666667,
+    "win_winning": 0.10888889,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "search_engine",
+    "winning_deck": "slow_control",
+    "ca_high": 0.61458333,
+    "ca_winning": -0.77388889,
+    "win_high": 0.06166667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   },
+   {
+    "high_ca_deck": "spell_high",
+    "winning_deck": "slow_control",
+    "ca_high": 0.82083333,
+    "ca_winning": -0.77388889,
+    "win_high": 0.07666667,
+    "win_winning": 0.24777778,
+    "target": "win_both_own_win_maximizers_full_info"
+   }
+  ]
+ },
+ "corrected_ranking": {
+  "win_self_greedy_vs_opp_random": {
+   "config_in_suite": "true_win_vs_random",
+   "metrics": {
+    "F_hand3": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 30,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.348837,
+     "spearman": 0.417686
+    },
+    "K_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 48,
+     "pairs_opposite": 30,
+     "metric_tie_pairs": 43,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 43,
+     "misjudgment_rate": 0.625,
+     "spearman": -0.214834
+    },
+    "equiv_hand_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 56,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.651163,
+     "spearman": -0.417686
+    },
+    "R_H4_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 88,
+     "pairs_opposite": 50,
+     "metric_tie_pairs": 3,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 3,
+     "misjudgment_rate": 0.568182,
+     "spearman": -0.198458
+    },
+    "visible_ca_matched_config": {
+     "total_pairs": 91,
+     "pairs_compared": 91,
+     "pairs_opposite": 56,
+     "metric_tie_pairs": 0,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 0,
+     "misjudgment_rate": 0.615385,
+     "spearman": -0.349451
+    },
+    "legal_actions": {
+     "total_pairs": 91,
+     "pairs_compared": 84,
+     "pairs_opposite": 39,
+     "metric_tie_pairs": 7,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 7,
+     "misjudgment_rate": 0.464286,
+     "spearman": 0.057717
+    }
+   }
+  },
+  "win_self_greedy_vs_opp_own_win_maximizer": {
+   "config_in_suite": "true_win_vs_adversarial",
+   "metrics": {
+    "F_hand3": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 48,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.55814,
+     "spearman": -0.154698
+    },
+    "K_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 48,
+     "pairs_opposite": 36,
+     "metric_tie_pairs": 43,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 43,
+     "misjudgment_rate": 0.75,
+     "spearman": -0.429669
+    },
+    "equiv_hand_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 38,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.44186,
+     "spearman": 0.154698
+    },
+    "R_H4_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 88,
+     "pairs_opposite": 62,
+     "metric_tie_pairs": 3,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 3,
+     "misjudgment_rate": 0.704545,
+     "spearman": -0.504964
+    },
+    "visible_ca_matched_config": {
+     "total_pairs": 91,
+     "pairs_compared": 91,
+     "pairs_opposite": 63,
+     "metric_tie_pairs": 0,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 0,
+     "misjudgment_rate": 0.692308,
+     "spearman": -0.525275
+    },
+    "legal_actions": {
+     "total_pairs": 91,
+     "pairs_compared": 84,
+     "pairs_opposite": 36,
+     "metric_tie_pairs": 7,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 7,
+     "misjudgment_rate": 0.428571,
+     "spearman": 0.137632
+    }
+   }
+  },
+  "win_both_own_win_maximizers_full_info": {
+   "config_in_suite": "true_win_public_minimax",
+   "metrics": {
+    "F_hand3": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 43,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.5,
+     "spearman": 0.03536
+    },
+    "K_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 48,
+     "pairs_opposite": 30,
+     "metric_tie_pairs": 43,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 43,
+     "misjudgment_rate": 0.625,
+     "spearman": -0.214834
+    },
+    "equiv_hand_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 86,
+     "pairs_opposite": 43,
+     "metric_tie_pairs": 5,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 5,
+     "misjudgment_rate": 0.5,
+     "spearman": -0.03536
+    },
+    "R_H4_lower_better": {
+     "total_pairs": 91,
+     "pairs_compared": 88,
+     "pairs_opposite": 59,
+     "metric_tie_pairs": 3,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 3,
+     "misjudgment_rate": 0.670455,
+     "spearman": -0.392505
+    },
+    "visible_ca_matched_config": {
+     "total_pairs": 91,
+     "pairs_compared": 91,
+     "pairs_opposite": 67,
+     "metric_tie_pairs": 0,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 0,
+     "misjudgment_rate": 0.736264,
+     "spearman": -0.608791
+    },
+    "legal_actions": {
+     "total_pairs": 91,
+     "pairs_compared": 84,
+     "pairs_opposite": 28,
+     "metric_tie_pairs": 7,
+     "target_tie_pairs": 0,
+     "both_tie_pairs": 0,
+     "ties_excluded_pairs": 7,
+     "misjudgment_rate": 0.333333,
+     "spearman": 0.346299
+    }
+   }
+  }
+ }
+}

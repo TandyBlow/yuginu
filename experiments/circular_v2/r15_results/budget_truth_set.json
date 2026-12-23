@@ -1,0 +1,561 @@
+{
+ "schema": "r15_budget_truth_v1",
+ "pool": [
+  "starter",
+  "starter2",
+  "big",
+  "res",
+  "res2",
+  "burn2",
+  "draw2",
+  "blank"
+ ],
+ "deck_size": 5,
+ "cap": 2,
+ "opponent": {
+  "res": 1,
+  "burn2": 1,
+  "neg": 1,
+  "blank": 2
+ },
+ "hand_size": 2,
+ "horizon": 2,
+ "lp": 2000,
+ "profile": "self=max W, opp=min W (perfect-info minimax, no future peek)",
+ "legal_decks_enumerated": 504,
+ "swap_pairs_total": 5908,
+ "positive_pairs": 1538,
+ "negative_pairs": 2460,
+ "zero_delta_pairs": 1910,
+ "selected_counts": {
+  "positive": 8,
+  "negative": 8,
+  "equivalent": 4
+ },
+ "comparisons": [
+  {
+   "id": 0,
+   "deck0": {
+    "big": 1,
+    "res": 1,
+    "res2": 1,
+    "starter2": 2
+   },
+   "deck1": {
+    "res": 1,
+    "res2": 1,
+    "starter": 1,
+    "starter2": 2
+   },
+   "remove_card": "big",
+   "add_card": "starter",
+   "exact_W0": 0.44,
+   "exact_W1": 0.0,
+   "exact_delta": -0.44,
+   "truth_sign": -1,
+   "full_nodes0": 404,
+   "full_nodes1": 342,
+   "full_solve_ok": true,
+   "full_time0": 0.02916,
+   "full_time1": 0.02239
+  },
+  {
+   "id": 1,
+   "deck0": {
+    "burn2": 1,
+    "draw2": 1,
+    "res2": 1,
+    "starter": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "draw2": 1,
+    "res2": 1,
+    "starter": 2,
+    "starter2": 1
+   },
+   "remove_card": "burn2",
+   "add_card": "starter",
+   "exact_W0": 0.36,
+   "exact_W1": 0.0,
+   "exact_delta": -0.36,
+   "truth_sign": -1,
+   "full_nodes0": 644,
+   "full_nodes1": 399,
+   "full_solve_ok": true,
+   "full_time0": 0.05,
+   "full_time1": 0.03071
+  },
+  {
+   "id": 2,
+   "deck0": {
+    "big": 1,
+    "burn2": 1,
+    "draw2": 2,
+    "res": 1
+   },
+   "deck1": {
+    "burn2": 1,
+    "draw2": 2,
+    "res": 1,
+    "starter2": 1
+   },
+   "remove_card": "big",
+   "add_card": "starter2",
+   "exact_W0": 0.68,
+   "exact_W1": 0.44,
+   "exact_delta": -0.24,
+   "truth_sign": -1,
+   "full_nodes0": 461,
+   "full_nodes1": 589,
+   "full_solve_ok": true,
+   "full_time0": 0.03751,
+   "full_time1": 0.04853
+  },
+  {
+   "id": 3,
+   "deck0": {
+    "big": 1,
+    "draw2": 1,
+    "res2": 2,
+    "starter2": 1
+   },
+   "deck1": {
+    "blank": 1,
+    "draw2": 1,
+    "res2": 2,
+    "starter2": 1
+   },
+   "remove_card": "blank",
+   "add_card": "big",
+   "exact_W0": 0.22,
+   "exact_W1": 0.0,
+   "exact_delta": -0.22,
+   "truth_sign": -1,
+   "full_nodes0": 608,
+   "full_nodes1": 465,
+   "full_solve_ok": true,
+   "full_time0": 0.04608,
+   "full_time1": 0.03023
+  },
+  {
+   "id": 4,
+   "deck0": {
+    "burn2": 2,
+    "draw2": 1,
+    "res": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "burn2": 2,
+    "res": 2,
+    "starter2": 1
+   },
+   "remove_card": "draw2",
+   "add_card": "res",
+   "exact_W0": 0.6333333333,
+   "exact_W1": 0.46,
+   "exact_delta": -0.1733333333,
+   "truth_sign": -1,
+   "full_nodes0": 387,
+   "full_nodes1": 213,
+   "full_solve_ok": true,
+   "full_time0": 0.02872,
+   "full_time1": 0.01825
+  },
+  {
+   "id": 5,
+   "deck0": {
+    "blank": 1,
+    "burn2": 1,
+    "draw2": 1,
+    "res": 2
+   },
+   "deck1": {
+    "blank": 1,
+    "burn2": 1,
+    "res": 2,
+    "res2": 1
+   },
+   "remove_card": "draw2",
+   "add_card": "res2",
+   "exact_W0": 0.36,
+   "exact_W1": 0.24,
+   "exact_delta": -0.12,
+   "truth_sign": -1,
+   "full_nodes0": 546,
+   "full_nodes1": 411,
+   "full_solve_ok": true,
+   "full_time0": 0.04176,
+   "full_time1": 0.02634
+  },
+  {
+   "id": 6,
+   "deck0": {
+    "big": 1,
+    "draw2": 1,
+    "starter": 2,
+    "starter2": 1
+   },
+   "deck1": {
+    "big": 1,
+    "draw2": 2,
+    "starter": 1,
+    "starter2": 1
+   },
+   "remove_card": "draw2",
+   "add_card": "starter",
+   "exact_W0": 0.52,
+   "exact_W1": 0.4266666667,
+   "exact_delta": -0.0933333333,
+   "truth_sign": -1,
+   "full_nodes0": 283,
+   "full_nodes1": 341,
+   "full_solve_ok": true,
+   "full_time0": 0.02267,
+   "full_time1": 0.03179
+  },
+  {
+   "id": 7,
+   "deck0": {
+    "big": 1,
+    "blank": 1,
+    "draw2": 1,
+    "res2": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "big": 1,
+    "blank": 2,
+    "res2": 1,
+    "starter2": 1
+   },
+   "remove_card": "blank",
+   "add_card": "draw2",
+   "exact_W0": 0.22,
+   "exact_W1": 0.18,
+   "exact_delta": -0.04,
+   "truth_sign": -1,
+   "full_nodes0": 712,
+   "full_nodes1": 290,
+   "full_solve_ok": true,
+   "full_time0": 0.05271,
+   "full_time1": 0.02116
+  },
+  {
+   "id": 8,
+   "deck0": {
+    "big": 1,
+    "draw2": 1,
+    "res": 1,
+    "starter": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "big": 1,
+    "draw2": 1,
+    "res": 1,
+    "starter2": 2
+   },
+   "remove_card": "starter2",
+   "add_card": "starter",
+   "exact_W0": 0.5933333333,
+   "exact_W1": 0.5933333333,
+   "exact_delta": 0.0,
+   "truth_sign": 0,
+   "full_nodes0": 746,
+   "full_nodes1": 486,
+   "full_solve_ok": true,
+   "full_time0": 0.06758,
+   "full_time1": 0.04501
+  },
+  {
+   "id": 9,
+   "deck0": {
+    "big": 1,
+    "res": 2,
+    "starter": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "big": 1,
+    "res": 2,
+    "starter": 2
+   },
+   "remove_card": "starter2",
+   "add_card": "starter",
+   "exact_W0": 0.54,
+   "exact_W1": 0.54,
+   "exact_delta": 0.0,
+   "truth_sign": 0,
+   "full_nodes0": 332,
+   "full_nodes1": 215,
+   "full_solve_ok": true,
+   "full_time0": 0.02406,
+   "full_time1": 0.02002
+  },
+  {
+   "id": 10,
+   "deck0": {
+    "big": 2,
+    "burn2": 1,
+    "draw2": 1,
+    "starter": 1
+   },
+   "deck1": {
+    "big": 2,
+    "burn2": 1,
+    "draw2": 1,
+    "starter2": 1
+   },
+   "remove_card": "starter2",
+   "add_card": "starter",
+   "exact_W0": 0.5933333333,
+   "exact_W1": 0.5933333333,
+   "exact_delta": 0.0,
+   "truth_sign": 0,
+   "full_nodes0": 261,
+   "full_nodes1": 261,
+   "full_solve_ok": true,
+   "full_time0": 0.0285,
+   "full_time1": 0.02341
+  },
+  {
+   "id": 11,
+   "deck0": {
+    "blank": 2,
+    "res": 1,
+    "res2": 1,
+    "starter": 1
+   },
+   "deck1": {
+    "blank": 2,
+    "res": 1,
+    "res2": 1,
+    "starter2": 1
+   },
+   "remove_card": "starter2",
+   "add_card": "starter",
+   "exact_W0": 0.0,
+   "exact_W1": 0.0,
+   "exact_delta": 0.0,
+   "truth_sign": 0,
+   "full_nodes0": 342,
+   "full_nodes1": 342,
+   "full_solve_ok": true,
+   "full_time0": 0.02236,
+   "full_time1": 0.02529
+  },
+  {
+   "id": 12,
+   "deck0": {
+    "big": 1,
+    "draw2": 1,
+    "res": 2,
+    "starter": 1
+   },
+   "deck1": {
+    "big": 2,
+    "draw2": 1,
+    "res": 1,
+    "starter": 1
+   },
+   "remove_card": "res",
+   "add_card": "big",
+   "exact_W0": 0.5866666667,
+   "exact_W1": 0.6066666667,
+   "exact_delta": 0.02,
+   "truth_sign": 1,
+   "full_nodes0": 535,
+   "full_nodes1": 477,
+   "full_solve_ok": true,
+   "full_time0": 0.04342,
+   "full_time1": 0.03712
+  },
+  {
+   "id": 13,
+   "deck0": {
+    "big": 1,
+    "burn2": 1,
+    "res2": 1,
+    "starter": 2
+   },
+   "deck1": {
+    "big": 1,
+    "burn2": 2,
+    "res2": 1,
+    "starter": 1
+   },
+   "remove_card": "burn2",
+   "add_card": "starter",
+   "exact_W0": 0.54,
+   "exact_W1": 0.6,
+   "exact_delta": 0.06,
+   "truth_sign": 1,
+   "full_nodes0": 302,
+   "full_nodes1": 292,
+   "full_solve_ok": true,
+   "full_time0": 0.02038,
+   "full_time1": 0.02528
+  },
+  {
+   "id": 14,
+   "deck0": {
+    "big": 1,
+    "blank": 2,
+    "burn2": 1,
+    "res": 1
+   },
+   "deck1": {
+    "big": 2,
+    "blank": 1,
+    "burn2": 1,
+    "res": 1
+   },
+   "remove_card": "blank",
+   "add_card": "big",
+   "exact_W0": 0.34,
+   "exact_W1": 0.44,
+   "exact_delta": 0.1,
+   "truth_sign": 1,
+   "full_nodes0": 228,
+   "full_nodes1": 228,
+   "full_solve_ok": true,
+   "full_time0": 0.01738,
+   "full_time1": 0.02065
+  },
+  {
+   "id": 15,
+   "deck0": {
+    "big": 2,
+    "blank": 1,
+    "draw2": 1,
+    "starter": 1
+   },
+   "deck1": {
+    "big": 2,
+    "blank": 1,
+    "res": 1,
+    "starter": 1
+   },
+   "remove_card": "draw2",
+   "add_card": "res",
+   "exact_W0": 0.32,
+   "exact_W1": 0.44,
+   "exact_delta": 0.12,
+   "truth_sign": 1,
+   "full_nodes0": 263,
+   "full_nodes1": 268,
+   "full_solve_ok": true,
+   "full_time0": 0.02198,
+   "full_time1": 0.02088
+  },
+  {
+   "id": 16,
+   "deck0": {
+    "big": 1,
+    "blank": 2,
+    "res2": 1,
+    "starter2": 1
+   },
+   "deck1": {
+    "big": 1,
+    "blank": 2,
+    "starter": 1,
+    "starter2": 1
+   },
+   "remove_card": "res2",
+   "add_card": "starter",
+   "exact_W0": 0.18,
+   "exact_W1": 0.34,
+   "exact_delta": 0.16,
+   "truth_sign": 1,
+   "full_nodes0": 290,
+   "full_nodes1": 153,
+   "full_solve_ok": true,
+   "full_time0": 0.02499,
+   "full_time1": 0.01432
+  },
+  {
+   "id": 17,
+   "deck0": {
+    "big": 1,
+    "blank": 1,
+    "burn2": 1,
+    "res2": 1,
+    "starter": 1
+   },
+   "deck1": {
+    "big": 1,
+    "blank": 1,
+    "burn2": 2,
+    "starter": 1
+   },
+   "remove_card": "burn2",
+   "add_card": "res2",
+   "exact_W0": 0.4,
+   "exact_W1": 0.6,
+   "exact_delta": 0.2,
+   "truth_sign": 1,
+   "full_nodes0": 405,
+   "full_nodes1": 144,
+   "full_solve_ok": true,
+   "full_time0": 0.04312,
+   "full_time1": 0.01615
+  },
+  {
+   "id": 18,
+   "deck0": {
+    "big": 2,
+    "res": 1,
+    "res2": 1,
+    "starter": 1
+   },
+   "deck1": {
+    "big": 2,
+    "res": 1,
+    "starter": 1,
+    "starter2": 1
+   },
+   "remove_card": "res2",
+   "add_card": "starter2",
+   "exact_W0": 0.44,
+   "exact_W1": 0.66,
+   "exact_delta": 0.22,
+   "truth_sign": 1,
+   "full_nodes0": 410,
+   "full_nodes1": 318,
+   "full_solve_ok": true,
+   "full_time0": 0.03941,
+   "full_time1": 0.03076
+  },
+  {
+   "id": 19,
+   "deck0": {
+    "burn2": 1,
+    "draw2": 1,
+    "res": 1,
+    "starter": 2
+   },
+   "deck1": {
+    "burn2": 2,
+    "draw2": 1,
+    "res": 1,
+    "starter": 1
+   },
+   "remove_card": "burn2",
+   "add_card": "starter",
+   "exact_W0": 0.36,
+   "exact_W1": 0.6333333333,
+   "exact_delta": 0.2733333333,
+   "truth_sign": 1,
+   "full_nodes0": 460,
+   "full_nodes1": 387,
+   "full_solve_ok": true,
+   "full_time0": 0.02964,
+   "full_time1": 0.03386
+  }
+ ],
+ "all_full_solves_match_exact": true,
+ "build_elapsed_sec": 17.864
+}

@@ -1,0 +1,273 @@
+{
+ "schema": "r15_incremental_reuse_v1",
+ "pairs": {
+  "starter_to_draw2": {
+   "config": {
+    "hand_size": 2,
+    "horizon": 2,
+    "lp": 2000,
+    "self_policy": "greedy",
+    "opp_policy": "greedy"
+   },
+   "deck0": {
+    "burn2": 1,
+    "res": 2,
+    "starter": 1,
+    "big": 1
+   },
+   "deck1": {
+    "burn2": 1,
+    "res": 2,
+    "big": 1,
+    "draw2": 1
+   },
+   "opponent": {
+    "res": 1,
+    "big": 1,
+    "neg": 1,
+    "blank": 1
+   },
+   "outcome_deck0": [
+    0.45,
+    0.25,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "outcome_deck1": [
+    0.55,
+    0.15555556,
+    0.0,
+    0.29444444,
+    0.0
+   ],
+   "exact_match_vs_independent": true,
+   "states_computed_independent_total": 1390,
+   "states_computed_shared": 1344,
+   "states_saved": 46,
+   "reusable_overlap_states": 46,
+   "states_unique_to_one_deck": 1298,
+   "shared_requests": 1953,
+   "shared_hits_total": 609,
+   "shared_hits_cross_origin": 12,
+   "shared_hits_within_deck": 597,
+   "cache_hit_rate": 0.311828,
+   "cross_reuse_hit_rate": 0.006144,
+   "memo_size_independent_sum": 1390,
+   "memo_size_shared": 1344,
+   "independent_sec": 0.13668,
+   "shared_sec": 0.13828,
+   "time_saved_sec": -0.0016,
+   "time_saved_fraction": -0.0117,
+   "independent_stats": [
+    {
+     "computed": 556,
+     "hits": 225,
+     "hits_same_origin": 225,
+     "hits_cross_origin": 0,
+     "requests": 781
+    },
+    {
+     "computed": 834,
+     "hits": 390,
+     "hits_same_origin": 390,
+     "hits_cross_origin": 0,
+     "requests": 1224
+    }
+   ],
+   "shared_stats": {
+    "computed": 1344,
+    "hits": 609,
+    "hits_same_origin": 597,
+    "hits_cross_origin": 12,
+    "requests": 1953
+   }
+  },
+  "starter_to_starter2": {
+   "config": {
+    "hand_size": 2,
+    "horizon": 2,
+    "lp": 2000,
+    "self_policy": "greedy",
+    "opp_policy": "greedy"
+   },
+   "deck0": {
+    "starter": 1,
+    "big": 1,
+    "res": 2,
+    "burn2": 1
+   },
+   "deck1": {
+    "starter2": 1,
+    "big": 1,
+    "res": 2,
+    "burn2": 1
+   },
+   "opponent": {
+    "res": 1,
+    "big": 1,
+    "neg": 1,
+    "blank": 1
+   },
+   "outcome_deck0": [
+    0.45,
+    0.25,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "outcome_deck1": [
+    0.45,
+    0.25,
+    0.0,
+    0.3,
+    0.0
+   ],
+   "exact_match_vs_independent": true,
+   "states_computed_independent_total": 1112,
+   "states_computed_shared": 965,
+   "states_saved": 147,
+   "reusable_overlap_states": 147,
+   "states_unique_to_one_deck": 818,
+   "shared_requests": 1386,
+   "shared_hits_total": 421,
+   "shared_hits_cross_origin": 39,
+   "shared_hits_within_deck": 382,
+   "cache_hit_rate": 0.303752,
+   "cross_reuse_hit_rate": 0.028139,
+   "memo_size_independent_sum": 1112,
+   "memo_size_shared": 965,
+   "independent_sec": 0.11943,
+   "shared_sec": 0.11193,
+   "time_saved_sec": 0.0075,
+   "time_saved_fraction": 0.0628,
+   "independent_stats": [
+    {
+     "computed": 556,
+     "hits": 225,
+     "hits_same_origin": 225,
+     "hits_cross_origin": 0,
+     "requests": 781
+    },
+    {
+     "computed": 556,
+     "hits": 225,
+     "hits_same_origin": 225,
+     "hits_cross_origin": 0,
+     "requests": 781
+    }
+   ],
+   "shared_stats": {
+    "computed": 965,
+    "hits": 421,
+    "hits_same_origin": 382,
+    "hits_cross_origin": 39,
+    "requests": 1386
+   }
+  },
+  "blank_to_brick_inert": {
+   "config": {
+    "hand_size": 2,
+    "horizon": 2,
+    "lp": 2000,
+    "self_policy": "greedy",
+    "opp_policy": "greedy"
+   },
+   "deck0": {
+    "starter": 1,
+    "big": 1,
+    "res": 1,
+    "blank": 3
+   },
+   "deck1": {
+    "starter": 1,
+    "big": 1,
+    "res": 1,
+    "brick": 3
+   },
+   "opponent": {
+    "res": 1,
+    "big": 1,
+    "neg": 1,
+    "blank": 1
+   },
+   "outcome_deck0": [
+    0.16666667,
+    0.4,
+    0.0,
+    0.43333333,
+    0.0
+   ],
+   "outcome_deck1": [
+    0.16666667,
+    0.4,
+    0.0,
+    0.43333333,
+    0.0
+   ],
+   "exact_match_vs_independent": true,
+   "states_computed_independent_total": 864,
+   "states_computed_shared": 432,
+   "states_saved": 432,
+   "reusable_overlap_states": 432,
+   "states_unique_to_one_deck": 0,
+   "shared_requests": 656,
+   "shared_hits_total": 224,
+   "shared_hits_cross_origin": 42,
+   "shared_hits_within_deck": 182,
+   "cache_hit_rate": 0.341463,
+   "cross_reuse_hit_rate": 0.064024,
+   "memo_size_independent_sum": 864,
+   "memo_size_shared": 432,
+   "independent_sec": 0.09063,
+   "shared_sec": 0.05827,
+   "time_saved_sec": 0.03236,
+   "time_saved_fraction": 0.357,
+   "independent_stats": [
+    {
+     "computed": 432,
+     "hits": 182,
+     "hits_same_origin": 182,
+     "hits_cross_origin": 0,
+     "requests": 614
+    },
+    {
+     "computed": 432,
+     "hits": 182,
+     "hits_same_origin": 182,
+     "hits_cross_origin": 0,
+     "requests": 614
+    }
+   ],
+   "shared_stats": {
+    "computed": 432,
+    "hits": 224,
+    "hits_same_origin": 182,
+    "hits_cross_origin": 42,
+    "requests": 656
+   }
+  }
+ },
+ "wrong_reuse_counterexample": {
+  "description": "Same hand/field/GY/LP/active, different deck remainder",
+  "naive_visible_key_equal": true,
+  "canonical_key_equal": false,
+  "exact_W0": 1.0,
+  "exact_W1": 0.0,
+  "exact_values_differ": true,
+  "why_reuse_safe_or_not": "Deck contents affect starter legality/search/SS/draws; naive key wrongly merges."
+ },
+ "inert_pair_probe": {
+  "seed": 11,
+  "outcome0": 1,
+  "outcome1": 1,
+  "w0": 0,
+  "w1": 0,
+  "merged": true,
+  "merged_step": 0,
+  "steps0": 6,
+  "steps1": 6,
+  "rng_calls": 0
+ },
+ "elapsed_sec": null
+}

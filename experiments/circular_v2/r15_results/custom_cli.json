@@ -1,0 +1,221 @@
+{
+ "schema": "r15_custom_cli_v1",
+ "config": {
+  "deck": {
+   "res": 2,
+   "big": 1,
+   "starter": 1
+  },
+  "opponent": {
+   "res": 2,
+   "big": 1,
+   "burn2": 1
+  },
+  "hand_size": 2,
+  "horizon": 2,
+  "lp": 2000,
+  "rules": "max/min",
+  "order": "mass",
+  "budget": 30,
+  "seed": 3,
+  "replacements": 1,
+  "target": "target",
+  "q": 0.2
+ },
+ "exact": {
+  "p_self_win": 0.6666666667,
+  "p_opp_win": 0.3333333333,
+  "p_draw": 0.0,
+  "p_unresolved": 0.0,
+  "p_target_resolved": 0.0
+ },
+ "interval": {
+  "L": 0.5,
+  "U": 1.0,
+  "width": 0.5,
+  "exact": false,
+  "complete": false,
+  "nodes_used": 30,
+  "budget_nodes": 30,
+  "memo_hits": 2,
+  "memo_size": 29
+ },
+ "contains_exact": true,
+ "target_check": {
+  "target": "target",
+  "q": 0.2,
+  "p_target_resolved": 0.0,
+  "feasible": false,
+  "in_deck": 0
+ },
+ "replacement_search": {
+  "pool": [
+   "big",
+   "res",
+   "burn2",
+   "starter",
+   "draw2"
+  ],
+  "pool_legal_size": 65,
+  "candidate_count": 12,
+  "top": [
+   {
+    "deck": [
+     "big",
+     "burn2",
+     "res",
+     "res"
+    ],
+    "distance": 1,
+    "L": 0.777777777778,
+    "U": 0.972222222222,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "big",
+     "res",
+     "res"
+    ],
+    "distance": 1,
+    "L": 0.666666666667,
+    "U": 0.888888888889,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "big",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.666666666667,
+    "U": 0.888888888889,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "burn2",
+     "res",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.444444444444,
+    "U": 0.722222222222,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "burn2",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.444444444444,
+    "U": 0.888888888889,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "res",
+     "res",
+     "res"
+    ],
+    "distance": 1,
+    "L": 0.416666666667,
+    "U": 0.666666666667,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "draw2",
+     "res",
+     "res"
+    ],
+    "distance": 1,
+    "L": 0.333333333333,
+    "U": 1.0,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "res",
+     "starter",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.277777777778,
+    "U": 0.777777777778,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "big",
+     "draw2",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.277777777778,
+    "U": 0.888888888889,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "res",
+     "res",
+     "starter",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.0,
+    "U": 0.333333333333,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "res",
+     "res",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.0,
+    "U": 0.666666666667,
+    "exact": false,
+    "nodes_used": 30
+   },
+   {
+    "deck": [
+     "draw2",
+     "res",
+     "res",
+     "starter"
+    ],
+    "distance": 1,
+    "L": 0.0,
+    "U": 0.888888888889,
+    "exact": false,
+    "nodes_used": 30
+   }
+  ]
+ },
+ "elapsed_sec": 0.0745
+}

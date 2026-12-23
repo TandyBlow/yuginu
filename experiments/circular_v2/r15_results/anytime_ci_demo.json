@@ -1,0 +1,13 @@
+{
+ "schema": "r15_anytime_ci_demo_v1",
+ "null_p": 0.5,
+ "trials": 600,
+ "max_n": 200,
+ "look_every": 10,
+ "alpha": 0.05,
+ "naive_repeated_wilson_false_positive_rate": 0.2333,
+ "naive_fixed_final_false_positive_rate": 0.0583,
+ "anytime_hoeffding_false_positive_rate": 0.0,
+ "anytime_bound_holds": true,
+ "naive_inflation_note": "Repeated looks with a fixed-sample CI inflate type-I error; the union-bound Hoeffding sequence stays near/below alpha."
+}

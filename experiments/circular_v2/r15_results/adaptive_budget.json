@@ -1,0 +1,3657 @@
+{
+ "schema": "r15_adaptive_budget_v1",
+ "config": {
+  "deck0": {
+   "res": 2,
+   "starter": 1,
+   "big": 1,
+   "burn2": 1,
+   "blank": 1
+  },
+  "deck1": {
+   "res": 2,
+   "draw2": 1,
+   "big": 1,
+   "burn2": 1,
+   "blank": 1
+  },
+  "opponent": {
+   "res": 2,
+   "neg": 1,
+   "big": 1
+  },
+  "hand_size": 3,
+  "horizon": 2,
+  "lp": 2000,
+  "remove_card": "starter",
+  "add_card": "draw2",
+  "self_policy": "greedy",
+  "opp_policy": "greedy"
+ },
+ "n_samples": 42,
+ "unique_state_pairs": 42,
+ "weight_values": [
+  216,
+  432,
+  864
+ ],
+ "full_cost_total_nodes": 463,
+ "exact_delta": 0.0625,
+ "exact_W0": 0.4875,
+ "exact_W1": 0.55,
+ "targets": [
+  0.1,
+  0.25,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  2.5
+ ],
+ "strategies": [
+  "fixed_order",
+  "random",
+  "widest_interval",
+  "prob_mass",
+  "decision_relevant",
+  "width_per_cost"
+ ],
+ "rows": [
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 46,
+   "spent_nodes": 50,
+   "refinements": 13,
+   "overall_L": -0.975,
+   "overall_U": 0.975,
+   "width": 1.95,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 1,
+   "samples_total": 42,
+   "elapsed_sec": 0.00522,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 46,
+   "spent_nodes": 48,
+   "refinements": 12,
+   "overall_L": -0.975,
+   "overall_U": 0.975,
+   "width": 1.95,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 2,
+   "samples_total": 42,
+   "elapsed_sec": 0.00678,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 46,
+   "spent_nodes": 54,
+   "refinements": 9,
+   "overall_L": -0.85,
+   "overall_U": 0.85,
+   "width": 1.7,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 3,
+   "samples_total": 42,
+   "elapsed_sec": 0.00631,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 46,
+   "spent_nodes": 54,
+   "refinements": 9,
+   "overall_L": -0.85,
+   "overall_U": 0.85,
+   "width": 1.7,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 3,
+   "samples_total": 42,
+   "elapsed_sec": 0.00354,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 46,
+   "spent_nodes": 50,
+   "refinements": 13,
+   "overall_L": -0.975,
+   "overall_U": 0.975,
+   "width": 1.95,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 1,
+   "samples_total": 42,
+   "elapsed_sec": 0.0079,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 46,
+   "spent_nodes": 50,
+   "refinements": 13,
+   "overall_L": -0.975,
+   "overall_U": 0.975,
+   "width": 1.95,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 1,
+   "samples_total": 42,
+   "elapsed_sec": 0.00419,
+   "target_fraction": 0.1
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 115,
+   "spent_nodes": 118,
+   "refinements": 32,
+   "overall_L": -0.9,
+   "overall_U": 0.9,
+   "width": 1.8,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 5,
+   "samples_total": 42,
+   "elapsed_sec": 0.01062,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 115,
+   "spent_nodes": 118,
+   "refinements": 26,
+   "overall_L": -0.9625,
+   "overall_U": 0.9625,
+   "width": 1.925,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 3,
+   "samples_total": 42,
+   "elapsed_sec": 0.00995,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 115,
+   "spent_nodes": 122,
+   "refinements": 15,
+   "overall_L": -0.75,
+   "overall_U": 0.75,
+   "width": 1.5,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 5,
+   "samples_total": 42,
+   "elapsed_sec": 0.01294,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 115,
+   "spent_nodes": 122,
+   "refinements": 15,
+   "overall_L": -0.75,
+   "overall_U": 0.75,
+   "width": 1.5,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 5,
+   "samples_total": 42,
+   "elapsed_sec": 0.0101,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 115,
+   "spent_nodes": 118,
+   "refinements": 29,
+   "overall_L": -0.825,
+   "overall_U": 0.825,
+   "width": 1.65,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 5,
+   "samples_total": 42,
+   "elapsed_sec": 0.01337,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 115,
+   "spent_nodes": 118,
+   "refinements": 29,
+   "overall_L": -0.825,
+   "overall_U": 0.825,
+   "width": 1.65,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 5,
+   "samples_total": 42,
+   "elapsed_sec": 0.01352,
+   "target_fraction": 0.25
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 231,
+   "spent_nodes": 234,
+   "refinements": 53,
+   "overall_L": -0.7,
+   "overall_U": 0.725,
+   "width": 1.425,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 11,
+   "samples_total": 42,
+   "elapsed_sec": 0.03602,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 231,
+   "spent_nodes": 234,
+   "refinements": 43,
+   "overall_L": -0.7208333333,
+   "overall_U": 0.75,
+   "width": 1.4708333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 10,
+   "samples_total": 42,
+   "elapsed_sec": 0.03546,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 231,
+   "spent_nodes": 237,
+   "refinements": 29,
+   "overall_L": -0.6,
+   "overall_U": 0.6583333333,
+   "width": 1.2583333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 8,
+   "samples_total": 42,
+   "elapsed_sec": 0.0328,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 231,
+   "spent_nodes": 232,
+   "refinements": 26,
+   "overall_L": -0.675,
+   "overall_U": 0.675,
+   "width": 1.35,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 7,
+   "samples_total": 42,
+   "elapsed_sec": 0.02988,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 231,
+   "spent_nodes": 232,
+   "refinements": 51,
+   "overall_L": -0.725,
+   "overall_U": 0.725,
+   "width": 1.45,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 10,
+   "samples_total": 42,
+   "elapsed_sec": 0.03687,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 231,
+   "spent_nodes": 232,
+   "refinements": 51,
+   "overall_L": -0.725,
+   "overall_U": 0.725,
+   "width": 1.45,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 10,
+   "samples_total": 42,
+   "elapsed_sec": 0.02688,
+   "target_fraction": 0.5
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 463,
+   "spent_nodes": 474,
+   "refinements": 82,
+   "overall_L": -0.4833333333,
+   "overall_U": 0.5125,
+   "width": 0.9958333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 18,
+   "samples_total": 42,
+   "elapsed_sec": 0.04822,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 463,
+   "spent_nodes": 464,
+   "refinements": 71,
+   "overall_L": -0.525,
+   "overall_U": 0.55,
+   "width": 1.075,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 19,
+   "samples_total": 42,
+   "elapsed_sec": 0.04729,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 463,
+   "spent_nodes": 471,
+   "refinements": 62,
+   "overall_L": -0.3083333333,
+   "overall_U": 0.3833333333,
+   "width": 0.6916666667,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 18,
+   "samples_total": 42,
+   "elapsed_sec": 0.04008,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 463,
+   "spent_nodes": 473,
+   "refinements": 61,
+   "overall_L": -0.325,
+   "overall_U": 0.3916666667,
+   "width": 0.7166666667,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 19,
+   "samples_total": 42,
+   "elapsed_sec": 0.0401,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 463,
+   "spent_nodes": 471,
+   "refinements": 76,
+   "overall_L": -0.3333333333,
+   "overall_U": 0.4083333333,
+   "width": 0.7416666667,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 19,
+   "samples_total": 42,
+   "elapsed_sec": 0.05124,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 463,
+   "spent_nodes": 471,
+   "refinements": 76,
+   "overall_L": -0.3333333333,
+   "overall_U": 0.4083333333,
+   "width": 0.7416666667,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 19,
+   "samples_total": 42,
+   "elapsed_sec": 0.04205,
+   "target_fraction": 1.0
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 694,
+   "spent_nodes": 706,
+   "refinements": 104,
+   "overall_L": -0.2833333333,
+   "overall_U": 0.3375,
+   "width": 0.6208333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 27,
+   "samples_total": 42,
+   "elapsed_sec": 0.04698,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 694,
+   "spent_nodes": 700,
+   "refinements": 96,
+   "overall_L": -0.3208333333,
+   "overall_U": 0.4041666667,
+   "width": 0.725,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 25,
+   "samples_total": 42,
+   "elapsed_sec": 0.05339,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 694,
+   "spent_nodes": 696,
+   "refinements": 91,
+   "overall_L": -0.1125,
+   "overall_U": 0.2375,
+   "width": 0.35,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 26,
+   "samples_total": 42,
+   "elapsed_sec": 0.06188,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 694,
+   "spent_nodes": 695,
+   "refinements": 84,
+   "overall_L": -0.1916666667,
+   "overall_U": 0.2583333333,
+   "width": 0.45,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 25,
+   "samples_total": 42,
+   "elapsed_sec": 0.05533,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 694,
+   "spent_nodes": 695,
+   "refinements": 98,
+   "overall_L": -0.2,
+   "overall_U": 0.2958333333,
+   "width": 0.4958333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 24,
+   "samples_total": 42,
+   "elapsed_sec": 0.05816,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 694,
+   "spent_nodes": 695,
+   "refinements": 98,
+   "overall_L": -0.2,
+   "overall_U": 0.2958333333,
+   "width": 0.4958333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 24,
+   "samples_total": 42,
+   "elapsed_sec": 0.05591,
+   "target_fraction": 1.5
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 926,
+   "spent_nodes": 927,
+   "refinements": 120,
+   "overall_L": 0.0041666667,
+   "overall_U": 0.1458333333,
+   "width": 0.1416666667,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 36,
+   "samples_total": 42,
+   "elapsed_sec": 0.06363,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 926,
+   "spent_nodes": 930,
+   "refinements": 119,
+   "overall_L": -0.0833333333,
+   "overall_U": 0.1291666667,
+   "width": 0.2125,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 35,
+   "samples_total": 42,
+   "elapsed_sec": 0.06615,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 926,
+   "spent_nodes": 928,
+   "refinements": 117,
+   "overall_L": -0.0041666667,
+   "overall_U": 0.1291666667,
+   "width": 0.1333333333,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 33,
+   "samples_total": 42,
+   "elapsed_sec": 0.07319,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 926,
+   "spent_nodes": 927,
+   "refinements": 120,
+   "overall_L": 0.0166666667,
+   "overall_U": 0.0916666667,
+   "width": 0.075,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 39,
+   "samples_total": 42,
+   "elapsed_sec": 0.06922,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 926,
+   "spent_nodes": 931,
+   "refinements": 118,
+   "overall_L": -0.0,
+   "overall_U": 0.1125,
+   "width": 0.1125,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 34,
+   "samples_total": 42,
+   "elapsed_sec": 0.08017,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 926,
+   "spent_nodes": 931,
+   "refinements": 118,
+   "overall_L": -0.0,
+   "overall_U": 0.1125,
+   "width": 0.1125,
+   "proven_sign": 0,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 34,
+   "samples_total": 42,
+   "elapsed_sec": 0.0715,
+   "target_fraction": 2.0
+  },
+  {
+   "strategy": "fixed_order",
+   "target_nodes": 1157,
+   "spent_nodes": 1043,
+   "refinements": 131,
+   "overall_L": 0.0625,
+   "overall_U": 0.0625,
+   "width": 0.0,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 42,
+   "samples_total": 42,
+   "elapsed_sec": 0.0777,
+   "target_fraction": 2.5
+  },
+  {
+   "strategy": "random",
+   "target_nodes": 1157,
+   "spent_nodes": 1043,
+   "refinements": 131,
+   "overall_L": 0.0625,
+   "overall_U": 0.0625,
+   "width": 0.0,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 42,
+   "samples_total": 42,
+   "elapsed_sec": 0.07863,
+   "target_fraction": 2.5
+  },
+  {
+   "strategy": "widest_interval",
+   "target_nodes": 1157,
+   "spent_nodes": 1043,
+   "refinements": 131,
+   "overall_L": 0.0625,
+   "overall_U": 0.0625,
+   "width": 0.0,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 42,
+   "samples_total": 42,
+   "elapsed_sec": 0.08554,
+   "target_fraction": 2.5
+  },
+  {
+   "strategy": "prob_mass",
+   "target_nodes": 1157,
+   "spent_nodes": 1043,
+   "refinements": 131,
+   "overall_L": 0.0625,
+   "overall_U": 0.0625,
+   "width": 0.0,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 42,
+   "samples_total": 42,
+   "elapsed_sec": 0.07838,
+   "target_fraction": 2.5
+  },
+  {
+   "strategy": "decision_relevant",
+   "target_nodes": 1157,
+   "spent_nodes": 970,
+   "refinements": 122,
+   "overall_L": 0.0125,
+   "overall_U": 0.1083333333,
+   "width": 0.0958333333,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 34,
+   "samples_total": 42,
+   "elapsed_sec": 0.08685,
+   "target_fraction": 2.5
+  },
+  {
+   "strategy": "width_per_cost",
+   "target_nodes": 1157,
+   "spent_nodes": 1043,
+   "refinements": 131,
+   "overall_L": 0.0625,
+   "overall_U": 0.0625,
+   "width": 0.0,
+   "proven_sign": 1,
+   "truth_sign": 1,
+   "proven_correct": true,
+   "contains_exact_delta": true,
+   "samples_done": 42,
+   "samples_total": 42,
+   "elapsed_sec": 0.11405,
+   "target_fraction": 2.5
+  }
+ ],
+ "all_intervals_cover_exact": true,
+ "all_proven_correct": true,
+ "sample_summaries": [
+  {
+   "id": 0,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 1,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 5,
+   "full_nodes1": 5,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 2,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 3,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 4,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 5,
+   "weight": 0.05,
+   "count": 864,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 9,
+   "full_nodes1": 21,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 6,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 6,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 7,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 8,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 9,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 4,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 10,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 11,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 5,
+   "full_nodes1": 5,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 12,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 1.0,
+   "exact_delta": 1.0,
+   "full_nodes0": 6,
+   "full_nodes1": 9,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 13,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 14,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 15,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 16,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 17,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 18,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 0.6666666666666666,
+   "exact_delta": -0.33333333333333337,
+   "full_nodes0": 4,
+   "full_nodes1": 12,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 19,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.6666666666666666,
+   "exact_delta": 0.6666666666666666,
+   "full_nodes0": 7,
+   "full_nodes1": 11,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 20,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 21,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 6,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 22,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 23,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 9,
+   "full_nodes1": 21,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "draw2": 1,
+      "res": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "res": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 24,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 25,
+   "weight": 0.025,
+   "count": 432,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "neg": 1,
+      "res": 1
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "res": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 26,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 27,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 6,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 28,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 1.0,
+   "exact_delta": 1.0,
+   "full_nodes0": 4,
+   "full_nodes1": 5,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 29,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 4,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 30,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 31,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 1.0,
+   "exact_delta": 1.0,
+   "full_nodes0": 6,
+   "full_nodes1": 9,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 32,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 33,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 3,
+   "full_nodes1": 3,
+   "summary0": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 34,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 35,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 0.6666666666666666,
+   "exact_delta": -0.33333333333333337,
+   "full_nodes0": 4,
+   "full_nodes1": 12,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "res": 2
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 36,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 6,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 37,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 6,
+   "full_nodes1": 6,
+   "summary0": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "blank": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "burn2": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 38,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 1.0,
+   "exact_w1": 1.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 1,
+   "full_nodes1": 1,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 39,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "starter": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "burn2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "draw2": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 40,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.6666666666666666,
+   "exact_delta": 0.6666666666666666,
+   "full_nodes0": 7,
+   "full_nodes1": 11,
+   "summary0": {
+    "hand": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "big": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "neg": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  },
+  {
+   "id": 41,
+   "weight": 0.0125,
+   "count": 216,
+   "exact_w0": 0.0,
+   "exact_w1": 0.0,
+   "exact_delta": 0.0,
+   "full_nodes0": 8,
+   "full_nodes1": 8,
+   "summary0": {
+    "hand": [
+     {
+      "res": 2,
+      "starter": 1
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "summary1": {
+    "hand": [
+     {
+      "draw2": 1,
+      "res": 2
+     },
+     {
+      "neg": 1,
+      "res": 2
+     }
+    ],
+    "deck": [
+     {
+      "big": 1,
+      "blank": 1,
+      "burn2": 1
+     },
+     {
+      "big": 1
+     }
+    ],
+    "lp": [
+     2000,
+     2000
+    ],
+    "ply": 0,
+    "active": 0
+   },
+   "_exact_delta": 0.0625
+  }
+ ]
+}

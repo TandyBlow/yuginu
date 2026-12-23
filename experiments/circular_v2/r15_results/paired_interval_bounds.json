@@ -1,0 +1,204 @@
+{
+ "schema": "r15_paired_interval_v1",
+ "config": {
+  "hand_size": 2,
+  "hand1_size": null,
+  "horizon": 2,
+  "lp": 2000,
+  "self_policy": "greedy",
+  "opp_policy": "greedy"
+ },
+ "exact_delta": 0.0555555556,
+ "exact_merged_fraction": 0.133333,
+ "full_nodes_deck0": 80,
+ "full_nodes_deck1": 105,
+ "budget_rows": [
+  {
+   "fraction": 0.0,
+   "budget0": 0,
+   "budget1": 0,
+   "deck0_bounds": [
+    0.0,
+    1.0
+   ],
+   "deck1_bounds": [
+    0.0,
+    1.0
+   ],
+   "basic_diff_bounds": [
+    -1.0,
+    1.0
+   ],
+   "basic_width": 2.0,
+   "shared_refined_diff_bounds": [
+    -0.866667,
+    0.866667
+   ],
+   "shared_refined_width": 1.733334,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 0.01,
+   "budget0": 1,
+   "budget1": 1,
+   "deck0_bounds": [
+    0.0,
+    1.0
+   ],
+   "deck1_bounds": [
+    0.0,
+    1.0
+   ],
+   "basic_diff_bounds": [
+    -1.0,
+    1.0
+   ],
+   "basic_width": 2.0,
+   "shared_refined_diff_bounds": [
+    -0.866667,
+    0.866667
+   ],
+   "shared_refined_width": 1.733334,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 0.05,
+   "budget0": 4,
+   "budget1": 5,
+   "deck0_bounds": [
+    0.066666666667,
+    1.0
+   ],
+   "deck1_bounds": [
+    0.066666666667,
+    1.0
+   ],
+   "basic_diff_bounds": [
+    -0.9333333333,
+    0.9333333333
+   ],
+   "basic_width": 1.8666666667,
+   "shared_refined_diff_bounds": [
+    -0.866667,
+    0.866667
+   ],
+   "shared_refined_width": 1.733334,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 0.1,
+   "budget0": 8,
+   "budget1": 10,
+   "deck0_bounds": [
+    0.133333333333,
+    1.0
+   ],
+   "deck1_bounds": [
+    0.2,
+    1.0
+   ],
+   "basic_diff_bounds": [
+    -0.8,
+    0.8666666667
+   ],
+   "basic_width": 1.6666666667,
+   "shared_refined_diff_bounds": [
+    -0.8,
+    0.8666666667
+   ],
+   "shared_refined_width": 1.6666666667,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 0.25,
+   "budget0": 20,
+   "budget1": 26,
+   "deck0_bounds": [
+    0.266666666667,
+    0.933333333333
+   ],
+   "deck1_bounds": [
+    0.266666666667,
+    0.866666666667
+   ],
+   "basic_diff_bounds": [
+    -0.6666666667,
+    0.6
+   ],
+   "basic_width": 1.2666666667,
+   "shared_refined_diff_bounds": [
+    -0.6666666667,
+    0.6
+   ],
+   "shared_refined_width": 1.2666666667,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 0.5,
+   "budget0": 40,
+   "budget1": 52,
+   "deck0_bounds": [
+    0.266666666667,
+    0.733333333333
+   ],
+   "deck1_bounds": [
+    0.311111111111,
+    0.711111111111
+   ],
+   "basic_diff_bounds": [
+    -0.4222222222,
+    0.4444444444
+   ],
+   "basic_width": 0.8666666667,
+   "shared_refined_diff_bounds": [
+    -0.4222222222,
+    0.4444444444
+   ],
+   "shared_refined_width": 0.8666666667,
+   "contains_exact_delta": true
+  },
+  {
+   "fraction": 1.0,
+   "budget0": 80,
+   "budget1": 105,
+   "deck0_bounds": [
+    0.4,
+    0.4
+   ],
+   "deck1_bounds": [
+    0.455555555556,
+    0.455555555556
+   ],
+   "basic_diff_bounds": [
+    0.0555555556,
+    0.0555555556
+   ],
+   "basic_width": 0.0,
+   "shared_refined_diff_bounds": [
+    0.0555555556,
+    0.0555555556
+   ],
+   "shared_refined_width": 0.0,
+   "contains_exact_delta": true
+  }
+ ],
+ "fixed_state_shared_equivalence": {
+  "canonical_states_equal": true,
+  "exact_W_equal": true,
+  "exact_difference_bounds": [
+   0.0,
+   0.0
+  ],
+  "zero_budget_basic_bounds": [
+   -1.0,
+   1.0
+  ],
+  "zero_budget_shared_bounds": [
+   0.0,
+   0.0
+  ],
+  "W0": 1.0,
+  "W1": 1.0
+ },
+ "all_rows_contain_exact": true
+}

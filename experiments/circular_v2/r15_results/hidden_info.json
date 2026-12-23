@@ -1,0 +1,84 @@
+{
+ "schema": "r15_hidden_info_v1",
+ "config": {
+  "deck0": {
+   "draw2": 1,
+   "starter": 1,
+   "destroy": 1,
+   "big": 1,
+   "search_start": 1
+  },
+  "deck1": {
+   "res": 1,
+   "burn2": 1,
+   "core_b": 1,
+   "neg": 1,
+   "starter": 1
+  },
+  "hand_size": 2,
+  "horizon": 3,
+  "lp": 2000,
+  "opponent_policy": "minimax full current state"
+ },
+ "info_set_audit": {
+  "opening_states": 100,
+  "info_sets": 10,
+  "greedy_inconsistent_info_sets": 0,
+  "full_info_optimal_inconsistent_info_sets": 2,
+  "public_info_consistency_ok": true,
+  "full_info_reads_hidden_choice": true,
+  "sample": [
+   {
+    "n_states": 10,
+    "weight": 0.1,
+    "greedy_labels": [
+     "activate:draw2"
+    ],
+    "optimal_labels": [
+     "activate:draw2",
+     "activate:starter"
+    ],
+    "actions_same_labels": true
+   },
+   {
+    "n_states": 10,
+    "weight": 0.1,
+    "greedy_labels": [
+     "activate:draw2"
+    ],
+    "optimal_labels": [
+     "activate:draw2",
+     "activate:search_start"
+    ],
+    "actions_same_labels": true
+   }
+  ]
+ },
+ "belief_state_experiment": {
+  "full_info_optimal_opening_value": 0.32,
+  "greedy_public_info_opening_value": 0.24,
+  "belief_single_action_value": 0.32,
+  "public_info_action_regret_vs_full_info": 0.0,
+  "belief_dominates_greedy_opening": true
+ },
+ "policy_groups": {
+  "A_random_legal_vs_minimax": {
+   "p_self_win": 0.0605671296,
+   "p_unresolved": 0.3597106481
+  },
+  "B_public_info_greedy_vs_minimax": {
+   "p_self_win": 0.24,
+   "p_unresolved": 0.28
+  },
+  "C_full_state_optimal_vs_minimax": {
+   "p_self_win": 0.32,
+   "p_unresolved": 0.2933333333
+  }
+ },
+ "information_value": {
+  "full_minus_public_greedy": 0.08,
+  "public_greedy_minus_random": 0.1794328704,
+  "interpretation": "Differences are win-rate vs a fixed opponent policy, not universal strength; public-view policy keys exclude opponent hand/deck contents."
+ },
+ "future_draw_note": "Optimal/minimax use current remaining deck multiset only and average over draws via chance outcomes; no future draw-order peeking."
+}
