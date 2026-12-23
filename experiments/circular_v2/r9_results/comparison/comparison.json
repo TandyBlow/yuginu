@@ -1,0 +1,5478 @@
+{
+ "schema": "r9_comparison_v1",
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015
+ ],
+ "decks": {
+  "program": {
+   "main_counts": {
+    "9742784": 1,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907,
+    5559570
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 541823,
+     "denominator": 658008,
+     "probability": 0.8234291984291985,
+     "percent": 82.34292
+    },
+    "pair": {
+     "numerator": 472011,
+     "denominator": 658008,
+     "probability": 0.7173332239121712,
+     "percent": 71.733322
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "true_positive": 12,
+     "unknown_budget": 4
+    },
+    "fixed_route_verified": 12,
+    "replan_only_verified": 0,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       13597785,
+       13597785,
+       59581480,
+       64491754,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7",
+       "tac_09507c1da74811a2"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.231
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       56651978,
+       64491754,
+       85976588,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b",
+       "tac_c36b50dc4488d06e"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.1978
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       12375297,
+       13597785,
+       42141493,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2063
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       42141493,
+       56651978,
+       59581480,
+       85976588,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_c36b50dc4488d06e",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          42141493
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2487
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       14558127,
+       59438930,
+       59581480,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b",
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808",
+       "tac_92dbdeaeaaa05a2c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.1983
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       14558127,
+       24092792,
+       56651978,
+       59438930,
+       59581480
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_c36b50dc4488d06e",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          56651978
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2031
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       12375297,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       59438930,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       9742784,
+       12375297,
+       42141493,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       14558127,
+       59581480,
+       85976588,
+       97268402,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          85976588
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2675
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       13597785,
+       14558127,
+       59438930,
+       59581480
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2079
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       24092792,
+       56651978,
+       70088809,
+       85976588,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_c36b50dc4488d06e",
+       "tac_7182feb54b76ac86"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_c36b50dc4488d06e",
+        "assignment": [
+         [
+          0,
+          24092792
+         ],
+         [
+          9,
+          85976588
+         ],
+         [
+          7,
+          70088809
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 13,
+        "plan_length": 13,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2229
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       13597785,
+       14558127,
+       42141493,
+       70088809,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3082
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       13597785,
+       13597785,
+       14558127,
+       94145021
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.1834
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       12375297,
+       14558127,
+       56651978,
+       70088809,
+       85976588
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_c36b50dc4488d06e"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_c36b50dc4488d06e",
+        "assignment": [
+         [
+          0,
+          12375297
+         ],
+         [
+          9,
+          70088809
+         ],
+         [
+          7,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 13,
+        "plan_length": 13,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2872
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "program"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       24092792,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "program"
+     }
+    ],
+    "engine_verified_rate": 0.75,
+    "engine_verified_ci95": [
+     0.505012,
+     0.898181
+    ]
+   }
+  },
+  "original": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 1,
+    "12375297": 2,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 2,
+    "70088809": 3,
+    "70488851": 2,
+    "85976588": 1,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 370014,
+     "denominator": 658008,
+     "probability": 0.5623244702192071,
+     "percent": 56.232447
+    },
+    "pair": {
+     "numerator": 432040,
+     "denominator": 658008,
+     "probability": 0.6565877618509197,
+     "percent": 65.658776
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "true_positive": 9,
+     "unknown_budget": 7
+    },
+    "fixed_route_verified": 9,
+    "replan_only_verified": 0,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       13597785,
+       13597785,
+       59581480,
+       59581480,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_09507c1da74811a2"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2778
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       56651978,
+       64491754,
+       70488851,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b",
+       "tac_c36b50dc4488d06e"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2375
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       12375297,
+       13597785,
+       25661743,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2446
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       42141493,
+       42141493,
+       59581480,
+       70488851,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          42141493
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2039
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       14558127,
+       56651978,
+       59581480,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b",
+       "tac_343b9ec3a5783711",
+       "tac_c36b50dc4488d06e",
+       "tac_13156663bca02808",
+       "tac_92dbdeaeaaa05a2c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2884
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       14558127,
+       24092792,
+       56651978,
+       56651978,
+       59581480
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       10266279,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       56651978,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       9742784,
+       10266279,
+       42141493,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       14558127,
+       59581480,
+       70488851,
+       97268402,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          70488851
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2766
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       13597785,
+       14558127,
+       56651978,
+       59581480
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_c36b50dc4488d06e",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3311
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       25661743,
+       42141493,
+       70088809,
+       85976588,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       13597785,
+       14558127,
+       42141493,
+       70088809,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2554
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       13597785,
+       13597785,
+       14558127,
+       94145021
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3213
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       10266279,
+       14558127,
+       42141493,
+       70088809,
+       85976588
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       24092792,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "original"
+     }
+    ],
+    "engine_verified_rate": 0.5625,
+    "engine_verified_ci95": [
+     0.331782,
+     0.769016
+    ]
+   }
+  },
+  "yaosheng_45": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 1,
+    "12375297": 2,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 2,
+    "70088809": 3,
+    "70488851": 2,
+    "74677422": 2,
+    "85976588": 1,
+    "89631139": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 2
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 650149,
+     "denominator": 1221759,
+     "probability": 0.5321417726409218,
+     "percent": 53.214177
+    },
+    "pair": {
+     "numerator": 730330,
+     "denominator": 1221759,
+     "probability": 0.597769281830541,
+     "percent": 59.776928
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "true_positive": 7,
+     "unknown_budget": 7,
+     "math_negative_engine_true": 2
+    },
+    "fixed_route_verified": 7,
+    "replan_only_verified": 2,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       13597785,
+       23434538,
+       25661743,
+       74677422,
+       94145021
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2683
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       25661743,
+       42141493,
+       70088809,
+       74677422
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       12375297,
+       12375297,
+       14558127,
+       70088809,
+       70088809
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       12375297,
+       70088809,
+       85976588,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "engine_verified",
+       "steps_done": 14,
+       "failure": null,
+       "goal_missing": [],
+       "plan": [
+        {
+         "op": "normal_summon",
+         "actor": 12375297,
+         "target": 12375297,
+         "zone": 0,
+         "tributes": [],
+         "tribute_codes": []
+        },
+        {
+         "op": "self_special",
+         "actor": 85976588,
+         "target": 85976588,
+         "zone": 2,
+         "center_only": true
+        },
+        {
+         "op": "level_change",
+         "actor": 12375297,
+         "target": 85976588,
+         "delta": 3,
+         "effect_id": "e2"
+        },
+        {
+         "op": "synchro",
+         "target": 84815190,
+         "materials": [
+          12375297,
+          85976588
+         ],
+         "zone": 0,
+         "tuner": 12375297,
+         "non_tuner": [
+          85976588
+         ]
+        },
+        {
+         "op": "search",
+         "actor": 12375297,
+         "target": 64491754,
+         "effect_id": "e3",
+         "desc_idx": 1
+        },
+        {
+         "op": "activate_szone",
+         "actor": 64491754,
+         "target": 64491754,
+         "szone_seq": 0,
+         "faceup": true
+        },
+        {
+         "op": "special_summon",
+         "actor": 64491754,
+         "target": 56651978,
+         "zone": 2,
+         "from": "LOCATION_DECK",
+         "position": 4,
+         "effect_id": "e3",
+         "desc_idx": 0,
+         "cost": 70088809,
+         "cost_from": "LOCATION_HAND"
+        },
+        {
+         "op": "special_summon",
+         "actor": 56651978,
+         "target": 12375297,
+         "zone": 1,
+         "from": "LOCATION_DECK",
+         "position": 1,
+         "effect_id": "e3",
+         "desc_idx": 1
+        },
+        {
+         "op": "synchro",
+         "target": 42302563,
+         "materials": [
+          12375297,
+          56651978
+         ],
+         "zone": 1,
+         "tuner": 12375297,
+         "non_tuner": [
+          56651978
+         ]
+        },
+        {
+         "op": "recover",
+         "actor": 56651978,
+         "target": 56651978,
+         "effect_id": "e4"
+        },
+        {
+         "op": "special_summon",
+         "actor": 42302563,
+         "target": 85976588,
+         "zone": 3,
+         "from": "LOCATION_GRAVE",
+         "position": 1,
+         "effect_id": "e2",
+         "desc_idx": 0
+        },
+        {
+         "op": "place_zone",
+         "actor": 85976588,
+         "target": 24092792,
+         "szone_seq": 1,
+         "from": "LOCATION_DECK",
+         "effect_id": "e2",
+         "desc_idx": 0,
+         "faceup": true
+        },
+        {
+         "op": "special_summon",
+         "actor": 24092792,
+         "target": 12375297,
+         "zone": 3,
+         "from": "LOCATION_GRAVE",
+         "position": 1,
+         "effect_id": "e3",
+         "desc_idx": 0,
+         "cost": 85976588,
+         "cost_from": "LOCATION_MZONE"
+        },
+        {
+         "op": "synchro",
+         "target": 50954680,
+         "materials": [
+          12375297,
+          42302563
+         ],
+         "zone": 1,
+         "tuner": 12375297,
+         "non_tuner": [
+          42302563
+         ]
+        }
+       ],
+       "execution": {
+        "solved": true,
+        "end_status": "goal",
+        "plan_executed": true,
+        "steps_done": 14,
+        "plan_length": 14,
+        "prompts": 87,
+        "elapsed_sec": 0.0831,
+        "failure": null,
+        "notes": [
+         {
+          "kind": "chain_deferred",
+          "pending": 4,
+          "available": [
+           "chain:0:c84815190:d1357043041:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 6,
+          "available": [
+           "chain:0:c84815190:d1357043041:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 7,
+          "available": [
+           "chain:0:c84815190:d1357043041:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 10,
+          "available": [
+           "chain:0:c84815190:d1357043041:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 11,
+          "available": [
+           "chain:0:c84815190:d1357043041:4:0",
+           "chain:1:c56651978:d906431648:2:2",
+           "no_chain"
+          ]
+         }
+        ],
+        "goal_missing": [],
+        "goal_hit_step": 87,
+        "core_errors": [],
+        "final": {
+         "turn_player": 0,
+         "turn_count": 1,
+         "phase": 4,
+         "field": [
+          {
+           "code": 50954680,
+           "sequence": 1,
+           "position": 1,
+           "overlays": []
+          },
+          {
+           "code": 84815190,
+           "sequence": 0,
+           "position": 1,
+           "overlays": []
+          }
+         ],
+         "field_codes": [
+          50954680,
+          84815190
+         ],
+         "field_slots": {
+          "1": 50954680,
+          "0": 84815190
+         },
+         "szone": [
+          {
+           "code": 64491754,
+           "sequence": 0,
+           "position": 5,
+           "faceup": true
+          },
+          {
+           "code": 24092792,
+           "sequence": 1,
+           "position": 5,
+           "faceup": true
+          }
+         ],
+         "faceup_szone": [
+          24092792,
+          64491754
+         ],
+         "set_szone": [],
+         "hand": [
+          97556336,
+          97268402,
+          56651978
+         ],
+         "hand_codes": [
+          56651978,
+          97268402,
+          97556336
+         ],
+         "grave": [
+          85976588,
+          12375297,
+          70088809,
+          12375297,
+          42302563
+         ],
+         "removed": [],
+         "extra": [
+          5914858,
+          22850702,
+          79606837,
+          60465049,
+          78693036,
+          37675907,
+          33158448,
+          98506199,
+          93125329,
+          87188910,
+          73580471
+         ],
+         "extra_codes": [],
+         "overlays": [],
+         "normal_activity": [
+          1,
+          0
+         ],
+         "normal_used": true,
+         "deck_counts": [
+          36,
+          0
+         ],
+         "locks": {
+          "0": {
+           "cannot_ss": true,
+           "cannot_summon": false,
+           "cannot_activate": false
+          },
+          "1": {
+           "cannot_ss": false,
+           "cannot_summon": false,
+           "cannot_activate": false
+          }
+         }
+        }
+       }
+      },
+      "replan_verified": true,
+      "alternative_found_by_replan": false,
+      "outcome": "math_negative_engine_true",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       14558127,
+       70488851,
+       89631139,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       14558127,
+       23434538,
+       42141493,
+       97268402,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       10266279,
+       14558127,
+       14558127,
+       56651978,
+       89631139
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       56651978,
+       59581480,
+       89631139
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_c36b50dc4488d06e",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          42141493
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2444
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       10266279,
+       42141493,
+       70488851,
+       97268402,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       13597785,
+       13597785,
+       25661743,
+       89631139,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2411
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       24092792,
+       59581480,
+       64491754,
+       89631139
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "engine_verified",
+       "steps_done": 17,
+       "failure": null,
+       "goal_missing": [],
+       "plan": [
+        {
+         "op": "activate_szone",
+         "actor": 64491754,
+         "target": 64491754,
+         "szone_seq": 0,
+         "faceup": true
+        },
+        {
+         "op": "special_summon",
+         "actor": 64491754,
+         "target": 13597785,
+         "zone": 0,
+         "from": "LOCATION_DECK",
+         "position": 4,
+         "effect_id": "e3",
+         "desc_idx": 0,
+         "cost": 59581480,
+         "cost_from": "LOCATION_HAND"
+        },
+        {
+         "op": "search",
+         "actor": 13597785,
+         "target": 56651978,
+         "effect_id": "e2",
+         "desc_idx": 0
+        },
+        {
+         "op": "normal_summon",
+         "actor": 9742784,
+         "target": 9742784,
+         "zone": 1,
+         "tributes": [],
+         "tribute_codes": []
+        },
+        {
+         "op": "synchro",
+         "target": 33158448,
+         "materials": [
+          9742784,
+          13597785
+         ],
+         "zone": 0,
+         "tuner": 9742784,
+         "non_tuner": [
+          13597785
+         ]
+        },
+        {
+         "op": "self_summon",
+         "actor": 9742784,
+         "target": 9742784,
+         "zone": 1,
+         "from": "grave",
+         "position": 1,
+         "effect_id": "e2",
+         "desc_idx": null,
+         "cost": 89631139,
+         "cost_from": "LOCATION_HAND"
+        },
+        {
+         "op": "synchro",
+         "target": 50954680,
+         "materials": [
+          9742784,
+          33158448
+         ],
+         "zone": 0,
+         "tuner": 9742784,
+         "non_tuner": [
+          33158448
+         ]
+        },
+        {
+         "op": "self_summon",
+         "actor": 56651978,
+         "target": 56651978,
+         "zone": 2,
+         "from": "hand",
+         "position": 1,
+         "effect_id": "e1",
+         "desc_idx": 0,
+         "cost": 64491754,
+         "cost_from": "LOCATION_ONFIELD"
+        },
+        {
+         "op": "special_summon",
+         "actor": 56651978,
+         "target": 12375297,
+         "zone": 1,
+         "from": "LOCATION_DECK",
+         "position": 1,
+         "effect_id": "e3",
+         "desc_idx": 1
+        },
+        {
+         "op": "level_change",
+         "actor": 12375297,
+         "target": 56651978,
+         "delta": 3,
+         "effect_id": "e2"
+        },
+        {
+         "op": "synchro",
+         "target": 84815190,
+         "materials": [
+          12375297,
+          56651978
+         ],
+         "zone": 1,
+         "tuner": 12375297,
+         "non_tuner": [
+          56651978
+         ]
+        },
+        {
+         "op": "recover",
+         "actor": 56651978,
+         "target": 56651978,
+         "effect_id": "e4"
+        },
+        {
+         "op": "search",
+         "actor": 12375297,
+         "target": 85976588,
+         "effect_id": "e3",
+         "desc_idx": 1
+        },
+        {
+         "op": "self_special",
+         "actor": 85976588,
+         "target": 85976588,
+         "zone": 2,
+         "center_only": true
+        },
+        {
+         "op": "place_zone",
+         "actor": 85976588,
+         "target": 24092792,
+         "szone_seq": 0,
+         "from": "LOCATION_HAND",
+         "effect_id": "e2",
+         "desc_idx": 0,
+         "faceup": true
+        },
+        {
+         "op": "special_summon",
+         "actor": 24092792,
+         "target": 59581480,
+         "zone": 3,
+         "from": "LOCATION_GRAVE",
+         "position": 1,
+         "effect_id": "e3",
+         "desc_idx": 0,
+         "cost": 85976588,
+         "cost_from": "LOCATION_MZONE"
+        },
+        {
+         "op": "place_zone",
+         "actor": 59581480,
+         "target": 64491754,
+         "szone_seq": 1,
+         "from": "LOCATION_DECK",
+         "effect_id": "e2",
+         "desc_idx": 0,
+         "faceup": true
+        }
+       ],
+       "execution": {
+        "solved": true,
+        "end_status": "goal",
+        "plan_executed": true,
+        "steps_done": 17,
+        "plan_length": 17,
+        "prompts": 106,
+        "elapsed_sec": 0.1301,
+        "failure": null,
+        "notes": [
+         {
+          "kind": "chain_deferred",
+          "pending": 5,
+          "available": [
+           "chain:0:c56651978:d906431648:2:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 5,
+          "available": [
+           "chain:0:c56651978:d906431648:2:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 7,
+          "available": [
+           "chain:0:c50954680:d815274880:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 8,
+          "available": [
+           "chain:0:c50954680:d815274880:4:0",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 12,
+          "available": [
+           "chain:0:c50954680:d815274880:4:0",
+           "chain:1:c84815190:d1357043041:4:1",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 14,
+          "available": [
+           "chain:0:c50954680:d815274880:4:0",
+           "chain:1:c84815190:d1357043041:4:1",
+           "no_chain"
+          ]
+         },
+         {
+          "kind": "chain_deferred",
+          "pending": 16,
+          "available": [
+           "chain:0:c50954680:d815274880:4:0",
+           "chain:1:c84815190:d1357043041:4:1",
+           "no_chain"
+          ]
+         }
+        ],
+        "goal_missing": [],
+        "goal_hit_step": 106,
+        "core_errors": [],
+        "final": {
+         "turn_player": 0,
+         "turn_count": 1,
+         "phase": 4,
+         "field": [
+          {
+           "code": 59581480,
+           "sequence": 3,
+           "position": 1,
+           "overlays": []
+          },
+          {
+           "code": 50954680,
+           "sequence": 0,
+           "position": 1,
+           "overlays": []
+          },
+          {
+           "code": 84815190,
+           "sequence": 1,
+           "position": 1,
+           "overlays": []
+          }
+         ],
+         "field_codes": [
+          50954680,
+          59581480,
+          84815190
+         ],
+         "field_slots": {
+          "3": 59581480,
+          "0": 50954680,
+          "1": 84815190
+         },
+         "szone": [
+          {
+           "code": 24092792,
+           "sequence": 0,
+           "position": 5,
+           "faceup": true
+          },
+          {
+           "code": 64491754,
+           "sequence": 1,
+           "position": 5,
+           "faceup": true
+          }
+         ],
+         "faceup_szone": [
+          24092792,
+          64491754
+         ],
+         "set_szone": [],
+         "hand": [
+          56651978
+         ],
+         "hand_codes": [
+          56651978
+         ],
+         "grave": [
+          64491754,
+          89631139,
+          13597785,
+          12375297,
+          85976588,
+          33158448
+         ],
+         "removed": [
+          9742784
+         ],
+         "extra": [
+          98506199,
+          79606837,
+          78693036,
+          73580471,
+          5914858,
+          93125329,
+          87188910,
+          60465049,
+          42302563,
+          22850702,
+          37675907
+         ],
+         "extra_codes": [],
+         "overlays": [],
+         "normal_activity": [
+          1,
+          0
+         ],
+         "normal_used": true,
+         "deck_counts": [
+          35,
+          0
+         ],
+         "locks": {
+          "0": {
+           "cannot_ss": true,
+           "cannot_summon": false,
+           "cannot_activate": false
+          },
+          "1": {
+           "cannot_ss": false,
+           "cannot_summon": false,
+           "cannot_activate": false
+          }
+         }
+        }
+       }
+      },
+      "replan_verified": true,
+      "alternative_found_by_replan": false,
+      "outcome": "math_negative_engine_true",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       13597785,
+       14558127,
+       70488851,
+       97556336,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3035
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       13597785,
+       14558127,
+       14558127,
+       23434538,
+       89631139
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2685
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       42141493,
+       59581480,
+       70488851,
+       94145021
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          42141493
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.1989
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       12375297,
+       14558127,
+       25661743,
+       56651978,
+       70488851
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_c36b50dc4488d06e"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_c36b50dc4488d06e",
+        "assignment": [
+         [
+          0,
+          12375297
+         ],
+         [
+          9,
+          70488851
+         ],
+         [
+          7,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 13,
+        "plan_length": 13,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3351
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       64491754,
+       85976588,
+       89631139,
+       94145021,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "yaosheng_45"
+     }
+    ],
+    "engine_verified_rate": 0.5625,
+    "engine_verified_ci95": [
+     0.331782,
+     0.769016
+    ]
+   }
+  },
+  "duplicated_components": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 1,
+    "12375297": 3,
+    "13597785": 3,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 1
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907,
+    5559570
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 541823,
+     "denominator": 658008,
+     "probability": 0.8234291984291985,
+     "percent": 82.34292
+    },
+    "pair": {
+     "numerator": 472011,
+     "denominator": 658008,
+     "probability": 0.7173332239121712,
+     "percent": 71.733322
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "true_positive": 13,
+     "unknown_budget": 3
+    },
+    "fixed_route_verified": 13,
+    "replan_only_verified": 0,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       12375297,
+       13597785,
+       59581480,
+       59581480,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_6f7a86b1cbd432a4",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_09507c1da74811a2",
+       "tac_f242c4a4278e3757"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2659
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       56651978,
+       64491754,
+       70088809,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b",
+       "tac_c36b50dc4488d06e",
+       "tac_7182feb54b76ac86"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2871
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       12375297,
+       13597785,
+       24092792,
+       64491754,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2919
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       42141493,
+       42141493,
+       59581480,
+       85976588,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          42141493
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2544
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       13597785,
+       56651978,
+       59581480,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_72af2050daf7225b",
+       "tac_ec6ad47d29e9b137",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_c36b50dc4488d06e",
+       "tac_09507c1da74811a2",
+       "tac_13156663bca02808",
+       "tac_92dbdeaeaaa05a2c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3467
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       14558127,
+       23434538,
+       56651978,
+       56651978,
+       59581480
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_c36b50dc4488d06e",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          23434538
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2663
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       10266279,
+       42141493,
+       85976588,
+       97268402,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       56651978,
+       85976588,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_c36b50dc4488d06e",
+       "tac_7182feb54b76ac86"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_c36b50dc4488d06e",
+        "assignment": [
+         [
+          0,
+          85976588
+         ],
+         [
+          9,
+          42141493
+         ],
+         [
+          7,
+          56651978
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 13,
+        "plan_length": 13,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2425
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       9742784,
+       10266279,
+       42141493,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       14558127,
+       59581480,
+       85976588,
+       97268402,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_343b9ec3a5783711",
+       "tac_13156663bca02808"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_343b9ec3a5783711",
+        "assignment": [
+         [
+          2,
+          85976588
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3208
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       13597785,
+       14558127,
+       56651978,
+       59581480
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_343b9ec3a5783711",
+       "tac_74572700f0b9cfd7",
+       "tac_c36b50dc4488d06e",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2521
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       24092792,
+       42141493,
+       64491754,
+       85976588,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          85976588
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2733
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       12375297,
+       13597785,
+       42141493,
+       70088809,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3288
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       13597785,
+       13597785,
+       14558127,
+       94145021
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2462
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       10266279,
+       13597785,
+       42141493,
+       70088809,
+       85976588
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2672
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       23434538,
+       42141493,
+       85976588,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "duplicated_components"
+     }
+    ],
+    "engine_verified_rate": 0.8125,
+    "engine_verified_ci95": [
+     0.569906,
+     0.934085
+    ]
+   }
+  },
+  "reduced_starters": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 2,
+    "12375297": 3,
+    "13597785": 1,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "25661743": 2,
+    "42141493": 3,
+    "56651978": 1,
+    "59438930": 1,
+    "59581480": 1,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 1,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907,
+    5559570
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 361569,
+     "denominator": 658008,
+     "probability": 0.5494902797534377,
+     "percent": 54.949028
+    },
+    "pair": {
+     "numerator": 208605,
+     "denominator": 658008,
+     "probability": 0.3170250209723894,
+     "percent": 31.702502
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "true_positive": 8,
+     "unknown_budget": 8
+    },
+    "fixed_route_verified": 8,
+    "replan_only_verified": 0,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       12375297,
+       12375297,
+       64491754,
+       64491754,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          12375297
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2542
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       42141493,
+       70088809,
+       85976588,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       12375297,
+       13597785,
+       25661743,
+       70088809,
+       70088809
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3058
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       25661743,
+       42141493,
+       64491754,
+       85976588,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          85976588
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2872
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       14558127,
+       59438930,
+       64491754,
+       70088809,
+       85976588
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2346
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       14558127,
+       24092792,
+       56651978,
+       59438930,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_c36b50dc4488d06e"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_c36b50dc4488d06e",
+        "assignment": [
+         [
+          0,
+          24092792
+         ],
+         [
+          9,
+          59438930
+         ],
+         [
+          7,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 13,
+        "plan_length": 13,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3316
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       10266279,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       59438930,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       9742784,
+       10266279,
+       42141493,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       14558127,
+       64491754,
+       85976588,
+       97268402,
+       97556336
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          14558127
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.2371
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       12375297,
+       14558127,
+       59438930,
+       64491754
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_72af2050daf7225b"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_72af2050daf7225b",
+        "assignment": [
+         [
+          1,
+          9742784
+         ]
+        ],
+        "status": "engine_verified",
+        "steps_done": 15,
+        "plan_length": 15,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.238
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       24092792,
+       42141493,
+       70088809,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       12375297,
+       14558127,
+       42141493,
+       70488851,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       12375297,
+       13597785,
+       14558127,
+       97268402
+      ],
+      "math_any": true,
+      "math_feasible_routes": [
+       "tac_66f04d1bfd993647",
+       "tac_e6bb0c6b6a8a3b3e",
+       "tac_c1b8ad61c38aa0eb",
+       "tac_74572700f0b9cfd7",
+       "tac_a2a710841e95b57c"
+      ],
+      "fixed_attempts": [
+       {
+        "route_id": "tac_66f04d1bfd993647",
+        "assignment": [],
+        "status": "engine_verified",
+        "steps_done": 16,
+        "plan_length": 16,
+        "failure": null,
+        "goal_missing": [],
+        "elapsed_sec": 0.3452
+       }
+      ],
+      "fixed_verified": true,
+      "fixed_route_replay_verified": true,
+      "replan": null,
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "true_positive",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       10266279,
+       14558127,
+       42141493,
+       70488851,
+       94145021
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       24092792,
+       25661743,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "reduced_starters"
+     }
+    ],
+    "engine_verified_rate": 0.5,
+    "engine_verified_ci95": [
+     0.279992,
+     0.720008
+    ]
+   }
+  },
+  "random_legal_median": {
+   "main_counts": {
+    "9742784": 1,
+    "10266279": 3,
+    "12375297": 2,
+    "14558127": 3,
+    "23434538": 1,
+    "24092792": 3,
+    "25661743": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "70088809": 3,
+    "85976588": 3,
+    "94145021": 2,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "extra": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907,
+    5559570
+   ],
+   "math_coverage": {
+    "full": {
+     "numerator": 0,
+     "denominator": 658008,
+     "probability": 0.0,
+     "percent": 0.0
+    },
+    "pair": {
+     "numerator": 165187,
+     "denominator": 658008,
+     "probability": 0.2510410207778629,
+     "percent": 25.104102
+    }
+   },
+   "engine": {
+    "n": 16,
+    "outcomes": {
+     "unknown_budget": 16
+    },
+    "fixed_route_verified": 0,
+    "replan_only_verified": 0,
+    "failure_reasons": {},
+    "records": [
+     {
+      "seed": 2000,
+      "hand": [
+       12375297,
+       12375297,
+       59581480,
+       59581480,
+       70088809
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2001,
+      "hand": [
+       14558127,
+       42141493,
+       59581480,
+       85976588,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2002,
+      "hand": [
+       10266279,
+       14558127,
+       25661743,
+       70088809,
+       70088809
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2003,
+      "hand": [
+       25661743,
+       42141493,
+       59581480,
+       85976588,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2004,
+      "hand": [
+       14558127,
+       56651978,
+       59438930,
+       70088809,
+       85976588
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2005,
+      "hand": [
+       23434538,
+       24092792,
+       56651978,
+       56651978,
+       59581480
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2006,
+      "hand": [
+       10266279,
+       42141493,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2007,
+      "hand": [
+       42141493,
+       56651978,
+       56651978,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2008,
+      "hand": [
+       9742784,
+       10266279,
+       42141493,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2009,
+      "hand": [
+       14558127,
+       59438930,
+       85976588,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2010,
+      "hand": [
+       9742784,
+       12375297,
+       23434538,
+       56651978,
+       59581480
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "budget_exhausted",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2011,
+      "hand": [
+       25661743,
+       42141493,
+       70088809,
+       94145021,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2012,
+      "hand": [
+       12375297,
+       14558127,
+       42141493,
+       70088809,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2013,
+      "hand": [
+       9742784,
+       12375297,
+       14558127,
+       14558127,
+       97268402
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2014,
+      "hand": [
+       10266279,
+       14558127,
+       42141493,
+       70088809,
+       94145021
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     },
+     {
+      "seed": 2015,
+      "hand": [
+       24092792,
+       25661743,
+       94145021,
+       97268402,
+       97556336
+      ],
+      "math_any": false,
+      "math_feasible_routes": [],
+      "fixed_attempts": [],
+      "fixed_verified": false,
+      "fixed_route_replay_verified": false,
+      "replan": {
+       "algorithm": "greedy",
+       "heuristic": "goal_count",
+       "status": "abstract_model_not_found",
+       "steps_done": null,
+       "failure": null,
+       "goal_missing": null,
+       "plan": [],
+       "execution": null
+      },
+      "replan_verified": false,
+      "alternative_found_by_replan": false,
+      "outcome": "unknown_budget",
+      "goal_name": "full",
+      "deck": "random_legal_median"
+     }
+    ],
+    "engine_verified_rate": 0.0,
+    "engine_verified_ci95": [
+     0.0,
+     0.193613
+    ]
+   }
+  },
+  "random_legal_population": {
+   "n_decks": 20,
+   "seeds": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039
+   ],
+   "full_percent_min": 0.0,
+   "full_percent_mean": 18.68317,
+   "full_percent_max": 68.348409,
+   "selected_median_index": 16
+  }
+ },
+ "per_card_table": [
+  {
+   "code": 9742784,
+   "name": "喷气同调士",
+   "original_count": 1,
+   "program_count": 1,
+   "coverage_if_minus_1": 82.185779,
+   "coverage_if_plus_1": 81.23387,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.125,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 9,
+   "hand_route_count": 1,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; generic_cost/substitute; routes hand=1 deck=0 generic=9"
+  },
+  {
+   "code": 10266279,
+   "name": "狱神影精-朱诺白化精",
+   "original_count": 1,
+   "program_count": 0,
+   "coverage_if_minus_1": null,
+   "coverage_if_plus_1": 81.300324,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.0,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 18,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=18"
+  },
+  {
+   "code": 12375297,
+   "name": "耀圣诗之狱神精",
+   "original_count": 2,
+   "program_count": 3,
+   "coverage_if_minus_1": 80.824093,
+   "coverage_if_plus_1": 81.756423,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.79236058,
+   "generic_route_count": 13,
+   "hand_route_count": 2,
+   "deck_route_count": 15,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; search_target; generic_cost/substitute; routes hand=2 deck=15 generic=13"
+  },
+  {
+   "code": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 78.487192,
+   "coverage_if_plus_1": 84.48141,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.99858179,
+   "generic_route_count": 13,
+   "hand_route_count": 7,
+   "deck_route_count": 5,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; search_target; generic_cost/substitute; routes hand=7 deck=5 generic=13"
+  },
+  {
+   "code": 14558127,
+   "name": "灰流丽",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 82.185779,
+   "coverage_if_plus_1": 81.23387,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 10,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=10"
+  },
+  {
+   "code": 23434538,
+   "name": "增殖的G",
+   "original_count": 1,
+   "program_count": 1,
+   "coverage_if_minus_1": 82.111464,
+   "coverage_if_plus_1": 81.300324,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.125,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 18,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=18"
+  },
+  {
+   "code": 24092792,
+   "name": "耀圣之诗～狂奏之狂想曲～",
+   "original_count": 1,
+   "program_count": 3,
+   "coverage_if_minus_1": 81.014669,
+   "coverage_if_plus_1": 81.59923,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.78676878,
+   "generic_route_count": 4,
+   "hand_route_count": 0,
+   "deck_route_count": 15,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "search_target; generic_cost/substitute; routes hand=0 deck=15 generic=4"
+  },
+  {
+   "code": 25661743,
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "original_count": 3,
+   "program_count": 0,
+   "coverage_if_minus_1": null,
+   "coverage_if_plus_1": 81.095893,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.0,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 1,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_a2a710841e95b57c"
+   ],
+   "substitute_codes": [
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=1"
+  },
+  {
+   "code": 42141493,
+   "name": "欢聚友伴·茸茸长尾山雀",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 82.164655,
+   "coverage_if_plus_1": 81.258423,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 15,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c36b50dc4488d06e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=15"
+  },
+  {
+   "code": 56651978,
+   "name": "耀圣之风诗 蕾吉娜",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 79.745535,
+   "coverage_if_plus_1": 83.428165,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.925078,
+   "generic_route_count": 15,
+   "hand_route_count": 2,
+   "deck_route_count": 10,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; search_target; generic_cost/substitute; routes hand=2 deck=10 generic=15"
+  },
+  {
+   "code": 59438930,
+   "name": "幽鬼兔",
+   "original_count": 1,
+   "program_count": 1,
+   "coverage_if_minus_1": 82.170278,
+   "coverage_if_plus_1": 81.247481,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.125,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 12,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=12"
+  },
+  {
+   "code": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 78.49707,
+   "coverage_if_plus_1": 84.477274,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.99816308,
+   "generic_route_count": 21,
+   "hand_route_count": 6,
+   "deck_route_count": 2,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; search_target; generic_cost/substitute; routes hand=6 deck=2 generic=21"
+  },
+  {
+   "code": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "original_count": 2,
+   "program_count": 3,
+   "coverage_if_minus_1": 78.578832,
+   "coverage_if_plus_1": 84.394808,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.99513306,
+   "generic_route_count": 4,
+   "hand_route_count": 3,
+   "deck_route_count": 12,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; search_target; generic_cost/substitute; routes hand=3 deck=12 generic=4"
+  },
+  {
+   "code": 70088809,
+   "name": "调和之天救龙",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 82.111464,
+   "coverage_if_plus_1": 81.300324,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 18,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70488851,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=18"
+  },
+  {
+   "code": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "original_count": 2,
+   "program_count": 0,
+   "coverage_if_minus_1": null,
+   "coverage_if_plus_1": 81.300324,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.0,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 18,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    85976588,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=18"
+  },
+  {
+   "code": 85976588,
+   "name": "耀圣之月诗 福尔图娜",
+   "original_count": 1,
+   "program_count": 3,
+   "coverage_if_minus_1": 80.824093,
+   "coverage_if_plus_1": 81.756423,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": 0.79236058,
+   "generic_route_count": 15,
+   "hand_route_count": 0,
+   "deck_route_count": 15,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_66f04d1bfd993647",
+    "tac_6f7a86b1cbd432a4",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    94145021,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "search_target",
+    "generic_cost/substitute"
+   ],
+   "reason": "search_target; generic_cost/substitute; routes hand=0 deck=15 generic=15"
+  },
+  {
+   "code": 94145021,
+   "name": "小丑与锁鸟",
+   "original_count": 2,
+   "program_count": 2,
+   "coverage_if_minus_1": 82.164655,
+   "coverage_if_plus_1": 81.258423,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.23717949,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 15,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c36b50dc4488d06e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    97268402,
+    97556336
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=15"
+  },
+  {
+   "code": 97268402,
+   "name": "效果遮蒙者",
+   "original_count": 3,
+   "program_count": 3,
+   "coverage_if_minus_1": 82.170278,
+   "coverage_if_plus_1": 81.247481,
+   "plus_1_over_max3": true,
+   "hand_draw_prob": 0.33755061,
+   "coverage_with_card_in_hand": null,
+   "generic_route_count": 12,
+   "hand_route_count": 1,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97556336
+   ],
+   "roles": [
+    "starter/supplement",
+    "generic_cost/substitute"
+   ],
+   "reason": "starter/supplement; generic_cost/substitute; routes hand=1 deck=0 generic=12"
+  },
+  {
+   "code": 97556336,
+   "name": "无垢者 米底乌斯",
+   "original_count": 2,
+   "program_count": 2,
+   "coverage_if_minus_1": 82.111464,
+   "coverage_if_plus_1": 81.300324,
+   "plus_1_over_max3": false,
+   "hand_draw_prob": 0.23717949,
+   "coverage_with_card_in_hand": 0.75675676,
+   "generic_route_count": 18,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "tactics_participated": [
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_72af2050daf7225b",
+    "tac_74572700f0b9cfd7",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_c36b50dc4488d06e",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_f242c4a4278e3757"
+   ],
+   "substitute_codes": [
+    9742784,
+    10266279,
+    12375297,
+    13597785,
+    14558127,
+    23434538,
+    24092792,
+    25661743,
+    42141493,
+    56651978,
+    59438930,
+    59581480,
+    64491754,
+    70088809,
+    70488851,
+    85976588,
+    94145021,
+    97268402
+   ],
+   "roles": [
+    "generic_cost/substitute"
+   ],
+   "reason": "generic_cost/substitute; routes hand=0 deck=0 generic=18"
+  }
+ ],
+ "elapsed_sec": 21.1993
+}

@@ -1,0 +1,854 @@
+{
+ "goal_routes": 15,
+ "base_coverage_percent": 82.34292,
+ "cards": {
+  "12375297": {
+   "card": 12375297,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.79236058,
+   "hand_route_count": 2,
+   "deck_route_count": 15,
+   "generic_route_count": 9,
+   "independent_start": [],
+   "supplement": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_f242c4a4278e3757"
+   ],
+   "invalidate_on_zero_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_f242c4a4278e3757",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_f242c4a4278e3757",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_f242c4a4278e3757"
+   ],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.16971222,
+   "replan_recovery_prob": 0.16971222,
+   "consumed_as_cost_prob": 0.06127129,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.07008881,
+   "unreachable_interval": [
+    0.07008881,
+    0.07008881
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 0.0,
+     "numerator": 0
+    },
+    "1": {
+     "coverage_percent": 71.043969,
+     "numerator": 467475
+    },
+    "2": {
+     "coverage_percent": 80.824093,
+     "numerator": 531829
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 71.043969,
+    "1->2": 9.780124,
+    "2->3": 1.518827
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "13597785": {
+   "card": 13597785,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.99858179,
+   "hand_route_count": 7,
+   "deck_route_count": 5,
+   "generic_route_count": 9,
+   "independent_start": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7"
+   ],
+   "supplement": [
+    "tac_ec6ad47d29e9b137",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c"
+   ],
+   "invalidate_on_zero_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c"
+   ],
+   "deck_route_ids": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_343b9ec3a5783711",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.0,
+   "replan_recovery_prob": 0.0,
+   "consumed_as_cost_prob": 0.04616357,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.00047872,
+   "unreachable_interval": [
+    0.00047872,
+    0.00047872
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 45.522851,
+     "numerator": 299544
+    },
+    "1": {
+     "coverage_percent": 73.90898,
+     "numerator": 486327
+    },
+    "2": {
+     "coverage_percent": 78.487192,
+     "numerator": 516452
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 28.386129,
+    "1->2": 4.578212,
+    "2->3": 3.855728
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "24092792": {
+   "card": 24092792,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.78676878,
+   "hand_route_count": 0,
+   "deck_route_count": 15,
+   "generic_route_count": 4,
+   "independent_start": [],
+   "supplement": [],
+   "invalidate_on_zero_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.26557428,
+   "replan_recovery_prob": 0.26557428,
+   "consumed_as_cost_prob": 0.03384761,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.07197633,
+   "unreachable_interval": [
+    0.07197633,
+    0.07197633
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 0.0,
+     "numerator": 0
+    },
+    "1": {
+     "coverage_percent": 71.497611,
+     "numerator": 470460
+    },
+    "2": {
+     "coverage_percent": 81.014669,
+     "numerator": 533083
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 71.497611,
+    "1->2": 9.517058,
+    "2->3": 1.328251
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "56651978": {
+   "card": 56651978,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.925078,
+   "hand_route_count": 2,
+   "deck_route_count": 10,
+   "generic_route_count": 9,
+   "independent_start": [
+    "tac_c36b50dc4488d06e"
+   ],
+   "supplement": [
+    "tac_7182feb54b76ac86"
+   ],
+   "invalidate_on_zero_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [
+    "tac_c36b50dc4488d06e",
+    "tac_7182feb54b76ac86"
+   ],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.01039501,
+   "replan_recovery_prob": 0.01039501,
+   "consumed_as_cost_prob": 0.06511471,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.02528997,
+   "unreachable_interval": [
+    0.02528997,
+    0.02528997
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 49.585567,
+     "numerator": 326277
+    },
+    "1": {
+     "coverage_percent": 76.505909,
+     "numerator": 503415
+    },
+    "2": {
+     "coverage_percent": 79.745535,
+     "numerator": 524732
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 26.920342,
+    "1->2": 3.239626,
+    "2->3": 2.597385
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "59581480": {
+   "card": 59581480,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.99816308,
+   "hand_route_count": 6,
+   "deck_route_count": 2,
+   "generic_route_count": 12,
+   "independent_start": [
+    "tac_343b9ec3a5783711",
+    "tac_13156663bca02808"
+   ],
+   "supplement": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_09507c1da74811a2",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_f242c4a4278e3757"
+   ],
+   "invalidate_on_zero_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_f242c4a4278e3757",
+    "tac_66f04d1bfd993647",
+    "tac_7182feb54b76ac86"
+   ],
+   "unlock_routes": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_f242c4a4278e3757",
+    "tac_66f04d1bfd993647",
+    "tac_7182feb54b76ac86"
+   ],
+   "hand_route_ids": [
+    "tac_6f7a86b1cbd432a4",
+    "tac_343b9ec3a5783711",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_f242c4a4278e3757"
+   ],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_7182feb54b76ac86"
+   ],
+   "generic_route_ids": [
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.00121275,
+   "replan_recovery_prob": 0.00121275,
+   "consumed_as_cost_prob": 0.06987453,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.00062005,
+   "unreachable_interval": [
+    0.00062005,
+    0.00062005
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 68.546735,
+     "numerator": 451043
+    },
+    "1": {
+     "coverage_percent": 73.945454,
+     "numerator": 486567
+    },
+    "2": {
+     "coverage_percent": 78.49707,
+     "numerator": 516517
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 5.398719,
+    "1->2": 4.551616,
+    "2->3": 3.84585
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "64491754": {
+   "card": 64491754,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.99513306,
+   "hand_route_count": 3,
+   "deck_route_count": 12,
+   "generic_route_count": 4,
+   "independent_start": [
+    "tac_72af2050daf7225b"
+   ],
+   "supplement": [
+    "tac_ec6ad47d29e9b137",
+    "tac_92dbdeaeaaa05a2c"
+   ],
+   "invalidate_on_zero_routes": [
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_92dbdeaeaaa05a2c"
+   ],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.00124011,
+   "replan_recovery_prob": 0.00124011,
+   "consumed_as_cost_prob": 0.03384761,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.00164284,
+   "unreachable_interval": [
+    0.00164284,
+    0.00164284
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 0.0,
+     "numerator": 0
+    },
+    "1": {
+     "coverage_percent": 74.10609,
+     "numerator": 487624
+    },
+    "2": {
+     "coverage_percent": 78.578832,
+     "numerator": 517055
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 74.10609,
+    "1->2": 4.472742,
+    "2->3": 3.764088
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "85976588": {
+   "card": 85976588,
+   "copies": 3,
+   "natural_draw_prob": 0.33755061,
+   "duplicate_draw_prob": 0.03643725,
+   "triple_draw_prob": 0.00101215,
+   "coverage_with_card_in_hand": 0.79236058,
+   "hand_route_count": 0,
+   "deck_route_count": 15,
+   "generic_route_count": 12,
+   "independent_start": [],
+   "supplement": [],
+   "invalidate_on_zero_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "unlock_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "hand_route_ids": [],
+   "deck_route_ids": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "generic_route_ids": [
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.26746179,
+   "replan_recovery_prob": 0.26746179,
+   "consumed_as_cost_prob": 0.09919484,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.07008881,
+   "unreachable_interval": [
+    0.07008881,
+    0.07008881
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 0.0,
+     "numerator": 0
+    },
+    "1": {
+     "coverage_percent": 71.043969,
+     "numerator": 467475
+    },
+    "2": {
+     "coverage_percent": 80.824093,
+     "numerator": 531829
+    },
+    "3": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 71.043969,
+    "1->2": 9.780124,
+    "2->3": 1.518827
+   },
+   "base_coverage_percent": 82.34292
+  },
+  "97556336": {
+   "card": 97556336,
+   "copies": 2,
+   "natural_draw_prob": 0.23717949,
+   "duplicate_draw_prob": 0.01282051,
+   "triple_draw_prob": 0.0,
+   "coverage_with_card_in_hand": 0.75675676,
+   "hand_route_count": 0,
+   "deck_route_count": 0,
+   "generic_route_count": 12,
+   "independent_start": [],
+   "supplement": [],
+   "invalidate_on_zero_routes": [],
+   "unlock_routes": [],
+   "hand_route_ids": [],
+   "deck_route_ids": [],
+   "generic_route_ids": [
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_13156663bca02808",
+    "tac_92dbdeaeaaa05a2c",
+    "tac_a2a710841e95b57c",
+    "tac_7182feb54b76ac86",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_route_failure_but_alternative_prob": 0.17948718,
+   "replan_recovery_prob": 0.17948718,
+   "consumed_as_cost_prob": 0.05347807,
+   "search_target_shortage_prob": 0.0,
+   "dead_with_card_prob": 0.05769231,
+   "unreachable_interval": [
+    0.05769231,
+    0.05769231
+   ],
+   "copy_sweep": {
+    "0": {
+     "coverage_percent": 81.752653,
+     "numerator": 537939
+    },
+    "1": {
+     "coverage_percent": 82.111464,
+     "numerator": 540300
+    },
+    "2": {
+     "coverage_percent": 82.34292,
+     "numerator": 541823
+    }
+   },
+   "marginal_coverage": {
+    "0->1": 0.358811,
+    "1->2": 0.231456
+   },
+   "base_coverage_percent": 82.34292
+  }
+ },
+ "deck_counts": {
+  "9742784": 1,
+  "12375297": 3,
+  "13597785": 3,
+  "14558127": 3,
+  "23434538": 1,
+  "24092792": 3,
+  "42141493": 3,
+  "56651978": 3,
+  "59438930": 1,
+  "59581480": 3,
+  "64491754": 3,
+  "70088809": 3,
+  "85976588": 3,
+  "94145021": 2,
+  "97268402": 3,
+  "97556336": 2
+ },
+ "studied_cards": [
+  12375297,
+  13597785,
+  24092792,
+  56651978,
+  59581480,
+  64491754,
+  85976588,
+  97556336
+ ],
+ "elapsed_sec": 4.6298
+}

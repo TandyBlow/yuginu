@@ -1,0 +1,139 @@
+{
+ "schema": "r9_scenarios_v1",
+ "assumptions": "deterministic hand-loss scenarios; no opponent probability or arbitrary handtrap score",
+ "decks": {
+  "program": {
+   "hand_states": 12662,
+   "scenarios": {
+    "s0_normal_opening": {
+     "description": "5-card opening, no interruption",
+     "numerators": 541823,
+     "denominator": 658008,
+     "prob": 0.8234292,
+     "percent": 82.34292
+    },
+    "s1_one_random_card_lost": {
+     "description": "discard one random hand card before play; replan",
+     "numerators": 541823,
+     "denominator": 658008,
+     "prob": 0.8234292,
+     "percent": 82.34292
+    },
+    "s2_two_random_cards_lost": {
+     "description": "discard two random hand cards before play; replan",
+     "numerators": 485567,
+     "denominator": 658008,
+     "prob": 0.7379348,
+     "percent": 73.79348
+    },
+    "s3_named_starter_stripped": {
+     "description": "remove one copy of named starter from hand; replan",
+     "by_card": {
+      "13597785": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.22140004,
+       "conditional_coverage_after_strip": 0.65590178
+      },
+      "25661743": {
+       "hands_containing_card_prob": 0.0,
+       "covered_after_strip_prob": 0.0,
+       "conditional_coverage_after_strip": 0.0
+      },
+      "56651978": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.23601233,
+       "conditional_coverage_after_strip": 0.69919095
+      },
+      "59581480": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.22171007,
+       "conditional_coverage_after_strip": 0.65682024
+      },
+      "64491754": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.22319485,
+       "conditional_coverage_after_strip": 0.66121894
+      },
+      "70488851": {
+       "hands_containing_card_prob": 0.0,
+       "covered_after_strip_prob": 0.0,
+       "conditional_coverage_after_strip": 0.0
+      },
+      "97556336": {
+       "hands_containing_card_prob": 0.23717949,
+       "covered_after_strip_prob": 0.17487173,
+       "conditional_coverage_after_strip": 0.73729704
+      }
+     }
+    }
+   }
+  },
+  "original": {
+   "hand_states": 24882,
+   "scenarios": {
+    "s0_normal_opening": {
+     "description": "5-card opening, no interruption",
+     "numerators": 370014,
+     "denominator": 658008,
+     "prob": 0.56232447,
+     "percent": 56.232447
+    },
+    "s1_one_random_card_lost": {
+     "description": "discard one random hand card before play; replan",
+     "numerators": 370014,
+     "denominator": 658008,
+     "prob": 0.56232447,
+     "percent": 56.232447
+    },
+    "s2_two_random_cards_lost": {
+     "description": "discard two random hand cards before play; replan",
+     "numerators": 354604,
+     "denominator": 658008,
+     "prob": 0.5389053,
+     "percent": 53.89053
+    },
+    "s3_named_starter_stripped": {
+     "description": "remove one copy of named starter from hand; replan",
+     "by_card": {
+      "13597785": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.14847084,
+       "conditional_coverage_after_strip": 0.43984764
+      },
+      "25661743": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.18041574,
+       "conditional_coverage_after_strip": 0.53448501
+      },
+      "56651978": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.17524103,
+       "conditional_coverage_after_strip": 0.51915484
+      },
+      "59581480": {
+       "hands_containing_card_prob": 0.33755061,
+       "covered_after_strip_prob": 0.14878998,
+       "conditional_coverage_after_strip": 0.44079312
+      },
+      "64491754": {
+       "hands_containing_card_prob": 0.23717949,
+       "covered_after_strip_prob": 0.10981781,
+       "conditional_coverage_after_strip": 0.46301565
+      },
+      "70488851": {
+       "hands_containing_card_prob": 0.23717949,
+       "covered_after_strip_prob": 0.12454864,
+       "conditional_coverage_after_strip": 0.52512399
+      },
+      "97556336": {
+       "hands_containing_card_prob": 0.23717949,
+       "covered_after_strip_prob": 0.12454864,
+       "conditional_coverage_after_strip": 0.52512399
+      }
+     }
+    }
+   }
+  }
+ },
+ "elapsed_sec": 93.3932
+}

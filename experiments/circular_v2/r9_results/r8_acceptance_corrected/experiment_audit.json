@@ -1,0 +1,77 @@
+{
+  "schema": "r9_r8_experiment_audit_v1",
+  "scope": "all R8 experiment/acceptance runners and generic solver modules",
+  "r8_freeze": {
+    "source_modified": false,
+    "manifest": "experiments/circular_v2/r8_results/freeze_manifest.json",
+    "note": "R8 source files untouched; all corrections implemented in r9/patches.py and r9/* wrappers"
+  },
+  "checks": {
+    "starter_reuse": {
+      "acceptance_runner.py": {
+        "finding": "bug: elf_spec = core.starter_spec(ELF_CAND, 13597785) reused for every elf target; case_59581480/56651978/64491754/97556336/70488851/25661743 therefore executed with the wrong starter",
+        "affected": 9,
+        "fix": "r9/acceptance_corrected.py builds one strict spec per target starter; original results preserved",
+        "status": "confirmed_and_fixed"
+      },
+      "experiment_starters.py": {
+        "finding": "per-starter starter_spec(ELF_CAND, s) is correct; reading precomputed independent sweeps; initial_actions passes original spec to p0_legal_choices after resolve_spec(work) (minor argument mismatch, same hand)",
+        "status": "ok_with_minor_note"
+      },
+      "experiment_compare.py": {
+        "finding": "per-case starter_spec(deck, starter); fresh SemanticSource per case and per mode",
+        "status": "ok"
+      },
+      "experiment_extension.py": {
+        "finding": "single fixed starter 13597785 matches all source rows from elf_s12; no wrong starter reuse",
+        "status": "ok"
+      },
+      "experiment_extension_pairs.py": {
+        "finding": "fixed starter 13597785 matches elf_s12 pairs; no wrong starter reuse",
+        "status": "ok"
+      },
+      "experiment_perf.py": {
+        "finding": "CASES explicitly carry (deck, starter) and build starter_spec per case",
+        "status": "ok"
+      },
+      "experiment_routes.py": {
+        "finding": "ROUTES explicitly carry (deck, starter) and build spec per route",
+        "status": "ok"
+      },
+      "experiment_tactics.py": {
+        "finding": "_spec_for_dir maps elf_s*/elf_<starter>/math_<starter>/nine correctly; source cache key ('r5', extra) shares facts across starters of same deck because hand_spec name defaults to r5; facts are read-only but cache key is coarse",
+        "status": "ok_with_cache_key_note"
+      }
+    },
+    "wrong_deck_objects": {
+      "finding": "no other R8 runner found using the candidate deck for an original-deck target or vice versa; experiment_migration uses core.ELF_ORIG for original_deck explicitly",
+      "status": "ok"
+    },
+    "semantic_cache_cross_contamination": {
+      "finding": "experiment_compare creates fresh SemanticSource per case/mode; experiment_tactics reuses a source/facts cache by (spec name, extra) within a single hybrid mode; facts are not mutated by planning, but name collision ('r5') could mix facts if scope differed",
+      "status": "no_cross_mode_contamination_minor_cache_key_risk"
+    },
+    "cross_mode_script_source_pollution": {
+      "finding": "run_sweep and compare pass script_source from cfg per run; SemanticSource mode is per instance; R8 acceptance always used hybrid semantics, R9 corrected acceptance explicitly uses raw_lua_only + lua engine",
+      "status": "ok_for_r9"
+    },
+    "shared_initial_state": {
+      "finding": "runner multiprocessing initializes _W per worker per sweep; validation/compare build fresh spec and DuelSession per hand; no shared mutable initial state across hands",
+      "status": "ok"
+    },
+    "candidate_vs_original_deck": {
+      "finding": "candidate/original names are explicit in core; R9 comparison loads ELF_ORIG (40 main/14 extra) and ELF_CAND (40 main/15 extra) separately; original main counts equal candidate main; extra differs by 5559570",
+      "status": "ok"
+    },
+    "name_config_engine_input_mismatches": {
+      "acceptance_runner.py": "fixed 13597785 starter + missing grave_contains condition check (math_optional_0/1) + R8 case_condition_check ignores grave_contains",
+      "provenance": "R9 solver.audit_initial now records declared hand, actual hand, engine initial hand when probed, remaining deck, extra, deck_hash, config_hash, seed, script_source, goal, real result; config_hash separates arbitrary-cost configs",
+      "template_reuse": "R8 migration 47/47 entries consumed but terminal board missing 50954680; R9 does not use template path; fixed-route replay is validated on real engine snapshot"
+    }
+  },
+  "r8_acceptance_original": {
+    "status_counts": {"full": 20, "budget_exhausted": 6},
+    "valid_entries": 15,
+    "withdrawn_entries": 11
+  }
+}

@@ -1,0 +1,3071 @@
+{
+ "schema": "r9_validation_v1",
+ "seeds": [
+  2000,
+  2001,
+  2002,
+  2003,
+  2004,
+  2005,
+  2006,
+  2007,
+  2008,
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031
+ ],
+ "program": {
+  "n": 32,
+  "outcomes": {
+   "true_positive": 25,
+   "unknown_budget": 7
+  },
+  "fixed_route_verified": 25,
+  "replan_only_verified": 0,
+  "failure_reasons": {},
+  "records": [
+   {
+    "seed": 2000,
+    "hand": [
+     13597785,
+     13597785,
+     59581480,
+     64491754,
+     64491754
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_09507c1da74811a2"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.248
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2001,
+    "hand": [
+     14558127,
+     56651978,
+     64491754,
+     85976588,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b",
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1816
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2002,
+    "hand": [
+     12375297,
+     13597785,
+     42141493,
+     64491754,
+     70088809
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2328
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2003,
+    "hand": [
+     42141493,
+     56651978,
+     59581480,
+     85976588,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_c36b50dc4488d06e",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        42141493
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1849
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2004,
+    "hand": [
+     14558127,
+     59438930,
+     59581480,
+     64491754,
+     70088809
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b",
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808",
+     "tac_92dbdeaeaaa05a2c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1896
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2005,
+    "hand": [
+     14558127,
+     24092792,
+     56651978,
+     59438930,
+     59581480
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_c36b50dc4488d06e",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        56651978
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1989
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2006,
+    "hand": [
+     12375297,
+     42141493,
+     94145021,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2007,
+    "hand": [
+     42141493,
+     56651978,
+     59438930,
+     94145021,
+     97268402
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2008,
+    "hand": [
+     9742784,
+     12375297,
+     42141493,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2009,
+    "hand": [
+     14558127,
+     59581480,
+     85976588,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        85976588
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2824
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2010,
+    "hand": [
+     9742784,
+     13597785,
+     14558127,
+     59438930,
+     59581480
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1788
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2011,
+    "hand": [
+     24092792,
+     56651978,
+     70088809,
+     85976588,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_c36b50dc4488d06e",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_c36b50dc4488d06e",
+      "assignment": [
+       [
+        0,
+        24092792
+       ],
+       [
+        9,
+        85976588
+       ],
+       [
+        7,
+        70088809
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 13,
+      "plan_length": 13,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2196
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2012,
+    "hand": [
+     13597785,
+     14558127,
+     42141493,
+     70088809,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2625
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2013,
+    "hand": [
+     9742784,
+     13597785,
+     13597785,
+     14558127,
+     94145021
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1974
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2014,
+    "hand": [
+     12375297,
+     14558127,
+     56651978,
+     70088809,
+     85976588
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_c36b50dc4488d06e",
+      "assignment": [
+       [
+        0,
+        12375297
+       ],
+       [
+        9,
+        70088809
+       ],
+       [
+        7,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 13,
+      "plan_length": 13,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1899
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2015,
+    "hand": [
+     24092792,
+     42141493,
+     94145021,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2016,
+    "hand": [
+     12375297,
+     56651978,
+     59438930,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_6f7a86b1cbd432a4",
+     "tac_343b9ec3a5783711",
+     "tac_c36b50dc4488d06e",
+     "tac_13156663bca02808",
+     "tac_7182feb54b76ac86",
+     "tac_f242c4a4278e3757"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_6f7a86b1cbd432a4",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 17,
+      "plan_length": 17,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2513
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2017,
+    "hand": [
+     13597785,
+     64491754,
+     85976588,
+     94145021,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2412
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2018,
+    "hand": [
+     13597785,
+     24092792,
+     56651978,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_09507c1da74811a2",
+     "tac_13156663bca02808",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1992
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2019,
+    "hand": [
+     9742784,
+     13597785,
+     24092792,
+     56651978,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_a2a710841e95b57c",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2198
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2020,
+    "hand": [
+     12375297,
+     24092792,
+     59438930,
+     94145021,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2021,
+    "hand": [
+     9742784,
+     13597785,
+     24092792,
+     42141493,
+     56651978
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2122
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2022,
+    "hand": [
+     13597785,
+     23434538,
+     42141493,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1873
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2023,
+    "hand": [
+     12375297,
+     59581480,
+     59581480,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_6f7a86b1cbd432a4",
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808",
+     "tac_f242c4a4278e3757"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_6f7a86b1cbd432a4",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 17,
+      "plan_length": 17,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2385
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2024,
+    "hand": [
+     12375297,
+     14558127,
+     59438930,
+     94145021,
+     97268402
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2025,
+    "hand": [
+     14558127,
+     14558127,
+     23434538,
+     56651978,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2026,
+    "hand": [
+     59581480,
+     64491754,
+     70088809,
+     85976588,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b",
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808",
+     "tac_92dbdeaeaaa05a2c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        59581480
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1954
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2027,
+    "hand": [
+     12375297,
+     13597785,
+     24092792,
+     64491754,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2124
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2028,
+    "hand": [
+     13597785,
+     14558127,
+     59438930,
+     70088809,
+     85976588
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2371
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2029,
+    "hand": [
+     13597785,
+     13597785,
+     56651978,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.1957
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2030,
+    "hand": [
+     13597785,
+     23434538,
+     42141493,
+     56651978,
+     94145021
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2269
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   },
+   {
+    "seed": 2031,
+    "hand": [
+     9742784,
+     14558127,
+     42141493,
+     64491754,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        9742784
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2683
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "program"
+   }
+  ],
+  "deck": "program",
+  "engine_verified_rate": 0.78125,
+  "engine_verified_ci95": [
+   0.612447,
+   0.889763
+  ],
+  "math_positive_rate": 0.78125,
+  "math_positive_ci95": [
+   0.612447,
+   0.889763
+  ]
+ },
+ "original": {
+  "n": 32,
+  "outcomes": {
+   "true_positive": 23,
+   "unknown_budget": 9
+  },
+  "fixed_route_verified": 23,
+  "replan_only_verified": 0,
+  "failure_reasons": {},
+  "records": [
+   {
+    "seed": 2000,
+    "hand": [
+     13597785,
+     13597785,
+     59581480,
+     59581480,
+     64491754
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_09507c1da74811a2"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2321
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2001,
+    "hand": [
+     14558127,
+     56651978,
+     64491754,
+     70488851,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b",
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3377
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2002,
+    "hand": [
+     12375297,
+     13597785,
+     25661743,
+     64491754,
+     70088809
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2496
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2003,
+    "hand": [
+     42141493,
+     42141493,
+     59581480,
+     70488851,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        42141493
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3032
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2004,
+    "hand": [
+     14558127,
+     56651978,
+     59581480,
+     64491754,
+     70088809
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_72af2050daf7225b",
+     "tac_343b9ec3a5783711",
+     "tac_c36b50dc4488d06e",
+     "tac_13156663bca02808",
+     "tac_92dbdeaeaaa05a2c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_72af2050daf7225b",
+      "assignment": [
+       [
+        1,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 15,
+      "plan_length": 15,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3943
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2005,
+    "hand": [
+     14558127,
+     24092792,
+     56651978,
+     56651978,
+     59581480
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "budget_exhausted",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2006,
+    "hand": [
+     10266279,
+     42141493,
+     94145021,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2007,
+    "hand": [
+     42141493,
+     56651978,
+     56651978,
+     94145021,
+     97268402
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2008,
+    "hand": [
+     9742784,
+     10266279,
+     42141493,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2009,
+    "hand": [
+     14558127,
+     59581480,
+     70488851,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        70488851
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3436
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2010,
+    "hand": [
+     9742784,
+     13597785,
+     14558127,
+     56651978,
+     59581480
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3054
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2011,
+    "hand": [
+     25661743,
+     42141493,
+     70088809,
+     85976588,
+     97268402
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2012,
+    "hand": [
+     13597785,
+     14558127,
+     42141493,
+     70088809,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.4518
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2013,
+    "hand": [
+     9742784,
+     13597785,
+     13597785,
+     14558127,
+     94145021
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.5094
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2014,
+    "hand": [
+     10266279,
+     14558127,
+     42141493,
+     70088809,
+     85976588
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2015,
+    "hand": [
+     24092792,
+     42141493,
+     94145021,
+     97268402,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2016,
+    "hand": [
+     10266279,
+     56651978,
+     56651978,
+     59438930,
+     97268402
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2017,
+    "hand": [
+     13597785,
+     64491754,
+     70488851,
+     94145021,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_72af2050daf7225b",
+     "tac_ec6ad47d29e9b137",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.4033
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2018,
+    "hand": [
+     13597785,
+     25661743,
+     56651978,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_13156663bca02808",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.31
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2019,
+    "hand": [
+     9742784,
+     13597785,
+     25661743,
+     42141493,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2873
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2020,
+    "hand": [
+     12375297,
+     25661743,
+     56651978,
+     94145021,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_c36b50dc4488d06e",
+      "assignment": [
+       [
+        0,
+        12375297
+       ],
+       [
+        9,
+        94145021
+       ],
+       [
+        7,
+        97556336
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 13,
+      "plan_length": 13,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3483
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2021,
+    "hand": [
+     9742784,
+     13597785,
+     25661743,
+     42141493,
+     56651978
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_a2a710841e95b57c"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2479
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2022,
+    "hand": [
+     13597785,
+     23434538,
+     42141493,
+     59438930,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.4078
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2023,
+    "hand": [
+     12375297,
+     59581480,
+     59581480,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_6f7a86b1cbd432a4",
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808",
+     "tac_f242c4a4278e3757"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_6f7a86b1cbd432a4",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 17,
+      "plan_length": 17,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3472
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2024,
+    "hand": [
+     12375297,
+     14558127,
+     56651978,
+     94145021,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_c36b50dc4488d06e",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_c36b50dc4488d06e",
+      "assignment": [
+       [
+        0,
+        12375297
+       ],
+       [
+        9,
+        94145021
+       ],
+       [
+        7,
+        14558127
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 13,
+      "plan_length": 13,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2445
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2025,
+    "hand": [
+     14558127,
+     14558127,
+     23434538,
+     56651978,
+     97556336
+    ],
+    "math_any": false,
+    "math_feasible_routes": [],
+    "fixed_attempts": [],
+    "fixed_verified": false,
+    "fixed_route_replay_verified": false,
+    "replan": {
+     "algorithm": "greedy",
+     "heuristic": "goal_count",
+     "status": "abstract_model_not_found",
+     "steps_done": null,
+     "failure": null,
+     "goal_missing": null,
+     "plan": [],
+     "execution": null
+    },
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "unknown_budget",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2026,
+    "hand": [
+     59581480,
+     59581480,
+     70088809,
+     70488851,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        59581480
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3202
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2027,
+    "hand": [
+     10266279,
+     13597785,
+     25661743,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_343b9ec3a5783711",
+     "tac_74572700f0b9cfd7",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3699
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2028,
+    "hand": [
+     13597785,
+     14558127,
+     56651978,
+     70088809,
+     70488851
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2719
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2029,
+    "hand": [
+     13597785,
+     13597785,
+     56651978,
+     97268402,
+     97556336
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7",
+     "tac_c36b50dc4488d06e",
+     "tac_7182feb54b76ac86"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2746
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2030,
+    "hand": [
+     13597785,
+     23434538,
+     42141493,
+     42141493,
+     94145021
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_66f04d1bfd993647",
+     "tac_e6bb0c6b6a8a3b3e",
+     "tac_c1b8ad61c38aa0eb",
+     "tac_74572700f0b9cfd7"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_66f04d1bfd993647",
+      "assignment": [],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.2665
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   },
+   {
+    "seed": 2031,
+    "hand": [
+     9742784,
+     14558127,
+     42141493,
+     59581480,
+     97268402
+    ],
+    "math_any": true,
+    "math_feasible_routes": [
+     "tac_343b9ec3a5783711",
+     "tac_13156663bca02808"
+    ],
+    "fixed_attempts": [
+     {
+      "route_id": "tac_343b9ec3a5783711",
+      "assignment": [
+       [
+        2,
+        42141493
+       ]
+      ],
+      "status": "engine_verified",
+      "steps_done": 16,
+      "plan_length": 16,
+      "failure": null,
+      "goal_missing": [],
+      "elapsed_sec": 0.3564
+     }
+    ],
+    "fixed_verified": true,
+    "fixed_route_replay_verified": true,
+    "replan": null,
+    "replan_verified": false,
+    "alternative_found_by_replan": false,
+    "outcome": "true_positive",
+    "goal_name": "full",
+    "deck": "original"
+   }
+  ],
+  "deck": "original",
+  "engine_verified_rate": 0.71875,
+  "engine_verified_ci95": [
+   0.546252,
+   0.844356
+  ],
+  "math_positive_rate": 0.71875,
+  "math_positive_ci95": [
+   0.546252,
+   0.844356
+  ]
+ },
+ "targeted": {
+  "duplicate_starter": {
+   "seed": 7,
+   "hand": [
+    13597785,
+    13597785,
+    14558127,
+    59581480,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7",
+    "tac_09507c1da74811a2"
+   ],
+   "fixed_attempts": [
+    {
+     "route_id": "tac_66f04d1bfd993647",
+     "assignment": [],
+     "status": "engine_verified",
+     "steps_done": 16,
+     "plan_length": 16,
+     "failure": null,
+     "goal_missing": [],
+     "elapsed_sec": 0.3116
+    }
+   ],
+   "fixed_verified": true,
+   "fixed_route_replay_verified": true,
+   "replan": null,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "goal_name": "full",
+   "name": "duplicate_starter",
+   "hand_counts": {
+    "13597785": 2,
+    "59581480": 1,
+    "64491754": 1,
+    "14558127": 1
+   }
+  },
+  "multi_component": {
+   "seed": 7,
+   "hand": [
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    64491754
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_6f7a86b1cbd432a4",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_343b9ec3a5783711",
+    "tac_74572700f0b9cfd7",
+    "tac_c36b50dc4488d06e",
+    "tac_09507c1da74811a2",
+    "tac_f242c4a4278e3757"
+   ],
+   "fixed_attempts": [
+    {
+     "route_id": "tac_66f04d1bfd993647",
+     "assignment": [],
+     "status": "engine_verified",
+     "steps_done": 16,
+     "plan_length": 16,
+     "failure": null,
+     "goal_missing": [],
+     "elapsed_sec": 0.3451
+    }
+   ],
+   "fixed_verified": true,
+   "fixed_route_replay_verified": true,
+   "replan": null,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "goal_name": "full",
+   "name": "multi_component",
+   "hand_counts": {
+    "13597785": 1,
+    "12375297": 1,
+    "56651978": 1,
+    "64491754": 1,
+    "59581480": 1
+   }
+  },
+  "generic_cost_substitution": {
+   "seed": 7,
+   "hand": [
+    14558127,
+    42141493,
+    64491754,
+    94145021,
+    97268402
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_attempts": [
+    {
+     "route_id": "tac_72af2050daf7225b",
+     "assignment": [
+      [
+       1,
+       14558127
+      ]
+     ],
+     "status": "engine_verified",
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "goal_missing": [],
+     "elapsed_sec": 0.3597
+    }
+   ],
+   "fixed_verified": true,
+   "fixed_route_replay_verified": true,
+   "replan": null,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "goal_name": "full",
+   "name": "generic_cost_substitution",
+   "hand_counts": {
+    "64491754": 1,
+    "14558127": 1,
+    "42141493": 1,
+    "94145021": 1,
+    "97268402": 1
+   }
+  },
+  "no_free_monster_cost": {
+   "seed": 7,
+   "hand": [
+    9742784,
+    23434538,
+    24092792,
+    64491754,
+    97556336
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_72af2050daf7225b"
+   ],
+   "fixed_attempts": [
+    {
+     "route_id": "tac_72af2050daf7225b",
+     "assignment": [
+      [
+       1,
+       9742784
+      ]
+     ],
+     "status": "engine_verified",
+     "steps_done": 15,
+     "plan_length": 15,
+     "failure": null,
+     "goal_missing": [],
+     "elapsed_sec": 0.317
+    }
+   ],
+   "fixed_verified": true,
+   "fixed_route_replay_verified": true,
+   "replan": null,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "goal_name": "full",
+   "name": "no_free_monster_cost",
+   "hand_counts": {
+    "64491754": 1,
+    "24092792": 1,
+    "97556336": 1,
+    "9742784": 1,
+    "23434538": 1
+   }
+  },
+  "search_target_exhausted": {
+   "seed": 7,
+   "hand": [
+    12375297,
+    12375297,
+    12375297,
+    13597785,
+    64491754
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_attempts": [],
+   "fixed_verified": false,
+   "fixed_route_replay_verified": false,
+   "replan": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "status": "engine_verified",
+    "steps_done": 13,
+    "failure": null,
+    "goal_missing": [],
+    "plan": [
+     {
+      "op": "self_special",
+      "actor": 13597785,
+      "target": 13597785,
+      "zone": 2,
+      "center_only": true
+     },
+     {
+      "op": "search",
+      "actor": 13597785,
+      "target": 56651978,
+      "effect_id": "e2",
+      "desc_idx": 0
+     },
+     {
+      "op": "normal_summon",
+      "actor": 12375297,
+      "target": 12375297,
+      "zone": 0,
+      "tributes": [],
+      "tribute_codes": []
+     },
+     {
+      "op": "level_change",
+      "actor": 12375297,
+      "target": 13597785,
+      "delta": 3,
+      "effect_id": "e2"
+     },
+     {
+      "op": "synchro",
+      "target": 84815190,
+      "materials": [
+       12375297,
+       13597785
+      ],
+      "zone": 0,
+      "tuner": 12375297,
+      "non_tuner": [
+       13597785
+      ]
+     },
+     {
+      "op": "activate_szone",
+      "actor": 64491754,
+      "target": 64491754,
+      "szone_seq": 0,
+      "faceup": true
+     },
+     {
+      "op": "special_summon",
+      "actor": 64491754,
+      "target": 56651978,
+      "zone": 2,
+      "from": "LOCATION_DECK",
+      "position": 4,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "cost": 12375297,
+      "cost_from": "LOCATION_HAND"
+     },
+     {
+      "op": "special_summon",
+      "actor": 56651978,
+      "target": 85976588,
+      "zone": 1,
+      "from": "LOCATION_DECK",
+      "position": 1,
+      "effect_id": "e3",
+      "desc_idx": 1
+     },
+     {
+      "op": "place_zone",
+      "actor": 85976588,
+      "target": 24092792,
+      "szone_seq": 1,
+      "from": "LOCATION_DECK",
+      "effect_id": "e2",
+      "desc_idx": 0,
+      "faceup": true
+     },
+     {
+      "op": "special_summon",
+      "actor": 24092792,
+      "target": 12375297,
+      "zone": 1,
+      "from": "LOCATION_GRAVE",
+      "position": 1,
+      "effect_id": "e3",
+      "desc_idx": 0,
+      "cost": 85976588,
+      "cost_from": "LOCATION_MZONE"
+     },
+     {
+      "op": "synchro",
+      "target": 42302563,
+      "materials": [
+       12375297,
+       56651978
+      ],
+      "zone": 1,
+      "tuner": 12375297,
+      "non_tuner": [
+       56651978
+      ]
+     },
+     {
+      "op": "special_summon",
+      "actor": 42302563,
+      "target": 12375297,
+      "zone": 3,
+      "from": "LOCATION_GRAVE",
+      "position": 1,
+      "effect_id": "e2",
+      "desc_idx": 0
+     },
+     {
+      "op": "synchro",
+      "target": 50954680,
+      "materials": [
+       12375297,
+       42302563
+      ],
+      "zone": 1,
+      "tuner": 12375297,
+      "non_tuner": [
+       42302563
+      ]
+     }
+    ],
+    "execution": {
+     "solved": true,
+     "end_status": "goal",
+     "plan_executed": true,
+     "steps_done": 13,
+     "plan_length": 13,
+     "prompts": 90,
+     "elapsed_sec": 0.1221,
+     "failure": null,
+     "notes": [
+      {
+       "kind": "chain_deferred",
+       "pending": 6,
+       "available": [
+        "chain:0:c56651978:d906431648:2:1",
+        "chain:1:c84815190:d1357043041:4:0",
+        "no_chain"
+       ]
+      },
+      {
+       "kind": "chain_deferred",
+       "pending": 7,
+       "available": [
+        "chain:0:c56651978:d906431648:2:1",
+        "chain:1:c84815190:d1357043041:4:0",
+        "no_chain"
+       ]
+      },
+      {
+       "kind": "chain_deferred",
+       "pending": 8,
+       "available": [
+        "chain:0:c56651978:d906431648:2:1",
+        "chain:1:c84815190:d1357043041:4:0",
+        "no_chain"
+       ]
+      },
+      {
+       "kind": "chain_deferred",
+       "pending": 11,
+       "available": [
+        "chain:0:c56651978:d906431648:2:1",
+        "chain:1:c84815190:d1357043041:4:0",
+        "no_chain"
+       ]
+      }
+     ],
+     "goal_missing": [],
+     "goal_hit_step": 90,
+     "core_errors": [],
+     "final": {
+      "turn_player": 0,
+      "turn_count": 1,
+      "phase": 4,
+      "field": [
+       {
+        "code": 84815190,
+        "sequence": 0,
+        "position": 1,
+        "overlays": []
+       },
+       {
+        "code": 50954680,
+        "sequence": 1,
+        "position": 1,
+        "overlays": []
+       }
+      ],
+      "field_codes": [
+       50954680,
+       84815190
+      ],
+      "field_slots": {
+       "0": 84815190,
+       "1": 50954680
+      },
+      "szone": [
+       {
+        "code": 64491754,
+        "sequence": 0,
+        "position": 5,
+        "faceup": true
+       },
+       {
+        "code": 24092792,
+        "sequence": 1,
+        "position": 5,
+        "faceup": true
+       }
+      ],
+      "faceup_szone": [
+       24092792,
+       64491754
+      ],
+      "set_szone": [],
+      "hand": [
+       12375297,
+       56651978
+      ],
+      "hand_codes": [
+       12375297,
+       56651978
+      ],
+      "grave": [
+       12375297,
+       12375297,
+       13597785,
+       85976588,
+       56651978,
+       42302563
+      ],
+      "removed": [],
+      "extra": [
+       33158448,
+       87188910,
+       22850702,
+       5559570,
+       5914858,
+       93125329,
+       37675907,
+       79606837,
+       98506199,
+       60465049,
+       78693036,
+       73580471
+      ],
+      "extra_codes": [],
+      "overlays": [],
+      "normal_activity": [
+       1,
+       0
+      ],
+      "normal_used": true,
+      "deck_counts": [
+       31,
+       0
+      ],
+      "locks": {
+       "0": {
+        "cannot_ss": true,
+        "cannot_summon": false,
+        "cannot_activate": false
+       },
+       "1": {
+        "cannot_ss": false,
+        "cannot_summon": false,
+        "cannot_activate": false
+       }
+      }
+     }
+    }
+   },
+   "replan_verified": true,
+   "alternative_found_by_replan": false,
+   "outcome": "math_negative_engine_true",
+   "goal_name": "full",
+   "name": "search_target_exhausted",
+   "hand_counts": {
+    "12375297": 3,
+    "13597785": 1,
+    "64491754": 1
+   }
+  },
+  "starter_absent_hand": {
+   "seed": 7,
+   "hand": [
+    14558127,
+    42141493,
+    59438930,
+    94145021,
+    97268402
+   ],
+   "math_any": false,
+   "math_feasible_routes": [],
+   "fixed_attempts": [],
+   "fixed_verified": false,
+   "fixed_route_replay_verified": false,
+   "replan": {
+    "algorithm": "greedy",
+    "heuristic": "goal_count",
+    "status": "abstract_model_not_found",
+    "steps_done": null,
+    "failure": null,
+    "goal_missing": null,
+    "plan": [],
+    "execution": null
+   },
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "unknown_budget",
+   "goal_name": "full",
+   "name": "starter_absent_hand",
+   "hand_counts": {
+    "14558127": 1,
+    "42141493": 1,
+    "94145021": 1,
+    "97268402": 1,
+    "59438930": 1
+   }
+  },
+  "crystal_goal_hand": {
+   "seed": 7,
+   "hand": [
+    12375297,
+    13597785,
+    14558127,
+    64491754,
+    85976588
+   ],
+   "math_any": true,
+   "math_feasible_routes": [
+    "tac_66f04d1bfd993647",
+    "tac_e6bb0c6b6a8a3b3e",
+    "tac_72af2050daf7225b",
+    "tac_ec6ad47d29e9b137",
+    "tac_c1b8ad61c38aa0eb",
+    "tac_74572700f0b9cfd7"
+   ],
+   "fixed_attempts": [
+    {
+     "route_id": "tac_66f04d1bfd993647",
+     "assignment": [],
+     "status": "engine_verified",
+     "steps_done": 16,
+     "plan_length": 16,
+     "failure": null,
+     "goal_missing": [],
+     "elapsed_sec": 0.2565
+    }
+   ],
+   "fixed_verified": true,
+   "fixed_route_replay_verified": true,
+   "replan": null,
+   "replan_verified": false,
+   "alternative_found_by_replan": false,
+   "outcome": "true_positive",
+   "goal_name": "full",
+   "name": "crystal_goal_hand",
+   "hand_counts": {
+    "13597785": 1,
+    "12375297": 1,
+    "64491754": 1,
+    "85976588": 1,
+    "14558127": 1
+   }
+  }
+ },
+ "elapsed_sec": 17.1068
+}
