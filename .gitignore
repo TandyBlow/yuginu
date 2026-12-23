@@ -52,3 +52,8 @@ slurm_*.sh
 # --- R11 deliverable candidate decks ---
 !experiments/circular_v2/r11_results/decks/
 !experiments/circular_v2/r11_results/decks/*.ydk
+
+# --- R12 reproducible cache (sqlite/json, not committed) ---
+experiments/circular_v2/r12_cache/
+experiments/circular_v2/r12_results/wuzhi_discover_d3.json
+experiments/circular_v2/r12_results/discover_36458063_d1_smoke.json

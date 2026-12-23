@@ -1,0 +1,216 @@
+{
+ "target": 36458063,
+ "depth": 2,
+ "retrieval_config": {
+  "max_options": 16,
+  "max_providers": 80,
+  "max_cards": 40,
+  "max_expansions": 10000,
+  "time_limit": 30.0,
+  "max_combo": 8,
+  "keep_child_options": 4,
+  "max_transform": 30
+ },
+ "sources": {
+  "A_raw_lua": {
+   "db_stats": {
+    "cards": 13221,
+    "effects": 35189,
+    "effects_with_requirement": 19672,
+    "effects_with_provision": 16312,
+    "handler_bodies_missing": 2201,
+    "provision_kinds": {
+     "capability": 782,
+     "event": 739,
+     "op": 19060
+    },
+    "requirement_kinds": {
+     "cost": 3902,
+     "event": 16186,
+     "exists_card": 2028,
+     "self_location": 570
+    },
+    "provisions_total": 20581,
+    "requirements_total": 22686
+   },
+   "known_probes": {
+    "shenzhi_negate_summon": true,
+    "temple_trap_same_turn": true,
+    "force_swap_control": true,
+    "ice_negate": true,
+    "wuzhi_event_opponent": true
+   },
+   "retrieval": {
+    "elapsed_sec": 4.502,
+    "rss_mb": 137.1,
+    "expansions": 34,
+    "n_candidates": 78,
+    "n_candidates_satisfied": 20,
+    "n_routes": 4,
+    "budget_exhausted": false,
+    "known_provider_in_candidates": {
+     "41420027": false,
+     "29762407": false,
+     "31036355": false,
+     "79473793": false,
+     "47297616": false
+    },
+    "known_provider_in_routes": {
+     "41420027": false,
+     "29762407": false,
+     "31036355": false,
+     "79473793": false,
+     "47297616": false
+    }
+   }
+  },
+  "B_v2": {
+   "db_stats": {
+    "cards": 13221,
+    "effects": 38453,
+    "effects_with_requirement": 37946,
+    "effects_with_provision": 34007,
+    "handler_bodies_missing": 0,
+    "provision_kinds": {
+     "capability": 10371,
+     "event": 35298,
+     "op": 25470,
+     "passive_effect": 10917,
+     "property": 136,
+     "restriction": 653
+    },
+    "requirement_kinds": {
+     "chain_check": 521,
+     "chain_info": 290,
+     "chain_length": 59,
+     "check_event": 5,
+     "check_location": 167,
+     "cost": 5803,
+     "environment": 111,
+     "event": 22906,
+     "event_reason": 1414,
+     "exists_card": 45783,
+     "location_count": 5319,
+     "lp_check": 199,
+     "numeric_check": 6474,
+     "phase": 3646,
+     "player_affected": 450,
+     "reason_active_types": 1,
+     "reason_flags": 1,
+     "reason_setcards": 1,
+     "self_location": 41014,
+     "trap_ready": 3332,
+     "turn_count": 1,
+     "turn_player": 11
+    },
+    "provisions_total": 82845,
+    "requirements_total": 137508
+   },
+   "known_probes": {
+    "shenzhi_negate_summon": true,
+    "temple_trap_same_turn": true,
+    "force_swap_control": true,
+    "ice_negate": true,
+    "wuzhi_event_opponent": true
+   },
+   "retrieval": {
+    "elapsed_sec": 24.282,
+    "rss_mb": 454.8,
+    "expansions": 4126,
+    "n_candidates": 6157,
+    "n_candidates_satisfied": 4293,
+    "n_routes": 162,
+    "budget_exhausted": false,
+    "known_provider_in_candidates": {
+     "41420027": true,
+     "29762407": true,
+     "31036355": true,
+     "79473793": true,
+     "47297616": true
+    },
+    "known_provider_in_routes": {
+     "41420027": false,
+     "29762407": false,
+     "31036355": false,
+     "79473793": false,
+     "47297616": false
+    }
+   }
+  },
+  "C_combined": {
+   "db_stats": {
+    "cards": 13221,
+    "effects": 40058,
+    "effects_with_requirement": 38351,
+    "effects_with_provision": 34624,
+    "handler_bodies_missing": 73,
+    "provision_kinds": {
+     "capability": 11149,
+     "event": 36033,
+     "op": 44448,
+     "passive_effect": 10917,
+     "property": 136,
+     "restriction": 653
+    },
+    "requirement_kinds": {
+     "chain_check": 521,
+     "chain_info": 290,
+     "chain_length": 59,
+     "check_event": 5,
+     "check_location": 167,
+     "cost": 9686,
+     "environment": 111,
+     "event": 39076,
+     "event_reason": 1414,
+     "exists_card": 47806,
+     "location_count": 5319,
+     "lp_check": 199,
+     "numeric_check": 6474,
+     "phase": 3646,
+     "player_affected": 450,
+     "reason_active_types": 1,
+     "reason_flags": 1,
+     "reason_setcards": 1,
+     "self_location": 41582,
+     "trap_ready": 3332,
+     "turn_count": 1,
+     "turn_player": 11
+    },
+    "provisions_total": 103336,
+    "requirements_total": 160152
+   },
+   "known_probes": {
+    "shenzhi_negate_summon": true,
+    "temple_trap_same_turn": true,
+    "force_swap_control": true,
+    "ice_negate": true,
+    "wuzhi_event_opponent": true
+   },
+   "retrieval": {
+    "elapsed_sec": 30.024,
+    "rss_mb": 550.8,
+    "expansions": 5197,
+    "n_candidates": 7267,
+    "n_candidates_satisfied": 3127,
+    "n_routes": 108,
+    "budget_exhausted": true,
+    "known_provider_in_candidates": {
+     "41420027": false,
+     "29762407": true,
+     "31036355": true,
+     "79473793": false,
+     "47297616": false
+    },
+    "known_provider_in_routes": {
+     "41420027": false,
+     "29762407": false,
+     "31036355": false,
+     "79473793": false,
+     "47297616": false
+    }
+   }
+  }
+ },
+ "probes": {},
+ "elapsed_sec": 73.483
+}

@@ -1,0 +1,202 @@
+{
+ "source": "experiments/circular_v2/r11_results/suppression/suppression.json",
+ "schema": "r11_suppression_v1",
+ "endboard_ids": [
+  "E000",
+  "E001",
+  "E002",
+  "E003",
+  "E004",
+  "E005",
+  "E006",
+  "E007",
+  "E008",
+  "E009",
+  "E010"
+ ],
+ "goals": {
+  "yaosheng_hana": {
+   "n": 11,
+   "a_outcomes": {
+    "verified_exec_success": 9,
+    "search_incomplete": 2
+   },
+   "a_success_known": 9,
+   "a_known": 9,
+   "a_unknown": 2,
+   "a_lower_all": 0.818182,
+   "a_upper_all": 1.0,
+   "budgets": {
+    "0": {
+     "n_total": 11,
+     "n_paired": 9,
+     "n_unknown": 2,
+     "a_success_paired": 9,
+     "b_success_paired": 9,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 1.0,
+     "suppression_paired": 0.0,
+     "suppression_lower_all_unknown_worst": -0.181818,
+     "suppression_upper_all_unknown_best": 0.181818,
+     "b_outcomes": {
+      "verified_same_plan": 9,
+      "no_replay_record": 2
+     },
+     "n_policy_interference_observed": 0,
+     "n_same_plan_no_interference_success": 9
+    },
+    "1": {
+     "n_total": 11,
+     "n_paired": 9,
+     "n_unknown": 2,
+     "a_success_paired": 9,
+     "b_success_paired": 7,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 0.777778,
+     "suppression_paired": 0.222222,
+     "suppression_lower_all_unknown_worst": 0.0,
+     "suppression_upper_all_unknown_best": 0.363636,
+     "b_outcomes": {
+      "verified_same_plan": 7,
+      "interrupted_with_interference": 2,
+      "no_replay_record": 2
+     },
+     "n_policy_interference_observed": 9,
+     "n_same_plan_no_interference_success": 0
+    },
+    "2": {
+     "n_total": 11,
+     "n_paired": 9,
+     "n_unknown": 2,
+     "a_success_paired": 9,
+     "b_success_paired": 6,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 0.666667,
+     "suppression_paired": 0.333333,
+     "suppression_lower_all_unknown_worst": 0.090909,
+     "suppression_upper_all_unknown_best": 0.454545,
+     "b_outcomes": {
+      "verified_same_plan": 6,
+      "interrupted_with_interference": 3,
+      "no_replay_record": 2
+     },
+     "n_policy_interference_observed": 9,
+     "n_same_plan_no_interference_success": 0
+    },
+    "3": {
+     "n_total": 11,
+     "n_paired": 9,
+     "n_unknown": 2,
+     "a_success_paired": 9,
+     "b_success_paired": 6,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 0.666667,
+     "suppression_paired": 0.333333,
+     "suppression_lower_all_unknown_worst": 0.090909,
+     "suppression_upper_all_unknown_best": 0.454545,
+     "b_outcomes": {
+      "verified_same_plan": 6,
+      "interrupted_with_interference": 3,
+      "no_replay_record": 2
+     },
+     "n_policy_interference_observed": 9,
+     "n_same_plan_no_interference_success": 0
+    }
+   }
+  },
+  "math_laplace": {
+   "n": 11,
+   "a_outcomes": {
+    "verified_exec_success": 5,
+    "semantic_or_model_failure": 2,
+    "search_incomplete": 4
+   },
+   "a_success_known": 5,
+   "a_known": 5,
+   "a_unknown": 6,
+   "a_lower_all": 0.454545,
+   "a_upper_all": 1.0,
+   "budgets": {
+    "0": {
+     "n_total": 11,
+     "n_paired": 5,
+     "n_unknown": 6,
+     "a_success_paired": 5,
+     "b_success_paired": 5,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 1.0,
+     "suppression_paired": 0.0,
+     "suppression_lower_all_unknown_worst": -0.545455,
+     "suppression_upper_all_unknown_best": 0.545455,
+     "b_outcomes": {
+      "verified_same_plan": 5,
+      "no_replay_record": 6
+     },
+     "n_policy_interference_observed": 0,
+     "n_same_plan_no_interference_success": 5
+    },
+    "1": {
+     "n_total": 11,
+     "n_paired": 5,
+     "n_unknown": 6,
+     "a_success_paired": 5,
+     "b_success_paired": 5,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 1.0,
+     "suppression_paired": 0.0,
+     "suppression_lower_all_unknown_worst": -0.545455,
+     "suppression_upper_all_unknown_best": 0.545455,
+     "b_outcomes": {
+      "verified_same_plan": 5,
+      "no_replay_record": 6
+     },
+     "n_policy_interference_observed": 5,
+     "n_same_plan_no_interference_success": 0
+    },
+    "2": {
+     "n_total": 11,
+     "n_paired": 5,
+     "n_unknown": 6,
+     "a_success_paired": 5,
+     "b_success_paired": 4,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 0.8,
+     "suppression_paired": 0.2,
+     "suppression_lower_all_unknown_worst": -0.454545,
+     "suppression_upper_all_unknown_best": 0.636364,
+     "b_outcomes": {
+      "verified_same_plan": 4,
+      "interrupted_with_interference": 1,
+      "no_replay_record": 6
+     },
+     "n_policy_interference_observed": 5,
+     "n_same_plan_no_interference_success": 0
+    },
+    "3": {
+     "n_total": 11,
+     "n_paired": 5,
+     "n_unknown": 6,
+     "a_success_paired": 5,
+     "b_success_paired": 4,
+     "a_rate_paired": 1.0,
+     "b_rate_paired": 0.8,
+     "suppression_paired": 0.2,
+     "suppression_lower_all_unknown_worst": -0.454545,
+     "suppression_upper_all_unknown_best": 0.636364,
+     "b_outcomes": {
+      "verified_same_plan": 4,
+      "interrupted_with_interference": 1,
+      "no_replay_record": 6
+     },
+     "n_policy_interference_observed": 5,
+     "n_same_plan_no_interference_success": 0
+    }
+   }
+  }
+ },
+ "notes": [
+  "paired statistic uses same rows for A and B; rows without a verified A route are unknown, not failures",
+  "lower/upper bounds treat all unknown rows as B-win / A-win extremes respectively",
+  "historical r11 suppression.json is left unchanged"
+ ]
+}

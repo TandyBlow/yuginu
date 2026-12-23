@@ -1,0 +1,288 @@
+{
+ "source": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r12_results\\wuzhi_discover_d3.json",
+ "target": 36458063,
+ "n_routes": 162,
+ "unique_resource_cards": 20,
+ "base_deck_size": 40,
+ "distinct_deck_size": 40,
+ "all_distinct_40_feasible_resources": true,
+ "shared_resource_routes": {
+  "36458063": 162,
+  "96540": 120,
+  "14391625": 120,
+  "876330": 54,
+  "1122030": 54,
+  "2347656": 54,
+  "9798352": 54,
+  "21593977": 54,
+  "30539496": 54,
+  "30907810": 54,
+  "31629407": 54,
+  "35726888": 54,
+  "3167439": 36,
+  "7672244": 36,
+  "44901281": 36,
+  "84965420": 36,
+  "31036355": 18,
+  "39711336": 18,
+  "47297616": 18,
+  "66547759": 18
+ },
+ "multi_route_card_count": 20,
+ "starter_card_routes": {
+  "84965420": 36,
+  "44901281": 36,
+  "3167439": 36,
+  "66547759": 18,
+  "47297616": 18,
+  "39711336": 18
+ },
+ "setup_card_routes": {
+  "30907810": 54,
+  "31629407": 54,
+  "21593977": 54,
+  "9798352": 54,
+  "2347656": 54
+ },
+ "dead_or_conditional_draw_routes": {
+  "96540": 120,
+  "14391625": 120,
+  "876330": 54,
+  "30539496": 54,
+  "35726888": 54,
+  "1122030": 54
+ },
+ "constraint_sample": [
+  {
+   "hand_min": {
+    "14391625": 1,
+    "36458063": 1,
+    "7672244": 1,
+    "96540": 1
+   },
+   "deck_min": {
+    "30907810": 1
+   },
+   "extra_min": {
+    "66547759": 1
+   },
+   "generic_constraints": [
+    "match:TYPE_MONSTER AND setcode=0x198 AND IsAbleToDeck"
+   ],
+   "activation_count": 3,
+   "normal_summons": 2,
+   "special_summons": 0,
+   "tributes": 0,
+   "turns": 2,
+   "opponent": {
+    "opponent_action": false,
+    "opponent_choice": false,
+    "opponent_deck_dep": false,
+    "opponent_specific_resource": false,
+    "requires_opponent_field": false
+   },
+   "resolved_card_ids": [
+    96540,
+    7672244,
+    14391625,
+    30907810,
+    36458063,
+    66547759
+   ],
+   "dead_or_conditional_draws": [
+    96540,
+    14391625
+   ],
+   "starter_cards": [
+    66547759
+   ],
+   "setup_cards": [
+    30907810
+   ],
+   "has_unknown_generic": true
+  },
+  {
+   "hand_min": {
+    "14391625": 1,
+    "36458063": 1,
+    "7672244": 1,
+    "96540": 1
+   },
+   "deck_min": {
+    "31629407": 1
+   },
+   "extra_min": {
+    "66547759": 1
+   },
+   "generic_constraints": [
+    "match:TYPE_MONSTER AND setcode=0x198 AND IsAbleToDeck"
+   ],
+   "activation_count": 3,
+   "normal_summons": 2,
+   "special_summons": 0,
+   "tributes": 0,
+   "turns": 2,
+   "opponent": {
+    "opponent_action": false,
+    "opponent_choice": false,
+    "opponent_deck_dep": false,
+    "opponent_specific_resource": false,
+    "requires_opponent_field": false
+   },
+   "resolved_card_ids": [
+    96540,
+    7672244,
+    14391625,
+    31629407,
+    36458063,
+    66547759
+   ],
+   "dead_or_conditional_draws": [
+    96540,
+    14391625
+   ],
+   "starter_cards": [
+    66547759
+   ],
+   "setup_cards": [
+    31629407
+   ],
+   "has_unknown_generic": true
+  },
+  {
+   "hand_min": {
+    "14391625": 1,
+    "21593977": 1,
+    "30539496": 1,
+    "36458063": 1,
+    "7672244": 1,
+    "876330": 1,
+    "96540": 1
+   },
+   "deck_min": {},
+   "extra_min": {
+    "66547759": 1
+   },
+   "generic_constraints": [
+    "match:TYPE_MONSTER AND setcode=0x198 AND IsAbleToDeck"
+   ],
+   "activation_count": 3,
+   "normal_summons": 2,
+   "special_summons": 0,
+   "tributes": 0,
+   "turns": 2,
+   "opponent": {
+    "opponent_action": false,
+    "opponent_choice": false,
+    "opponent_deck_dep": false,
+    "opponent_specific_resource": false,
+    "requires_opponent_field": false
+   },
+   "resolved_card_ids": [
+    96540,
+    876330,
+    7672244,
+    14391625,
+    21593977,
+    30539496,
+    36458063,
+    66547759
+   ],
+   "dead_or_conditional_draws": [
+    96540,
+    876330,
+    14391625,
+    30539496
+   ],
+   "starter_cards": [
+    66547759
+   ],
+   "setup_cards": [
+    21593977
+   ],
+   "has_unknown_generic": true
+  }
+ ],
+ "route_turns": {
+  "2": 54,
+  "1": 108
+ },
+ "route_opponent_flags": {
+  "none": 18,
+  "opponent_action,opponent_choice,requires_opponent_field": 18,
+  "opponent_action,opponent_choice,opponent_deck_dep,opponent_specific_resource,requires_opponent_field": 126
+ },
+ "route_normal_summons": {
+  "2": 72,
+  "1": 18,
+  "3": 72
+ },
+ "route_activation_count": {
+  "3": 54,
+  "4": 108
+ },
+ "marginal_copy_sample": {
+  "1": {
+   "card_id": 14391625,
+   "copies": 1,
+   "deck_size": 40,
+   "route_coverage": 0.000437684648210964
+  },
+  "2": {
+   "card_id": 14391625,
+   "copies": 2,
+   "deck_size": 40,
+   "route_coverage": 0.0008616916511653353
+  },
+  "3": {
+   "card_id": 14391625,
+   "copies": 3,
+   "deck_size": 40,
+   "route_coverage": 0.0012720210088631142
+  },
+  "note": "probe route hand_min={'14391625': 1, '36458063': 1, '7672244': 1, '96540': 1}; coverage is opening-hand probability for this route on a synthetic 40-card deck"
+ },
+ "first_40_route_coverage_synthetic_deck": [
+  0.003939161833898676,
+  0.003939161833898676,
+  0.0,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.0,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.003939161833898676,
+  0.003939161833898676,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167,
+  0.023060509902615167
+ ],
+ "note": "synthetic 40-card decks are probes; generic filter constraints are omitted from exact probability"
+}

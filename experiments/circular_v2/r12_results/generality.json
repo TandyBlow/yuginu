@@ -1,0 +1,6193 @@
+{
+ "seed": 20261223,
+ "named_cards": [
+  {
+   "role": "effect_monster_engine",
+   "card_id": 36521307,
+   "card_name": "斩机 圆武",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 5,
+    "n_effects_with_req": 5,
+    "n_effects_with_prov": 4,
+    "n_requirements": 20,
+    "n_provisions": 10,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 5.697,
+    "rss_mb": 336.6,
+    "expansions": 1689,
+    "n_candidates": 1437,
+    "n_candidates_satisfied": 859,
+    "n_routes": 40,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 578,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "ignition",
+      "n_goals": 5,
+      "n_routes": 8
+     },
+     {
+      "effect_id": "e2",
+      "kind": "trigger_optional",
+      "n_goals": 3,
+      "n_routes": 16
+     },
+     {
+      "effect_id": "e3",
+      "kind": "trigger_optional",
+      "n_goals": 3,
+      "n_routes": 16
+     }
+    ]
+   }
+  },
+  {
+   "role": "effect_monster_yaosheng",
+   "card_id": 13597785,
+   "card_name": "耀圣之花诗 卢西娜",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 3,
+    "n_effects_with_req": 3,
+    "n_effects_with_prov": 3,
+    "n_requirements": 8,
+    "n_provisions": 6,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 2.309,
+    "rss_mb": 302.4,
+    "expansions": 1752,
+    "n_candidates": 1367,
+    "n_candidates_satisfied": 790,
+    "n_routes": 20,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 577,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e2",
+      "kind": "ignition",
+      "n_goals": 2,
+      "n_routes": 16
+     },
+     {
+      "effect_id": "e3",
+      "kind": "quick",
+      "n_goals": 3,
+      "n_routes": 4
+     }
+    ]
+   }
+  },
+  {
+   "role": "trap_archetype",
+   "card_id": 87804365,
+   "card_name": "斩机超阶乘",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 4,
+    "n_effects_with_req": 4,
+    "n_effects_with_prov": 4,
+    "n_requirements": 16,
+    "n_provisions": 21,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 3.34,
+    "rss_mb": 293.2,
+    "expansions": 1335,
+    "n_candidates": 951,
+    "n_candidates_satisfied": 544,
+    "n_routes": 54,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 407,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 27
+     },
+     {
+      "effect_id": "e2@activate",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 27
+     }
+    ]
+   }
+  },
+  {
+   "role": "ritual_monster",
+   "card_id": 4810828,
+   "card_name": "古圣戴 始龙",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 2,
+    "n_effects_with_req": 2,
+    "n_effects_with_prov": 2,
+    "n_requirements": 8,
+    "n_provisions": 6,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 2.609,
+    "rss_mb": 316.3,
+    "expansions": 1113,
+    "n_candidates": 948,
+    "n_candidates_satisfied": 568,
+    "n_routes": 6,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 380,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "quick",
+      "n_goals": 5,
+      "n_routes": 2
+     },
+     {
+      "effect_id": "e2",
+      "kind": "quick",
+      "n_goals": 3,
+      "n_routes": 4
+     }
+    ]
+   }
+  },
+  {
+   "role": "fusion_monster",
+   "card_id": 1546123,
+   "card_name": "电子终结龙",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 1,
+    "n_effects_with_req": 1,
+    "n_effects_with_prov": 1,
+    "n_requirements": 1,
+    "n_provisions": 1,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 0.001,
+    "rss_mb": 272.4,
+    "expansions": 0,
+    "n_candidates": 0,
+    "n_candidates_satisfied": 0,
+    "n_routes": 0,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": true,
+     "no_route": true,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 0,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": []
+   }
+  },
+  {
+   "role": "synchro_monster",
+   "card_id": 70902743,
+   "card_name": "红莲魔龙",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 2,
+    "n_effects_with_req": 2,
+    "n_effects_with_prov": 2,
+    "n_requirements": 6,
+    "n_provisions": 6,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 1.459,
+    "rss_mb": 242.8,
+    "expansions": 827,
+    "n_candidates": 628,
+    "n_candidates_satisfied": 370,
+    "n_routes": 8,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 258,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "trigger_forced",
+      "n_goals": 3,
+      "n_routes": 4
+     },
+     {
+      "effect_id": "e2",
+      "kind": "trigger_forced",
+      "n_goals": 3,
+      "n_routes": 4
+     }
+    ]
+   }
+  },
+  {
+   "role": "xyz_monster",
+   "card_id": 84013237,
+   "card_name": "No.39 希望皇 霍普",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 2,
+    "n_effects_with_req": 2,
+    "n_effects_with_prov": 2,
+    "n_requirements": 4,
+    "n_provisions": 5,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 1.529,
+    "rss_mb": 246.4,
+    "expansions": 819,
+    "n_candidates": 651,
+    "n_candidates_satisfied": 383,
+    "n_routes": 8,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 268,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "trigger_optional",
+      "n_goals": 2,
+      "n_routes": 4
+     },
+     {
+      "effect_id": "e2",
+      "kind": "trigger_forced",
+      "n_goals": 2,
+      "n_routes": 4
+     }
+    ]
+   }
+  },
+  {
+   "role": "link_monster",
+   "card_id": 1861629,
+   "card_name": "解码语者",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 2,
+    "n_effects_with_req": 2,
+    "n_effects_with_prov": 2,
+    "n_requirements": 7,
+    "n_provisions": 6,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 1.665,
+    "rss_mb": 252.3,
+    "expansions": 801,
+    "n_candidates": 625,
+    "n_candidates_satisfied": 357,
+    "n_routes": 0,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": true,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 268,
+     "requirements_no_provider": [
+      {
+       "effect_id": "e2",
+       "goal": {
+        "kind": "cost",
+        "cost": "release",
+        "target": []
+       },
+       "reason": "no_option"
+      }
+     ],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 1
+    },
+    "effects": [
+     {
+      "effect_id": "e2",
+      "kind": "quick",
+      "n_goals": 6,
+      "n_routes": 0
+     }
+    ]
+   }
+  },
+  {
+   "role": "trap_requires_event",
+   "card_id": 36458063,
+   "card_name": "魔女的一击",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 4,
+    "n_effects_with_req": 4,
+    "n_effects_with_prov": 4,
+    "n_requirements": 17,
+    "n_provisions": 10,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 16.564,
+    "rss_mb": 428.2,
+    "expansions": 3290,
+    "n_candidates": 4777,
+    "n_candidates_satisfied": 3341,
+    "n_routes": 162,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 1436,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 54
+     },
+     {
+      "effect_id": "e2",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 54
+     },
+     {
+      "effect_id": "e3",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 54
+     }
+    ]
+   }
+  },
+  {
+   "role": "requires_opponent_action",
+   "card_id": 41420027,
+   "card_name": "神之宣告",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 4,
+    "n_effects_with_req": 4,
+    "n_effects_with_prov": 4,
+    "n_requirements": 18,
+    "n_provisions": 20,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 2.904,
+    "rss_mb": 405.7,
+    "expansions": 1232,
+    "n_candidates": 840,
+    "n_candidates_satisfied": 476,
+    "n_routes": 22,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 364,
+     "requirements_no_provider": [
+      {
+       "effect_id": "e2",
+       "goal": {
+        "kind": "event",
+        "event": "EVENT_FLIP_SUMMON",
+        "actor": "any"
+       },
+       "reason": "no_option"
+      }
+     ],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 1
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 9
+     },
+     {
+      "effect_id": "e2",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 0
+     },
+     {
+      "effect_id": "e3",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 9
+     },
+     {
+      "effect_id": "e4",
+      "kind": "activate",
+      "n_goals": 5,
+      "n_routes": 4
+     }
+    ]
+   }
+  },
+  {
+   "role": "control_change",
+   "card_id": 31036355,
+   "card_name": "强制转移",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 3,
+    "n_effects_with_req": 3,
+    "n_effects_with_prov": 3,
+    "n_requirements": 13,
+    "n_provisions": 9,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 3.691,
+    "rss_mb": 414.4,
+    "expansions": 1652,
+    "n_candidates": 1253,
+    "n_candidates_satisfied": 718,
+    "n_routes": 54,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 535,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 27
+     },
+     {
+      "effect_id": "e2@activate",
+      "kind": "activate",
+      "n_goals": 4,
+      "n_routes": 27
+     }
+    ]
+   }
+  },
+  {
+   "role": "special_win",
+   "card_id": 81171949,
+   "card_name": "头奖壶7",
+   "index": {
+    "in_index": true,
+    "v2_status": "complete",
+    "n_effects": 2,
+    "n_effects_with_req": 2,
+    "n_effects_with_prov": 2,
+    "n_requirements": 4,
+    "n_provisions": 4,
+    "unresolved_codes": []
+   },
+   "retrieval": {
+    "elapsed_sec": 10.572,
+    "rss_mb": 417.2,
+    "expansions": 2781,
+    "n_candidates": 3260,
+    "n_candidates_satisfied": 2440,
+    "n_routes": 20,
+    "budget_exhausted": false,
+    "failure_stages": {
+     "card_missing_v2": false,
+     "no_activated_effects": false,
+     "no_route": false,
+     "routes_unsatisfied": 0,
+     "candidates_unsatisfied": 820,
+     "requirements_no_provider": [],
+     "budget_exhausted": false,
+     "depth_exhausted_goals": 0,
+     "no_option_goals": 0
+    },
+    "effects": [
+     {
+      "effect_id": "e1",
+      "kind": "activate",
+      "n_goals": 2,
+      "n_routes": 4
+     },
+     {
+      "effect_id": "e2",
+      "kind": "trigger_forced",
+      "n_goals": 2,
+      "n_routes": 16
+     }
+    ]
+   }
+  }
+ ],
+ "sample": {
+  "aggregate": {
+   "n": 120,
+   "frame_counts": {
+    "monster": 8399,
+    "spell": 2793,
+    "trap": 2029
+   },
+   "cards_in_index": 120,
+   "total_effects": 343,
+   "total_requirements": 1373,
+   "total_provisions": 776,
+   "cards_with_effects": 120,
+   "cards_with_unresolved": 0,
+   "cards_with_routes": 114,
+   "elapsed_sec": 104.153
+  },
+  "rows": [
+   {
+    "frame": "monster",
+    "card_id": 98898163,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 18,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.811,
+     "rss_mb": 382.2,
+     "expansions": 46,
+     "n_candidates": 14,
+     "n_candidates_satisfied": 10,
+     "n_routes": 6,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 4,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 12800777,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 9,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.91,
+     "rss_mb": 347.1,
+     "expansions": 80,
+     "n_candidates": 30,
+     "n_candidates_satisfied": 15,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 15,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 19355597,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 3,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.017,
+     "rss_mb": 341.2,
+     "expansions": 42,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 4,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 12,
+      "requirements_no_provider": [
+       {
+        "effect_id": "e2",
+        "goal": {
+         "kind": "self_location",
+         "locations": [
+          "LOCATION_MZONE"
+         ]
+        },
+        "reason": "no_option"
+       }
+      ],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 1
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 0
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 19086954,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 5,
+     "n_requirements": 10,
+     "n_provisions": 11,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.738,
+     "rss_mb": 341.0,
+     "expansions": 122,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 23,
+     "n_routes": 17,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 25,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 1,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 22180094,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 11,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.882,
+     "rss_mb": 340.7,
+     "expansions": 137,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 25,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 23,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 6,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 31709826,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.713,
+     "rss_mb": 339.5,
+     "expansions": 42,
+     "n_candidates": 14,
+     "n_candidates_satisfied": 8,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 6,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 52248570,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 12,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.37,
+     "rss_mb": 329.0,
+     "expansions": 103,
+     "n_candidates": 45,
+     "n_candidates_satisfied": 21,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 24,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "trigger_forced",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 5177985,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 15,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.244,
+     "rss_mb": 348.6,
+     "expansions": 190,
+     "n_candidates": 101,
+     "n_candidates_satisfied": 42,
+     "n_routes": 57,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 59,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 48
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 65518099,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 4,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.023,
+     "rss_mb": 319.4,
+     "expansions": 56,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 11,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 5,
+      "requirements_no_provider": [
+       {
+        "effect_id": "e3",
+        "goal": {
+         "kind": "self_location",
+         "locations": [
+          "LOCATION_PZONE"
+         ]
+        },
+        "reason": "no_option"
+       }
+      ],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 1
+     },
+     "effects": [
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 0
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 8662794,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 6,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.732,
+     "rss_mb": 340.4,
+     "expansions": 100,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 17,
+     "n_routes": 20,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 15,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 57031794,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 14,
+     "n_provisions": 10,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.9,
+     "rss_mb": 341.3,
+     "expansions": 90,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 15,
+     "n_routes": 23,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e4",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 98954375,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 4,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.687,
+     "rss_mb": 339.4,
+     "expansions": 56,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 10,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 6,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_forced",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 7540107,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 8,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.143,
+     "rss_mb": 346.8,
+     "expansions": 182,
+     "n_candidates": 88,
+     "n_candidates_satisfied": 55,
+     "n_routes": 80,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 33,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 64
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 14307929,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 8,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.183,
+     "rss_mb": 341.6,
+     "expansions": 124,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 34,
+     "n_routes": 25,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 14,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 95515789,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 15,
+     "n_provisions": 10,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.996,
+     "rss_mb": 346.2,
+     "expansions": 155,
+     "n_candidates": 61,
+     "n_candidates_satisfied": 40,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 21,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_optional",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 6039967,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 4,
+     "n_requirements": 26,
+     "n_provisions": 14,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.892,
+     "rss_mb": 342.2,
+     "expansions": 161,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 46,
+     "n_routes": 19,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 3,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e4",
+       "kind": "trigger_optional",
+       "n_goals": 6,
+       "n_routes": 8
+      },
+      {
+       "effect_id": "e2@atkop",
+       "kind": "trigger_optional",
+       "n_goals": 6,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 55277252,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 9,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.797,
+     "rss_mb": 341.7,
+     "expansions": 127,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 36,
+     "n_routes": 13,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 28,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 65976795,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 13,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.901,
+     "rss_mb": 344.7,
+     "expansions": 152,
+     "n_candidates": 88,
+     "n_candidates_satisfied": 62,
+     "n_routes": 17,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 26,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 1,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 13903402,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 6,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.691,
+     "rss_mb": 340.0,
+     "expansions": 98,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 21,
+     "n_routes": 32,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 11,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 33655493,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 2,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.001,
+     "rss_mb": 318.6,
+     "expansions": 0,
+     "n_candidates": 0,
+     "n_candidates_satisfied": 0,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": true,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 0,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": []
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 48017189,
+    "index": {
+     "in_index": true,
+     "v2_status": "partial",
+     "n_effects": 4,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 15,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.704,
+     "rss_mb": 336.9,
+     "expansions": 160,
+     "n_candidates": 109,
+     "n_candidates_satisfied": 56,
+     "n_routes": 54,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 53,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 81846453,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 5,
+     "n_requirements": 19,
+     "n_provisions": 12,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.708,
+     "rss_mb": 340.0,
+     "expansions": 84,
+     "n_candidates": 31,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 58699500,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 5,
+     "n_requirements": 26,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.753,
+     "rss_mb": 339.9,
+     "expansions": 151,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 33,
+     "n_routes": 81,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 31,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 81
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 4041838,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 2,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.736,
+     "rss_mb": 339.8,
+     "expansions": 54,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 8,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 8,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 18282103,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 6,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.03,
+     "rss_mb": 346.2,
+     "expansions": 83,
+     "n_candidates": 56,
+     "n_candidates_satisfied": 37,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 19,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 95526884,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 3,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.738,
+     "rss_mb": 339.6,
+     "expansions": 44,
+     "n_candidates": 14,
+     "n_candidates_satisfied": 10,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 4,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 14309486,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 14,
+     "n_provisions": 20,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.669,
+     "rss_mb": 339.7,
+     "expansions": 45,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 9,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 7,
+      "requirements_no_provider": [
+       {
+        "effect_id": "e2",
+        "goal": {
+         "kind": "cost",
+         "cost": "release",
+         "target": [
+          {
+           "owner": "self",
+           "locations": [],
+           "filter": ""
+          }
+         ]
+        },
+        "reason": "no_option"
+       },
+       {
+        "effect_id": "e3",
+        "goal": {
+         "kind": "event",
+         "event": "EVENT_FLIP_SUMMON",
+         "actor": "opponent"
+        },
+        "reason": "no_option"
+       },
+       {
+        "effect_id": "e3",
+        "goal": {
+         "kind": "cost",
+         "cost": "release",
+         "target": [
+          {
+           "owner": "self",
+           "locations": [],
+           "filter": ""
+          }
+         ]
+        },
+        "reason": "no_option"
+       },
+       {
+        "effect_id": "e4",
+        "goal": {
+         "kind": "cost",
+         "cost": "release",
+         "target": [
+          {
+           "owner": "self",
+           "locations": [],
+           "filter": ""
+          }
+         ]
+        },
+        "reason": "no_option"
+       }
+      ],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 4
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 0
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 0
+      },
+      {
+       "effect_id": "e4",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 0
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 90925163,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 2,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.649,
+     "rss_mb": 339.5,
+     "expansions": 44,
+     "n_candidates": 14,
+     "n_candidates_satisfied": 9,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 5,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 425934,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 1,
+     "n_provisions": 1,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.001,
+     "rss_mb": 318.1,
+     "expansions": 0,
+     "n_candidates": 0,
+     "n_candidates_satisfied": 0,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": true,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 0,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": []
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 5908650,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 6,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.749,
+     "rss_mb": 340.4,
+     "expansions": 83,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 20,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 12,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 88940154,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.386,
+     "rss_mb": 329.0,
+     "expansions": 113,
+     "n_candidates": 45,
+     "n_candidates_satisfied": 30,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 15,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 40583194,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 8,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.7,
+     "rss_mb": 339.7,
+     "expansions": 38,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 10,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 6,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 69170403,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 6,
+     "n_requirements": 23,
+     "n_provisions": 14,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.758,
+     "rss_mb": 340.7,
+     "expansions": 108,
+     "n_candidates": 46,
+     "n_candidates_satisfied": 29,
+     "n_routes": 20,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 81269231,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 4,
+     "n_requirements": 9,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.664,
+     "rss_mb": 339.5,
+     "expansions": 48,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 9,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 7,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1@regop",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 56209279,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 9,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.705,
+     "rss_mb": 340.4,
+     "expansions": 96,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 18,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 14,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 6,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 48589580,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 10,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.161,
+     "rss_mb": 347.0,
+     "expansions": 157,
+     "n_candidates": 88,
+     "n_candidates_satisfied": 59,
+     "n_routes": 17,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 29,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 19580308,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 5,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.202,
+     "rss_mb": 327.9,
+     "expansions": 39,
+     "n_candidates": 13,
+     "n_candidates_satisfied": 11,
+     "n_routes": 0,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": true,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 2,
+      "requirements_no_provider": [
+       {
+        "effect_id": "e1",
+        "goal": {
+         "kind": "cost",
+         "cost": "send_to_grave",
+         "target": []
+        },
+        "reason": "no_option"
+       }
+      ],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 1
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 0
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 11646785,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 14,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.94,
+     "rss_mb": 341.1,
+     "expansions": 162,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 26,
+     "n_routes": 107,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 38,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 64
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e4",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 3957130,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 8,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.728,
+     "rss_mb": 340.7,
+     "expansions": 125,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 26,
+     "n_routes": 32,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 22,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "monster",
+    "card_id": 57666212,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 3,
+     "n_requirements": 18,
+     "n_provisions": 15,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.676,
+     "rss_mb": 339.4,
+     "expansions": 55,
+     "n_candidates": 15,
+     "n_candidates_satisfied": 8,
+     "n_routes": 6,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 7,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 13070280,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 10,
+     "n_provisions": 9,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.081,
+     "rss_mb": 322.0,
+     "expansions": 82,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 16,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 75967082,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.164,
+     "rss_mb": 324.0,
+     "expansions": 83,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 10,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 22,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 83293635,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.04,
+     "rss_mb": 321.2,
+     "expansions": 49,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 7,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 9,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 18438874,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 14,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.207,
+     "rss_mb": 323.3,
+     "expansions": 127,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 36,
+     "n_routes": 25,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 28,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e2",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 8
+      },
+      {
+       "effect_id": "e3",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 83225447,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 5,
+     "n_requirements": 12,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.043,
+     "rss_mb": 321.1,
+     "expansions": 50,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 6,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 89355716,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 1,
+     "n_requirements": 8,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.8,
+     "rss_mb": 340.4,
+     "expansions": 82,
+     "n_candidates": 30,
+     "n_candidates_satisfied": 14,
+     "n_routes": 7,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 19403423,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 3,
+     "n_requirements": 21,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.33,
+     "rss_mb": 330.1,
+     "expansions": 123,
+     "n_candidates": 45,
+     "n_candidates_satisfied": 25,
+     "n_routes": 13,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 20,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 64163367,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 0,
+     "n_requirements": 8,
+     "n_provisions": 0,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.892,
+     "rss_mb": 340.4,
+     "expansions": 80,
+     "n_candidates": 30,
+     "n_candidates_satisfied": 15,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 15,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 58203736,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 13,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.068,
+     "rss_mb": 321.9,
+     "expansions": 95,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 16,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e0",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 68957925,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 30,
+     "n_provisions": 14,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.286,
+     "rss_mb": 323.9,
+     "expansions": 183,
+     "n_candidates": 80,
+     "n_candidates_satisfied": 16,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 64,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 81332143,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 0,
+     "n_requirements": 2,
+     "n_provisions": 0,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.046,
+     "rss_mb": 321.2,
+     "expansions": 48,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 6,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 34767865,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 8,
+     "n_provisions": 9,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.213,
+     "rss_mb": 326.8,
+     "expansions": 81,
+     "n_candidates": 29,
+     "n_candidates_satisfied": 20,
+     "n_routes": 1,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 9,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "ignition",
+       "n_goals": 8,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 56948373,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 4,
+     "n_requirements": 9,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.064,
+     "rss_mb": 321.1,
+     "expansions": 51,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 6,
+     "n_routes": 7,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e4",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 56870908,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 2,
+     "n_requirements": 12,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.224,
+     "rss_mb": 323.7,
+     "expansions": 123,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 16,
+     "n_routes": 34,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 32,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e4",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 59514116,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 7,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.047,
+     "rss_mb": 320.9,
+     "expansions": 49,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 7,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 9,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 25800447,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 7,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.164,
+     "rss_mb": 324.0,
+     "expansions": 88,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 11,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 21,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 40971261,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 2,
+     "n_requirements": 14,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.044,
+     "rss_mb": 321.5,
+     "expansions": 48,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 6,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 36499284,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 7,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.216,
+     "rss_mb": 325.5,
+     "expansions": 122,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 20,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 28,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 90330453,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 6,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.219,
+     "rss_mb": 323.6,
+     "expansions": 127,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 22,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 26,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 69700783,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 17,
+     "n_provisions": 9,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.256,
+     "rss_mb": 324.0,
+     "expansions": 117,
+     "n_candidates": 64,
+     "n_candidates_satisfied": 25,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 39,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 94770493,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 9,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.039,
+     "rss_mb": 324.6,
+     "expansions": 47,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 7,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 9,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 25123082,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 23,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.804,
+     "rss_mb": 341.2,
+     "expansions": 158,
+     "n_candidates": 62,
+     "n_candidates_satisfied": 35,
+     "n_routes": 32,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2@activate",
+       "kind": "trigger_optional",
+       "n_goals": 6,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 62991886,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 9,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.048,
+     "rss_mb": 321.0,
+     "expansions": 50,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 6,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 10,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 46967601,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 9,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.053,
+     "rss_mb": 346.8,
+     "expansions": 122,
+     "n_candidates": 70,
+     "n_candidates_satisfied": 44,
+     "n_routes": 19,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 26,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 3
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 80402389,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 2,
+     "n_requirements": 7,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.565,
+     "rss_mb": 331.4,
+     "expansions": 134,
+     "n_candidates": 72,
+     "n_candidates_satisfied": 46,
+     "n_routes": 68,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 26,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 64
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 1187243,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 6,
+     "n_requirements": 20,
+     "n_provisions": 13,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.631,
+     "rss_mb": 331.5,
+     "expansions": 281,
+     "n_candidates": 125,
+     "n_candidates_satisfied": 57,
+     "n_routes": 53,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 68,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e4",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e5",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      },
+      {
+       "effect_id": "e6",
+       "kind": "ignition",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 98891840,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.082,
+     "rss_mb": 323.2,
+     "expansions": 81,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 15,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 36623431,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 6,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.33,
+     "rss_mb": 329.4,
+     "expansions": 88,
+     "n_candidates": 29,
+     "n_candidates_satisfied": 18,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 11,
+      "requirements_no_provider": [
+       {
+        "effect_id": "e1",
+        "goal": {
+         "kind": "event",
+         "event": "EVENT_PREDRAW",
+         "actor": "any"
+        },
+        "reason": "no_option"
+       }
+      ],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 1
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "trigger_optional",
+       "n_goals": 2,
+       "n_routes": 0
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 63053267,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 4,
+     "n_requirements": 12,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.35,
+     "rss_mb": 329.8,
+     "expansions": 166,
+     "n_candidates": 61,
+     "n_candidates_satisfied": 36,
+     "n_routes": 12,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 25,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e5",
+       "kind": "ignition",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 34487429,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 4,
+     "n_requirements": 22,
+     "n_provisions": 11,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.188,
+     "rss_mb": 322.5,
+     "expansions": 119,
+     "n_candidates": 63,
+     "n_candidates_satisfied": 28,
+     "n_routes": 32,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 35,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 6,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e4",
+       "kind": "ignition",
+       "n_goals": 2,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e5",
+       "kind": "ignition",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 7512044,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.077,
+     "rss_mb": 321.0,
+     "expansions": 97,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 17,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 15,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 64697431,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 6,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.195,
+     "rss_mb": 323.6,
+     "expansions": 120,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 30,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 23269426,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 22,
+     "n_provisions": 14,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.241,
+     "rss_mb": 325.1,
+     "expansions": 84,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 11,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 21,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 9553721,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 7,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.808,
+     "rss_mb": 340.3,
+     "expansions": 142,
+     "n_candidates": 72,
+     "n_candidates_satisfied": 48,
+     "n_routes": 68,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 24,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e4",
+       "kind": "trigger_optional",
+       "n_goals": 3,
+       "n_routes": 64
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 4861205,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 1,
+     "n_requirements": 8,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.091,
+     "rss_mb": 323.7,
+     "expansions": 88,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 14,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e1#2",
+       "kind": "ignition",
+       "n_goals": 6,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 83054225,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 18,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.21,
+     "rss_mb": 325.5,
+     "expansions": 133,
+     "n_candidates": 48,
+     "n_candidates_satisfied": 23,
+     "n_routes": 1,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 25,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 8,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 23249029,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 5,
+     "n_requirements": 10,
+     "n_provisions": 12,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.06,
+     "rss_mb": 326.4,
+     "expansions": 90,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 14,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e3",
+       "kind": "ignition",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 71705144,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.089,
+     "rss_mb": 322.8,
+     "expansions": 88,
+     "n_candidates": 32,
+     "n_candidates_satisfied": 14,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 25573054,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 8,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.04,
+     "rss_mb": 321.3,
+     "expansions": 52,
+     "n_candidates": 16,
+     "n_candidates_satisfied": 7,
+     "n_routes": 2,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 9,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 2
+      }
+     ]
+    }
+   },
+   {
+    "frame": "spell",
+    "card_id": 36099620,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 2,
+     "n_requirements": 6,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.015,
+     "rss_mb": 319.3,
+     "expansions": 40,
+     "n_candidates": 15,
+     "n_candidates_satisfied": 13,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 2,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 16946849,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 1,
+     "n_requirements": 9,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.05,
+     "rss_mb": 321.2,
+     "expansions": 75,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 20,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 51091138,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 7,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.047,
+     "rss_mb": 321.4,
+     "expansions": 77,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 66367984,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 2,
+     "n_requirements": 20,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.401,
+     "rss_mb": 329.8,
+     "expansions": 177,
+     "n_candidates": 82,
+     "n_candidates_satisfied": 50,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 32,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 8
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 7,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 70109009,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 1,
+     "n_requirements": 11,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.203,
+     "rss_mb": 323.5,
+     "expansions": 134,
+     "n_candidates": 69,
+     "n_candidates_satisfied": 30,
+     "n_routes": 24,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 39,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 6,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 98535702,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.164,
+     "rss_mb": 326.3,
+     "expansions": 122,
+     "n_candidates": 77,
+     "n_candidates_satisfied": 41,
+     "n_routes": 64,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 36,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 64
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 86553594,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 16,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.441,
+     "rss_mb": 330.5,
+     "expansions": 206,
+     "n_candidates": 98,
+     "n_candidates_satisfied": 61,
+     "n_routes": 41,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 37,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 32065885,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 16,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.199,
+     "rss_mb": 324.0,
+     "expansions": 114,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 26,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 31971040,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 16,
+     "n_provisions": 17,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.195,
+     "rss_mb": 323.6,
+     "expansions": 107,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 26,
+     "n_routes": 54,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e2@activate",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 39033131,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 36,
+     "n_provisions": 16,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.372,
+     "rss_mb": 329.3,
+     "expansions": 149,
+     "n_candidates": 66,
+     "n_candidates_satisfied": 42,
+     "n_routes": 3,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 24,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 8,
+       "n_routes": 1
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 8,
+       "n_routes": 1
+      },
+      {
+       "effect_id": "e2@spop",
+       "kind": "activate",
+       "n_goals": 10,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 596051,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 16,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.081,
+     "rss_mb": 329.5,
+     "expansions": 78,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 43405287,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 6,
+     "n_effects_with_req": 6,
+     "n_effects_with_prov": 5,
+     "n_requirements": 33,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.163,
+     "rss_mb": 329.7,
+     "expansions": 111,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 29,
+     "n_routes": 12,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 24,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 8
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_forced",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 51976476,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.065,
+     "rss_mb": 321.6,
+     "expansions": 75,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 42237854,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 5,
+     "n_requirements": 17,
+     "n_provisions": 10,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.233,
+     "rss_mb": 324.1,
+     "expansions": 108,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 28,
+     "n_routes": 1,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 25,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 8,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 94861297,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.052,
+     "rss_mb": 324.4,
+     "expansions": 77,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 50078509,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 11,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.272,
+     "rss_mb": 325.0,
+     "expansions": 144,
+     "n_candidates": 69,
+     "n_candidates_satisfied": 28,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 41,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 94467314,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 8,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.125,
+     "rss_mb": 341.2,
+     "expansions": 201,
+     "n_candidates": 99,
+     "n_candidates_satisfied": 44,
+     "n_routes": 36,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 55,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 32
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 2,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 54903668,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 8,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.198,
+     "rss_mb": 323.3,
+     "expansions": 106,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 33,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 20,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 16278116,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 2,
+     "n_requirements": 10,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.172,
+     "rss_mb": 324.6,
+     "expansions": 107,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 29,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 24,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 94722358,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 7,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.086,
+     "rss_mb": 321.1,
+     "expansions": 126,
+     "n_candidates": 54,
+     "n_candidates_satisfied": 33,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 21,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 5914184,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 1,
+     "n_requirements": 7,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.225,
+     "rss_mb": 324.8,
+     "expansions": 123,
+     "n_candidates": 77,
+     "n_candidates_satisfied": 40,
+     "n_routes": 91,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 37,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 64
+      },
+      {
+       "effect_id": "e1@actop",
+       "kind": "trigger_forced",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 59057953,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 0,
+     "n_requirements": 5,
+     "n_provisions": 0,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.114,
+     "rss_mb": 321.3,
+     "expansions": 121,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 33,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 20,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 65898344,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 3,
+     "n_requirements": 30,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.589,
+     "rss_mb": 329.6,
+     "expansions": 185,
+     "n_candidates": 98,
+     "n_candidates_satisfied": 47,
+     "n_routes": 44,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 51,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e0",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e1",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_optional",
+       "n_goals": 7,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 16678947,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.05,
+     "rss_mb": 329.9,
+     "expansions": 75,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 39980304,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 16,
+     "n_provisions": 10,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.05,
+     "rss_mb": 329.9,
+     "expansions": 76,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 9,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 90664684,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 18,
+     "n_provisions": 6,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 1.003,
+     "rss_mb": 341.5,
+     "expansions": 219,
+     "n_candidates": 99,
+     "n_candidates_satisfied": 59,
+     "n_routes": 21,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 40,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e3",
+       "kind": "quick",
+       "n_goals": 7,
+       "n_routes": 1
+      },
+      {
+       "effect_id": "e4",
+       "kind": "trigger_optional",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 50766506,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 7,
+     "n_provisions": 9,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.137,
+     "rss_mb": 323.3,
+     "expansions": 106,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 28,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 25,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 85277313,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 3,
+     "n_requirements": 15,
+     "n_provisions": 9,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.052,
+     "rss_mb": 321.3,
+     "expansions": 79,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 20,
+     "n_routes": 1,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 7,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 13955608,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 9,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.042,
+     "rss_mb": 321.8,
+     "expansions": 77,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 20,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 17,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 52140003,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 2,
+     "n_requirements": 12,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.148,
+     "rss_mb": 324.2,
+     "expansions": 115,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 32,
+     "n_routes": 32,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 21,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "trigger_forced",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 22373487,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 2,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.177,
+     "rss_mb": 325.4,
+     "expansions": 114,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 26,
+     "n_routes": 27,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 1154611,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 4,
+     "n_effects_with_req": 4,
+     "n_effects_with_prov": 4,
+     "n_requirements": 19,
+     "n_provisions": 10,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.244,
+     "rss_mb": 329.0,
+     "expansions": 111,
+     "n_candidates": 50,
+     "n_candidates_satisfied": 32,
+     "n_routes": 7,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 3
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 55673611,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 7,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.083,
+     "rss_mb": 321.8,
+     "expansions": 113,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 30,
+     "n_routes": 8,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 23,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 8
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 61622107,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 5,
+     "n_provisions": 4,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.046,
+     "rss_mb": 321.0,
+     "expansions": 77,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 43994202,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 5,
+     "n_effects_with_req": 5,
+     "n_effects_with_prov": 5,
+     "n_requirements": 20,
+     "n_provisions": 13,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.075,
+     "rss_mb": 322.1,
+     "expansions": 106,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 26,
+     "n_routes": 81,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e2@activate",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e3@activate",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 74431740,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 2,
+     "n_effects_with_req": 2,
+     "n_effects_with_prov": 2,
+     "n_requirements": 10,
+     "n_provisions": 5,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.438,
+     "rss_mb": 330.6,
+     "expansions": 173,
+     "n_candidates": 82,
+     "n_candidates_satisfied": 55,
+     "n_routes": 36,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 27,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 4,
+       "n_routes": 27
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 4,
+       "n_routes": 9
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 50797682,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 24,
+     "n_provisions": 18,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.103,
+     "rss_mb": 330.8,
+     "expansions": 111,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 35,
+     "n_routes": 2,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 18,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 8,
+       "n_routes": 1
+      },
+      {
+       "effect_id": "e2@activate",
+       "kind": "activate",
+       "n_goals": 8,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 75361204,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 7,
+     "n_effects_with_req": 7,
+     "n_effects_with_prov": 6,
+     "n_requirements": 53,
+     "n_provisions": 20,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.067,
+     "rss_mb": 330.8,
+     "expansions": 129,
+     "n_candidates": 53,
+     "n_candidates_satisfied": 34,
+     "n_routes": 5,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 19,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      },
+      {
+       "effect_id": "e3@operation",
+       "kind": "quick",
+       "n_goals": 11,
+       "n_routes": 1
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 94446564,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 3,
+     "n_provisions": 8,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.051,
+     "rss_mb": 330.8,
+     "expansions": 75,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 16,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 3,
+       "n_routes": 16
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 12216615,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 1,
+     "n_effects_with_req": 1,
+     "n_effects_with_prov": 1,
+     "n_requirements": 6,
+     "n_provisions": 3,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.046,
+     "rss_mb": 330.8,
+     "expansions": 75,
+     "n_candidates": 37,
+     "n_candidates_satisfied": 21,
+     "n_routes": 4,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 16,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 5,
+       "n_routes": 4
+      }
+     ]
+    }
+   },
+   {
+    "frame": "trap",
+    "card_id": 58543073,
+    "index": {
+     "in_index": true,
+     "v2_status": "complete",
+     "n_effects": 3,
+     "n_effects_with_req": 3,
+     "n_effects_with_prov": 3,
+     "n_requirements": 20,
+     "n_provisions": 7,
+     "unresolved_codes": []
+    },
+    "retrieval": {
+     "elapsed_sec": 0.447,
+     "rss_mb": 330.9,
+     "expansions": 224,
+     "n_candidates": 98,
+     "n_candidates_satisfied": 53,
+     "n_routes": 20,
+     "budget_exhausted": false,
+     "failure_stages": {
+      "card_missing_v2": false,
+      "no_activated_effects": false,
+      "no_route": false,
+      "routes_unsatisfied": 0,
+      "candidates_unsatisfied": 45,
+      "requirements_no_provider": [],
+      "budget_exhausted": false,
+      "depth_exhausted_goals": 0,
+      "no_option_goals": 0
+     },
+     "effects": [
+      {
+       "effect_id": "e1",
+       "kind": "activate",
+       "n_goals": 6,
+       "n_routes": 16
+      },
+      {
+       "effect_id": "e2",
+       "kind": "quick",
+       "n_goals": 6,
+       "n_routes": 4
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
