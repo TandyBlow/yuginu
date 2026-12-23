@@ -1,0 +1,58 @@
+{
+ "schema": "r11_policy_validation_v1",
+ "endboard_id": "E000",
+ "real_window_options": [
+  "chain:0:c56651978:d906431648:2:1",
+  "chain:1:c24092792:d385484672:8:1"
+ ],
+ "public_state_keys": [
+  "chain",
+  "lp",
+  "my_field",
+  "my_hand",
+  "my_szone",
+  "opp_deck_count",
+  "opp_field",
+  "opp_hand_count",
+  "opp_szone",
+  "phase",
+  "turn_count",
+  "turn_player"
+ ],
+ "hidden_fields_excluded": [
+  "deck_order",
+  "opp_hand_codes",
+  "opp_hand"
+ ],
+ "hidden_mutation_consistent": true,
+ "decision_1": "chain:0:c56651978:d906431648:2:1",
+ "decision_2": "chain:0:c56651978:d906431648:2:1",
+ "policy_log_1": [
+  {
+   "prompt": "SELECT_CHAIN",
+   "act": true,
+   "label": "chain:0:c56651978:d906431648:2:1",
+   "public_my_field": [
+    50954680,
+    84815190
+   ],
+   "public_opp_field": [],
+   "public_opp_hand_count": 6
+  }
+ ],
+ "policy_log_2": [
+  {
+   "prompt": "SELECT_CHAIN",
+   "act": true,
+   "label": "chain:0:c56651978:d906431648:2:1",
+   "public_my_field": [
+    50954680,
+    84815190
+   ],
+   "public_opp_field": [],
+   "public_opp_hand_count": 6
+  }
+ ],
+ "no_future_info_check": true,
+ "note": "policy decisions use prompt/labels and public_state only; hidden opp hand codes and deck_order are not read"
+}

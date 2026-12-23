@@ -1,0 +1,114 @@
+{
+ "schema": "r11_env_we_go_second_v1",
+ "environment": "opponent (耀圣) goes first builds real endboard; we (斩机) start turn 2 with 6-card available hand",
+ "board_goal": "hana",
+ "our_goal": "math_laplace",
+ "records": [
+  {
+   "seed": 900000,
+   "board_goal": "hana",
+   "board_status": "engine_verified",
+   "board_plan_len": 4,
+   "board_actions": 38,
+   "board_field": [
+    84815190
+   ],
+   "our_status": "engine_verified",
+   "our_hand": [
+    59438930,
+    30118811,
+    36521307,
+    89558743,
+    42141493,
+    23434538
+   ],
+   "our_plan_len": 4,
+   "empty": {
+    "solved": true,
+    "failure": null
+   },
+   "real_board": {
+    "solved": true,
+    "failure": null,
+    "steps_done": 4
+   },
+   "real_board_opp_interference_1": {
+    "solved": true,
+    "failure": null,
+    "policy_used": 1,
+    "outcome": "verified"
+   }
+  },
+  {
+   "seed": 900001,
+   "board_goal": "hana",
+   "board_status": "engine_verified",
+   "board_plan_len": 5,
+   "board_actions": 43,
+   "board_field": [
+    84815190
+   ],
+   "our_status": "engine_verified",
+   "our_hand": [
+    36521307,
+    10045474,
+    42141493,
+    71278040,
+    87804365,
+    27182739
+   ],
+   "our_plan_len": 4,
+   "empty": {
+    "solved": true,
+    "failure": null
+   },
+   "real_board": {
+    "solved": true,
+    "failure": null,
+    "steps_done": 4
+   },
+   "real_board_opp_interference_1": {
+    "solved": false,
+    "failure": "no_matching_action_at_step",
+    "policy_used": 1,
+    "outcome": "interrupted_with_interference"
+   }
+  },
+  {
+   "seed": 900002,
+   "board_goal": "hana",
+   "board_status": "engine_verified",
+   "board_plan_len": 4,
+   "board_actions": 39,
+   "board_field": [
+    84815190
+   ],
+   "our_status": "engine_verified",
+   "our_hand": [
+    71278040,
+    14558127,
+    3723262,
+    10045474,
+    89558743,
+    36521307
+   ],
+   "our_plan_len": 4,
+   "empty": {
+    "solved": true,
+    "failure": null
+   },
+   "real_board": {
+    "solved": true,
+    "failure": null,
+    "steps_done": 4
+   },
+   "real_board_opp_interference_1": {
+    "solved": true,
+    "failure": null,
+    "policy_used": 1,
+    "outcome": "verified"
+   }
+  }
+ ],
+ "elapsed_sec": 3.515
+}

@@ -48,3 +48,7 @@ script_model/_out/
 
 # --- HPC 作业脚本含凭据，永不入库 ---
 slurm_*.sh
+
+# --- R11 deliverable candidate decks ---
+!experiments/circular_v2/r11_results/decks/
+!experiments/circular_v2/r11_results/decks/*.ydk

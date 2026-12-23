@@ -1,0 +1,929 @@
+{
+ "schema": "r11_env_hand_interference_v1",
+ "environment": "we go first; opponent has 6-card available hand; opponent may activate up to budget response cards",
+ "records": [
+  {
+   "endboard_id": "E000",
+   "goal": "full",
+   "opp_hand": [
+    25661743,
+    97556336,
+    59581480,
+    23434538,
+    94145021,
+    25661743
+   ],
+   "baseline": {
+    "solved": true,
+    "status": "goal",
+    "failure": null,
+    "steps_done": 13,
+    "plan_length": 13,
+    "policy_log": [],
+    "policy_used": 0
+   },
+   "budgets": {
+    "1": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 13,
+     "plan_length": 13,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c23434538:d374952608:2:3",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      }
+     ],
+     "policy_used": 1,
+     "outcome": "verified"
+    },
+    "2": {
+     "solved": false,
+     "status": null,
+     "failure": {
+      "reason": "no_matching_action_at_step",
+      "prompt": "SELECT_IDLECMD",
+      "note": null,
+      "available": [
+       "sset:c24092792:2:0",
+       "activate:c23434538:2:1:d374952608",
+       "activate:c56651978:2:2:d906431648",
+       "activate:c84815190:4:0:d1357043040",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "steps_done": 5,
+     "plan_length": 13,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c23434538:d374952608:2:3",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c94145021:d1506320336:2:3",
+       "public_my_field": [
+        13597785
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      }
+     ],
+     "policy_used": 2,
+     "outcome": "interrupted_with_interference"
+    }
+   }
+  },
+  {
+   "endboard_id": "E001",
+   "goal": "full",
+   "opp_hand": [
+    59581480,
+    14558127,
+    94145021,
+    42141493,
+    56651978,
+    85976588
+   ],
+   "baseline": {
+    "solved": true,
+    "status": "goal",
+    "failure": null,
+    "steps_done": 16,
+    "plan_length": 16,
+    "policy_log": [],
+    "policy_used": 0
+   },
+   "budgets": {
+    "1": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 16,
+     "plan_length": 16,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c42141493:d674263888:2:3",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      }
+     ],
+     "policy_used": 1,
+     "outcome": "verified"
+    },
+    "2": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 16,
+     "plan_length": 16,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c42141493:d674263888:2:3",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c14558127:d0:2:1",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 5
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      }
+     ],
+     "policy_used": 2,
+     "outcome": "verified"
+    }
+   }
+  },
+  {
+   "endboard_id": "E002",
+   "goal": "hana",
+   "opp_hand": [
+    42141493,
+    70088809,
+    12375297,
+    14558127,
+    23434538,
+    59581480
+   ],
+   "baseline": {
+    "solved": true,
+    "status": "goal",
+    "failure": null,
+    "steps_done": 4,
+    "plan_length": 4,
+    "policy_log": [],
+    "policy_used": 0
+   },
+   "budgets": {
+    "1": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 4,
+     "plan_length": 4,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c42141493:d674263888:2:0",
+       "public_my_field": [
+        56651978,
+        12375297
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      }
+     ],
+     "policy_used": 1,
+     "outcome": "verified"
+    },
+    "2": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 4,
+     "plan_length": 4,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c42141493:d674263888:2:0",
+       "public_my_field": [
+        56651978,
+        12375297
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c14558127:d0:2:2",
+       "public_my_field": [
+        56651978,
+        12375297
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 5
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      }
+     ],
+     "policy_used": 2,
+     "outcome": "verified"
+    }
+   }
+  },
+  {
+   "endboard_id": "E003",
+   "goal": "full",
+   "opp_hand": [
+    59581480,
+    64491754,
+    56651978,
+    42141493,
+    97268402,
+    14558127
+   ],
+   "baseline": {
+    "solved": true,
+    "status": "goal",
+    "failure": null,
+    "steps_done": 14,
+    "plan_length": 14,
+    "policy_log": [],
+    "policy_used": 0
+   },
+   "budgets": {
+    "1": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 14,
+     "plan_length": 14,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c56651978:d906431648:2:2",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CARD",
+       "act": "resolve",
+       "label": "select:c59581480@p1:2:0"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_PLACE",
+       "act": "resolve",
+       "label": "place:1/4/0"
+      },
+      {
+       "prompt": "SELECT_POSITION",
+       "act": "resolve",
+       "label": "position:1"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      }
+     ],
+     "policy_used": 1,
+     "outcome": "verified"
+    },
+    "2": {
+     "solved": false,
+     "status": null,
+     "failure": {
+      "reason": "no_matching_action_at_step",
+      "prompt": "SELECT_IDLECMD",
+      "note": null,
+      "available": [
+       "spsummon:c42302563:64:3",
+       "spsummon:c33158448:64:5",
+       "spsummon:c98506199:64:8",
+       "spsummon:c73580471:64:10",
+       "activate:c56651978:2:0:d906431648",
+       "activate:c13597785:4:2:d217564560",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "steps_done": 3,
+     "plan_length": 14,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c56651978:d906431648:2:2",
+       "public_my_field": [],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CARD",
+       "act": "resolve",
+       "label": "select:c59581480@p1:2:0"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_PLACE",
+       "act": "resolve",
+       "label": "place:1/4/0"
+      },
+      {
+       "prompt": "SELECT_POSITION",
+       "act": "resolve",
+       "label": "position:1"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c97268402:d1556294432:2:2",
+       "public_my_field": [
+        12375297
+       ],
+       "public_opp_field": [
+        56651978
+       ],
+       "public_opp_hand_count": 4
+      },
+      {
+       "prompt": "SELECT_CARD",
+       "act": "resolve",
+       "label": "select:c12375297@p0:4:0"
+      }
+     ],
+     "policy_used": 2,
+     "outcome": "interrupted_with_interference"
+    }
+   }
+  },
+  {
+   "endboard_id": "E004",
+   "goal": "pair",
+   "opp_hand": [
+    97268402,
+    25661743,
+    14558127,
+    94145021,
+    94145021,
+    70088809
+   ],
+   "baseline": {
+    "solved": true,
+    "status": "goal",
+    "failure": null,
+    "steps_done": 10,
+    "plan_length": 10,
+    "policy_log": [],
+    "policy_used": 0
+   },
+   "budgets": {
+    "1": {
+     "solved": true,
+     "status": "goal",
+     "failure": null,
+     "steps_done": 10,
+     "plan_length": 10,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c97268402:d1556294432:2:0",
+       "public_my_field": [
+        56651978,
+        12375297
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CARD",
+       "act": "resolve",
+       "label": "select:c12375297@p0:4:0"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "budget_or_wait"
+      }
+     ],
+     "policy_used": 1,
+     "outcome": "verified"
+    },
+    "2": {
+     "solved": false,
+     "status": null,
+     "failure": {
+      "reason": "no_matching_action_at_step",
+      "prompt": "SELECT_IDLECMD",
+      "note": null,
+      "available": [
+       "spsummon:c60465049:64:2",
+       "spsummon:c78693036:64:6",
+       "activate:c84815190:4:0:d1357043040",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "steps_done": 6,
+     "plan_length": 10,
+     "policy_log": [
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": false,
+       "reason": "own_chain_active"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c97268402:d1556294432:2:0",
+       "public_my_field": [
+        56651978,
+        12375297
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 6
+      },
+      {
+       "prompt": "SELECT_CARD",
+       "act": "resolve",
+       "label": "select:c12375297@p0:4:0"
+      },
+      {
+       "prompt": "SELECT_CHAIN",
+       "act": true,
+       "label": "chain:0:c14558127:d0:2:1",
+       "public_my_field": [
+        84815190
+       ],
+       "public_opp_field": [],
+       "public_opp_hand_count": 5
+      }
+     ],
+     "policy_used": 2,
+     "outcome": "interrupted_with_interference"
+    }
+   }
+  }
+ ],
+ "summary": {
+  "n": 5,
+  "baseline": {
+   "success": 5,
+   "rate": 1.0,
+   "ci95": [
+    0.565509,
+    1.0
+   ]
+  },
+  "1": {
+   "success": 5,
+   "rate": 1.0,
+   "ci95": [
+    0.565509,
+    1.0
+   ]
+  },
+  "2": {
+   "success": 2,
+   "rate": 0.4,
+   "ci95": [
+    0.117618,
+    0.76928
+   ]
+  }
+ },
+ "elapsed_sec": 1.374
+}
