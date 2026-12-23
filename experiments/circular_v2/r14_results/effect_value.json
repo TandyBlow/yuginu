@@ -1,0 +1,654 @@
+{
+ "schema": "r14_effect_value_v1",
+ "fixed_state_effect_values": {
+  "starter_activation": {
+   "card": "starter",
+   "effect": "e1",
+   "hand": {
+    "starter": 1,
+    "blank": 1
+   },
+   "deck": {
+    "fin": 1,
+    "blank": 2
+   },
+   "goal": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "lp_opp": 8000,
+   "allowed_value": "1",
+   "allowed_probability": 1.0,
+   "forbidden_value": "0",
+   "forbidden_probability": 0.0,
+   "delta_probability": 1.0
+  },
+  "burn_at_lp1000": {
+   "card": "burn",
+   "effect": "e1",
+   "hand": {
+    "burn": 1
+   },
+   "deck": {
+    "blank": 3
+   },
+   "goal": {
+    "lp_opp_le": 0
+   },
+   "lp_opp": 1000,
+   "allowed_value": "1",
+   "allowed_probability": 1.0,
+   "forbidden_value": "0",
+   "forbidden_probability": 0.0,
+   "delta_probability": 1.0
+  },
+  "burn_at_lp8000": {
+   "card": "burn",
+   "effect": "e1",
+   "hand": {
+    "burn": 1
+   },
+   "deck": {
+    "blank": 3
+   },
+   "goal": {
+    "lp_opp_le": 0
+   },
+   "lp_opp": 8000,
+   "allowed_value": "0",
+   "allowed_probability": 0.0,
+   "forbidden_value": "0",
+   "forbidden_probability": 0.0,
+   "delta_probability": 0.0
+  },
+  "starter_with_substitute": {
+   "card": "starter",
+   "effect": "e1",
+   "hand": {
+    "starter": 1,
+    "starter2": 1
+   },
+   "deck": {
+    "fin": 1,
+    "blank": 2
+   },
+   "goal": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "lp_opp": 8000,
+   "allowed_value": "1",
+   "allowed_probability": 1.0,
+   "forbidden_value": "1",
+   "forbidden_probability": 1.0,
+   "delta_probability": 0.0
+  }
+ },
+ "deck_inclusion_and_substitution": {
+  "baseline_starter": {
+   "deck": {
+    "starter": 1,
+    "p2": 1,
+    "fin": 1,
+    "blank": 3
+   },
+   "deck_size": 6,
+   "K": 1,
+   "K_status": "reachable",
+   "F_curve": [
+    {
+     "h": 1,
+     "probability": 0.1666666667
+    },
+    {
+     "h": 2,
+     "probability": 0.2666666667
+    },
+    {
+     "h": 3,
+     "probability": 0.3
+    },
+    {
+     "h": 4,
+     "probability": 0.2666666667
+    }
+   ],
+   "F_by_h": {
+    "1": 0.1666666667,
+    "2": 0.2666666667,
+    "3": 0.3,
+    "4": 0.2666666667
+   },
+   "R_H4": 3.1333333333,
+   "R_H6": 4.1666666667,
+   "P_T_infinity": 0.5,
+   "waiting_ok": true
+  },
+  "replace_with_blank": {
+   "deck": {
+    "p2": 1,
+    "fin": 1,
+    "blank": 4
+   },
+   "deck_size": 6,
+   "K": null,
+   "K_status": "proven_unreachable",
+   "F_curve": [
+    {
+     "h": 1,
+     "probability": 0.0
+    },
+    {
+     "h": 2,
+     "probability": 0.0
+    },
+    {
+     "h": 3,
+     "probability": 0.0
+    },
+    {
+     "h": 4,
+     "probability": 0.0
+    }
+   ],
+   "F_by_h": {
+    "1": 0.0,
+    "2": 0.0,
+    "3": 0.0,
+    "4": 0.0
+   },
+   "R_H4": 4.0,
+   "R_H6": 6.0,
+   "P_T_infinity": 1.0,
+   "waiting_ok": true
+  },
+  "replace_with_starter2": {
+   "deck": {
+    "p2": 1,
+    "fin": 1,
+    "blank": 3,
+    "starter2": 1
+   },
+   "deck_size": 6,
+   "K": 1,
+   "K_status": "reachable",
+   "F_curve": [
+    {
+     "h": 1,
+     "probability": 0.1666666667
+    },
+    {
+     "h": 2,
+     "probability": 0.2666666667
+    },
+    {
+     "h": 3,
+     "probability": 0.3
+    },
+    {
+     "h": 4,
+     "probability": 0.2666666667
+    }
+   ],
+   "F_by_h": {
+    "1": 0.1666666667,
+    "2": 0.2666666667,
+    "3": 0.3,
+    "4": 0.2666666667
+   },
+   "R_H4": 3.1333333333,
+   "R_H6": 4.1666666667,
+   "P_T_infinity": 0.5,
+   "waiting_ok": true
+  },
+  "replace_with_p1": {
+   "deck": {
+    "p2": 1,
+    "fin": 1,
+    "blank": 3,
+    "p1": 1
+   },
+   "deck_size": 6,
+   "K": 2,
+   "K_status": "reachable",
+   "F_curve": [
+    {
+     "h": 1,
+     "probability": 0.0
+    },
+    {
+     "h": 2,
+     "probability": 0.0666666667
+    },
+    {
+     "h": 3,
+     "probability": 0.15
+    },
+    {
+     "h": 4,
+     "probability": 0.2
+    }
+   ],
+   "F_by_h": {
+    "1": 0.0,
+    "2": 0.0666666667,
+    "3": 0.15,
+    "4": 0.2
+   },
+   "R_H4": 3.7666666667,
+   "R_H6": 5.1666666667,
+   "P_T_infinity": 0.6666666667,
+   "waiting_ok": true
+  }
+ },
+ "copy_marginals_starter": [
+  {
+   "copies": 0,
+   "F_h3": 0.0,
+   "F_h5": 0.0,
+   "K": null,
+   "R_H4": 4.0,
+   "deck": {
+    "fin": 1,
+    "blank": 7
+   }
+  },
+  {
+   "copies": 1,
+   "F_h3": 0.2678571429,
+   "F_h5": 0.2678571429,
+   "K": 1,
+   "R_H4": 3.3214285714,
+   "deck": {
+    "starter": 1,
+    "fin": 1,
+    "blank": 6
+   },
+   "F_h3_marginal": 0.2678571429,
+   "R_H4_marginal": -0.6785714286
+  },
+  {
+   "copies": 2,
+   "F_h3": 0.4464285714,
+   "F_h5": 0.3571428571,
+   "K": 1,
+   "R_H4": 2.7738095238,
+   "deck": {
+    "starter": 2,
+    "fin": 1,
+    "blank": 5
+   },
+   "F_h3_marginal": 0.1785714285,
+   "R_H4_marginal": -0.5476190476
+  },
+  {
+   "copies": 3,
+   "F_h3": 0.5535714286,
+   "F_h5": 0.375,
+   "K": 1,
+   "R_H4": 2.3392857143,
+   "deck": {
+    "starter": 3,
+    "fin": 1,
+    "blank": 4
+   },
+   "F_h3_marginal": 0.1071428572,
+   "R_H4_marginal": -0.4345238095
+  }
+ ],
+ "hopt_copy_marginals": [
+  {
+   "copies": 0,
+   "deck": {
+    "hopt_draw": 0,
+    "starter": 2,
+    "blank": 5
+   },
+   "F_exists_h2": 0.0476190476
+  },
+  {
+   "copies": 1,
+   "deck": {
+    "hopt_draw": 1,
+    "starter": 2,
+    "blank": 4
+   },
+   "F_exists_h2": 0.3333333333
+  },
+  {
+   "copies": 2,
+   "deck": {
+    "hopt_draw": 2,
+    "starter": 2,
+    "blank": 3
+   },
+   "F_exists_h2": 0.5714285714
+  },
+  {
+   "copies": 3,
+   "deck": {
+    "hopt_draw": 3,
+    "starter": 2,
+    "blank": 2
+   },
+   "F_exists_h2": 0.7619047619
+  }
+ ],
+ "synergy": {
+  "complementary_p1_p2": {
+   "F_h2": {
+    "00": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "AB": 0.0666666667
+   },
+   "F_h3": {
+    "00": 0.0,
+    "A": 0.0,
+    "B": 0.0,
+    "AB": 0.15
+   },
+   "interaction_h2": 0.0666666667,
+   "interaction_h3": 0.15,
+   "paired_mc": {
+    "seed": 7,
+    "h": 2,
+    "samples": 3000,
+    "variants": {
+     "00": {
+      "samples": 3000,
+      "mean": 0.0,
+      "wilson_ci": [
+       0.0,
+       0.001279
+      ]
+     },
+     "A": {
+      "samples": 3000,
+      "mean": 0.0,
+      "wilson_ci": [
+       0.0,
+       0.001279
+      ]
+     },
+     "B": {
+      "samples": 3000,
+      "mean": 0.0,
+      "wilson_ci": [
+       0.0,
+       0.001279
+      ]
+     },
+     "AB": {
+      "samples": 3000,
+      "mean": 0.054,
+      "wilson_ci": [
+       0.046468,
+       0.062673
+      ]
+     },
+     "interaction_paired": {
+      "mean": 0.054,
+      "ci95": [
+       0.04591071,
+       0.06208929
+      ],
+      "se": 0.00412719
+     }
+    },
+    "means": {
+     "00": 0.0,
+     "A": 0.0,
+     "B": 0.0,
+     "AB": 0.054
+    },
+    "elapsed_sec": 0.0404
+   }
+  },
+  "substitutes_starter_starter2": {
+   "F_h2": {
+    "00": 0.0,
+    "A": 0.2666666667,
+    "B": 0.2666666667,
+    "AB": 0.4666666667
+   },
+   "F_h3": {
+    "00": 0.0,
+    "A": 0.3,
+    "B": 0.3,
+    "AB": 0.45
+   },
+   "interaction_h2": -0.0666666667,
+   "interaction_h3": -0.15,
+   "paired_mc": {
+    "seed": 7,
+    "h": 2,
+    "samples": 3000,
+    "variants": {
+     "00": {
+      "samples": 3000,
+      "mean": 0.0,
+      "wilson_ci": [
+       0.0,
+       0.001279
+      ]
+     },
+     "A": {
+      "samples": 3000,
+      "mean": 0.28066667,
+      "wilson_ci": [
+       0.264876,
+       0.297018
+      ]
+     },
+     "B": {
+      "samples": 3000,
+      "mean": 0.28066667,
+      "wilson_ci": [
+       0.264876,
+       0.297018
+      ]
+     },
+     "AB": {
+      "samples": 3000,
+      "mean": 0.469,
+      "wilson_ci": [
+       0.451193,
+       0.486886
+      ]
+     },
+     "interaction_paired": {
+      "mean": -0.09233333,
+      "ci95": [
+       -0.12271259,
+       -0.06195408
+      ],
+      "se": 0.01549962
+     }
+    },
+    "means": {
+     "00": 0.0,
+     "A": 0.2806666666666667,
+     "B": 0.2806666666666667,
+     "AB": 0.469
+    },
+    "elapsed_sec": 0.0385
+   }
+  }
+ },
+ "reoptimization": {
+  "compare": {
+   "base_with_starter": {
+    "deck": {
+     "starter": 1,
+     "fin": 1,
+     "blank": 4
+    },
+    "deck_size": 6,
+    "K": 1,
+    "K_status": "reachable",
+    "F_curve": [
+     {
+      "h": 1,
+      "probability": 0.1666666667
+     },
+     {
+      "h": 2,
+      "probability": 0.2666666667
+     },
+     {
+      "h": 3,
+      "probability": 0.3
+     },
+     {
+      "h": 4,
+      "probability": 0.2666666667
+     }
+    ],
+    "F_by_h": {
+     "1": 0.1666666667,
+     "2": 0.2666666667,
+     "3": 0.3,
+     "4": 0.2666666667
+    },
+    "R_H4": 3.1333333333,
+    "R_H6": 4.1666666667,
+    "P_T_infinity": 0.5,
+    "waiting_ok": true
+   },
+   "removed_to_blank_no_replan": {
+    "deck": {
+     "fin": 1,
+     "blank": 5
+    },
+    "deck_size": 6,
+    "K": null,
+    "K_status": "proven_unreachable",
+    "F_curve": [
+     {
+      "h": 1,
+      "probability": 0.0
+     },
+     {
+      "h": 2,
+      "probability": 0.0
+     },
+     {
+      "h": 3,
+      "probability": 0.0
+     },
+     {
+      "h": 4,
+      "probability": 0.0
+     }
+    ],
+    "F_by_h": {
+     "1": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0
+    },
+    "R_H4": 4.0,
+    "R_H6": 6.0,
+    "P_T_infinity": 1.0,
+    "waiting_ok": true
+   },
+   "best_reoptimized": {
+    "fixed_counts": {
+     "fin": 1
+    },
+    "variable_pool": [
+     "blank",
+     "p1",
+     "p2",
+     "search_start",
+     "starter",
+     "starter2"
+    ],
+    "total_size": 6,
+    "h_metric": 3,
+    "evaluated_decks": 216,
+    "top": [
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "p2": 1,
+       "search_start": 1,
+       "starter": 1
+      }
+     },
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "p2": 1,
+       "starter": 1,
+       "starter2": 1
+      }
+     },
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "p2": 1,
+       "starter": 2
+      }
+     },
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "p2": 1,
+       "starter2": 2
+      }
+     },
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "search_start": 1,
+       "starter": 1,
+       "starter2": 1
+      }
+     },
+     {
+      "F_h3": 0.5,
+      "deck": {
+       "fin": 1,
+       "blank": 1,
+       "p1": 1,
+       "search_start": 1,
+       "starter": 2
+      }
+     }
+    ],
+    "elapsed_sec": 0.0863
+   }
+  },
+  "note": "all decks keep 6 cards; removing starter was first replaced by blank, then the freed slot was re-optimized over the same pool without shrinking the deck."
+ },
+ "local_vs_inclusion": {
+  "starter_fixed_state_activation_delta": 1.0,
+  "starter_single_slot_inclusion_F_h3_delta": 0.3,
+  "starter_single_slot_inclusion_R_H4_delta": -0.8666666667,
+  "note": "fixed-state activation says the effect converts an already drawn card to goal with probability 1; deck inclusion only adds the chance that the card is in the opening hand and competes for slots with substitutes."
+ },
+ "run": {
+  "elapsed_sec": 0.1877,
+  "rss_start_mb": 28.0,
+  "rss_end_mb": 28.0
+ }
+}

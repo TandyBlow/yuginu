@@ -1,0 +1,187 @@
+{
+ "schema": "r14_summary_v1",
+ "timings_sec": {
+  "verify_theory": 0.256,
+  "effect_value": 0.19,
+  "goal_compare": 10.974,
+  "real_decks": 20.047,
+  "counterexamples": 0.032
+ },
+ "theory": {
+  "n_checks": 15,
+  "passed": 15,
+  "failed": 0
+ },
+ "goal_compare": {
+  "dominance": {
+   "G3_subset_G1": true,
+   "G3_subset_G2": true,
+   "G1_subset_G2": false,
+   "G2_subset_G1": false,
+   "G1_only_count": 11,
+   "G2_only_count": 7,
+   "G1_only_witness": [
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "fin2",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "red_array",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "res",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ]
+   ],
+   "G2_only_witness": [
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "fin",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "red_array",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "res",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ]
+   ],
+   "goal_implication": {
+    "G3_implies_G1": true,
+    "G3_implies_G2": true,
+    "G1_implies_G2": false,
+    "G2_implies_G1": false
+   }
+  },
+  "G5": {
+   "lethal_starter": 0.3,
+   "spell_high": 0.0,
+   "draw_engine": 0.0,
+   "brick_heavy": 0.0,
+   "altwin_combo": 0.0
+  },
+  "G6": {
+   "big_only": 0.0,
+   "big_plus_neg": 1.0,
+   "empty_board": 0.0
+  },
+  "race_flips": 7
+ },
+ "counterexamples": {
+  "found": 11,
+  "types": 11
+ },
+ "real_decks": {
+  "zhanji_F5": 0.3375506073,
+  "yaosheng_full_F5": {
+   "original": 0.6615755432,
+   "program_r9": 0.8769695809,
+   "expanded_full": 0.8769604625,
+   "r11_candidate": 0.8769604625,
+   "r11_alt975": 0.8683648223
+  },
+  "witch_F5": {
+   "original_423585": 5.47106e-05,
+   "sub_3019642": 5.47106e-05,
+   "sub_3376703": 5.47106e-05,
+   "three_activators": 0.0001595725,
+   "two_witch_copies": 0.0001079014,
+   "no_activator": 0.0
+  },
+  "witch_live_engine": {
+   "core": "engine_verified",
+   "sub_3019642": "engine_verified",
+   "sub_3376703": "engine_verified"
+  }
+ },
+ "duel_suite_present": true,
+ "duel_decks": 14,
+ "duel_run": {
+  "elapsed_sec": 207.5405,
+  "rss_start_mb": 21.9,
+  "rss_end_mb": 109.8
+ },
+ "rss_mb_end": 303.6,
+ "result_files": [
+  "counterexamples.csv",
+  "counterexamples.json",
+  "duel_F_curves.svg",
+  "duel_suite.csv",
+  "duel_suite.json",
+  "duel_win_rates.json",
+  "effect_value.csv",
+  "effect_value.json",
+  "goal_compare.json",
+  "goal_race_nonadditivity.svg",
+  "negation_values.svg",
+  "probability_curves.svg",
+  "real_F_curves.svg",
+  "real_decks.csv",
+  "real_decks.json",
+  "theory_checks.csv",
+  "theory_checks.json",
+  "waiting_RH_sensitivity.svg"
+ ]
+}

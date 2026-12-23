@@ -1,0 +1,5973 @@
+{
+ "schema": "r14_duel_suite_v1",
+ "reference_curve": [
+  [
+   0,
+   0.0
+  ],
+  [
+   1,
+   0.1666666667
+  ],
+  [
+   2,
+   0.4
+  ],
+  [
+   3,
+   0.65
+  ],
+  [
+   4,
+   0.8666666667
+  ],
+  [
+   5,
+   1.0
+  ],
+  [
+   6,
+   1.0
+  ]
+ ],
+ "opponent_deck": {
+  "res": 2,
+  "big": 1,
+  "burn2": 1,
+  "neg": 1,
+  "starter": 1
+ },
+ "goal_board": {
+  "field_has": {
+   "big": 1
+  }
+ },
+ "results": {
+  "lethal_starter": {
+   "deck": {
+    "starter": 2,
+    "big": 1,
+    "burn2": 1,
+    "res": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 6,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 2,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 6,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.5333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 8,
+       "unreachable_numerator": 7,
+       "unknown_numerator": 0,
+       "probability": 0.5333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 0.00083
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.65,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 7,
+       "unknown_numerator": 0,
+       "probability": 0.65,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 1,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00114
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.7333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 11,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.7333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "burn2": 1,
+         "res": 1,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.00093
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.8333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.8333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "burn2": 1,
+         "res": 1,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.00051
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "burn2": 1,
+         "res": 1,
+         "starter": 2
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00015
+      }
+     }
+    ],
+    "F_hand3": 0.65,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.65,
+     "invertible": true,
+     "equivalent_h": 3.0,
+     "equivalents_h": [
+      3.0
+     ],
+     "roots": [
+      3.0
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 3.0,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.0,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.6666666667,
+     "3": 2.0666666667,
+     "4": 2.2833333333,
+     "5": 2.3944444444,
+     "6": 2.45
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.45,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0053
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.58695743,
+     "p_opp_win": 0.07522981,
+     "p_draw": 0.33781275,
+     "expected_terminal_visible_ca": -0.49166777,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 101788,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 6.6982
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.185,
+     "p_opp_win": 0.58888889,
+     "p_draw": 0.22611111,
+     "expected_terminal_visible_ca": -0.39319444,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 101788,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 6.5034
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.27111111,
+     "p_opp_win": 0.43638889,
+     "p_draw": 0.2925,
+     "expected_terminal_visible_ca": -0.27347222,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 101788,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 6.2937
+    },
+    "true_elapsed_sec": 19.5643
+   }
+  },
+  "lethal_res": {
+   "deck": {
+    "res": 2,
+    "big": 2,
+    "burn2": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 13,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 4,
+       "oracle_calls": 13,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.2666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 11,
+       "unknown_numerator": 0,
+       "probability": 0.2666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 13,
+       "elapsed_sec": 4e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.6,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 12,
+       "unreachable_numerator": 8,
+       "unknown_numerator": 0,
+       "probability": 0.6,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 10,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.0011
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.8666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.8666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "burn2": 1,
+         "res": 2
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00095
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "burn2": 1,
+         "res": 2
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 35,
+       "elapsed_sec": 0.00058
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 2,
+         "blank": 1,
+         "burn2": 1,
+         "res": 2
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 36,
+       "elapsed_sec": 0.00017
+      }
+     }
+    ],
+    "F_hand3": 0.6,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.6,
+     "invertible": true,
+     "equivalent_h": 2.8,
+     "equivalents_h": [
+      2.8
+     ],
+     "roots": [
+      2.8
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 2.8,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 2.8,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.7333333333,
+     "4": 3.1333333333,
+     "5": 3.2666666667,
+     "6": 3.2666666667
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.3,
+    "oracle_calls": 36,
+    "elapsed_sec": 0.0048
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.71305298,
+     "p_opp_win": 0.04738304,
+     "p_draw": 0.23956398,
+     "expected_terminal_visible_ca": -0.88712317,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 68027,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.3462
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.23194444,
+     "p_opp_win": 0.3625,
+     "p_draw": 0.40555556,
+     "expected_terminal_visible_ca": -0.60861111,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 68027,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.2443
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.2325,
+     "p_opp_win": 0.32916667,
+     "p_draw": 0.43833333,
+     "expected_terminal_visible_ca": -0.61194444,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 68027,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.1384
+    },
+    "true_elapsed_sec": 12.775
+   }
+  },
+  "burn_control": {
+   "deck": {
+    "burn2": 2,
+    "destroy": 1,
+    "res": 1,
+    "big": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 17,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 5,
+       "oracle_calls": 17,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.0666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 14,
+       "unknown_numerator": 0,
+       "probability": 0.0666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 5e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.2,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 16,
+       "unknown_numerator": 0,
+       "probability": 0.2,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "destroy": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00153
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.4,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 9,
+       "unknown_numerator": 0,
+       "probability": 0.4,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "burn2": 1,
+         "destroy": 1,
+         "res": 1
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.00158
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "burn2": 2,
+         "destroy": 1,
+         "res": 1
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.00086
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "burn2": 2,
+         "destroy": 1,
+         "res": 1
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00024
+      }
+     }
+    ],
+    "F_hand3": 0.2,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.2,
+     "invertible": true,
+     "equivalent_h": 1.14285714,
+     "equivalents_h": [
+      1.14285714
+     ],
+     "roots": [
+      1.14285714
+     ],
+     "bracket": {
+      "h_lower": 1.0,
+      "h_upper": 2.0,
+      "p_lower": 0.1666666667,
+      "p_upper": 0.4,
+      "linear_root": 1.14285714,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2333333333
+     },
+     "bounds": [
+      1.0,
+      2.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 1.14285714,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.9333333333,
+     "4": 3.7333333333,
+     "5": 4.3333333333,
+     "6": 4.6666666667
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.3,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0067
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.55439099,
+     "p_opp_win": 0.08158988,
+     "p_draw": 0.36401913,
+     "expected_terminal_visible_ca": -1.15341701,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 91051,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 6.0353
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.23861111,
+     "p_opp_win": 0.65097222,
+     "p_draw": 0.11041667,
+     "expected_terminal_visible_ca": -0.82902778,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 91051,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 5.7653
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.24611111,
+     "p_opp_win": 0.61944444,
+     "p_draw": 0.13444444,
+     "expected_terminal_visible_ca": -0.74652778,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 91051,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 5.5588
+    },
+    "true_elapsed_sec": 17.4245
+   }
+  },
+  "draw_engine": {
+   "deck": {
+    "draw2": 2,
+    "search_big": 1,
+    "res": 1,
+    "big": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "draw2": 1
+      },
+      "witness": [
+       "activate:draw2",
+       "activate:draw2",
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 6,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 2,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "draw2": 1
+        },
+        "actions": [
+         "activate:draw2",
+         "activate:draw2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 6,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.7333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 11,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.7333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 1,
+         "search_big": 1
+        },
+        "actions": [
+         "activate:search_big",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 0.00165
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.95,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 19,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.95,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "draw2": 1,
+         "res": 1,
+         "search_big": 1
+        },
+        "actions": [
+         "activate:search_big",
+         "activate:draw2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00216
+      }
+     },
+     {
+      "h": 4,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 15,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "draw2": 2,
+         "res": 1,
+         "search_big": 1
+        },
+        "actions": [
+         "activate:search_big",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.0015
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.8333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.8333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "draw2": 2,
+         "res": 1,
+         "search_big": 1
+        },
+        "actions": [
+         "activate:search_big",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.00042
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "draw2": 2,
+         "res": 1,
+         "search_big": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00011
+      }
+     }
+    ],
+    "F_hand3": 0.95,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.95,
+     "invertible": true,
+     "equivalent_h": 4.625,
+     "equivalents_h": [
+      4.625
+     ],
+     "roots": [
+      4.625
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 0.8666666667,
+      "p_upper": 1.0,
+      "linear_root": 4.625,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.1333333333
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 4.625,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.6666666667,
+     "3": 1.9333333333,
+     "4": 1.9833333333,
+     "5": 1.9833333333,
+     "6": 1.9833333333
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": true,
+    "legal_action_count": 2.6,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0083
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.41138374,
+     "p_opp_win": 0.24054619,
+     "p_draw": 0.34807007,
+     "expected_terminal_visible_ca": 0.05871615,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 73020,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.8498
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.04694444,
+     "p_opp_win": 0.56194444,
+     "p_draw": 0.39111111,
+     "expected_terminal_visible_ca": 0.45263889,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 73020,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.7411
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.07305556,
+     "p_opp_win": 0.36430556,
+     "p_draw": 0.56263889,
+     "expected_terminal_visible_ca": 0.54263889,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 73020,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 4.5948
+    },
+    "true_elapsed_sec": 14.2354
+   }
+  },
+  "search_engine": {
+   "deck": {
+    "search_start": 2,
+    "starter": 2,
+    "big": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     },
+     {
+      "hand": {
+       "search_start": 1
+      },
+      "witness": [
+       "activate:search_start",
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 5,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 5,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 13,
+       "elapsed_sec": 0.00059
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.5,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.5,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "search_start": 1,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 10,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.00076
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "search_start": 2,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00054
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "search_start": 2,
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 35,
+       "elapsed_sec": 0.00022
+      }
+     },
+     {
+      "h": 6,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 36,
+       "elapsed_sec": 5e-05
+      }
+     }
+    ],
+    "F_hand3": 0.5,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.5,
+     "invertible": true,
+     "equivalent_h": 2.4,
+     "equivalents_h": [
+      2.4
+     ],
+     "roots": [
+      2.4
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 2.4,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 2.4,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.3333333333,
+     "3": 1.5333333333,
+     "4": 1.7333333333,
+     "5": 1.9333333333,
+     "6": 2.1333333333
+    },
+    "P_T_infinity": 0.2,
+    "wait_non_monotone": true,
+    "legal_action_count": 2.15,
+    "oracle_calls": 36,
+    "elapsed_sec": 0.0035
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.36621528,
+     "p_opp_win": 0.15601193,
+     "p_draw": 0.47777279,
+     "expected_terminal_visible_ca": 0.22617441,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 25342,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.5251
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.06,
+     "p_opp_win": 0.55,
+     "p_draw": 0.39,
+     "expected_terminal_visible_ca": 0.6,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 25342,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.4857
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.06166667,
+     "p_opp_win": 0.51916667,
+     "p_draw": 0.41916667,
+     "expected_terminal_visible_ca": 0.61458333,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 25342,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.4346
+    },
+    "true_elapsed_sec": 4.4655
+   }
+  },
+  "fragile_spells": {
+   "deck": {
+    "starter": 3,
+    "big": 1,
+    "draw2": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     },
+     {
+      "hand": {
+       "draw2": 1
+      },
+      "witness": [
+       "activate:draw2",
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 5,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 5,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 7,
+       "oracle_calls": 12,
+       "elapsed_sec": 0.00056
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.5,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.5,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 20,
+       "elapsed_sec": 0.00063
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "draw2": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 7,
+       "oracle_calls": 27,
+       "elapsed_sec": 0.00049
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "draw2": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00017
+      }
+     },
+     {
+      "h": 6,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 32,
+       "elapsed_sec": 5e-05
+      }
+     }
+    ],
+    "F_hand3": 0.5,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.5,
+     "invertible": true,
+     "equivalent_h": 2.4,
+     "equivalents_h": [
+      2.4
+     ],
+     "roots": [
+      2.4
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 2.4,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 2.4,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.3333333333,
+     "3": 1.5333333333,
+     "4": 1.7333333333,
+     "5": 1.9333333333,
+     "6": 2.1333333333
+    },
+    "P_T_infinity": 0.2,
+    "wait_non_monotone": true,
+    "legal_action_count": 2.0,
+    "oracle_calls": 32,
+    "elapsed_sec": 0.0033
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.21645062,
+     "p_opp_win": 0.23359706,
+     "p_draw": 0.54995232,
+     "expected_terminal_visible_ca": 0.52330447,
+     "weight_sum": 1.0,
+     "opening_states": 112,
+     "memo_states": 16401,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.9752
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.02666667,
+     "p_opp_win": 0.8,
+     "p_draw": 0.17333333,
+     "expected_terminal_visible_ca": 1.11,
+     "weight_sum": 1.0,
+     "opening_states": 112,
+     "memo_states": 16401,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.9719
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.05166667,
+     "p_opp_win": 0.5575,
+     "p_draw": 0.39083333,
+     "expected_terminal_visible_ca": 0.87708333,
+     "weight_sum": 1.0,
+     "opening_states": 112,
+     "memo_states": 16401,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.9183
+    },
+    "true_elapsed_sec": 2.8773
+   }
+  },
+  "spell_high": {
+   "deck": {
+    "starter": 3,
+    "big": 2,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 4,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.5,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 3,
+       "unreachable_numerator": 3,
+       "unknown_numerator": 0,
+       "probability": 0.5,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 3,
+       "oracle_calls": 4,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.8,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 12,
+       "unreachable_numerator": 3,
+       "unknown_numerator": 0,
+       "probability": 0.8,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 9,
+       "elapsed_sec": 0.00026
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.8,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 16,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.8,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 6,
+       "oracle_calls": 15,
+       "elapsed_sec": 0.00031
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.6,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 9,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.6,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 20,
+       "elapsed_sec": 0.00025
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 2,
+       "unreachable_numerator": 4,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 3,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.00013
+      }
+     },
+     {
+      "h": 6,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 24,
+       "elapsed_sec": 4e-05
+      }
+     }
+    ],
+    "F_hand3": 0.8,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.8,
+     "invertible": true,
+     "equivalent_h": 3.69230769,
+     "equivalents_h": [
+      3.69230769
+     ],
+     "roots": [
+      3.69230769
+     ],
+     "bracket": {
+      "h_lower": 3.0,
+      "h_upper": 4.0,
+      "p_lower": 0.65,
+      "p_upper": 0.8666666667,
+      "linear_root": 3.69230769,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2166666667
+     },
+     "bounds": [
+      3.0,
+      4.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.69230769,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.5,
+     "3": 1.7,
+     "4": 1.8,
+     "5": 1.9,
+     "6": 2.0
+    },
+    "P_T_infinity": 0.1,
+    "wait_non_monotone": true,
+    "legal_action_count": 1.8,
+    "oracle_calls": 24,
+    "elapsed_sec": 0.0019
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.5871113,
+     "p_opp_win": 0.05799842,
+     "p_draw": 0.35489027,
+     "expected_terminal_visible_ca": 0.45189728,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 13228,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.774
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.07666667,
+     "p_opp_win": 0.33,
+     "p_draw": 0.59333333,
+     "expected_terminal_visible_ca": 0.83083333,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 13228,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.7649
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.07666667,
+     "p_opp_win": 0.315,
+     "p_draw": 0.60833333,
+     "expected_terminal_visible_ca": 0.82083333,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 13228,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.7461
+    },
+    "true_elapsed_sec": 2.2954
+   }
+  },
+  "resilient_bodies": {
+   "deck": {
+    "res": 3,
+    "big": 2,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 9,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 3,
+       "oracle_calls": 9,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.4,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 9,
+       "unknown_numerator": 0,
+       "probability": 0.4,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 9,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.75,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 15,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.75,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 6,
+       "oracle_calls": 15,
+       "elapsed_sec": 0.00041
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.9333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 14,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.9333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 3
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 20,
+       "elapsed_sec": 0.00039
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "res": 3
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 3,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.00023
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 2,
+         "blank": 1,
+         "res": 3
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 24,
+       "elapsed_sec": 8e-05
+      }
+     }
+    ],
+    "F_hand3": 0.75,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.75,
+     "invertible": true,
+     "equivalent_h": 3.46153846,
+     "equivalents_h": [
+      3.46153846
+     ],
+     "roots": [
+      3.46153846
+     ],
+     "bracket": {
+      "h_lower": 3.0,
+      "h_upper": 4.0,
+      "p_lower": 0.65,
+      "p_upper": 0.8666666667,
+      "linear_root": 3.46153846,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2166666667
+     },
+     "bounds": [
+      3.0,
+      4.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.46153846,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.6,
+     "4": 2.85,
+     "5": 2.9166666667,
+     "6": 2.9166666667
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 1.95,
+    "oracle_calls": 24,
+    "elapsed_sec": 0.0023
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.71833333,
+     "p_opp_win": 0.02606252,
+     "p_draw": 0.25560415,
+     "expected_terminal_visible_ca": -0.45111837,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 30019,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.8854
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.10888889,
+     "p_opp_win": 0.21666667,
+     "p_draw": 0.67444444,
+     "expected_terminal_visible_ca": -0.29833333,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 30019,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.8013
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.10888889,
+     "p_opp_win": 0.20111111,
+     "p_draw": 0.69,
+     "expected_terminal_visible_ca": -0.34166667,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 30019,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.7184
+    },
+    "true_elapsed_sec": 5.4269
+   }
+  },
+  "body_mid": {
+   "deck": {
+    "res": 2,
+    "big": 2,
+    "neg": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 13,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 4,
+       "oracle_calls": 13,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.2666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 11,
+       "unknown_numerator": 0,
+       "probability": 0.2666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 13,
+       "elapsed_sec": 4e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.6,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 12,
+       "unreachable_numerator": 8,
+       "unknown_numerator": 0,
+       "probability": 0.6,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 10,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.00062
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.8666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.8666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00056
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 35,
+       "elapsed_sec": 0.00035
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 2,
+         "blank": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 36,
+       "elapsed_sec": 0.00011
+      }
+     }
+    ],
+    "F_hand3": 0.6,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.6,
+     "invertible": true,
+     "equivalent_h": 2.8,
+     "equivalents_h": [
+      2.8
+     ],
+     "roots": [
+      2.8
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 2.8,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 2.8,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.7333333333,
+     "4": 3.1333333333,
+     "5": 3.2666666667,
+     "6": 3.2666666667
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 1.8,
+    "oracle_calls": 36,
+    "elapsed_sec": 0.0032
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.58646348,
+     "p_opp_win": 0.01867012,
+     "p_draw": 0.3948664,
+     "expected_terminal_visible_ca": -0.64464707,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 57405,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 3.3378
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.10222222,
+     "p_opp_win": 0.28888889,
+     "p_draw": 0.60888889,
+     "expected_terminal_visible_ca": -0.68666667,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 57405,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 3.2739
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.15555556,
+     "p_opp_win": 0.17777778,
+     "p_draw": 0.66666667,
+     "expected_terminal_visible_ca": -0.25611111,
+     "weight_sum": 1.0,
+     "opening_states": 140,
+     "memo_states": 57405,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 3.0821
+    },
+    "true_elapsed_sec": 9.7349
+   }
+  },
+  "neg_guard": {
+   "deck": {
+    "res": 2,
+    "big": 1,
+    "neg": 1,
+    "starter": 1,
+    "blank": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 6,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 6,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.4,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 9,
+       "unknown_numerator": 0,
+       "probability": 0.4,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 0.00062
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.65,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 7,
+       "unknown_numerator": 0,
+       "probability": 0.65,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00092
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.8666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.8666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "neg": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.00079
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "neg": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.0004
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "neg": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00011
+      }
+     }
+    ],
+    "F_hand3": 0.65,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.65,
+     "invertible": true,
+     "equivalent_h": 3.0,
+     "equivalents_h": [
+      3.0
+     ],
+     "roots": [
+      3.0
+     ],
+     "bracket": {
+      "h_lower": 2.0,
+      "h_upper": 3.0,
+      "p_lower": 0.4,
+      "p_upper": 0.65,
+      "linear_root": 3.0,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.25
+     },
+     "bounds": [
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.0,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.8333333333,
+     "3": 2.4,
+     "4": 2.7,
+     "5": 2.8,
+     "6": 2.8
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.1,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0043
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.51603665,
+     "p_opp_win": 0.02757875,
+     "p_draw": 0.4563846,
+     "expected_terminal_visible_ca": -0.44879689,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 121203,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 7.2295
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.06861111,
+     "p_opp_win": 0.44319444,
+     "p_draw": 0.48819444,
+     "expected_terminal_visible_ca": -0.68131944,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 121203,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 7.0837
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.12166667,
+     "p_opp_win": 0.28805556,
+     "p_draw": 0.59027778,
+     "expected_terminal_visible_ca": -0.21041667,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 121203,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 6.8176
+    },
+    "true_elapsed_sec": 21.2159
+   }
+  },
+  "altwin_combo": {
+   "deck": {
+    "res": 2,
+    "ss_res": 1,
+    "altwin": 1,
+    "starter": 1,
+    "big": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 6,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 6,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.4666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 7,
+       "unreachable_numerator": 8,
+       "unknown_numerator": 0,
+       "probability": 0.4666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "ss_res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 0.00101
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.75,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 15,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.75,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 1,
+         "ss_res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.0014
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.9333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 14,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.9333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 2,
+         "ss_res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.00101
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2,
+         "ss_res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.00047
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "altwin": 1,
+         "big": 1,
+         "res": 2,
+         "ss_res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00011
+      }
+     }
+    ],
+    "F_hand3": 0.75,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.75,
+     "invertible": true,
+     "equivalent_h": 3.46153846,
+     "equivalents_h": [
+      3.46153846
+     ],
+     "roots": [
+      3.46153846
+     ],
+     "bracket": {
+      "h_lower": 3.0,
+      "h_upper": 4.0,
+      "p_lower": 0.65,
+      "p_upper": 0.8666666667,
+      "linear_root": 3.46153846,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2166666667
+     },
+     "bounds": [
+      3.0,
+      4.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.46153846,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.8333333333,
+     "3": 2.3333333333,
+     "4": 2.5583333333,
+     "5": 2.625,
+     "6": 2.625
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.55,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0058
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.74649261,
+     "p_opp_win": 0.03485424,
+     "p_draw": 0.21865316,
+     "expected_terminal_visible_ca": -0.51971475,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 167842,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 11.4951
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.23555556,
+     "p_opp_win": 0.48722222,
+     "p_draw": 0.27722222,
+     "expected_terminal_visible_ca": -0.51041667,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 167842,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 11.0591
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.29680556,
+     "p_opp_win": 0.305,
+     "p_draw": 0.39819444,
+     "expected_terminal_visible_ca": -0.32840278,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 167842,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 10.6562
+    },
+    "true_elapsed_sec": 33.3304
+   }
+  },
+  "gy_mill": {
+   "deck": {
+    "mill": 1,
+    "gy_res": 1,
+    "res": 2,
+    "big": 1,
+    "starter": 1
+   },
+   "tactical": {
+    "K": 1,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "starter": 1
+      },
+      "witness": [
+       "activate:starter"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 6,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 6,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.4666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 7,
+       "unreachable_numerator": 8,
+       "unknown_numerator": 0,
+       "probability": 0.4666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 1,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 0.00175
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.7,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 14,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.7,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00192
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.8666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 13,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.8666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "mill": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.00125
+      }
+     },
+     {
+      "h": 5,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 6,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "gy_res": 1,
+         "mill": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.0006
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "gy_res": 1,
+         "mill": 1,
+         "res": 2,
+         "starter": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00011
+      }
+     }
+    ],
+    "F_hand3": 0.7,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.7,
+     "invertible": true,
+     "equivalent_h": 3.23076923,
+     "equivalents_h": [
+      3.23076923
+     ],
+     "roots": [
+      3.23076923
+     ],
+     "bracket": {
+      "h_lower": 3.0,
+      "h_upper": 4.0,
+      "p_lower": 0.65,
+      "p_upper": 0.8666666667,
+      "linear_root": 3.23076923,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2166666667
+     },
+     "bounds": [
+      3.0,
+      4.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 3.23076923,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.8333333333,
+     "3": 2.3333333333,
+     "4": 2.5916666667,
+     "5": 2.6777777778,
+     "6": 2.6777777778
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.6,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0079
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.41507459,
+     "p_opp_win": 0.17395364,
+     "p_draw": 0.41097177,
+     "expected_terminal_visible_ca": -0.73618966,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 151141,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 10.1791
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.05166667,
+     "p_opp_win": 0.65,
+     "p_draw": 0.29833333,
+     "expected_terminal_visible_ca": -0.80930556,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 151141,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 9.9663
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.06527778,
+     "p_opp_win": 0.44041667,
+     "p_draw": 0.49430556,
+     "expected_terminal_visible_ca": -0.74638889,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 151141,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 9.5782
+    },
+    "true_elapsed_sec": 29.8353
+   }
+  },
+  "slow_control": {
+   "deck": {
+    "destroy": 1,
+    "burn2": 1,
+    "neg": 1,
+    "res": 2,
+    "big": 1
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 17,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 5,
+       "oracle_calls": 17,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.1333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 2,
+       "unreachable_numerator": 13,
+       "unknown_numerator": 0,
+       "probability": 0.1333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 17,
+       "elapsed_sec": 5e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.35,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 7,
+       "unreachable_numerator": 13,
+       "unknown_numerator": 0,
+       "probability": 0.35,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 14,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00156
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.6,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 9,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.6,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 11,
+       "oracle_calls": 42,
+       "elapsed_sec": 0.0014
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.8333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.8333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "destroy": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 47,
+       "elapsed_sec": 0.00068
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "burn2": 1,
+         "destroy": 1,
+         "neg": 1,
+         "res": 2
+        },
+        "actions": [
+         "activate:burn2",
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 48,
+       "elapsed_sec": 0.00015
+      }
+     }
+    ],
+    "F_hand3": 0.35,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.35,
+     "invertible": true,
+     "equivalent_h": 1.78571429,
+     "equivalents_h": [
+      1.78571429
+     ],
+     "roots": [
+      1.78571429
+     ],
+     "bracket": {
+      "h_lower": 1.0,
+      "h_upper": 2.0,
+      "p_lower": 0.1666666667,
+      "p_upper": 0.4,
+      "linear_root": 1.78571429,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2333333333
+     },
+     "bounds": [
+      1.0,
+      2.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 1.78571429,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.8666666667,
+     "4": 3.5166666667,
+     "5": 3.9166666667,
+     "6": 4.0833333333
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 2.3,
+    "oracle_calls": 48,
+    "elapsed_sec": 0.0062
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.55972495,
+     "p_opp_win": 0.02862197,
+     "p_draw": 0.41165307,
+     "expected_terminal_visible_ca": -1.0125546,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 177466,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 10.7078
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.15972222,
+     "p_opp_win": 0.47763889,
+     "p_draw": 0.36263889,
+     "expected_terminal_visible_ca": -1.23819444,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 177466,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 10.5231
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.24777778,
+     "p_opp_win": 0.35916667,
+     "p_draw": 0.39305556,
+     "expected_terminal_visible_ca": -0.77388889,
+     "weight_sum": 1.0,
+     "opening_states": 196,
+     "memo_states": 177466,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 9.916
+    },
+    "true_elapsed_sec": 31.2749
+   }
+  },
+  "brick_heavy": {
+   "deck": {
+    "res": 2,
+    "big": 1,
+    "blank": 3
+   },
+   "tactical": {
+    "K": 2,
+    "K_status": "reachable",
+    "K_witness": [
+     {
+      "hand": {
+       "big": 1,
+       "res": 1
+      },
+      "witness": [
+       "normal:res",
+       "ss_big"
+      ]
+     }
+    ],
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 9,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 3,
+       "oracle_calls": 9,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.1333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 2,
+       "unreachable_numerator": 13,
+       "unknown_numerator": 0,
+       "probability": 0.1333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 1
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 9,
+       "elapsed_sec": 3e-05
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.35,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 7,
+       "unreachable_numerator": 13,
+       "unknown_numerator": 0,
+       "probability": 0.35,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 6,
+       "oracle_calls": 15,
+       "elapsed_sec": 0.00043
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.6,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 9,
+       "unreachable_numerator": 6,
+       "unknown_numerator": 0,
+       "probability": 0.6,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 1,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 5,
+       "oracle_calls": 20,
+       "elapsed_sec": 0.00035
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.8333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.8333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 2,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 3,
+       "oracle_calls": 23,
+       "elapsed_sec": 0.00024
+      }
+     },
+     {
+      "h": 6,
+      "probability": 1.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 0,
+       "unknown_numerator": 0,
+       "probability": 1.0,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "big": 1,
+         "blank": 3,
+         "res": 2
+        },
+        "actions": [
+         "normal:res",
+         "ss_big"
+        ]
+       },
+       "hands_multisets": 1,
+       "oracle_calls": 24,
+       "elapsed_sec": 9e-05
+      }
+     }
+    ],
+    "F_hand3": 0.35,
+    "equivalent_hand_on_reference": {
+     "status": "bracket_root",
+     "p_target": 0.35,
+     "invertible": true,
+     "equivalent_h": 1.78571429,
+     "equivalents_h": [
+      1.78571429
+     ],
+     "roots": [
+      1.78571429
+     ],
+     "bracket": {
+      "h_lower": 1.0,
+      "h_upper": 2.0,
+      "p_lower": 0.1666666667,
+      "p_upper": 0.4,
+      "linear_root": 1.78571429,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.2333333333
+     },
+     "bounds": [
+      1.0,
+      2.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 5,
+      "decreases": 0,
+      "flat_steps": 1,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.1666666667,
+        "delta": 0.1666666667
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.1666666667,
+        "p_to": 0.4,
+        "delta": 0.23333333330000003
+       },
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.4,
+        "p_to": 0.65,
+        "delta": 0.25
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.65,
+        "p_to": 0.8666666667,
+        "delta": 0.2166666667
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 0.8666666667,
+        "p_to": 1.0,
+        "delta": 0.13333333329999997
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 6,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    },
+    "equiv_hand_needed": 1.78571429,
+    "R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 2.0,
+     "3": 2.8666666667,
+     "4": 3.5166666667,
+     "5": 3.9166666667,
+     "6": 4.0833333333
+    },
+    "P_T_infinity": 0.0,
+    "wait_non_monotone": false,
+    "legal_action_count": 1.8,
+    "oracle_calls": 24,
+    "elapsed_sec": 0.0024
+   },
+   "true": {
+    "true_win_vs_random": {
+     "p_self_win": 0.36487654,
+     "p_opp_win": 0.09769731,
+     "p_draw": 0.53742615,
+     "expected_terminal_visible_ca": -0.47344762,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 16421,
+     "rule_self": "greedy",
+     "rule_opp": "random",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 1.0157
+    },
+    "true_win_vs_adversarial": {
+     "p_self_win": 0.05666667,
+     "p_opp_win": 0.62,
+     "p_draw": 0.32333333,
+     "expected_terminal_visible_ca": -0.29611111,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 16421,
+     "rule_self": "greedy",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.9849
+    },
+    "true_win_public_minimax": {
+     "p_self_win": 0.05666667,
+     "p_opp_win": 0.585,
+     "p_draw": 0.35833333,
+     "expected_terminal_visible_ca": -0.215,
+     "weight_sum": 1.0,
+     "opening_states": 84,
+     "memo_states": 16421,
+     "rule_self": "adversarial",
+     "rule_opp": "adversarial",
+     "horizon": 4,
+     "hand_size": 3,
+     "elapsed_sec": 0.9391
+    },
+    "true_elapsed_sec": 2.9534
+   }
+  }
+ },
+ "analysis": {
+  "ranking": {
+   "true_win_vs_random": {
+    "visible_ca": {
+     "spearman": -0.349451,
+     "pairs_compared": 91,
+     "pairs_opposite": 56,
+     "misjudgment_rate": 0.615385,
+     "metric_tie_pairs": 0,
+     "n_decks": 14
+    },
+    "F_hand3": {
+     "spearman": 0.417686,
+     "pairs_compared": 86,
+     "pairs_opposite": 30,
+     "misjudgment_rate": 0.348837,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "K_lower_better": {
+     "spearman": -0.214834,
+     "pairs_compared": 48,
+     "pairs_opposite": 30,
+     "misjudgment_rate": 0.625,
+     "metric_tie_pairs": 43,
+     "n_decks": 14
+    },
+    "equiv_hand_lower_better": {
+     "spearman": -0.417686,
+     "pairs_compared": 86,
+     "pairs_opposite": 56,
+     "misjudgment_rate": 0.651163,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "R_H4_lower_better": {
+     "spearman": -0.198458,
+     "pairs_compared": 88,
+     "pairs_opposite": 50,
+     "misjudgment_rate": 0.568182,
+     "metric_tie_pairs": 3,
+     "n_decks": 14
+    },
+    "legal_actions": {
+     "spearman": 0.057717,
+     "pairs_compared": 84,
+     "pairs_opposite": 39,
+     "misjudgment_rate": 0.464286,
+     "metric_tie_pairs": 7,
+     "n_decks": 14
+    }
+   },
+   "true_win_vs_adversarial": {
+    "visible_ca": {
+     "spearman": -0.661538,
+     "pairs_compared": 91,
+     "pairs_opposite": 68,
+     "misjudgment_rate": 0.747253,
+     "metric_tie_pairs": 0,
+     "n_decks": 14
+    },
+    "F_hand3": {
+     "spearman": -0.154698,
+     "pairs_compared": 86,
+     "pairs_opposite": 48,
+     "misjudgment_rate": 0.55814,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "K_lower_better": {
+     "spearman": -0.429669,
+     "pairs_compared": 48,
+     "pairs_opposite": 36,
+     "misjudgment_rate": 0.75,
+     "metric_tie_pairs": 43,
+     "n_decks": 14
+    },
+    "equiv_hand_lower_better": {
+     "spearman": 0.154698,
+     "pairs_compared": 86,
+     "pairs_opposite": 38,
+     "misjudgment_rate": 0.44186,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "R_H4_lower_better": {
+     "spearman": -0.504964,
+     "pairs_compared": 88,
+     "pairs_opposite": 62,
+     "misjudgment_rate": 0.704545,
+     "metric_tie_pairs": 3,
+     "n_decks": 14
+    },
+    "legal_actions": {
+     "spearman": 0.137632,
+     "pairs_compared": 84,
+     "pairs_opposite": 36,
+     "misjudgment_rate": 0.428571,
+     "metric_tie_pairs": 7,
+     "n_decks": 14
+    }
+   },
+   "true_win_public_minimax": {
+    "visible_ca": {
+     "spearman": -0.635165,
+     "pairs_compared": 91,
+     "pairs_opposite": 67,
+     "misjudgment_rate": 0.736264,
+     "metric_tie_pairs": 0,
+     "n_decks": 14
+    },
+    "F_hand3": {
+     "spearman": 0.03536,
+     "pairs_compared": 86,
+     "pairs_opposite": 43,
+     "misjudgment_rate": 0.5,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "K_lower_better": {
+     "spearman": -0.214834,
+     "pairs_compared": 48,
+     "pairs_opposite": 30,
+     "misjudgment_rate": 0.625,
+     "metric_tie_pairs": 43,
+     "n_decks": 14
+    },
+    "equiv_hand_lower_better": {
+     "spearman": -0.03536,
+     "pairs_compared": 86,
+     "pairs_opposite": 43,
+     "misjudgment_rate": 0.5,
+     "metric_tie_pairs": 5,
+     "n_decks": 14
+    },
+    "R_H4_lower_better": {
+     "spearman": -0.392505,
+     "pairs_compared": 88,
+     "pairs_opposite": 59,
+     "misjudgment_rate": 0.670455,
+     "metric_tie_pairs": 3,
+     "n_decks": 14
+    },
+    "legal_actions": {
+     "spearman": 0.346299,
+     "pairs_compared": 84,
+     "pairs_opposite": 28,
+     "misjudgment_rate": 0.333333,
+     "metric_tie_pairs": 7,
+     "n_decks": 14
+    }
+   }
+  },
+  "counterexamples": {
+   "faster_wait_lower_win": [
+    {
+     "faster_wait_deck": "altwin_combo",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 2.5583333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.23555556,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "altwin_combo",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 2.5583333333,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.23555556
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "altwin_combo",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.5583333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.23555556
+    },
+    {
+     "faster_wait_deck": "lethal_starter",
+     "slower_wait_deck": "altwin_combo",
+     "R_H4_faster": 2.2833333333,
+     "R_H4_slower": 2.5583333333,
+     "win_adv_faster": 0.185,
+     "win_adv_slower": 0.23555556
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "altwin_combo",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.5583333333,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.23555556
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "altwin_combo",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 2.5583333333,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.23555556
+    },
+    {
+     "faster_wait_deck": "body_mid",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 3.1333333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.10222222,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "neg_guard",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 2.7,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.06861111,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "body_mid",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 3.1333333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.10222222,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "body_mid",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.10222222
+    },
+    {
+     "faster_wait_deck": "brick_heavy",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 3.5166666667,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.05666667,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "brick_heavy",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.05666667
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "brick_heavy",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.05666667
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "brick_heavy",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.05666667
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "lethal_res",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 3.1333333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.23194444,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "lethal_starter",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 2.2833333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.185,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "neg_guard",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 2.7,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.06861111,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "resilient_bodies",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 2.85,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.10888889,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "slow_control",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 3.5166666667,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.15972222,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "burn_control",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 3.7333333333,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.23861111
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "draw_engine",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 1.9833333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.04694444
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "gy_mill",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 2.5916666667,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.05166667
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "lethal_starter",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 2.2833333333,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.185
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "neg_guard",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 2.7,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.06861111
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "draw_engine",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 1.9833333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.04694444,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "gy_mill",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.5916666667,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.05166667
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "lethal_starter",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.2833333333,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.185
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "neg_guard",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.7,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.06861111
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "fragile_spells",
+     "slower_wait_deck": "spell_high",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 1.8,
+     "win_adv_faster": 0.02666667,
+     "win_adv_slower": 0.07666667
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "neg_guard",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 2.7,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.06861111
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "gy_mill",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 2.5916666667,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.05166667,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "lethal_starter",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 2.2833333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.185,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "neg_guard",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 2.7,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.06861111,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "resilient_bodies",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 2.85,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.10888889,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "lethal_res",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 3.1333333333,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.23194444
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "lethal_starter",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.2833333333,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.185
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "lethal_starter",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 2.2833333333,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.185
+    },
+    {
+     "faster_wait_deck": "neg_guard",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 2.7,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.06861111,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "neg_guard",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.7,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.06861111
+    },
+    {
+     "faster_wait_deck": "neg_guard",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 2.7,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.06861111,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "resilient_bodies",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 2.85,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.10888889,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "resilient_bodies",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 2.85,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.10888889
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.15972222
+    },
+    {
+     "faster_wait_deck": "search_engine",
+     "slower_wait_deck": "spell_high",
+     "R_H4_faster": 1.7333333333,
+     "R_H4_slower": 1.8,
+     "win_adv_faster": 0.06,
+     "win_adv_slower": 0.07666667
+    },
+    {
+     "faster_wait_deck": "spell_high",
+     "slower_wait_deck": "slow_control",
+     "R_H4_faster": 1.8,
+     "R_H4_slower": 3.5166666667,
+     "win_adv_faster": 0.07666667,
+     "win_adv_slower": 0.15972222
+    }
+   ],
+   "higher_expansion_more_interruptible": [
+    {
+     "high_expansion_deck": "altwin_combo",
+     "resilient_deck": "burn_control",
+     "F_high": 0.75,
+     "F_resilient": 0.2,
+     "win_random_high": 0.74649261,
+     "win_random_resilient": 0.55439099,
+     "win_adv_high": 0.23555556,
+     "win_adv_resilient": 0.23861111,
+     "interruption_drop_high": 0.510937,
+     "interruption_drop_resilient": 0.31578
+    },
+    {
+     "high_expansion_deck": "body_mid",
+     "resilient_deck": "burn_control",
+     "F_high": 0.6,
+     "F_resilient": 0.2,
+     "win_random_high": 0.58646348,
+     "win_random_resilient": 0.55439099,
+     "win_adv_high": 0.10222222,
+     "win_adv_resilient": 0.23861111,
+     "interruption_drop_high": 0.484241,
+     "interruption_drop_resilient": 0.31578
+    },
+    {
+     "high_expansion_deck": "body_mid",
+     "resilient_deck": "slow_control",
+     "F_high": 0.6,
+     "F_resilient": 0.35,
+     "win_random_high": 0.58646348,
+     "win_random_resilient": 0.55972495,
+     "win_adv_high": 0.10222222,
+     "win_adv_resilient": 0.15972222,
+     "interruption_drop_high": 0.484241,
+     "interruption_drop_resilient": 0.400003
+    },
+    {
+     "high_expansion_deck": "draw_engine",
+     "resilient_deck": "gy_mill",
+     "F_high": 0.95,
+     "F_resilient": 0.7,
+     "win_random_high": 0.41138374,
+     "win_random_resilient": 0.41507459,
+     "win_adv_high": 0.04694444,
+     "win_adv_resilient": 0.05166667,
+     "interruption_drop_high": 0.364439,
+     "interruption_drop_resilient": 0.363408
+    },
+    {
+     "high_expansion_deck": "draw_engine",
+     "resilient_deck": "search_engine",
+     "F_high": 0.95,
+     "F_resilient": 0.5,
+     "win_random_high": 0.41138374,
+     "win_random_resilient": 0.36621528,
+     "win_adv_high": 0.04694444,
+     "win_adv_resilient": 0.06,
+     "interruption_drop_high": 0.364439,
+     "interruption_drop_resilient": 0.306215
+    },
+    {
+     "high_expansion_deck": "gy_mill",
+     "resilient_deck": "search_engine",
+     "F_high": 0.7,
+     "F_resilient": 0.5,
+     "win_random_high": 0.41507459,
+     "win_random_resilient": 0.36621528,
+     "win_adv_high": 0.05166667,
+     "win_adv_resilient": 0.06,
+     "interruption_drop_high": 0.363408,
+     "interruption_drop_resilient": 0.306215
+    },
+    {
+     "high_expansion_deck": "neg_guard",
+     "resilient_deck": "slow_control",
+     "F_high": 0.65,
+     "F_resilient": 0.35,
+     "win_random_high": 0.51603665,
+     "win_random_resilient": 0.55972495,
+     "win_adv_high": 0.06861111,
+     "win_adv_resilient": 0.15972222,
+     "interruption_drop_high": 0.447426,
+     "interruption_drop_resilient": 0.400003
+    },
+    {
+     "high_expansion_deck": "resilient_bodies",
+     "resilient_deck": "slow_control",
+     "F_high": 0.75,
+     "F_resilient": 0.35,
+     "win_random_high": 0.71833333,
+     "win_random_resilient": 0.55972495,
+     "win_adv_high": 0.10888889,
+     "win_adv_resilient": 0.15972222,
+     "interruption_drop_high": 0.609444,
+     "interruption_drop_resilient": 0.400003
+    }
+   ],
+   "higher_ca_lower_win": [
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "altwin_combo",
+     "ca_high": -0.47344762,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "altwin_combo",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "altwin_combo",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "lethal_starter",
+     "winning_deck": "altwin_combo",
+     "ca_high": -0.49166777,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.58695743,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "altwin_combo",
+     "ca_high": -0.44879689,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "resilient_bodies",
+     "winning_deck": "altwin_combo",
+     "ca_high": -0.45111837,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.71833333,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "altwin_combo",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "spell_high",
+     "winning_deck": "altwin_combo",
+     "ca_high": 0.45189728,
+     "ca_winning": -0.51971475,
+     "win_random_high": 0.5871113,
+     "win_random_winning": 0.74649261
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "body_mid",
+     "ca_high": -0.47344762,
+     "ca_winning": -0.64464707,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.58646348
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "body_mid",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.64464707,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.58646348
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "body_mid",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.64464707,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.58646348
+    },
+    {
+     "high_ca_deck": "body_mid",
+     "winning_deck": "lethal_res",
+     "ca_high": -0.64464707,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.58646348,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "body_mid",
+     "ca_high": -0.44879689,
+     "ca_winning": -0.64464707,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.58646348
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "body_mid",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.64464707,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.58646348
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "burn_control",
+     "ca_high": -0.47344762,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "brick_heavy",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.47344762,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.36487654
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "gy_mill",
+     "ca_high": -0.47344762,
+     "ca_winning": -0.73618966,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.41507459
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "lethal_res",
+     "ca_high": -0.47344762,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "lethal_starter",
+     "ca_high": -0.47344762,
+     "ca_winning": -0.49166777,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.58695743
+    },
+    {
+     "high_ca_deck": "brick_heavy",
+     "winning_deck": "slow_control",
+     "ca_high": -0.47344762,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.36487654,
+     "win_random_winning": 0.55972495
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "burn_control",
+     "ca_high": 0.05871615,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "burn_control",
+     "ca_high": 0.52330447,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "gy_mill",
+     "winning_deck": "burn_control",
+     "ca_high": -0.73618966,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.41507459,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "burn_control",
+     "ca_high": -0.44879689,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "burn_control",
+     "ca_high": 0.22617441,
+     "ca_winning": -1.15341701,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.55439099
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "draw_engine",
+     "ca_high": 0.52330447,
+     "ca_winning": 0.05871615,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.41138374
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "gy_mill",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.73618966,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.41507459
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "lethal_res",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "lethal_starter",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.49166777,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.58695743
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "neg_guard",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.44879689,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.51603665
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "resilient_bodies",
+     "ca_high": 0.05871615,
+     "ca_winning": -0.45111837,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.71833333
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "draw_engine",
+     "ca_high": 0.22617441,
+     "ca_winning": 0.05871615,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.41138374
+    },
+    {
+     "high_ca_deck": "draw_engine",
+     "winning_deck": "slow_control",
+     "ca_high": 0.05871615,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.41138374,
+     "win_random_winning": 0.55972495
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "gy_mill",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.73618966,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.41507459
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "lethal_res",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "lethal_starter",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.49166777,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.58695743
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "neg_guard",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.44879689,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.51603665
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "resilient_bodies",
+     "ca_high": 0.52330447,
+     "ca_winning": -0.45111837,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.71833333
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "search_engine",
+     "ca_high": 0.52330447,
+     "ca_winning": 0.22617441,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.36621528
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "slow_control",
+     "ca_high": 0.52330447,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.55972495
+    },
+    {
+     "high_ca_deck": "fragile_spells",
+     "winning_deck": "spell_high",
+     "ca_high": 0.52330447,
+     "ca_winning": 0.45189728,
+     "win_random_high": 0.21645062,
+     "win_random_winning": 0.5871113
+    },
+    {
+     "high_ca_deck": "gy_mill",
+     "winning_deck": "lethal_res",
+     "ca_high": -0.73618966,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.41507459,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "gy_mill",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.73618966,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.41507459
+    },
+    {
+     "high_ca_deck": "gy_mill",
+     "winning_deck": "slow_control",
+     "ca_high": -0.73618966,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.41507459,
+     "win_random_winning": 0.55972495
+    },
+    {
+     "high_ca_deck": "lethal_starter",
+     "winning_deck": "lethal_res",
+     "ca_high": -0.49166777,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.58695743,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "lethal_res",
+     "ca_high": -0.44879689,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "lethal_res",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "spell_high",
+     "winning_deck": "lethal_res",
+     "ca_high": 0.45189728,
+     "ca_winning": -0.88712317,
+     "win_random_high": 0.5871113,
+     "win_random_winning": 0.71305298
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "lethal_starter",
+     "ca_high": -0.44879689,
+     "ca_winning": -0.49166777,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.58695743
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "lethal_starter",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.49166777,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.58695743
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "resilient_bodies",
+     "ca_high": -0.44879689,
+     "ca_winning": -0.45111837,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.71833333
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "neg_guard",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.44879689,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.51603665
+    },
+    {
+     "high_ca_deck": "neg_guard",
+     "winning_deck": "slow_control",
+     "ca_high": -0.44879689,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.51603665,
+     "win_random_winning": 0.55972495
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "resilient_bodies",
+     "ca_high": 0.22617441,
+     "ca_winning": -0.45111837,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.71833333
+    },
+    {
+     "high_ca_deck": "spell_high",
+     "winning_deck": "resilient_bodies",
+     "ca_high": 0.45189728,
+     "ca_winning": -0.45111837,
+     "win_random_high": 0.5871113,
+     "win_random_winning": 0.71833333
+    },
+    {
+     "high_ca_deck": "search_engine",
+     "winning_deck": "slow_control",
+     "ca_high": 0.22617441,
+     "ca_winning": -1.0125546,
+     "win_random_high": 0.36621528,
+     "win_random_winning": 0.55972495
+    }
+   ]
+  }
+ },
+ "run": {
+  "elapsed_sec": 207.5405,
+  "rss_start_mb": 21.9,
+  "rss_end_mb": 109.8
+ }
+}

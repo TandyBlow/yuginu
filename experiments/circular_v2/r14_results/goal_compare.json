@@ -1,0 +1,966 @@
+{
+ "schema": "r14_goal_compare_v1",
+ "goal_suite": {
+  "deck": {
+   "starter": 2,
+   "starter_fin2": 1,
+   "red_array": 1,
+   "fin": 1,
+   "fin2": 1,
+   "res": 1,
+   "blank": 1
+  },
+  "goals": {
+   "G1_hana": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "G2_crystal": {
+    "field_has": {
+     "fin2": 1
+    }
+   },
+   "G3_hana_crystal_red": {
+    "field_has": {
+     "fin": 1,
+     "fin2": 1,
+     "red_array": 1
+    }
+   }
+  },
+  "metrics": {
+   "G1_hana": {
+    "F_hand3": 0.4464285714,
+    "K": 1,
+    "R_H4": 2.7738095238,
+    "P_T_inf": 0.3333333333,
+    "inclusion_marginals_h3": {
+     "starter": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.4464285714
+     },
+     "starter_fin2": {
+      "F3_without_card": 0.4464285714,
+      "F3_weight_loss": 0.0
+     },
+     "red_array": {
+      "F3_without_card": 0.4464285714,
+      "F3_weight_loss": 0.0
+     },
+     "fin": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.4464285714
+     },
+     "fin2": {
+      "F3_without_card": 0.4464285714,
+      "F3_weight_loss": 0.0
+     },
+     "res": {
+      "F3_without_card": 0.4464285714,
+      "F3_weight_loss": 0.0
+     }
+    },
+    "reachable_hand_set_size_h3": 15
+   },
+   "G2_crystal": {
+    "F_hand3": 0.2678571429,
+    "K": 1,
+    "R_H4": 3.3214285714,
+    "P_T_inf": 0.5,
+    "inclusion_marginals_h3": {
+     "starter": {
+      "F3_without_card": 0.2678571429,
+      "F3_weight_loss": 0.0
+     },
+     "starter_fin2": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.2678571429
+     },
+     "red_array": {
+      "F3_without_card": 0.2678571429,
+      "F3_weight_loss": 0.0
+     },
+     "fin": {
+      "F3_without_card": 0.2678571429,
+      "F3_weight_loss": 0.0
+     },
+     "fin2": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.2678571429
+     },
+     "res": {
+      "F3_without_card": 0.2678571429,
+      "F3_weight_loss": 0.0
+     }
+    },
+    "reachable_hand_set_size_h3": 11
+   },
+   "G3_hana_crystal_red": {
+    "F_hand3": 0.0357142857,
+    "K": 3,
+    "R_H4": 3.9642857143,
+    "P_T_inf": 0.8666666667,
+    "inclusion_marginals_h3": {
+     "starter": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.0357142857
+     },
+     "starter_fin2": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.0357142857
+     },
+     "red_array": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.0357142857
+     },
+     "fin": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.0357142857
+     },
+     "fin2": {
+      "F3_without_card": 0.0,
+      "F3_weight_loss": 0.0357142857
+     },
+     "res": {
+      "F3_without_card": 0.0357142857,
+      "F3_weight_loss": 0.0
+     }
+    },
+    "reachable_hand_set_size_h3": 1
+   }
+  },
+  "dominance": {
+   "G3_subset_G1": true,
+   "G3_subset_G2": true,
+   "G1_subset_G2": false,
+   "G2_subset_G1": false,
+   "G1_only_count": 11,
+   "G2_only_count": 7,
+   "G1_only_witness": [
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "fin2",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "red_array",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "res",
+      1
+     ],
+     [
+      "starter",
+      1
+     ]
+    ]
+   ],
+   "G2_only_witness": [
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "fin",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "red_array",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ],
+    [
+     [
+      "blank",
+      1
+     ],
+     [
+      "res",
+      1
+     ],
+     [
+      "starter_fin2",
+      1
+     ]
+    ]
+   ],
+   "goal_implication": {
+    "G3_implies_G1": true,
+    "G3_implies_G2": true,
+    "G1_implies_G2": false,
+    "G2_implies_G1": false
+   }
+  },
+  "card_rankings_by_goal": {
+   "G1_hana": [
+    {
+     "card": "starter",
+     "marginal": 0.4464285714
+    },
+    {
+     "card": "fin",
+     "marginal": 0.4464285714
+    },
+    {
+     "card": "starter_fin2",
+     "marginal": 0.0
+    },
+    {
+     "card": "red_array",
+     "marginal": 0.0
+    },
+    {
+     "card": "fin2",
+     "marginal": 0.0
+    },
+    {
+     "card": "res",
+     "marginal": 0.0
+    }
+   ],
+   "G2_crystal": [
+    {
+     "card": "starter_fin2",
+     "marginal": 0.2678571429
+    },
+    {
+     "card": "fin2",
+     "marginal": 0.2678571429
+    },
+    {
+     "card": "starter",
+     "marginal": 0.0
+    },
+    {
+     "card": "red_array",
+     "marginal": 0.0
+    },
+    {
+     "card": "fin",
+     "marginal": 0.0
+    },
+    {
+     "card": "res",
+     "marginal": 0.0
+    }
+   ],
+   "G3_hana_crystal_red": [
+    {
+     "card": "starter",
+     "marginal": 0.0357142857
+    },
+    {
+     "card": "starter_fin2",
+     "marginal": 0.0357142857
+    },
+    {
+     "card": "red_array",
+     "marginal": 0.0357142857
+    },
+    {
+     "card": "fin",
+     "marginal": 0.0357142857
+    },
+    {
+     "card": "fin2",
+     "marginal": 0.0357142857
+    },
+    {
+     "card": "res",
+     "marginal": 0.0
+    }
+   ]
+  }
+ },
+ "auto_generated_goals": {
+  "generated_from_my_win_condition": [
+   {
+    "goal": "lethal_damage",
+    "condition": {
+     "field_has": {
+      "big": 1
+     },
+     "opp_field_empty": true,
+     "lp_opp_le": 3000
+    },
+    "source_card": "big",
+    "source_rule": "direct attack ATK=3000"
+   },
+   {
+    "goal": "lethal_damage",
+    "condition": {
+     "lp_opp_le": 2000,
+     "hand_has_any": [
+      "burn2"
+     ]
+    },
+    "source_card": "burn2",
+    "source_rule": "burn2 deals 2000 damage"
+   },
+   {
+    "goal": "special_victory",
+    "condition": {
+     "field_count_ge": 2,
+     "hand_has_any": [
+      "altwin"
+     ]
+    },
+    "source_card": "altwin",
+    "source_rule": "altwin wins immediately when 2 monsters controlled"
+   }
+  ],
+  "generated_from_opponent_tactics": [
+   {
+    "goal": "stop_opponent_event",
+    "event": "activate:burn2",
+    "opponent_card": "burn2",
+    "source_rule": "opponent deck contains playable spell"
+   },
+   {
+    "goal": "stop_opponent_event",
+    "event": "activate:starter",
+    "opponent_card": "starter",
+    "source_rule": "opponent deck contains playable spell"
+   }
+  ],
+  "note_zh": "以上由虚拟卡规则自动枚举；真实卡池的复杂终场仍需要路线/搜索生成，不能仅靠这些模板覆盖。"
+ },
+ "G5_lethal": {
+  "lethal_starter": {
+   "G5_lethal_this_turn_F3": 0.3,
+   "K": 2,
+   "K_status": "reachable"
+  },
+  "spell_high": {
+   "G5_lethal_this_turn_F3": 0.0,
+   "K": null,
+   "K_status": "proven_unreachable"
+  },
+  "draw_engine": {
+   "G5_lethal_this_turn_F3": 0.0,
+   "K": null,
+   "K_status": "proven_unreachable"
+  },
+  "brick_heavy": {
+   "G5_lethal_this_turn_F3": 0.0,
+   "K": null,
+   "K_status": "proven_unreachable"
+  },
+  "altwin_combo": {
+   "G5_lethal_this_turn_F3": 0.0,
+   "K": null,
+   "K_status": "proven_unreachable"
+  }
+ },
+ "G6_survive_next_turn": {
+  "big_only": {
+   "opp_hand": {
+    "burn2": 1,
+    "big": 1,
+    "res": 1
+   },
+   "our_field": {
+    "big": 1
+   },
+   "our_hand": {},
+   "p_opp_win_this_turn": 1.0,
+   "G6_survival_probability": 0.0,
+   "p_our_win": 0.0,
+   "p_draw": 0.0,
+   "memo_states": 13
+  },
+  "big_plus_neg": {
+   "opp_hand": {
+    "burn2": 1,
+    "big": 1,
+    "res": 1
+   },
+   "our_field": {
+    "big": 1
+   },
+   "our_hand": {
+    "neg": 1
+   },
+   "p_opp_win_this_turn": 0.0,
+   "G6_survival_probability": 1.0,
+   "p_our_win": 0.0,
+   "p_draw": 1.0,
+   "memo_states": 29
+  },
+  "empty_board": {
+   "opp_hand": {
+    "burn2": 1,
+    "big": 1,
+    "res": 1
+   },
+   "our_field": {},
+   "our_hand": {},
+   "p_opp_win_this_turn": 1.0,
+   "G6_survival_probability": 0.0,
+   "p_our_win": 0.0,
+   "p_draw": 0.0,
+   "memo_states": 11
+  }
+ },
+ "G7_win_within_turns": {
+  "lethal_starter": {
+   "2": {
+    "win": 0.1,
+    "loss": 0.34,
+    "draw": 0.56,
+    "memo_states": 12061,
+    "elapsed_sec": 0.6539
+   },
+   "4": {
+    "win": 0.185,
+    "loss": 0.58888889,
+    "draw": 0.22611111,
+    "memo_states": 101788,
+    "elapsed_sec": 7.0053
+   }
+  },
+  "spell_high": {
+   "2": {
+    "win": 0.0,
+    "loss": 0.16666667,
+    "draw": 0.83333333,
+    "memo_states": 2706,
+    "elapsed_sec": 0.1347
+   },
+   "4": {
+    "win": 0.07666667,
+    "loss": 0.33,
+    "draw": 0.59333333,
+    "memo_states": 13228,
+    "elapsed_sec": 0.825
+   }
+  },
+  "resilient_bodies": {
+   "2": {
+    "win": 0.0,
+    "loss": 0.13333333,
+    "draw": 0.86666667,
+    "memo_states": 2617,
+    "elapsed_sec": 0.134
+   },
+   "4": {
+    "win": 0.10888889,
+    "loss": 0.21666667,
+    "draw": 0.67444444,
+    "memo_states": 30019,
+    "elapsed_sec": 1.9896
+   }
+  }
+ },
+ "race_non_additivity": {
+  "n_configs": 90,
+  "self_improve_better_count": 79,
+  "opp_delay_better_count": 11,
+  "equal_count": 0,
+  "horizon_flip_groups": 7,
+  "flip_examples": [
+   {
+    "params": {
+     "Ns": 8,
+     "Ms": 2,
+     "Mo": 2
+    },
+    "self_wins_at": [
+     {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 2,
+      "delta_self_win_from_self_improve": 0.1651785714,
+      "delta_self_win_from_opp_delay": 0.0267857143,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.75,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 3,
+      "delta_self_win_from_self_improve": 0.1651785714,
+      "delta_self_win_from_opp_delay": 0.0650510204,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.75,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 4,
+      "delta_self_win_from_self_improve": 0.1524234694,
+      "delta_self_win_from_opp_delay": 0.1033163265,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.75,
+      "delta_E_T_opp": 1.5
+     }
+    ],
+    "opp_wins_at": [
+     {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 6,
+      "delta_self_win_from_self_improve": 0.1352040816,
+      "delta_self_win_from_opp_delay": 0.1530612245,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.75,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 8,
+      "delta_self_win_from_self_improve": 0.1339285714,
+      "delta_self_win_from_opp_delay": 0.1607142857,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.75,
+      "delta_E_T_opp": 1.5
+     }
+    ]
+   },
+   {
+    "params": {
+     "Ns": 8,
+     "Ms": 3,
+     "Mo": 2
+    },
+    "self_wins_at": [
+     {
+      "Ns": 8,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 2,
+      "delta_self_win_from_self_improve": 0.1383928572,
+      "delta_self_win_from_opp_delay": 0.0334821429,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.45,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 3,
+      "delta_self_win_from_self_improve": 0.1192602041,
+      "delta_self_win_from_opp_delay": 0.071747449,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.45,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 4,
+      "delta_self_win_from_self_improve": 0.1014030612,
+      "delta_self_win_from_opp_delay": 0.1004464285,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.45,
+      "delta_E_T_opp": 1.5
+     }
+    ],
+    "opp_wins_at": [
+     {
+      "Ns": 8,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 6,
+      "delta_self_win_from_self_improve": 0.0910714286,
+      "delta_self_win_from_opp_delay": 0.1205357143,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.45,
+      "delta_E_T_opp": 1.5
+     },
+     {
+      "Ns": 8,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 8,
+      "delta_self_win_from_self_improve": 0.0910714286,
+      "delta_self_win_from_opp_delay": 0.1205357143,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.45,
+      "delta_E_T_opp": 1.5
+     }
+    ]
+   },
+   {
+    "params": {
+     "Ns": 10,
+     "Ms": 2,
+     "Mo": 2
+    },
+    "self_wins_at": [
+     {
+      "Ns": 10,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 2,
+      "delta_self_win_from_self_improve": 0.1444444445,
+      "delta_self_win_from_opp_delay": 0.0177777778,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.91666667,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 3,
+      "delta_self_win_from_self_improve": 0.1565432099,
+      "delta_self_win_from_opp_delay": 0.0454320987,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.91666667,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 4,
+      "delta_self_win_from_self_improve": 0.152654321,
+      "delta_self_win_from_opp_delay": 0.0765432099,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.91666667,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 6,
+      "delta_self_win_from_self_improve": 0.1347530864,
+      "delta_self_win_from_opp_delay": 0.1308641975,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.91666667,
+      "delta_E_T_opp": 1.83333333
+     }
+    ],
+    "opp_wins_at": [
+     {
+      "Ns": 10,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 8,
+      "delta_self_win_from_self_improve": 0.1267901235,
+      "delta_self_win_from_opp_delay": 0.1590123457,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.91666667,
+      "delta_E_T_opp": 1.83333333
+     }
+    ]
+   },
+   {
+    "params": {
+     "Ns": 10,
+     "Ms": 3,
+     "Mo": 2
+    },
+    "self_wins_at": [
+     {
+      "Ns": 10,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 2,
+      "delta_self_win_from_self_improve": 0.1266666666,
+      "delta_self_win_from_opp_delay": 0.0233333333,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.55,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 3,
+      "delta_self_win_from_self_improve": 0.1214814814,
+      "delta_self_win_from_opp_delay": 0.0544444444,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.55,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 4,
+      "delta_self_win_from_self_improve": 0.1075925926,
+      "delta_self_win_from_opp_delay": 0.0836111111,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -0.55,
+      "delta_E_T_opp": 1.83333333
+     }
+    ],
+    "opp_wins_at": [
+     {
+      "Ns": 10,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 6,
+      "delta_self_win_from_self_improve": 0.0888095238,
+      "delta_self_win_from_opp_delay": 0.1197222222,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.55,
+      "delta_E_T_opp": 1.83333333
+     },
+     {
+      "Ns": 10,
+      "Ms": 3,
+      "Mo": 2,
+      "H": 8,
+      "delta_self_win_from_self_improve": 0.0855555555,
+      "delta_self_win_from_opp_delay": 0.1283333333,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -0.55,
+      "delta_E_T_opp": 1.83333333
+     }
+    ]
+   },
+   {
+    "params": {
+     "Ns": 12,
+     "Ms": 2,
+     "Mo": 2
+    },
+    "self_wins_at": [
+     {
+      "Ns": 12,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 2,
+      "delta_self_win_from_self_improve": 0.1275252526,
+      "delta_self_win_from_opp_delay": 0.0126262627,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -1.08333333,
+      "delta_E_T_opp": 2.16666667
+     },
+     {
+      "Ns": 12,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 3,
+      "delta_self_win_from_self_improve": 0.1461202939,
+      "delta_self_win_from_opp_delay": 0.0332874197,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -1.08333333,
+      "delta_E_T_opp": 2.16666667
+     },
+     {
+      "Ns": 12,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 4,
+      "delta_self_win_from_self_improve": 0.149426079,
+      "delta_self_win_from_opp_delay": 0.0580808081,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -1.08333333,
+      "delta_E_T_opp": 2.16666667
+     },
+     {
+      "Ns": 12,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 6,
+      "delta_self_win_from_self_improve": 0.1376951331,
+      "delta_self_win_from_opp_delay": 0.1078971533,
+      "self_improve_better": true,
+      "opp_delay_better": false,
+      "equal": false,
+      "delta_E_T_self": -1.08333333,
+      "delta_E_T_opp": 2.16666667
+     }
+    ],
+    "opp_wins_at": [
+     {
+      "Ns": 12,
+      "Ms": 2,
+      "Mo": 2,
+      "H": 8,
+      "delta_self_win_from_self_improve": 0.1257575758,
+      "delta_self_win_from_opp_delay": 0.1446280992,
+      "self_improve_better": false,
+      "opp_delay_better": true,
+      "equal": false,
+      "delta_E_T_self": -1.08333333,
+      "delta_E_T_opp": 2.16666667
+     }
+    ]
+   }
+  ],
+  "equal_absolute_distance_shift_examples": [
+   {
+    "Ns": 8,
+    "Ms": 1,
+    "Mo": 2,
+    "H": 2,
+    "delta_self_win_from_self_improve": 0.1919642857,
+    "delta_self_win_from_opp_delay": 0.015625,
+    "self_improve_better": true,
+    "opp_delay_better": false,
+    "equal": false,
+    "delta_E_T_self": -1.5,
+    "delta_E_T_opp": 1.5
+   },
+   {
+    "Ns": 8,
+    "Ms": 1,
+    "Mo": 2,
+    "H": 3,
+    "delta_self_win_from_self_improve": 0.2206632653,
+    "delta_self_win_from_opp_delay": 0.0424107143,
+    "self_improve_better": true,
+    "opp_delay_better": false,
+    "equal": false,
+    "delta_E_T_self": -1.5,
+    "delta_E_T_opp": 1.5
+   },
+   {
+    "Ns": 8,
+    "Ms": 1,
+    "Mo": 2,
+    "H": 4,
+    "delta_self_win_from_self_improve": 0.2270408163,
+    "delta_self_win_from_opp_delay": 0.0758928571,
+    "self_improve_better": true,
+    "opp_delay_better": false,
+    "equal": false,
+    "delta_E_T_self": -1.5,
+    "delta_E_T_opp": 1.5
+   },
+   {
+    "Ns": 8,
+    "Ms": 1,
+    "Mo": 2,
+    "H": 6,
+    "delta_self_win_from_self_improve": 0.2174744898,
+    "delta_self_win_from_opp_delay": 0.1450892857,
+    "self_improve_better": true,
+    "opp_delay_better": false,
+    "equal": false,
+    "delta_E_T_self": -1.5,
+    "delta_E_T_opp": 1.5
+   },
+   {
+    "Ns": 8,
+    "Ms": 1,
+    "Mo": 2,
+    "H": 8,
+    "delta_self_win_from_self_improve": 0.2142857143,
+    "delta_self_win_from_opp_delay": 0.1875,
+    "self_improve_better": true,
+    "opp_delay_better": false,
+    "equal": false,
+    "delta_E_T_self": -1.5,
+    "delta_E_T_opp": 1.5
+   }
+  ],
+  "base_race_example": {
+   "p_self_win": 0.5573979592,
+   "p_opp_win": 0.3966836735,
+   "p_draw": 0.0459183673,
+   "E_T_self": 3.0,
+   "E_T_opp": 3.0
+  },
+  "note_zh": "同样（甚至绝对值相等）的期望等待变化，在不同 H/牌堆下对胜率的影响不同；H 较小时先手/已抽数量使顺序翻转，因此不能把双方距离直接相加。"
+ },
+ "conclusion_boundary": "G1-G3 are compared inside one virtual deck with exact hand sets; G4 uses minimax negate tables; G5-G7 are independent duel outcomes. No artificial weights are added across these goals.",
+ "run": {
+  "elapsed_sec": 10.972,
+  "rss_start_mb": 50.8,
+  "rss_end_mb": 50.8
+ }
+}

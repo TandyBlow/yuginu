@@ -1,0 +1,8317 @@
+{
+ "schema": "r14_real_decks_v1",
+ "zhanji": {
+  "deck_path": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+  "deck": {
+   "main": {
+    "3723262": 1,
+    "10045474": 2,
+    "14025912": 1,
+    "14558127": 3,
+    "16360142": 1,
+    "17946349": 1,
+    "20455229": 3,
+    "23434538": 1,
+    "25311006": 1,
+    "27182739": 1,
+    "30118811": 3,
+    "36521307": 3,
+    "42141493": 2,
+    "57160136": 1,
+    "59438930": 2,
+    "65681983": 1,
+    "71278040": 3,
+    "73642296": 1,
+    "74652966": 1,
+    "79015062": 1,
+    "84192580": 1,
+    "86605184": 1,
+    "87804365": 1,
+    "89558743": 2,
+    "94145021": 2
+   },
+   "extra": {
+    "16926971": 1,
+    "24842059": 1,
+    "30342076": 1,
+    "39138610": 1,
+    "46947713": 1,
+    "52698008": 1,
+    "59859086": 1,
+    "60303245": 1,
+    "61668670": 1,
+    "64211118": 1,
+    "68934651": 1,
+    "85692042": 1,
+    "88021907": 1,
+    "92422871": 1
+   },
+   "main_size": 40,
+   "extra_size": 14
+  },
+  "route_db_source": "r9_results/generality/generality.json",
+  "route_count_total": 14,
+  "route_count_after_extra_filter": 13,
+  "route_conds": 13,
+  "proven_unavailable_routes": [
+   "extra_13203964"
+  ],
+  "K": 1,
+  "K_witness": {
+   "36521307": 1
+  },
+  "F_curve_route_db": [
+   {
+    "h": 1,
+    "probability": 0.075,
+    "numerator": 3,
+    "denominator": 40,
+    "hands_multisets": 25,
+    "witness_hand": {
+     "36521307": 1
+    }
+   },
+   {
+    "h": 2,
+    "probability": 0.1461538462,
+    "numerator": 114,
+    "denominator": 780,
+    "hands_multisets": 310,
+    "witness_hand": {
+     "36521307": 1,
+     "94145021": 1
+    }
+   },
+   {
+    "h": 3,
+    "probability": 0.213562753,
+    "numerator": 2110,
+    "denominator": 9880,
+    "hands_multisets": 2545,
+    "witness_hand": {
+     "36521307": 1,
+     "94145021": 2
+    }
+   },
+   {
+    "h": 4,
+    "probability": 0.2773279352,
+    "numerator": 25345,
+    "denominator": 91390,
+    "hands_multisets": 15575,
+    "witness_hand": {
+     "36521307": 1,
+     "89558743": 1,
+     "94145021": 2
+    }
+   },
+   {
+    "h": 5,
+    "probability": 0.3375506073,
+    "numerator": 222111,
+    "denominator": 658008,
+    "hands_multisets": 75830,
+    "witness_hand": {
+     "36521307": 1,
+     "89558743": 2,
+     "94145021": 2
+    }
+   }
+  ],
+  "exact_single_starter_waiting": {
+   "opening": 5,
+   "first_hit_extra_draws": {
+    "0": 0.3375506073,
+    "1": 0.0567813765,
+    "2": 0.0534412955,
+    "3": 0.0502024291,
+    "4": 0.0470647773,
+    "5": 0.0440283401,
+    "6": 0.0410931174,
+    "7": 0.0382591093,
+    "8": 0.0355263158,
+    "9": 0.0328947368,
+    "10": 0.0303643725,
+    "11": 0.0279352227,
+    "12": 0.0256072874,
+    "13": 0.0233805668,
+    "14": 0.0212550607,
+    "15": 0.0192307692,
+    "16": 0.0173076923,
+    "17": 0.01548583,
+    "18": 0.0137651822,
+    "19": 0.012145749,
+    "20": 0.0106275304,
+    "21": 0.0092105263,
+    "22": 0.0078947368,
+    "23": 0.0066801619,
+    "24": 0.0055668016,
+    "25": 0.0045546559,
+    "26": 0.0036437247,
+    "27": 0.0028340081,
+    "28": 0.0021255061,
+    "29": 0.0015182186,
+    "30": 0.0010121457,
+    "31": 0.0006072874,
+    "32": 0.0003036437,
+    "33": 0.0001012146
+   },
+   "H_sensitivity": [
+    {
+     "H": 1,
+     "R_H": 0.6624493927,
+     "P_T_le_H": 0.3943319838,
+     "P_T_gt_H": 0.6056680162
+    },
+    {
+     "H": 2,
+     "R_H": 1.2681174089,
+     "P_T_le_H": 0.4477732794,
+     "P_T_gt_H": 0.5522267206
+    },
+    {
+     "H": 3,
+     "R_H": 1.8203441296,
+     "P_T_le_H": 0.4979757085,
+     "P_T_gt_H": 0.5020242915
+    },
+    {
+     "H": 5,
+     "R_H": 2.7773279352,
+     "P_T_le_H": 0.5890688259,
+     "P_T_gt_H": 0.4109311741
+    },
+    {
+     "H": 10,
+     "R_H": 4.4488866397,
+     "P_T_le_H": 0.7672064777,
+     "P_T_gt_H": 0.2327935223
+    }
+   ],
+   "P_T_infinity": 0.0,
+   "P_T_infinity_note": "0 if full deck contains every required card",
+   "K": 1,
+   "F_curve": [
+    {
+     "h": 0,
+     "probability": 0.0
+    },
+    {
+     "h": 1,
+     "probability": 0.075
+    },
+    {
+     "h": 2,
+     "probability": 0.1461538462
+    },
+    {
+     "h": 3,
+     "probability": 0.213562753
+    },
+    {
+     "h": 4,
+     "probability": 0.2773279352
+    },
+    {
+     "h": 5,
+     "probability": 0.3375506073
+    },
+    {
+     "h": 6,
+     "probability": 0.3943319838
+    }
+   ]
+  },
+  "equivalent_hand_on_own_curve": {
+   "status": "bracket_root",
+   "p_target": 0.3375506073,
+   "invertible": true,
+   "equivalent_h": 5.0,
+   "equivalents_h": [
+    5.0
+   ],
+   "roots": [
+    5.0
+   ],
+   "bracket": {
+    "h_lower": 4.0,
+    "h_upper": 5.0,
+    "p_lower": 0.2773279352,
+    "p_upper": 0.3375506073,
+    "linear_root": 5.0,
+    "bracket_width": 1.0,
+    "local_slope_dp_per_h": 0.0602226721
+   },
+   "bounds": [
+    4.0,
+    5.0
+   ],
+   "monotonicity": {
+    "direction": "nondecreasing",
+    "increases": 4,
+    "decreases": 0,
+    "flat_steps": 0,
+    "decrease_steps": [],
+    "increase_steps": [
+     {
+      "from_h": 1.0,
+      "to_h": 2.0,
+      "p_from": 0.075,
+      "p_to": 0.1461538462,
+      "delta": 0.0711538462
+     },
+     {
+      "from_h": 2.0,
+      "to_h": 3.0,
+      "p_from": 0.1461538462,
+      "p_to": 0.213562753,
+      "delta": 0.0674089068
+     },
+     {
+      "from_h": 3.0,
+      "to_h": 4.0,
+      "p_from": 0.213562753,
+      "p_to": 0.2773279352,
+      "delta": 0.06376518219999999
+     },
+     {
+      "from_h": 4.0,
+      "to_h": 5.0,
+      "p_from": 0.2773279352,
+      "p_to": 0.3375506073,
+      "delta": 0.06022267210000004
+     }
+    ],
+    "n_points": 5
+   },
+   "deck_size": 40,
+   "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+   "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+  },
+  "starter_copy_sweep": [
+   {
+    "copies": 0,
+    "F_h5": 0.0,
+    "K": null
+   },
+   {
+    "copies": 1,
+    "F_h5": 0.125,
+    "K": 1
+   },
+   {
+    "copies": 2,
+    "F_h5": 0.2371794872,
+    "K": 1
+   },
+   {
+    "copies": 3,
+    "F_h5": 0.3375506073,
+    "K": 1
+   }
+  ],
+  "key_card_marginals_route_coverage": [
+   {
+    "card": 16360142,
+    "removed_available_routes": 1,
+    "F_h5_without": 0.3375506073
+   },
+   {
+    "card": 17946349,
+    "removed_available_routes": 1,
+    "F_h5_without": 0.3375506073
+   },
+   {
+    "card": 27182739,
+    "removed_available_routes": 11,
+    "F_h5_without": 0.3375506073
+   },
+   {
+    "card": 36521307,
+    "removed_available_routes": 13,
+    "F_h5_without": 0.0
+   },
+   {
+    "card": 87804365,
+    "removed_available_routes": 1,
+    "F_h5_without": 0.3375506073
+   }
+  ],
+  "status": {
+   "route_db": "abstract_route_db",
+   "engine": "saved r9_generality known_r8_outcomes verified=13; not re-run in R14"
+  }
+ },
+ "yaosheng": {
+  "source": "R10 world 173 routes; explicit hand_min/deck_min/extra_min; generic search-step eligibility not re-validated",
+  "decks": {
+   "original": {
+    "path": "experiments\\circular_v2\\r10_results\\reoptimize\\original.ydk",
+    "main_size": 40,
+    "extra_size": 14,
+    "legal_40_main": true,
+    "legal_extra_le15": true,
+    "goals": {
+     "any": {
+      "route_conds": 153,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.4,
+        "numerator": 16,
+        "denominator": 40,
+        "hands_multisets": 19,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.6487179487,
+        "numerator": 506,
+        "denominator": 780,
+        "hands_multisets": 184,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7986842105,
+        "numerator": 7891,
+        "denominator": 9880,
+        "hands_multisets": 1211,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8863880074,
+        "numerator": 81007,
+        "denominator": 91390,
+        "hands_multisets": 6087,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9361481927,
+        "numerator": 615993,
+        "denominator": 658008,
+        "hands_multisets": 24882,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.938,
+        "1": 0.0286,
+        "2": 0.0168,
+        "3": 0.0088,
+        "4": 0.003,
+        "5": 0.0022,
+        "6": 0.001,
+        "7": 0.0004,
+        "8": 0.0004,
+        "9": 0.0002,
+        "10": 0.0004,
+        "12": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.062,
+         "P_T_le_H": 0.9666,
+         "P_T_le_H_wilson_ci": [
+          0.96125,
+          0.971233
+         ],
+         "P_T_gt_H": 0.0334
+        },
+        {
+         "H": 2,
+         "R_H": 0.0954,
+         "P_T_le_H": 0.9834,
+         "P_T_le_H_wilson_ci": [
+          0.979469,
+          0.986588
+         ],
+         "P_T_gt_H": 0.0166
+        },
+        {
+         "H": 3,
+         "R_H": 0.112,
+         "P_T_le_H": 0.9922,
+         "P_T_le_H_wilson_ci": [
+          0.989355,
+          0.994289
+         ],
+         "P_T_gt_H": 0.0078
+        },
+        {
+         "H": 5,
+         "R_H": 0.1246,
+         "P_T_le_H": 0.9974,
+         "P_T_le_H_wilson_ci": [
+          0.995556,
+          0.99848
+         ],
+         "P_T_gt_H": 0.0026
+        },
+        {
+         "H": 10,
+         "R_H": 0.1314,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0967
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.9361481927,
+       "invertible": true,
+       "equivalent_h": 5.0,
+       "equivalents_h": [
+        5.0
+       ],
+       "roots": [
+        5.0
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8863880074,
+        "p_upper": 0.9361481927,
+        "linear_root": 5.0,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497601853
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6487179487,
+          "delta": 0.24871794869999997
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6487179487,
+          "p_to": 0.7986842105,
+          "delta": 0.14996626180000006
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7986842105,
+          "p_to": 0.8863880074,
+          "delta": 0.08770379689999996
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8863880074,
+          "p_to": 0.9361481927,
+          "delta": 0.04976018530000004
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "full": {
+      "route_conds": 25,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.275,
+        "numerator": 11,
+        "denominator": 40,
+        "hands_multisets": 19,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.4538461538,
+        "numerator": 354,
+        "denominator": 780,
+        "hands_multisets": 184,
+        "witness_hand": {
+         "64491754": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.5648785425,
+        "numerator": 5581,
+        "denominator": 9880,
+        "hands_multisets": 1211,
+        "witness_hand": {
+         "64491754": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.6290622606,
+        "numerator": 57490,
+        "denominator": 91390,
+        "hands_multisets": 6087,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.6615755432,
+        "numerator": 435322,
+        "denominator": 658008,
+        "hands_multisets": 24882,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.667,
+        "1": 0.0412,
+        "2": 0.0338,
+        "3": 0.0236,
+        "4": 0.016,
+        "5": 0.0088,
+        "6": 0.0086,
+        "7": 0.007,
+        "8": 0.0048,
+        "9": 0.0038,
+        "10": 0.0024,
+        "11": 0.0042,
+        "12": 0.0024,
+        "13": 0.0012,
+        "14": 0.0016,
+        "15": 0.0008,
+        "16": 0.0006,
+        "17": 0.0006,
+        "18": 0.0008,
+        "19": 0.0004,
+        "20": 0.0006,
+        "23": 0.0002,
+        "24": 0.0002
+       },
+       "never_within_all_draws": 0.1694,
+       "P_T_infinity_wilson_ci": [
+        0.159257,
+        0.18005
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.333,
+         "P_T_le_H": 0.7082,
+         "P_T_le_H_wilson_ci": [
+          0.695443,
+          0.720637
+         ],
+         "P_T_gt_H": 0.2918
+        },
+        {
+         "H": 2,
+         "R_H": 0.6248,
+         "P_T_le_H": 0.742,
+         "P_T_le_H_wilson_ci": [
+          0.72969,
+          0.753939
+         ],
+         "P_T_gt_H": 0.258
+        },
+        {
+         "H": 3,
+         "R_H": 0.8828,
+         "P_T_le_H": 0.7656,
+         "P_T_le_H_wilson_ci": [
+          0.753657,
+          0.777136
+         ],
+         "P_T_gt_H": 0.2344
+        },
+        {
+         "H": 5,
+         "R_H": 1.3356,
+         "P_T_le_H": 0.7904,
+         "P_T_le_H_wilson_ci": [
+          0.778897,
+          0.801457
+         ],
+         "P_T_gt_H": 0.2096
+        },
+        {
+         "H": 10,
+         "R_H": 2.3148,
+         "P_T_le_H": 0.817,
+         "P_T_le_H_wilson_ci": [
+          0.80604,
+          0.827473
+         ],
+         "P_T_gt_H": 0.183
+        }
+       ],
+       "elapsed_sec": 0.3753
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.6615755432,
+       "invertible": true,
+       "equivalent_h": 5.0,
+       "equivalents_h": [
+        5.0
+       ],
+       "roots": [
+        5.0
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.6290622606,
+        "p_upper": 0.6615755432,
+        "linear_root": 5.0,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0325132826
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4538461538,
+          "delta": 0.17884615379999996
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4538461538,
+          "p_to": 0.5648785425,
+          "delta": 0.11103238870000004
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.5648785425,
+          "p_to": 0.6290622606,
+          "delta": 0.06418371810000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.6290622606,
+          "p_to": 0.6615755432,
+          "delta": 0.03251328259999997
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "hana": {
+      "route_conds": 67,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.4,
+        "numerator": 16,
+        "denominator": 40,
+        "hands_multisets": 19,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.641025641,
+        "numerator": 500,
+        "denominator": 780,
+        "hands_multisets": 184,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7847165992,
+        "numerator": 7753,
+        "denominator": 9880,
+        "hands_multisets": 1211,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8695480906,
+        "numerator": 79468,
+        "denominator": 91390,
+        "hands_multisets": 6087,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9192426232,
+        "numerator": 604869,
+        "denominator": 658008,
+        "hands_multisets": 24882,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9216,
+        "1": 0.0346,
+        "2": 0.02,
+        "3": 0.0102,
+        "4": 0.005,
+        "5": 0.002,
+        "6": 0.0022,
+        "7": 0.0012,
+        "8": 0.001,
+        "9": 0.0006,
+        "10": 0.0008,
+        "11": 0.0002,
+        "12": 0.0002,
+        "13": 0.0002,
+        "16": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0784,
+         "P_T_le_H": 0.9562,
+         "P_T_le_H_wilson_ci": [
+          0.950169,
+          0.961531
+         ],
+         "P_T_gt_H": 0.0438
+        },
+        {
+         "H": 2,
+         "R_H": 0.1222,
+         "P_T_le_H": 0.9762,
+         "P_T_le_H_wilson_ci": [
+          0.971595,
+          0.980074
+         ],
+         "P_T_gt_H": 0.0238
+        },
+        {
+         "H": 3,
+         "R_H": 0.146,
+         "P_T_le_H": 0.9864,
+         "P_T_le_H_wilson_ci": [
+          0.982796,
+          0.989257
+         ],
+         "P_T_gt_H": 0.0136
+        },
+        {
+         "H": 5,
+         "R_H": 0.1682,
+         "P_T_le_H": 0.9934,
+         "P_T_le_H_wilson_ci": [
+          0.990746,
+          0.995297
+         ],
+         "P_T_gt_H": 0.0066
+        },
+        {
+         "H": 10,
+         "R_H": 0.1862,
+         "P_T_le_H": 0.9992,
+         "P_T_le_H_wilson_ci": [
+          0.997945,
+          0.999689
+         ],
+         "P_T_gt_H": 0.0008
+        }
+       ],
+       "elapsed_sec": 0.0724
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.9192426232,
+       "invertible": true,
+       "equivalent_h": 5.0,
+       "equivalents_h": [
+        5.0
+       ],
+       "roots": [
+        5.0
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8695480906,
+        "p_upper": 0.9192426232,
+        "linear_root": 5.0,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0496945326
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.641025641,
+          "delta": 0.241025641
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.641025641,
+          "p_to": 0.7847165992,
+          "delta": 0.1436909582
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7847165992,
+          "p_to": 0.8695480906,
+          "delta": 0.08483149140000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8695480906,
+          "p_to": 0.9192426232,
+          "delta": 0.04969453260000001
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "crystal": {
+      "route_conds": 68,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.4,
+        "numerator": 16,
+        "denominator": 40,
+        "hands_multisets": 19,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.6358974359,
+        "numerator": 496,
+        "denominator": 780,
+        "hands_multisets": 184,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7752024291,
+        "numerator": 7659,
+        "denominator": 9880,
+        "hands_multisets": 1211,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8579713317,
+        "numerator": 78410,
+        "denominator": 91390,
+        "hands_multisets": 6087,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.907707809,
+        "numerator": 597279,
+        "denominator": 658008,
+        "hands_multisets": 24882,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9108,
+        "1": 0.0362,
+        "2": 0.0234,
+        "3": 0.013,
+        "4": 0.0056,
+        "5": 0.0024,
+        "6": 0.0024,
+        "7": 0.0018,
+        "8": 0.0016,
+        "9": 0.0008,
+        "10": 0.001,
+        "11": 0.0002,
+        "12": 0.0004,
+        "13": 0.0002,
+        "16": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0892,
+         "P_T_le_H": 0.947,
+         "P_T_le_H_wilson_ci": [
+          0.94044,
+          0.952874
+         ],
+         "P_T_gt_H": 0.053
+        },
+        {
+         "H": 2,
+         "R_H": 0.1422,
+         "P_T_le_H": 0.9704,
+         "P_T_le_H_wilson_ci": [
+          0.965329,
+          0.974749
+         ],
+         "P_T_gt_H": 0.0296
+        },
+        {
+         "H": 3,
+         "R_H": 0.1718,
+         "P_T_le_H": 0.9834,
+         "P_T_le_H_wilson_ci": [
+          0.979469,
+          0.986588
+         ],
+         "P_T_gt_H": 0.0166
+        },
+        {
+         "H": 5,
+         "R_H": 0.1994,
+         "P_T_le_H": 0.9914,
+         "P_T_le_H_wilson_ci": [
+          0.988437,
+          0.993609
+         ],
+         "P_T_gt_H": 0.0086
+        },
+        {
+         "H": 10,
+         "R_H": 0.2234,
+         "P_T_le_H": 0.999,
+         "P_T_le_H_wilson_ci": [
+          0.997661,
+          0.999573
+         ],
+         "P_T_gt_H": 0.001
+        }
+       ],
+       "elapsed_sec": 0.0762
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.907707809,
+       "invertible": true,
+       "equivalent_h": 5.0,
+       "equivalents_h": [
+        5.0
+       ],
+       "roots": [
+        5.0
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8579713317,
+        "p_upper": 0.907707809,
+        "linear_root": 5.0,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497364773
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6358974359,
+          "delta": 0.2358974359
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6358974359,
+          "p_to": 0.7752024291,
+          "delta": 0.1393049932
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7752024291,
+          "p_to": 0.8579713317,
+          "delta": 0.08276890259999992
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8579713317,
+          "p_to": 0.907707809,
+          "delta": 0.04973647730000008
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "pair": {
+      "route_conds": 50,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.275,
+        "numerator": 11,
+        "denominator": 40,
+        "hands_multisets": 19,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.4794871795,
+        "numerator": 374,
+        "denominator": 780,
+        "hands_multisets": 184,
+        "witness_hand": {
+         "85976588": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6284412955,
+        "numerator": 6209,
+        "denominator": 9880,
+        "hands_multisets": 1211,
+        "witness_hand": {
+         "85976588": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.7348068716,
+        "numerator": 67154,
+        "denominator": 91390,
+        "hands_multisets": 6087,
+        "witness_hand": {
+         "85976588": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8092196447,
+        "numerator": 532473,
+        "denominator": 658008,
+        "hands_multisets": 24882,
+        "witness_hand": {
+         "85976588": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.819,
+        "1": 0.0534,
+        "2": 0.0414,
+        "3": 0.0302,
+        "4": 0.0178,
+        "5": 0.0078,
+        "6": 0.0072,
+        "7": 0.0044,
+        "8": 0.0028,
+        "9": 0.003,
+        "10": 0.0014,
+        "11": 0.001,
+        "12": 0.0006,
+        "13": 0.0008,
+        "20": 0.0002
+       },
+       "never_within_all_draws": 0.009,
+       "P_T_infinity_wilson_ci": [
+        0.006733,
+        0.012021
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.181,
+         "P_T_le_H": 0.8724,
+         "P_T_le_H_wilson_ci": [
+          0.862865,
+          0.881363
+         ],
+         "P_T_gt_H": 0.1276
+        },
+        {
+         "H": 2,
+         "R_H": 0.3086,
+         "P_T_le_H": 0.9138,
+         "P_T_le_H_wilson_ci": [
+          0.905699,
+          0.921265
+         ],
+         "P_T_gt_H": 0.0862
+        },
+        {
+         "H": 3,
+         "R_H": 0.3948,
+         "P_T_le_H": 0.944,
+         "P_T_le_H_wilson_ci": [
+          0.937279,
+          0.950039
+         ],
+         "P_T_gt_H": 0.056
+        },
+        {
+         "H": 5,
+         "R_H": 0.489,
+         "P_T_le_H": 0.9696,
+         "P_T_le_H_wilson_ci": [
+          0.964469,
+          0.97401
+         ],
+         "P_T_gt_H": 0.0304
+        },
+        {
+         "H": 10,
+         "R_H": 0.5904,
+         "P_T_le_H": 0.9884,
+         "P_T_le_H_wilson_ci": [
+          0.985035,
+          0.991016
+         ],
+         "P_T_gt_H": 0.0116
+        }
+       ],
+       "elapsed_sec": 0.1109
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8092196447,
+       "invertible": true,
+       "equivalent_h": 5.0,
+       "equivalents_h": [
+        5.0
+       ],
+       "roots": [
+        5.0
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.7348068716,
+        "p_upper": 0.8092196447,
+        "linear_root": 5.0,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0744127731
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4794871795,
+          "delta": 0.2044871795
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4794871795,
+          "p_to": 0.6284412955,
+          "delta": 0.14895411600000003
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.6284412955,
+          "p_to": 0.7348068716,
+          "delta": 0.10636557609999997
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.7348068716,
+          "p_to": 0.8092196447,
+          "delta": 0.07441277309999994
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     }
+    }
+   },
+   "program_r9": {
+    "path": "experiments\\circular_v2\\r10_results\\reoptimize\\program_r9.ydk",
+    "main_size": 40,
+    "extra_size": 15,
+    "legal_40_main": true,
+    "legal_extra_le15": true,
+    "goals": {
+     "any": {
+      "route_conds": 149,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.35,
+        "numerator": 14,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5948717949,
+        "numerator": 464,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7568825911,
+        "numerator": 7478,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8591421381,
+        "numerator": 78517,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9210009605,
+        "numerator": 606026,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.919,
+        "1": 0.0372,
+        "2": 0.0192,
+        "3": 0.0114,
+        "4": 0.0062,
+        "5": 0.0036,
+        "6": 0.0018,
+        "7": 0.0006,
+        "8": 0.0002,
+        "9": 0.0002,
+        "10": 0.0002,
+        "11": 0.0002,
+        "12": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.081,
+         "P_T_le_H": 0.9562,
+         "P_T_le_H_wilson_ci": [
+          0.950169,
+          0.961531
+         ],
+         "P_T_gt_H": 0.0438
+        },
+        {
+         "H": 2,
+         "R_H": 0.1248,
+         "P_T_le_H": 0.9754,
+         "P_T_le_H_wilson_ci": [
+          0.970727,
+          0.979343
+         ],
+         "P_T_gt_H": 0.0246
+        },
+        {
+         "H": 3,
+         "R_H": 0.1494,
+         "P_T_le_H": 0.9868,
+         "P_T_le_H_wilson_ci": [
+          0.983242,
+          0.989611
+         ],
+         "P_T_gt_H": 0.0132
+        },
+        {
+         "H": 5,
+         "R_H": 0.1696,
+         "P_T_le_H": 0.9966,
+         "P_T_le_H_wilson_ci": [
+          0.994561,
+          0.997876
+         ],
+         "P_T_gt_H": 0.0034
+        },
+        {
+         "H": 10,
+         "R_H": 0.177,
+         "P_T_le_H": 0.9996,
+         "P_T_le_H_wilson_ci": [
+          0.998543,
+          0.99989
+         ],
+         "P_T_gt_H": 0.0004
+        }
+       ],
+       "elapsed_sec": 0.1004
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.9210009605,
+       "invertible": true,
+       "equivalent_h": 4.69559534,
+       "equivalents_h": [
+        4.69559534
+       ],
+       "roots": [
+        4.69559534
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8863880074,
+        "p_upper": 0.9361481927,
+        "linear_root": 4.69559534,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497601853
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6487179487,
+          "delta": 0.24871794869999997
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6487179487,
+          "p_to": 0.7986842105,
+          "delta": 0.14996626180000006
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7986842105,
+          "p_to": 0.8863880074,
+          "delta": 0.08770379689999996
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8863880074,
+          "p_to": 0.9361481927,
+          "delta": 0.04976018530000004
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "full": {
+      "route_conds": 23,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8028121239,
+        "numerator": 73369,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8769695809,
+        "numerator": 577053,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.878,
+        "1": 0.0474,
+        "2": 0.0288,
+        "3": 0.0184,
+        "4": 0.0108,
+        "5": 0.0046,
+        "6": 0.0038,
+        "7": 0.0022,
+        "8": 0.0008,
+        "9": 0.0014,
+        "10": 0.001,
+        "11": 0.0002,
+        "12": 0.0004,
+        "13": 0.0002
+       },
+       "never_within_all_draws": 0.002,
+       "P_T_infinity_wilson_ci": [
+        0.001087,
+        0.003678
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.122,
+         "P_T_le_H": 0.9254,
+         "P_T_le_H_wilson_ci": [
+          0.917786,
+          0.932361
+         ],
+         "P_T_gt_H": 0.0746
+        },
+        {
+         "H": 2,
+         "R_H": 0.1966,
+         "P_T_le_H": 0.9542,
+         "P_T_le_H_wilson_ci": [
+          0.948048,
+          0.959654
+         ],
+         "P_T_gt_H": 0.0458
+        },
+        {
+         "H": 3,
+         "R_H": 0.2424,
+         "P_T_le_H": 0.9726,
+         "P_T_le_H_wilson_ci": [
+          0.967699,
+          0.976775
+         ],
+         "P_T_gt_H": 0.0274
+        },
+        {
+         "H": 5,
+         "R_H": 0.2864,
+         "P_T_le_H": 0.988,
+         "P_T_le_H_wilson_ci": [
+          0.984585,
+          0.990666
+         ],
+         "P_T_gt_H": 0.012
+        },
+        {
+         "H": 10,
+         "R_H": 0.3216,
+         "P_T_le_H": 0.9972,
+         "P_T_le_H_wilson_ci": [
+          0.995305,
+          0.998331
+         ],
+         "P_T_gt_H": 0.0028
+        }
+       ],
+       "elapsed_sec": 0.0716
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8769695809,
+       "p_range": [
+        0.275,
+        0.6615755432
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4538461538,
+          "delta": 0.17884615379999996
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4538461538,
+          "p_to": 0.5648785425,
+          "delta": 0.11103238870000004
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.5648785425,
+          "p_to": 0.6290622606,
+          "delta": 0.06418371810000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.6290622606,
+          "p_to": 0.6615755432,
+          "delta": 0.03251328259999997
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "hana": {
+      "route_conds": 62,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.35,
+        "numerator": 14,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5948717949,
+        "numerator": 464,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7568825911,
+        "numerator": 7478,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8591421381,
+        "numerator": 78517,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9210009605,
+        "numerator": 606026,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.919,
+        "1": 0.0372,
+        "2": 0.0192,
+        "3": 0.0114,
+        "4": 0.0062,
+        "5": 0.0036,
+        "6": 0.0018,
+        "7": 0.0006,
+        "8": 0.0002,
+        "9": 0.0002,
+        "10": 0.0002,
+        "11": 0.0002,
+        "12": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.081,
+         "P_T_le_H": 0.9562,
+         "P_T_le_H_wilson_ci": [
+          0.950169,
+          0.961531
+         ],
+         "P_T_gt_H": 0.0438
+        },
+        {
+         "H": 2,
+         "R_H": 0.1248,
+         "P_T_le_H": 0.9754,
+         "P_T_le_H_wilson_ci": [
+          0.970727,
+          0.979343
+         ],
+         "P_T_gt_H": 0.0246
+        },
+        {
+         "H": 3,
+         "R_H": 0.1494,
+         "P_T_le_H": 0.9868,
+         "P_T_le_H_wilson_ci": [
+          0.983242,
+          0.989611
+         ],
+         "P_T_gt_H": 0.0132
+        },
+        {
+         "H": 5,
+         "R_H": 0.1696,
+         "P_T_le_H": 0.9966,
+         "P_T_le_H_wilson_ci": [
+          0.994561,
+          0.997876
+         ],
+         "P_T_gt_H": 0.0034
+        },
+        {
+         "H": 10,
+         "R_H": 0.177,
+         "P_T_le_H": 0.9996,
+         "P_T_le_H_wilson_ci": [
+          0.998543,
+          0.99989
+         ],
+         "P_T_gt_H": 0.0004
+        }
+       ],
+       "elapsed_sec": 0.0691
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.9210009605,
+       "p_range": [
+        0.4,
+        0.9192426232
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.641025641,
+          "delta": 0.241025641
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.641025641,
+          "p_to": 0.7847165992,
+          "delta": 0.1436909582
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7847165992,
+          "p_to": 0.8695480906,
+          "delta": 0.08483149140000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8695480906,
+          "p_to": 0.9192426232,
+          "delta": 0.04969453260000001
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "crystal": {
+      "route_conds": 64,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.35,
+        "numerator": 14,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5948717949,
+        "numerator": 464,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "97556336": 2
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7562753036,
+        "numerator": 7472,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8577962578,
+        "numerator": 78394,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9191772744,
+        "numerator": 604826,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9166,
+        "1": 0.038,
+        "2": 0.0196,
+        "3": 0.012,
+        "4": 0.0064,
+        "5": 0.0036,
+        "6": 0.0022,
+        "7": 0.0006,
+        "8": 0.0002,
+        "9": 0.0002,
+        "10": 0.0002,
+        "11": 0.0002,
+        "12": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0834,
+         "P_T_le_H": 0.9546,
+         "P_T_le_H_wilson_ci": [
+          0.948472,
+          0.96003
+         ],
+         "P_T_gt_H": 0.0454
+        },
+        {
+         "H": 2,
+         "R_H": 0.1288,
+         "P_T_le_H": 0.9742,
+         "P_T_le_H_wilson_ci": [
+          0.969428,
+          0.978244
+         ],
+         "P_T_gt_H": 0.0258
+        },
+        {
+         "H": 3,
+         "R_H": 0.1546,
+         "P_T_le_H": 0.9862,
+         "P_T_le_H_wilson_ci": [
+          0.982573,
+          0.989081
+         ],
+         "P_T_gt_H": 0.0138
+        },
+        {
+         "H": 5,
+         "R_H": 0.1758,
+         "P_T_le_H": 0.9962,
+         "P_T_le_H_wilson_ci": [
+          0.994072,
+          0.997566
+         ],
+         "P_T_gt_H": 0.0038
+        },
+        {
+         "H": 10,
+         "R_H": 0.1836,
+         "P_T_le_H": 0.9996,
+         "P_T_le_H_wilson_ci": [
+          0.998543,
+          0.99989
+         ],
+         "P_T_gt_H": 0.0004
+        }
+       ],
+       "elapsed_sec": 0.0707
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.9191772744,
+       "p_range": [
+        0.4,
+        0.907707809
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6358974359,
+          "delta": 0.2358974359
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6358974359,
+          "p_to": 0.7752024291,
+          "delta": 0.1393049932
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7752024291,
+          "p_to": 0.8579713317,
+          "delta": 0.08276890259999992
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8579713317,
+          "p_to": 0.907707809,
+          "delta": 0.04973647730000008
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "pair": {
+      "route_conds": 47,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5346153846,
+        "numerator": 417,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "85976588": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.703340081,
+        "numerator": 6949,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "85976588": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8175073859,
+        "numerator": 74712,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "85976588": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8909648515,
+        "numerator": 586262,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "85976588": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 2
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8918,
+        "1": 0.045,
+        "2": 0.027,
+        "3": 0.0164,
+        "4": 0.0086,
+        "5": 0.0042,
+        "6": 0.0028,
+        "7": 0.001,
+        "8": 0.0004,
+        "9": 0.0012,
+        "10": 0.0006,
+        "12": 0.0004,
+        "13": 0.0002
+       },
+       "never_within_all_draws": 0.0004,
+       "P_T_infinity_wilson_ci": [
+        0.00011,
+        0.001457
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1082,
+         "P_T_le_H": 0.9368,
+         "P_T_le_H_wilson_ci": [
+          0.929714,
+          0.943215
+         ],
+         "P_T_gt_H": 0.0632
+        },
+        {
+         "H": 2,
+         "R_H": 0.1714,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2076,
+         "P_T_le_H": 0.9802,
+         "P_T_le_H_wilson_ci": [
+          0.975954,
+          0.983709
+         ],
+         "P_T_gt_H": 0.0198
+        },
+        {
+         "H": 5,
+         "R_H": 0.2386,
+         "P_T_le_H": 0.993,
+         "P_T_le_H_wilson_ci": [
+          0.990281,
+          0.994962
+         ],
+         "P_T_gt_H": 0.007
+        },
+        {
+         "H": 10,
+         "R_H": 0.2574,
+         "P_T_le_H": 0.999,
+         "P_T_le_H_wilson_ci": [
+          0.997661,
+          0.999573
+         ],
+         "P_T_gt_H": 0.001
+        }
+       ],
+       "elapsed_sec": 0.0748
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8909648515,
+       "p_range": [
+        0.275,
+        0.8092196447
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4794871795,
+          "delta": 0.2044871795
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4794871795,
+          "p_to": 0.6284412955,
+          "delta": 0.14895411600000003
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.6284412955,
+          "p_to": 0.7348068716,
+          "delta": 0.10636557609999997
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.7348068716,
+          "p_to": 0.8092196447,
+          "delta": 0.07441277309999994
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     }
+    }
+   },
+   "expanded_full": {
+    "path": "experiments\\circular_v2\\r10_results\\reoptimize\\expanded_full.ydk",
+    "main_size": 40,
+    "extra_size": 15,
+    "legal_40_main": true,
+    "legal_extra_le15": true,
+    "goals": {
+     "any": {
+      "route_conds": 110,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0973
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 3.90789433,
+       "equivalents_h": [
+        3.90789433
+       ],
+       "roots": [
+        3.90789433
+       ],
+       "bracket": {
+        "h_lower": 3.0,
+        "h_upper": 4.0,
+        "p_lower": 0.7986842105,
+        "p_upper": 0.8863880074,
+        "linear_root": 3.90789433,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0877037969
+       },
+       "bounds": [
+        3.0,
+        4.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6487179487,
+          "delta": 0.24871794869999997
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6487179487,
+          "p_to": 0.7986842105,
+          "delta": 0.14996626180000006
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7986842105,
+          "p_to": 0.8863880074,
+          "delta": 0.08770379689999996
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8863880074,
+          "p_to": 0.9361481927,
+          "delta": 0.04976018530000004
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "full": {
+      "route_conds": 20,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8028121239,
+        "numerator": 73369,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8769604625,
+        "numerator": 577047,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8818,
+        "1": 0.048,
+        "2": 0.032,
+        "3": 0.0136,
+        "4": 0.01,
+        "5": 0.0048,
+        "6": 0.0034,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0002,
+        "13": 0.0002,
+        "15": 0.0002
+       },
+       "never_within_all_draws": 0.0032,
+       "P_T_infinity_wilson_ci": [
+        0.001971,
+        0.005192
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1182,
+         "P_T_le_H": 0.9298,
+         "P_T_le_H_wilson_ci": [
+          0.922383,
+          0.936557
+         ],
+         "P_T_gt_H": 0.0702
+        },
+        {
+         "H": 2,
+         "R_H": 0.1884,
+         "P_T_le_H": 0.9618,
+         "P_T_le_H_wilson_ci": [
+          0.956123,
+          0.966768
+         ],
+         "P_T_gt_H": 0.0382
+        },
+        {
+         "H": 3,
+         "R_H": 0.2266,
+         "P_T_le_H": 0.9754,
+         "P_T_le_H_wilson_ci": [
+          0.970727,
+          0.979343
+         ],
+         "P_T_gt_H": 0.0246
+        },
+        {
+         "H": 5,
+         "R_H": 0.2658,
+         "P_T_le_H": 0.9902,
+         "P_T_le_H_wilson_ci": [
+          0.987068,
+          0.992579
+         ],
+         "P_T_gt_H": 0.0098
+        },
+        {
+         "H": 10,
+         "R_H": 0.2942,
+         "P_T_le_H": 0.9964,
+         "P_T_le_H_wilson_ci": [
+          0.994316,
+          0.997722
+         ],
+         "P_T_gt_H": 0.0036
+        }
+       ],
+       "elapsed_sec": 0.0716
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8769604625,
+       "p_range": [
+        0.275,
+        0.6615755432
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4538461538,
+          "delta": 0.17884615379999996
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4538461538,
+          "p_to": 0.5648785425,
+          "delta": 0.11103238870000004
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.5648785425,
+          "p_to": 0.6290622606,
+          "delta": 0.06418371810000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.6290622606,
+          "p_to": 0.6615755432,
+          "delta": 0.03251328259999997
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "hana": {
+      "route_conds": 49,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0692
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 4.17631516,
+       "equivalents_h": [
+        4.17631516
+       ],
+       "roots": [
+        4.17631516
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8695480906,
+        "p_upper": 0.9192426232,
+        "linear_root": 4.17631516,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0496945326
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.641025641,
+          "delta": 0.241025641
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.641025641,
+          "p_to": 0.7847165992,
+          "delta": 0.1436909582
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7847165992,
+          "p_to": 0.8695480906,
+          "delta": 0.08483149140000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8695480906,
+          "p_to": 0.9192426232,
+          "delta": 0.04969453260000001
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "crystal": {
+      "route_conds": 52,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0719
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 4.40892841,
+       "equivalents_h": [
+        4.40892841
+       ],
+       "roots": [
+        4.40892841
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8579713317,
+        "p_upper": 0.907707809,
+        "linear_root": 4.40892841,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497364773
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6358974359,
+          "delta": 0.2358974359
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6358974359,
+          "p_to": 0.7752024291,
+          "delta": 0.1393049932
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7752024291,
+          "p_to": 0.8579713317,
+          "delta": 0.08276890259999992
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8579713317,
+          "p_to": 0.907707809,
+          "delta": 0.04973647730000008
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "pair": {
+      "route_conds": 40,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.803009082,
+        "numerator": 73387,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8778084765,
+        "numerator": 577605,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8828,
+        "1": 0.048,
+        "2": 0.0326,
+        "3": 0.0146,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0034,
+        "7": 0.0022,
+        "8": 0.0002,
+        "9": 0.0004,
+        "10": 0.0002,
+        "13": 0.0002
+       },
+       "never_within_all_draws": 0.0004,
+       "P_T_infinity_wilson_ci": [
+        0.00011,
+        0.001457
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1172,
+         "P_T_le_H": 0.9308,
+         "P_T_le_H_wilson_ci": [
+          0.923429,
+          0.937509
+         ],
+         "P_T_gt_H": 0.0692
+        },
+        {
+         "H": 2,
+         "R_H": 0.1864,
+         "P_T_le_H": 0.9634,
+         "P_T_le_H_wilson_ci": [
+          0.957829,
+          0.968259
+         ],
+         "P_T_gt_H": 0.0366
+        },
+        {
+         "H": 3,
+         "R_H": 0.223,
+         "P_T_le_H": 0.978,
+         "P_T_le_H_wilson_ci": [
+          0.973552,
+          0.981714
+         ],
+         "P_T_gt_H": 0.022
+        },
+        {
+         "H": 5,
+         "R_H": 0.2568,
+         "P_T_le_H": 0.993,
+         "P_T_le_H_wilson_ci": [
+          0.990281,
+          0.994962
+         ],
+         "P_T_gt_H": 0.007
+        },
+        {
+         "H": 10,
+         "R_H": 0.2708,
+         "P_T_le_H": 0.9994,
+         "P_T_le_H_wilson_ci": [
+          0.998237,
+          0.999796
+         ],
+         "P_T_gt_H": 0.0006
+        }
+       ],
+       "elapsed_sec": 0.0712
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8778084765,
+       "p_range": [
+        0.275,
+        0.8092196447
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4794871795,
+          "delta": 0.2044871795
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4794871795,
+          "p_to": 0.6284412955,
+          "delta": 0.14895411600000003
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.6284412955,
+          "p_to": 0.7348068716,
+          "delta": 0.10636557609999997
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.7348068716,
+          "p_to": 0.8092196447,
+          "delta": 0.07441277309999994
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     }
+    }
+   },
+   "r11_candidate": {
+    "path": "experiments\\circular_v2\\r11_results\\decks\\yaosheng_r11_candidate.ydk",
+    "main_size": 40,
+    "extra_size": 15,
+    "legal_40_main": true,
+    "legal_extra_le15": true,
+    "goals": {
+     "any": {
+      "route_conds": 110,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0968
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 3.90789433,
+       "equivalents_h": [
+        3.90789433
+       ],
+       "roots": [
+        3.90789433
+       ],
+       "bracket": {
+        "h_lower": 3.0,
+        "h_upper": 4.0,
+        "p_lower": 0.7986842105,
+        "p_upper": 0.8863880074,
+        "linear_root": 3.90789433,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0877037969
+       },
+       "bounds": [
+        3.0,
+        4.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6487179487,
+          "delta": 0.24871794869999997
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6487179487,
+          "p_to": 0.7986842105,
+          "delta": 0.14996626180000006
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7986842105,
+          "p_to": 0.8863880074,
+          "delta": 0.08770379689999996
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8863880074,
+          "p_to": 0.9361481927,
+          "delta": 0.04976018530000004
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "full": {
+      "route_conds": 20,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8028121239,
+        "numerator": 73369,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8769604625,
+        "numerator": 577047,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8818,
+        "1": 0.048,
+        "2": 0.032,
+        "3": 0.0136,
+        "4": 0.01,
+        "5": 0.0048,
+        "6": 0.0034,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0002,
+        "13": 0.0002,
+        "15": 0.0002
+       },
+       "never_within_all_draws": 0.0032,
+       "P_T_infinity_wilson_ci": [
+        0.001971,
+        0.005192
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1182,
+         "P_T_le_H": 0.9298,
+         "P_T_le_H_wilson_ci": [
+          0.922383,
+          0.936557
+         ],
+         "P_T_gt_H": 0.0702
+        },
+        {
+         "H": 2,
+         "R_H": 0.1884,
+         "P_T_le_H": 0.9618,
+         "P_T_le_H_wilson_ci": [
+          0.956123,
+          0.966768
+         ],
+         "P_T_gt_H": 0.0382
+        },
+        {
+         "H": 3,
+         "R_H": 0.2266,
+         "P_T_le_H": 0.9754,
+         "P_T_le_H_wilson_ci": [
+          0.970727,
+          0.979343
+         ],
+         "P_T_gt_H": 0.0246
+        },
+        {
+         "H": 5,
+         "R_H": 0.2658,
+         "P_T_le_H": 0.9902,
+         "P_T_le_H_wilson_ci": [
+          0.987068,
+          0.992579
+         ],
+         "P_T_gt_H": 0.0098
+        },
+        {
+         "H": 10,
+         "R_H": 0.2942,
+         "P_T_le_H": 0.9964,
+         "P_T_le_H_wilson_ci": [
+          0.994316,
+          0.997722
+         ],
+         "P_T_gt_H": 0.0036
+        }
+       ],
+       "elapsed_sec": 0.0685
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8769604625,
+       "p_range": [
+        0.275,
+        0.6615755432
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4538461538,
+          "delta": 0.17884615379999996
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4538461538,
+          "p_to": 0.5648785425,
+          "delta": 0.11103238870000004
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.5648785425,
+          "p_to": 0.6290622606,
+          "delta": 0.06418371810000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.6290622606,
+          "p_to": 0.6615755432,
+          "delta": 0.03251328259999997
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "hana": {
+      "route_conds": 49,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0717
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 4.17631516,
+       "equivalents_h": [
+        4.17631516
+       ],
+       "roots": [
+        4.17631516
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8695480906,
+        "p_upper": 0.9192426232,
+        "linear_root": 4.17631516,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0496945326
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.641025641,
+          "delta": 0.241025641
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.641025641,
+          "p_to": 0.7847165992,
+          "delta": 0.1436909582
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7847165992,
+          "p_to": 0.8695480906,
+          "delta": 0.08483149140000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8695480906,
+          "p_to": 0.9192426232,
+          "delta": 0.04969453260000001
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "crystal": {
+      "route_conds": 52,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8031403874,
+        "numerator": 73399,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8783099902,
+        "numerator": 577935,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8832,
+        "1": 0.0482,
+        "2": 0.0324,
+        "3": 0.0144,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0036,
+        "7": 0.0022,
+        "9": 0.0004,
+        "10": 0.0004,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1168,
+         "P_T_le_H": 0.9314,
+         "P_T_le_H_wilson_ci": [
+          0.924057,
+          0.93808
+         ],
+         "P_T_gt_H": 0.0686
+        },
+        {
+         "H": 2,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9638,
+         "P_T_le_H_wilson_ci": [
+          0.958256,
+          0.968632
+         ],
+         "P_T_gt_H": 0.0362
+        },
+        {
+         "H": 3,
+         "R_H": 0.2216,
+         "P_T_le_H": 0.9782,
+         "P_T_le_H_wilson_ci": [
+          0.97377,
+          0.981896
+         ],
+         "P_T_gt_H": 0.0218
+        },
+        {
+         "H": 5,
+         "R_H": 0.255,
+         "P_T_le_H": 0.9932,
+         "P_T_le_H_wilson_ci": [
+          0.990513,
+          0.99513
+         ],
+         "P_T_gt_H": 0.0068
+        },
+        {
+         "H": 10,
+         "R_H": 0.2676,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0712
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.8783099902,
+       "invertible": true,
+       "equivalent_h": 4.40892841,
+       "equivalents_h": [
+        4.40892841
+       ],
+       "roots": [
+        4.40892841
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8579713317,
+        "p_upper": 0.907707809,
+        "linear_root": 4.40892841,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497364773
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6358974359,
+          "delta": 0.2358974359
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6358974359,
+          "p_to": 0.7752024291,
+          "delta": 0.1393049932
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7752024291,
+          "p_to": 0.8579713317,
+          "delta": 0.08276890259999992
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8579713317,
+          "p_to": 0.907707809,
+          "delta": 0.04973647730000008
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "pair": {
+      "route_conds": 40,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 16,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 133,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6902834008,
+        "numerator": 6820,
+        "denominator": 9880,
+        "hands_multisets": 766,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.803009082,
+        "numerator": 73387,
+        "denominator": 91390,
+        "hands_multisets": 3428,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8778084765,
+        "numerator": 577605,
+        "denominator": 658008,
+        "hands_multisets": 12662,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 3,
+         "9742784": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8828,
+        "1": 0.048,
+        "2": 0.0326,
+        "3": 0.0146,
+        "4": 0.0102,
+        "5": 0.0048,
+        "6": 0.0034,
+        "7": 0.0022,
+        "8": 0.0002,
+        "9": 0.0004,
+        "10": 0.0002,
+        "13": 0.0002
+       },
+       "never_within_all_draws": 0.0004,
+       "P_T_infinity_wilson_ci": [
+        0.00011,
+        0.001457
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1172,
+         "P_T_le_H": 0.9308,
+         "P_T_le_H_wilson_ci": [
+          0.923429,
+          0.937509
+         ],
+         "P_T_gt_H": 0.0692
+        },
+        {
+         "H": 2,
+         "R_H": 0.1864,
+         "P_T_le_H": 0.9634,
+         "P_T_le_H_wilson_ci": [
+          0.957829,
+          0.968259
+         ],
+         "P_T_gt_H": 0.0366
+        },
+        {
+         "H": 3,
+         "R_H": 0.223,
+         "P_T_le_H": 0.978,
+         "P_T_le_H_wilson_ci": [
+          0.973552,
+          0.981714
+         ],
+         "P_T_gt_H": 0.022
+        },
+        {
+         "H": 5,
+         "R_H": 0.2568,
+         "P_T_le_H": 0.993,
+         "P_T_le_H_wilson_ci": [
+          0.990281,
+          0.994962
+         ],
+         "P_T_gt_H": 0.007
+        },
+        {
+         "H": 10,
+         "R_H": 0.2708,
+         "P_T_le_H": 0.9994,
+         "P_T_le_H_wilson_ci": [
+          0.998237,
+          0.999796
+         ],
+         "P_T_gt_H": 0.0006
+        }
+       ],
+       "elapsed_sec": 0.0746
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8778084765,
+       "p_range": [
+        0.275,
+        0.8092196447
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4794871795,
+          "delta": 0.2044871795
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4794871795,
+          "p_to": 0.6284412955,
+          "delta": 0.14895411600000003
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.6284412955,
+          "p_to": 0.7348068716,
+          "delta": 0.10636557609999997
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.7348068716,
+          "p_to": 0.8092196447,
+          "delta": 0.07441277309999994
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     }
+    }
+   },
+   "r11_alt975": {
+    "path": "experiments\\circular_v2\\r11_results\\decks\\yaosheng_r11_candidate_alt975.ydk",
+    "main_size": 40,
+    "extra_size": 15,
+    "legal_40_main": true,
+    "legal_extra_le15": true,
+    "goals": {
+     "any": {
+      "route_conds": 150,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.325,
+        "numerator": 13,
+        "denominator": 40,
+        "hands_multisets": 17,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5615384615,
+        "numerator": 438,
+        "denominator": 780,
+        "hands_multisets": 149,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7248987854,
+        "numerator": 7162,
+        "denominator": 9880,
+        "hands_multisets": 898,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8328810592,
+        "numerator": 76117,
+        "denominator": 91390,
+        "hands_multisets": 4178,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.9015209542,
+        "numerator": 593208,
+        "denominator": 658008,
+        "hands_multisets": 15958,
+        "witness_hand": {
+         "97268402": 3,
+         "9742784": 1,
+         "97556336": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9058,
+        "1": 0.0376,
+        "2": 0.0256,
+        "3": 0.014,
+        "4": 0.0086,
+        "5": 0.0028,
+        "6": 0.0026,
+        "7": 0.001,
+        "8": 0.0012,
+        "10": 0.0006,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0942,
+         "P_T_le_H": 0.9434,
+         "P_T_le_H_wilson_ci": [
+          0.936648,
+          0.949471
+         ],
+         "P_T_gt_H": 0.0566
+        },
+        {
+         "H": 2,
+         "R_H": 0.1508,
+         "P_T_le_H": 0.969,
+         "P_T_le_H_wilson_ci": [
+          0.963824,
+          0.973456
+         ],
+         "P_T_gt_H": 0.031
+        },
+        {
+         "H": 3,
+         "R_H": 0.1818,
+         "P_T_le_H": 0.983,
+         "P_T_le_H_wilson_ci": [
+          0.979028,
+          0.98623
+         ],
+         "P_T_gt_H": 0.017
+        },
+        {
+         "H": 5,
+         "R_H": 0.2072,
+         "P_T_le_H": 0.9944,
+         "P_T_le_H_wilson_ci": [
+          0.991918,
+          0.996123
+         ],
+         "P_T_gt_H": 0.0056
+        },
+        {
+         "H": 10,
+         "R_H": 0.2194,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0978
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.9015209542,
+       "invertible": true,
+       "equivalent_h": 4.30411757,
+       "equivalents_h": [
+        4.30411757
+       ],
+       "roots": [
+        4.30411757
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8863880074,
+        "p_upper": 0.9361481927,
+        "linear_root": 4.30411757,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497601853
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6487179487,
+          "delta": 0.24871794869999997
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6487179487,
+          "p_to": 0.7986842105,
+          "delta": 0.14996626180000006
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7986842105,
+          "p_to": 0.8863880074,
+          "delta": 0.08770379689999996
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8863880074,
+          "p_to": 0.9361481927,
+          "delta": 0.04976018530000004
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "full": {
+      "route_conds": 23,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 17,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5269230769,
+        "numerator": 411,
+        "denominator": 780,
+        "hands_multisets": 149,
+        "witness_hand": {
+         "64491754": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.6890688259,
+        "numerator": 6808,
+        "denominator": 9880,
+        "hands_multisets": 898,
+        "witness_hand": {
+         "64491754": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.7987088303,
+        "numerator": 72994,
+        "denominator": 91390,
+        "hands_multisets": 4178,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8683648223,
+        "numerator": 571391,
+        "denominator": 658008,
+        "hands_multisets": 15958,
+        "witness_hand": {
+         "64491754": 1,
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8722,
+        "1": 0.0424,
+        "2": 0.0296,
+        "3": 0.016,
+        "4": 0.012,
+        "5": 0.0048,
+        "6": 0.003,
+        "7": 0.0016,
+        "8": 0.0014,
+        "9": 0.0002,
+        "10": 0.0006,
+        "11": 0.0002,
+        "12": 0.0004,
+        "13": 0.0006
+       },
+       "never_within_all_draws": 0.015,
+       "P_T_infinity_wilson_ci": [
+        0.011984,
+        0.018761
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1278,
+         "P_T_le_H": 0.9146,
+         "P_T_le_H_wilson_ci": [
+          0.906531,
+          0.922032
+         ],
+         "P_T_gt_H": 0.0854
+        },
+        {
+         "H": 2,
+         "R_H": 0.2132,
+         "P_T_le_H": 0.9442,
+         "P_T_le_H_wilson_ci": [
+          0.93749,
+          0.950228
+         ],
+         "P_T_gt_H": 0.0558
+        },
+        {
+         "H": 3,
+         "R_H": 0.269,
+         "P_T_le_H": 0.9602,
+         "P_T_le_H_wilson_ci": [
+          0.954419,
+          0.965275
+         ],
+         "P_T_gt_H": 0.0398
+        },
+        {
+         "H": 5,
+         "R_H": 0.3366,
+         "P_T_le_H": 0.977,
+         "P_T_le_H_wilson_ci": [
+          0.972464,
+          0.980803
+         ],
+         "P_T_gt_H": 0.023
+        },
+        {
+         "H": 10,
+         "R_H": 0.4318,
+         "P_T_le_H": 0.9838,
+         "P_T_le_H_wilson_ci": [
+          0.979911,
+          0.986946
+         ],
+         "P_T_gt_H": 0.0162
+        }
+       ],
+       "elapsed_sec": 0.0902
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8683648223,
+       "p_range": [
+        0.275,
+        0.6615755432
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4538461538,
+          "delta": 0.17884615379999996
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4538461538,
+          "p_to": 0.5648785425,
+          "delta": 0.11103238870000004
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.5648785425,
+          "p_to": 0.6290622606,
+          "delta": 0.06418371810000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.6290622606,
+          "p_to": 0.6615755432,
+          "delta": 0.03251328259999997
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     },
+     "hana": {
+      "route_conds": 62,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.325,
+        "numerator": 13,
+        "denominator": 40,
+        "hands_multisets": 17,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5615384615,
+        "numerator": 438,
+        "denominator": 780,
+        "hands_multisets": 149,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7248987854,
+        "numerator": 7162,
+        "denominator": 9880,
+        "hands_multisets": 898,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8328701171,
+        "numerator": 76116,
+        "denominator": 91390,
+        "hands_multisets": 4178,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.901475362,
+        "numerator": 593178,
+        "denominator": 658008,
+        "hands_multisets": 15958,
+        "witness_hand": {
+         "97268402": 3,
+         "9742784": 1,
+         "97556336": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9058,
+        "1": 0.0376,
+        "2": 0.0256,
+        "3": 0.014,
+        "4": 0.0086,
+        "5": 0.0028,
+        "6": 0.0024,
+        "7": 0.001,
+        "8": 0.0012,
+        "10": 0.0008,
+        "11": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0942,
+         "P_T_le_H": 0.9434,
+         "P_T_le_H_wilson_ci": [
+          0.936648,
+          0.949471
+         ],
+         "P_T_gt_H": 0.0566
+        },
+        {
+         "H": 2,
+         "R_H": 0.1508,
+         "P_T_le_H": 0.969,
+         "P_T_le_H_wilson_ci": [
+          0.963824,
+          0.973456
+         ],
+         "P_T_gt_H": 0.031
+        },
+        {
+         "H": 3,
+         "R_H": 0.1818,
+         "P_T_le_H": 0.983,
+         "P_T_le_H_wilson_ci": [
+          0.979028,
+          0.98623
+         ],
+         "P_T_gt_H": 0.017
+        },
+        {
+         "H": 5,
+         "R_H": 0.2072,
+         "P_T_le_H": 0.9944,
+         "P_T_le_H_wilson_ci": [
+          0.991918,
+          0.996123
+         ],
+         "P_T_gt_H": 0.0056
+        },
+        {
+         "H": 10,
+         "R_H": 0.2202,
+         "P_T_le_H": 0.9998,
+         "P_T_le_H_wilson_ci": [
+          0.998868,
+          0.999965
+         ],
+         "P_T_gt_H": 0.0002
+        }
+       ],
+       "elapsed_sec": 0.0751
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.901475362,
+       "invertible": true,
+       "equivalent_h": 4.6424705,
+       "equivalents_h": [
+        4.6424705
+       ],
+       "roots": [
+        4.6424705
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8695480906,
+        "p_upper": 0.9192426232,
+        "linear_root": 4.6424705,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0496945326
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.641025641,
+          "delta": 0.241025641
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.641025641,
+          "p_to": 0.7847165992,
+          "delta": 0.1436909582
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7847165992,
+          "p_to": 0.8695480906,
+          "delta": 0.08483149140000001
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8695480906,
+          "p_to": 0.9192426232,
+          "delta": 0.04969453260000001
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "crystal": {
+      "route_conds": 64,
+      "K": 1,
+      "K_witness": {
+       "97556336": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.325,
+        "numerator": 13,
+        "denominator": 40,
+        "hands_multisets": 17,
+        "witness_hand": {
+         "97556336": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5615384615,
+        "numerator": 438,
+        "denominator": 780,
+        "hands_multisets": 149,
+        "witness_hand": {
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.7245951417,
+        "numerator": 7159,
+        "denominator": 9880,
+        "hands_multisets": 898,
+        "witness_hand": {
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8321807638,
+        "numerator": 76053,
+        "denominator": 91390,
+        "hands_multisets": 4178,
+        "witness_hand": {
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.900522486,
+        "numerator": 592551,
+        "denominator": 658008,
+        "hands_multisets": 15958,
+        "witness_hand": {
+         "97268402": 3,
+         "9742784": 1,
+         "97556336": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": true,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.9046,
+        "1": 0.0374,
+        "2": 0.026,
+        "3": 0.0142,
+        "4": 0.0088,
+        "5": 0.0032,
+        "6": 0.0024,
+        "7": 0.0008,
+        "8": 0.0014,
+        "10": 0.0006,
+        "11": 0.0004,
+        "13": 0.0002
+       },
+       "never_within_all_draws": 0.0,
+       "P_T_infinity_wilson_ci": [
+        0.0,
+        0.000768
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.0954,
+         "P_T_le_H": 0.942,
+         "P_T_le_H_wilson_ci": [
+          0.935175,
+          0.948146
+         ],
+         "P_T_gt_H": 0.058
+        },
+        {
+         "H": 2,
+         "R_H": 0.1534,
+         "P_T_le_H": 0.968,
+         "P_T_le_H_wilson_ci": [
+          0.962751,
+          0.972531
+         ],
+         "P_T_gt_H": 0.032
+        },
+        {
+         "H": 3,
+         "R_H": 0.1854,
+         "P_T_le_H": 0.9822,
+         "P_T_le_H_wilson_ci": [
+          0.978147,
+          0.985512
+         ],
+         "P_T_gt_H": 0.0178
+        },
+        {
+         "H": 5,
+         "R_H": 0.2122,
+         "P_T_le_H": 0.9942,
+         "P_T_le_H_wilson_ci": [
+          0.991683,
+          0.995959
+         ],
+         "P_T_gt_H": 0.0058
+        },
+        {
+         "H": 10,
+         "R_H": 0.2264,
+         "P_T_le_H": 0.9994,
+         "P_T_le_H_wilson_ci": [
+          0.998237,
+          0.999796
+         ],
+         "P_T_gt_H": 0.0006
+        }
+       ],
+       "elapsed_sec": 0.0744
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "bracket_root",
+       "p_target": 0.900522486,
+       "invertible": true,
+       "equivalent_h": 4.85553213,
+       "equivalents_h": [
+        4.85553213
+       ],
+       "roots": [
+        4.85553213
+       ],
+       "bracket": {
+        "h_lower": 4.0,
+        "h_upper": 5.0,
+        "p_lower": 0.8579713317,
+        "p_upper": 0.907707809,
+        "linear_root": 4.85553213,
+        "bracket_width": 1.0,
+        "local_slope_dp_per_h": 0.0497364773
+       },
+       "bounds": [
+        4.0,
+        5.0
+       ],
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.4,
+          "p_to": 0.6358974359,
+          "delta": 0.2358974359
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.6358974359,
+          "p_to": 0.7752024291,
+          "delta": 0.1393049932
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.7752024291,
+          "p_to": 0.8579713317,
+          "delta": 0.08276890259999992
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.8579713317,
+          "p_to": 0.907707809,
+          "delta": 0.04973647730000008
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+       "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+      }
+     },
+     "pair": {
+      "route_conds": 47,
+      "K": 1,
+      "K_witness": {
+       "64491754": 1
+      },
+      "F_curve_h1_to_5": [
+       {
+        "h": 1,
+        "probability": 0.3,
+        "numerator": 12,
+        "denominator": 40,
+        "hands_multisets": 17,
+        "witness_hand": {
+         "64491754": 1
+        }
+       },
+       {
+        "h": 2,
+        "probability": 0.5307692308,
+        "numerator": 414,
+        "denominator": 780,
+        "hands_multisets": 149,
+        "witness_hand": {
+         "85976588": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 3,
+        "probability": 0.696659919,
+        "numerator": 6883,
+        "denominator": 9880,
+        "hands_multisets": 898,
+        "witness_hand": {
+         "85976588": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 4,
+        "probability": 0.8097494255,
+        "numerator": 74003,
+        "denominator": 91390,
+        "hands_multisets": 4178,
+        "witness_hand": {
+         "85976588": 1,
+         "97268402": 1,
+         "9742784": 1,
+         "97556336": 1
+        }
+       },
+       {
+        "h": 5,
+        "probability": 0.8834239097,
+        "numerator": 581300,
+        "denominator": 658008,
+        "hands_multisets": 15958,
+        "witness_hand": {
+         "85976588": 1,
+         "97268402": 2,
+         "9742784": 1,
+         "97556336": 1
+        }
+       }
+      ],
+      "static_possible_full_hand": false,
+      "waiting_mc": {
+       "samples": 5000,
+       "seed": 7,
+       "opening": 5,
+       "Hmax": 35,
+       "first_hit_extra_draws": {
+        "0": 0.8866,
+        "1": 0.042,
+        "2": 0.0308,
+        "3": 0.0166,
+        "4": 0.011,
+        "5": 0.0048,
+        "6": 0.0032,
+        "7": 0.0014,
+        "8": 0.0014,
+        "9": 0.0004,
+        "10": 0.0002,
+        "11": 0.0004,
+        "12": 0.0002,
+        "13": 0.0008
+       },
+       "never_within_all_draws": 0.0002,
+       "P_T_infinity_wilson_ci": [
+        3.5e-05,
+        0.001132
+       ],
+       "H_sensitivity": [
+        {
+         "H": 1,
+         "R_H": 0.1134,
+         "P_T_le_H": 0.9286,
+         "P_T_le_H_wilson_ci": [
+          0.921129,
+          0.935413
+         ],
+         "P_T_gt_H": 0.0714
+        },
+        {
+         "H": 2,
+         "R_H": 0.1848,
+         "P_T_le_H": 0.9594,
+         "P_T_le_H_wilson_ci": [
+          0.953567,
+          0.964527
+         ],
+         "P_T_gt_H": 0.0406
+        },
+        {
+         "H": 3,
+         "R_H": 0.2254,
+         "P_T_le_H": 0.976,
+         "P_T_le_H_wilson_ci": [
+          0.971378,
+          0.979891
+         ],
+         "P_T_gt_H": 0.024
+        },
+        {
+         "H": 5,
+         "R_H": 0.2624,
+         "P_T_le_H": 0.9918,
+         "P_T_le_H_wilson_ci": [
+          0.988895,
+          0.99395
+         ],
+         "P_T_gt_H": 0.0082
+        },
+        {
+         "H": 10,
+         "R_H": 0.2832,
+         "P_T_le_H": 0.9984,
+         "P_T_le_H_wilson_ci": [
+          0.996846,
+          0.999189
+         ],
+         "P_T_gt_H": 0.0016
+        }
+       ],
+       "elapsed_sec": 0.0748
+      },
+      "equivalent_hand_vs_original_curve": {
+       "status": "out_of_range",
+       "p_target": 0.8834239097,
+       "p_range": [
+        0.275,
+        0.8092196447
+       ],
+       "invertible": false,
+       "roots": [],
+       "equivalents_h": [],
+       "bracket": null,
+       "monotonicity": {
+        "direction": "nondecreasing",
+        "increases": 4,
+        "decreases": 0,
+        "flat_steps": 0,
+        "decrease_steps": [],
+        "increase_steps": [
+         {
+          "from_h": 1.0,
+          "to_h": 2.0,
+          "p_from": 0.275,
+          "p_to": 0.4794871795,
+          "delta": 0.2044871795
+         },
+         {
+          "from_h": 2.0,
+          "to_h": 3.0,
+          "p_from": 0.4794871795,
+          "p_to": 0.6284412955,
+          "delta": 0.14895411600000003
+         },
+         {
+          "from_h": 3.0,
+          "to_h": 4.0,
+          "p_from": 0.6284412955,
+          "p_to": 0.7348068716,
+          "delta": 0.10636557609999997
+         },
+         {
+          "from_h": 4.0,
+          "to_h": 5.0,
+          "p_from": 0.7348068716,
+          "p_to": 0.8092196447,
+          "delta": 0.07441277309999994
+         }
+        ],
+        "n_points": 5
+       },
+       "deck_size": 40,
+       "reason": "target probability outside the achieved F(h) range"
+      }
+     }
+    }
+   }
+  },
+  "goals": [
+   "any",
+   "full",
+   "hana",
+   "crystal",
+   "pair"
+  ]
+ },
+ "witch": {
+  "core_cards": [
+   36458063,
+   78700060,
+   7672244
+  ],
+  "activators": [
+   423585,
+   3019642,
+   3376703
+  ],
+  "deck_build_note": "4-6 special slots placed into a 40-card legal build derived from r10 original deck; filler composition does not enter route hand_min constraints.",
+  "variants": {
+   "original_423585": {
+    "deck_main": {
+     "423585": 1,
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 2,
+     "36458063": 1,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "math": {
+     "opening": 5,
+     "first_hit_extra_draws": {
+      "0": 5.47106e-05,
+      "1": 0.0001094212,
+      "2": 0.0002188423,
+      "3": 0.0003829741,
+      "4": 0.0006127585,
+      "5": 0.0009191378,
+      "6": 0.0013130539,
+      "7": 0.0018054492,
+      "8": 0.0024072656,
+      "9": 0.0031294452,
+      "10": 0.0039829303,
+      "11": 0.0049786629,
+      "12": 0.0061275851,
+      "13": 0.007440639,
+      "14": 0.0089287668,
+      "15": 0.0106029106,
+      "16": 0.0124740125,
+      "17": 0.0145530146,
+      "18": 0.016850859,
+      "19": 0.0193784878,
+      "20": 0.0221468432,
+      "21": 0.0251668673,
+      "22": 0.0284495021,
+      "23": 0.0320056899,
+      "24": 0.0358463727,
+      "25": 0.0399824926,
+      "26": 0.0444249918,
+      "27": 0.0491848123,
+      "28": 0.0542728964,
+      "29": 0.059700186,
+      "30": 0.0654776234,
+      "31": 0.0716161506,
+      "32": 0.0781267097,
+      "33": 0.0850202429,
+      "34": 0.0923076923,
+      "35": 0.1
+     },
+     "H_sensitivity": [
+      {
+       "H": 1,
+       "R_H": 0.9999452894,
+       "P_T_le_H": 0.0001641317,
+       "P_T_gt_H": 0.9998358683
+      },
+      {
+       "H": 2,
+       "R_H": 1.9997811577,
+       "P_T_le_H": 0.0003829741,
+       "P_T_gt_H": 0.9996170259
+      },
+      {
+       "H": 3,
+       "R_H": 2.9993981836,
+       "P_T_le_H": 0.0007659481,
+       "P_T_gt_H": 0.9992340519
+      },
+      {
+       "H": 5,
+       "R_H": 4.9972535288,
+       "P_T_le_H": 0.0022978444,
+       "P_T_gt_H": 0.9977021556
+      },
+      {
+       "H": 10,
+       "R_H": 9.9671517672,
+       "P_T_le_H": 0.0149359886,
+       "P_T_gt_H": 0.9850640114
+      }
+     ],
+     "P_T_infinity": 0.0,
+     "P_T_infinity_note": "0 if full deck contains every required card",
+     "K": 4,
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 1.09421e-05
+      },
+      {
+       "h": 5,
+       "probability": 5.47106e-05
+      },
+      {
+       "h": 6,
+       "probability": 0.0001641317
+      }
+     ],
+     "status": "exact_closed_form"
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "bracket_root",
+     "p_target": 5.47106e-05,
+     "invertible": true,
+     "equivalent_h": 4.17266238,
+     "equivalents_h": [
+      4.17266238
+     ],
+     "roots": [
+      4.17266238
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 3.28263e-05,
+      "p_upper": 0.0001595725,
+      "linear_root": 4.17266238,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.0001267462
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    }
+   },
+   "sub_3019642": {
+    "deck_main": {
+     "3019642": 1,
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 2,
+     "36458063": 1,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "math": {
+     "opening": 5,
+     "first_hit_extra_draws": {
+      "0": 5.47106e-05,
+      "1": 0.0001094212,
+      "2": 0.0002188423,
+      "3": 0.0003829741,
+      "4": 0.0006127585,
+      "5": 0.0009191378,
+      "6": 0.0013130539,
+      "7": 0.0018054492,
+      "8": 0.0024072656,
+      "9": 0.0031294452,
+      "10": 0.0039829303,
+      "11": 0.0049786629,
+      "12": 0.0061275851,
+      "13": 0.007440639,
+      "14": 0.0089287668,
+      "15": 0.0106029106,
+      "16": 0.0124740125,
+      "17": 0.0145530146,
+      "18": 0.016850859,
+      "19": 0.0193784878,
+      "20": 0.0221468432,
+      "21": 0.0251668673,
+      "22": 0.0284495021,
+      "23": 0.0320056899,
+      "24": 0.0358463727,
+      "25": 0.0399824926,
+      "26": 0.0444249918,
+      "27": 0.0491848123,
+      "28": 0.0542728964,
+      "29": 0.059700186,
+      "30": 0.0654776234,
+      "31": 0.0716161506,
+      "32": 0.0781267097,
+      "33": 0.0850202429,
+      "34": 0.0923076923,
+      "35": 0.1
+     },
+     "H_sensitivity": [
+      {
+       "H": 1,
+       "R_H": 0.9999452894,
+       "P_T_le_H": 0.0001641317,
+       "P_T_gt_H": 0.9998358683
+      },
+      {
+       "H": 2,
+       "R_H": 1.9997811577,
+       "P_T_le_H": 0.0003829741,
+       "P_T_gt_H": 0.9996170259
+      },
+      {
+       "H": 3,
+       "R_H": 2.9993981836,
+       "P_T_le_H": 0.0007659481,
+       "P_T_gt_H": 0.9992340519
+      },
+      {
+       "H": 5,
+       "R_H": 4.9972535288,
+       "P_T_le_H": 0.0022978444,
+       "P_T_gt_H": 0.9977021556
+      },
+      {
+       "H": 10,
+       "R_H": 9.9671517672,
+       "P_T_le_H": 0.0149359886,
+       "P_T_gt_H": 0.9850640114
+      }
+     ],
+     "P_T_infinity": 0.0,
+     "P_T_infinity_note": "0 if full deck contains every required card",
+     "K": 4,
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 1.09421e-05
+      },
+      {
+       "h": 5,
+       "probability": 5.47106e-05
+      },
+      {
+       "h": 6,
+       "probability": 0.0001641317
+      }
+     ],
+     "status": "exact_closed_form"
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "bracket_root",
+     "p_target": 5.47106e-05,
+     "invertible": true,
+     "equivalent_h": 4.17266238,
+     "equivalents_h": [
+      4.17266238
+     ],
+     "roots": [
+      4.17266238
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 3.28263e-05,
+      "p_upper": 0.0001595725,
+      "linear_root": 4.17266238,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.0001267462
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    }
+   },
+   "sub_3376703": {
+    "deck_main": {
+     "3376703": 1,
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 2,
+     "36458063": 1,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "math": {
+     "opening": 5,
+     "first_hit_extra_draws": {
+      "0": 5.47106e-05,
+      "1": 0.0001094212,
+      "2": 0.0002188423,
+      "3": 0.0003829741,
+      "4": 0.0006127585,
+      "5": 0.0009191378,
+      "6": 0.0013130539,
+      "7": 0.0018054492,
+      "8": 0.0024072656,
+      "9": 0.0031294452,
+      "10": 0.0039829303,
+      "11": 0.0049786629,
+      "12": 0.0061275851,
+      "13": 0.007440639,
+      "14": 0.0089287668,
+      "15": 0.0106029106,
+      "16": 0.0124740125,
+      "17": 0.0145530146,
+      "18": 0.016850859,
+      "19": 0.0193784878,
+      "20": 0.0221468432,
+      "21": 0.0251668673,
+      "22": 0.0284495021,
+      "23": 0.0320056899,
+      "24": 0.0358463727,
+      "25": 0.0399824926,
+      "26": 0.0444249918,
+      "27": 0.0491848123,
+      "28": 0.0542728964,
+      "29": 0.059700186,
+      "30": 0.0654776234,
+      "31": 0.0716161506,
+      "32": 0.0781267097,
+      "33": 0.0850202429,
+      "34": 0.0923076923,
+      "35": 0.1
+     },
+     "H_sensitivity": [
+      {
+       "H": 1,
+       "R_H": 0.9999452894,
+       "P_T_le_H": 0.0001641317,
+       "P_T_gt_H": 0.9998358683
+      },
+      {
+       "H": 2,
+       "R_H": 1.9997811577,
+       "P_T_le_H": 0.0003829741,
+       "P_T_gt_H": 0.9996170259
+      },
+      {
+       "H": 3,
+       "R_H": 2.9993981836,
+       "P_T_le_H": 0.0007659481,
+       "P_T_gt_H": 0.9992340519
+      },
+      {
+       "H": 5,
+       "R_H": 4.9972535288,
+       "P_T_le_H": 0.0022978444,
+       "P_T_gt_H": 0.9977021556
+      },
+      {
+       "H": 10,
+       "R_H": 9.9671517672,
+       "P_T_le_H": 0.0149359886,
+       "P_T_gt_H": 0.9850640114
+      }
+     ],
+     "P_T_infinity": 0.0,
+     "P_T_infinity_note": "0 if full deck contains every required card",
+     "K": 4,
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 1.09421e-05
+      },
+      {
+       "h": 5,
+       "probability": 5.47106e-05
+      },
+      {
+       "h": 6,
+       "probability": 0.0001641317
+      }
+     ],
+     "status": "exact_closed_form"
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "bracket_root",
+     "p_target": 5.47106e-05,
+     "invertible": true,
+     "equivalent_h": 4.17266238,
+     "equivalents_h": [
+      4.17266238
+     ],
+     "roots": [
+      4.17266238
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 3.28263e-05,
+      "p_upper": 0.0001595725,
+      "linear_root": 4.17266238,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.0001267462
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    }
+   },
+   "three_activators": {
+    "deck_main": {
+     "423585": 1,
+     "3019642": 1,
+     "3376703": 1,
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 2,
+     "36458063": 1,
+     "42141493": 2,
+     "56651978": 2,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     1,
+     1,
+     1,
+     3
+    ],
+    "math": {
+     "opening": 5,
+     "first_hit_extra_draws": {
+      "0": 0.0001595725,
+      "1": 0.0003057279,
+      "2": 0.0005897019,
+      "3": 0.0009948207,
+      "4": 0.00153372,
+      "5": 0.0022157785,
+      "6": 0.0030473794,
+      "7": 0.0040321698,
+      "8": 0.0051713223,
+      "9": 0.0064637946,
+      "10": 0.0079065908,
+      "11": 0.0094950213,
+      "12": 0.0112229639,
+      "13": 0.0130831236,
+      "14": 0.015067294,
+      "15": 0.0171666172,
+      "16": 0.0193718444,
+      "17": 0.0216735967,
+      "18": 0.0240626254,
+      "19": 0.0265300726,
+      "20": 0.0290677317,
+      "21": 0.031668308,
+      "22": 0.0343256791,
+      "23": 0.0370351555,
+      "24": 0.0397937411,
+      "25": 0.0426003939,
+      "26": 0.0454562862,
+      "27": 0.0483650655,
+      "28": 0.0513331145,
+      "29": 0.0543698123,
+      "30": 0.0574877943,
+      "31": 0.0607032133,
+      "32": 0.0640359996,
+      "33": 0.0675101215,
+      "34": 0.0711538462,
+      "35": 0.075
+     },
+     "H_sensitivity": [
+      {
+       "H": 1,
+       "R_H": 0.9998404275,
+       "P_T_le_H": 0.0004653005,
+       "P_T_gt_H": 0.9995346995
+      },
+      {
+       "H": 2,
+       "R_H": 1.999375127,
+       "P_T_le_H": 0.0010550024,
+       "P_T_gt_H": 0.9989449976
+      },
+      {
+       "H": 3,
+       "R_H": 2.9983201246,
+       "P_T_le_H": 0.0020498231,
+       "P_T_gt_H": 0.9979501769
+      },
+      {
+       "H": 5,
+       "R_H": 4.9926867585,
+       "P_T_le_H": 0.0057993216,
+       "P_T_gt_H": 0.9942006784
+      },
+      {
+       "H": 10,
+       "R_H": 9.9225976844,
+       "P_T_le_H": 0.0324205785,
+       "P_T_gt_H": 0.9675794215
+      }
+     ],
+     "P_T_infinity": 0.0,
+     "P_T_infinity_note": "0 if full deck contains every required card",
+     "K": 4,
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 3.28263e-05
+      },
+      {
+       "h": 5,
+       "probability": 0.0001595725
+      },
+      {
+       "h": 6,
+       "probability": 0.0004653005
+      }
+     ],
+     "status": "exact_closed_form"
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "bracket_root",
+     "p_target": 0.0001595725,
+     "invertible": true,
+     "equivalent_h": 5.0,
+     "equivalents_h": [
+      5.0
+     ],
+     "roots": [
+      5.0
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 3.28263e-05,
+      "p_upper": 0.0001595725,
+      "linear_root": 5.0,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.0001267462
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    }
+   },
+   "two_witch_copies": {
+    "deck_main": {
+     "423585": 1,
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 2,
+     "36458063": 2,
+     "42141493": 2,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     2,
+     1,
+     1,
+     1
+    ],
+    "math": {
+     "opening": 5,
+     "first_hit_extra_draws": {
+      "0": 0.0001079014,
+      "1": 0.0002112436,
+      "2": 0.0004148886,
+      "3": 0.0007127573,
+      "4": 0.0011191353,
+      "5": 0.0016467885,
+      "6": 0.0023069628,
+      "7": 0.0031093847,
+      "8": 0.0040622606,
+      "9": 0.0051722775,
+      "10": 0.0064446025,
+      "11": 0.0078828829,
+      "12": 0.0094892463,
+      "13": 0.0112643007,
+      "14": 0.0132071343,
+      "15": 0.0153153153,
+      "16": 0.0175848926,
+      "17": 0.020010395,
+      "18": 0.0225848318,
+      "19": 0.0252996924,
+      "20": 0.0281449466,
+      "21": 0.0311090443,
+      "22": 0.0341789158,
+      "23": 0.0373399716,
+      "24": 0.0405761024,
+      "25": 0.0438696794,
+      "26": 0.0472015538,
+      "27": 0.0505510571,
+      "28": 0.0538960013,
+      "29": 0.0572126783,
+      "30": 0.0604758605,
+      "31": 0.0636588005,
+      "32": 0.0667332312,
+      "33": 0.0696693657,
+      "34": 0.0724358974,
+      "35": 0.075
+     },
+     "H_sensitivity": [
+      {
+       "H": 1,
+       "R_H": 0.9998920986,
+       "P_T_le_H": 0.0003191451,
+       "P_T_gt_H": 0.9996808549
+      },
+      {
+       "H": 2,
+       "R_H": 1.9995729535,
+       "P_T_le_H": 0.0007340336,
+       "P_T_gt_H": 0.9992659664
+      },
+      {
+       "H": 3,
+       "R_H": 2.9988389199,
+       "P_T_le_H": 0.0014467909,
+       "P_T_gt_H": 0.9985532091
+      },
+      {
+       "H": 5,
+       "R_H": 4.9948262027,
+       "P_T_le_H": 0.0042127147,
+       "P_T_gt_H": 0.9957872853
+      },
+      {
+       "H": 10,
+       "R_H": 9.9419098248,
+       "P_T_le_H": 0.0253082029,
+       "P_T_gt_H": 0.9746917971
+      }
+     ],
+     "P_T_infinity": 0.0,
+     "P_T_infinity_note": "0 if full deck contains every required card",
+     "K": 4,
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 2.18842e-05
+      },
+      {
+       "h": 5,
+       "probability": 0.0001079014
+      },
+      {
+       "h": 6,
+       "probability": 0.0003191451
+      }
+     ],
+     "status": "exact_closed_form"
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "bracket_root",
+     "p_target": 0.0001079014,
+     "invertible": true,
+     "equivalent_h": 4.59232624,
+     "equivalents_h": [
+      4.59232624
+     ],
+     "roots": [
+      4.59232624
+     ],
+     "bracket": {
+      "h_lower": 4.0,
+      "h_upper": 5.0,
+      "p_lower": 3.28263e-05,
+      "p_upper": 0.0001595725,
+      "linear_root": 4.59232624,
+      "bracket_width": 1.0,
+      "local_slope_dp_per_h": 0.0001267462
+     },
+     "bounds": [
+      4.0,
+      5.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "interpolation": "linear within adjacent integer points; true root under continuity is bounded by bracket",
+     "unit_note": "equivalent hand count is in units of this deck and goal; compare only within the same curve family"
+    }
+   },
+   "no_activator": {
+    "deck_main": {
+     "7672244": 1,
+     "9742784": 1,
+     "10266279": 1,
+     "12375297": 1,
+     "13597785": 2,
+     "14558127": 2,
+     "23434538": 1,
+     "24092792": 1,
+     "25661743": 3,
+     "36458063": 1,
+     "42141493": 3,
+     "56651978": 3,
+     "59438930": 1,
+     "59581480": 3,
+     "64491754": 2,
+     "70088809": 3,
+     "70488851": 2,
+     "78700060": 1,
+     "85976588": 1,
+     "94145021": 2,
+     "97268402": 3,
+     "97556336": 2
+    },
+    "main_size": 40,
+    "max_copies": 3,
+    "legal_40_main": true,
+    "groups": [
+     1,
+     1,
+     1,
+     0
+    ],
+    "math": {
+     "status": "proven_unreachable_route_requirement",
+     "F_curve": [
+      {
+       "h": 0,
+       "probability": 0.0
+      },
+      {
+       "h": 1,
+       "probability": 0.0
+      },
+      {
+       "h": 2,
+       "probability": 0.0
+      },
+      {
+       "h": 3,
+       "probability": 0.0
+      },
+      {
+       "h": 4,
+       "probability": 0.0
+      },
+      {
+       "h": 5,
+       "probability": 0.0
+      },
+      {
+       "h": 6,
+       "probability": 0.0
+      }
+     ],
+     "K": null,
+     "P_T_infinity": 1.0,
+     "H_sensitivity": [],
+     "first_hit_extra_draws": {}
+    },
+    "equivalent_hand_on_highest_coverage_ref": {
+     "status": "multiple_roots",
+     "p_target": 0.0,
+     "invertible": false,
+     "ambiguous": true,
+     "roots": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "equivalents_h": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "brackets": [
+      {
+       "h_lower": 3.0,
+       "h_upper": 4.0,
+       "p_lower": 0.0,
+       "p_upper": 3.28263e-05,
+       "linear_root": 3.0,
+       "bracket_width": 1.0,
+       "local_slope_dp_per_h": 3.28263e-05
+      }
+     ],
+     "plateau": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+     ],
+     "monotonicity": {
+      "direction": "nondecreasing",
+      "increases": 3,
+      "decreases": 0,
+      "flat_steps": 3,
+      "decrease_steps": [],
+      "increase_steps": [
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.0,
+        "p_to": 3.28263e-05,
+        "delta": 3.28263e-05
+       },
+       {
+        "from_h": 4.0,
+        "to_h": 5.0,
+        "p_from": 3.28263e-05,
+        "p_to": 0.0001595725,
+        "delta": 0.0001267462
+       },
+       {
+        "from_h": 5.0,
+        "to_h": 6.0,
+        "p_from": 0.0001595725,
+        "p_to": 0.0004653005,
+        "delta": 0.000305728
+       }
+      ],
+      "n_points": 7
+     },
+     "deck_size": 40,
+     "reason": "non-monotone or flat curve: several hand sizes match target; refusing to pick one"
+    }
+   }
+  },
+  "live_engine_verification": {
+   "core": {
+    "target_card": 36458063,
+    "target_effect": "e3",
+    "initial_hand_ids": [
+     36458063,
+     78700060,
+     7672244,
+     423585
+    ],
+    "schedule_ops": [
+     {
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "target": [
+       78700060
+      ],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "summon",
+      "card": 423585,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 423585,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "target": [],
+      "chain": true
+     }
+    ],
+    "verification": {
+     "verified_level": "L6_full_route_replay",
+     "level_ok": true,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "failure_reason": null,
+     "target_activated": true,
+     "target_negated": false,
+     "target_offered": true,
+     "offered_count": 1,
+     "prefix_ok": true,
+     "prefix_bad": null,
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     },
+     "init_counts": {
+      "0": {
+       "hand": 4,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 4,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 5,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 3,
+      "new_phase": 11,
+      "move": 14,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 4,
+      "chain_solved": 3,
+      "chain_end": 3,
+      "chain_negated": 1
+     },
+     "replay_diff": null
+    },
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、召唤僧(423585)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=召唤僧(423585)",
+    "status": "engine_verified",
+    "budget": {
+     "nodes": 576,
+     "candidates": 444,
+     "pruned": 0,
+     "propagations": 122,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 16,
+     "duplicates": 0,
+     "first_solution_sec": 2.415,
+     "exhausted": false,
+     "elapsed_sec": 2.54,
+     "wall_sec": 2.54,
+     "rss_mb": 271.1
+    }
+   },
+   "sub_3019642": {
+    "target_card": 36458063,
+    "target_effect": "e3",
+    "initial_hand_ids": [
+     36458063,
+     78700060,
+     7672244,
+     3019642
+    ],
+    "schedule_ops": [
+     {
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "target": [
+       78700060
+      ],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "summon",
+      "card": 3019642,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 3019642,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "target": [],
+      "chain": true
+     }
+    ],
+    "verification": {
+     "verified_level": "L6_full_route_replay",
+     "level_ok": true,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "failure_reason": null,
+     "target_activated": true,
+     "target_negated": false,
+     "target_offered": true,
+     "offered_count": 1,
+     "prefix_ok": true,
+     "prefix_bad": null,
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     },
+     "init_counts": {
+      "0": {
+       "hand": 4,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 4,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 5,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 3,
+      "new_phase": 11,
+      "move": 14,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 4,
+      "chain_solved": 3,
+      "chain_end": 3,
+      "chain_negated": 1
+     },
+     "replay_diff": null
+    },
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、电子暗黑龙骨(3019642)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 电子暗黑龙骨(3019642)\n    - 我方触发效果 电子暗黑龙骨(3019642)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 电子暗黑龙骨(3019642) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=电子暗黑龙骨(3019642)",
+    "substitute": 3019642,
+    "status": "engine_verified",
+    "returned_plans": 8,
+    "budget": {
+     "nodes": 570,
+     "candidates": 442,
+     "pruned": 0,
+     "propagations": 154,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 32,
+     "duplicates": 0,
+     "first_solution_sec": 0.666,
+     "exhausted": false,
+     "elapsed_sec": 0.688,
+     "wall_sec": 0.688,
+     "rss_mb": 275.2
+    }
+   },
+   "sub_3376703": {
+    "target_card": 36458063,
+    "target_effect": "e3",
+    "initial_hand_ids": [
+     36458063,
+     78700060,
+     7672244,
+     3376703
+    ],
+    "schedule_ops": [
+     {
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "target": [
+       78700060
+      ],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "summon",
+      "card": 3376703,
+      "target": [],
+      "chain": false
+     },
+     {
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 3376703,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "target": [],
+      "chain": true
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "target": [],
+      "chain": true
+     }
+    ],
+    "verification": {
+     "verified_level": "L6_full_route_replay",
+     "level_ok": true,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "failure_reason": null,
+     "target_activated": true,
+     "target_negated": false,
+     "target_offered": true,
+     "offered_count": 1,
+     "prefix_ok": true,
+     "prefix_bad": null,
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     },
+     "init_counts": {
+      "0": {
+       "hand": 4,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 4,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 5,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 3,
+      "new_phase": 11,
+      "move": 14,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 4,
+      "chain_solved": 3,
+      "chain_end": 3,
+      "chain_negated": 1
+     },
+     "replay_diff": null
+    },
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、秘仪之力5-法皇(3376703)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 秘仪之力5-法皇(3376703)\n    - 我方触发效果 秘仪之力5-法皇(3376703)（e2）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 秘仪之力5-法皇(3376703) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#4=秘仪之力5-法皇(3376703)",
+    "substitute": 3376703,
+    "status": "engine_verified",
+    "returned_plans": 8,
+    "budget": {
+     "nodes": 570,
+     "candidates": 442,
+     "pruned": 0,
+     "propagations": 154,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 32,
+     "duplicates": 0,
+     "first_solution_sec": 0.681,
+     "exhausted": false,
+     "elapsed_sec": 0.7,
+     "wall_sec": 0.7,
+     "rss_mb": 275.1
+    }
+   }
+  },
+  "status": {
+   "route_db": "R13 D route explicit 4-card hand requirement",
+   "engine": "live verify_plan replay=True, seed=7, L0-L6 recorded",
+   "opponent_condition": "route requires opponent hand/field >=1; engine uses standard opp_hand=5"
+  }
+ },
+ "saved_engine_evidence": {
+  "r11_deck_eval": {
+   "source": "experiments\\circular_v2\\r11_results\\deck_eval\\deck_eval.json",
+   "goal": "full",
+   "seeds": [
+    950000,
+    950001,
+    950002,
+    950003,
+    950004,
+    950005,
+    950006,
+    950007,
+    950008,
+    950009,
+    950010,
+    950011
+   ],
+   "config": {
+    "max_expansions": 1500,
+    "time_limit": 8.0,
+    "algorithm": "greedy/goal_count"
+   },
+   "variants": {
+    "original": {
+     "n": 12,
+     "verified": 5,
+     "rate": 0.416667,
+     "ci95": [
+      0.193257,
+      0.680493
+     ],
+     "outcomes": {
+      "engine_verified": 5,
+      "budget_exhausted": 6,
+      "abstract_only": 1
+     },
+     "mean_steps_verified": 14.6
+    },
+    "program_r9": {
+     "n": 12,
+     "verified": 10,
+     "rate": 0.833333,
+     "ci95": [
+      0.551964,
+      0.953036
+     ],
+     "outcomes": {
+      "engine_verified": 10,
+      "budget_exhausted": 2
+     },
+     "mean_steps_verified": 13.4
+    },
+    "expanded_full": {
+     "n": 12,
+     "verified": 11,
+     "rate": 0.916667,
+     "ci95": [
+      0.646114,
+      0.985135
+     ],
+     "outcomes": {
+      "engine_verified": 11,
+      "budget_exhausted": 1
+     },
+     "mean_steps_verified": 13.273
+    },
+    "corrected_consistency": {
+     "n": 12,
+     "verified": 11,
+     "rate": 0.916667,
+     "ci95": [
+      0.646114,
+      0.985135
+     ],
+     "outcomes": {
+      "engine_verified": 11,
+      "budget_exhausted": 1
+     },
+     "mean_steps_verified": 13.273
+    },
+    "expanded_full_2hong_plus_975": {
+     "n": 12,
+     "verified": 10,
+     "rate": 0.833333,
+     "ci95": [
+      0.551964,
+      0.953036
+     ],
+     "outcomes": {
+      "engine_verified": 10,
+      "abstract_model_not_found": 1,
+      "budget_exhausted": 1
+     },
+     "mean_steps_verified": 13.6
+    },
+    "program_r9_3rd_102": {
+     "n": 12,
+     "verified": 8,
+     "rate": 0.666667,
+     "ci95": [
+      0.390618,
+      0.861882
+     ],
+     "outcomes": {
+      "engine_verified": 8,
+      "budget_exhausted": 4
+     },
+     "mean_steps_verified": 13.75
+    }
+   }
+  },
+  "r9_generality": {
+   "source": "experiments\\circular_v2\\r9_results\\generality\\generality.json",
+   "deck": "原神.ydk",
+   "deck_size": 40,
+   "available_route_count": 13,
+   "unavailable_route_count": 1,
+   "known_r8_outcomes": {
+    "verified": 13,
+    "unsupported_fusion": 92422871,
+    "search_budget": 16926971
+   }
+  },
+  "r13_generality_rows": [
+   {
+    "card": 36458063,
+    "name": "魔女的一击",
+    "type_bits": 4,
+    "tag": "known_r12_target",
+    "profiles": [
+     {
+      "effect": "e1",
+      "kind": "activate",
+      "card_type": "trap",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 2,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 1,
+      "caps": [],
+      "events_out": [
+       "EVENT_DESTROYED",
+       "EVENT_DESTROY"
+      ]
+     },
+     {
+      "effect": "e2",
+      "kind": "activate",
+      "card_type": "trap",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 2,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 1,
+      "caps": [],
+      "events_out": [
+       "EVENT_DESTROYED",
+       "EVENT_DESTROY"
+      ]
+     },
+     {
+      "effect": "e3",
+      "kind": "activate",
+      "card_type": "trap",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 2,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 1,
+      "caps": [],
+      "events_out": [
+       "EVENT_DESTROYED",
+       "EVENT_DESTROY"
+      ]
+     },
+     {
+      "effect": "ge1",
+      "kind": "continuous",
+      "card_type": "trap",
+      "active": false,
+      "mandatory": true,
+      "events": 1,
+      "targets": 0,
+      "exists": 0,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 0,
+      "caps": [],
+      "events_out": [
+       "EVENT_CUSTOM:36458063"
+      ]
+     }
+    ],
+    "active_event_profiles": [
+     "e1",
+     "e2",
+     "e3"
+    ],
+    "stats": {
+     "nodes": 702,
+     "candidates": 587,
+     "pruned": 0,
+     "propagations": 98,
+     "cache_hits": 2,
+     "unsat_hits": 0,
+     "solutions": 4,
+     "duplicates": 0,
+     "first_solution_sec": 2.263,
+     "exhausted": true,
+     "elapsed_sec": 2.265,
+     "wall_sec": 2.265,
+     "rss_mb": 272.4
+    },
+    "plans_found": 3,
+    "plans": [
+     {
+      "effect": "e3",
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       263926
+      ],
+      "steps": [
+       [
+        "set_trap",
+        36458063,
+        null
+       ],
+       [
+        "summon",
+        78700060,
+        null
+       ],
+       [
+        "activate_card",
+        7672244,
+        "e1"
+       ],
+       [
+        "summon",
+        263926,
+        null
+       ],
+       [
+        "trigger_effect",
+        263926,
+        "e4"
+       ],
+       [
+        "chain_activate",
+        78700060,
+        "e2"
+       ],
+       [
+        "activate_card",
+        36458063,
+        "e3"
+       ]
+      ],
+      "verified_level": "L1_abstract_satisfiable",
+      "failure_reason": "precondition_step_not_executed",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      },
+      "resource_check": {
+       "not_activated": true
+      }
+     },
+     {
+      "effect": "e3",
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       423585
+      ],
+      "steps": [
+       [
+        "set_trap",
+        36458063,
+        null
+       ],
+       [
+        "summon",
+        78700060,
+        null
+       ],
+       [
+        "activate_card",
+        7672244,
+        "e1"
+       ],
+       [
+        "summon",
+        423585,
+        null
+       ],
+       [
+        "trigger_effect",
+        423585,
+        "e1"
+       ],
+       [
+        "chain_activate",
+        78700060,
+        "e2"
+       ],
+       [
+        "activate_card",
+        36458063,
+        "e3"
+       ]
+      ],
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      }
+     }
+    ],
+    "outcome": "plan_found_engine_L5_target_effect_resource_change",
+    "best_level": "L5_target_effect_resource_change",
+    "elapsed_sec": 2.679
+   },
+   {
+    "card": 36521307,
+    "name": "斩机 圆武",
+    "type_bits": 33,
+    "tag": "regression_zhanji_yuanwu",
+    "profiles": [
+     {
+      "effect": "e1",
+      "kind": "ignition",
+      "card_type": "monster",
+      "active": true,
+      "mandatory": false,
+      "events": 0,
+      "targets": 0,
+      "exists": 1,
+      "costs": 1,
+      "other_reqs": 2,
+      "ops": 1,
+      "caps": [],
+      "events_out": [
+       "EVENT_SPSUMMON",
+       "EVENT_SPSUMMON_SUCCESS"
+      ]
+     },
+     {
+      "effect": "e2",
+      "kind": "trigger_optional",
+      "card_type": "monster",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 2,
+      "caps": [],
+      "events_out": [
+       "EVENT_TO_HAND"
+      ]
+     },
+     {
+      "effect": "e3",
+      "kind": "trigger_optional",
+      "card_type": "monster",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 2,
+      "caps": [],
+      "events_out": [
+       "EVENT_TO_HAND"
+      ]
+     },
+     {
+      "effect": "e1@spop",
+      "kind": "continuous",
+      "card_type": "monster",
+      "active": false,
+      "mandatory": true,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 1,
+      "other_reqs": 0,
+      "ops": 0,
+      "caps": [],
+      "events_out": []
+     },
+     {
+      "effect": "e2@spop",
+      "kind": "field",
+      "card_type": "monster",
+      "active": false,
+      "mandatory": true,
+      "events": 0,
+      "targets": 0,
+      "exists": 1,
+      "costs": 1,
+      "other_reqs": 0,
+      "ops": 0,
+      "caps": [],
+      "events_out": []
+     }
+    ],
+    "active_event_profiles": [
+     "e2",
+     "e3"
+    ],
+    "stats": {
+     "nodes": 482,
+     "candidates": 3524,
+     "pruned": 0,
+     "propagations": 1201,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 14,
+     "duplicates": 1,
+     "first_solution_sec": 0.678,
+     "exhausted": false,
+     "elapsed_sec": 1.292,
+     "wall_sec": 1.292,
+     "rss_mb": 452.5
+    },
+    "plans_found": 3,
+    "plans": [
+     {
+      "effect": "e2",
+      "hand": [
+       36521307,
+       67584223
+      ],
+      "steps": [
+       [
+        "summon",
+        36521307,
+        null
+       ],
+       [
+        "activate_effect",
+        67584223,
+        "e2"
+       ],
+       [
+        "activate_card",
+        36521307,
+        "e2"
+       ],
+       [
+        "summon",
+        67584223,
+        null
+       ]
+      ],
+      "verified_level": "L1_abstract_satisfiable",
+      "failure_reason": "precondition_step_not_executed",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      },
+      "resource_check": {
+       "not_activated": true
+      }
+     },
+     {
+      "effect": "e3",
+      "hand": [
+       36521307,
+       23920796
+      ],
+      "steps": [
+       [
+        "summon",
+        36521307,
+        null
+       ],
+       [
+        "trigger_effect",
+        23920796,
+        "e1"
+       ],
+       [
+        "activate_card",
+        36521307,
+        "e3"
+       ],
+       [
+        "summon",
+        23920796,
+        null
+       ]
+      ],
+      "verified_level": "L1_abstract_satisfiable",
+      "failure_reason": "precondition_step_not_executed",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      },
+      "resource_check": {
+       "not_activated": true
+      }
+     }
+    ],
+    "outcome": "plan_found_engine_L1_abstract_satisfiable",
+    "best_level": "L1_abstract_satisfiable",
+    "elapsed_sec": 1.855
+   },
+   {
+    "card": 87804365,
+    "name": "斩机超阶乘",
+    "type_bits": 4,
+    "tag": "regression_chaojieceng",
+    "profiles": [
+     {
+      "effect": "e1",
+      "kind": "activate",
+      "card_type": "trap",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 2,
+      "caps": [
+       "grant_effect",
+       "grant_effect",
+       "grant_effect"
+      ],
+      "events_out": [
+       "EVENT_SPSUMMON",
+       "EVENT_SPSUMMON_SUCCESS",
+       "EVENT_SPSUMMON",
+       "EVENT_SPSUMMON_SUCCESS"
+      ]
+     },
+     {
+      "effect": "e1@activate",
+      "kind": "single",
+      "card_type": "trap",
+      "active": false,
+      "mandatory": true,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 0,
+      "caps": [
+       "disable_card"
+      ],
+      "events_out": []
+     },
+     {
+      "effect": "e2@activate",
+      "kind": "activate",
+      "card_type": "trap",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 2,
+      "caps": [
+       "grant_effect",
+       "grant_effect",
+       "grant_effect",
+       "disable_effect"
+      ],
+      "events_out": [
+       "EVENT_SPSUMMON",
+       "EVENT_SPSUMMON_SUCCESS",
+       "EVENT_SPSUMMON",
+       "EVENT_SPSUMMON_SUCCESS"
+      ]
+     },
+     {
+      "effect": "e3@activate",
+      "kind": "single",
+      "card_type": "trap",
+      "active": false,
+      "mandatory": true,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 0,
+      "caps": [],
+      "events_out": []
+     }
+    ],
+    "active_event_profiles": [
+     "e1",
+     "e2@activate"
+    ],
+    "stats": {
+     "nodes": 0,
+     "candidates": 8,
+     "pruned": 0,
+     "propagations": 0,
+     "cache_hits": 3,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.002,
+     "wall_sec": 0.002,
+     "rss_mb": 444.0
+    },
+    "plans_found": 0,
+    "plans": [],
+    "outcome": "search_complete_no_plan",
+    "elapsed_sec": 0.002
+   },
+   {
+    "card": 13597785,
+    "name": "耀圣之花诗 卢西娜",
+    "type_bits": 33,
+    "tag": "regression_yaosheng_luxina",
+    "profiles": [
+     {
+      "effect": "e1",
+      "kind": "field",
+      "card_type": "monster",
+      "active": false,
+      "mandatory": true,
+      "events": 0,
+      "targets": 0,
+      "exists": 0,
+      "costs": 0,
+      "other_reqs": 2,
+      "ops": 0,
+      "caps": [
+       "self_special_summon"
+      ],
+      "events_out": []
+     },
+     {
+      "effect": "e2",
+      "kind": "ignition",
+      "card_type": "monster",
+      "active": true,
+      "mandatory": false,
+      "events": 0,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 2,
+      "caps": [],
+      "events_out": [
+       "EVENT_TO_HAND"
+      ]
+     },
+     {
+      "effect": "e3",
+      "kind": "quick",
+      "card_type": "monster",
+      "active": true,
+      "mandatory": false,
+      "events": 1,
+      "targets": 0,
+      "exists": 1,
+      "costs": 0,
+      "other_reqs": 0,
+      "ops": 1,
+      "caps": [],
+      "events_out": [
+       "EVENT_TO_HAND"
+      ]
+     }
+    ],
+    "active_event_profiles": [
+     "e3"
+    ],
+    "stats": {
+     "nodes": 0,
+     "candidates": 0,
+     "pruned": 0,
+     "propagations": 0,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.0,
+     "wall_sec": 0.0,
+     "rss_mb": 444.0
+    },
+    "plans_found": 0,
+    "plans": [],
+    "outcome": "search_complete_no_plan",
+    "elapsed_sec": 0.0
+   }
+  ],
+  "r13_wuzhi_groups_keys": [
+   "meta",
+   "groups"
+  ],
+  "r13_wuzhi_source": "experiments\\circular_v2\\r13_results\\wuzhi_groups.json"
+ },
+ "run": {
+  "elapsed_sec": 8.724,
+  "rss_start_mb": 280.0,
+  "rss_end_mb": 280.0
+ },
+ "status_classification": {
+  "zhanji": {
+   "abstract_route_db": {
+    "routes_total": 14,
+    "routes_extra_available": 13,
+    "F5": 0.3375506073,
+    "K": 1
+   },
+   "engine_verified": {
+    "saved_r9_known_r8_outcomes": {
+     "verified": 13,
+     "unsupported_fusion": 92422871,
+     "search_budget": 16926971
+    },
+    "note": "R9 saved outcomes; R13 row 36521307 plans_found=3 but L1 precondition_step_not_executed per R13 report."
+   },
+   "search_not_found": {
+    "r13_rows": {
+     "87804365": {
+      "plans_found": 0,
+      "exhausted": false,
+      "elapsed_sec": 0.002,
+      "status": "search_complete_no_plan"
+     }
+    },
+    "scope": "frozen R13 config only; not a full-pool proof"
+   },
+   "budget_exhausted": {
+    "r13_rows": {}
+   },
+   "proven_unreachable": {
+    "unavailable_routes_in_this_deck": [
+     "extra_13203964"
+    ],
+    "starter_absent_copy_sweep": [
+     {
+      "copies": 0,
+      "F_h5": 0.0,
+      "K": null
+     }
+    ]
+   }
+  },
+  "yaosheng": {
+   "abstract_route_db": {
+    "original": {
+     "any": {
+      "F5": 0.9361481927,
+      "R_H5": 0.1246,
+      "P_T_inf_mc": 0.0
+     },
+     "full": {
+      "F5": 0.6615755432,
+      "R_H5": 1.3356,
+      "P_T_inf_mc": 0.1694
+     }
+    },
+    "program_r9": {
+     "any": {
+      "F5": 0.9210009605,
+      "R_H5": 0.1696,
+      "P_T_inf_mc": 0.0
+     },
+     "full": {
+      "F5": 0.8769695809,
+      "R_H5": 0.2864,
+      "P_T_inf_mc": 0.002
+     }
+    },
+    "expanded_full": {
+     "any": {
+      "F5": 0.8783099902,
+      "R_H5": 0.255,
+      "P_T_inf_mc": 0.0
+     },
+     "full": {
+      "F5": 0.8769604625,
+      "R_H5": 0.2658,
+      "P_T_inf_mc": 0.0032
+     }
+    },
+    "r11_candidate": {
+     "any": {
+      "F5": 0.8783099902,
+      "R_H5": 0.255,
+      "P_T_inf_mc": 0.0
+     },
+     "full": {
+      "F5": 0.8769604625,
+      "R_H5": 0.2658,
+      "P_T_inf_mc": 0.0032
+     }
+    },
+    "r11_alt975": {
+     "any": {
+      "F5": 0.9015209542,
+      "R_H5": 0.2072,
+      "P_T_inf_mc": 0.0
+     },
+     "full": {
+      "F5": 0.8683648223,
+      "R_H5": 0.3366,
+      "P_T_inf_mc": 0.015
+     }
+    }
+   },
+   "engine_verified": {
+    "original": {
+     "engine_verified": 5,
+     "n": 12,
+     "outcomes": {
+      "engine_verified": 5,
+      "budget_exhausted": 6,
+      "abstract_only": 1
+     }
+    },
+    "program_r9": {
+     "engine_verified": 10,
+     "n": 12,
+     "outcomes": {
+      "engine_verified": 10,
+      "budget_exhausted": 2
+     }
+    },
+    "expanded_full": {
+     "engine_verified": 11,
+     "n": 12,
+     "outcomes": {
+      "engine_verified": 11,
+      "budget_exhausted": 1
+     }
+    },
+    "r11_candidate": "saved R11 deck_eval has no matching variant; ",
+    "r11_alt975": "saved R11 deck_eval has no matching variant; "
+   },
+   "search_not_found": {
+    "outcomes_abstract_only": {
+     "original": 1,
+     "program_r9": 0,
+     "expanded_full": 0,
+     "corrected_consistency": 0,
+     "expanded_full_2hong_plus_975": 0,
+     "program_r9_3rd_102": 0
+    },
+    "note": "engine unverified/solver abstract_only or model_not_found in saved R11 matrix; not full-pool impossible proof"
+   },
+   "budget_exhausted": {
+    "original": 6,
+    "program_r9": 2,
+    "expanded_full": 1,
+    "corrected_consistency": 1,
+    "expanded_full_2hong_plus_975": 1,
+    "program_r9_3rd_102": 4
+   },
+   "proven_unreachable": {
+    "note": "no deck-level proven unreachable; full goal static_possible_full_hand=False means deck_min cards cannot remain when hand=whole deck, not that no hand works."
+   }
+  },
+  "witch": {
+   "abstract_route_db": {
+    "original_423585": {
+     "F5": 5.47106e-05,
+     "K": 4,
+     "status": "exact_closed_form"
+    },
+    "sub_3019642": {
+     "F5": 5.47106e-05,
+     "K": 4,
+     "status": "exact_closed_form"
+    },
+    "sub_3376703": {
+     "F5": 5.47106e-05,
+     "K": 4,
+     "status": "exact_closed_form"
+    },
+    "three_activators": {
+     "F5": 0.0001595725,
+     "K": 4,
+     "status": "exact_closed_form"
+    },
+    "two_witch_copies": {
+     "F5": 0.0001079014,
+     "K": 4,
+     "status": "exact_closed_form"
+    },
+    "no_activator": {
+     "F5": 0.0,
+     "K": null,
+     "status": "proven_unreachable_route_requirement"
+    }
+   },
+   "engine_verified": {
+    "core": {
+     "status": "engine_verified",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "initial_hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      423585
+     ]
+    },
+    "sub_3019642": {
+     "status": "engine_verified",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "initial_hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      3019642
+     ]
+    },
+    "sub_3376703": {
+     "status": "engine_verified",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "initial_hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      3376703
+     ]
+    }
+   },
+   "search_not_found": "none for core/substitutes in live run",
+   "budget_exhausted": {
+    "core": {
+     "nodes": 576,
+     "candidates": 444,
+     "pruned": 0,
+     "propagations": 122,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 16,
+     "duplicates": 0,
+     "first_solution_sec": 2.415,
+     "exhausted": false,
+     "elapsed_sec": 2.54,
+     "wall_sec": 2.54,
+     "rss_mb": 271.1
+    },
+    "sub_3019642": {
+     "nodes": 570,
+     "candidates": 442,
+     "pruned": 0,
+     "propagations": 154,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 32,
+     "duplicates": 0,
+     "first_solution_sec": 0.666,
+     "exhausted": false,
+     "elapsed_sec": 0.688,
+     "wall_sec": 0.688,
+     "rss_mb": 275.2
+    },
+    "sub_3376703": {
+     "nodes": 570,
+     "candidates": 442,
+     "pruned": 0,
+     "propagations": 154,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 32,
+     "duplicates": 0,
+     "first_solution_sec": 0.681,
+     "exhausted": false,
+     "elapsed_sec": 0.7,
+     "wall_sec": 0.7,
+     "rss_mb": 275.1
+    }
+   },
+   "proven_unreachable": {
+    "no_activator": "route requires one of 4 cards; no activator gives F(h)=0 for all h and P_T_infinity=1"
+   }
+  }
+ }
+}

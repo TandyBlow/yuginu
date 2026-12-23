@@ -1,0 +1,1566 @@
+{
+ "schema": "r14_theory_checks_v1",
+ "n_checks": 15,
+ "passed": 15,
+ "failed": 0,
+ "checks": [
+  {
+   "id": 1,
+   "name": "独立单卡启动件超几何分布",
+   "deck": {
+    "starter": 3,
+    "brick": 5
+   },
+   "goal": {
+    "hand_has_any": [
+     "starter"
+    ]
+   },
+   "rows": [
+    {
+     "h": 0,
+     "exact": 0.0,
+     "bruteforce": 0.0,
+     "formula": 0.0,
+     "mc": 0.0,
+     "mc_ci95": [
+      0.0,
+      0.003191
+     ],
+     "abs_error_mc": 0.0,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    },
+    {
+     "h": 1,
+     "exact": 0.375,
+     "bruteforce": 0.375,
+     "formula": 0.375,
+     "mc": 0.37416667,
+     "mc_ci95": [
+      0.347229,
+      0.401907
+     ],
+     "abs_error_mc": 0.00083333,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    },
+    {
+     "h": 2,
+     "exact": 0.6428571429,
+     "bruteforce": 0.6428571428571429,
+     "formula": 0.6428571429,
+     "mc": 0.65083333,
+     "mc_ci95": [
+      0.623419,
+      0.677285
+     ],
+     "abs_error_mc": 0.00797619,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    },
+    {
+     "h": 3,
+     "exact": 0.8214285714,
+     "bruteforce": 0.8214285714285714,
+     "formula": 0.8214285714,
+     "mc": 0.80333333,
+     "mc_ci95": [
+      0.779891,
+      0.82484
+     ],
+     "abs_error_mc": 0.01809524,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    },
+    {
+     "h": 4,
+     "exact": 0.9285714286,
+     "bruteforce": 0.9285714285714286,
+     "formula": 0.9285714286,
+     "mc": 0.91666667,
+     "mc_ci95": [
+      0.899668,
+      0.931007
+     ],
+     "abs_error_mc": 0.01190476,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    },
+    {
+     "h": 5,
+     "exact": 0.9821428571,
+     "bruteforce": 0.9821428571428571,
+     "formula": 0.9821428571,
+     "mc": 0.9825,
+     "mc_ci95": [
+      0.973395,
+      0.988526
+     ],
+     "abs_error_mc": 0.00035714,
+     "matches_formula": true,
+     "matches_bruteforce": true
+    }
+   ],
+   "pass": true,
+   "note_zh": "启动件为同一种有效牌，手牌为无放回抽样。"
+  },
+  {
+   "id": 2,
+   "name": "首次抽中有效牌期望 (N+1)/(M+1)",
+   "N": 8,
+   "M": 3,
+   "formula_expectation": 2.25,
+   "exact_expectation_H10": 2.25,
+   "exact_P_inf": 0.0,
+   "identity_ok": true,
+   "distribution_formula_ok": true,
+   "distribution_checks": [
+    {
+     "k": 1,
+     "formula": 0.375,
+     "exact": 0.375,
+     "ok": true
+    },
+    {
+     "k": 2,
+     "formula": 0.2678571429,
+     "exact": 0.2678571429,
+     "ok": true
+    },
+    {
+     "k": 3,
+     "formula": 0.1785714286,
+     "exact": 0.1785714286,
+     "ok": true
+    },
+    {
+     "k": 4,
+     "formula": 0.1071428571,
+     "exact": 0.1071428571,
+     "ok": true
+    },
+    {
+     "k": 5,
+     "formula": 0.0535714286,
+     "exact": 0.0535714286,
+     "ok": true
+    },
+    {
+     "k": 6,
+     "formula": 0.0178571429,
+     "exact": 0.0178571429,
+     "ok": true
+    },
+    {
+     "k": 7,
+     "formula": 0.0,
+     "exact": 0.0,
+     "ok": true
+    },
+    {
+     "k": 8,
+     "formula": 0.0,
+     "exact": 0.0,
+     "ok": true
+    }
+   ],
+   "H_sensitivity": {
+    "0": {
+     "H": 0,
+     "R_H": 0.0,
+     "R_H_fraction": "0",
+     "identity_direct": 0.0,
+     "identity_ok": true,
+     "P_T_le_H": 0.0,
+     "P_T_gt_H": 1.0,
+     "P_unknown_state_mass": 0.0
+    },
+    "1": {
+     "H": 1,
+     "R_H": 1.0,
+     "R_H_fraction": "1",
+     "identity_direct": 1.0,
+     "identity_ok": true,
+     "P_T_le_H": 0.375,
+     "P_T_gt_H": 0.625,
+     "P_unknown_state_mass": 0.0
+    },
+    "2": {
+     "H": 2,
+     "R_H": 1.625,
+     "R_H_fraction": "13/8",
+     "identity_direct": 1.625,
+     "identity_ok": true,
+     "P_T_le_H": 0.6428571429,
+     "P_T_gt_H": 0.3571428571,
+     "P_unknown_state_mass": 0.0
+    },
+    "3": {
+     "H": 3,
+     "R_H": 1.9821428571,
+     "R_H_fraction": "111/56",
+     "identity_direct": 1.9821428571,
+     "identity_ok": true,
+     "P_T_le_H": 0.8214285714,
+     "P_T_gt_H": 0.1785714286,
+     "P_unknown_state_mass": 0.0
+    },
+    "5": {
+     "H": 5,
+     "R_H": 2.2321428571,
+     "R_H_fraction": "125/56",
+     "identity_direct": 2.2321428571,
+     "identity_ok": true,
+     "P_T_le_H": 0.9821428571,
+     "P_T_gt_H": 0.0178571429,
+     "P_unknown_state_mass": 0.0
+    },
+    "8": {
+     "H": 8,
+     "R_H": 2.25,
+     "R_H_fraction": "9/4",
+     "identity_direct": 2.25,
+     "identity_ok": true,
+     "P_T_le_H": 1.0,
+     "P_T_gt_H": 0.0,
+     "P_unknown_state_mass": 0.0
+    },
+    "10": {
+     "H": 10,
+     "R_H": 2.25,
+     "R_H_fraction": "9/4",
+     "identity_direct": 2.25,
+     "identity_ok": true,
+     "P_T_le_H": 1.0,
+     "P_T_gt_H": 0.0,
+     "P_unknown_state_mass": 0.0
+    }
+   },
+   "mc_H10": {
+    "H": 10,
+    "mean": 2.25966667,
+    "ci95": [
+     2.21296168,
+     2.30637165
+    ],
+    "se": 0.02382907,
+    "exact": 2.25,
+    "abs_error": 0.00966667
+   },
+   "stats": {
+    "elapsed_sec": 0.0007
+   },
+   "pass": true,
+   "note_zh": "公式前提：空手、剩余牌堆 N 张中 M 张有效、无其他介入。"
+  },
+  {
+   "id": 3,
+   "name": "需要 r 张有效资源时期望 r(N+1)/(M+1)",
+   "N": 8,
+   "M": 4,
+   "rows": [
+    {
+     "r": 2,
+     "formula": 3.6,
+     "exact_R_H10": 3.6,
+     "P_inf": 0.0,
+     "identity_ok": true,
+     "mc_R_H10": {
+      "H": 10,
+      "mean": 3.575,
+      "ci95": [
+       3.52247908,
+       3.62752092
+      ],
+      "se": 0.02679639,
+      "exact": 3.6,
+      "abs_error": 0.025
+     },
+     "H_sensitivity": {
+      "0": {
+       "H": 0,
+       "R_H": 0.0,
+       "R_H_fraction": "0",
+       "identity_direct": 0.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.0,
+       "P_T_gt_H": 1.0,
+       "P_unknown_state_mass": 0.0
+      },
+      "1": {
+       "H": 1,
+       "R_H": 1.0,
+       "R_H_fraction": "1",
+       "identity_direct": 1.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.0,
+       "P_T_gt_H": 1.0,
+       "P_unknown_state_mass": 0.0
+      },
+      "2": {
+       "H": 2,
+       "R_H": 2.0,
+       "R_H_fraction": "2",
+       "identity_direct": 2.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.2142857143,
+       "P_T_gt_H": 0.7857142857,
+       "P_unknown_state_mass": 0.0
+      },
+      "5": {
+       "H": 5,
+       "R_H": 3.5285714286,
+       "R_H_fraction": "247/70",
+       "identity_direct": 3.5285714286,
+       "identity_ok": true,
+       "P_T_le_H": 0.9285714286,
+       "P_T_gt_H": 0.0714285714,
+       "P_unknown_state_mass": 0.0
+      },
+      "10": {
+       "H": 10,
+       "R_H": 3.6,
+       "R_H_fraction": "18/5",
+       "identity_direct": 3.6,
+       "identity_ok": true,
+       "P_T_le_H": 1.0,
+       "P_T_gt_H": 0.0,
+       "P_unknown_state_mass": 0.0
+      }
+     },
+     "matches": true
+    },
+    {
+     "r": 3,
+     "formula": 5.4,
+     "exact_R_H10": 5.4,
+     "P_inf": 0.0,
+     "identity_ok": true,
+     "mc_R_H10": {
+      "H": 10,
+      "mean": 5.4115,
+      "ci95": [
+       5.35994306,
+       5.46305694
+      ],
+      "se": 0.02630456,
+      "exact": 5.4,
+      "abs_error": 0.0115
+     },
+     "H_sensitivity": {
+      "0": {
+       "H": 0,
+       "R_H": 0.0,
+       "R_H_fraction": "0",
+       "identity_direct": 0.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.0,
+       "P_T_gt_H": 1.0,
+       "P_unknown_state_mass": 0.0
+      },
+      "1": {
+       "H": 1,
+       "R_H": 1.0,
+       "R_H_fraction": "1",
+       "identity_direct": 1.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.0,
+       "P_T_gt_H": 1.0,
+       "P_unknown_state_mass": 0.0
+      },
+      "2": {
+       "H": 2,
+       "R_H": 2.0,
+       "R_H_fraction": "2",
+       "identity_direct": 2.0,
+       "identity_ok": true,
+       "P_T_le_H": 0.0,
+       "P_T_gt_H": 1.0,
+       "P_unknown_state_mass": 0.0
+      },
+      "5": {
+       "H": 5,
+       "R_H": 4.6857142857,
+       "R_H_fraction": "164/35",
+       "identity_direct": 4.6857142857,
+       "identity_ok": true,
+       "P_T_le_H": 0.5,
+       "P_T_gt_H": 0.5,
+       "P_unknown_state_mass": 0.0
+      },
+      "10": {
+       "H": 10,
+       "R_H": 5.4,
+       "R_H_fraction": "27/5",
+       "identity_direct": 5.4,
+       "identity_ok": true,
+       "P_T_le_H": 1.0,
+       "P_T_gt_H": 0.0,
+       "P_unknown_state_mass": 0.0
+      }
+     },
+     "matches": true
+    }
+   ],
+   "pass": true,
+   "note_zh": "适用条件：需要第 r 张同类有效牌，且 M>=r。"
+  },
+  {
+   "id": 4,
+   "name": "随机抽二的期望距离变化",
+   "N": 6,
+   "M": 2,
+   "before_distance": 2.33333333,
+   "expected_after_distance_enum": 0.66666667,
+   "expected_after_distance_closed": 0.66666667,
+   "expected_distance_change": 1.66666667,
+   "naive_card_wise_change_would_be": 2,
+   "outcomes": [
+    {
+     "drawn": [
+      "starter",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "starter"
+     ],
+     "distance_after": 0.0
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    },
+    {
+     "drawn": [
+      "blank",
+      "blank"
+     ],
+     "distance_after": 1.6666666667
+    }
+   ],
+   "pass": true,
+   "note_zh": "抽二两张均非有效时，剩余 N-2 张的等待距离为 (N-1)/(M+1)；命中时距离为 0。"
+  },
+  {
+   "id": 5,
+   "name": "精准检索与随机抽二的相对关系",
+   "rows": [
+    {
+     "case": "single_required_card",
+     "hand": {
+      "search_start": 1
+     },
+     "deck": {
+      "starter": 2,
+      "blank": 4
+     },
+     "mdp_fraction": "1",
+     "mdp_probability": 1.0
+    },
+    {
+     "case": "single_required_card_draw2",
+     "hand": {
+      "draw2": 1
+     },
+     "deck": {
+      "starter": 2,
+      "blank": 4
+     },
+     "mdp_fraction": "3/5",
+     "mdp_probability": 0.6
+    },
+    {
+     "case": "need_two_starters_search",
+     "hand": {
+      "search_start": 1
+     },
+     "deck": {
+      "starter": 3,
+      "blank": 3
+     },
+     "mdp_fraction": "0",
+     "mdp_probability": 0.0
+    },
+    {
+     "case": "need_two_starters_draw2",
+     "hand": {
+      "draw2": 1
+     },
+     "deck": {
+      "starter": 3,
+      "blank": 3
+     },
+     "mdp_fraction": "1/5",
+     "mdp_probability": 0.2
+    }
+   ],
+   "search_wins_single_card": true,
+   "draw2_wins_multi_resource": true,
+   "pass": true,
+   "note_zh": "检索单一必需牌占优；需要一次获得多张不同/多份资源时，抽二可命中多张而占优；检索目标全上手时失效见第 14 项。"
+  },
+  {
+   "id": 6,
+   "name": "一次无效与三次无效的非线性关系",
+   "tables": {
+    "one_draw2_nocost": {
+     "threats": [
+      "draw2"
+     ],
+     "base_loss": 2,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 2,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 2
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "marginals": [
+      2,
+      0,
+      0
+     ]
+    },
+    "three_draw2_nocost": {
+     "threats": [
+      "draw2",
+      "draw2",
+      "draw2"
+     ],
+     "base_loss": 6,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 6,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 4,
+       "saved": 2,
+       "marginal_vs_previous": 2
+      },
+      "2": {
+       "negates": 2,
+       "loss": 2,
+       "saved": 4,
+       "marginal_vs_previous": 2
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 6,
+       "marginal_vs_previous": 2
+      }
+     },
+     "values_saved": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "marginals": [
+      2,
+      2,
+      2
+     ]
+    },
+    "combo_nocost": {
+     "threats": [
+      "combo"
+     ],
+     "base_loss": 4,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 4,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 4
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "marginals": [
+      4,
+      0,
+      0
+     ]
+    },
+    "combo_draw2_nocost": {
+     "threats": [
+      "combo",
+      "draw2"
+     ],
+     "base_loss": 6,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 6,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 2,
+       "saved": 4,
+       "marginal_vs_previous": 4
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 6,
+       "marginal_vs_previous": 2
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 6,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      4,
+      6,
+      6
+     ],
+     "marginals": [
+      4,
+      2,
+      0
+     ]
+    },
+    "one_draw2_cost1": {
+     "threats": [
+      "draw2"
+     ],
+     "base_loss": 2,
+     "negate_cost": 1,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 2,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 1,
+       "saved": 1,
+       "marginal_vs_previous": 1
+      },
+      "2": {
+       "negates": 2,
+       "loss": 1,
+       "saved": 1,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 1,
+       "saved": 1,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      1,
+      1,
+      1
+     ],
+     "marginals": [
+      1,
+      0,
+      0
+     ]
+    },
+    "three_draw2_cost1": {
+     "threats": [
+      "draw2",
+      "draw2",
+      "draw2"
+     ],
+     "base_loss": 6,
+     "negate_cost": 1,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 6,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 5,
+       "saved": 1,
+       "marginal_vs_previous": 1
+      },
+      "2": {
+       "negates": 2,
+       "loss": 4,
+       "saved": 2,
+       "marginal_vs_previous": 1
+      },
+      "3": {
+       "negates": 3,
+       "loss": 3,
+       "saved": 3,
+       "marginal_vs_previous": 1
+      }
+     },
+     "values_saved": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "marginals": [
+      1,
+      1,
+      1
+     ]
+    }
+   },
+   "single_saturation": true,
+   "three_independent_linear": true,
+   "combo_saturation": true,
+   "cost_reduces_each": true,
+   "pass": true,
+   "note_zh": "是否线性取决于威胁结构（独立威胁/连锁起点/费用）；不能把 3 次无效直接当作 3 倍单次无效。"
+  },
+  {
+   "id": 7,
+   "name": "对方手里存在补点时的无效价值变化",
+   "starter_m1": {
+    "starters": 1,
+    "negate_cost": 0,
+    "payoff": 5,
+    "base_loss": 5,
+    "rows": {
+     "0": {
+      "negates": 0,
+      "loss": 5,
+      "saved": 0,
+      "marginal": null
+     },
+     "1": {
+      "negates": 1,
+      "loss": 0,
+      "saved": 5,
+      "marginal": 5
+     },
+     "2": {
+      "negates": 2,
+      "loss": 0,
+      "saved": 5,
+      "marginal": 0
+     },
+     "3": {
+      "negates": 3,
+      "loss": 0,
+      "saved": 5,
+      "marginal": 0
+     }
+    },
+    "values_saved": [
+     0,
+     5,
+     5,
+     5
+    ],
+    "marginals": [
+     5,
+     0,
+     0
+    ]
+   },
+   "starter_m2": {
+    "starters": 2,
+    "negate_cost": 0,
+    "payoff": 5,
+    "base_loss": 5,
+    "rows": {
+     "0": {
+      "negates": 0,
+      "loss": 5,
+      "saved": 0,
+      "marginal": null
+     },
+     "1": {
+      "negates": 1,
+      "loss": 5,
+      "saved": 0,
+      "marginal": 0
+     },
+     "2": {
+      "negates": 2,
+      "loss": 0,
+      "saved": 5,
+      "marginal": 5
+     },
+     "3": {
+      "negates": 3,
+      "loss": 0,
+      "saved": 5,
+      "marginal": 0
+     }
+    },
+    "values_saved": [
+     0,
+     0,
+     5,
+     5
+    ],
+    "marginals": [
+     0,
+     5,
+     0
+    ]
+   },
+   "starter_m2_cost1": {
+    "starters": 2,
+    "negate_cost": 1,
+    "payoff": 5,
+    "base_loss": 5,
+    "rows": {
+     "0": {
+      "negates": 0,
+      "loss": 5,
+      "saved": 0,
+      "marginal": null
+     },
+     "1": {
+      "negates": 1,
+      "loss": 5,
+      "saved": 0,
+      "marginal": 0
+     },
+     "2": {
+      "negates": 2,
+      "loss": 2,
+      "saved": 3,
+      "marginal": 3
+     },
+     "3": {
+      "negates": 3,
+      "loss": 2,
+      "saved": 3,
+      "marginal": 0
+     }
+    },
+    "values_saved": [
+     0,
+     0,
+     3,
+     3
+    ],
+    "marginals": [
+     0,
+     3,
+     0
+    ]
+   },
+   "followup_negate": {
+    "without_backup": {
+     "threats": [
+      "combo"
+     ],
+     "base_loss": 4,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 4,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 4
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "marginals": [
+      4,
+      0,
+      0
+     ]
+    },
+    "with_backup": {
+     "threats": [
+      "combo",
+      "combo"
+     ],
+     "base_loss": 8,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 8,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 4,
+       "saved": 4,
+       "marginal_vs_previous": 4
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 8,
+       "marginal_vs_previous": 4
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 8,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      4,
+      8,
+      8
+     ],
+     "marginals": [
+      4,
+      4,
+      0
+     ]
+    },
+    "saved_difference": [
+     0,
+     0,
+     4,
+     4
+    ]
+   },
+   "single_negate_value_no_backup": 5,
+   "single_negate_value_with_backup": 0,
+   "pass": true,
+   "note_zh": "无补点时 1 次无效阻止 payoff=5；对方有 2 个独立启动/补点时，1 次无效被第二个启动绕过，价值降为 0；2 次无效才能阻止。"
+  },
+  {
+   "id": 8,
+   "name": "破坏墓地有收益的卡片可能帮助对方",
+   "goal": {
+    "opp_field_empty": true
+   },
+   "destroy_gift": {
+    "status": "unreachable",
+    "witness": null,
+    "nodes": 2,
+    "exhausted": false,
+    "elapsed_sec": 6e-05
+   },
+   "destroy_plain_res": {
+    "status": "reachable",
+    "witness": [
+     "activate:destroy:e1:target=res"
+    ],
+    "nodes": 1,
+    "exhausted": false,
+    "elapsed_sec": 4e-05
+   },
+   "visible_card_advantage": {
+    "before": 0,
+    "after_destroy_gift": -1,
+    "after_destroy_plain_res": 0
+   },
+   "pass": true,
+   "note_zh": "gift 被破坏送墓触发其效果，从对方卡组特召 res，对方场面未净减少；破坏普通 res 才能清空对方场面。"
+  },
+  {
+   "id": 9,
+   "name": "抽到展开废件可能降低成功概率",
+   "deck": {
+    "search": 1,
+    "T": 1,
+    "blank": 2
+   },
+   "goal": {
+    "field_has": {
+     "T": 1
+    }
+   },
+   "curve": [
+    {
+     "h": 1,
+     "probability": 0.25,
+     "hands_reachable": 1,
+     "hands_total": 3
+    },
+    {
+     "h": 2,
+     "probability": 0.3333333333,
+     "hands_reachable": 1,
+     "hands_total": 4
+    },
+    {
+     "h": 3,
+     "probability": 0.25,
+     "hands_reachable": 1,
+     "hands_total": 3
+    }
+   ],
+   "drop_h2_to_h3": true,
+   "hand_details": [
+    {
+     "hand": {
+      "T": 1,
+      "blank": 1
+     },
+     "status": "unreachable",
+     "witness": null
+    },
+    {
+     "hand": {
+      "T": 1,
+      "blank": 1
+     },
+     "status": "unreachable",
+     "witness": null
+    },
+    {
+     "hand": {
+      "T": 1,
+      "search": 1
+     },
+     "status": "unreachable",
+     "witness": null
+    },
+    {
+     "hand": {
+      "blank": 2
+     },
+     "status": "unreachable",
+     "witness": null
+    },
+    {
+     "hand": {
+      "blank": 1,
+      "search": 1
+     },
+     "status": "reachable",
+     "witness": [
+      "activate:search:e1",
+      "activate:T:e1"
+     ]
+    },
+    {
+     "hand": {
+      "blank": 1,
+      "search": 1
+     },
+     "status": "reachable",
+     "witness": [
+      "activate:search:e1",
+      "activate:T:e1"
+     ]
+    }
+   ],
+   "two_T_copies_h2": 0.5,
+   "pass": true,
+   "note_zh": "T 只有在被效果从卡组加入手牌后（T*）才能自跳；自然抽到是废件，且使检索无对象。"
+  },
+  {
+   "id": 10,
+   "name": "两张功能相同的卡存在替代关系",
+   "decks": {
+    "A_only": {
+     "starter": 2,
+     "fin": 1,
+     "blank": 3
+    },
+    "B_only": {
+     "starter2": 2,
+     "fin": 1,
+     "blank": 3
+    },
+    "A_and_B": {
+     "starter": 1,
+     "starter2": 1,
+     "fin": 1,
+     "blank": 3
+    }
+   },
+   "goal": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "F_curves_h1_to_4": {
+    "A_only": [
+     0.3333333333,
+     0.4666666667,
+     0.45,
+     0.3333333333
+    ],
+    "B_only": [
+     0.3333333333,
+     0.4666666667,
+     0.45,
+     0.3333333333
+    ],
+    "A_and_B": [
+     0.3333333333,
+     0.4666666667,
+     0.45,
+     0.3333333333
+    ]
+   },
+   "K": {
+    "A_only": 1,
+    "B_only": 1,
+    "A_and_B": 1
+   },
+   "equal_curves": true,
+   "pass": true,
+   "note_zh": "starter 与 starter2 规则完全相同；任意换成同名牌后所有 F(h) 与 K 不变。"
+  },
+  {
+   "id": 11,
+   "name": "两张单独无用的卡组合后具有价值",
+   "goal": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "F_h2_2x2": {
+    "base": 0.0,
+    "p1": 0.0,
+    "p2": 0.0,
+    "both": 0.0666666667
+   },
+   "K_status": {
+    "base": {
+     "status": "proven_unreachable",
+     "k": null
+    },
+    "p1": {
+     "status": "proven_unreachable",
+     "k": null
+    },
+    "p2": {
+     "status": "proven_unreachable",
+     "k": null
+    },
+    "both": {
+     "status": "reachable",
+     "k": 2
+    }
+   },
+   "F_curve_both": [
+    0.0,
+    0.0666666667,
+    0.15,
+    0.2
+   ],
+   "interaction_h2": 0.0666666667,
+   "pass": true,
+   "note_zh": "p1 需要 p2 才能发动；单独任何一张都不能完成目标，合在一起才可达。"
+  },
+  {
+   "id": 12,
+   "name": "一张卡同时服务于多个战术",
+   "deck": {
+    "dual": 1,
+    "fin": 1,
+    "T": 1,
+    "blank": 3
+   },
+   "results": {
+    "G1_fin": {
+     "F": [
+      0.1666666667,
+      0.2666666667,
+      0.3,
+      0.2666666667
+     ],
+     "K": 1
+    },
+    "G2_T": {
+     "F": [
+      0.1666666667,
+      0.2666666667,
+      0.3,
+      0.2666666667
+     ],
+     "K": 1
+    },
+    "G1_or_G2": {
+     "F": [
+      0.1666666667,
+      0.3333333333,
+      0.45,
+      0.4666666667
+     ],
+     "K": 1
+    },
+    "G1_and_G2": {
+     "F": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "K": null
+    }
+   },
+   "double_count_h2": 0.2000000001,
+   "double_count_h3": 0.15,
+   "dual_marginal_union_h2": 0.3333333333,
+   "pass": true,
+   "note_zh": "dual 可以选择 ss fin 或检索 T；同一张卡不能在同一回合同时完成两条路线；union 概率不是两个单目标概率相加。"
+  },
+  {
+   "id": 13,
+   "name": "同名卡重复上手受到一回合一次限制",
+   "remaining_deck": {
+    "starter": 1,
+    "fin": 1,
+    "blank": 3
+   },
+   "goal": {
+    "field_has": {
+     "fin": 1
+    }
+   },
+   "hand_mdp": {
+    "hopt_draw_x1": {
+     "fraction": "3/10",
+     "probability": 0.3
+    },
+    "hopt_draw_x2": {
+     "fraction": "3/10",
+     "probability": 0.3
+    },
+    "draw2_x1": {
+     "fraction": "3/10",
+     "probability": 0.3
+    },
+    "draw2_x2": {
+     "fraction": "2/5",
+     "probability": 0.4
+    }
+   },
+   "hopt_x2_equals_x1": true,
+   "non_hopt_x2_greater_x1": true,
+   "deck_copy_sweep": {
+    "0": {
+     "F_h2": 0.2666666667,
+     "F_h4": 0.2666666667
+    },
+    "1": {
+     "F_h2": 0.4666666667,
+     "F_h4": 0.2666666667
+    },
+    "2": {
+     "F_h2": 0.6,
+     "F_h4": 0.2666666667
+    },
+    "3": {
+     "F_h2": 0.6666666667,
+     "F_h4": 0.2666666667
+    }
+   },
+   "pass": true,
+   "note_zh": "hopt_draw 同名每回合只能发动一次，手里第二张不增加当回合可发动作；同名多投入只能提高上手率（冗余），不能翻倍效果。"
+  },
+  {
+   "id": 14,
+   "name": "检索对象全部上手导致检索效果失效",
+   "deck": {
+    "search": 1,
+    "T": 1,
+    "blank": 2
+   },
+   "goal": {
+    "field_has": {
+     "T": 1
+    }
+   },
+   "curve": [
+    {
+     "h": 1,
+     "probability": 0.25
+    },
+    {
+     "h": 2,
+     "probability": 0.3333333333
+    },
+    {
+     "h": 3,
+     "probability": 0.25
+    }
+   ],
+   "search_plus_T_hand": {
+    "status": "unreachable",
+    "witness": null,
+    "nodes": 1,
+    "exhausted": false,
+    "elapsed_sec": 1e-05
+   },
+   "search_plus_blank_hand": {
+    "status": "reachable",
+    "witness": [
+     "activate:search:e1",
+     "activate:T:e1"
+    ],
+    "nodes": 2,
+    "exhausted": false,
+    "elapsed_sec": 7e-05
+   },
+   "two_T_copies_h2_probability": 0.5,
+   "pass": true,
+   "note_zh": "search 需要卡组里存在 T；T 已在手则 search 无合法对象；自然抽到的 T 不能自跳（只有被效果加入的 T* 能自跳）。多投入一张 T 反而提高 h=2 成功率。"
+  },
+  {
+   "id": 15,
+   "name": "不同时间点的相同效果具有不同价值",
+   "burn_goal": {
+    "lp_opp_le": 0
+   },
+   "burn_at_lp1000": {
+    "status": "reachable",
+    "witness": [
+     "activate:burn:e1"
+    ],
+    "nodes": 1,
+    "exhausted": false,
+    "elapsed_sec": 3e-05
+   },
+   "burn_at_lp8000": {
+    "status": "unreachable",
+    "witness": null,
+    "nodes": 2,
+    "exhausted": false,
+    "elapsed_sec": 3e-05
+   },
+   "negate_before_combo": {
+    "threats": [
+     "combo"
+    ],
+    "base_loss": 4,
+    "negate_cost": 0,
+    "rows": {
+     "0": {
+      "negates": 0,
+      "loss": 4,
+      "saved": 0,
+      "marginal_vs_previous": null
+     },
+     "1": {
+      "negates": 1,
+      "loss": 0,
+      "saved": 4,
+      "marginal_vs_previous": 4
+     }
+    },
+    "values_saved": [
+     0,
+     4
+    ],
+    "marginals": [
+     4
+    ]
+   },
+   "negate_after_combo": {
+    "threats": [
+     "draw2",
+     "draw2"
+    ],
+    "base_loss": 4,
+    "negate_cost": 0,
+    "rows": {
+     "0": {
+      "negates": 0,
+      "loss": 4,
+      "saved": 0,
+      "marginal_vs_previous": null
+     },
+     "1": {
+      "negates": 1,
+      "loss": 2,
+      "saved": 2,
+      "marginal_vs_previous": 2
+     }
+    },
+    "values_saved": [
+     0,
+     2
+    ],
+    "marginals": [
+     2
+    ]
+   },
+   "same_negate_value_dropped": true,
+   "pass": true,
+   "note_zh": "同一张 burn 在对方 LP<=1000 时立即致命，在 8000 时不能；同一张无效在 combo 尚未结算时阻止 4 点损失，在 combo 已结算后只值 2 点。"
+  }
+ ],
+ "run": {
+  "elapsed_sec": 0.2501,
+  "rss_start_mb": 27.0,
+  "rss_end_mb": 27.7
+ }
+}

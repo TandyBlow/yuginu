@@ -1,0 +1,12 @@
+id,type,found,search_space,error_cause_zh
+1,model_metric_better_but_true_win_lower,True,all 14x14/2 deck pairs in duel_suite,模型只看自身路线可达/等待，不把对方无效化、法术体脆弱性和有限回合内被反杀计入；陷阱/效果被无效后展开失败。
+2,tactically_equivalent_but_true_win_differs,True,"all deck pairs with identical F curve, K, R_H in duel_suite",两条路线的 K/F/R_H 完全相同，但一张是抽二、一张是检索启动件；被无效、卡差与后续资源不同，真实胜率不同。
+3,more_negates_no_extra_gain,True,"threat sets size 1 and 3, negates 0..3, cost 0/1",只有 1 个可阻止威胁时，第 2/3 次无效没有额外威胁可挡，边际价值为 0；多无效的价值取决于威胁数量/结构，不是线性叠加。
+4,more_draws_lower_success,True,"small decks {search,T,blank}, h=0..4, physical 2-card hands",抽到 T 进手牌会让 search 失去检索对象，且自然上手的 T 不能自跳；所以手牌张数增加反而降低可达率（非单调）。
+5,brick_improves_some_tactic,True,"search/T decks with 1 vs 2 target copies, h=2",T 自然上手是废件，但留在牌组时是检索目标；多一张 T 提高“检索时目标仍在牌组”的概率，因此废件提高了该战术成功率。
+6,remove_strong_card_improves_metric,True,"deck {starter,fin,destroy,blank} vs deck minus destroy",F(h) 随牌组张数 N 变化；把与目标无关的强效果卡直接移出牌组（不补同张数）会让分母变小，F(h) 反而上升。比较卡的投入价值必须固定牌组张数并用同效替代基准。
+7,duplicate_hopt_waste,True,"hand x1/x2 for HOPT vs non-HOPT draw2, MDP exact",同名卡每回合只能发动一次；手里第二张同名 HOPT 卡不增加当回合可发动次数，复制张卡本身没有翻倍效果。
+8,all_different_beats_duplicate,True,"deck p1+p2 vs p1x2, h=0..4 and hand oracle",p1 需要另一张不同卡 p2 才能发动；两张同名 p1 是重复且互补缺失，全不同的互补组合才能完成路线。
+9,equivalent_hand_count_ambiguous_by_curve_and_deck_size,True,"h=0..4 curves, target 0.3; N=8 vs N=40 same F3",F(h) 非单调时同一概率对应多个 h（多根）；等价手牌数必须绑定参照牌组的牌组规模，相同 F 在不同 N 下对应不同 h。
+10,goal_already_achieved_extra_resource_zero,True,"fixed state field has fin; add starter effect, MDP exact",目标状态已满足时，MDP 立即返回值 1；额外资源/检索效果不再增加达成概率（已达成状态的边际价值为零）。
+11,different_goals_reverse_rankings,True,G1/G2/G3 card marginals and race horizon scan,G1=鲜花 时 starter 边际最高、starter_fin2 为 0；G2=水晶翼 时完全反转。不同目标下同一张卡价值不同，不能脱离目标给卡固定总分；race 中同一等待变化在不同 H 下胜负也反转。

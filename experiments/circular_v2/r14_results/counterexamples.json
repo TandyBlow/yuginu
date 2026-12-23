@@ -1,0 +1,1695 @@
+{
+ "schema": "r14_counterexamples_v1",
+ "search_protocol_zh": "自动枚举/遍历小牌组、手牌多重集、规则组合与已有全量牌组对；每个反例保存规则/牌组/手牌/顺序/数学计算/终局结果/错误原因（有动作日志则一并保存）。",
+ "no_strength_scores": true,
+ "items": [
+  {
+   "id": 1,
+   "type": "model_metric_better_but_true_win_lower",
+   "found": true,
+   "search_space": "all 14x14/2 deck pairs in duel_suite",
+   "case": {
+    "model_preferred_deck": "draw_engine",
+    "lower_true_win_deck": "lethal_res",
+    "model_metrics_a": {
+     "F_hand3": 0.95,
+     "R_H4": 1.9833333333
+    },
+    "model_metrics_b": {
+     "F_hand3": 0.6,
+     "R_H4": 3.1333333333
+    },
+    "true_win_vs_adversarial_a": 0.04694444,
+    "true_win_vs_adversarial_b": 0.23194444,
+    "deck_a": {
+     "draw2": 2,
+     "search_big": 1,
+     "res": 1,
+     "big": 1,
+     "blank": 1
+    },
+    "deck_b": {
+     "res": 2,
+     "big": 2,
+     "burn2": 1,
+     "blank": 1
+    },
+    "terminal_exact_a": {
+     "true_win_vs_random": {
+      "p_self_win": 0.41138374,
+      "p_opp_win": 0.24054619,
+      "p_draw": 0.34807007,
+      "expected_terminal_visible_ca": 0.05871615,
+      "weight_sum": 1.0,
+      "opening_states": 196,
+      "memo_states": 73020,
+      "rule_self": "greedy",
+      "rule_opp": "random",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.8498
+     },
+     "true_win_vs_adversarial": {
+      "p_self_win": 0.04694444,
+      "p_opp_win": 0.56194444,
+      "p_draw": 0.39111111,
+      "expected_terminal_visible_ca": 0.45263889,
+      "weight_sum": 1.0,
+      "opening_states": 196,
+      "memo_states": 73020,
+      "rule_self": "greedy",
+      "rule_opp": "adversarial",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.7411
+     },
+     "true_win_public_minimax": {
+      "p_self_win": 0.07305556,
+      "p_opp_win": 0.36430556,
+      "p_draw": 0.56263889,
+      "expected_terminal_visible_ca": 0.54263889,
+      "weight_sum": 1.0,
+      "opening_states": 196,
+      "memo_states": 73020,
+      "rule_self": "adversarial",
+      "rule_opp": "adversarial",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.5948
+     },
+     "true_elapsed_sec": 14.2354
+    },
+    "terminal_exact_b": {
+     "true_win_vs_random": {
+      "p_self_win": 0.71305298,
+      "p_opp_win": 0.04738304,
+      "p_draw": 0.23956398,
+      "expected_terminal_visible_ca": -0.88712317,
+      "weight_sum": 1.0,
+      "opening_states": 140,
+      "memo_states": 68027,
+      "rule_self": "greedy",
+      "rule_opp": "random",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.3462
+     },
+     "true_win_vs_adversarial": {
+      "p_self_win": 0.23194444,
+      "p_opp_win": 0.3625,
+      "p_draw": 0.40555556,
+      "expected_terminal_visible_ca": -0.60861111,
+      "weight_sum": 1.0,
+      "opening_states": 140,
+      "memo_states": 68027,
+      "rule_self": "greedy",
+      "rule_opp": "adversarial",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.2443
+     },
+     "true_win_public_minimax": {
+      "p_self_win": 0.2325,
+      "p_opp_win": 0.32916667,
+      "p_draw": 0.43833333,
+      "expected_terminal_visible_ca": -0.61194444,
+      "weight_sum": 1.0,
+      "opening_states": 140,
+      "memo_states": 68027,
+      "rule_self": "adversarial",
+      "rule_opp": "adversarial",
+      "horizon": 4,
+      "hand_size": 3,
+      "elapsed_sec": 4.1384
+     },
+     "true_elapsed_sec": 12.775
+    },
+    "witness_trace_a": {
+     "seed": 0,
+     "horizon": 4,
+     "initial": {
+      "active": 0,
+      "ply": 0,
+      "phase": "act",
+      "lp": [
+       4000,
+       4000
+      ],
+      "hand0": {
+       "draw2": 1,
+       "res": 1,
+       "search_big": 1
+      },
+      "hand1": {
+       "burn2": 1,
+       "res": 2
+      },
+      "field0": {},
+      "field1": {},
+      "winner": null
+     },
+     "actions": [
+      {
+       "step": 0,
+       "player": 0,
+       "label": "activate:search_big",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        4000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 1,
+       "player": 0,
+       "label": "normal:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        4000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 2,
+       "player": 0,
+       "label": "ss_big",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        4000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 3,
+       "player": 0,
+       "label": "attack:direct:big",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 4,
+       "player": 0,
+       "label": "activate:draw2",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 5,
+       "player": 0,
+       "label": "end_turn",
+       "outcome_probability": 0.333333,
+       "lp_after": [
+        4000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 6,
+       "player": 1,
+       "label": "activate:burn2",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 7,
+       "player": 1,
+       "label": "normal:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 8,
+       "player": 1,
+       "label": "attack:res>big",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 1
+      },
+      {
+       "step": 9,
+       "player": 1,
+       "label": "end_turn",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": 1,
+       "visible_ca": 1
+      }
+     ],
+     "final": {
+      "active": 0,
+      "ply": 2,
+      "phase": "act",
+      "lp": [
+       2000,
+       1000
+      ],
+      "hand0": {
+       "blank": 1,
+       "draw2": 1
+      },
+      "hand1": {
+       "neg": 1,
+       "res": 1
+      },
+      "field0": {
+       "big": 1
+      },
+      "field1": {},
+      "winner": 1
+     },
+     "terminal": {
+      "winner": 1,
+      "winner_label": "opp_win",
+      "lp": [
+       2000,
+       1000
+      ],
+      "self_field": {
+       "big": 1
+      },
+      "opp_field": {},
+      "visible_ca": 1
+     },
+     "steps": 10
+    },
+    "witness_trace_b": {
+     "seed": 3,
+     "horizon": 4,
+     "initial": {
+      "active": 0,
+      "ply": 0,
+      "phase": "act",
+      "lp": [
+       4000,
+       4000
+      ],
+      "hand0": {
+       "burn2": 1,
+       "res": 2
+      },
+      "hand1": {
+       "burn2": 1,
+       "res": 2
+      },
+      "field0": {},
+      "field1": {},
+      "winner": null
+     },
+     "actions": [
+      {
+       "step": 0,
+       "player": 0,
+       "label": "activate:burn2",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        2000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 1,
+       "player": 0,
+       "label": "normal:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        2000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 2,
+       "player": 0,
+       "label": "attack:direct:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        4000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 3,
+       "player": 0,
+       "label": "end_turn",
+       "outcome_probability": 0.333333,
+       "lp_after": [
+        4000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -2
+      },
+      {
+       "step": 4,
+       "player": 1,
+       "label": "activate:burn2",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 5,
+       "player": 1,
+       "label": "normal:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 6,
+       "player": 1,
+       "label": "attack:res>res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": -1
+      },
+      {
+       "step": 7,
+       "player": 1,
+       "label": "end_turn",
+       "outcome_probability": 0.666667,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 8,
+       "player": 0,
+       "label": "normal:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        1000
+       ],
+       "winner_after": null,
+       "visible_ca": 0
+      },
+      {
+       "step": 9,
+       "player": 0,
+       "label": "attack:direct:res",
+       "outcome_probability": 1.0,
+       "lp_after": [
+        2000,
+        0
+       ],
+       "winner_after": 0,
+       "visible_ca": 0
+      }
+     ],
+     "final": {
+      "active": 0,
+      "ply": 2,
+      "phase": "act",
+      "lp": [
+       2000,
+       0
+      ],
+      "hand0": {
+       "big": 1
+      },
+      "hand1": {
+       "neg": 1,
+       "res": 1
+      },
+      "field0": {
+       "res": 1
+      },
+      "field1": {},
+      "winner": 0
+     },
+     "terminal": {
+      "winner": 0,
+      "winner_label": "self_win",
+      "lp": [
+       2000,
+       0
+      ],
+      "self_field": {
+       "res": 1
+      },
+      "opp_field": {},
+      "visible_ca": 0
+     },
+     "steps": 10
+    },
+    "witness_opp_hand": {
+     "burn2": 1,
+     "res": 2
+    },
+    "error_cause_zh": "模型只看自身路线可达/等待，不把对方无效化、法术体脆弱性和有限回合内被反杀计入；陷阱/效果被无效后展开失败。"
+   }
+  },
+  {
+   "id": 2,
+   "type": "tactically_equivalent_but_true_win_differs",
+   "found": true,
+   "search_space": "all deck pairs with identical F curve, K, R_H in duel_suite",
+   "case": {
+    "deck_a": "fragile_spells",
+    "deck_b": "search_engine",
+    "decks": {
+     "fragile_spells": {
+      "starter": 3,
+      "big": 1,
+      "draw2": 1,
+      "blank": 1
+     },
+     "search_engine": {
+      "search_start": 2,
+      "starter": 2,
+      "big": 1,
+      "blank": 1
+     }
+    },
+    "equal_tactical_curves": [
+     {
+      "h": 0,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 0,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 5,
+       "elapsed_sec": 1e-05
+      }
+     },
+     {
+      "h": 1,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 1,
+       "denominator": 6,
+       "reachable_numerator": 4,
+       "unreachable_numerator": 2,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 1
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 5,
+       "elapsed_sec": 2e-05
+      }
+     },
+     {
+      "h": 2,
+      "probability": 0.6666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 2,
+       "denominator": 15,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.6666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 2
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 7,
+       "oracle_calls": 12,
+       "elapsed_sec": 0.00056
+      }
+     },
+     {
+      "h": 3,
+      "probability": 0.5,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 3,
+       "denominator": 20,
+       "reachable_numerator": 10,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.5,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 8,
+       "oracle_calls": 20,
+       "elapsed_sec": 0.00063
+      }
+     },
+     {
+      "h": 4,
+      "probability": 0.3333333333,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 4,
+       "denominator": 15,
+       "reachable_numerator": 5,
+       "unreachable_numerator": 10,
+       "unknown_numerator": 0,
+       "probability": 0.3333333333,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "draw2": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 7,
+       "oracle_calls": 27,
+       "elapsed_sec": 0.00049
+      }
+     },
+     {
+      "h": 5,
+      "probability": 0.1666666667,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 5,
+       "denominator": 6,
+       "reachable_numerator": 1,
+       "unreachable_numerator": 5,
+       "unknown_numerator": 0,
+       "probability": 0.1666666667,
+       "resolved": true,
+       "witness": {
+        "hand": {
+         "blank": 1,
+         "draw2": 1,
+         "starter": 3
+        },
+        "actions": [
+         "activate:starter"
+        ]
+       },
+       "hands_multisets": 4,
+       "oracle_calls": 31,
+       "elapsed_sec": 0.00017
+      }
+     },
+     {
+      "h": 6,
+      "probability": 0.0,
+      "fraction": {
+       "method": "duel_exact_exists_enumeration",
+       "h": 6,
+       "denominator": 1,
+       "reachable_numerator": 0,
+       "unreachable_numerator": 1,
+       "unknown_numerator": 0,
+       "probability": 0.0,
+       "resolved": true,
+       "witness": null,
+       "hands_multisets": 1,
+       "oracle_calls": 32,
+       "elapsed_sec": 5e-05
+      }
+     }
+    ],
+    "equal_K": 1,
+    "equal_R_H": {
+     "0": 0.0,
+     "1": 1.0,
+     "2": 1.3333333333,
+     "3": 1.5333333333,
+     "4": 1.7333333333,
+     "5": 1.9333333333,
+     "6": 2.1333333333
+    },
+    "K": 1,
+    "legal_action_count": {
+     "fragile_spells": 2.0,
+     "search_engine": 2.15
+    },
+    "true_win_random": {
+     "fragile_spells": 0.21645062,
+     "search_engine": 0.36621528
+    },
+    "true_win_adversarial": {
+     "fragile_spells": 0.02666667,
+     "search_engine": 0.06
+    },
+    "terminal_exact": {
+     "fragile_spells": {
+      "true_win_vs_random": {
+       "p_self_win": 0.21645062,
+       "p_opp_win": 0.23359706,
+       "p_draw": 0.54995232,
+       "expected_terminal_visible_ca": 0.52330447,
+       "weight_sum": 1.0,
+       "opening_states": 112,
+       "memo_states": 16401,
+       "rule_self": "greedy",
+       "rule_opp": "random",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 0.9752
+      },
+      "true_win_vs_adversarial": {
+       "p_self_win": 0.02666667,
+       "p_opp_win": 0.8,
+       "p_draw": 0.17333333,
+       "expected_terminal_visible_ca": 1.11,
+       "weight_sum": 1.0,
+       "opening_states": 112,
+       "memo_states": 16401,
+       "rule_self": "greedy",
+       "rule_opp": "adversarial",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 0.9719
+      },
+      "true_win_public_minimax": {
+       "p_self_win": 0.05166667,
+       "p_opp_win": 0.5575,
+       "p_draw": 0.39083333,
+       "expected_terminal_visible_ca": 0.87708333,
+       "weight_sum": 1.0,
+       "opening_states": 112,
+       "memo_states": 16401,
+       "rule_self": "adversarial",
+       "rule_opp": "adversarial",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 0.9183
+      },
+      "true_elapsed_sec": 2.8773
+     },
+     "search_engine": {
+      "true_win_vs_random": {
+       "p_self_win": 0.36621528,
+       "p_opp_win": 0.15601193,
+       "p_draw": 0.47777279,
+       "expected_terminal_visible_ca": 0.22617441,
+       "weight_sum": 1.0,
+       "opening_states": 140,
+       "memo_states": 25342,
+       "rule_self": "greedy",
+       "rule_opp": "random",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 1.5251
+      },
+      "true_win_vs_adversarial": {
+       "p_self_win": 0.06,
+       "p_opp_win": 0.55,
+       "p_draw": 0.39,
+       "expected_terminal_visible_ca": 0.6,
+       "weight_sum": 1.0,
+       "opening_states": 140,
+       "memo_states": 25342,
+       "rule_self": "greedy",
+       "rule_opp": "adversarial",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 1.4857
+      },
+      "true_win_public_minimax": {
+       "p_self_win": 0.06166667,
+       "p_opp_win": 0.51916667,
+       "p_draw": 0.41916667,
+       "expected_terminal_visible_ca": 0.61458333,
+       "weight_sum": 1.0,
+       "opening_states": 140,
+       "memo_states": 25342,
+       "rule_self": "adversarial",
+       "rule_opp": "adversarial",
+       "horizon": 4,
+       "hand_size": 3,
+       "elapsed_sec": 1.4346
+      },
+      "true_elapsed_sec": 4.4655
+     }
+    },
+    "control_identical_card_substitution": {
+     "note_zh": "starter 与 starter2 规则完全相同；所有 F/K 相同且真实胜率相同（见 theory_checks 第10项）。",
+     "same_rules_true_win_diff": 0.0
+    },
+    "error_cause_zh": "两条路线的 K/F/R_H 完全相同，但一张是抽二、一张是检索启动件；被无效、卡差与后续资源不同，真实胜率不同。"
+   }
+  },
+  {
+   "id": 3,
+   "type": "more_negates_no_extra_gain",
+   "found": true,
+   "search_space": "threat sets size 1 and 3, negates 0..3, cost 0/1",
+   "case": {
+    "rules_minimax_negate": {
+     "threat_loss": {
+      "draw2": 2,
+      "combo": 0
+     },
+     "negate_cost": 0,
+     "payoff_scale": 1
+    },
+    "single_threat_up_to_3_negates": {
+     "threats": [
+      "draw2"
+     ],
+     "base_loss": 2,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 2,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 2
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 2,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      2,
+      2,
+      2
+     ],
+     "marginals": [
+      2,
+      0,
+      0
+     ]
+    },
+    "three_independent_threats": {
+     "threats": [
+      "draw2",
+      "draw2",
+      "draw2"
+     ],
+     "base_loss": 6,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 6,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 4,
+       "saved": 2,
+       "marginal_vs_previous": 2
+      },
+      "2": {
+       "negates": 2,
+       "loss": 2,
+       "saved": 4,
+       "marginal_vs_previous": 2
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 6,
+       "marginal_vs_previous": 2
+      }
+     },
+     "values_saved": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "marginals": [
+      2,
+      2,
+      2
+     ]
+    },
+    "combo_threat": {
+     "threats": [
+      "combo"
+     ],
+     "base_loss": 4,
+     "negate_cost": 0,
+     "rows": {
+      "0": {
+       "negates": 0,
+       "loss": 4,
+       "saved": 0,
+       "marginal_vs_previous": null
+      },
+      "1": {
+       "negates": 1,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 4
+      },
+      "2": {
+       "negates": 2,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      },
+      "3": {
+       "negates": 3,
+       "loss": 0,
+       "saved": 4,
+       "marginal_vs_previous": 0
+      }
+     },
+     "values_saved": [
+      0,
+      4,
+      4,
+      4
+     ],
+     "marginals": [
+      4,
+      0,
+      0
+     ]
+    },
+    "second_negate_marginal_single_threat": 0,
+    "third_negate_marginal_single_threat": 0,
+    "error_cause_zh": "只有 1 个可阻止威胁时，第 2/3 次无效没有额外威胁可挡，边际价值为 0；多无效的价值取决于威胁数量/结构，不是线性叠加。"
+   }
+  },
+  {
+   "id": 4,
+   "type": "more_draws_lower_success",
+   "found": true,
+   "search_space": "small decks {search,T,blank}, h=0..4, physical 2-card hands",
+   "case": {
+    "rules": "vgame_types default",
+    "goal": {
+     "field_has": {
+      "T": 1
+     }
+    },
+    "deck": {
+     "search": 1,
+     "T": 1,
+     "blank": 2
+    },
+    "F_curve": [
+     {
+      "h": 0,
+      "probability": 0.0
+     },
+     {
+      "h": 1,
+      "probability": 0.25
+     },
+     {
+      "h": 2,
+      "probability": 0.3333333333
+     },
+     {
+      "h": 3,
+      "probability": 0.25
+     },
+     {
+      "h": 4,
+      "probability": 0.0
+     }
+    ],
+    "drop_h2_to_h3": true,
+    "physical_2card_hands": [
+     {
+      "hand": {
+       "T": 1,
+       "blank": 1
+      },
+      "remainder": {
+       "search": 1,
+       "blank": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "T": 1,
+       "blank": 1
+      },
+      "remainder": {
+       "search": 1,
+       "blank": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "T": 1,
+       "search": 1
+      },
+      "remainder": {
+       "blank": 2
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "blank": 2
+      },
+      "remainder": {
+       "search": 1,
+       "T": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "blank": 1,
+       "search": 1
+      },
+      "remainder": {
+       "T": 1,
+       "blank": 1
+      },
+      "status": "reachable",
+      "witness_actions": [
+       "activate:search:e1",
+       "activate:T:e1"
+      ]
+     },
+     {
+      "hand": {
+       "blank": 1,
+       "search": 1
+      },
+      "remainder": {
+       "T": 1,
+       "blank": 1
+      },
+      "status": "reachable",
+      "witness_actions": [
+       "activate:search:e1",
+       "activate:T:e1"
+      ]
+     }
+    ],
+    "order_example": [
+     "search",
+     "blank",
+     "T",
+     "blank"
+    ],
+    "error_cause_zh": "抽到 T 进手牌会让 search 失去检索对象，且自然上手的 T 不能自跳；所以手牌张数增加反而降低可达率（非单调）。"
+   }
+  },
+  {
+   "id": 5,
+   "type": "brick_improves_some_tactic",
+   "found": true,
+   "search_space": "search/T decks with 1 vs 2 target copies, h=2",
+   "case": {
+    "goal": {
+     "field_has": {
+      "T": 1
+     }
+    },
+    "deck_one_target_copy": {
+     "search": 1,
+     "T": 1,
+     "blank": 2
+    },
+    "deck_two_target_copies": {
+     "search": 1,
+     "T": 2,
+     "blank": 1
+    },
+    "F_h2_one_copy": 0.3333333333,
+    "F_h2_two_copies": 0.5,
+    "delta": 0.1666666667,
+    "hand_details_two_copies": [
+     {
+      "hand": {
+       "T": 2
+      },
+      "remainder": {
+       "search": 1,
+       "blank": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "T": 1,
+       "blank": 1
+      },
+      "remainder": {
+       "search": 1,
+       "T": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "T": 1,
+       "search": 1
+      },
+      "remainder": {
+       "T": 1,
+       "blank": 1
+      },
+      "status": "reachable",
+      "witness_actions": [
+       "activate:search:e1",
+       "activate:T:e1"
+      ]
+     },
+     {
+      "hand": {
+       "T": 1,
+       "blank": 1
+      },
+      "remainder": {
+       "search": 1,
+       "T": 1
+      },
+      "status": "unreachable",
+      "witness_actions": null
+     },
+     {
+      "hand": {
+       "T": 1,
+       "search": 1
+      },
+      "remainder": {
+       "T": 1,
+       "blank": 1
+      },
+      "status": "reachable",
+      "witness_actions": [
+       "activate:search:e1",
+       "activate:T:e1"
+      ]
+     },
+     {
+      "hand": {
+       "blank": 1,
+       "search": 1
+      },
+      "remainder": {
+       "T": 2
+      },
+      "status": "reachable",
+      "witness_actions": [
+       "activate:search:e1",
+       "activate:T:e1"
+      ]
+     }
+    ],
+    "error_cause_zh": "T 自然上手是废件，但留在牌组时是检索目标；多一张 T 提高“检索时目标仍在牌组”的概率，因此废件提高了该战术成功率。"
+   }
+  },
+  {
+   "id": 6,
+   "type": "remove_strong_card_improves_metric",
+   "found": true,
+   "search_space": "deck {starter,fin,destroy,blank} vs deck minus destroy",
+   "case": {
+    "goal": {
+     "field_has": {
+      "fin": 1
+     }
+    },
+    "strong_card_removed": "destroy (removal spell not on this goal's route)",
+    "with_card": {
+     "deck": {
+      "starter": 1,
+      "fin": 1,
+      "destroy": 1,
+      "blank": 2
+     },
+     "deck_size": 5,
+     "F_h2": 0.3,
+     "F_h3": 0.3,
+     "K": 1
+    },
+    "without_card": {
+     "deck": {
+      "starter": 1,
+      "fin": 1,
+      "blank": 2
+     },
+     "deck_size": 4,
+     "F_h2": 0.3333333333,
+     "F_h3": 0.25,
+     "K": 1
+    },
+    "metric_improved_by_removal": true,
+    "error_cause_zh": "F(h) 随牌组张数 N 变化；把与目标无关的强效果卡直接移出牌组（不补同张数）会让分母变小，F(h) 反而上升。比较卡的投入价值必须固定牌组张数并用同效替代基准。"
+   }
+  },
+  {
+   "id": 7,
+   "type": "duplicate_hopt_waste",
+   "found": true,
+   "search_space": "hand x1/x2 for HOPT vs non-HOPT draw2, MDP exact",
+   "case": {
+    "goal": {
+     "field_has": {
+      "fin": 1
+     }
+    },
+    "remaining_deck": {
+     "starter": 1,
+     "fin": 1,
+     "blank": 3
+    },
+    "hand_mdp_values": {
+     "hopt_draw_x1": 0.3,
+     "hopt_draw_x2": 0.3,
+     "draw2_x1": 0.3,
+     "draw2_x2": 0.4
+    },
+    "hopt_x2_equals_x1": true,
+    "non_hopt_x2_greater_x1": true,
+    "error_cause_zh": "同名卡每回合只能发动一次；手里第二张同名 HOPT 卡不增加当回合可发动次数，复制张卡本身没有翻倍效果。"
+   }
+  },
+  {
+   "id": 8,
+   "type": "all_different_beats_duplicate",
+   "found": true,
+   "search_space": "deck p1+p2 vs p1x2, h=0..4 and hand oracle",
+   "case": {
+    "goal": {
+     "field_has": {
+      "fin": 1
+     }
+    },
+    "all_different_deck": {
+     "p1": 1,
+     "p2": 1,
+     "fin": 1,
+     "blank": 3
+    },
+    "duplicate_deck": {
+     "p1": 2,
+     "fin": 1,
+     "blank": 3
+    },
+    "F_curve_diff": [
+     0.0,
+     0.0,
+     0.0666666667,
+     0.15,
+     0.2
+    ],
+    "F_curve_dup": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "witness_diff_hand": {
+     "hand": {
+      "p1": 1,
+      "p2": 1
+     },
+     "result": {
+      "status": "reachable",
+      "witness": [
+       "activate:p1:e1"
+      ],
+      "nodes": 1,
+      "exhausted": false,
+      "elapsed_sec": 4e-05
+     }
+    },
+    "witness_dup_hand": {
+     "hand": {
+      "p1": 2
+     },
+     "result": {
+      "status": "unreachable",
+      "witness": null,
+      "nodes": 1,
+      "exhausted": false,
+      "elapsed_sec": 1e-05
+     }
+    },
+    "error_cause_zh": "p1 需要另一张不同卡 p2 才能发动；两张同名 p1 是重复且互补缺失，全不同的互补组合才能完成路线。"
+   }
+  },
+  {
+   "id": 9,
+   "type": "equivalent_hand_count_ambiguous_by_curve_and_deck_size",
+   "found": true,
+   "search_space": "h=0..4 curves, target 0.3; N=8 vs N=40 same F3",
+   "case": {
+    "nonmonotone_curve": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.25
+     ],
+     [
+      2,
+      0.3333333333
+     ],
+     [
+      3,
+      0.25
+     ],
+     [
+      4,
+      0.0
+     ]
+    ],
+    "target": 0.3,
+    "multiple_roots_result": {
+     "status": "multiple_roots",
+     "p_target": 0.3,
+     "invertible": false,
+     "ambiguous": true,
+     "roots": [
+      1.6,
+      2.4
+     ],
+     "equivalents_h": [
+      1.6,
+      2.4
+     ],
+     "brackets": [
+      {
+       "h_lower": 1.0,
+       "h_upper": 2.0,
+       "p_lower": 0.25,
+       "p_upper": 0.3333333333,
+       "linear_root": 1.6,
+       "bracket_width": 1.0,
+       "local_slope_dp_per_h": 0.0833333333
+      },
+      {
+       "h_lower": 2.0,
+       "h_upper": 3.0,
+       "p_lower": 0.3333333333,
+       "p_upper": 0.25,
+       "linear_root": 2.4,
+       "bracket_width": 1.0,
+       "local_slope_dp_per_h": -0.0833333333
+      }
+     ],
+     "plateau": [],
+     "monotonicity": {
+      "direction": "non_monotone",
+      "increases": 2,
+      "decreases": 2,
+      "flat_steps": 0,
+      "decrease_steps": [
+       {
+        "from_h": 2.0,
+        "to_h": 3.0,
+        "p_from": 0.3333333333,
+        "p_to": 0.25,
+        "delta": -0.08333333329999998
+       },
+       {
+        "from_h": 3.0,
+        "to_h": 4.0,
+        "p_from": 0.25,
+        "p_to": 0.0,
+        "delta": -0.25
+       }
+      ],
+      "increase_steps": [
+       {
+        "from_h": 0.0,
+        "to_h": 1.0,
+        "p_from": 0.0,
+        "p_to": 0.25,
+        "delta": 0.25
+       },
+       {
+        "from_h": 1.0,
+        "to_h": 2.0,
+        "p_from": 0.25,
+        "p_to": 0.3333333333,
+        "delta": 0.08333333329999998
+       }
+      ],
+      "n_points": 5
+     },
+     "deck_size": 4,
+     "reason": "non-monotone or flat curve: several hand sizes match target; refusing to pick one"
+    },
+    "deck_size_comparison": {
+     "same_F_at_h3": 0.8214285714,
+     "curve_N8": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.375
+      ],
+      [
+       2,
+       0.6428571429
+      ],
+      [
+       3,
+       0.8214285714
+      ],
+      [
+       4,
+       0.9285714286
+      ],
+      [
+       5,
+       0.9821428571
+      ]
+     ],
+     "curve_N40": [
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.375
+      ],
+      [
+       2,
+       0.6153846154
+      ],
+      [
+       3,
+       0.7672064777
+      ],
+      [
+       4,
+       0.86158223
+      ],
+      [
+       5,
+       0.9192563008
+      ]
+     ],
+     "equivalent_h_on_N8": 3.0,
+     "equivalent_h_on_N40": 3.57453416
+    },
+    "error_cause_zh": "F(h) 非单调时同一概率对应多个 h（多根）；等价手牌数必须绑定参照牌组的牌组规模，相同 F 在不同 N 下对应不同 h。"
+   }
+  },
+  {
+   "id": 10,
+   "type": "goal_already_achieved_extra_resource_zero",
+   "found": true,
+   "search_space": "fixed state field has fin; add starter effect, MDP exact",
+   "case": {
+    "goal": {
+     "field_has": {
+      "fin": 1
+     }
+    },
+    "base_state_field": {
+     "fin": 1
+    },
+    "mdp_value_already_met": 1.0,
+    "mdp_value_with_extra_starter": 1.0,
+    "delta": 0.0,
+    "error_cause_zh": "目标状态已满足时，MDP 立即返回值 1；额外资源/检索效果不再增加达成概率（已达成状态的边际价值为零）。"
+   }
+  },
+  {
+   "id": 11,
+   "type": "different_goals_reverse_rankings",
+   "found": true,
+   "search_space": "G1/G2/G3 card marginals and race horizon scan",
+   "case": {
+    "goal_rankings": {
+     "G1_hana": [
+      {
+       "card": "starter",
+       "marginal": 0.4464285714
+      },
+      {
+       "card": "fin",
+       "marginal": 0.4464285714
+      },
+      {
+       "card": "starter_fin2",
+       "marginal": 0.0
+      },
+      {
+       "card": "red_array",
+       "marginal": 0.0
+      },
+      {
+       "card": "fin2",
+       "marginal": 0.0
+      },
+      {
+       "card": "res",
+       "marginal": 0.0
+      }
+     ],
+     "G2_crystal": [
+      {
+       "card": "starter_fin2",
+       "marginal": 0.2678571429
+      },
+      {
+       "card": "fin2",
+       "marginal": 0.2678571429
+      },
+      {
+       "card": "starter",
+       "marginal": 0.0
+      },
+      {
+       "card": "red_array",
+       "marginal": 0.0
+      },
+      {
+       "card": "fin",
+       "marginal": 0.0
+      },
+      {
+       "card": "res",
+       "marginal": 0.0
+      }
+     ],
+     "G3_hana_crystal_red": [
+      {
+       "card": "starter",
+       "marginal": 0.0357142857
+      },
+      {
+       "card": "starter_fin2",
+       "marginal": 0.0357142857
+      },
+      {
+       "card": "red_array",
+       "marginal": 0.0357142857
+      },
+      {
+       "card": "fin",
+       "marginal": 0.0357142857
+      },
+      {
+       "card": "fin2",
+       "marginal": 0.0357142857
+      },
+      {
+       "card": "res",
+       "marginal": 0.0
+      }
+     ]
+    },
+    "reversed_cards": {
+     "starter": {
+      "G1_marginal": 0.4464285714,
+      "G2_marginal": 0.0
+     },
+     "starter_fin2": {
+      "G1_marginal": 0.0,
+      "G2_marginal": 0.2678571429
+     }
+    },
+    "race_horizon_flip_example": {
+     "params": {
+      "Ns": 8,
+      "Ms": 2,
+      "Mo": 2
+     },
+     "self_wins_at": [
+      {
+       "Ns": 8,
+       "Ms": 2,
+       "Mo": 2,
+       "H": 2,
+       "delta_self_win_from_self_improve": 0.1651785714,
+       "delta_self_win_from_opp_delay": 0.0267857143,
+       "self_improve_better": true,
+       "opp_delay_better": false,
+       "equal": false,
+       "delta_E_T_self": -0.75,
+       "delta_E_T_opp": 1.5
+      },
+      {
+       "Ns": 8,
+       "Ms": 2,
+       "Mo": 2,
+       "H": 3,
+       "delta_self_win_from_self_improve": 0.1651785714,
+       "delta_self_win_from_opp_delay": 0.0650510204,
+       "self_improve_better": true,
+       "opp_delay_better": false,
+       "equal": false,
+       "delta_E_T_self": -0.75,
+       "delta_E_T_opp": 1.5
+      },
+      {
+       "Ns": 8,
+       "Ms": 2,
+       "Mo": 2,
+       "H": 4,
+       "delta_self_win_from_self_improve": 0.1524234694,
+       "delta_self_win_from_opp_delay": 0.1033163265,
+       "self_improve_better": true,
+       "opp_delay_better": false,
+       "equal": false,
+       "delta_E_T_self": -0.75,
+       "delta_E_T_opp": 1.5
+      }
+     ],
+     "opp_wins_at": [
+      {
+       "Ns": 8,
+       "Ms": 2,
+       "Mo": 2,
+       "H": 6,
+       "delta_self_win_from_self_improve": 0.1352040816,
+       "delta_self_win_from_opp_delay": 0.1530612245,
+       "self_improve_better": false,
+       "opp_delay_better": true,
+       "equal": false,
+       "delta_E_T_self": -0.75,
+       "delta_E_T_opp": 1.5
+      },
+      {
+       "Ns": 8,
+       "Ms": 2,
+       "Mo": 2,
+       "H": 8,
+       "delta_self_win_from_self_improve": 0.1339285714,
+       "delta_self_win_from_opp_delay": 0.1607142857,
+       "self_improve_better": false,
+       "opp_delay_better": true,
+       "equal": false,
+       "delta_E_T_self": -0.75,
+       "delta_E_T_opp": 1.5
+      }
+     ]
+    },
+    "error_cause_zh": "G1=鲜花 时 starter 边际最高、starter_fin2 为 0；G2=水晶翼 时完全反转。不同目标下同一张卡价值不同，不能脱离目标给卡固定总分；race 中同一等待变化在不同 H 下胜负也反转。"
+   }
+  }
+ ],
+ "found_count": 11,
+ "run": {
+  "elapsed_sec": 0.03,
+  "rss_start_mb": 303.6,
+  "rss_end_mb": 303.6
+ }
+}
