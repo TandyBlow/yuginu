@@ -1,0 +1,371 @@
+{
+ "meta": {
+  "seed": 7,
+  "target_card": 36458063,
+  "cfg": {
+   "group": "B",
+   "max_hand": 2,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": true,
+   "allow_opp_given": true,
+   "allow_opp_generic_monster": false,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 5000,
+   "time_limit": 25.0,
+   "max_solutions": 4,
+   "max_providers": 40,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  }
+ },
+ "plans_found": 80,
+ "stats": {
+  "nodes": 1239,
+  "candidates": 901,
+  "pruned": 0,
+  "propagations": 1288,
+  "cache_hits": 2,
+  "unsat_hits": 0,
+  "solutions": 320,
+  "duplicates": 0,
+  "first_solution_sec": 1.72,
+  "exhausted": false,
+  "elapsed_sec": 2.072,
+  "wall_sec": 2.072,
+  "rss_mb": 40.6
+ },
+ "provider_card_histogram": {
+  "7868571": 7,
+  "43340443": 12,
+  "15146890": 7,
+  "17390179": 7,
+  "24019092": 7,
+  "24131534": 7,
+  "33256280": 7,
+  "43857222": 7,
+  "45103815": 7,
+  "47558785": 6,
+  "57448410": 6,
+  "60473572": 6,
+  "61639289": 6,
+  "84749824": 12,
+  "94662235": 12,
+  "11593137": 12,
+  "30888983": 12,
+  "41420027": 12,
+  "92512625": 8
+ },
+ "known_shenzhi_plans": 12,
+ "shenzhi_plan": {
+  "hand": [
+   36458063,
+   7868571
+  ],
+  "hand_names": [
+   "魔女的一击",
+   "炼装勇士·银鸟"
+  ],
+  "our_szone": [],
+  "opp_szone": [
+   41420027
+  ],
+  "effect": "e1",
+  "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：魔女的一击(36458063)、炼装勇士·银鸟(7868571)\n  对方魔陷区：神之宣告(41420027)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n  第2回合：\n    - 通常召唤 炼装勇士·银鸟(7868571)\n    - 对方发动 神之宣告(41420027)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 神之宣告(41420027) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=神之宣告(41420027)；SUMMONEE#2=炼装勇士·银鸟(7868571)",
+  "verification": {
+   "verified_level": "L6_full_route_replay",
+   "level_ok": true,
+   "levels": {
+    "L0": true,
+    "L1": true,
+    "L2": true,
+    "L3": true,
+    "L4": true,
+    "L5": true,
+    "L6": true
+   },
+   "failure_reason": null,
+   "target_activated": true,
+   "target_negated": false,
+   "target_offered": true,
+   "offered_count": 1,
+   "prefix_ok": true,
+   "prefix_bad": null,
+   "resource_check": {
+    "ops": [
+     {
+      "op": "destroy",
+      "owner": "opponent",
+      "ok": true,
+      "opp_decrease": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 1,
+       "fzone": 0
+      },
+      "moved_out": 5
+     }
+    ]
+   },
+   "init_counts": {
+    "0": {
+     "hand": 2,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 0,
+     "removed": 0,
+     "fzone": 0,
+     "extra": 0
+    },
+    "1": {
+     "hand": 5,
+     "mzone": 0,
+     "szone": 1,
+     "grave": 0,
+     "removed": 0,
+     "fzone": 0,
+     "extra": 0
+    }
+   },
+   "final_counts": {
+    "0": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 2,
+     "removed": 0,
+     "fzone": 0,
+     "extra": 0
+    },
+    "1": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 6,
+     "removed": 0,
+     "fzone": 0,
+     "extra": 0
+    }
+   },
+   "lp": [
+    8000,
+    4000
+   ],
+   "event_kinds": {
+    "new_turn": 3,
+    "new_phase": 11,
+    "move": 10,
+    "set": 1,
+    "summoning": 1,
+    "chain_activate": 2,
+    "pay_lp": 1,
+    "chain_solved": 2,
+    "chain_end": 2
+   },
+   "replay_diff": null
+  }
+ },
+ "cegar_darklord_counterexample": {
+  "rules": [
+   {
+    "kind": "own_summon_trigger",
+    "target_card": 36458063,
+    "event": "EVENT_SUMMON_SUCCESS",
+    "card": 263926,
+    "effect": "e4",
+    "reason": "engine did not activate assumed trigger in this context",
+    "evidence": {
+     "verification": "L1_abstract_satisfiable",
+     "step": "s2"
+    }
+   },
+   {
+    "kind": "negates_target_activation",
+    "target_card": 36458063,
+    "event": "EVENT_CHAIN_NEGATED",
+    "card": 47297616,
+    "effect": "e3",
+    "reason": "provider negated target activation in engine",
+    "evidence": {
+     "verification": "L3_target_activation_opportunity",
+     "provider_step": "s3",
+     "target_effect": "e3"
+    }
+   }
+  ],
+  "final": false,
+  "log": [
+   {
+    "iteration": 0,
+    "rules": [],
+    "stats": {
+     "nodes": 342,
+     "candidates": 142,
+     "pruned": 0,
+     "propagations": 58,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 8,
+     "duplicates": 0,
+     "first_solution_sec": 2.726,
+     "exhausted": false,
+     "elapsed_sec": 2.73
+    },
+    "plans": 2,
+    "attempts": [
+     {
+      "rank": 0,
+      "target_effect": "e3",
+      "hand": [
+       36458063,
+       263926
+      ],
+      "verified_level": "L1_abstract_satisfiable",
+      "failure_reason": "precondition_step_not_executed",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      }
+     }
+    ],
+    "outcome": "refined",
+    "new_rules": [
+     {
+      "kind": "own_summon_trigger",
+      "target_card": 36458063,
+      "event": "EVENT_SUMMON_SUCCESS",
+      "card": 263926,
+      "effect": "e4",
+      "reason": "engine did not activate assumed trigger in this context",
+      "evidence": {
+       "verification": "L1_abstract_satisfiable",
+       "step": "s2"
+      }
+     }
+    ]
+   },
+   {
+    "iteration": 1,
+    "rules": [
+     {
+      "kind": "own_summon_trigger",
+      "target_card": 36458063,
+      "event": "EVENT_SUMMON_SUCCESS",
+      "card": 263926,
+      "effect": "e4",
+      "reason": "engine did not activate assumed trigger in this context",
+      "evidence": {
+       "verification": "L1_abstract_satisfiable",
+       "step": "s2"
+      }
+     }
+    ],
+    "stats": {
+     "nodes": 339,
+     "candidates": 141,
+     "pruned": 1,
+     "propagations": 58,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 8,
+     "duplicates": 0,
+     "first_solution_sec": 0.091,
+     "exhausted": false,
+     "elapsed_sec": 0.095
+    },
+    "plans": 2,
+    "attempts": [
+     {
+      "rank": 0,
+      "target_effect": "e3",
+      "hand": [
+       36458063,
+       423585
+      ],
+      "verified_level": "L3_target_activation_opportunity",
+      "failure_reason": "target_activation_negated",
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      }
+     }
+    ],
+    "outcome": "refined",
+    "new_rules": [
+     {
+      "kind": "negates_target_activation",
+      "target_card": 36458063,
+      "event": "EVENT_CHAIN_NEGATED",
+      "card": 47297616,
+      "effect": "e3",
+      "reason": "provider negated target activation in engine",
+      "evidence": {
+       "verification": "L3_target_activation_opportunity",
+       "provider_step": "s3",
+       "target_effect": "e3"
+      }
+     }
+    ]
+   },
+   {
+    "iteration": 2,
+    "rules": [
+     {
+      "kind": "own_summon_trigger",
+      "target_card": 36458063,
+      "event": "EVENT_SUMMON_SUCCESS",
+      "card": 263926,
+      "effect": "e4",
+      "reason": "engine did not activate assumed trigger in this context",
+      "evidence": {
+       "verification": "L1_abstract_satisfiable",
+       "step": "s2"
+      }
+     },
+     {
+      "kind": "negates_target_activation",
+      "target_card": 36458063,
+      "event": "EVENT_CHAIN_NEGATED",
+      "card": 47297616,
+      "effect": "e3",
+      "reason": "provider negated target activation in engine",
+      "evidence": {
+       "verification": "L3_target_activation_opportunity",
+       "provider_step": "s3",
+       "target_effect": "e3"
+      }
+     }
+    ],
+    "stats": {
+     "nodes": 120,
+     "candidates": 46,
+     "pruned": 2,
+     "propagations": 42,
+     "cache_hits": 1,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.051
+    },
+    "plans": 0,
+    "attempts": [],
+    "outcome": "no_plan"
+   }
+  ]
+ }
+}

@@ -1,0 +1,3550 @@
+{
+ "meta": {
+  "target_card": 36458063,
+  "seed": 7
+ },
+ "A_full_route": {
+  "verified_level": "L6_full_route_replay",
+  "levels": {
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": true,
+   "L5": true,
+   "L6": true
+  },
+  "failure_reason": null,
+  "target_activated": true,
+  "init_counts": {
+   "0": {
+    "hand": 4,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 5,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "final_counts": {
+   "0": {
+    "hand": 0,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 4,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 0,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 5,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "lp": [
+   8000,
+   8000
+  ],
+  "event_kinds": {
+   "new_turn": 3,
+   "new_phase": 11,
+   "move": 14,
+   "set": 1,
+   "summoning": 2,
+   "summoned": 2,
+   "chain_activate": 4,
+   "chain_solved": 3,
+   "chain_end": 3,
+   "chain_negated": 1
+  },
+  "ledger": {
+   "initial_hand": [
+    36458063,
+    78700060,
+    7672244,
+    423585
+   ],
+   "initial_hand_names": [
+    "魔女的一击",
+    "死灵骑士",
+    "紫炎的间者",
+    "召唤僧"
+   ],
+   "initial_field": {
+    "our_mzone": [],
+    "our_szone": [],
+    "opp_mzone": [],
+    "opp_szone": []
+   },
+   "initial_opp_hand_count": 5,
+   "final_counts": {
+    "0": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 4,
+     "removed": 0
+    },
+    "1": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 5,
+     "removed": 0
+    }
+   },
+   "lp": [
+    8000,
+    8000
+   ],
+   "chain_activates": [
+    {
+     "code": 7672244,
+     "controller": 0
+    },
+    {
+     "code": 423585,
+     "controller": 0
+    },
+    {
+     "code": 78700060,
+     "controller": 1
+    },
+    {
+     "code": 36458063,
+     "controller": 0
+    }
+   ],
+   "witch_attributed_opp_destroyed": {
+    "count": 5,
+    "cards": [
+     {
+      "code": 12580477,
+      "from_loc": 2
+     },
+     {
+      "code": 12580477,
+      "from_loc": 2
+     },
+     {
+      "code": 12580477,
+      "from_loc": 2
+     },
+     {
+      "code": 12580477,
+      "from_loc": 2
+     },
+     {
+      "code": 12580477,
+      "from_loc": 2
+     }
+    ],
+    "note": "moves from opponent hand/field to grave/removed occurring after target card chain_activate"
+   },
+   "moves_count": 14
+  },
+  "policy": {
+   "used_steps": [
+    0,
+    1,
+    2,
+    3,
+    6
+   ],
+   "target_chosen": true,
+   "target_i": 28,
+   "offered": [
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "chain:0:c36458063:d0:8:0"
+    }
+   ],
+   "failures": [],
+   "final_our_turn": 2
+  },
+  "actions": [
+   {
+    "i": 0,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "sset:c36458063:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 4
+    }
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/8/0",
+    "choice": {
+     "kind": "b",
+     "value": "000800"
+    }
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c78700060:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 10,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 11,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 12,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 13,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 14,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "activate:c7672244:2:0:d0",
+    "choice": {
+     "kind": "i",
+     "value": 5
+    }
+   },
+   {
+    "i": 15,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/8/1",
+    "choice": {
+     "kind": "b",
+     "value": "000801"
+    }
+   },
+   {
+    "i": 16,
+    "prompt": "SELECT_CARD",
+    "player": 0,
+    "label": "select:c78700060@p0:4:0",
+    "choice": {
+     "kind": "b",
+     "value": "0100"
+    }
+   },
+   {
+    "i": 17,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 18,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 19,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:1/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "010400"
+    }
+   },
+   {
+    "i": 20,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 21,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 22,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c423585:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 23,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 24,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 25,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 26,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 27,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 28,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "chain:0:c36458063:d0:8:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 29,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 30,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   }
+  ],
+  "events": [
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 36458063,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 10
+    },
+    "reason": 0
+   },
+   {
+    "kind": "set",
+    "code": 36458063,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 10
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 78700060,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 0
+   },
+   {
+    "kind": "chain_activate",
+    "code": 7672244,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 16
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 1024
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 423585,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "chain_activate",
+    "code": 423585,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "chain_activate",
+    "code": 78700060,
+    "controller": 1,
+    "info": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 130
+   },
+   {
+    "kind": "chain_negated"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 2,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "chain_activate",
+    "code": 36458063,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    }
+   },
+   {
+    "kind": "move",
+    "code": 12580477,
+    "from": {
+     "player": 1,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "move",
+    "code": 12580477,
+    "from": {
+     "player": 1,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "move",
+    "code": 12580477,
+    "from": {
+     "player": 1,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 2,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "move",
+    "code": 12580477,
+    "from": {
+     "player": 1,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 3,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "move",
+    "code": 12580477,
+    "from": {
+     "player": 1,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 4,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "move",
+    "code": 36458063,
+    "from": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 3,
+     "position": 5
+    },
+    "reason": 1024
+   },
+   {
+    "kind": "chain_end"
+   }
+  ],
+  "plan": {
+   "rank": 1,
+   "target_card": 36458063,
+   "target_name": "魔女的一击",
+   "target_effect": "e3",
+   "hand": [
+    {
+     "card": 36458063,
+     "name": "魔女的一击(36458063)"
+    },
+    {
+     "card": 78700060,
+     "name": "死灵骑士(78700060)"
+    },
+    {
+     "card": 7672244,
+     "name": "紫炎的间者(7672244)"
+    },
+    {
+     "card": 423585,
+     "name": "召唤僧(423585)"
+    }
+   ],
+   "our_mzone": [],
+   "our_szone": [],
+   "opp_mzone": [],
+   "opp_szone": [],
+   "opp_hand_count": 5,
+   "givens": [],
+   "schedule": [
+    {
+     "turn": 1,
+     "op": "set_trap",
+     "card": 36458063,
+     "name": "魔女的一击",
+     "effect": null,
+     "actor": "self",
+     "target": [],
+     "chain": false,
+     "chain_pos": null,
+     "outcomes": [
+      {
+       "op": "set_szone"
+      }
+     ]
+    },
+    {
+     "turn": 1,
+     "op": "summon",
+     "card": 78700060,
+     "name": "死灵骑士",
+     "effect": null,
+     "actor": "self",
+     "target": [],
+     "chain": false,
+     "chain_pos": null,
+     "outcomes": [
+      {
+       "op": "onfield_monster"
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "op": "activate_card",
+     "card": 7672244,
+     "name": "紫炎的间者",
+     "effect": "e1",
+     "actor": "self",
+     "target": [
+      78700060
+     ],
+     "chain": false,
+     "chain_pos": null,
+     "outcomes": [
+      {
+       "op": "control_change",
+       "card": 78700060,
+       "to": "opp"
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "op": "summon",
+     "card": 423585,
+     "name": "召唤僧",
+     "effect": null,
+     "actor": "self",
+     "target": [],
+     "chain": false,
+     "chain_pos": null,
+     "outcomes": [
+      {
+       "op": "onfield_monster"
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "op": "trigger_effect",
+     "card": 423585,
+     "name": "召唤僧",
+     "effect": "e1",
+     "actor": "self",
+     "target": [],
+     "chain": true,
+     "chain_pos": 1,
+     "outcomes": [
+      {
+       "op": "monster_effect_activation"
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "op": "chain_activate",
+     "card": 78700060,
+     "name": "死灵骑士",
+     "effect": "e2",
+     "actor": "opp",
+     "target": [],
+     "chain": true,
+     "chain_pos": 2,
+     "outcomes": [
+      {
+       "op": "event",
+       "event": "EVENT_CHAIN_NEGATED",
+       "actor": "opp",
+       "mandatory": true
+      },
+      {
+       "op": "capability",
+       "name": "negate_activation",
+       "actor": "opp"
+      }
+     ]
+    },
+    {
+     "turn": 2,
+     "op": "activate_card",
+     "card": 36458063,
+     "name": "魔女的一击",
+     "effect": "e3",
+     "actor": "self",
+     "target": [],
+     "chain": true,
+     "chain_pos": 3,
+     "outcomes": [
+      {
+       "op": "destroy",
+       "target_owner": "opponent",
+       "controller": null
+      },
+      {
+       "op": "event",
+       "event": "EVENT_DESTROYED"
+      },
+      {
+       "op": "event",
+       "event": "EVENT_DESTROY"
+      }
+     ]
+    }
+   ],
+   "chain": [
+    {
+     "card": 423585,
+     "effect_id": "e1",
+     "actor": "self",
+     "chain_pos": 1,
+     "sid": "s4",
+     "op": "trigger_effect"
+    },
+    {
+     "card": 78700060,
+     "effect_id": "e2",
+     "actor": "opp",
+     "chain_pos": 2,
+     "sid": "s5",
+     "op": "chain_activate"
+    },
+    {
+     "card": 36458063,
+     "effect_id": "e3",
+     "actor": "self",
+     "chain_pos": 3,
+     "sid": "s6",
+     "op": "activate_card"
+    }
+   ],
+   "variables": {
+    "PROV#1": 78700060,
+    "ACT#3": 423585
+   },
+   "assumptions": [
+    "opponent_initial_hand_5"
+   ],
+   "unverified": [],
+   "open_conditions": [],
+   "notes": [
+    "release_self_cost:78700060"
+   ],
+   "resource_estimate": {
+    "hand_cards": 4,
+    "hand_ids": [
+     36458063,
+     78700060,
+     7672244,
+     423585
+    ],
+    "givens": 0,
+    "turns": 2,
+    "normal_summons": 2,
+    "ns_by_turn": {
+     "1": 1,
+     "2": 1
+    }
+   },
+   "budget": {
+    "nodes": 1002,
+    "candidates": 725,
+    "pruned": 0,
+    "propagations": 94,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 2,
+    "duplicates": 0,
+    "first_solution_sec": 2.413,
+    "exhausted": true,
+    "elapsed_sec": 2.414
+   },
+   "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、召唤僧(423585)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=召唤僧(423585)"
+  }
+ },
+ "B_same_initial_no_witch_activation": {
+  "verified_level": "L3_target_activation_opportunity",
+  "levels": {
+   "L0": true,
+   "L1": true,
+   "L2": true,
+   "L3": true,
+   "L4": false,
+   "L5": false,
+   "L6": false
+  },
+  "failure_reason": "target_activation_not_observed",
+  "target_activated": false,
+  "init_counts": {
+   "0": {
+    "hand": 4,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 5,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "final_counts": {
+   "0": {
+    "hand": 0,
+    "mzone": 0,
+    "szone": 1,
+    "grave": 3,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 5,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "lp": [
+   8000,
+   8000
+  ],
+  "event_kinds": {
+   "new_turn": 9,
+   "new_phase": 35,
+   "move": 8,
+   "set": 1,
+   "summoning": 2,
+   "summoned": 2,
+   "chain_activate": 3,
+   "chain_solved": 2,
+   "chain_end": 2,
+   "chain_negated": 1
+  },
+  "ledger": {
+   "initial_hand": [
+    36458063,
+    78700060,
+    7672244,
+    423585
+   ],
+   "initial_hand_names": [
+    "魔女的一击",
+    "死灵骑士",
+    "紫炎的间者",
+    "召唤僧"
+   ],
+   "initial_field": {
+    "our_mzone": [],
+    "our_szone": [],
+    "opp_mzone": [],
+    "opp_szone": []
+   },
+   "initial_opp_hand_count": 5,
+   "final_counts": {
+    "0": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 1,
+     "grave": 3,
+     "removed": 0
+    },
+    "1": {
+     "hand": 5,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 0,
+     "removed": 0
+    }
+   },
+   "lp": [
+    8000,
+    8000
+   ],
+   "chain_activates": [
+    {
+     "code": 7672244,
+     "controller": 0
+    },
+    {
+     "code": 423585,
+     "controller": 0
+    },
+    {
+     "code": 78700060,
+     "controller": 1
+    }
+   ],
+   "witch_attributed_opp_destroyed": {
+    "count": 0,
+    "cards": [],
+    "note": "moves from opponent hand/field to grave/removed occurring after target card chain_activate"
+   },
+   "moves_count": 8
+  },
+  "policy": {
+   "used_steps": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "target_chosen": false,
+   "target_i": null,
+   "offered": [
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "chain:0:c36458063:d0:8:0"
+    }
+   ],
+   "failures": [],
+   "final_our_turn": 5
+  },
+  "actions": [
+   {
+    "i": 0,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "sset:c36458063:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 4
+    }
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/8/0",
+    "choice": {
+     "kind": "b",
+     "value": "000800"
+    }
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c78700060:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 10,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 11,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 12,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 13,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 14,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "activate:c7672244:2:0:d0",
+    "choice": {
+     "kind": "i",
+     "value": 5
+    }
+   },
+   {
+    "i": 15,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/8/1",
+    "choice": {
+     "kind": "b",
+     "value": "000801"
+    }
+   },
+   {
+    "i": 16,
+    "prompt": "SELECT_CARD",
+    "player": 0,
+    "label": "select:c78700060@p0:4:0",
+    "choice": {
+     "kind": "b",
+     "value": "0100"
+    }
+   },
+   {
+    "i": 17,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 18,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 19,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:1/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "010400"
+    }
+   },
+   {
+    "i": 20,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 21,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 22,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c423585:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 23,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 24,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 25,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 26,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 27,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 28,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 29,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 30,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 31,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 32,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 33,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 34,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 35,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 36,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 37,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 38,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 39,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 40,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 41,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   }
+  ],
+  "events": [
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 36458063,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 10
+    },
+    "reason": 0
+   },
+   {
+    "kind": "set",
+    "code": 36458063,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 10
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 78700060,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 0
+   },
+   {
+    "kind": "chain_activate",
+    "code": 7672244,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 16
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 8,
+     "sequence": 1,
+     "position": 5
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 1024
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 423585,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "chain_activate",
+    "code": 423585,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "chain_activate",
+    "code": 78700060,
+    "controller": 1,
+    "info": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 130
+   },
+   {
+    "kind": "chain_negated"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 2,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   }
+  ]
+ },
+ "B_note": "same initial hand/state; W is set but its activation is skipped at the chain prompt",
+ "C_without_witch_card_alternative_line": {
+  "verified_level": "L1_abstract_satisfiable",
+  "levels": {
+   "L0": true,
+   "L1": true,
+   "L2": false,
+   "L3": false,
+   "L4": false,
+   "L5": false,
+   "L6": false
+  },
+  "failure_reason": "preconditions_unverified",
+  "target_activated": false,
+  "init_counts": {
+   "0": {
+    "hand": 3,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 5,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "final_counts": {
+   "0": {
+    "hand": 0,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 3,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   },
+   "1": {
+    "hand": 5,
+    "mzone": 0,
+    "szone": 0,
+    "grave": 0,
+    "removed": 0,
+    "fzone": 0,
+    "extra": 0
+   }
+  },
+  "lp": [
+   8000,
+   8000
+  ],
+  "event_kinds": {
+   "new_turn": 9,
+   "new_phase": 35,
+   "move": 7,
+   "summoning": 2,
+   "summoned": 2,
+   "chain_activate": 3,
+   "chain_solved": 2,
+   "chain_end": 2,
+   "chain_negated": 1
+  },
+  "ledger": {
+   "initial_hand": [
+    78700060,
+    7672244,
+    423585
+   ],
+   "initial_hand_names": [
+    "死灵骑士",
+    "紫炎的间者",
+    "召唤僧"
+   ],
+   "initial_field": {
+    "our_mzone": [],
+    "our_szone": [],
+    "opp_mzone": [],
+    "opp_szone": []
+   },
+   "initial_opp_hand_count": 5,
+   "final_counts": {
+    "0": {
+     "hand": 0,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 3,
+     "removed": 0
+    },
+    "1": {
+     "hand": 5,
+     "mzone": 0,
+     "szone": 0,
+     "grave": 0,
+     "removed": 0
+    }
+   },
+   "lp": [
+    8000,
+    8000
+   ],
+   "chain_activates": [
+    {
+     "code": 7672244,
+     "controller": 0
+    },
+    {
+     "code": 423585,
+     "controller": 0
+    },
+    {
+     "code": 78700060,
+     "controller": 1
+    }
+   ],
+   "witch_attributed_opp_destroyed": {
+    "count": 0,
+    "cards": [],
+    "note": "moves from opponent hand/field to grave/removed occurring after target card chain_activate"
+   },
+   "moves_count": 7
+  },
+  "policy": {
+   "used_steps": [
+    0,
+    1,
+    2
+   ],
+   "target_chosen": false,
+   "target_i": null,
+   "offered": [],
+   "failures": [],
+   "final_our_turn": 5
+  },
+  "actions": [
+   {
+    "i": 0,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c78700060:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 10,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "activate:c7672244:2:0:d0",
+    "choice": {
+     "kind": "i",
+     "value": 5
+    }
+   },
+   {
+    "i": 11,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/8/0",
+    "choice": {
+     "kind": "b",
+     "value": "000800"
+    }
+   },
+   {
+    "i": 12,
+    "prompt": "SELECT_CARD",
+    "player": 0,
+    "label": "select:c78700060@p0:4:0",
+    "choice": {
+     "kind": "b",
+     "value": "0100"
+    }
+   },
+   {
+    "i": 13,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 14,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 15,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:1/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "010400"
+    }
+   },
+   {
+    "i": 16,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 17,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 18,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "summon:c423585:2:0",
+    "choice": {
+     "kind": "i",
+     "value": 0
+    }
+   },
+   {
+    "i": 19,
+    "prompt": "SELECT_PLACE",
+    "player": 0,
+    "label": "place:0/4/0",
+    "choice": {
+     "kind": "b",
+     "value": "000400"
+    }
+   },
+   {
+    "i": 20,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 21,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 22,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 23,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 24,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 25,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 26,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 27,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 28,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 29,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 30,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 31,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 32,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 33,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 34,
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 35,
+    "prompt": "SELECT_CHAIN",
+    "player": 1,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   },
+   {
+    "i": 36,
+    "prompt": "SELECT_IDLECMD",
+    "player": 1,
+    "label": "to_ep",
+    "choice": {
+     "kind": "i",
+     "value": 7
+    }
+   },
+   {
+    "i": 37,
+    "prompt": "SELECT_CHAIN",
+    "player": 0,
+    "label": "no_chain",
+    "choice": {
+     "kind": "i",
+     "value": -1
+    }
+   }
+  ],
+  "events": [
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 78700060,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 0
+   },
+   {
+    "kind": "chain_activate",
+    "code": 7672244,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 16
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "move",
+    "code": 7672244,
+    "from": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 1024
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 0
+   },
+   {
+    "kind": "summoning",
+    "code": 423585,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "summoned"
+   },
+   {
+    "kind": "chain_activate",
+    "code": 423585,
+    "controller": 0,
+    "info": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "chain_activate",
+    "code": 78700060,
+    "controller": 1,
+    "info": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    }
+   },
+   {
+    "kind": "move",
+    "code": 78700060,
+    "from": {
+     "player": 1,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 130
+   },
+   {
+    "kind": "chain_negated"
+   },
+   {
+    "kind": "move",
+    "code": 423585,
+    "from": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 2,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 1
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_turn",
+    "player": 0
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   },
+   {
+    "kind": "new_phase"
+   }
+  ]
+ },
+ "C_note": "same field, hand without W; the remaining 3-card line still negates own summon but destroys 0 opponent cards",
+ "D_remove_component_replan": {
+  "forbidden": [
+   7672244
+  ],
+  "stats": {
+   "nodes": 1500,
+   "candidates": 879,
+   "pruned": 0,
+   "propagations": 94,
+   "cache_hits": 0,
+   "unsat_hits": 0,
+   "solutions": 5,
+   "duplicates": 0,
+   "first_solution_sec": 0.6,
+   "exhausted": true,
+   "elapsed_sec": 0.605,
+   "wall_sec": 0.605,
+   "rss_mb": 298.5
+  },
+  "plans_found": 4,
+  "plans": [
+   {
+    "hand": [
+     36458063,
+     78700060,
+     23920796,
+     31036355,
+     263926
+    ],
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、迷拟宝箱鬼·三头犬(23920796)、强制转移(31036355)、独法师(263926)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方触发效果 迷拟宝箱鬼·三头犬(23920796)（e1）→在对方场上特殊召唤\n    - 我方发动 强制转移(31036355)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 独法师(263926)\n    - 我方触发效果 独法师(263926)（e4）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 独法师(263926) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=独法师(263926)",
+    "verify": {
+     "verified_level": "L1_abstract_satisfiable",
+     "level_ok": false,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "failure_reason": "planned_idle_action_unavailable",
+     "target_activated": false,
+     "target_negated": null,
+     "target_offered": false,
+     "offered_count": 0,
+     "prefix_ok": false,
+     "prefix_bad": {
+      "step": "s2",
+      "op": "trigger_effect",
+      "card": 23920796
+     },
+     "resource_check": {
+      "not_activated": true
+     },
+     "init_counts": {
+      "0": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 3,
+       "mzone": 1,
+       "szone": 1,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 9,
+      "new_phase": 35,
+      "move": 2,
+      "set": 1,
+      "summoning": 1,
+      "summoned": 1
+     },
+     "replay_diff": null
+    }
+   },
+   {
+    "hand": [
+     36458063,
+     78700060,
+     23920796,
+     31036355,
+     423585
+    ],
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、迷拟宝箱鬼·三头犬(23920796)、强制转移(31036355)、召唤僧(423585)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方触发效果 迷拟宝箱鬼·三头犬(23920796)（e1）→在对方场上特殊召唤\n    - 我方发动 强制转移(31036355)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=召唤僧(423585)",
+    "verify": {
+     "verified_level": "L1_abstract_satisfiable",
+     "level_ok": false,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "failure_reason": "planned_idle_action_unavailable",
+     "target_activated": false,
+     "target_negated": null,
+     "target_offered": false,
+     "offered_count": 0,
+     "prefix_ok": false,
+     "prefix_bad": {
+      "step": "s2",
+      "op": "trigger_effect",
+      "card": 23920796
+     },
+     "resource_check": {
+      "not_activated": true
+     },
+     "init_counts": {
+      "0": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 2,
+       "mzone": 0,
+       "szone": 1,
+       "grave": 2,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 9,
+      "new_phase": 35,
+      "move": 5,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 2,
+      "chain_negated": 1,
+      "chain_solved": 1,
+      "chain_end": 1
+     },
+     "replay_diff": null
+    }
+   },
+   {
+    "hand": [
+     36458063,
+     78700060,
+     23920796,
+     31036355,
+     3019642
+    ],
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、迷拟宝箱鬼·三头犬(23920796)、强制转移(31036355)、电子暗黑龙骨(3019642)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方触发效果 迷拟宝箱鬼·三头犬(23920796)（e1）→在对方场上特殊召唤\n    - 我方发动 强制转移(31036355)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 电子暗黑龙骨(3019642)\n    - 我方触发效果 电子暗黑龙骨(3019642)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 电子暗黑龙骨(3019642) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#4=电子暗黑龙骨(3019642)",
+    "verify": {
+     "verified_level": "L1_abstract_satisfiable",
+     "level_ok": false,
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "failure_reason": "planned_idle_action_unavailable",
+     "target_activated": false,
+     "target_negated": null,
+     "target_offered": false,
+     "offered_count": 0,
+     "prefix_ok": false,
+     "prefix_bad": {
+      "step": "s2",
+      "op": "trigger_effect",
+      "card": 23920796
+     },
+     "resource_check": {
+      "not_activated": true
+     },
+     "init_counts": {
+      "0": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 2,
+       "mzone": 0,
+       "szone": 1,
+       "grave": 2,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "event_kinds": {
+      "new_turn": 9,
+      "new_phase": 35,
+      "move": 5,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 2,
+      "chain_negated": 1,
+      "chain_solved": 1,
+      "chain_end": 1
+     },
+     "replay_diff": null
+    }
+   }
+  ],
+  "cegar": {
+   "final": false,
+   "rules": [
+    {
+     "kind": "own_summon_trigger",
+     "target_card": 36458063,
+     "event": "EVENT_SUMMON_SUCCESS",
+     "card": 23920796,
+     "effect": "e1",
+     "reason": "engine did not activate assumed trigger in this context",
+     "evidence": {
+      "verification": "L1_abstract_satisfiable",
+      "step": "s2"
+     }
+    },
+    {
+     "kind": "own_summon_trigger",
+     "target_card": 36458063,
+     "event": "EVENT_SUMMON_SUCCESS",
+     "card": 80551022,
+     "effect": "e1",
+     "reason": "engine did not activate assumed trigger in this context",
+     "evidence": {
+      "verification": "L1_abstract_satisfiable",
+      "step": "s2"
+     }
+    }
+   ],
+   "log": [
+    {
+     "iteration": 0,
+     "rules": [],
+     "stats": {
+      "nodes": 1500,
+      "candidates": 879,
+      "pruned": 0,
+      "propagations": 90,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 0.61,
+      "exhausted": true,
+      "elapsed_sec": 0.612
+     },
+     "plans": 2,
+     "attempts": [
+      {
+       "rank": 0,
+       "target_effect": "e3",
+       "hand": [
+        36458063,
+        78700060,
+        23920796,
+        31036355,
+        263926
+       ],
+       "verified_level": "L1_abstract_satisfiable",
+       "failure_reason": "planned_idle_action_unavailable",
+       "levels": {
+        "L0": true,
+        "L1": true,
+        "L2": false,
+        "L3": false,
+        "L4": false,
+        "L5": false,
+        "L6": false
+       }
+      }
+     ],
+     "outcome": "refined",
+     "new_rules": [
+      {
+       "kind": "own_summon_trigger",
+       "target_card": 36458063,
+       "event": "EVENT_SUMMON_SUCCESS",
+       "card": 23920796,
+       "effect": "e1",
+       "reason": "engine did not activate assumed trigger in this context",
+       "evidence": {
+        "verification": "L1_abstract_satisfiable",
+        "step": "s2"
+       }
+      }
+     ]
+    },
+    {
+     "iteration": 1,
+     "rules": [
+      {
+       "kind": "own_summon_trigger",
+       "target_card": 36458063,
+       "event": "EVENT_SUMMON_SUCCESS",
+       "card": 23920796,
+       "effect": "e1",
+       "reason": "engine did not activate assumed trigger in this context",
+       "evidence": {
+        "verification": "L1_abstract_satisfiable",
+        "step": "s2"
+       }
+      }
+     ],
+     "stats": {
+      "nodes": 1500,
+      "candidates": 678,
+      "pruned": 27,
+      "propagations": 63,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 0.538,
+      "exhausted": true,
+      "elapsed_sec": 0.541
+     },
+     "plans": 2,
+     "attempts": [
+      {
+       "rank": 0,
+       "target_effect": "e3",
+       "hand": [
+        36458063,
+        78700060,
+        80551022,
+        31036355,
+        263926
+       ],
+       "verified_level": "L1_abstract_satisfiable",
+       "failure_reason": "planned_idle_action_unavailable",
+       "levels": {
+        "L0": true,
+        "L1": true,
+        "L2": false,
+        "L3": false,
+        "L4": false,
+        "L5": false,
+        "L6": false
+       }
+      }
+     ],
+     "outcome": "refined",
+     "new_rules": [
+      {
+       "kind": "own_summon_trigger",
+       "target_card": 36458063,
+       "event": "EVENT_SUMMON_SUCCESS",
+       "card": 80551022,
+       "effect": "e1",
+       "reason": "engine did not activate assumed trigger in this context",
+       "evidence": {
+        "verification": "L1_abstract_satisfiable",
+        "step": "s2"
+       }
+      }
+     ]
+    },
+    {
+     "iteration": 2,
+     "rules": [
+      {
+       "kind": "own_summon_trigger",
+       "target_card": 36458063,
+       "event": "EVENT_SUMMON_SUCCESS",
+       "card": 23920796,
+       "effect": "e1",
+       "reason": "engine did not activate assumed trigger in this context",
+       "evidence": {
+        "verification": "L1_abstract_satisfiable",
+        "step": "s2"
+       }
+      },
+      {
+       "kind": "own_summon_trigger",
+       "target_card": 36458063,
+       "event": "EVENT_SUMMON_SUCCESS",
+       "card": 80551022,
+       "effect": "e1",
+       "reason": "engine did not activate assumed trigger in this context",
+       "evidence": {
+        "verification": "L1_abstract_satisfiable",
+        "step": "s2"
+       }
+      }
+     ],
+     "stats": {
+      "nodes": 576,
+      "candidates": 228,
+      "pruned": 36,
+      "propagations": 52,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 8,
+      "duplicates": 0,
+      "first_solution_sec": 0.195,
+      "exhausted": false,
+      "elapsed_sec": 0.2
+     },
+     "plans": 2,
+     "attempts": [
+      {
+       "rank": 0,
+       "target_effect": "e3",
+       "hand": [
+        36458063,
+        78700060,
+        57384901,
+        263926
+       ],
+       "verified_level": "L1_abstract_satisfiable",
+       "failure_reason": "planned_idle_action_unavailable",
+       "levels": {
+        "L0": true,
+        "L1": true,
+        "L2": false,
+        "L3": false,
+        "L4": false,
+        "L5": false,
+        "L6": false
+       }
+      }
+     ],
+     "outcome": "no_new_rule",
+     "new_rules": []
+    }
+   ]
+  }
+ },
+ "E_substitute_component": {
+  "remove_activator_423585": {
+   "forbidden": [
+    423585
+   ],
+   "stats": {
+    "nodes": 1500,
+    "candidates": 891,
+    "pruned": 0,
+    "propagations": 100,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 5,
+    "duplicates": 0,
+    "first_solution_sec": 0.553,
+    "exhausted": true,
+    "elapsed_sec": 0.558,
+    "wall_sec": 0.558,
+    "rss_mb": 292.2
+   },
+   "plans_found": 4,
+   "verified": [
+    {
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      263926
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      3019642
+     ],
+     "verified_level": "L6_full_route_replay",
+     "failure_reason": null,
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     }
+    },
+    {
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      3376703
+     ],
+     "verified_level": "L6_full_route_replay",
+     "failure_reason": null,
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "remove_negator_78700060": {
+   "forbidden": [
+    78700060
+   ],
+   "stats": {
+    "nodes": 120,
+    "candidates": 444,
+    "pruned": 0,
+    "propagations": 120,
+    "cache_hits": 1,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.143,
+    "wall_sec": 0.143,
+    "rss_mb": 304.9
+   },
+   "plans_found": 0,
+   "verified": []
+  }
+ }
+}

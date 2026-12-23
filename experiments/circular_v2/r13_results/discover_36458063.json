@@ -1,0 +1,647 @@
+{
+ "config": {
+  "card": 36458063,
+  "effect": "e3",
+  "state": "empty",
+  "max_hand": 5,
+  "max_turns": 3,
+  "max_nodes": 1000,
+  "time_limit": 20.0,
+  "seed": 7,
+  "cegar": false
+ },
+ "card": 36458063,
+ "card_name": "魔女的一击",
+ "effects": {
+  "e3": {
+   "effect": "e3",
+   "solver_stats": {
+    "nodes": 1002,
+    "candidates": 725,
+    "pruned": 0,
+    "propagations": 98,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 4,
+    "duplicates": 0,
+    "first_solution_sec": 2.352,
+    "exhausted": true,
+    "elapsed_sec": 2.354
+   },
+   "plans_found": 3,
+   "plan": {
+    "target_card": 36458063,
+    "target_name": "魔女的一击",
+    "target_effect": "e3",
+    "group": "D",
+    "satisfiable": true,
+    "level": "L1_abstract_satisfiable",
+    "initial": {
+     "hand": [
+      {
+       "card": 36458063,
+       "name": "魔女的一击(36458063)"
+      },
+      {
+       "card": 78700060,
+       "name": "死灵骑士(78700060)"
+      },
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 263926,
+       "name": "独法师(263926)"
+      }
+     ],
+     "hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      263926
+     ],
+     "our_mzone": [],
+     "our_szone": [],
+     "our_fzone": [],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "our_grave": [],
+     "opp_grave": []
+    },
+    "givens": [],
+    "steps": [
+     {
+      "index": 0,
+      "sid": "s0",
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "card_var": 36458063,
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "set_szone"
+       }
+      ],
+      "prov": {
+       "rule": "game:set_trap",
+       "card": 36458063
+      },
+      "note": ""
+     },
+     {
+      "index": 1,
+      "sid": "s1",
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "card_var": "PROV#1",
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ],
+      "prov": {
+       "rule": "game:normal_summon",
+       "card": 78700060
+      },
+      "note": ""
+     },
+     {
+      "index": 2,
+      "sid": "s2",
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "name": "紫炎的间者",
+      "card_var": null,
+      "effect_id": "e1",
+      "actor": "self",
+      "target": [
+       {
+        "card": 78700060,
+        "name": "死灵骑士(78700060)"
+       }
+      ],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "control_change",
+        "card": 78700060,
+        "to": "opp"
+       }
+      ],
+      "prov": {
+       "rule": "v2:op:control_change",
+       "card": 7672244,
+       "effect": "e1"
+      },
+      "note": ""
+     },
+     {
+      "index": 3,
+      "sid": "s3",
+      "turn": 2,
+      "op": "summon",
+      "card": 263926,
+      "name": "独法师",
+      "card_var": "ACT#2",
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ],
+      "prov": {
+       "rule": "game:normal_summon",
+       "card": 263926
+      },
+      "note": ""
+     },
+     {
+      "index": 4,
+      "sid": "s4",
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 263926,
+      "name": "独法师",
+      "card_var": "ACT#2",
+      "effect_id": "e4",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 1,
+      "outcomes": [
+       {
+        "op": "monster_effect_activation"
+       }
+      ],
+      "prov": {
+       "rule": "v2:trigger",
+       "card": 263926,
+       "effect": "e4"
+      },
+      "note": ""
+     },
+     {
+      "index": 5,
+      "sid": "s5",
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "card_var": "PROV#1",
+      "effect_id": "e2",
+      "actor": "opp",
+      "target": [],
+      "chain": true,
+      "chain_pos": 2,
+      "outcomes": [
+       {
+        "op": "event",
+        "event": "EVENT_CHAIN_NEGATED",
+        "actor": "opp",
+        "mandatory": true
+       },
+       {
+        "op": "capability",
+        "name": "negate_activation",
+        "actor": "opp"
+       }
+      ],
+      "prov": {
+       "rule": "v2:engine_event",
+       "span": 39,
+       "card": 78700060,
+       "effect": "e2"
+      },
+      "note": ""
+     },
+     {
+      "index": 6,
+      "sid": "s6",
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "card_var": null,
+      "effect_id": "e3",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 3,
+      "outcomes": [
+       {
+        "op": "destroy",
+        "target_owner": "opponent",
+        "controller": null
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROYED"
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROY"
+       }
+      ],
+      "prov": {
+       "rule": "v2:activate",
+       "card": 36458063,
+       "effect": "e3"
+      },
+      "note": ""
+     }
+    ],
+    "schedule": [
+     {
+      "index": 0,
+      "sid": "s0",
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "card_var": 36458063,
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "set_szone"
+       }
+      ],
+      "prov": {
+       "rule": "game:set_trap",
+       "card": 36458063
+      },
+      "note": ""
+     },
+     {
+      "index": 1,
+      "sid": "s1",
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "card_var": "PROV#1",
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ],
+      "prov": {
+       "rule": "game:normal_summon",
+       "card": 78700060
+      },
+      "note": ""
+     },
+     {
+      "index": 2,
+      "sid": "s2",
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "name": "紫炎的间者",
+      "card_var": null,
+      "effect_id": "e1",
+      "actor": "self",
+      "target": [
+       {
+        "card": 78700060,
+        "name": "死灵骑士(78700060)"
+       }
+      ],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "control_change",
+        "card": 78700060,
+        "to": "opp"
+       }
+      ],
+      "prov": {
+       "rule": "v2:op:control_change",
+       "card": 7672244,
+       "effect": "e1"
+      },
+      "note": ""
+     },
+     {
+      "index": 3,
+      "sid": "s3",
+      "turn": 2,
+      "op": "summon",
+      "card": 263926,
+      "name": "独法师",
+      "card_var": "ACT#2",
+      "effect_id": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ],
+      "prov": {
+       "rule": "game:normal_summon",
+       "card": 263926
+      },
+      "note": ""
+     },
+     {
+      "index": 4,
+      "sid": "s4",
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 263926,
+      "name": "独法师",
+      "card_var": "ACT#2",
+      "effect_id": "e4",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 1,
+      "outcomes": [
+       {
+        "op": "monster_effect_activation"
+       }
+      ],
+      "prov": {
+       "rule": "v2:trigger",
+       "card": 263926,
+       "effect": "e4"
+      },
+      "note": ""
+     },
+     {
+      "index": 5,
+      "sid": "s5",
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "card_var": "PROV#1",
+      "effect_id": "e2",
+      "actor": "opp",
+      "target": [],
+      "chain": true,
+      "chain_pos": 2,
+      "outcomes": [
+       {
+        "op": "event",
+        "event": "EVENT_CHAIN_NEGATED",
+        "actor": "opp",
+        "mandatory": true
+       },
+       {
+        "op": "capability",
+        "name": "negate_activation",
+        "actor": "opp"
+       }
+      ],
+      "prov": {
+       "rule": "v2:engine_event",
+       "span": 39,
+       "card": 78700060,
+       "effect": "e2"
+      },
+      "note": ""
+     },
+     {
+      "index": 6,
+      "sid": "s6",
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "card_var": null,
+      "effect_id": "e3",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 3,
+      "outcomes": [
+       {
+        "op": "destroy",
+        "target_owner": "opponent",
+        "controller": null
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROYED"
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROY"
+       }
+      ],
+      "prov": {
+       "rule": "v2:activate",
+       "card": 36458063,
+       "effect": "e3"
+      },
+      "note": ""
+     }
+    ],
+    "chain": [
+     {
+      "card": 263926,
+      "effect_id": "e4",
+      "actor": "self",
+      "chain_pos": 1,
+      "sid": "s4",
+      "op": "trigger_effect"
+     },
+     {
+      "card": 78700060,
+      "effect_id": "e2",
+      "actor": "opp",
+      "chain_pos": 2,
+      "sid": "s5",
+      "op": "chain_activate"
+     },
+     {
+      "card": 36458063,
+      "effect_id": "e3",
+      "actor": "self",
+      "chain_pos": 3,
+      "sid": "s6",
+      "op": "activate_card"
+     }
+    ],
+    "variables": {
+     "PROV#1": 78700060,
+     "ACT#2": 263926
+    },
+    "var_roles": {
+     "PROV#1": "PROV",
+     "ACT#2": "ACT"
+    },
+    "assumptions": [
+     "opponent_initial_hand_5"
+    ],
+    "unverified": [],
+    "open_conditions": [],
+    "notes": [
+     "release_self_cost:78700060"
+    ],
+    "trace": [
+     {
+      "need": "card_in_hand",
+      "card": 36458063,
+      "purpose": "set_trap",
+      "rule": "hand_resource"
+     },
+     {
+      "need": "trap_set",
+      "card": 36458063,
+      "by": "s0",
+      "rule": "game:set_trap"
+     },
+     {
+      "need": "card_in_hand",
+      "card": 78700060,
+      "purpose": "normal_summon",
+      "rule": "hand_resource"
+     },
+     {
+      "need": "onfield_monster",
+      "card": 78700060,
+      "by": "s1",
+      "rule": "game:normal_summon"
+     },
+     {
+      "need": "card_in_hand",
+      "card": 7672244,
+      "purpose": "control_effect",
+      "rule": "hand_resource"
+     },
+     {
+      "need": "controller_opp",
+      "card": 78700060,
+      "by": "s2",
+      "rule": "control_change"
+     },
+     {
+      "need": "card_in_hand",
+      "card": 263926,
+      "purpose": "normal_summon",
+      "rule": "hand_resource"
+     },
+     {
+      "need": "onfield_monster",
+      "card": 263926,
+      "by": "s3",
+      "rule": "game:normal_summon"
+     },
+     {
+      "need": "chained_activation_monster_effect",
+      "card": 263926,
+      "effect": "e4",
+      "by": "s4",
+      "rule": "v2:reason_active_types:TYPE_MONSTER"
+     },
+     {
+      "need": "event:EVENT_CHAIN_NEGATED",
+      "card": 78700060,
+      "effect": "e2",
+      "by": "s5",
+      "rule": "v2:engine_event",
+      "span": 39
+     },
+     {
+      "need": "target_effect",
+      "card": 36458063,
+      "effect": "e3",
+      "by": "s6",
+      "rule": "v2:target_effect"
+     }
+    ],
+    "provenance": [
+     {
+      "step": "s5",
+      "card": 78700060,
+      "effect": "e2",
+      "rule": "v2:engine_event",
+      "span": 39,
+      "kind": "v2:provision:event:EVENT_CHAIN_NEGATED"
+     }
+    ],
+    "resource_estimate": {
+     "hand_cards": 4,
+     "hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      263926
+     ],
+     "givens": 0,
+     "turns": 2,
+     "normal_summons": 2,
+     "ns_by_turn": {
+      "1": 1,
+      "2": 1
+     }
+    },
+    "budget": {
+     "nodes": 1002,
+     "candidates": 725,
+     "pruned": 0,
+     "propagations": 92,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 1,
+     "duplicates": 0,
+     "first_solution_sec": 2.352,
+     "exhausted": true,
+     "elapsed_sec": 2.352
+    },
+    "cfg_key": {
+     "max_hand": 5,
+     "max_turns": 3,
+     "allow_our_given": false,
+     "allow_opp_given": false,
+     "allow_opp_generic_monster": false,
+     "allow_open": false,
+     "allow_unverified": false,
+     "opp_hand": 5
+    },
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、独法师(263926)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 独法师(263926)\n    - 我方触发效果 独法师(263926)（e4）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 独法师(263926) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=独法师(263926)",
+    "rank": 0
+   },
+   "plan_found": true,
+   "verified": false,
+   "failure_reason": null
+  }
+ },
+ "status": "complete",
+ "summary_zh": "目标卡：魔女的一击(36458063)\n效果 e3：发现抽象计划（未做引擎验证）\n目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、独法师(263926)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 独法师(263926)\n    - 我方触发效果 独法师(263926)（e4）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 独法师(263926) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=独法师(263926)"
+}

@@ -1,0 +1,52 @@
+{
+ "meta": {
+  "seed": 7,
+  "target_card": 36458063,
+  "effect": "e3"
+ },
+ "rows": {
+  "opp_hand_0": {
+   "plans_found": 0,
+   "nodes": 2502,
+   "budget_exhausted": true,
+   "elapsed_sec": 2.88,
+   "assumptions": []
+  },
+  "opp_hand_1": {
+   "plans_found": 4,
+   "nodes": 2502,
+   "budget_exhausted": true,
+   "elapsed_sec": 1.037,
+   "assumptions": [
+    "opponent_initial_hand_1"
+   ]
+  },
+  "opp_hand_2": {
+   "plans_found": 4,
+   "nodes": 2502,
+   "budget_exhausted": true,
+   "elapsed_sec": 0.906,
+   "assumptions": [
+    "opponent_initial_hand_2"
+   ]
+  },
+  "opp_hand_3": {
+   "plans_found": 4,
+   "nodes": 2502,
+   "budget_exhausted": true,
+   "elapsed_sec": 1.037,
+   "assumptions": [
+    "opponent_initial_hand_3"
+   ]
+  },
+  "opp_hand_5": {
+   "plans_found": 4,
+   "nodes": 2502,
+   "budget_exhausted": true,
+   "elapsed_sec": 0.895,
+   "assumptions": [
+    "opponent_initial_hand_5"
+   ]
+  }
+ }
+}

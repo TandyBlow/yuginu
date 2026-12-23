@@ -1,0 +1,511 @@
+{
+ "meta": {
+  "seed": 7,
+  "target_card": 36458063,
+  "rss_mb": 270.9,
+  "elapsed_sec": 8.73
+ },
+ "variants": {
+  "r13_full_object_binding": {
+   "cfg": "D (both empty, max_hand 5, max_turns 3, seed 7)",
+   "stats": {
+    "nodes": 1002,
+    "candidates": 725,
+    "pruned": 0,
+    "propagations": 104,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 7,
+    "duplicates": 0,
+    "first_solution_sec": 0.403,
+    "exhausted": true,
+    "elapsed_sec": 0.407,
+    "wall_sec": 0.407,
+    "rss_mb": 270.9
+   },
+   "plans_found": 6,
+   "verifications": [
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       263926
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       423585
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       3019642
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       3376703
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       4807253
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       5237827
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     }
+    }
+   ]
+  },
+  "r13_no_time_constraints": {
+   "cfg": "D + ignore_time_constraints=True",
+   "stats": {
+    "nodes": 1002,
+    "candidates": 680,
+    "pruned": 0,
+    "propagations": 104,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 7,
+    "duplicates": 0,
+    "first_solution_sec": 0.371,
+    "exhausted": true,
+    "elapsed_sec": 0.375,
+    "wall_sec": 0.375,
+    "rss_mb": 286.5
+   },
+   "plans_found": 6,
+   "all_target_activation_turns": [
+    1
+   ],
+   "verifications": [
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       263926
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       423585
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       3019642
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       3376703
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       4807253
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    },
+    {
+     "plan": {
+      "hand": [
+       36458063,
+       78700060,
+       7672244,
+       5237827
+      ],
+      "effect": "e3",
+      "steps": 7,
+      "chain": 3,
+      "variables": 2
+     },
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "planned_idle_action_unavailable",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     }
+    }
+   ]
+  },
+  "r13_cegar": {
+   "cfg": "D + CEGAR loop",
+   "iterations": 2,
+   "rules_learned": [
+    {
+     "kind": "own_summon_trigger",
+     "card": 263926,
+     "effect": "e4"
+    }
+   ],
+   "final_verified": "L6_full_route_replay",
+   "wall_sec": 1.75,
+   "iteration_stats": [
+    {
+     "nodes": 1002,
+     "candidates": 725,
+     "pruned": 0,
+     "propagations": 96,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 3,
+     "duplicates": 0,
+     "first_solution_sec": 0.616,
+     "exhausted": true,
+     "elapsed_sec": 0.618
+    },
+    {
+     "nodes": 1002,
+     "candidates": 725,
+     "pruned": 8,
+     "propagations": 96,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 3,
+     "duplicates": 0,
+     "first_solution_sec": 0.444,
+     "exhausted": true,
+     "elapsed_sec": 0.447
+    }
+   ],
+   "verification_events": [
+    [
+     [
+      [
+       36458063,
+       78700060,
+       7672244,
+       263926
+      ],
+      "L1_abstract_satisfiable",
+      "precondition_step_not_executed"
+     ]
+    ],
+    [
+     [
+      [
+       36458063,
+       78700060,
+       7672244,
+       423585
+      ],
+      "L5_target_effect_resource_change",
+      "replay_not_run"
+     ]
+    ]
+   ]
+  },
+  "r12_baseline_d3": {
+   "elapsed_sec": 51.371,
+   "rss_mb": 963.2,
+   "expansions": 12863,
+   "budget_exhausted": false,
+   "truncated": {
+    "exists_providers": 858869,
+    "max_options": 69647,
+    "event_providers": 59674,
+    "selfloc_providers": 478805,
+    "transforms": 26
+   },
+   "routes": 162,
+   "routes_with_key_cards": {
+    "79473793": 0,
+    "41420027": 0,
+    "31036355": 0
+   }
+  }
+ },
+ "domains": {
+  "provider_rows_by_event": {
+   "EVENT_SUMMON_NEGATED": {
+    "provider_rows": 29,
+    "distinct_cards": 24
+   },
+   "EVENT_SPSUMMON_NEGATED": {
+    "provider_rows": 52,
+    "distinct_cards": 48
+   },
+   "EVENT_CHAIN_NEGATED": {
+    "provider_rows": 391,
+    "distinct_cards": 381
+   }
+  },
+  "summon_activators": 86,
+  "simple_spells": 123,
+  "control_change_rows": 170,
+  "control_swap_rows": 22,
+  "naive_option_product_estimate": 23660592384,
+  "note": "product before constraint propagation; target event/other requirements not included"
+ },
+ "completeness": {
+  "hand_le_1": {
+   "plans_found": 0,
+   "nodes": 60,
+   "budget_exhausted": false,
+   "elapsed_sec": 0.014,
+   "search_completed_normally": true
+  },
+  "hand_le_2": {
+   "plans_found": 0,
+   "nodes": 120,
+   "budget_exhausted": false,
+   "elapsed_sec": 0.045,
+   "search_completed_normally": true
+  },
+  "hand_le_3": {
+   "plans_found": 0,
+   "nodes": 120,
+   "budget_exhausted": false,
+   "elapsed_sec": 0.114,
+   "search_completed_normally": true
+  },
+  "hand_le_4": {
+   "plans_found": 4,
+   "nodes": 576,
+   "budget_exhausted": false,
+   "elapsed_sec": 0.327,
+   "search_completed_normally": true
+  },
+  "budget_nodes_20_hand4": {
+   "plans_found": 4,
+   "nodes": 21,
+   "budget_exhausted": true,
+   "elapsed_sec": 0.09
+  },
+  "budget_nodes_200_hand4": {
+   "plans_found": 4,
+   "nodes": 201,
+   "budget_exhausted": true,
+   "elapsed_sec": 0.133
+  },
+  "budget_nodes_3000_hand4": {
+   "plans_found": 4,
+   "nodes": 576,
+   "budget_exhausted": false,
+   "elapsed_sec": 0.329
+  }
+ }
+}

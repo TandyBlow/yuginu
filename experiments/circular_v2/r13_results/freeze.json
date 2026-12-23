@@ -1,0 +1,249 @@
+{
+ "frozen_date": "2026-12-23",
+ "seed": 7,
+ "primary_target": 36458063,
+ "solver_files": {
+  "schema.py": {
+   "sha256": "de2cf7e62a48c20ea7b470303fe179b69755bde0d0711ae671752319b6c7d832",
+   "lines": 162
+  },
+  "schema_parts.py": {
+   "sha256": "edf5e3811dc56dde28947038b3bf2511466cd39fd599b8ceca0c8147087e70a1",
+   "lines": 70
+  },
+  "builders.py": {
+   "sha256": "d3c6c7ac930a58206fbd2c2fe71002485487f6e0f50082fd955eff752dfb0fc6",
+   "lines": 185
+  },
+  "builder_helpers.py": {
+   "sha256": "0fead9c24871b72b4f5de0a173ef9f01e7f71a3234a99ad864af72e8204030d9",
+   "lines": 35
+  },
+  "reqs.py": {
+   "sha256": "093eccca6c99ade03870d11ff4aa2c8a13186dc2dfb3bf404a556d954bcd1039",
+   "lines": 169
+  },
+  "targets.py": {
+   "sha256": "3c55c89db75ef11f4f8c53a242ef9866c1d89ecaaa002aaa2fe8c6b815d53800",
+   "lines": 7
+  },
+  "targets_place.py": {
+   "sha256": "b56ff192e92e400edc0a7e29a905a8b19ce7982d91652086d1273fb8f5ec2642",
+   "lines": 188
+  },
+  "targets_ctrl.py": {
+   "sha256": "240eea84ab85eee3d4c8e69e4b6cd48502a3fe9936d18678bee2881d0ab60bf1",
+   "lines": 128
+  },
+  "chain.py": {
+   "sha256": "cd355c6f16a00fc524b19e37cfb2a2644d94708cb34461828113fa6c4de3c1d3",
+   "lines": 195
+  },
+  "events.py": {
+   "sha256": "20baef3929f7468e46c78f86d7f1afa77604bbddb9dea7d42f7e862baaa318b9",
+   "lines": 193
+  },
+  "util_lists.py": {
+   "sha256": "8db5710db8143830b3c546f54b3afa67f8e3b45f2561f02688b7d31f0aadc119",
+   "lines": 151
+  },
+  "planner.py": {
+   "sha256": "5a7d9189534e7943b220476afa8d66594f376a762afbb942d777226120eb865b",
+   "lines": 186
+  },
+  "finalize.py": {
+   "sha256": "8de0b3a5f08ad166261a15d75e9b76689c5f341ecde09733a4aaa579fa3cd180",
+   "lines": 113
+  },
+  "explain.py": {
+   "sha256": "86e9c4be11a36d104ebf649ae7bdbd09d7dd53d39f3b141f263b9e0f6f949e52",
+   "lines": 91
+  },
+  "naming.py": {
+   "sha256": "eda55fd2d8ac823393df3d7e557dcf5774af24a893b66aaca375d360d76ec3bf",
+   "lines": 15
+  },
+  "cegar.py": {
+   "sha256": "faa0625ef92b0456f3f76cfb723043247043cc6ee9b727c92c01528be8f4e41e",
+   "lines": 145
+  },
+  "common.py": {
+   "sha256": "acf63b2aad5ed41863a1fa347a348ab4a1a1870e3e22c99da29bdbf2ed0ecbb1",
+   "lines": 163
+  },
+  "engine_spec.py": {
+   "sha256": "9c3817480c437acbfa84080d171adfe7993989c9196e7ace631f40df2c962ce8",
+   "lines": 58
+  },
+  "engine_driver.py": {
+   "sha256": "baa626efc42ba580f0e0e266fdfce4c49d9fd7cee04fd84b1d9bbb336705be49",
+   "lines": 30
+  },
+  "engine_policy.py": {
+   "sha256": "d4865fc2290b483840cf8943b1bad420850f6a35e89d33ff538ff1c06a578db3",
+   "lines": 166
+  },
+  "engine_policy_moves.py": {
+   "sha256": "b315bd4a3cd08bb2aea036d71fd66e7904683b3fee4bfd02772e3f2df80383e6",
+   "lines": 53
+  },
+  "engine_labels.py": {
+   "sha256": "9d0eb5fdf8df99f8dfbf76f4dec7b8e15e7edc41637794f028937216c89f2557",
+   "lines": 33
+  },
+  "engine_verify.py": {
+   "sha256": "a7a0e4a62fffafbc8dabf02d980759492bcaace0132032752cb91bbe9832df89",
+   "lines": 54
+  },
+  "engine_levels.py": {
+   "sha256": "35c6cf6a45060758303d3dfd1b20c13a41db91b7a1989facc48b5a204cc1afdb",
+   "lines": 172
+  },
+  "engine_effect_check.py": {
+   "sha256": "e55140cdc3dec4d955985b0494f546c3daf621699a9e3a3fa0bf5836447cb447",
+   "lines": 80
+  }
+ },
+ "default_cfg": {
+  "group": "custom",
+  "max_hand": 5,
+  "max_turns": 3,
+  "max_normal_summons_per_turn": 1,
+  "opp_hand": 5,
+  "allow_our_given": false,
+  "allow_opp_given": false,
+  "allow_opp_generic_monster": false,
+  "allow_open": false,
+  "allow_unverified": false,
+  "max_nodes": 4000,
+  "time_limit": 20.0,
+  "max_solutions": 8,
+  "max_providers": 120,
+  "max_targeting": 30,
+  "forbidden_cards": [],
+  "forbidden_effects": [],
+  "cegar_rules": []
+ },
+ "group_cfgs": {
+  "A": {
+   "group": "A",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": true,
+   "allow_opp_given": true,
+   "allow_opp_generic_monster": true,
+   "allow_open": true,
+   "allow_unverified": true,
+   "max_nodes": 500,
+   "time_limit": 12.0,
+   "max_solutions": 4,
+   "max_providers": 60,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  },
+  "B": {
+   "group": "B",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": true,
+   "allow_opp_given": true,
+   "allow_opp_generic_monster": false,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 800,
+   "time_limit": 15.0,
+   "max_solutions": 4,
+   "max_providers": 40,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  },
+  "B_our_only": {
+   "group": "B_our_only",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": true,
+   "allow_opp_given": false,
+   "allow_opp_generic_monster": false,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 1200,
+   "time_limit": 20.0,
+   "max_solutions": 4,
+   "max_providers": 60,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  },
+  "C": {
+   "group": "C",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": false,
+   "allow_opp_given": false,
+   "allow_opp_generic_monster": true,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 1000,
+   "time_limit": 20.0,
+   "max_solutions": 4,
+   "max_providers": 60,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  },
+  "D": {
+   "group": "D",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": false,
+   "allow_opp_given": false,
+   "allow_opp_generic_monster": false,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 1000,
+   "time_limit": 20.0,
+   "max_solutions": 4,
+   "max_providers": 60,
+   "max_targeting": 12,
+   "forbidden_cards": [],
+   "forbidden_effects": []
+  }
+ },
+ "isolation_scan": {
+  "forbidden_ids": [
+   "36458063",
+   "78700060",
+   "7672244",
+   "423585",
+   "263926",
+   "79473793",
+   "47297616",
+   "65240384",
+   "14087893",
+   "31036355",
+   "41420027",
+   "29762407"
+  ],
+  "banned_tokens": [
+   "verify_cases",
+   "verify_common",
+   "verify_scenarios",
+   "r12_results",
+   "engine_verification"
+  ],
+  "hits": [],
+  "clean": true
+ }
+}

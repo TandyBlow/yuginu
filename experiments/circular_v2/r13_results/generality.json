@@ -1,0 +1,2261 @@
+{
+ "meta": {
+  "seed": 7,
+  "cfg": {
+   "group": "D",
+   "max_hand": 5,
+   "max_turns": 3,
+   "max_normal_summons_per_turn": 1,
+   "opp_hand": 5,
+   "allow_our_given": false,
+   "allow_opp_given": false,
+   "allow_opp_generic_monster": false,
+   "allow_open": false,
+   "allow_unverified": false,
+   "max_nodes": 700,
+   "time_limit": 8.0,
+   "max_solutions": 4,
+   "max_providers": 40,
+   "max_targeting": 10,
+   "forbidden_cards": [],
+   "forbidden_effects": [],
+   "max_plans": 3
+  },
+  "targets_list": [
+   36458063,
+   78700060,
+   79473793,
+   47297616,
+   41420027,
+   31036355,
+   14087893,
+   12580477,
+   29762407,
+   36521307,
+   87804365,
+   13597785,
+   2511,
+   96540,
+   1804528,
+   96012004,
+   44818,
+   365213,
+   5861892,
+   17330916
+  ]
+ },
+ "summary": {
+  "targets": 20,
+  "with_active_event_profiles": 20,
+  "plans_found_cards": 5,
+  "engine_L5_plus_cards": 1,
+  "elapsed_sec": 11.57
+ },
+ "rows": [
+  {
+   "card": 36458063,
+   "name": "魔女的一击",
+   "type_bits": 4,
+   "tag": "known_r12_target",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e3",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "ge1",
+     "kind": "continuous",
+     "card_type": "trap",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": [
+      "EVENT_CUSTOM:36458063"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2",
+    "e3"
+   ],
+   "stats": {
+    "nodes": 702,
+    "candidates": 587,
+    "pruned": 0,
+    "propagations": 98,
+    "cache_hits": 2,
+    "unsat_hits": 0,
+    "solutions": 4,
+    "duplicates": 0,
+    "first_solution_sec": 2.263,
+    "exhausted": true,
+    "elapsed_sec": 2.265,
+    "wall_sec": 2.265,
+    "rss_mb": 272.4
+   },
+   "plans_found": 3,
+   "plans": [
+    {
+     "effect": "e3",
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      263926
+     ],
+     "steps": [
+      [
+       "set_trap",
+       36458063,
+       null
+      ],
+      [
+       "summon",
+       78700060,
+       null
+      ],
+      [
+       "activate_card",
+       7672244,
+       "e1"
+      ],
+      [
+       "summon",
+       263926,
+       null
+      ],
+      [
+       "trigger_effect",
+       263926,
+       "e4"
+      ],
+      [
+       "chain_activate",
+       78700060,
+       "e2"
+      ],
+      [
+       "activate_card",
+       36458063,
+       "e3"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "effect": "e3",
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      423585
+     ],
+     "steps": [
+      [
+       "set_trap",
+       36458063,
+       null
+      ],
+      [
+       "summon",
+       78700060,
+       null
+      ],
+      [
+       "activate_card",
+       7672244,
+       "e1"
+      ],
+      [
+       "summon",
+       423585,
+       null
+      ],
+      [
+       "trigger_effect",
+       423585,
+       "e1"
+      ],
+      [
+       "chain_activate",
+       78700060,
+       "e2"
+      ],
+      [
+       "activate_card",
+       36458063,
+       "e3"
+      ]
+     ],
+     "verified_level": "L5_target_effect_resource_change",
+     "failure_reason": "replay_not_run",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": false
+     },
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     }
+    }
+   ],
+   "outcome": "plan_found_engine_L5_target_effect_resource_change",
+   "best_level": "L5_target_effect_resource_change",
+   "elapsed_sec": 2.679
+  },
+  {
+   "card": 78700060,
+   "name": "死灵骑士",
+   "type_bits": 33,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "quick_forced",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_activation"
+     ],
+     "events_out": [
+      "EVENT_CHAIN_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e2"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 2,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.003,
+    "wall_sec": 0.003,
+    "rss_mb": 284.6
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.003
+  },
+  {
+   "card": 79473793,
+   "name": "青冰白夜龙",
+   "type_bits": 33,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "quick_forced",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_activation"
+     ],
+     "events_out": [
+      "EVENT_CHAIN_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 1,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 0,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 284.6
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 47297616,
+   "name": "光与暗之龙",
+   "type_bits": 33,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "attribute_change"
+     ],
+     "events_out": []
+    },
+    {
+     "effect": "e3",
+     "kind": "quick_forced",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "negate_activation"
+     ],
+     "events_out": [
+      "EVENT_CHAIN_NEGATED"
+     ]
+    },
+    {
+     "effect": "e4",
+     "kind": "trigger_forced",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 1,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY",
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    },
+    {
+     "effect": "e1@opdisable",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2@opdisable",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e3",
+    "e4"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 0,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 284.6
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 41420027,
+   "name": "神之宣告",
+   "type_bits": 1048580,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_summon"
+     ],
+     "events_out": [
+      "EVENT_SUMMON_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_summon"
+     ],
+     "events_out": [
+      "EVENT_FLIP_SUMMON_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e3",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_summon"
+     ],
+     "events_out": [
+      "EVENT_SPSUMMON_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e4",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 1,
+     "ops": 1,
+     "caps": [
+      "negate_activation"
+     ],
+     "events_out": [
+      "EVENT_CHAIN_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2",
+    "e3",
+    "e4"
+   ],
+   "stats": {
+    "nodes": 732,
+    "candidates": 2589,
+    "pruned": 0,
+    "propagations": 1151,
+    "cache_hits": 1,
+    "unsat_hits": 0,
+    "solutions": 14,
+    "duplicates": 1,
+    "first_solution_sec": 2.117,
+    "exhausted": true,
+    "elapsed_sec": 4.909,
+    "wall_sec": 4.909,
+    "rss_mb": 407.6
+   },
+   "plans_found": 3,
+   "plans": [
+    {
+     "effect": "e1",
+     "hand": [
+      41420027,
+      67584223
+     ],
+     "steps": [
+      [
+       "set_trap",
+       41420027,
+       null
+      ],
+      [
+       "summon",
+       67584223,
+       null
+      ],
+      [
+       "activate_effect",
+       67584223,
+       "e2"
+      ],
+      [
+       "activate_card",
+       41420027,
+       "e1"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "effect": "e1",
+     "hand": [
+      41420027,
+      67584223,
+      7672244
+     ],
+     "steps": [
+      [
+       "set_trap",
+       41420027,
+       null
+      ],
+      [
+       "summon",
+       67584223,
+       null
+      ],
+      [
+       "activate_card",
+       7672244,
+       "e1"
+      ],
+      [
+       "activate_effect",
+       67584223,
+       "e2"
+      ],
+      [
+       "activate_card",
+       41420027,
+       "e1"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": true,
+      "L4": false,
+      "L5": true,
+      "L6": false
+     },
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "unknown",
+        "ok": true,
+        "opp_decrease": null,
+        "moved_out": 2
+       }
+      ]
+     }
+    }
+   ],
+   "outcome": "plan_found_engine_L1_abstract_satisfiable",
+   "best_level": "L1_abstract_satisfiable",
+   "elapsed_sec": 5.181
+  },
+  {
+   "card": 31036355,
+   "name": "强制转移",
+   "type_bits": 2,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "grant_effect",
+      "grant_effect"
+     ],
+     "events_out": [
+      "EVENT_CONTROL_CHANGED"
+     ]
+    },
+    {
+     "effect": "e1@activate",
+     "kind": "single",
+     "card_type": "spell",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2@activate",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "grant_effect",
+      "grant_effect"
+     ],
+     "events_out": [
+      "EVENT_CONTROL_CHANGED"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2@activate"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 2,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 1,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 426.5
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.001
+  },
+  {
+   "card": 14087893,
+   "name": "月之书",
+   "type_bits": 65538,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 2,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_CHANGE_POS"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 1,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 426.5
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 12580477,
+   "name": "雷击",
+   "type_bits": 2,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 1,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 426.5
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 29762407,
+   "name": "王家的神殿",
+   "type_bits": 131074,
+   "tag": "known_r12_card",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "field",
+     "card_type": "spell",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "trap_same_turn"
+     ],
+     "events_out": []
+    },
+    {
+     "effect": "e3",
+     "kind": "ignition",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 1,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 426.5
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "type_bits": 33,
+   "tag": "regression_zhanji_yuanwu",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "ignition",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 2,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    },
+    {
+     "effect": "e3",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    },
+    {
+     "effect": "e1@spop",
+     "kind": "continuous",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2@spop",
+     "kind": "field",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e2",
+    "e3"
+   ],
+   "stats": {
+    "nodes": 482,
+    "candidates": 3524,
+    "pruned": 0,
+    "propagations": 1201,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 14,
+    "duplicates": 1,
+    "first_solution_sec": 0.678,
+    "exhausted": false,
+    "elapsed_sec": 1.292,
+    "wall_sec": 1.292,
+    "rss_mb": 452.5
+   },
+   "plans_found": 3,
+   "plans": [
+    {
+     "effect": "e2",
+     "hand": [
+      36521307,
+      67584223
+     ],
+     "steps": [
+      [
+       "summon",
+       36521307,
+       null
+      ],
+      [
+       "activate_effect",
+       67584223,
+       "e2"
+      ],
+      [
+       "activate_card",
+       36521307,
+       "e2"
+      ],
+      [
+       "summon",
+       67584223,
+       null
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "effect": "e3",
+     "hand": [
+      36521307,
+      23920796
+     ],
+     "steps": [
+      [
+       "summon",
+       36521307,
+       null
+      ],
+      [
+       "trigger_effect",
+       23920796,
+       "e1"
+      ],
+      [
+       "activate_card",
+       36521307,
+       "e3"
+      ],
+      [
+       "summon",
+       23920796,
+       null
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    }
+   ],
+   "outcome": "plan_found_engine_L1_abstract_satisfiable",
+   "best_level": "L1_abstract_satisfiable",
+   "elapsed_sec": 1.855
+  },
+  {
+   "card": 87804365,
+   "name": "斩机超阶乘",
+   "type_bits": 4,
+   "tag": "regression_chaojieceng",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [
+      "grant_effect",
+      "grant_effect",
+      "grant_effect"
+     ],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS",
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    },
+    {
+     "effect": "e1@activate",
+     "kind": "single",
+     "card_type": "trap",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "disable_card"
+     ],
+     "events_out": []
+    },
+    {
+     "effect": "e2@activate",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [
+      "grant_effect",
+      "grant_effect",
+      "grant_effect",
+      "disable_effect"
+     ],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS",
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    },
+    {
+     "effect": "e3@activate",
+     "kind": "single",
+     "card_type": "trap",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2@activate"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 8,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 3,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.002,
+    "wall_sec": 0.002,
+    "rss_mb": 444.0
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.002
+  },
+  {
+   "card": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "type_bits": 33,
+   "tag": "regression_yaosheng_luxina",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "field",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 2,
+     "ops": 0,
+     "caps": [
+      "self_special_summon"
+     ],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "ignition",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    },
+    {
+     "effect": "e3",
+     "kind": "quick",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e3"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 0,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 444.0
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 2511,
+   "name": "白银之城的狂时钟",
+   "type_bits": 33,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "quick",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 2,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND",
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    },
+    {
+     "effect": "e1@operation",
+     "kind": "field",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "trap_same_turn"
+     ],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 2,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 444.0
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 96540,
+   "name": "下拍",
+   "type_bits": 2,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 1,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 444.0
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 1804528,
+   "name": "诅咒之棺",
+   "type_bits": 4,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "trigger_forced",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_GRAVE",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 192,
+    "candidates": 447,
+    "pruned": 0,
+    "propagations": 69,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 13,
+    "duplicates": 1,
+    "first_solution_sec": 0.531,
+    "exhausted": false,
+    "elapsed_sec": 0.534,
+    "wall_sec": 0.534,
+    "rss_mb": 441.5
+   },
+   "plans_found": 3,
+   "plans": [
+    {
+     "effect": "e1",
+     "hand": [
+      1804528,
+      50415441
+     ],
+     "steps": [
+      [
+       "set_trap",
+       1804528,
+       null
+      ],
+      [
+       "summon",
+       50415441,
+       null
+      ],
+      [
+       "trigger_effect",
+       50415441,
+       "e1"
+      ],
+      [
+       "activate_card",
+       1804528,
+       "e1"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "effect": "e1",
+     "hand": [
+      1804528,
+      50415441,
+      7672244
+     ],
+     "steps": [
+      [
+       "set_trap",
+       1804528,
+       null
+      ],
+      [
+       "summon",
+       50415441,
+       null
+      ],
+      [
+       "activate_card",
+       7672244,
+       "e1"
+      ],
+      [
+       "trigger_effect",
+       50415441,
+       "e1"
+      ],
+      [
+       "activate_card",
+       1804528,
+       "e1"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    }
+   ],
+   "outcome": "plan_found_engine_L1_abstract_satisfiable",
+   "best_level": "L1_abstract_satisfiable",
+   "elapsed_sec": 0.796
+  },
+  {
+   "card": 96012004,
+   "name": "幸运机会！",
+   "type_bits": 131076,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "quick_forced",
+     "card_type": "trap",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e1@coinop",
+     "kind": "continuous",
+     "card_type": "trap",
+     "active": false,
+     "mandatory": true,
+     "events": 2,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_DRAW"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 6,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 1,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.001,
+    "wall_sec": 0.001,
+    "rss_mb": 463.9
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.002
+  },
+  {
+   "card": 44818,
+   "name": "圣夜骑士团·奥比泰尔",
+   "type_bits": 33,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "quick",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 1,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_RELEASE",
+      "EVENT_SSET"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 2,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e2"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 2,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 463.9
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 365213,
+   "name": "光来的奇迹",
+   "type_bits": 131074,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_DECK"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "field",
+     "card_type": "spell",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e3",
+     "kind": "trigger_optional",
+     "card_type": "spell",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_DRAW",
+      "EVENT_SPSUMMON",
+      "EVENT_SPSUMMON_SUCCESS"
+     ]
+    }
+   ],
+   "active_event_profiles": [
+    "e1",
+    "e3"
+   ],
+   "stats": {
+    "nodes": 252,
+    "candidates": 1257,
+    "pruned": 0,
+    "propagations": 271,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 13,
+    "duplicates": 1,
+    "first_solution_sec": 0.775,
+    "exhausted": false,
+    "elapsed_sec": 0.778,
+    "wall_sec": 0.778,
+    "rss_mb": 454.1
+   },
+   "plans_found": 3,
+   "plans": [
+    {
+     "effect": "e3",
+     "hand": [
+      365213,
+      23920796
+     ],
+     "steps": [
+      [
+       "summon",
+       23920796,
+       null
+      ],
+      [
+       "trigger_effect",
+       23920796,
+       "e1"
+      ],
+      [
+       "activate_card",
+       365213,
+       "e3"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    },
+    {
+     "effect": "e3",
+     "hand": [
+      365213,
+      23920796,
+      7672244
+     ],
+     "steps": [
+      [
+       "summon",
+       23920796,
+       null
+      ],
+      [
+       "activate_card",
+       7672244,
+       "e1"
+      ],
+      [
+       "trigger_effect",
+       23920796,
+       "e1"
+      ],
+      [
+       "activate_card",
+       365213,
+       "e3"
+      ]
+     ],
+     "verified_level": "L1_abstract_satisfiable",
+     "failure_reason": "precondition_step_not_executed",
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": false,
+      "L3": false,
+      "L4": false,
+      "L5": false,
+      "L6": false
+     },
+     "resource_check": {
+      "not_activated": true
+     }
+    }
+   ],
+   "outcome": "plan_found_engine_L1_abstract_satisfiable",
+   "best_level": "L1_abstract_satisfiable",
+   "elapsed_sec": 1.048
+  },
+  {
+   "card": 5861892,
+   "name": "秘仪之力EX-光之支配者",
+   "type_bits": 33554465,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "field",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 2,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "self_special_summon"
+     ],
+     "events_out": [
+      "EVENT_TO_GRAVE"
+     ]
+    },
+    {
+     "effect": "e2",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e3",
+     "kind": "trigger_optional",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 1,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    },
+    {
+     "effect": "e4",
+     "kind": "quick_forced",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 1,
+     "caps": [
+      "negate_activation"
+     ],
+     "events_out": [
+      "EVENT_CHAIN_NEGATED",
+      "EVENT_DESTROYED",
+      "EVENT_DESTROY"
+     ]
+    },
+    {
+     "effect": "e1@negop",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e3",
+    "e4"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 0,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 450.3
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.0
+  },
+  {
+   "card": 17330916,
+   "name": "娱乐伙伴 琴键猴",
+   "type_bits": 16777249,
+   "tag": "held_out",
+   "profiles": [
+    {
+     "effect": "e1",
+     "kind": "activate",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 1,
+     "targets": 0,
+     "exists": 0,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e2",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e3",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [],
+     "events_out": []
+    },
+    {
+     "effect": "e4",
+     "kind": "ignition",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "grant_effect"
+     ],
+     "events_out": []
+    },
+    {
+     "effect": "e5",
+     "kind": "ignition",
+     "card_type": "monster",
+     "active": true,
+     "mandatory": false,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 0,
+     "other_reqs": 0,
+     "ops": 2,
+     "caps": [],
+     "events_out": [
+      "EVENT_TO_HAND"
+     ]
+    },
+    {
+     "effect": "e1@lvop",
+     "kind": "single",
+     "card_type": "monster",
+     "active": false,
+     "mandatory": true,
+     "events": 0,
+     "targets": 0,
+     "exists": 1,
+     "costs": 1,
+     "other_reqs": 0,
+     "ops": 0,
+     "caps": [
+      "level_change"
+     ],
+     "events_out": []
+    }
+   ],
+   "active_event_profiles": [
+    "e1"
+   ],
+   "stats": {
+    "nodes": 0,
+    "candidates": 0,
+    "pruned": 0,
+    "propagations": 0,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 0,
+    "duplicates": 0,
+    "first_solution_sec": null,
+    "exhausted": false,
+    "elapsed_sec": 0.0,
+    "wall_sec": 0.0,
+    "rss_mb": 449.3
+   },
+   "plans_found": 0,
+   "plans": [],
+   "outcome": "search_complete_no_plan",
+   "elapsed_sec": 0.001
+  }
+ ]
+}

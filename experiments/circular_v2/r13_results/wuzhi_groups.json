@@ -1,0 +1,6844 @@
+{
+ "meta": {
+  "target_card": 36458063,
+  "seed": 7,
+  "card_name": "魔女的一击",
+  "elapsed_sec": 18.68
+ },
+ "groups": {
+  "A_abstract": {
+   "cfg": {
+    "group": "A",
+    "max_hand": 5,
+    "max_turns": 3,
+    "max_normal_summons_per_turn": 1,
+    "opp_hand": 5,
+    "allow_our_given": true,
+    "allow_opp_given": true,
+    "allow_opp_generic_monster": true,
+    "allow_open": true,
+    "allow_unverified": true,
+    "max_nodes": 400,
+    "time_limit": 10.0,
+    "max_solutions": 4,
+    "max_providers": 60,
+    "max_targeting": 12,
+    "forbidden_cards": [],
+    "forbidden_effects": []
+   },
+   "stats": {
+    "nodes": 401,
+    "candidates": 294,
+    "pruned": 0,
+    "propagations": 176,
+    "cache_hits": 16,
+    "unsat_hits": 0,
+    "solutions": 5,
+    "duplicates": 0,
+    "first_solution_sec": 1.706,
+    "exhausted": true,
+    "elapsed_sec": 1.814,
+    "wall_sec": 1.814,
+    "rss_mb": 51.1
+   },
+   "plans": [
+    {
+     "rank": 0,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 7868571,
+       "name": "炼装勇士·银鸟(7868571)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 7868571,
+       "name": "炼装勇士·银鸟",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#2": 7868571
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       7868571
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 401,
+      "candidates": 272,
+      "pruned": 0,
+      "propagations": 168,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 1,
+      "duplicates": 0,
+      "first_solution_sec": 1.706,
+      "exhausted": true,
+      "elapsed_sec": 1.706
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：炼装勇士·银鸟(7868571)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 炼装勇士·银鸟(7868571)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#2=炼装勇士·银鸟(7868571)"
+    },
+    {
+     "rank": 1,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 15146890,
+       "name": "龙脉之魔术师(15146890)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 15146890,
+       "name": "龙脉之魔术师",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#3": 15146890
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       15146890
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 401,
+      "candidates": 272,
+      "pruned": 0,
+      "propagations": 170,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 2,
+      "duplicates": 0,
+      "first_solution_sec": 1.706,
+      "exhausted": true,
+      "elapsed_sec": 1.706
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：龙脉之魔术师(15146890)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 龙脉之魔术师(15146890)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#3=龙脉之魔术师(15146890)"
+    },
+    {
+     "rank": 2,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 17390179,
+       "name": "闪光之骑士(17390179)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 17390179,
+       "name": "闪光之骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#4": 17390179
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       17390179
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 401,
+      "candidates": 272,
+      "pruned": 0,
+      "propagations": 172,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 1.706,
+      "exhausted": true,
+      "elapsed_sec": 1.707
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：闪光之骑士(17390179)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 闪光之骑士(17390179)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#4=闪光之骑士(17390179)"
+    },
+    {
+     "rank": 3,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 24019092,
+       "name": "点火骑士·鸟铳(24019092)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 24019092,
+       "name": "点火骑士·鸟铳",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#5": 24019092
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       24019092
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 401,
+      "candidates": 272,
+      "pruned": 0,
+      "propagations": 174,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 4,
+      "duplicates": 0,
+      "first_solution_sec": 1.706,
+      "exhausted": true,
+      "elapsed_sec": 1.707
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：点火骑士·鸟铳(24019092)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 点火骑士·鸟铳(24019092)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#5=点火骑士·鸟铳(24019092)"
+    }
+   ]
+  },
+  "B_directed_given": {
+   "cfg": {
+    "group": "B",
+    "max_hand": 5,
+    "max_turns": 3,
+    "max_normal_summons_per_turn": 1,
+    "opp_hand": 5,
+    "allow_our_given": true,
+    "allow_opp_given": true,
+    "allow_opp_generic_monster": false,
+    "allow_open": false,
+    "allow_unverified": false,
+    "max_nodes": 800,
+    "time_limit": 15.0,
+    "max_solutions": 4,
+    "max_providers": 40,
+    "max_targeting": 12,
+    "forbidden_cards": [],
+    "forbidden_effects": []
+   },
+   "stats": {
+    "nodes": 413,
+    "candidates": 300,
+    "pruned": 0,
+    "propagations": 264,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 24,
+    "duplicates": 0,
+    "first_solution_sec": 0.099,
+    "exhausted": false,
+    "elapsed_sec": 0.108,
+    "wall_sec": 0.108,
+    "rss_mb": 51.7
+   },
+   "plans": [
+    {
+     "rank": 0,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 7868571,
+       "name": "炼装勇士·银鸟(7868571)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 7868571,
+       "name": "炼装勇士·银鸟",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#2": 7868571
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       7868571
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 218,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 1,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.099
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：炼装勇士·银鸟(7868571)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 炼装勇士·银鸟(7868571)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#2=炼装勇士·银鸟(7868571)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 1,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 15146890,
+       "name": "龙脉之魔术师(15146890)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 15146890,
+       "name": "龙脉之魔术师",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#3": 15146890
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       15146890
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 220,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 2,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.099
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：龙脉之魔术师(15146890)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 龙脉之魔术师(15146890)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#3=龙脉之魔术师(15146890)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 2,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 17390179,
+       "name": "闪光之骑士(17390179)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 17390179,
+       "name": "闪光之骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#4": 17390179
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       17390179
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 222,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.1
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：闪光之骑士(17390179)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 闪光之骑士(17390179)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#4=闪光之骑士(17390179)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 3,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 24019092,
+       "name": "点火骑士·鸟铳(24019092)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 24019092,
+       "name": "点火骑士·鸟铳",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#5": 24019092
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       24019092
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 224,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 4,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.1
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：点火骑士·鸟铳(24019092)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 点火骑士·鸟铳(24019092)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#5=点火骑士·鸟铳(24019092)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 4,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 24131534,
+       "name": "点火骑士·马格努姆(24131534)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 24131534,
+       "name": "点火骑士·马格努姆",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#6": 24131534
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       24131534
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 226,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 5,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.1
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：点火骑士·马格努姆(24131534)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 点火骑士·马格努姆(24131534)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#6=点火骑士·马格努姆(24131534)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 5,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e1",
+     "hand": [
+      {
+       "card": 33256280,
+       "name": "炼装勇士·金驰(33256280)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [
+      {
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "name": "反冲(43340443)"
+      }
+     ],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "opp",
+       "zone": "SZONE",
+       "card": 43340443,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "opponent trap set"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 33256280,
+       "name": "炼装勇士·金驰",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "summon_event"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 43340443,
+       "name": "反冲",
+       "effect": "e1",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_SUMMON_NEGATED",
+         "actor": "opp",
+         "mandatory": false
+        },
+        {
+         "op": "capability",
+         "name": "negate_summon",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 43340443,
+       "effect_id": "e1",
+       "actor": "opp",
+       "chain_pos": 1,
+       "sid": "s1",
+       "op": "activate_card"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 2,
+       "sid": "s2",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 43340443,
+      "SUMMONEE#7": 33256280
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [],
+     "resource_estimate": {
+      "hand_cards": 1,
+      "hand_ids": [
+       33256280
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 413,
+      "candidates": 300,
+      "pruned": 0,
+      "propagations": 228,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 6,
+      "duplicates": 0,
+      "first_solution_sec": 0.099,
+      "exhausted": false,
+      "elapsed_sec": 0.101
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e1\n初始条件：\n  我方手卡：炼装勇士·金驰(33256280)\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方魔陷区：反冲(43340443)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 通常召唤 炼装勇士·金驰(33256280)\n    - 对方发动 反冲(43340443)（e1）→产生事件 EVENT_SUMMON_NEGATED(opp)；无效能力[negate_summon]\n    - 我方发动 魔女的一击(36458063)（e1）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 反冲(43340443) -> CL2 魔女的一击(36458063)\n对象绑定：PROV#1=反冲(43340443)；SUMMONEE#7=炼装勇士·金驰(33256280)",
+     "verify": {
+      "verified_level": "L6_full_route_replay",
+      "level_ok": true,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": true
+      },
+      "failure_reason": null,
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 1,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 1,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 6,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 9,
+       "summoning": 1,
+       "chain_activate": 2,
+       "chain_solved": 2,
+       "chain_end": 2
+      },
+      "replay_diff": null
+     }
+    }
+   ],
+   "verified_count": 6
+  },
+  "B_our_given_only_e3": {
+   "cfg": {
+    "group": "B_our_only",
+    "max_hand": 5,
+    "max_turns": 3,
+    "max_normal_summons_per_turn": 1,
+    "opp_hand": 5,
+    "allow_our_given": true,
+    "allow_opp_given": false,
+    "allow_opp_generic_monster": false,
+    "allow_open": false,
+    "allow_unverified": false,
+    "max_nodes": 1200,
+    "time_limit": 20.0,
+    "max_solutions": 4,
+    "max_providers": 60,
+    "max_targeting": 12,
+    "forbidden_cards": [],
+    "forbidden_effects": []
+   },
+   "stats": {
+    "nodes": 1200,
+    "candidates": 2073,
+    "pruned": 0,
+    "propagations": 190,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 5,
+    "duplicates": 0,
+    "first_solution_sec": 2.339,
+    "exhausted": true,
+    "elapsed_sec": 2.343,
+    "wall_sec": 2.343,
+    "rss_mb": 283.9
+   },
+   "plans": [
+    {
+     "rank": 0,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 263926,
+       "name": "独法师(263926)"
+      }
+     ],
+     "our_mzone": [
+      {
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "name": "死灵骑士(78700060)"
+      }
+     ],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "self",
+       "zone": "MZONE",
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "generic": false,
+       "reason": "monster on field"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 263926,
+       "name": "独法师",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "trigger_effect",
+       "card": 263926,
+       "name": "独法师",
+       "effect": "e4",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 263926,
+       "effect_id": "e4",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s2",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s3",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s4",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#2": 263926
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 2,
+      "hand_ids": [
+       7672244,
+       263926
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 1200,
+      "candidates": 2073,
+      "pruned": 0,
+      "propagations": 182,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 1,
+      "duplicates": 0,
+      "first_solution_sec": 2.339,
+      "exhausted": true,
+      "elapsed_sec": 2.339
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：紫炎的间者(7672244)、独法师(263926)\n  我方怪兽区：死灵骑士(78700060)[表侧]\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 独法师(263926)\n    - 我方触发效果 独法师(263926)（e4）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 独法师(263926) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=独法师(263926)",
+     "verify": {
+      "verified_level": "L1_abstract_satisfiable",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      },
+      "failure_reason": "precondition_step_not_executed",
+      "target_activated": false,
+      "target_negated": null,
+      "target_offered": false,
+      "offered_count": 0,
+      "prefix_ok": false,
+      "prefix_bad": {
+       "step": "s2",
+       "op": "trigger_effect",
+       "card": 263926
+      },
+      "resource_check": {
+       "not_activated": true
+      },
+      "init_counts": {
+       "0": {
+        "hand": 2,
+        "mzone": 1,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 2,
+        "szone": 1,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 9,
+       "new_phase": 35,
+       "move": 5,
+       "chain_activate": 1,
+       "chain_solved": 1,
+       "chain_end": 1,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 1,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 423585,
+       "name": "召唤僧(423585)"
+      }
+     ],
+     "our_mzone": [
+      {
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "name": "死灵骑士(78700060)"
+      }
+     ],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "self",
+       "zone": "MZONE",
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "generic": false,
+       "reason": "monster on field"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 423585,
+       "name": "召唤僧",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "trigger_effect",
+       "card": 423585,
+       "name": "召唤僧",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 423585,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s2",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s3",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s4",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#3": 423585
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 2,
+      "hand_ids": [
+       7672244,
+       423585
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 1200,
+      "candidates": 2073,
+      "pruned": 0,
+      "propagations": 184,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 2,
+      "duplicates": 0,
+      "first_solution_sec": 2.339,
+      "exhausted": true,
+      "elapsed_sec": 2.34
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：紫炎的间者(7672244)、召唤僧(423585)\n  我方怪兽区：死灵骑士(78700060)[表侧]\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=召唤僧(423585)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 2,
+        "mzone": 1,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 12,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "summoning": 1,
+       "summoned": 1,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 2,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 3019642,
+       "name": "电子暗黑龙骨(3019642)"
+      }
+     ],
+     "our_mzone": [
+      {
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "name": "死灵骑士(78700060)"
+      }
+     ],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "self",
+       "zone": "MZONE",
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "generic": false,
+       "reason": "monster on field"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 3019642,
+       "name": "电子暗黑龙骨",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "trigger_effect",
+       "card": 3019642,
+       "name": "电子暗黑龙骨",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 3019642,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s2",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s3",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s4",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#4": 3019642
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 2,
+      "hand_ids": [
+       7672244,
+       3019642
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 1200,
+      "candidates": 2073,
+      "pruned": 0,
+      "propagations": 186,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 2.339,
+      "exhausted": true,
+      "elapsed_sec": 2.34
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：紫炎的间者(7672244)、电子暗黑龙骨(3019642)\n  我方怪兽区：死灵骑士(78700060)[表侧]\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 电子暗黑龙骨(3019642)\n    - 我方触发效果 电子暗黑龙骨(3019642)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 电子暗黑龙骨(3019642) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#4=电子暗黑龙骨(3019642)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 2,
+        "mzone": 1,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 12,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "summoning": 1,
+       "summoned": 1,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 3,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 3376703,
+       "name": "秘仪之力5-法皇(3376703)"
+      }
+     ],
+     "our_mzone": [
+      {
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "name": "死灵骑士(78700060)"
+      }
+     ],
+     "our_szone": [
+      {
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "name": "魔女的一击(36458063)"
+      }
+     ],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [
+      {
+       "side": "self",
+       "zone": "SZONE",
+       "card": 36458063,
+       "faceup": false,
+       "set": true,
+       "generic": false,
+       "reason": "trap set"
+      },
+      {
+       "side": "self",
+       "zone": "MZONE",
+       "card": 78700060,
+       "faceup": true,
+       "set": false,
+       "generic": false,
+       "reason": "monster on field"
+      }
+     ],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 3376703,
+       "name": "秘仪之力5-法皇",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "trigger_effect",
+       "card": 3376703,
+       "name": "秘仪之力5-法皇",
+       "effect": "e2",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 3376703,
+       "effect_id": "e2",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s2",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s3",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s4",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#5": 3376703
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 2,
+      "hand_ids": [
+       7672244,
+       3376703
+      ],
+      "givens": 2,
+      "turns": 1,
+      "normal_summons": 1,
+      "ns_by_turn": {
+       "1": 1
+      }
+     },
+     "budget": {
+      "nodes": 1200,
+      "candidates": 2073,
+      "pruned": 0,
+      "propagations": 188,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 4,
+      "duplicates": 0,
+      "first_solution_sec": 2.339,
+      "exhausted": true,
+      "elapsed_sec": 2.341
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：紫炎的间者(7672244)、秘仪之力5-法皇(3376703)\n  我方怪兽区：死灵骑士(78700060)[表侧]\n  我方魔陷区：魔女的一击(36458063)[盖放]\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 秘仪之力5-法皇(3376703)\n    - 我方触发效果 秘仪之力5-法皇(3376703)（e2）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 秘仪之力5-法皇(3376703) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#5=秘仪之力5-法皇(3376703)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 2,
+        "mzone": 1,
+        "szone": 1,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 1,
+       "new_phase": 3,
+       "move": 12,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "summoning": 1,
+       "summoned": 1,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    }
+   ]
+  },
+  "C_opp_generic_allowed": {
+   "cfg": {
+    "group": "C",
+    "max_hand": 5,
+    "max_turns": 3,
+    "max_normal_summons_per_turn": 1,
+    "opp_hand": 5,
+    "allow_our_given": false,
+    "allow_opp_given": false,
+    "allow_opp_generic_monster": true,
+    "allow_open": false,
+    "allow_unverified": false,
+    "max_nodes": 1000,
+    "time_limit": 20.0,
+    "max_solutions": 4,
+    "max_providers": 60,
+    "max_targeting": 12,
+    "forbidden_cards": [],
+    "forbidden_effects": []
+   },
+   "stats": {
+    "nodes": 1002,
+    "candidates": 725,
+    "pruned": 0,
+    "propagations": 100,
+    "cache_hits": 0,
+    "unsat_hits": 0,
+    "solutions": 5,
+    "duplicates": 0,
+    "first_solution_sec": 0.4,
+    "exhausted": true,
+    "elapsed_sec": 0.403,
+    "wall_sec": 0.403,
+    "rss_mb": 293.2
+   },
+   "plans": [
+    {
+     "rank": 0,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 36458063,
+       "name": "魔女的一击(36458063)"
+      },
+      {
+       "card": 78700060,
+       "name": "死灵骑士(78700060)"
+      },
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 263926,
+       "name": "独法师(263926)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "set_trap",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "set_szone"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "summon",
+       "card": 263926,
+       "name": "独法师",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "trigger_effect",
+       "card": 263926,
+       "name": "独法师",
+       "effect": "e4",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 263926,
+       "effect_id": "e4",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s4",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s5",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s6",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#2": 263926
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 4,
+      "hand_ids": [
+       36458063,
+       78700060,
+       7672244,
+       263926
+      ],
+      "givens": 0,
+      "turns": 2,
+      "normal_summons": 2,
+      "ns_by_turn": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "budget": {
+      "nodes": 1002,
+      "candidates": 725,
+      "pruned": 0,
+      "propagations": 92,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 1,
+      "duplicates": 0,
+      "first_solution_sec": 0.4,
+      "exhausted": true,
+      "elapsed_sec": 0.4
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、独法师(263926)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 独法师(263926)\n    - 我方触发效果 独法师(263926)（e4）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 独法师(263926) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=独法师(263926)",
+     "verify": {
+      "verified_level": "L1_abstract_satisfiable",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": false,
+       "L3": false,
+       "L4": false,
+       "L5": false,
+       "L6": false
+      },
+      "failure_reason": "precondition_step_not_executed",
+      "target_activated": false,
+      "target_negated": null,
+      "target_offered": false,
+      "offered_count": 0,
+      "prefix_ok": false,
+      "prefix_bad": {
+       "step": "s4",
+       "op": "trigger_effect",
+       "card": 263926
+      },
+      "resource_check": {
+       "not_activated": true
+      },
+      "init_counts": {
+       "0": {
+        "hand": 4,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 2,
+        "szone": 1,
+        "grave": 1,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 9,
+       "new_phase": 35,
+       "move": 7,
+       "set": 1,
+       "summoning": 2,
+       "summoned": 2,
+       "chain_activate": 1,
+       "chain_solved": 1,
+       "chain_end": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 1,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 36458063,
+       "name": "魔女的一击(36458063)"
+      },
+      {
+       "card": 78700060,
+       "name": "死灵骑士(78700060)"
+      },
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 423585,
+       "name": "召唤僧(423585)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "set_trap",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "set_szone"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "summon",
+       "card": 423585,
+       "name": "召唤僧",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "trigger_effect",
+       "card": 423585,
+       "name": "召唤僧",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 423585,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s4",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s5",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s6",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#3": 423585
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 4,
+      "hand_ids": [
+       36458063,
+       78700060,
+       7672244,
+       423585
+      ],
+      "givens": 0,
+      "turns": 2,
+      "normal_summons": 2,
+      "ns_by_turn": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "budget": {
+      "nodes": 1002,
+      "candidates": 725,
+      "pruned": 0,
+      "propagations": 94,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 2,
+      "duplicates": 0,
+      "first_solution_sec": 0.4,
+      "exhausted": true,
+      "elapsed_sec": 0.4
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、召唤僧(423585)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#3=召唤僧(423585)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 4,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 3,
+       "new_phase": 11,
+       "move": 14,
+       "set": 1,
+       "summoning": 2,
+       "summoned": 2,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 2,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 36458063,
+       "name": "魔女的一击(36458063)"
+      },
+      {
+       "card": 78700060,
+       "name": "死灵骑士(78700060)"
+      },
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 3019642,
+       "name": "电子暗黑龙骨(3019642)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "set_trap",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "set_szone"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "summon",
+       "card": 3019642,
+       "name": "电子暗黑龙骨",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "trigger_effect",
+       "card": 3019642,
+       "name": "电子暗黑龙骨",
+       "effect": "e1",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 3019642,
+       "effect_id": "e1",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s4",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s5",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s6",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#4": 3019642
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 4,
+      "hand_ids": [
+       36458063,
+       78700060,
+       7672244,
+       3019642
+      ],
+      "givens": 0,
+      "turns": 2,
+      "normal_summons": 2,
+      "ns_by_turn": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "budget": {
+      "nodes": 1002,
+      "candidates": 725,
+      "pruned": 0,
+      "propagations": 96,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 3,
+      "duplicates": 0,
+      "first_solution_sec": 0.4,
+      "exhausted": true,
+      "elapsed_sec": 0.401
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、电子暗黑龙骨(3019642)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 电子暗黑龙骨(3019642)\n    - 我方触发效果 电子暗黑龙骨(3019642)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 电子暗黑龙骨(3019642) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#4=电子暗黑龙骨(3019642)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 4,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 3,
+       "new_phase": 11,
+       "move": 14,
+       "set": 1,
+       "summoning": 2,
+       "summoned": 2,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    },
+    {
+     "rank": 3,
+     "target_card": 36458063,
+     "target_name": "魔女的一击",
+     "target_effect": "e3",
+     "hand": [
+      {
+       "card": 36458063,
+       "name": "魔女的一击(36458063)"
+      },
+      {
+       "card": 78700060,
+       "name": "死灵骑士(78700060)"
+      },
+      {
+       "card": 7672244,
+       "name": "紫炎的间者(7672244)"
+      },
+      {
+       "card": 3376703,
+       "name": "秘仪之力5-法皇(3376703)"
+      }
+     ],
+     "our_mzone": [],
+     "our_szone": [],
+     "opp_mzone": [],
+     "opp_szone": [],
+     "opp_hand_count": 5,
+     "givens": [],
+     "schedule": [
+      {
+       "turn": 1,
+       "op": "set_trap",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "set_szone"
+        }
+       ]
+      },
+      {
+       "turn": 1,
+       "op": "summon",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 7672244,
+       "name": "紫炎的间者",
+       "effect": "e1",
+       "actor": "self",
+       "target": [
+        78700060
+       ],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "control_change",
+         "card": 78700060,
+         "to": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "summon",
+       "card": 3376703,
+       "name": "秘仪之力5-法皇",
+       "effect": null,
+       "actor": "self",
+       "target": [],
+       "chain": false,
+       "chain_pos": null,
+       "outcomes": [
+        {
+         "op": "onfield_monster"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "trigger_effect",
+       "card": 3376703,
+       "name": "秘仪之力5-法皇",
+       "effect": "e2",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 1,
+       "outcomes": [
+        {
+         "op": "monster_effect_activation"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "chain_activate",
+       "card": 78700060,
+       "name": "死灵骑士",
+       "effect": "e2",
+       "actor": "opp",
+       "target": [],
+       "chain": true,
+       "chain_pos": 2,
+       "outcomes": [
+        {
+         "op": "event",
+         "event": "EVENT_CHAIN_NEGATED",
+         "actor": "opp",
+         "mandatory": true
+        },
+        {
+         "op": "capability",
+         "name": "negate_activation",
+         "actor": "opp"
+        }
+       ]
+      },
+      {
+       "turn": 2,
+       "op": "activate_card",
+       "card": 36458063,
+       "name": "魔女的一击",
+       "effect": "e3",
+       "actor": "self",
+       "target": [],
+       "chain": true,
+       "chain_pos": 3,
+       "outcomes": [
+        {
+         "op": "destroy",
+         "target_owner": "opponent",
+         "controller": null
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROYED"
+        },
+        {
+         "op": "event",
+         "event": "EVENT_DESTROY"
+        }
+       ]
+      }
+     ],
+     "chain": [
+      {
+       "card": 3376703,
+       "effect_id": "e2",
+       "actor": "self",
+       "chain_pos": 1,
+       "sid": "s4",
+       "op": "trigger_effect"
+      },
+      {
+       "card": 78700060,
+       "effect_id": "e2",
+       "actor": "opp",
+       "chain_pos": 2,
+       "sid": "s5",
+       "op": "chain_activate"
+      },
+      {
+       "card": 36458063,
+       "effect_id": "e3",
+       "actor": "self",
+       "chain_pos": 3,
+       "sid": "s6",
+       "op": "activate_card"
+      }
+     ],
+     "variables": {
+      "PROV#1": 78700060,
+      "ACT#5": 3376703
+     },
+     "assumptions": [
+      "opponent_initial_hand_5"
+     ],
+     "unverified": [],
+     "open_conditions": [],
+     "notes": [
+      "release_self_cost:78700060"
+     ],
+     "resource_estimate": {
+      "hand_cards": 4,
+      "hand_ids": [
+       36458063,
+       78700060,
+       7672244,
+       3376703
+      ],
+      "givens": 0,
+      "turns": 2,
+      "normal_summons": 2,
+      "ns_by_turn": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "budget": {
+      "nodes": 1002,
+      "candidates": 725,
+      "pruned": 0,
+      "propagations": 98,
+      "cache_hits": 0,
+      "unsat_hits": 0,
+      "solutions": 4,
+      "duplicates": 0,
+      "first_solution_sec": 0.4,
+      "exhausted": true,
+      "elapsed_sec": 0.401
+     },
+     "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、秘仪之力5-法皇(3376703)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 秘仪之力5-法皇(3376703)\n    - 我方触发效果 秘仪之力5-法皇(3376703)（e2）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 秘仪之力5-法皇(3376703) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#5=秘仪之力5-法皇(3376703)",
+     "verify": {
+      "verified_level": "L5_target_effect_resource_change",
+      "level_ok": false,
+      "levels": {
+       "L0": true,
+       "L1": true,
+       "L2": true,
+       "L3": true,
+       "L4": true,
+       "L5": true,
+       "L6": false
+      },
+      "failure_reason": "replay_not_run",
+      "target_activated": true,
+      "target_negated": false,
+      "target_offered": true,
+      "offered_count": 1,
+      "prefix_ok": true,
+      "prefix_bad": null,
+      "resource_check": {
+       "ops": [
+        {
+         "op": "destroy",
+         "owner": "opponent",
+         "ok": true,
+         "opp_decrease": {
+          "hand": 5,
+          "mzone": 0,
+          "szone": 0,
+          "fzone": 0
+         },
+         "moved_out": 5
+        }
+       ]
+      },
+      "init_counts": {
+       "0": {
+        "hand": 4,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 0,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "final_counts": {
+       "0": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 4,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       },
+       "1": {
+        "hand": 0,
+        "mzone": 0,
+        "szone": 0,
+        "grave": 5,
+        "removed": 0,
+        "fzone": 0,
+        "extra": 0
+       }
+      },
+      "lp": [
+       8000,
+       8000
+      ],
+      "event_kinds": {
+       "new_turn": 3,
+       "new_phase": 11,
+       "move": 14,
+       "set": 1,
+       "summoning": 2,
+       "summoned": 2,
+       "chain_activate": 4,
+       "chain_solved": 3,
+       "chain_end": 3,
+       "chain_negated": 1
+      },
+      "replay_diff": null
+     }
+    }
+   ]
+  },
+  "D_both_empty": {
+   "cfg": {
+    "group": "D",
+    "max_hand": 5,
+    "max_turns": 3,
+    "max_normal_summons_per_turn": 1,
+    "opp_hand": 5,
+    "allow_our_given": false,
+    "allow_opp_given": false,
+    "allow_opp_generic_monster": false,
+    "allow_open": false,
+    "allow_unverified": false,
+    "max_nodes": 1000,
+    "time_limit": 20.0,
+    "max_solutions": 4,
+    "max_providers": 60,
+    "max_targeting": 12,
+    "forbidden_cards": [],
+    "forbidden_effects": []
+   },
+   "cegar": {
+    "iterations": 2,
+    "rules": [
+     {
+      "kind": "own_summon_trigger",
+      "target_card": 36458063,
+      "event": "EVENT_SUMMON_SUCCESS",
+      "card": 263926,
+      "effect": "e4",
+      "reason": "engine did not activate assumed trigger in this context",
+      "evidence": {
+       "verification": "L1_abstract_satisfiable",
+       "step": "s4"
+      }
+     }
+    ],
+    "log": [
+     {
+      "iteration": 0,
+      "rules": [],
+      "stats": {
+       "nodes": 1002,
+       "candidates": 725,
+       "pruned": 0,
+       "propagations": 96,
+       "cache_hits": 0,
+       "unsat_hits": 0,
+       "solutions": 3,
+       "duplicates": 0,
+       "first_solution_sec": 0.416,
+       "exhausted": true,
+       "elapsed_sec": 0.418
+      },
+      "plans": 2,
+      "attempts": [
+       {
+        "rank": 0,
+        "target_effect": "e3",
+        "hand": [
+         36458063,
+         78700060,
+         7672244,
+         263926
+        ],
+        "verified_level": "L1_abstract_satisfiable",
+        "failure_reason": "precondition_step_not_executed",
+        "levels": {
+         "L0": true,
+         "L1": true,
+         "L2": false,
+         "L3": false,
+         "L4": false,
+         "L5": false,
+         "L6": false
+        }
+       }
+      ],
+      "outcome": "refined",
+      "new_rules": [
+       {
+        "kind": "own_summon_trigger",
+        "target_card": 36458063,
+        "event": "EVENT_SUMMON_SUCCESS",
+        "card": 263926,
+        "effect": "e4",
+        "reason": "engine did not activate assumed trigger in this context",
+        "evidence": {
+         "verification": "L1_abstract_satisfiable",
+         "step": "s4"
+        }
+       }
+      ]
+     },
+     {
+      "iteration": 1,
+      "rules": [
+       {
+        "kind": "own_summon_trigger",
+        "target_card": 36458063,
+        "event": "EVENT_SUMMON_SUCCESS",
+        "card": 263926,
+        "effect": "e4",
+        "reason": "engine did not activate assumed trigger in this context",
+        "evidence": {
+         "verification": "L1_abstract_satisfiable",
+         "step": "s4"
+        }
+       }
+      ],
+      "stats": {
+       "nodes": 1002,
+       "candidates": 725,
+       "pruned": 8,
+       "propagations": 96,
+       "cache_hits": 0,
+       "unsat_hits": 0,
+       "solutions": 3,
+       "duplicates": 0,
+       "first_solution_sec": 0.624,
+       "exhausted": true,
+       "elapsed_sec": 0.627
+      },
+      "plans": 2,
+      "attempts": [
+       {
+        "rank": 0,
+        "target_effect": "e3",
+        "hand": [
+         36458063,
+         78700060,
+         7672244,
+         423585
+        ],
+        "verified_level": "L5_target_effect_resource_change",
+        "failure_reason": "replay_not_run",
+        "levels": {
+         "L0": true,
+         "L1": true,
+         "L2": true,
+         "L3": true,
+         "L4": true,
+         "L5": true,
+         "L6": false
+        }
+       }
+      ],
+      "outcome": "verified",
+      "verified_level": "L6_full_route_replay"
+     }
+    ]
+   },
+   "chosen_plan": {
+    "rank": 0,
+    "target_card": 36458063,
+    "target_name": "魔女的一击",
+    "target_effect": "e3",
+    "hand": [
+     {
+      "card": 36458063,
+      "name": "魔女的一击(36458063)"
+     },
+     {
+      "card": 78700060,
+      "name": "死灵骑士(78700060)"
+     },
+     {
+      "card": 7672244,
+      "name": "紫炎的间者(7672244)"
+     },
+     {
+      "card": 423585,
+      "name": "召唤僧(423585)"
+     }
+    ],
+    "our_mzone": [],
+    "our_szone": [],
+    "opp_mzone": [],
+    "opp_szone": [],
+    "opp_hand_count": 5,
+    "givens": [],
+    "schedule": [
+     {
+      "turn": 1,
+      "op": "set_trap",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "effect": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "set_szone"
+       }
+      ]
+     },
+     {
+      "turn": 1,
+      "op": "summon",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "effect": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ]
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 7672244,
+      "name": "紫炎的间者",
+      "effect": "e1",
+      "actor": "self",
+      "target": [
+       78700060
+      ],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "control_change",
+        "card": 78700060,
+        "to": "opp"
+       }
+      ]
+     },
+     {
+      "turn": 2,
+      "op": "summon",
+      "card": 423585,
+      "name": "召唤僧",
+      "effect": null,
+      "actor": "self",
+      "target": [],
+      "chain": false,
+      "chain_pos": null,
+      "outcomes": [
+       {
+        "op": "onfield_monster"
+       }
+      ]
+     },
+     {
+      "turn": 2,
+      "op": "trigger_effect",
+      "card": 423585,
+      "name": "召唤僧",
+      "effect": "e1",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 1,
+      "outcomes": [
+       {
+        "op": "monster_effect_activation"
+       }
+      ]
+     },
+     {
+      "turn": 2,
+      "op": "chain_activate",
+      "card": 78700060,
+      "name": "死灵骑士",
+      "effect": "e2",
+      "actor": "opp",
+      "target": [],
+      "chain": true,
+      "chain_pos": 2,
+      "outcomes": [
+       {
+        "op": "event",
+        "event": "EVENT_CHAIN_NEGATED",
+        "actor": "opp",
+        "mandatory": true
+       },
+       {
+        "op": "capability",
+        "name": "negate_activation",
+        "actor": "opp"
+       }
+      ]
+     },
+     {
+      "turn": 2,
+      "op": "activate_card",
+      "card": 36458063,
+      "name": "魔女的一击",
+      "effect": "e3",
+      "actor": "self",
+      "target": [],
+      "chain": true,
+      "chain_pos": 3,
+      "outcomes": [
+       {
+        "op": "destroy",
+        "target_owner": "opponent",
+        "controller": null
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROYED"
+       },
+       {
+        "op": "event",
+        "event": "EVENT_DESTROY"
+       }
+      ]
+     }
+    ],
+    "chain": [
+     {
+      "card": 423585,
+      "effect_id": "e1",
+      "actor": "self",
+      "chain_pos": 1,
+      "sid": "s4",
+      "op": "trigger_effect"
+     },
+     {
+      "card": 78700060,
+      "effect_id": "e2",
+      "actor": "opp",
+      "chain_pos": 2,
+      "sid": "s5",
+      "op": "chain_activate"
+     },
+     {
+      "card": 36458063,
+      "effect_id": "e3",
+      "actor": "self",
+      "chain_pos": 3,
+      "sid": "s6",
+      "op": "activate_card"
+     }
+    ],
+    "variables": {
+     "PROV#1": 78700060,
+     "ACT#2": 423585
+    },
+    "assumptions": [
+     "opponent_initial_hand_5"
+    ],
+    "unverified": [],
+    "open_conditions": [],
+    "notes": [
+     "release_self_cost:78700060"
+    ],
+    "resource_estimate": {
+     "hand_cards": 4,
+     "hand_ids": [
+      36458063,
+      78700060,
+      7672244,
+      423585
+     ],
+     "givens": 0,
+     "turns": 2,
+     "normal_summons": 2,
+     "ns_by_turn": {
+      "1": 1,
+      "2": 1
+     }
+    },
+    "budget": {
+     "nodes": 1002,
+     "candidates": 725,
+     "pruned": 8,
+     "propagations": 92,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 1,
+     "duplicates": 0,
+     "first_solution_sec": 0.624,
+     "exhausted": true,
+     "elapsed_sec": 0.624
+    },
+    "explanation_zh": "目标：魔女的一击(36458063) 效果 e3\n初始条件：\n  我方手卡：魔女的一击(36458063)、死灵骑士(78700060)、紫炎的间者(7672244)、召唤僧(423585)\n  对方手卡：5 张（通用起手）\n  假设：opponent_initial_hand_5\n步骤：\n  第1回合：\n    - 盖放 魔女的一击(36458063)\n    - 通常召唤 死灵骑士(78700060)\n  第2回合：\n    - 我方发动 紫炎的间者(7672244)（e1） 目标=死灵骑士(78700060)→控制权变化→对方\n    - 通常召唤 召唤僧(423585)\n    - 我方触发效果 召唤僧(423585)（e1）\n    - 对方连锁发动 死灵骑士(78700060)（e2）→产生事件 EVENT_CHAIN_NEGATED(opp)；无效能力[negate_activation]\n    - 我方发动 魔女的一击(36458063)（e3）→破坏；产生事件 EVENT_DESTROYED(None)；产生事件 EVENT_DESTROY(None)\n  连锁顺序：CL1 召唤僧(423585) -> CL2 死灵骑士(78700060) -> CL3 魔女的一击(36458063)\n对象绑定：PROV#1=死灵骑士(78700060)；ACT#2=召唤僧(423585)"
+   },
+   "chosen_verification": {
+    "levels": {
+     "L0": true,
+     "L1": true,
+     "L2": true,
+     "L3": true,
+     "L4": true,
+     "L5": true,
+     "L6": true
+    },
+    "verified_level": "L6_full_route_replay",
+    "level_ok": true,
+    "failure_reason": null,
+    "target_activated": true,
+    "target_negated": false,
+    "target_offered": true,
+    "offered_count": 1,
+    "prefix_ok": true,
+    "prefix_bad": null,
+    "init_counts": {
+     "0": {
+      "hand": 4,
+      "mzone": 0,
+      "szone": 0,
+      "grave": 0,
+      "removed": 0,
+      "fzone": 0,
+      "extra": 0
+     },
+     "1": {
+      "hand": 5,
+      "mzone": 0,
+      "szone": 0,
+      "grave": 0,
+      "removed": 0,
+      "fzone": 0,
+      "extra": 0
+     }
+    },
+    "final_counts": {
+     "0": {
+      "hand": 0,
+      "mzone": 0,
+      "szone": 0,
+      "grave": 4,
+      "removed": 0,
+      "fzone": 0,
+      "extra": 0
+     },
+     "1": {
+      "hand": 0,
+      "mzone": 0,
+      "szone": 0,
+      "grave": 5,
+      "removed": 0,
+      "fzone": 0,
+      "extra": 0
+     }
+    },
+    "lp": [
+     8000,
+     8000
+    ],
+    "resource_check": {
+     "ops": [
+      {
+       "op": "destroy",
+       "owner": "opponent",
+       "ok": true,
+       "opp_decrease": {
+        "hand": 5,
+        "mzone": 0,
+        "szone": 0,
+        "fzone": 0
+       },
+       "moved_out": 5
+      }
+     ]
+    },
+    "replay_diff": null,
+    "event_kinds": {
+     "new_turn": 3,
+     "new_phase": 11,
+     "move": 14,
+     "set": 1,
+     "summoning": 2,
+     "summoned": 2,
+     "chain_activate": 4,
+     "chain_solved": 3,
+     "chain_end": 3,
+     "chain_negated": 1
+    }
+   },
+   "chosen_record": {
+    "verification": {
+     "levels": {
+      "L0": true,
+      "L1": true,
+      "L2": true,
+      "L3": true,
+      "L4": true,
+      "L5": true,
+      "L6": true
+     },
+     "verified_level": "L6_full_route_replay",
+     "level_ok": true,
+     "failure_reason": null,
+     "target_activated": true,
+     "target_negated": false,
+     "target_offered": true,
+     "offered_count": 1,
+     "prefix_ok": true,
+     "prefix_bad": null,
+     "init_counts": {
+      "0": {
+       "hand": 4,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 5,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 0,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "final_counts": {
+      "0": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 4,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      },
+      "1": {
+       "hand": 0,
+       "mzone": 0,
+       "szone": 0,
+       "grave": 5,
+       "removed": 0,
+       "fzone": 0,
+       "extra": 0
+      }
+     },
+     "lp": [
+      8000,
+      8000
+     ],
+     "resource_check": {
+      "ops": [
+       {
+        "op": "destroy",
+        "owner": "opponent",
+        "ok": true,
+        "opp_decrease": {
+         "hand": 5,
+         "mzone": 0,
+         "szone": 0,
+         "fzone": 0
+        },
+        "moved_out": 5
+       }
+      ]
+     },
+     "replay_diff": null,
+     "event_kinds": {
+      "new_turn": 3,
+      "new_phase": 11,
+      "move": 14,
+      "set": 1,
+      "summoning": 2,
+      "summoned": 2,
+      "chain_activate": 4,
+      "chain_solved": 3,
+      "chain_end": 3,
+      "chain_negated": 1
+     }
+    },
+    "policy": {
+     "used_steps": [
+      0,
+      1,
+      2,
+      3,
+      6
+     ],
+     "target_chosen": true,
+     "target_i": 28,
+     "offered": [
+      {
+       "i": 28,
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "label": "chain:0:c36458063:d0:8:0"
+      }
+     ],
+     "failures": [],
+     "final_our_turn": 2
+    },
+    "actions": [
+     {
+      "i": 0,
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "label": "sset:c36458063:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 4
+      }
+     },
+     {
+      "i": 1,
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "label": "place:0/8/0",
+      "choice": {
+       "kind": "b",
+       "value": "000800"
+      }
+     },
+     {
+      "i": 2,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 3,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 4,
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "label": "summon:c78700060:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 0
+      }
+     },
+     {
+      "i": 5,
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "label": "place:0/4/0",
+      "choice": {
+       "kind": "b",
+       "value": "000400"
+      }
+     },
+     {
+      "i": 6,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 7,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 8,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 9,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 10,
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "label": "to_ep",
+      "choice": {
+       "kind": "i",
+       "value": 7
+      }
+     },
+     {
+      "i": 11,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 12,
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "label": "to_ep",
+      "choice": {
+       "kind": "i",
+       "value": 7
+      }
+     },
+     {
+      "i": 13,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 14,
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "label": "activate:c7672244:2:0:d0",
+      "choice": {
+       "kind": "i",
+       "value": 5
+      }
+     },
+     {
+      "i": 15,
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "label": "place:0/8/1",
+      "choice": {
+       "kind": "b",
+       "value": "000801"
+      }
+     },
+     {
+      "i": 16,
+      "prompt": "SELECT_CARD",
+      "player": 0,
+      "label": "select:c78700060@p0:4:0",
+      "choice": {
+       "kind": "b",
+       "value": "0100"
+      }
+     },
+     {
+      "i": 17,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 18,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 19,
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "label": "place:1/4/0",
+      "choice": {
+       "kind": "b",
+       "value": "010400"
+      }
+     },
+     {
+      "i": 20,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 21,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 22,
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "label": "summon:c423585:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 0
+      }
+     },
+     {
+      "i": 23,
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "label": "place:0/4/0",
+      "choice": {
+       "kind": "b",
+       "value": "000400"
+      }
+     },
+     {
+      "i": 24,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 25,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 26,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 27,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 28,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "chain:0:c36458063:d0:8:0",
+      "choice": {
+       "kind": "i",
+       "value": 0
+      }
+     },
+     {
+      "i": 29,
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     },
+     {
+      "i": 30,
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "label": "no_chain",
+      "choice": {
+       "kind": "i",
+       "value": -1
+      }
+     }
+    ],
+    "events": [
+     {
+      "kind": "new_turn",
+      "player": 0
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "move",
+      "code": 36458063,
+      "from": {
+       "player": 0,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 0,
+       "location": 8,
+       "sequence": 0,
+       "position": 10
+      },
+      "reason": 0
+     },
+     {
+      "kind": "set",
+      "code": 36458063,
+      "info": {
+       "player": 0,
+       "location": 8,
+       "sequence": 0,
+       "position": 10
+      }
+     },
+     {
+      "kind": "move",
+      "code": 78700060,
+      "from": {
+       "player": 0,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "reason": 0
+     },
+     {
+      "kind": "summoning",
+      "code": 78700060,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     },
+     {
+      "kind": "summoned"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_turn",
+      "player": 1
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_turn",
+      "player": 0
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "new_phase"
+     },
+     {
+      "kind": "move",
+      "code": 7672244,
+      "from": {
+       "player": 0,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 0,
+       "location": 8,
+       "sequence": 1,
+       "position": 5
+      },
+      "reason": 0
+     },
+     {
+      "kind": "chain_activate",
+      "code": 7672244,
+      "controller": 0,
+      "info": {
+       "player": 0,
+       "location": 8,
+       "sequence": 1,
+       "position": 5
+      }
+     },
+     {
+      "kind": "move",
+      "code": 78700060,
+      "from": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "to": {
+       "player": 1,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "reason": 16
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "move",
+      "code": 7672244,
+      "from": {
+       "player": 0,
+       "location": 8,
+       "sequence": 1,
+       "position": 5
+      },
+      "to": {
+       "player": 0,
+       "location": 16,
+       "sequence": 0,
+       "position": 5
+      },
+      "reason": 1024
+     },
+     {
+      "kind": "chain_end"
+     },
+     {
+      "kind": "move",
+      "code": 423585,
+      "from": {
+       "player": 0,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "reason": 0
+     },
+     {
+      "kind": "summoning",
+      "code": 423585,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     },
+     {
+      "kind": "summoned"
+     },
+     {
+      "kind": "chain_activate",
+      "code": 423585,
+      "controller": 0,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     },
+     {
+      "kind": "chain_activate",
+      "code": 78700060,
+      "controller": 1,
+      "info": {
+       "player": 1,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     },
+     {
+      "kind": "move",
+      "code": 78700060,
+      "from": {
+       "player": 1,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "to": {
+       "player": 0,
+       "location": 16,
+       "sequence": 1,
+       "position": 5
+      },
+      "reason": 130
+     },
+     {
+      "kind": "chain_negated"
+     },
+     {
+      "kind": "move",
+      "code": 423585,
+      "from": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      },
+      "to": {
+       "player": 0,
+       "location": 16,
+       "sequence": 2,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "chain_end"
+     },
+     {
+      "kind": "chain_activate",
+      "code": 36458063,
+      "controller": 0,
+      "info": {
+       "player": 0,
+       "location": 8,
+       "sequence": 0,
+       "position": 5
+      }
+     },
+     {
+      "kind": "move",
+      "code": 12580477,
+      "from": {
+       "player": 1,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 1,
+       "location": 16,
+       "sequence": 0,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "move",
+      "code": 12580477,
+      "from": {
+       "player": 1,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 1,
+       "location": 16,
+       "sequence": 1,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "move",
+      "code": 12580477,
+      "from": {
+       "player": 1,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 1,
+       "location": 16,
+       "sequence": 2,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "move",
+      "code": 12580477,
+      "from": {
+       "player": 1,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 1,
+       "location": 16,
+       "sequence": 3,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "move",
+      "code": 12580477,
+      "from": {
+       "player": 1,
+       "location": 2,
+       "sequence": 0,
+       "position": 10
+      },
+      "to": {
+       "player": 1,
+       "location": 16,
+       "sequence": 4,
+       "position": 5
+      },
+      "reason": 65
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "move",
+      "code": 36458063,
+      "from": {
+       "player": 0,
+       "location": 8,
+       "sequence": 0,
+       "position": 5
+      },
+      "to": {
+       "player": 0,
+       "location": 16,
+       "sequence": 3,
+       "position": 5
+      },
+      "reason": 1024
+     },
+     {
+      "kind": "chain_end"
+     }
+    ],
+    "spec": {
+     "name": "r13_36458063_e3",
+     "seed": 7,
+     "self_player": 0,
+     "lp": 8000,
+     "opp_lp": 8000,
+     "hand": [
+      36458063,
+      78700060,
+      7672244,
+      423585
+     ],
+     "deck": [
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477
+     ],
+     "extra": [],
+     "mzone": [],
+     "szone": [],
+     "fzone": [],
+     "grave": [],
+     "opp_hand": [
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477
+     ],
+     "opp_deck": [
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477,
+      12580477
+     ],
+     "opp_extra": [],
+     "opp_grave": [],
+     "opp_mzone": [],
+     "opp_szone": []
+    },
+    "final": {
+     "turn": 0,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "chain": [],
+     "zones": {
+      "0": {
+       "hand": [],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        {
+         "code": 36458063,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 78700060,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 7672244,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 423585,
+         "pos": 5,
+         "controller": null
+        }
+       ],
+       "removed": [],
+       "fzone": [],
+       "extra": []
+      },
+      "1": {
+       "hand": [],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        {
+         "code": 12580477,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 12580477,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 12580477,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 12580477,
+         "pos": 5,
+         "controller": null
+        },
+        {
+         "code": 12580477,
+         "pos": 5,
+         "controller": null
+        }
+       ],
+       "removed": [],
+       "fzone": [],
+       "extra": []
+      }
+     }
+    },
+    "prompt_count": 31
+   }
+  },
+  "E_response_requirements": {
+   "E1_exists_response_variant": {
+    "pass_verified": true,
+    "variants": [
+     {
+      "opp_choice_index": 0,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     },
+     {
+      "opp_choice_index": 1,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     },
+     {
+      "opp_choice_index": 2,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     }
+    ]
+   },
+   "E2_no_voluntary_opp_cooperation": {
+    "opponent_prompts_total": 10,
+    "opponent_voluntary_actions": [],
+    "opponent_prompts": [
+     "no_chain",
+     "no_chain",
+     "no_chain",
+     "no_chain",
+     "to_ep",
+     "no_chain",
+     "no_chain",
+     "no_chain",
+     "no_chain",
+     "no_chain"
+    ],
+    "engine_auto_forced_chain_links": [
+     {
+      "card": 7672244,
+      "controller": 0
+     },
+     {
+      "card": 423585,
+      "controller": 0
+     },
+     {
+      "card": 78700060,
+      "controller": 1
+     }
+    ]
+   },
+   "E3_any_legal_opponent_choice": {
+    "pass_variants": [
+     {
+      "opp_choice_index": 0,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     },
+     {
+      "opp_choice_index": 1,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     },
+     {
+      "opp_choice_index": 2,
+      "verified_level": "L5_target_effect_resource_change",
+      "failure_reason": "replay_not_run",
+      "levels_L5": true
+     }
+    ],
+    "note": "no opponent choice prompt in pass run"
+   },
+   "adversarial_interference": {
+    "verified_level": "L1_abstract_satisfiable",
+    "failure_reason": "planned_idle_action_unavailable",
+    "levels": {
+     "L0": true,
+     "L1": true,
+     "L2": false,
+     "L3": false,
+     "L4": false,
+     "L5": false,
+     "L6": false
+    },
+    "opponent_actions": [
+     {
+      "i": 12,
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "label": "sset:c12580477:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 4
+      }
+     },
+     {
+      "i": 13,
+      "prompt": "SELECT_PLACE",
+      "player": 1,
+      "label": "place:1/8/0",
+      "choice": {
+       "kind": "b",
+       "value": "010800"
+      }
+     },
+     {
+      "i": 16,
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "label": "sset:c12580477:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 4
+      }
+     },
+     {
+      "i": 17,
+      "prompt": "SELECT_PLACE",
+      "player": 1,
+      "label": "place:1/8/1",
+      "choice": {
+       "kind": "b",
+       "value": "010801"
+      }
+     },
+     {
+      "i": 20,
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "label": "sset:c12580477:2:0",
+      "choice": {
+       "kind": "i",
+       "value": 4
+      }
+     }
+    ],
+    "opponent_action_labels": [
+     "sset:c12580477:2:0",
+     "place:1/8/0",
+     "sset:c12580477:2:0",
+     "place:1/8/1",
+     "sset:c12580477:2:0",
+     "place:1/8/2",
+     "sset:c12580477:2:0",
+     "place:1/8/3",
+     "sset:c12580477:2:0",
+     "place:1/8/4",
+     "activate:c12580477:8:0:d0",
+     "activate:c12580477:8:1:d0"
+    ],
+    "opponent_action_count": 12,
+    "disruptive_activation": "activate:c12580477:8:0:d0",
+    "our_failures": [
+     {
+      "i": 39,
+      "kind": "planned_idle_action_unavailable",
+      "turn": 2,
+      "step": "s2",
+      "op": "activate_card",
+      "card": 7672244,
+      "labels": [
+       "summon:c423585:2:1",
+       "mset:c423585:2:1",
+       "sset:c7672244:2:0",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "i": 49,
+      "kind": "planned_target_not_found",
+      "targets": [
+       78700060
+      ],
+      "labels": [
+       "select:c423585@p0:4:0"
+      ]
+     }
+    ]
+   },
+   "adversarial_notes": "opponent holding a filler spell (Raigeki) can break the route on their turn; route is non-cooperative but not interference-proof"
+  },
+  "F_hand_compression": {
+   "D_max_hand_1": {
+    "plans_found": 0,
+    "stats": {
+     "nodes": 141,
+     "candidates": 6,
+     "pruned": 0,
+     "propagations": 0,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.024,
+     "wall_sec": 0.024,
+     "rss_mb": 320.3
+    }
+   },
+   "D_max_hand_2": {
+    "plans_found": 0,
+    "stats": {
+     "nodes": 282,
+     "candidates": 54,
+     "pruned": 0,
+     "propagations": 42,
+     "cache_hits": 3,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.063,
+     "wall_sec": 0.063,
+     "rss_mb": 320.3
+    }
+   },
+   "D_max_hand_3": {
+    "plans_found": 0,
+    "stats": {
+     "nodes": 282,
+     "candidates": 183,
+     "pruned": 0,
+     "propagations": 120,
+     "cache_hits": 3,
+     "unsat_hits": 0,
+     "solutions": 0,
+     "duplicates": 0,
+     "first_solution_sec": null,
+     "exhausted": false,
+     "elapsed_sec": 0.14,
+     "wall_sec": 0.14,
+     "rss_mb": 320.3
+    }
+   },
+   "D_max_hand_4": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 738,
+     "candidates": 452,
+     "pruned": 0,
+     "propagations": 122,
+     "cache_hits": 2,
+     "unsat_hits": 0,
+     "solutions": 16,
+     "duplicates": 0,
+     "first_solution_sec": 0.34,
+     "exhausted": false,
+     "elapsed_sec": 0.349,
+     "wall_sec": 0.349,
+     "rss_mb": 320.3
+    },
+    "top_hand": [
+     36458063,
+     78700060,
+     7672244,
+     263926
+    ],
+    "top_level": "L1_abstract_satisfiable"
+   },
+   "D_max_hand_5": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 2502,
+     "candidates": 1179,
+     "pruned": 0,
+     "propagations": 100,
+     "cache_hits": 2,
+     "unsat_hits": 0,
+     "solutions": 5,
+     "duplicates": 0,
+     "first_solution_sec": 0.864,
+     "exhausted": true,
+     "elapsed_sec": 0.869,
+     "wall_sec": 0.869,
+     "rss_mb": 305.2
+    },
+    "top_hand": [
+     36458063,
+     78700060,
+     7672244,
+     263926
+    ],
+    "top_level": "L1_abstract_satisfiable"
+   },
+   "B_our_only_max_hand_1": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 600,
+     "candidates": 789,
+     "pruned": 0,
+     "propagations": 316,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 16,
+     "duplicates": 0,
+     "first_solution_sec": 2.904,
+     "exhausted": false,
+     "elapsed_sec": 2.912,
+     "wall_sec": 2.912,
+     "rss_mb": 430.7
+    },
+    "top_hand": [
+     263926
+    ]
+   },
+   "B_our_only_max_hand_2": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 2502,
+     "candidates": 1512,
+     "pruned": 0,
+     "propagations": 178,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 5,
+     "duplicates": 0,
+     "first_solution_sec": 1.175,
+     "exhausted": true,
+     "elapsed_sec": 1.18,
+     "wall_sec": 1.18,
+     "rss_mb": 434.4
+    },
+    "top_hand": [
+     7672244,
+     263926
+    ]
+   },
+   "B_our_only_max_hand_3": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 2502,
+     "candidates": 2171,
+     "pruned": 0,
+     "propagations": 190,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 5,
+     "duplicates": 0,
+     "first_solution_sec": 1.084,
+     "exhausted": true,
+     "elapsed_sec": 1.088,
+     "wall_sec": 1.088,
+     "rss_mb": 434.9
+    },
+    "top_hand": [
+     7672244,
+     263926
+    ]
+   },
+   "B_our_only_max_hand_4": {
+    "plans_found": 4,
+    "stats": {
+     "nodes": 2502,
+     "candidates": 2815,
+     "pruned": 0,
+     "propagations": 190,
+     "cache_hits": 0,
+     "unsat_hits": 0,
+     "solutions": 5,
+     "duplicates": 0,
+     "first_solution_sec": 0.999,
+     "exhausted": true,
+     "elapsed_sec": 1.004,
+     "wall_sec": 1.004,
+     "rss_mb": 434.9
+    },
+    "top_hand": [
+     7672244,
+     263926
+    ]
+   }
+  }
+ }
+}
