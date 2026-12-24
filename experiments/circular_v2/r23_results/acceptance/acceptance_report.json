@@ -1,0 +1,1629 @@
+{
+ "user": {
+  "summary": {
+   "total": 21,
+   "matched": 21,
+   "match_rate": 1.0,
+   "assertion_total": 42,
+   "miss_rows": 0,
+   "unexpected_rows": 0,
+   "multi_role_cards": 17,
+   "partial_or_conditional": 18
+  },
+  "rows": [
+   {
+    "card": 81275020,
+    "name": "疾行机人 贝陀螺集合体",
+    "deck": "speedroid",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "手卡空场自跳并触发检索",
+    "predicted_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    },
+    "case": "A",
+    "label": "陀螺（疾行机人 贝陀螺集合体）"
+   },
+   {
+    "card": 36521307,
+    "name": "斩机 圆武",
+    "deck": "zhanji",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "堆墓自身起跳并触发检索",
+    "predicted_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    },
+    "case": "B",
+    "label": "圆武（斩机 圆武）"
+   },
+   {
+    "card": 18319762,
+    "name": "冰结界的照魔师",
+    "deck": "icebarrier_built",
+    "expected_present": [
+     "starter_pseudo"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "需要丢弃一张手卡",
+    "predicted_roles": {
+     "starter_pseudo": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": true,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false,
+     "S5_trap_set": false
+    },
+    "case": "C",
+    "label": "照魔师（冰结界的照魔师）"
+   },
+   {
+    "card": 9396662,
+    "name": "冰结界的镜魔师",
+    "deck": "icebarrier_built",
+    "expected_present": [
+     "extender_pre"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "需要解放场上其他效果怪兽",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false,
+     "S5_trap_set": false
+    },
+    "case": "D",
+    "label": "镜魔师（冰结界的镜魔师）"
+   },
+   {
+    "card": 55144522,
+    "name": "强欲之壶",
+    "deck": "zhanji",
+    "expected_present": [
+     "plus_earner"
+    ],
+    "expected_absent": [
+     "starter_any",
+     "extender_any"
+    ],
+    "note": "纯抽牌不产生展开资源",
+    "predicted_roles": {
+     "plus_earner": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    },
+    "case": "E",
+    "label": "强欲之壶"
+   },
+   {
+    "card": 32807846,
+    "name": "增援",
+    "deck": "hero",
+    "expected_present": [
+     "starter_direct",
+     "search_access"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "检索战士族并依赖卡组目标",
+    "predicted_roles": {
+     "starter_direct": "confirmed",
+     "search_access": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    },
+    "case": "F",
+    "label": "增援"
+   },
+   {
+    "card": 81439173,
+    "name": "愚蠢的埋葬",
+    "deck": "hero",
+    "expected_present": [
+     "starter_indirect"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "堆墓需墓地触发卡承接",
+    "predicted_roles": {
+     "starter_indirect": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    },
+    "case": "G",
+    "label": "愚蠢的埋葬"
+   },
+   {
+    "card": 83764718,
+    "name": "死者苏生",
+    "deck": "zhanji",
+    "expected_present": [
+     "revive_utility"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "空墓地不能发动",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "revive_utility": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    },
+    "case": "H",
+    "label": "死者苏生"
+   },
+   {
+    "card": 85106525,
+    "name": "篝火",
+    "deck": "hero",
+    "expected_present": [
+     "search_access"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "检索4星以下炎族；hero 无合法目标时仅条件检索",
+    "predicted_roles": {
+     "search_access": "conditionally_valid"
+    },
+    "overall_status": "conditionally_valid",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    },
+    "case": "I",
+    "label": "篝火"
+   },
+   {
+    "card": 92895501,
+    "name": "征服斗魂 重型电子人",
+    "deck": "vs",
+    "expected_present": [
+     "extender_post"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "需场上有可回手的本家怪兽",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "plus_earner": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S5_trap_set": false
+    },
+    "case": "J",
+    "label": "征服斗魂 重型电子人"
+   },
+   {
+    "card": 9091064,
+    "name": "征服斗魂 蛟龙",
+    "deck": "vs",
+    "expected_present": [
+     "starter_pseudo"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "需展示另一张本家卡才能自跳；空手牌不可",
+    "predicted_roles": {
+     "starter_pseudo": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S5_trap_set": true,
+     "S1_partner+29280200": false,
+     "S1_partner+29302858": true
+    },
+    "case": "J",
+    "label": "征服斗魂 重型电子人"
+   },
+   {
+    "card": 35552985,
+    "name": "刻魔的赞圣",
+    "deck": "fiendsmith",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [],
+    "note": "赞圣一卡出衍生物连接镇魂棺",
+    "predicted_roles": {
+     "starter_direct": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "conditionally_valid",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": false
+    },
+    "case": "K",
+    "label": "刻魔"
+   },
+   {
+    "card": 2463794,
+    "name": "刻魔的镇魂棺",
+    "deck": "fiendsmith",
+    "expected_present": [
+     "extender_post",
+     "material_for_extra"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "镇魂棺需额外资源/场上载体",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false,
+     "S5_trap_set": true
+    },
+    "case": "K",
+    "label": "刻魔"
+   },
+   {
+    "card": 11464648,
+    "name": "刻魔 赫赫君王",
+    "deck": "fiendsmith",
+    "expected_present": [
+     "material_for_extra"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "额外融合怪兽不能从手卡直接起跳",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid",
+     "brick_in_hand": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false,
+     "S3_grave_body": false
+    },
+    "case": "K",
+    "label": "刻魔"
+   },
+   {
+    "card": 2511,
+    "name": "白银之城的狂时钟",
+    "deck": "labrynth",
+    "expected_present": [
+     "utility"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "狂时钟服务盖放回合发动",
+    "predicted_roles": {
+     "extender_pre": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false,
+     "S3_grave_body": false
+    },
+    "case": "L",
+    "label": "白银城"
+   },
+   {
+    "card": 1225009,
+    "name": "白银之城的召使 阿里安娜",
+    "deck": "labrynth",
+    "expected_present": [
+     "starter_any"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "召唤检索本家",
+    "predicted_roles": {
+     "starter_direct": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "plus_earner": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": true,
+     "S_extra_removed": true
+    },
+    "case": "L",
+    "label": "白银城"
+   },
+   {
+    "card": 2347656,
+    "name": "白银之城的拉比林斯",
+    "deck": "labrynth",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "拉比林斯依赖陷阱与连锁",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false,
+     "S5_trap_set": false
+    },
+    "case": "L",
+    "label": "白银城"
+   },
+   {
+    "card": 18940725,
+    "name": "随风旅鸟×知更鸟",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [],
+    "note": "通召检索并追加召唤",
+    "predicted_roles": {
+     "starter_direct": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    },
+    "case": "M",
+    "label": "旅鸟"
+   },
+   {
+    "card": 17827173,
+    "name": "随风旅鸟×巨嘴鸟",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "extender_post",
+     "utility"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "需除外区本家卡",
+    "predicted_roles": {
+     "extender_pre": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    },
+    "case": "M",
+    "label": "旅鸟"
+   },
+   {
+    "card": 60303688,
+    "name": "教导的圣女 艾克莉西娅",
+    "deck": "dogmatika",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [],
+    "note": "通召/额外存在时自跳并检索",
+    "predicted_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_field": true,
+     "S_extra_removed": true
+    },
+    "case": "N",
+    "label": "教导"
+   },
+   {
+    "card": 1984618,
+    "name": "天底的使徒",
+    "deck": "dogmatika",
+    "expected_present": [
+     "starter_direct"
+    ],
+    "expected_absent": [],
+    "note": "额外送墓加检索",
+    "predicted_roles": {
+     "starter_direct": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": true,
+     "S_extra_removed": true
+    },
+    "case": "N",
+    "label": "教导"
+   }
+  ]
+ },
+ "heldout": {
+  "summary": {
+   "total": 30,
+   "matched": 27,
+   "match_rate": 0.9,
+   "assertion_total": 76,
+   "miss_rows": 2,
+   "unexpected_rows": 1,
+   "multi_role_cards": 26,
+   "partial_or_conditional": 26
+  },
+  "rows": [
+   {
+    "card": 14558127,
+    "name": "灰流丽",
+    "deck": "hero",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any",
+     "brick_in_hand"
+    ],
+    "note": "手坑",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 10045474,
+    "name": "无限泡影",
+    "deck": "labrynth",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "泡影",
+    "predicted_roles": {
+     "interaction": "confirmed",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S5_trap_set": false
+    }
+   },
+   {
+    "card": 97268402,
+    "name": "效果遮蒙者",
+    "deck": "zhanji",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "遮蒙者",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 73642296,
+    "name": "屋敷童",
+    "deck": "zhanji",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "屋敷童",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 94145021,
+    "name": "小丑与锁鸟",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "锁鸟",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 23434538,
+    "name": "增殖的G",
+    "deck": "zhanji",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "G",
+    "predicted_roles": {
+     "interaction": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 24224830,
+    "name": "墓穴的指名者",
+    "deck": "zhanji",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "墓指",
+    "predicted_roles": {
+     "interaction": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    }
+   },
+   {
+    "card": 65681983,
+    "name": "抹杀之指名者",
+    "deck": "zhanji",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "抹指",
+    "predicted_roles": {
+     "interaction": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 49238328,
+    "name": "强欲而金满之壶",
+    "deck": "zhanji",
+    "expected_present": [
+     "plus_earner"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "金满壶",
+    "predicted_roles": {
+     "plus_earner": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 84211599,
+    "name": "金满而谦虚之壶",
+    "deck": "hero",
+    "expected_present": [
+     "search_access",
+     "utility"
+    ],
+    "expected_absent": [],
+    "note": "谦虚壶",
+    "predicted_roles": {
+     "starter_direct": "confirmed"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": false,
+    "missing_expected": [
+     "search_access",
+     "utility"
+    ],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    }
+   },
+   {
+    "card": 40044918,
+    "name": "元素英雄 天空侠",
+    "deck": "hero",
+    "expected_present": [
+     "starter_any"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "天空侠",
+    "predicted_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    }
+   },
+   {
+    "card": 50720316,
+    "name": "元素英雄 影雾女郎",
+    "deck": "hero",
+    "expected_present": [
+     "search_access",
+     "extender_post",
+     "engine_piece"
+    ],
+    "expected_absent": [
+     "starter_direct",
+     "brick_in_hand"
+    ],
+    "note": "影雾女郎",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false
+    }
+   },
+   {
+    "card": 9411399,
+    "name": "命运英雄 魔性人",
+    "deck": "hero",
+    "expected_present": [
+     "extender_post",
+     "engine_piece"
+    ],
+    "expected_absent": [
+     "starter_direct",
+     "brick_in_hand"
+    ],
+    "note": "魔性人",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid",
+     "brick_in_hand": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": false,
+    "missing_expected": [],
+    "unexpected_roles": [
+     "brick_in_hand"
+    ],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S4_grave_self": false,
+     "S5_trap_set": false
+    }
+   },
+   {
+    "card": 21143940,
+    "name": "假面变化",
+    "deck": "hero",
+    "expected_present": [
+     "extender_post",
+     "utility"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "假面变化需场上英雄",
+    "predicted_roles": {
+     "engine_piece": "conditionally_valid",
+     "brick_in_hand": "conditionally_valid"
+    },
+    "overall_status": "conditionally_valid",
+    "semantic_status": "ok",
+    "matched": false,
+    "missing_expected": [
+     "extender_post",
+     "utility"
+    ],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 59392529,
+    "name": "元素英雄 液态侠",
+    "deck": "hero",
+    "expected_present": [
+     "engine_piece",
+     "extender_post"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "液态侠需墓地目标",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "plus_earner": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    }
+   },
+   {
+    "card": 17946349,
+    "name": "斩机 径武",
+    "deck": "zhanji",
+    "expected_present": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "径武需墓地目标",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": true
+    }
+   },
+   {
+    "card": 16360142,
+    "name": "斩机 减武",
+    "deck": "zhanji",
+    "expected_present": [
+     "extender_any"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "减武需场上怪兽",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 80965043,
+    "name": "斩机 加武",
+    "deck": "zhanji",
+    "expected_present": [
+     "extender_any"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "加武需场上怪兽",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 85692042,
+    "name": "块斩机 算子达朗贝尔",
+    "deck": "zhanji",
+    "expected_present": [
+     "material_for_extra",
+     "engine_piece"
+    ],
+    "expected_absent": [
+     "starter_any"
+    ],
+    "note": "块斩机额外超量",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false,
+     "S5_trap_set": false
+    }
+   },
+   {
+    "card": 87804365,
+    "name": "斩机超阶乘",
+    "deck": "zhanji",
+    "expected_present": [
+     "utility"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "超阶乘需墓地与盖放",
+    "predicted_roles": {
+     "starter_conditional": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "interaction": "confirmed",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false,
+     "S5_trap_set": true
+    }
+   },
+   {
+    "card": 14025912,
+    "name": "斩机方程式",
+    "deck": "zhanji",
+    "expected_present": [
+     "revive_utility",
+     "extender_any"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "方程式需墓地斩机",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "revive_utility": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    }
+   },
+   {
+    "card": 53932291,
+    "name": "疾行机人 竹蜻蜓电子人",
+    "deck": "speedroid",
+    "expected_present": [
+     "extender_any"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "竹蜻蜓需风属性场上",
+    "predicted_roles": {
+     "extender_pre": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S5_trap_set": true
+    }
+   },
+   {
+    "card": 53054833,
+    "name": "疾行机人 双球悠悠",
+    "deck": "speedroid",
+    "expected_present": [
+     "engine_piece",
+     "extender_post"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "双球需墓地目标",
+    "predicted_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "revive_utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": false
+    }
+   },
+   {
+    "card": 88494899,
+    "name": "冰结界的交灵师",
+    "deck": "icebarrier_built",
+    "expected_present": [],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "交灵师需对方场面差，本地模型无对手字段",
+    "predicted_roles": {
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid",
+     "brick_in_hand": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 23950192,
+    "name": "冰结界的术者",
+    "deck": "icebarrier_built",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "术者持续限制",
+    "predicted_roles": {
+     "interaction": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 81275309,
+    "name": "冰结界的虎将 莱蓬",
+    "deck": "icebarrier_built",
+    "expected_present": [
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "莱蓬持续效果",
+    "predicted_roles": {
+     "interaction": "confirmed",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false
+    }
+   },
+   {
+    "card": 69680031,
+    "name": "教导的骑士 弗勒德莉丝",
+    "deck": "dogmatika",
+    "expected_present": [
+     "extender_any",
+     "interaction"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "骑士需额外怪兽在场",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S_extra_field": true
+    }
+   },
+   {
+    "card": 80433039,
+    "name": "随风旅鸟×鸵鸟",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "utility",
+     "extender_post",
+     "engine_piece"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "鸵鸟通召除外墓地",
+    "predicted_roles": {
+     "extender_pre": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S3_grave_body": true
+    }
+   },
+   {
+    "card": 54334420,
+    "name": "随风旅鸟×白头鹰",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "starter_any"
+    ],
+    "expected_absent": [
+     "brick_in_hand"
+    ],
+    "note": "白头鹰通召检索上级",
+    "predicted_roles": {
+     "starter_direct": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "partial",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": true,
+     "S1_filler": true,
+     "S2_field_body": true,
+     "baseline_S2_body_only": false,
+     "S_extra_removed": true
+    }
+   },
+   {
+    "card": 53212882,
+    "name": "随风旅鸟×雪猫头鹰",
+    "deck": "floowandereeze_built",
+    "expected_present": [
+     "utility",
+     "extender_post"
+    ],
+    "expected_absent": [
+     "starter_direct"
+    ],
+    "note": "雪猫头鹰追加通召",
+    "predicted_roles": {
+     "extender_post": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "overall_status": "confirmed",
+    "semantic_status": "ok",
+    "matched": true,
+    "missing_expected": [],
+    "unexpected_roles": [],
+    "contexts_effective": {
+     "S0_lone": false,
+     "S1_filler": false,
+     "S2_field_body": false,
+     "baseline_S2_body_only": false,
+     "S5_trap_set": false,
+     "S1_partner+14558127": false,
+     "S1_partner+17827173": false
+    }
+   }
+  ]
+ },
+ "isolation": "expected 文件由独立数据定义；analyzer 不读取 acceptance 模块。"
+}

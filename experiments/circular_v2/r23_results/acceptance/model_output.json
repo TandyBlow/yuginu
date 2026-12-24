@@ -1,0 +1,3846 @@
+{
+ "user": {
+  "81275020": {
+   "card": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "deck": "speedroid",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS",
+      "triggers on own event: SPSUMMON_SUCCESS"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "36521307": {
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "deck": "zhanji",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on another matching card event"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "18319762": {
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "deck": "icebarrier_built",
+   "roles": {
+    "starter_pseudo": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires one generic hand card as cost/context"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": true,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S0_lone->S1_filler",
+     "result": "direct_starter_refuted",
+     "cost_condition": "requires one generic hand card as cost/context"
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "9396662": {
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "deck": "icebarrier_built",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires being sent to GY (self trigger)"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "55144522": {
+   "card": 55144522,
+   "name": "强欲之壶",
+   "deck": "zhanji",
+   "roles": {
+    "plus_earner": {
+     "status": "confirmed",
+     "conditions": []
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 8
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "32807846": {
+   "card": 32807846,
+   "name": "增援",
+   "deck": "hero",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "81439173": {
+   "card": 81439173,
+   "name": "愚蠢的埋葬",
+   "deck": "hero",
+   "roles": {
+    "starter_indirect": {
+     "status": "confirmed",
+     "conditions": [
+      "deterministic; relies on another card's GY/sent resource"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "83764718": {
+   "card": 83764718,
+   "name": "死者苏生",
+   "deck": "zhanji",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "85106525": {
+   "card": 85106525,
+   "name": "篝火",
+   "deck": "hero",
+   "roles": {
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    }
+   },
+   "overall_status": "conditionally_valid",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "92895501": {
+   "card": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "deck": "vs",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching card/zone resource on field or hand (see compatibility matrix)"
+     ]
+    },
+    "plus_earner": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "effect activation context needed"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "9091064": {
+   "card": 9091064,
+   "name": "征服斗魂 蛟龙",
+   "deck": "vs",
+   "roles": {
+    "starter_pseudo": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires hand partner matching: 「征服斗魂」字段",
+      "partner used: 征服斗魂 螺禅 (29302858)"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S5_trap_set": true,
+    "S1_partner+29280200": false,
+    "S1_partner+29302858": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_partner+29280200",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        405
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "35552985": {
+   "card": 35552985,
+   "name": "刻魔的赞圣",
+   "deck": "fiendsmith",
+   "roles": {
+    "starter_direct": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "conditionally_valid",
+   "semantic_status": "partial",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": false
+   },
+   "counterexamples": [
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S_extra_removed",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": [
+    "e2"
+   ]
+  },
+  "2463794": {
+   "card": 2463794,
+   "name": "刻魔的镇魂棺",
+   "deck": "fiendsmith",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "active effect from GY/banished; setup needed"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false,
+    "S5_trap_set": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetMZoneCount",
+       "op": ">",
+       "value": 0,
+       "args": [
+        "tp",
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "eid": "e2",
+     "items": [
+      {
+       "kind": "location_count",
+       "locations": [
+        "szone"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "11464648": {
+   "card": 11464648,
+   "name": "刻魔 赫赫君王",
+   "deck": "fiendsmith",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SPSUMMON_SUCCESS",
+      "requires being sent to GY (self trigger)"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    },
+    "brick_in_hand": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "no standalone effective transition observed from hand/field contexts",
+      "contributes from deck/GY/material as engine piece only"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "2511": {
+   "card": 2511,
+   "name": "白银之城的狂时钟",
+   "deck": "labrynth",
+   "roles": {
+    "extender_pre": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires being sent to GY (self trigger)"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e2",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "EFFECT_TYPE_ACTIVATE"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "1225009": {
+   "card": 1225009,
+   "name": "白银之城的召使 阿里安娜",
+   "deck": "labrynth",
+   "roles": {
+    "starter_direct": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS",
+      "triggers on own event: SPSUMMON_SUCCESS",
+      "triggers on own event: LEAVE_FIELD"
+     ]
+    },
+    "plus_earner": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "effect activation context needed"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": true,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "TYPE_TRAP"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "2347656": {
+   "card": 2347656,
+   "name": "白银之城的拉比林斯",
+   "deck": "labrynth",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "TYPE_TRAP"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": [
+    "e3"
+   ]
+  },
+  "18940725": {
+   "card": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "starter_direct": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    },
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "17827173": {
+   "card": 17827173,
+   "name": "随风旅鸟×巨嘴鸟",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "extender_pre": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    },
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "60303688": {
+   "card": 60303688,
+   "name": "教导的圣女 艾克莉西娅",
+   "deck": "dogmatika",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS",
+      "triggers on own event: SPSUMMON_SUCCESS"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_field": true,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "1984618": {
+   "card": 1984618,
+   "name": "天底的使徒",
+   "deck": "dogmatika",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": true,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  }
+ },
+ "heldout": {
+  "14558127": {
+   "card": 14558127,
+   "name": "灰流丽",
+   "deck": "hero",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "CATEGORY_DRAW"
+       ]
+      },
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "CATEGORY_SEARCH"
+       ]
+      },
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "CATEGORY_DECKDES"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "10045474": {
+   "card": 10045474,
+   "name": "无限泡影",
+   "deck": "labrynth",
+   "roles": {
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "97268402": {
+   "card": 97268402,
+   "name": "效果遮蒙者",
+   "deck": "zhanji",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "73642296": {
+   "card": 73642296,
+   "name": "屋敷童",
+   "deck": "zhanji",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "CATEGORY_GRAVE_SPSUMMON"
+       ]
+      },
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "CATEGORY_GRAVE_ACTION"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "94145021": {
+   "card": 94145021,
+   "name": "小丑与锁鸟",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "23434538": {
+   "card": 23434538,
+   "name": "增殖的G",
+   "deck": "zhanji",
+   "roles": {
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "24224830": {
+   "card": 24224830,
+   "name": "墓穴的指名者",
+   "deck": "zhanji",
+   "roles": {
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "65681983": {
+   "card": 65681983,
+   "name": "抹杀之指名者",
+   "deck": "zhanji",
+   "roles": {
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 23
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "49238328": {
+   "card": 49238328,
+   "name": "强欲而金满之壶",
+   "deck": "zhanji",
+   "roles": {
+    "plus_earner": {
+     "status": "confirmed",
+     "conditions": []
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 8
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "84211599": {
+   "card": 84211599,
+   "name": "金满而谦虚之壶",
+   "deck": "hero",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "40044918": {
+   "card": 40044918,
+   "name": "元素英雄 天空侠",
+   "deck": "hero",
+   "roles": {
+    "starter_direct": {
+     "status": "confirmed",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS",
+      "triggers on own event: SPSUMMON_SUCCESS"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "50720316": {
+   "card": 50720316,
+   "name": "元素英雄 影雾女郎",
+   "deck": "hero",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SPSUMMON_SUCCESS",
+      "requires being sent to GY (self trigger)"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "9411399": {
+   "card": 9411399,
+   "name": "命运英雄 魔性人",
+   "deck": "hero",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "active effect from GY/banished; setup needed"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    },
+    "brick_in_hand": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "no standalone effective transition observed from hand/field contexts",
+      "contributes from deck/GY/material as engine piece only"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S4_grave_self": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S4_grave_self",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "21143940": {
+   "card": 21143940,
+   "name": "假面变化",
+   "deck": "hero",
+   "roles": {
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    },
+    "brick_in_hand": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "no standalone effective transition observed from hand/field contexts",
+      "contributes from deck/GY/material as engine piece only"
+     ]
+    }
+   },
+   "overall_status": "conditionally_valid",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "59392529": {
+   "card": 59392529,
+   "name": "元素英雄 液态侠",
+   "deck": "hero",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "plus_earner": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "effect activation context needed"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e2",
+     "items": [
+      {
+       "kind": "event_reason",
+       "span": null,
+       "role": "condition",
+       "params": [
+        "REASON_FUSION"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "17946349": {
+   "card": 17946349,
+   "name": "斩机 径武",
+   "deck": "zhanji",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 6
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 6
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "16360142": {
+   "card": 16360142,
+   "name": "斩机 减武",
+   "deck": "zhanji",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "80965043": {
+   "card": 80965043,
+   "name": "斩机 加武",
+   "deck": "zhanji",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 5
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "85692042": {
+   "card": 85692042,
+   "name": "块斩机 算子达朗贝尔",
+   "deck": "zhanji",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching card/zone resource on field or hand (see compatibility matrix)"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false,
+    "S5_trap_set": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": [
+    "e1",
+    "e2",
+    "e3"
+   ]
+  },
+  "87804365": {
+   "card": 87804365,
+   "name": "斩机超阶乘",
+   "deck": "zhanji",
+   "roles": {
+    "starter_conditional": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "trap must be set for a prior turn"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": true,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false,
+    "S5_trap_set": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 8
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "14025912": {
+   "card": 14025912,
+   "name": "斩机方程式",
+   "deck": "zhanji",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "53932291": {
+   "card": 53932291,
+   "name": "疾行机人 竹蜻蜓电子人",
+   "deck": "speedroid",
+   "roles": {
+    "extender_pre": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S5_trap_set": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e2",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetLocationCount",
+       "op": ">",
+       "value": -1,
+       "args": [
+        "tp",
+        "LOCATION_MZONE"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "53054833": {
+   "card": 53054833,
+   "name": "疾行机人 双球悠悠",
+   "deck": "speedroid",
+   "roles": {
+    "extender_pre": {
+     "status": "confirmed",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "revive_utility": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a target monster in GY/banished",
+      "revives from grave/removed"
+     ]
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S3_grave_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "88494899": {
+   "card": 88494899,
+   "name": "冰结界的交灵师",
+   "deck": "icebarrier_built",
+   "roles": {
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    },
+    "brick_in_hand": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "no standalone effective transition observed from hand/field contexts",
+      "contributes from deck/GY/material as engine piece only"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "23950192": {
+   "card": 23950192,
+   "name": "冰结界的术者",
+   "deck": "icebarrier_built",
+   "roles": {
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "81275309": {
+   "card": 81275309,
+   "name": "冰结界的虎将 莱蓬",
+   "deck": "icebarrier_built",
+   "roles": {
+    "interaction": {
+     "status": "confirmed",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": false,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  },
+  "69680031": {
+   "card": 69680031,
+   "name": "教导的骑士 弗勒德莉丝",
+   "deck": "dogmatika",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching card/zone resource on field or hand (see compatibility matrix)"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S_extra_field": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": [
+    "e2"
+   ]
+  },
+  "80433039": {
+   "card": 80433039,
+   "name": "随风旅鸟×鸵鸟",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "extender_pre": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "with an existing body on field"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "interaction": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "reaction/chain window"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S3_grave_body": true
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    },
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "54334420": {
+   "card": 54334420,
+   "name": "随风旅鸟×白头鹰",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "starter_direct": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "single card in hand, empty field/GY",
+      "deterministic (no draw reliance)"
+     ]
+    },
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "triggers on own event: SUMMON_SUCCESS"
+     ]
+    },
+    "search_access": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching target in the deck"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "normal_summon_body": {
+     "status": "confirmed",
+     "conditions": [
+      "can be normal summoned as a body"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "partial",
+   "starter": true,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": true,
+    "S1_filler": true,
+    "S2_field_body": true,
+    "baseline_S2_body_only": false,
+    "S_extra_removed": true
+   },
+   "counterexamples": [],
+   "unmodeled": [
+    {
+     "eid": "e1",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    },
+    {
+     "eid": "e3",
+     "items": [
+      {
+       "kind": "numeric_check",
+       "call": "Duel.GetActivityCount",
+       "op": "==",
+       "value": 0,
+       "args": [
+        "tp",
+        "ACTIVITY_SPSUMMON"
+       ]
+      }
+     ]
+    }
+   ],
+   "unknown_triggers": []
+  },
+  "53212882": {
+   "card": 53212882,
+   "name": "随风旅鸟×雪猫头鹰",
+   "deck": "floowandereeze_built",
+   "roles": {
+    "extender_post": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "requires a matching card/zone resource on field or hand (see compatibility matrix)"
+     ]
+    },
+    "utility": {
+     "status": "conditionally_valid",
+     "conditions": []
+    },
+    "material_for_extra": {
+     "status": "confirmed",
+     "conditions": [
+      "identity matches extra-deck material requirement"
+     ]
+    },
+    "engine_piece": {
+     "status": "conditionally_valid",
+     "conditions": [
+      "accessed by another card in this deck"
+     ]
+    }
+   },
+   "overall_status": "confirmed",
+   "semantic_status": "ok",
+   "starter": false,
+   "extender": true,
+   "contexts_effective": {
+    "S0_lone": false,
+    "S1_filler": false,
+    "S2_field_body": false,
+    "baseline_S2_body_only": false,
+    "S5_trap_set": false,
+    "S1_partner+14558127": false,
+    "S1_partner+17827173": false
+   },
+   "counterexamples": [
+    {
+     "context": "S0_lone",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S1_filler",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S2_field_body",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 1
+    },
+    {
+     "context": "S5_trap_set",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 2
+    },
+    {
+     "context": "S1_partner+14558127",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 3
+    },
+    {
+     "context": "S1_partner+17827173",
+     "result": "no_effective_path",
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "nodes": 4
+    }
+   ],
+   "unmodeled": [],
+   "unknown_triggers": []
+  }
+ }
+}

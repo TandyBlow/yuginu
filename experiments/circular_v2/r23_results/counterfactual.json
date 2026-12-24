@@ -1,0 +1,663 @@
+{
+ "boundaries": [
+  {
+   "id": "F",
+   "tag": "虚拟动点甲（陀螺模板）",
+   "base": 81275020,
+   "deck": "speedroid",
+   "overlay": {
+    "type": 4129,
+    "level_raw": 3,
+    "race_id": 8,
+    "attr_id": 4,
+    "setcode": 0
+   },
+   "expect": "核心动点语义保持；等级/种族/属性/字段变化影响素材与伙伴匹配",
+   "result": {
+    "base": 81275020,
+    "base_name": "疾行机人 贝陀螺集合体",
+    "overlay": {
+     "type": 4129,
+     "level_raw": 3,
+     "race_id": 8,
+     "attr_id": 4,
+     "setcode": 0
+    },
+    "virtual_id": 990000001,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "engine_piece",
+     "material_for_extra"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "风魔女-冬铃",
+     "大薰风的球风",
+     "苍翠之风灵使 薇茵",
+     "大薰风翔鹏",
+     "巨蝇"
+    ],
+    "virtual_materials": []
+   }
+  },
+  {
+   "id": "G",
+   "tag": "虚拟伪动点乙（照魔师模板）",
+   "base": 18319762,
+   "deck": "icebarrier_built",
+   "overlay": {
+    "race_id": 8,
+    "attr_id": 32,
+    "level_raw": 4,
+    "setcode": 0
+   },
+   "expect": "仍为伪动点/条件型；属性·种族变化影响冰结界素材与搭档",
+   "result": {
+    "base": 18319762,
+    "base_name": "冰结界的照魔师",
+    "overlay": {
+     "race_id": 8,
+     "attr_id": 32,
+     "level_raw": 4,
+     "setcode": 0
+    },
+    "virtual_id": 990000002,
+    "base_roles": {
+     "starter_pseudo": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_pseudo": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "engine_piece"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "冰结界之龙 天枪龙",
+     "冰结界的虎王 雪虎"
+    ],
+    "virtual_materials": [
+     "混沌之双翼"
+    ]
+   }
+  },
+  {
+   "id": "H",
+   "tag": "虚拟一卡动点丙（圆武模板）",
+   "base": 36521307,
+   "deck": "zhanji",
+   "overlay": {
+    "type": 33,
+    "level_raw": 5,
+    "race_id": 32,
+    "attr_id": 1,
+    "setcode": 0
+   },
+   "expect": "效果语义不变；等级/电子界身份变化影响额外素材与通召身板",
+   "result": {
+    "base": 36521307,
+    "base_name": "斩机 圆武",
+    "overlay": {
+     "type": 33,
+     "level_raw": 5,
+     "race_id": 32,
+     "attr_id": 1,
+     "setcode": 0
+    },
+    "virtual_id": 990000003,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "normal_summon_body"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "连环栗仔球",
+     "连接解码员",
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师"
+    ],
+    "virtual_materials": [
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "防火龙·暗流体"
+    ]
+   }
+  },
+  {
+   "id": "I",
+   "tag": "虚拟补点丁（镜魔师模板）",
+   "base": 9396662,
+   "deck": "icebarrier_built",
+   "overlay": {
+    "type": 4129,
+    "level_raw": 3,
+    "race_id": 2,
+    "attr_id": 16
+   },
+   "expect": "补点角色保持；调整标记开启同调素材可能性",
+   "result": {
+    "base": 9396662,
+    "base_name": "冰结界的镜魔师",
+    "overlay": {
+     "type": 4129,
+     "level_raw": 3,
+     "race_id": 2,
+     "attr_id": 16
+    },
+    "virtual_id": 990000004,
+    "base_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [],
+    "virtual_materials": []
+   }
+  },
+  {
+   "id": "J",
+   "tag": "虚拟复合戊（镇魂棺模板）",
+   "base": 2463794,
+   "deck": "fiendsmith",
+   "overlay": {
+    "race_id": 1,
+    "attr_id": 1,
+    "setcode": 0
+   },
+   "expect": "恶魔·光素材身份丧失，改变连接/融合素材与自跳条件",
+   "result": {
+    "base": 2463794,
+    "base_name": "刻魔的镇魂棺",
+    "overlay": {
+     "race_id": 1,
+     "attr_id": 1,
+     "setcode": 0
+    },
+    "virtual_id": 990000005,
+    "base_roles": {
+     "extender_post": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "extender_post": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "material_for_extra"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "刻魔的镇魂棺",
+     "照耀之光灵使 莱娜",
+     "刻魔 落泪之日",
+     "刻魔的大圣棺"
+    ],
+    "virtual_materials": []
+   }
+  },
+  {
+   "id": "K",
+   "tag": "虚拟陷阱己（狂时钟模板）",
+   "base": 2511,
+   "deck": "labrynth",
+   "overlay": {
+    "level_raw": 1,
+    "race_id": 1,
+    "attr_id": 32,
+    "setcode": 0
+   },
+   "expect": "陷阱条件型角色不变；等级/种族改变素材与通召身板",
+   "result": {
+    "base": 2511,
+    "base_name": "白银之城的狂时钟",
+    "overlay": {
+     "level_raw": 1,
+     "race_id": 1,
+     "attr_id": 32,
+     "setcode": 0
+    },
+    "virtual_id": 990000006,
+    "base_roles": {
+     "extender_pre": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "extender_pre": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "engine_piece"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "混沌之双翼",
+     "破械神王 阎摩",
+     "S：P小夜骑士",
+     "魔界特派员 死亡主播",
+     "纳祭之魔·阿尼玛"
+    ],
+    "virtual_materials": [
+     "混沌之双翼",
+     "S：P小夜骑士",
+     "魔界特派员 死亡主播",
+     "纳祭之魔·阿尼玛"
+    ]
+   }
+  },
+  {
+   "id": "L",
+   "tag": "虚拟检索庚（知更鸟模板）",
+   "base": 18940725,
+   "deck": "floowandereeze_built",
+   "overlay": {
+    "level_raw": 4,
+    "race_id": 512,
+    "attr_id": 8,
+    "setcode": 0
+   },
+   "expect": "通召检索动点保持；等级/鸟兽身份变化影响素材与检索匹配",
+   "result": {
+    "base": 18940725,
+    "base_name": "随风旅鸟×知更鸟",
+    "overlay": {
+     "level_raw": 4,
+     "race_id": 512,
+     "attr_id": 8,
+     "setcode": 0
+    },
+    "virtual_id": 990000007,
+    "base_roles": {
+     "starter_direct": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "conditionally_valid",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "engine_piece"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "转生炎兽 独角兔",
+     "防火龙·暗流体"
+    ],
+    "virtual_materials": [
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "转生炎兽 独角兔",
+     "防火龙·暗流体"
+    ]
+   }
+  }
+ ],
+ "identity_matrix": [
+  {
+   "key": "level_4_to_5",
+   "desc": "等级4→5",
+   "result": {
+    "base": 36521307,
+    "base_name": "斩机 圆武",
+    "overlay": {
+     "level_raw": 5
+    },
+    "virtual_id": 990000008,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "normal_summon_body"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "连环栗仔球",
+     "连接解码员",
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师"
+    ],
+    "virtual_materials": [
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师",
+     "G石人·水晶心",
+     "防火龙·暗流体-新电磁泄密风"
+    ]
+   }
+  },
+  {
+   "key": "light_to_dark",
+   "desc": "光→暗",
+   "result": {
+    "base": 36521307,
+    "base_name": "斩机 圆武",
+    "overlay": {
+     "attr_id": 32
+    },
+    "virtual_id": 990000009,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "连环栗仔球",
+     "连接解码员",
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师"
+    ],
+    "virtual_materials": [
+     "连环栗仔球",
+     "连接解码员",
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师"
+    ]
+   }
+  },
+  {
+   "key": "cyberse_to_fiend",
+   "desc": "电子界→恶魔",
+   "result": {
+    "base": 36521307,
+    "base_name": "斩机 圆武",
+    "overlay": {
+     "race_id": 8
+    },
+    "virtual_id": 990000010,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "连环栗仔球",
+     "连接解码员",
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "电子界小男巫",
+     "飞溅闪屏法师"
+    ],
+    "virtual_materials": [
+     "协心代码语者@火灵天星",
+     "转码语者",
+     "防火龙·暗流体",
+     "块斩机 算子达朗贝尔",
+     "块斩机 算子拉普拉斯"
+    ]
+   }
+  },
+  {
+   "key": "tuner_toggle_on",
+   "desc": "非调整→调整",
+   "result": {
+    "base": 9396662,
+    "base_name": "冰结界的镜魔师",
+    "overlay": {
+     "type": 4129
+    },
+    "virtual_id": 990000011,
+    "base_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "extender_pre": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [],
+    "virtual_materials": []
+   }
+  },
+  {
+   "key": "tuner_toggle_off",
+   "desc": "调整→非调整",
+   "result": {
+    "base": 81275020,
+    "base_name": "疾行机人 贝陀螺集合体",
+    "overlay": {
+     "type": 33
+    },
+    "virtual_id": 990000012,
+    "base_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "confirmed",
+     "extender_post": "conditionally_valid",
+     "search_access": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "normal_summon_body": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "风魔女-冬铃",
+     "大薰风的球风",
+     "苍翠之风灵使 薇茵",
+     "大薰风翔鹏",
+     "巨蝇"
+    ],
+    "virtual_materials": [
+     "风魔女-冬铃",
+     "大薰风的球风",
+     "苍翠之风灵使 薇茵",
+     "大薰风翔鹏",
+     "巨蝇"
+    ]
+   }
+  },
+  {
+   "key": "archetype_removed",
+   "desc": "字段→无字段",
+   "result": {
+    "base": 35552985,
+    "base_name": "刻魔的赞圣",
+    "overlay": {
+     "setcode": 0
+    },
+    "virtual_id": 990000013,
+    "base_roles": {
+     "starter_direct": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "starter_direct": "conditionally_valid",
+     "interaction": "conditionally_valid",
+     "utility": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [],
+    "virtual_materials": []
+   }
+  },
+  {
+   "key": "fiend_light_to_warrior_earth",
+   "desc": "恶魔·光→战士·地且去字段",
+   "result": {
+    "base": 2463794,
+    "base_name": "刻魔的镇魂棺",
+    "overlay": {
+     "race_id": 1,
+     "attr_id": 1,
+     "setcode": 0
+    },
+    "virtual_id": 990000014,
+    "base_roles": {
+     "extender_post": "conditionally_valid",
+     "material_for_extra": "confirmed",
+     "engine_piece": "conditionally_valid"
+    },
+    "virtual_roles": {
+     "extender_post": "conditionally_valid",
+     "engine_piece": "conditionally_valid"
+    },
+    "added_roles": [],
+    "removed_roles": [
+     "material_for_extra"
+    ],
+    "changed_status": {},
+    "effects_semantics_equal": true,
+    "base_materials": [
+     "刻魔的镇魂棺",
+     "照耀之光灵使 莱娜",
+     "刻魔 落泪之日",
+     "刻魔的大圣棺"
+    ],
+    "virtual_materials": []
+   }
+  }
+ ],
+ "overlay_policy": "内存 overlay；不修改 cards.cdb / MDPro3；虚拟卡号 990000001+ 独立编号。"
+}

@@ -1,0 +1,1014 @@
+{
+ "probes": [
+  {
+   "card": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c81275020:2:0",
+    "spsummon:c81275020:2:0",
+    "mset:c81275020:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     53932291
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c36521307:2:0",
+    "mset:c36521307:2:0",
+    "activate:c36521307:2:0:d584340912",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     16360142
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c18319762:2:0",
+    "mset:c18319762:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     23950192
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c18319762:2:0",
+    "mset:c18319762:2:0",
+    "sset:c12580477:2:1",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     23950192
+    ],
+    "hand_extra": [
+     12580477
+    ],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c9396662:2:0",
+    "mset:c9396662:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     23950192
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c9396662:2:0",
+    "reposition:c53493204:4:0",
+    "mset:c9396662:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     23950192
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": [
+     53493204
+    ]
+   }
+  },
+  {
+   "card": 55144522,
+   "name": "强欲之壶",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c55144522:2:0",
+    "activate:c55144522:2:0:d0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 32807846,
+   "name": "增援",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c32807846:2:0",
+    "activate:c32807846:2:0:d0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     40044918
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 81439173,
+   "name": "愚蠢的埋葬",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c81439173:2:0",
+    "activate:c81439173:2:0:d0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     16360142
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 83764718,
+   "name": "死者苏生",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c83764718:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 83764718,
+   "name": "死者苏生",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c83764718:2:0",
+    "activate:c83764718:2:0:d0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [],
+    "hand_extra": [],
+    "grave": [
+     16360142
+    ],
+    "mzone": []
+   }
+  },
+  {
+   "card": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c18940725:2:0",
+    "mset:c18940725:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     17827173
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 35552985,
+   "name": "刻魔的赞圣",
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c35552985:d568847760:2:0",
+    "no_chain"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     2463794
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 2463794,
+   "name": "刻魔的镇魂棺",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [
+     2463794
+    ],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 14558127,
+   "name": "灰流丽",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c14558127:2:0",
+    "mset:c14558127:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  },
+  {
+   "card": 10045474,
+   "name": "无限泡影",
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c10045474:2:0",
+    "to_ep"
+   ],
+   "error": null,
+   "context": {
+    "deck_targets": [],
+    "hand_extra": [],
+    "grave": [],
+    "mzone": []
+   }
+  }
+ ],
+ "sequences": [
+  {
+   "card": 83764718,
+   "name": "死者苏生",
+   "events": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "sset:c83764718:2:0",
+      "activate:c83764718:2:0:d0",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/8/0",
+      "place:0/8/1",
+      "place:0/8/2",
+      "place:0/8/3",
+      "place:0/8/4"
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "labels": [
+      "select:c16360142@p0:16:0"
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "to_ep"
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "labels": [
+      "to_bp",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "labels": [
+      "to_m2",
+      "to_ep"
+     ]
+    }
+   ],
+   "final": {
+    "hand0": [],
+    "deck0_count": 0,
+    "mzone0": [
+     16360142
+    ],
+    "grave0": [
+     83764718
+    ]
+   }
+  },
+  {
+   "card": 55144522,
+   "name": "强欲之壶",
+   "events": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "sset:c55144522:2:0",
+      "activate:c55144522:2:0:d0",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/8/0",
+      "place:0/8/1",
+      "place:0/8/2",
+      "place:0/8/3",
+      "place:0/8/4"
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "labels": [
+      "to_bp",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "labels": [
+      "to_m2",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "labels": [
+      "to_ep"
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "final": {
+    "hand0": [
+     2971090,
+     4035199
+    ],
+    "deck0_count": 0,
+    "mzone0": [],
+    "grave0": [
+     55144522
+    ]
+   }
+  },
+  {
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "events": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "summon:c9396662:2:0",
+      "reposition:c53493204:4:0",
+      "mset:c9396662:2:0",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "reposition:c53493204:4:0",
+      "activate:c9396662:4:1:d150346592",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "labels": [
+      "select:c53493204@p0:4:0"
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 0,
+     "labels": [
+      "number_option:0:1",
+      "number_option:1:2",
+      "number_option:2:3"
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "final": {
+    "hand0": [],
+    "deck0_count": 0,
+    "mzone0": [
+     9396662,
+     9396663
+    ],
+    "grave0": [
+     53493204
+    ]
+   }
+  },
+  {
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "events": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "summon:c18319762:2:0",
+      "mset:c18319762:2:0",
+      "sset:c12580477:2:1",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "sset:c12580477:2:0",
+      "activate:c18319762:4:0:d293116192",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "labels": [
+      "select:c12580477@p0:2:0"
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "labels": [
+      "select:c23950192@p0:1:0"
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "final": {
+    "hand0": [],
+    "deck0_count": 0,
+    "mzone0": [
+     18319762,
+     23950192
+    ],
+    "grave0": [
+     12580477
+    ]
+   }
+  },
+  {
+   "card": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "events": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "summon:c81275020:2:0",
+      "spsummon:c81275020:2:0",
+      "mset:c81275020:2:0",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "labels": [
+      "yes:c81275020",
+      "no:c81275020"
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "labels": [
+      "select:c53932291@p0:1:0"
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "labels": [
+      "summon:c53932291:2:0",
+      "spsummon:c53932291:2:0",
+      "mset:c53932291:2:0",
+      "to_ep"
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    }
+   ],
+   "final": {
+    "hand0": [],
+    "deck0_count": 0,
+    "mzone0": [
+     81275020
+    ],
+    "grave0": []
+   }
+  }
+ ],
+ "note": "只读真实 ocgcore；未修改 MDPro3 安装目录。"
+}

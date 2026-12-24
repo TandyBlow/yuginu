@@ -1,0 +1,315 @@
+{
+ "user_cases": [
+  {
+   "id": "A",
+   "label": "陀螺（疾行机人 贝陀螺集合体）",
+   "cards": [
+    {
+     "cid": 81275020,
+     "deck": "speedroid",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "手卡空场自跳并触发检索"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "label": "圆武（斩机 圆武）",
+   "cards": [
+    {
+     "cid": 36521307,
+     "deck": "zhanji",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "堆墓自身起跳并触发检索"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "label": "照魔师（冰结界的照魔师）",
+   "cards": [
+    {
+     "cid": 18319762,
+     "deck": "icebarrier_built",
+     "expected_present": [
+      "starter_pseudo"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "需要丢弃一张手卡"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "label": "镜魔师（冰结界的镜魔师）",
+   "cards": [
+    {
+     "cid": 9396662,
+     "deck": "icebarrier_built",
+     "expected_present": [
+      "extender_pre"
+     ],
+     "expected_absent": [
+      "starter_any"
+     ],
+     "note": "需要解放场上其他效果怪兽"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "label": "强欲之壶",
+   "cards": [
+    {
+     "cid": 55144522,
+     "deck": "zhanji",
+     "expected_present": [
+      "plus_earner"
+     ],
+     "expected_absent": [
+      "starter_any",
+      "extender_any"
+     ],
+     "note": "纯抽牌不产生展开资源"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "label": "增援",
+   "cards": [
+    {
+     "cid": 32807846,
+     "deck": "hero",
+     "expected_present": [
+      "starter_direct",
+      "search_access"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "检索战士族并依赖卡组目标"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "label": "愚蠢的埋葬",
+   "cards": [
+    {
+     "cid": 81439173,
+     "deck": "hero",
+     "expected_present": [
+      "starter_indirect"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "堆墓需墓地触发卡承接"
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "label": "死者苏生",
+   "cards": [
+    {
+     "cid": 83764718,
+     "deck": "zhanji",
+     "expected_present": [
+      "revive_utility"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "空墓地不能发动"
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "label": "篝火",
+   "cards": [
+    {
+     "cid": 85106525,
+     "deck": "hero",
+     "expected_present": [
+      "search_access"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "检索4星以下炎族；hero 无合法目标时仅条件检索"
+    }
+   ]
+  },
+  {
+   "id": "J",
+   "label": "征服斗魂 重型电子人",
+   "cards": [
+    {
+     "cid": 92895501,
+     "deck": "vs",
+     "expected_present": [
+      "extender_post"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "需场上有可回手的本家怪兽"
+    },
+    {
+     "cid": 9091064,
+     "deck": "vs",
+     "expected_present": [
+      "starter_pseudo"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "需展示另一张本家卡才能自跳；空手牌不可"
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "label": "刻魔",
+   "cards": [
+    {
+     "cid": 35552985,
+     "deck": "fiendsmith",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [],
+     "note": "赞圣一卡出衍生物连接镇魂棺"
+    },
+    {
+     "cid": 2463794,
+     "deck": "fiendsmith",
+     "expected_present": [
+      "extender_post",
+      "material_for_extra"
+     ],
+     "expected_absent": [
+      "starter_any"
+     ],
+     "note": "镇魂棺需额外资源/场上载体"
+    },
+    {
+     "cid": 11464648,
+     "deck": "fiendsmith",
+     "expected_present": [
+      "material_for_extra"
+     ],
+     "expected_absent": [
+      "starter_any"
+     ],
+     "note": "额外融合怪兽不能从手卡直接起跳"
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "label": "白银城",
+   "cards": [
+    {
+     "cid": 2511,
+     "deck": "labrynth",
+     "expected_present": [
+      "utility"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "狂时钟服务盖放回合发动"
+    },
+    {
+     "cid": 1225009,
+     "deck": "labrynth",
+     "expected_present": [
+      "starter_any"
+     ],
+     "expected_absent": [
+      "brick_in_hand"
+     ],
+     "note": "召唤检索本家"
+    },
+    {
+     "cid": 2347656,
+     "deck": "labrynth",
+     "expected_present": [
+      "interaction"
+     ],
+     "expected_absent": [
+      "starter_any"
+     ],
+     "note": "拉比林斯依赖陷阱与连锁"
+    }
+   ]
+  },
+  {
+   "id": "M",
+   "label": "旅鸟",
+   "cards": [
+    {
+     "cid": 18940725,
+     "deck": "floowandereeze_built",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [],
+     "note": "通召检索并追加召唤"
+    },
+    {
+     "cid": 17827173,
+     "deck": "floowandereeze_built",
+     "expected_present": [
+      "extender_post",
+      "utility"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "note": "需除外区本家卡"
+    }
+   ]
+  },
+  {
+   "id": "N",
+   "label": "教导",
+   "cards": [
+    {
+     "cid": 60303688,
+     "deck": "dogmatika",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [],
+     "note": "通召/额外存在时自跳并检索"
+    },
+    {
+     "cid": 1984618,
+     "deck": "dogmatika",
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [],
+     "note": "额外送墓加检索"
+    }
+   ]
+  }
+ ]
+}
