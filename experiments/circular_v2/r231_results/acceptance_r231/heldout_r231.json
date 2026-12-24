@@ -1,0 +1,1821 @@
+{
+ "schema": "r231_heldout_v1",
+ "frozen_before_algorithm": true,
+ "note": "New heldout cards not used in R23 dev; expectations from user definitions + local card texts; disputed entries excluded from deterministic accuracy.",
+ "entries": [
+  {
+   "cid": 89631139,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "categories": [
+    "hand_brick",
+    "vanilla"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any",
+    "engine_piece"
+   ],
+   "disputed": false,
+   "note": "L8通常怪兽，无祭品与支援时手卡不可用。"
+  },
+  {
+   "cid": 74677422,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "categories": [
+    "hand_brick",
+    "vanilla"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "L7通常怪兽，无支援时手卡不可用。"
+  },
+  {
+   "cid": 46986414,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "categories": [
+    "hand_brick",
+    "vanilla"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "L7通常怪兽，无支援时手卡不可用。"
+  },
+  {
+   "cid": 69247929,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "L4通常怪兽可通召，但无消费者时不构成有效扩张。"
+  },
+  {
+   "cid": 5851097,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "categories": [
+    "stun_support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "永续陷阱：双方不能特召；需先盖放。"
+  },
+  {
+   "cid": 4939890,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "gy_effect",
+    "flip",
+    "deck_target"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "反转/被效果送墓检索影依；手卡单独不启动。"
+  },
+  {
+   "cid": 30328508,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "gy_effect",
+    "flip",
+    "deck_target"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "被效果送墓送影依卡；手卡单独不启动。"
+  },
+  {
+   "cid": 3717252,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "gy_effect",
+    "flip",
+    "random_gain"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "被效果送墓抽1（随机）；反转抽2弃1。"
+  },
+  {
+   "cid": 77723643,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "gy_effect",
+    "flip",
+    "deck_target"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "被效果送墓破坏魔陷；手卡单独不启动。"
+  },
+  {
+   "cid": 44394295,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "fusion_spell",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "融合需手卡/场上影依素材；是否构成启动取决于素材组合。"
+  },
+  {
+   "cid": 86120751,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "search",
+    "fusion_engine"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "通召检索召唤魔术；单卡是否构成有效扩张取决于融合素材。"
+  },
+  {
+   "cid": 74063034,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "fusion_spell",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "召唤魔术需素材与召唤兽额外；条件展开件。"
+  },
+  {
+   "cid": 55273560,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "deck_ss",
+    "tuner",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "通召解放可出阿不思；是否有效取决于后续。"
+  },
+  {
+   "cid": 95515789,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "hand_ss_conditional",
+    "fusion",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "需阿不思在场/墓地；融合需素材。"
+  },
+  {
+   "cid": 68468459,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "fusion",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "通召丢弃1手卡融合自身与对方场上怪兽；需对方怪兽。"
+  },
+  {
+   "cid": 44362883,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "fusion_spell",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "卡组融合需阿不思+素材；神炎龙后续需弃手卡。"
+  },
+  {
+   "cid": 94886282,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "mill_random",
+    "search"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "堆3随机+检索光道4星以下；随机堆墓，检索确定。"
+  },
+  {
+   "cid": 67169062,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "random_gain",
+    "gy_recycle"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "需墓地5怪兽；初始手卡不可用。"
+  },
+  {
+   "cid": 72892473,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "random_gain",
+    "discard"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "丢弃全部手卡再抽等量；随机替换，不保证展开。"
+  },
+  {
+   "cid": 14087893,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "position"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "月之书：里侧守备，保护/干扰。"
+  },
+  {
+   "cid": 14532163,
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "categories": [
+    "interaction",
+    "removal"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需对方场上有对象；空对方场不可发动。"
+  },
+  {
+   "cid": 26077387,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "link_engine",
+    "graveyard_recursion"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "disputed": false,
+   "note": "通召解放自身从额外出闪刀姬连接怪到额外怪兽区。"
+  },
+  {
+   "cid": 37351133,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "conditional_ss",
+    "extender"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "其他闪刀姬召唤/特召时可从手卡特召。"
+  },
+  {
+   "cid": 9726840,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "quickplay",
+    "extra_ss",
+    "conditional"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "需主怪兽区空且场上有其他自己的卡送墓。"
+  },
+  {
+   "cid": 25733157,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "protection"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "表侧怪兽不受自身以外效果影响；需空主怪兽区。"
+  },
+  {
+   "cid": 25955749,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "interaction",
+    "removal"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需对方盖放魔陷；空对方场不可发动。"
+  },
+  {
+   "cid": 51227866,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "grave_disruption"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需对方墓地怪兽；可除外或特召。"
+  },
+  {
+   "cid": 46271408,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "recovery",
+    "extender_conditional"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需自己墓地4星闪刀姬。"
+  },
+  {
+   "cid": 50005218,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "field_spell",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "翻卡组顶3随机选1闪刀卡加入；需场上有其他自己的卡。"
+  },
+  {
+   "cid": 24010609,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "recovery"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需场上有其他自己的卡；回收墓地闪刀魔法。"
+  },
+  {
+   "cid": 25072579,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "material_for_extra",
+    "interaction"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外连接怪，需闪刀姬怪兽1只作为素材。"
+  },
+  {
+   "cid": 35261759,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "里侧除外10抽2；随机抽牌，不保证动点。"
+  },
+  {
+   "cid": 70368879,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "抽1回1000LP；随机收益。"
+  },
+  {
+   "cid": 18144506,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "interaction",
+    "removal"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "破坏对方全部魔陷；需对方有魔陷。"
+  },
+  {
+   "cid": 24299458,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "interaction",
+    "cost_send"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "送墓手卡/场上卡无效对方效果怪兽；需对方怪兽与代价。"
+  },
+  {
+   "cid": 41420027,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "counter_trap",
+    "interaction"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "支付一半LP无效魔陷或召唤。"
+  },
+  {
+   "cid": 40605147,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "counter_trap",
+    "interaction"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "支付1500LP无效怪兽效果或特召。"
+  },
+  {
+   "cid": 36261276,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "temporary_banish"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "除外自己表侧怪兽直到结束阶段；保护/躲避。"
+  },
+  {
+   "cid": 12607053,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "battle_protection"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "战破/战伤保护。"
+  },
+  {
+   "cid": 69279219,
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "categories": [
+    "support",
+    "negation"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "支付1500无效破坏场上怪兽的卡。"
+  },
+  {
+   "cid": 95440946,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "control_engine",
+    "removal",
+    "grave_recursion"
+   ],
+   "expected_present": [
+    "support",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需手卡有魔法陷阱卡送墓才能发动①；墓地②需场上魔陷送墓。"
+  },
+  {
+   "cid": 20590515,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "trap_monster",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "陷阱变怪兽；需盖放后发动；场上有黄金卿可再破坏。"
+  },
+  {
+   "cid": 93191801,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "trap_monster",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "陷阱变怪兽；黄金卿在场可除外墓地卡。"
+  },
+  {
+   "cid": 95034141,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "fusion_support",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": true,
+   "note": "需不死族融合素材。"
+  },
+  {
+   "cid": 20612097,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "trap_summon",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "陷阱从卡组/墓地特召不死族；无黄金国巫妖时必须特召黄金国巫妖；需盖放。"
+  },
+  {
+   "cid": 82732705,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "stun_support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "支付1000发动，场上有表侧怪兽效果无效化。"
+  },
+  {
+   "cid": 30241314,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "grave_lock"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "送墓改除外；可特召原始太阳。"
+  },
+  {
+   "cid": 30459350,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "banish_lock"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "双方不能把卡除外。"
+  },
+  {
+   "cid": 53334471,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "field_lock"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "场上表侧怪兽只能1种属性。"
+  },
+  {
+   "cid": 90846359,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "field_lock"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "场上表侧怪兽只能1种族。"
+  },
+  {
+   "cid": 51452091,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "trap_negate"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "其他陷阱效果无效化。"
+  },
+  {
+   "cid": 23002292,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "counter_trap",
+    "interaction"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "手卡支付一半LP发动，无效对方陷阱。"
+  },
+  {
+   "cid": 74889525,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外融合怪；需黄金国巫妖+5星以上不死族。"
+  },
+  {
+   "cid": 16110708,
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外超量怪，需等级8怪兽。"
+  },
+  {
+   "cid": 63977008,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "tuner",
+    "normal_summon_start",
+    "grave_revive"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "通召复活墓地2星以下怪兽；需墓地目标。"
+  },
+  {
+   "cid": 33420078,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "tuner",
+    "grave_ss",
+    "hand_cost"
+   ],
+   "expected_present": [
+    "extender_any",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "墓地取自身，手卡回卡组顶作代价；需额外手卡。"
+  },
+  {
+   "cid": 67441435,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "tuner",
+    "grave_ss",
+    "random_mill"
+   ],
+   "expected_present": [
+    "extender_post",
+    "random_gain",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "墓地除外自身需送墓卡组顶1（随机）；决斗1次。"
+  },
+  {
+   "cid": 1533292,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_body",
+    "search"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "disputed": false,
+   "note": "通召检索2星真次世代；本卡组无2星真次世代目标。"
+  },
+  {
+   "cid": 72291078,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "tuner",
+    "gy_token",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "送墓产token；墓地除外追加通召幻兽机；本卡组通召需墓地有自身。"
+  },
+  {
+   "cid": 20001443,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "reveal_token",
+    "synchro_engine"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "通召后需展示手卡相剑/幻龙族怪兽出token；需手卡特定类型。"
+  },
+  {
+   "cid": 56495147,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "grave_cost_token",
+    "synchro_engine"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需墓地相剑/幻龙族除外出token。"
+  },
+  {
+   "cid": 71197066,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "self_ss",
+    "deck_cost",
+    "removal"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "disputed": false,
+   "note": "手卡/墓地除外卡组顶8张里侧自跳；单卡自跳并有破坏效果。"
+  },
+  {
+   "cid": 28985331,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "deck_send",
+    "indirect"
+   ],
+   "expected_present": [
+    "starter_indirect"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "通召送暗属性怪兽入墓；送入机巧蛇可承接启动，属间接动点。"
+  },
+  {
+   "cid": 11110587,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "random_mill",
+    "deck_condition"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "需自己卡组数量比对方多；随机堆墓。"
+  },
+  {
+   "cid": 94886282,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "mill_random",
+    "search"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "disputed": false,
+   "note": "本卡组无光道4星以下怪兽，不能检索。"
+  },
+  {
+   "cid": 72714392,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "tuner",
+    "gy_synchro_conditional"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "本卡组无其他黑羽怪兽；墓地效果不可用；场上不能作同调素材。"
+  },
+  {
+   "cid": 96633955,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "synchro",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外同调怪，需调整+调整以外1只以上。"
+  },
+  {
+   "cid": 69248256,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "synchro",
+    "search",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外同调怪，同调召唤检索相剑；需调整+幻龙族。"
+  },
+  {
+   "cid": 79606837,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "synchro",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外同调怪；需调整+调整以外1只以上。"
+  },
+  {
+   "cid": 90953320,
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "synchro",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外同调怪；同调召唤抽卡支援。"
+  },
+  {
+   "cid": 89631139,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "reveal_partner",
+    "deck_target",
+    "vanilla"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "disputed": true,
+   "note": "可被亚白龙展示、被龙之灵庙送墓；本卡自身不启动。"
+  },
+  {
+   "cid": 74677422,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "deck_target",
+    "vanilla"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "disputed": true,
+   "note": "可被龙之灵庙送墓/暗钢龙特召；本卡自身不启动。"
+  },
+  {
+   "cid": 38517737,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "reveal_ss",
+    "conditional_start"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需展示手卡青眼白龙；不能通常召唤。"
+  },
+  {
+   "cid": 88264978,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "field_cost_ss",
+    "dragon_engine"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需除外场上表侧龙族怪兽自跳；再特召墓地/手卡龙族。"
+  },
+  {
+   "cid": 41620959,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "deck_send",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "送墓龙族通常怪兽可再送1只；送入的通常龙无墓地效果。"
+  },
+  {
+   "cid": 75500286,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "delayed_search",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "除外卡组1卡，第2次自己准备阶段加入手卡；延迟，不立即生效。"
+  },
+  {
+   "cid": 34230233,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_trigger_ss",
+    "field_return_ss"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_post"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需被效果丢弃或场上有其他暗黑界回手；条件型。"
+  },
+  {
+   "cid": 32619583,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_trigger_ss"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "被效果丢弃可从手卡特召；需丢弃效果配合。"
+  },
+  {
+   "cid": 60228941,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_trigger_search"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "被效果丢弃检索暗黑界卡；需丢弃效果配合。"
+  },
+  {
+   "cid": 33731070,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_trigger_ss"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "被效果丢弃可特召；需丢弃效果配合。"
+  },
+  {
+   "cid": 5498296,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "battle_trigger_search"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": true,
+   "note": "被战斗破坏检索4星以下暗黑界；战斗触发未在初始手卡模型内。"
+  },
+  {
+   "cid": 7623640,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_trigger_opp_ss"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "被效果丢弃在对方场上特召；需丢弃效果配合。"
+  },
+  {
+   "cid": 33017655,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "field_spell",
+    "discard_draw"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "需墓地恶魔族与手卡恶魔族进行丢弃抽卡；初始无墓地。"
+  },
+  {
+   "cid": 14536035,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "discard_cost_ss",
+    "deck_send"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "需丢弃手卡5星以上暗属性怪兽自跳；条件型。"
+  },
+  {
+   "cid": 59808784,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "generic_discard_ss",
+    "extra_lock"
+   ],
+   "expected_present": [
+    "starter_pseudo"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "丢弃1张手卡自跳；属泛用代价伪一卡动点；额外特召自肃。"
+  },
+  {
+   "cid": 53303460,
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "categories": [
+    "reveal_ritual_ss",
+    "deck_ss",
+    "extra_lock"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需展示手卡仪式魔法；从卡组特召另一魔神仪并检索仪式魔法；额外自肃。"
+  },
+  {
+   "cid": 90241276,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "search"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "disputed": true,
+   "note": "通召检索蛇眼魔陷；被非抽卡加入手卡时可自跳；初始手卡非加入。"
+  },
+  {
+   "cid": 9674034,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "search",
+    "snake_eye_engine"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "disputed": false,
+   "note": "通召检索炎属性1星；检索炎磷可自跳并继续。"
+  },
+  {
+   "cid": 45663742,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "grave_target",
+    "send_ss"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "需墓地/除外区炎1星或场上有其他表侧卡送墓。"
+  },
+  {
+   "cid": 12058741,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "conditional_ss",
+    "opponent_turn_send"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_pre"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "场上有炎属性怪兽时自跳；需场上炎属性。"
+  },
+  {
+   "cid": 30303854,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_start",
+    "extra_normal",
+    "gy_ss"
+   ],
+   "expected_present": [
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "disputed": true,
+   "note": "本卡组无熔岩怪兽，额外通召无消费者；墓地苏生需破坏场上炎属性。"
+  },
+  {
+   "cid": 82385847,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "conditional_ss",
+    "removal"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "disputed": false,
+   "note": "需对方怪兽数量多于自己；本卡组无恐龙摔跤手供解放。"
+  },
+  {
+   "cid": 1533292,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "categories": [
+    "normal_summon_body",
+    "search"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "disputed": false,
+   "note": "本卡组无2星真次世代目标。"
+  },
+  {
+   "cid": 31226177,
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "link_1",
+    "material_for_extra",
+    "extra_normal"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "额外连接1，需衍生物以外通常怪兽1只；需场上通常怪兽。"
+  },
+  {
+   "cid": 43422537,
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "categories": [
+    "extra_normal_support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "通常召唤最多2次；单独无怪兽可通召。"
+  },
+  {
+   "cid": 80604091,
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "categories": [
+    "continuous_trap",
+    "extra_normal_support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "支付500LP追加通常召唤；需先盖放且手卡有怪兽。"
+  },
+  {
+   "cid": 90432163,
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "categories": [
+    "gy_banish_search",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": false,
+   "note": "墓地除外检索幻影骑士团卡；手卡单独为通召身板。"
+  },
+  {
+   "cid": 25538345,
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "categories": [
+    "discard_send",
+    "gy_ss",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "starter_pseudo",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "丢弃1手卡从卡组送幻影骑士团卡；泛用丢手，需墓地承接。"
+  },
+  {
+   "cid": 29596581,
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "categories": [
+    "discard_add",
+    "banish_ss",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "手卡丢弃需墓地/除外区雷龙卡；被除外或场送墓可从卡组特召雷龙。"
+  },
+  {
+   "cid": 83107873,
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "categories": [
+    "discard_revive",
+    "banish_draw",
+    "engine_piece"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "手卡丢弃需墓地/除外区雷龙怪兽；被除外/场送墓可洗牌抽卡。"
+  },
+  {
+   "cid": 20318029,
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "categories": [
+    "discard_boost",
+    "banish_search",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "disputed": true,
+   "note": "手卡丢弃强化雷族；被除外/场送墓检索同名。"
+  },
+  {
+   "cid": 15291624,
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "categories": [
+    "extra_deck",
+    "fusion",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "disputed": false,
+   "note": "额外融合怪；需雷龙+雷族。"
+  }
+ ]
+}

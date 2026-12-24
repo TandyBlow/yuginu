@@ -1,0 +1,694 @@
+{
+ "schema": "r231_user_v1",
+ "frozen_before_algorithm": true,
+ "note": "R23.1 corrected acceptance; R23 frozen file remains untouched.",
+ "cards": [
+  {
+   "case": "A",
+   "cid": 81275020,
+   "deck": "speedroid",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "user_card_evaluation"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": false,
+   "note": "手卡空场自跳并触发检索；用户定义的一卡动点。",
+   "name": "疾行机人 贝陀螺集合体"
+  },
+  {
+   "case": "B",
+   "cid": 36521307,
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "user_card_evaluation"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": false,
+   "note": "送墓资源与场上Sigma分开记账，不重复计数。",
+   "name": "斩机 圆武"
+  },
+  {
+   "case": "C",
+   "cid": 18319762,
+   "deck": "icebarrier_built",
+   "context": "S1_filler",
+   "present": [
+    "starter_pseudo"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_card_evaluation"
+   ],
+   "r23_expect": [
+    "starter_pseudo"
+   ],
+   "changed": false,
+   "note": "需额外任意手卡作为泛用丢弃代价；若丢弃卡有墓地效果另行记录收益。",
+   "name": "冰结界的照魔师"
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "deck": "icebarrier_built",
+   "context": "S2_field_body",
+   "present": [
+    "extender_pre"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_pre"
+   ],
+   "changed": true,
+   "note": "R23判非动点；本环境无合法Link-1所以非动点，但展开件保留。",
+   "name": "冰结界的镜魔师"
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "deck": "d_icebarrier_link",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct",
+    "extender_pre"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [],
+   "changed": true,
+   "note": "加入合法Link-1独角兔后：通召->独角兔->送墓检索冰结界，用户定义劣质动点成立。",
+   "name": "冰结界的镜魔师"
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "deck": "d_icebarrier_link",
+   "context": "S2_field_body",
+   "present": [
+    "extender_pre"
+   ],
+   "absent": [],
+   "basis": [
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_pre"
+   ],
+   "changed": false,
+   "note": "解放场上其他效果怪兽出最多3 token并升星；优质展开件。",
+   "name": "冰结界的镜魔师"
+  },
+  {
+   "case": "E",
+   "cid": 55144522,
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "present": [
+    "random_gain"
+   ],
+   "absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "basis": [
+    "user_definition"
+   ],
+   "r23_expect": [
+    "plus_earner"
+   ],
+   "changed": true,
+   "note": "抽2为随机，不保证动点；随机收益与确定性展开分离。",
+   "name": "强欲之壶"
+  },
+  {
+   "case": "F",
+   "cid": 32807846,
+   "deck": "hero",
+   "context": "S0_lone",
+   "present": [
+    "starter_indirect",
+    "search_access"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_direct",
+    "search_access"
+   ],
+   "changed": true,
+   "note": "检索战士族动点属间接动点，不是直接动点。",
+   "name": "增援"
+  },
+  {
+   "case": "F",
+   "cid": 32807846,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "present": [
+    "hand_brick"
+   ],
+   "absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [],
+   "changed": true,
+   "note": "无合法战士族目标时不可检索。",
+   "name": "增援"
+  },
+  {
+   "case": "G",
+   "cid": 81439173,
+   "deck": "hero",
+   "context": "S0_lone",
+   "present": [
+    "starter_indirect"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_indirect"
+   ],
+   "changed": false,
+   "note": "送墓具有墓地启动能力的怪兽属间接动点。",
+   "name": "愚蠢的埋葬"
+  },
+  {
+   "case": "G",
+   "cid": 81439173,
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "present": [
+    "hand_brick"
+   ],
+   "absent": [
+    "starter_any"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [],
+   "changed": true,
+   "note": "普通送墓无承接时不产生有效扩张。",
+   "name": "愚蠢的埋葬"
+  },
+  {
+   "case": "H",
+   "cid": 83764718,
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "present": [],
+   "absent": [
+    "starter_any",
+    "revive_utility"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "revive_utility"
+   ],
+   "changed": true,
+   "note": "双方墓地空时不能发动。",
+   "name": "死者苏生"
+  },
+  {
+   "case": "H",
+   "cid": 83764718,
+   "deck": "zhanji",
+   "context": "S_grave_target",
+   "present": [
+    "revive_utility",
+    "extender_any"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [],
+   "changed": true,
+   "note": "己方墓地有可复活怪兽时复活并继续；需按对象分别验证。",
+   "name": "死者苏生"
+  },
+  {
+   "case": "I",
+   "cid": 85106525,
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "present": [
+    "starter_indirect",
+    "starter_extender"
+   ],
+   "absent": [
+    "starter_direct",
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "search_access"
+   ],
+   "changed": true,
+   "note": "检索炎族1星->炎磷自跳->检索蛇眼魔陷；属间接动点，并在另一动点后检索补点。",
+   "name": "篝火"
+  },
+  {
+   "case": "I",
+   "cid": 85106525,
+   "deck": "hero",
+   "context": "S0_lone",
+   "present": [
+    "hand_brick"
+   ],
+   "absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "search_access"
+   ],
+   "changed": true,
+   "note": "hero无合法4星以下炎族目标。",
+   "name": "篝火"
+  },
+  {
+   "case": "J",
+   "cid": 92895501,
+   "deck": "vs",
+   "context": "S2_field_body",
+   "present": [
+    "support"
+   ],
+   "absent": [
+    "extender_any",
+    "starter_any"
+   ],
+   "basis": [
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_post"
+   ],
+   "changed": true,
+   "note": "把非机械族本家怪兽回手并自跳；前后场值不变，无新增有效展开资源；②抽1为随机收益。",
+   "name": "征服斗魂 重型电子人"
+  },
+  {
+   "case": "J",
+   "cid": 92895501,
+   "deck": "vs",
+   "context": "S2_field_body_partner_dark",
+   "present": [
+    "support",
+    "random_gain"
+   ],
+   "absent": [
+    "extender_any"
+   ],
+   "basis": [
+    "user_card_evaluation",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_post"
+   ],
+   "changed": true,
+   "note": "手卡有暗属性怪兽时可展示抽1，仍为随机收益而非展开补点。",
+   "name": "征服斗魂 重型电子人"
+  },
+  {
+   "case": "J",
+   "cid": 9091064,
+   "deck": "vs",
+   "context": "S1_partner",
+   "present": [],
+   "absent": [
+    "starter_pseudo",
+    "starter_direct"
+   ],
+   "basis": [
+    "engine_verified",
+    "user_definition"
+   ],
+   "r23_expect": [
+    "starter_pseudo"
+   ],
+   "changed": true,
+   "note": "仅手卡有本家伙伴时不能自跳；R23伪动点是引擎反例。",
+   "name": "征服斗魂 蛟龙"
+  },
+  {
+   "case": "J",
+   "cid": 9091064,
+   "deck": "vs",
+   "context": "S_field_vs_reveal",
+   "present": [
+    "starter_conditional"
+   ],
+   "absent": [
+    "starter_pseudo",
+    "starter_direct"
+   ],
+   "basis": [
+    "engine_verified",
+    "user_definition"
+   ],
+   "r23_expect": [
+    "starter_pseudo"
+   ],
+   "changed": true,
+   "note": "需场上有征服斗魂怪兽的展示效果（螺禅②）才能触发自跳；条件型动点。",
+   "name": "征服斗魂 蛟龙"
+  },
+  {
+   "case": "K",
+   "cid": 35552985,
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": false,
+   "note": "一卡出衍生物连接镇魂棺继续展开。",
+   "name": "刻魔的赞圣"
+  },
+  {
+   "case": "K",
+   "cid": 2463794,
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "present": [
+    "material_for_extra",
+    "engine_piece"
+   ],
+   "absent": [
+    "starter_any"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_post",
+    "material_for_extra"
+   ],
+   "changed": true,
+   "note": "额外卡组Link-1；手卡独自不可用；需光属性恶魔族素材。",
+   "name": "刻魔的镇魂棺"
+  },
+  {
+   "case": "K",
+   "cid": 11464648,
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "present": [
+    "material_for_extra"
+   ],
+   "absent": [
+    "starter_any"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "material_for_extra"
+   ],
+   "changed": false,
+   "note": "额外融合怪兽，不能从手卡直接起跳。",
+   "name": "刻魔 赫赫君王"
+  },
+  {
+   "case": "L",
+   "cid": 2511,
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "present": [
+    "support"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "user_card_evaluation"
+   ],
+   "r23_expect": [
+    "utility"
+   ],
+   "changed": true,
+   "note": "辅助卡：丢弃自身让通常陷阱当回合发动；不新增展开资源。",
+   "name": "白银之城的狂时钟"
+  },
+  {
+   "case": "L",
+   "cid": 1225009,
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_any"
+   ],
+   "changed": false,
+   "note": "通召检索本家；白银城通过获取大欢迎等终场资源启动。",
+   "name": "白银之城的召使 阿里安娜"
+  },
+  {
+   "case": "L",
+   "cid": 2347656,
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "present": [
+    "interaction",
+    "support"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition"
+   ],
+   "r23_expect": [
+    "interaction"
+   ],
+   "changed": false,
+   "note": "依赖通常陷阱与墓地；终场/辅助。",
+   "name": "白银之城的拉比林斯"
+  },
+  {
+   "case": "M",
+   "cid": 18940725,
+   "deck": "floowandereeze_built",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": false,
+   "note": "通召检索并追加通召；发动后不能特召。",
+   "name": "随风旅鸟×知更鸟"
+  },
+  {
+   "case": "M",
+   "cid": 17827173,
+   "deck": "floowandereeze_built",
+   "context": "S0_lone",
+   "present": [
+    "hand_brick"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_post",
+    "utility"
+   ],
+   "changed": true,
+   "note": "无除外区本家卡时通召无对象；不产生额外通召。",
+   "name": "随风旅鸟×巨嘴鸟"
+  },
+  {
+   "case": "M",
+   "cid": 17827173,
+   "deck": "floowandereeze_built",
+   "context": "S_removed_archetype",
+   "present": [
+    "support",
+    "extender_post"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "extender_post",
+    "utility"
+   ],
+   "changed": false,
+   "note": "有除外区本家卡时回收并追加鸟兽族通召。",
+   "name": "随风旅鸟×巨嘴鸟"
+  },
+  {
+   "case": "N",
+   "cid": 60303688,
+   "deck": "dogmatika",
+   "context": "S0_lone",
+   "present": [
+    "search_access"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "engine_verified",
+    "user_definition"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": true,
+   "note": "空场检索教导卡；天底不是教导卡不可检索；单卡不构成启动。",
+   "name": "教导的圣女 艾克莉西娅"
+  },
+  {
+   "case": "N",
+   "cid": 60303688,
+   "deck": "dogmatika",
+   "context": "S_extra_field",
+   "present": [
+    "starter_conditional",
+    "search_access"
+   ],
+   "absent": [
+    "starter_direct"
+   ],
+   "basis": [
+    "engine_verified",
+    "user_definition"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": true,
+   "note": "场上存在额外卡组特召怪兽时自跳并检索；条件型。",
+   "name": "教导的圣女 艾克莉西娅"
+  },
+  {
+   "case": "N",
+   "cid": 1984618,
+   "deck": "dogmatika",
+   "context": "S0_lone",
+   "present": [
+    "starter_direct"
+   ],
+   "absent": [
+    "hand_brick"
+   ],
+   "basis": [
+    "user_definition",
+    "engine_verified"
+   ],
+   "r23_expect": [
+    "starter_direct"
+   ],
+   "changed": false,
+   "note": "送额外->检索大神祇官->自跳并堆额外；发动后额外卡组自肃。",
+   "name": "天底的使徒"
+  }
+ ]
+}
