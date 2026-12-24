@@ -1,0 +1,607 @@
+{
+ "budget": 80,
+ "time_limit": 5.0,
+ "results": {
+  "A_baseline_no_v2": {
+   "config": {
+    "algo": "H1",
+    "use_v2": false,
+    "ordering": "r16"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 23.72,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 308,
+     "elapsed_sec": 4.19,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 30,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 265,
+     "elapsed_sec": 3.052,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 22,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 347,
+     "elapsed_sec": 3.774,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 52,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 270,
+     "elapsed_sec": 4.01,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 56,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 597,
+     "elapsed_sec": 4.71,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 150,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 402,
+     "elapsed_sec": 3.981,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 49,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "B_v2_ordering_only": {
+   "config": {
+    "algo": "H1",
+    "use_v2": false,
+    "ordering": "v2"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 6,
+    "verified": 6,
+    "elapsed_total": 12.23,
+    "mean_expansions": 44.3
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 144,
+     "expansions": 59,
+     "engine_steps": 139,
+     "elapsed_sec": 2.585,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 40,
+     "engine_steps": 120,
+     "elapsed_sec": 1.824,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 95,
+     "expansions": 39,
+     "engine_steps": 87,
+     "elapsed_sec": 1.684,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 152,
+     "expansions": 58,
+     "engine_steps": 270,
+     "elapsed_sec": 3.102,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 15,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 39,
+     "engine_steps": 120,
+     "elapsed_sec": 1.734,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 116,
+     "expansions": 31,
+     "engine_steps": 114,
+     "elapsed_sec": 1.298,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "C_v2_heuristic_only": {
+   "config": {
+    "algo": "H1",
+    "use_v2": true,
+    "ordering": "r16"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 25.43,
+    "mean_expansions": 79.3
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 78,
+     "engine_steps": 299,
+     "elapsed_sec": 5.023,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 27,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 265,
+     "elapsed_sec": 3.131,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 22,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 347,
+     "elapsed_sec": 3.828,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 52,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 270,
+     "elapsed_sec": 4.33,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 56,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 78,
+     "engine_steps": 575,
+     "elapsed_sec": 5.0,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 147,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 402,
+     "elapsed_sec": 4.114,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 49,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "D_v2_heuristic_ordering": {
+   "config": {
+    "algo": "H1",
+    "use_v2": true,
+    "ordering": "v2"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 6,
+    "verified": 6,
+    "elapsed_total": 11.61,
+    "mean_expansions": 44.3
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 144,
+     "expansions": 59,
+     "engine_steps": 139,
+     "elapsed_sec": 2.498,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 40,
+     "engine_steps": 120,
+     "elapsed_sec": 1.578,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 95,
+     "expansions": 39,
+     "engine_steps": 87,
+     "elapsed_sec": 1.5,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 152,
+     "expansions": 58,
+     "engine_steps": 270,
+     "elapsed_sec": 3.198,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 15,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 39,
+     "engine_steps": 120,
+     "elapsed_sec": 1.618,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 116,
+     "expansions": 31,
+     "engine_steps": 114,
+     "elapsed_sec": 1.217,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "E_v2_plus_reverse_plan": {
+   "config": {
+    "algo": "H5",
+    "use_v2": true,
+    "ordering": "v2"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 1,
+    "verified": 1,
+    "elapsed_total": 19.6,
+    "mean_expansions": 75.5
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 197,
+     "elapsed_sec": 4.077,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 29,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 368,
+     "elapsed_sec": 3.754,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 36,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 106,
+     "expansions": 53,
+     "engine_steps": 167,
+     "elapsed_sec": 2.514,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 38,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 409,
+     "elapsed_sec": 3.346,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 50,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 212,
+     "elapsed_sec": 2.069,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 6,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 650,
+     "elapsed_sec": 3.843,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 84,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "F_full_v2_plan_macro": {
+   "config": {
+    "algo": "H6",
+    "use_v2": true,
+    "ordering": "v2",
+    "macro_level": "plan_guided"
+   },
+   "summary": {
+    "cases": 6,
+    "solved": 1,
+    "verified": 1,
+    "elapsed_total": 18.88,
+    "mean_expansions": 76.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 359,
+     "elapsed_sec": 4.211,
+     "budget_exhausted": true,
+     "width_pruned": 420,
+     "dedup_pruned": 19,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 309,
+     "elapsed_sec": 3.008,
+     "budget_exhausted": true,
+     "width_pruned": 191,
+     "dedup_pruned": 12,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 100,
+     "expansions": 56,
+     "engine_steps": 206,
+     "elapsed_sec": 2.314,
+     "budget_exhausted": false,
+     "width_pruned": 123,
+     "dedup_pruned": 16,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 393,
+     "elapsed_sec": 3.655,
+     "budget_exhausted": true,
+     "width_pruned": 120,
+     "dedup_pruned": 41,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 311,
+     "elapsed_sec": 2.523,
+     "budget_exhausted": true,
+     "width_pruned": 153,
+     "dedup_pruned": 18,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 401,
+     "elapsed_sec": 3.164,
+     "budget_exhausted": true,
+     "width_pruned": 222,
+     "dedup_pruned": 25,
+     "por_pruned": 0
+    }
+   ]
+  }
+ }
+}

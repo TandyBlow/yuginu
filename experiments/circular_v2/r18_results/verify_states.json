@@ -1,0 +1,129 @@
+{
+ "ok": true,
+ "distinct_states": 1766,
+ "continuation_checks": 10268,
+ "legal_choice_trials": 5134,
+ "restore_failures": [],
+ "prompt_coverage": {
+  "SELECT_BATTLECMD": 51,
+  "SELECT_CARD": 193,
+  "SELECT_CHAIN": 1837,
+  "SELECT_EFFECTYN": 47,
+  "SELECT_IDLECMD": 319,
+  "SELECT_OPTION": 10,
+  "SELECT_PLACE": 213,
+  "SELECT_POSITION": 116,
+  "SELECT_SUM": 25,
+  "SELECT_TRIBUTE": 1,
+  "SELECT_UNSELECT_CARD": 133,
+  "SELECT_YESNO": 16
+ },
+ "action_coverage": {
+  "activate": 371,
+  "attack": 61,
+  "cancel": 66,
+  "chain": 498,
+  "mset": 141,
+  "no": 63,
+  "no_chain": 813,
+  "option": 16,
+  "place": 842,
+  "position": 228,
+  "select": 704,
+  "select_sum": 34,
+  "spsummon": 365,
+  "sset": 135,
+  "summon": 141,
+  "to_bp": 207,
+  "to_ep": 268,
+  "to_m2": 51,
+  "tribute": 1,
+  "unselect_pick": 66,
+  "yes": 63
+ },
+ "group_states": {
+  "A_zhanji_vs_yaosheng": 1075,
+  "B_yaosheng_vs_zhanji": 918,
+  "C_r10_vs_zhanji": 968
+ },
+ "native_digest_collisions": [],
+ "sample_states": [
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "prompt": "SELECT_CHAIN",
+   "digest": "4de8a4df7c3a9b819339d1335501a944c579a9ae",
+   "legal": [
+    "no_chain"
+   ]
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "prompt": "SELECT_IDLECMD",
+   "digest": "00348f02a2afa7eead1a93e9fca33acc26d8c4df",
+   "legal": [
+    "summon:c14558127:2:0",
+    "summon:c17946349:2:1",
+    "summon:c3723262:2:2",
+    "summon:c94145021:2:3",
+    "mset:c14558127:2:0",
+    "mset:c17946349:2:1",
+    "mset:c3723262:2:2",
+    "mset:c94145021:2:3",
+    "sset:c89558743:2:5",
+    "activate:c89558743:2:5:d0",
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "prompt": "SELECT_PLACE",
+   "digest": "00348f02a2afa7eead1a93e9fca33acc26d8c4df",
+   "legal": [
+    "place:1/8/0",
+    "place:1/8/1",
+    "place:1/8/2",
+    "place:1/8/3",
+    "place:1/8/4"
+   ]
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "prompt": "SELECT_CHAIN",
+   "digest": "3a317eccb6697a86aba8fee82e0623392801fe6a",
+   "legal": [
+    "no_chain"
+   ]
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "prompt": "SELECT_CARD",
+   "digest": "3a317eccb6697a86aba8fee82e0623392801fe6a",
+   "legal": [
+    "select:c14558127@p1:2:0",
+    "select:c17946349@p1:2:1",
+    "select:c3723262@p1:2:2",
+    "select:c94145021@p1:2:3",
+    "select:c71278040@p1:2:4"
+   ]
+  }
+ ],
+ "elapsed_sec": 14.897,
+ "digest_audit": {
+  "native_len": 136,
+  "native_hex_sample": "53373152010000001113df2bd14ec289",
+  "full_digest": "b4cf71eea280157f6e74b0aece3efa8ce70aa9bd",
+  "public_digest": "b33c88e0690319979b756e6efd437069ad929b07",
+  "hidden_hand_change_leaks_public": false,
+  "sm_change_reflected_full": true,
+  "sm_change_reflected_public": true,
+  "native_plus_sm_detect_sm_change": true,
+  "own_extra_codes_visible": true,
+  "public_has_sm_digest": true
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "budget": 80,
+ "time_limit": 5.0,
+ "results": {
+  "beam_4": {
+   "config": {
+    "algo": "H2",
+    "beam_width": 4
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 6.11,
+    "mean_expansions": 75.5
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 243,
+     "elapsed_sec": 3.662,
+     "budget_exhausted": true,
+     "width_pruned": 313,
+     "dedup_pruned": 25,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 71,
+     "engine_steps": 220,
+     "elapsed_sec": 2.449,
+     "budget_exhausted": true,
+     "width_pruned": 199,
+     "dedup_pruned": 21,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "beam_8": {
+   "config": {
+    "algo": "H2",
+    "beam_width": 8
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 6.99,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 231,
+     "elapsed_sec": 3.705,
+     "budget_exhausted": true,
+     "width_pruned": 305,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 219,
+     "elapsed_sec": 3.283,
+     "budget_exhausted": true,
+     "width_pruned": 279,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "beam_16": {
+   "config": {
+    "algo": "H2",
+    "beam_width": 16
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.27,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 247,
+     "elapsed_sec": 3.809,
+     "budget_exhausted": true,
+     "width_pruned": 258,
+     "dedup_pruned": 61,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 270,
+     "elapsed_sec": 3.46,
+     "budget_exhausted": true,
+     "width_pruned": 273,
+     "dedup_pruned": 58,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "beam_32": {
+   "config": {
+    "algo": "H2",
+    "beam_width": 32
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.33,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 283,
+     "elapsed_sec": 4.086,
+     "budget_exhausted": true,
+     "width_pruned": 307,
+     "dedup_pruned": 87,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 268,
+     "elapsed_sec": 3.245,
+     "budget_exhausted": true,
+     "width_pruned": 253,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "beam_64": {
+   "config": {
+    "algo": "H2",
+    "beam_width": 64
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.56,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 290,
+     "elapsed_sec": 3.967,
+     "budget_exhausted": true,
+     "width_pruned": 197,
+     "dedup_pruned": 91,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 294,
+     "elapsed_sec": 3.594,
+     "budget_exhausted": true,
+     "width_pruned": 125,
+     "dedup_pruned": 78,
+     "por_pruned": 0
+    }
+   ]
+  }
+ }
+}

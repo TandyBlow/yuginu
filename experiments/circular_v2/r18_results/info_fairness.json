@@ -1,0 +1,199 @@
+{
+ "budget": 80,
+ "time_limit": 5.0,
+ "note": "A uses full engine state incl. fixed deck order; B hides opponent hand/extra and own deck order",
+ "results": {
+  "A_fixed_order_existence": {
+   "info_mode": "full",
+   "summary": {
+    "cases": 6,
+    "solved": 6,
+    "verified": 6,
+    "elapsed_total": 11.28,
+    "mean_expansions": 44.3
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 144,
+     "expansions": 59,
+     "engine_steps": 139,
+     "elapsed_sec": 2.634,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 162
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 40,
+     "engine_steps": 120,
+     "elapsed_sec": 1.567,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 89
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 95,
+     "expansions": 39,
+     "engine_steps": 87,
+     "elapsed_sec": 1.417,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 52
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 152,
+     "expansions": 58,
+     "engine_steps": 255,
+     "elapsed_sec": 2.733,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 114
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 39,
+     "engine_steps": 120,
+     "elapsed_sec": 1.746,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 106
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 116,
+     "expansions": 31,
+     "engine_steps": 114,
+     "elapsed_sec": 1.181,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 58
+    }
+   ]
+  },
+  "B_public_info_strategy": {
+   "info_mode": "public_info",
+   "summary": {
+    "cases": 6,
+    "solved": 6,
+    "verified": 6,
+    "elapsed_total": 11.26,
+    "mean_expansions": 44.3
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 144,
+     "expansions": 59,
+     "engine_steps": 139,
+     "elapsed_sec": 2.435,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 40,
+     "engine_steps": 120,
+     "elapsed_sec": 1.669,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D3_C_r10_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 95,
+     "expansions": 39,
+     "engine_steps": 87,
+     "elapsed_sec": 1.49,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D4_C_r10_vs_zhanji_seed30",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 152,
+     "expansions": 58,
+     "engine_steps": 270,
+     "elapsed_sec": 2.974,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 15,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D5_D_r11_vs_yaosheng_seed14",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 39,
+     "engine_steps": 120,
+     "elapsed_sec": 1.485,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D6_D_r11_vs_yaosheng_seed51",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 116,
+     "expansions": 31,
+     "engine_steps": 114,
+     "elapsed_sec": 1.207,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    }
+   ]
+  }
+ }
+}

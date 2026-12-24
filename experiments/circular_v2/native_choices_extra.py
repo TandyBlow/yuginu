@@ -30,8 +30,8 @@ def select_sum_choices(p):
         label = "select_sum:" + ",".join(
             f"c{cards[i]['code']}@{cards[i]['info']['location']}:{cards[i]['info']['sequence']}"
             for i in idxs)
-        out.append(_b(bytes([len(must) + len(idxs), 0] + list(idxs)), label,
-                      [_from_loc(cards[i]) for i in idxs]))
+        payload = bytes([len(must) + len(idxs)] + [0] * len(must) + list(idxs))
+        out.append(_b(payload, label, [_from_loc(cards[i]) for i in idxs]))
     return out
 
 

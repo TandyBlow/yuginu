@@ -1,0 +1,301 @@
+{
+ "budget": 80,
+ "time_limit": 5.0,
+ "admissible_note": "H3/H5 use non-admissible heuristic; no value pruning; budget/width limits leave proof open",
+ "results": {
+  "H0": {
+   "config": {
+    "algo": "H0"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 6.93,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 320,
+     "elapsed_sec": 3.159,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 589,
+     "elapsed_sec": 3.772,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H1": {
+   "config": {
+    "algo": "H1"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 2,
+    "verified": 2,
+    "elapsed_total": 4.17,
+    "mean_expansions": 49.5
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 144,
+     "expansions": 59,
+     "engine_steps": 139,
+     "elapsed_sec": 2.572,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "FOUND_LETHAL",
+     "found": true,
+     "verified": true,
+     "route_len": 125,
+     "expansions": 40,
+     "engine_steps": 120,
+     "elapsed_sec": 1.594,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 0,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H2": {
+   "config": {
+    "algo": "H2"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 6.85,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 231,
+     "elapsed_sec": 3.461,
+     "budget_exhausted": true,
+     "width_pruned": 305,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 219,
+     "elapsed_sec": 3.386,
+     "budget_exhausted": true,
+     "width_pruned": 279,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H3": {
+   "config": {
+    "algo": "H3"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.66,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 379,
+     "elapsed_sec": 4.233,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 56,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 342,
+     "elapsed_sec": 3.43,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 16,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H4": {
+   "config": {
+    "algo": "H4"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 6.56,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "PROVEN_NO_LETHAL",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 209,
+     "elapsed_sec": 3.289,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 43,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "PROVEN_NO_LETHAL",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 261,
+     "elapsed_sec": 3.27,
+     "budget_exhausted": false,
+     "width_pruned": 0,
+     "dedup_pruned": 57,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H5": {
+   "config": {
+    "algo": "H5"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.52,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 197,
+     "elapsed_sec": 3.69,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 29,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 368,
+     "elapsed_sec": 3.825,
+     "budget_exhausted": true,
+     "width_pruned": 0,
+     "dedup_pruned": 36,
+     "por_pruned": 0
+    }
+   ]
+  },
+  "H6": {
+   "config": {
+    "algo": "H6"
+   },
+   "summary": {
+    "cases": 2,
+    "solved": 0,
+    "verified": 0,
+    "elapsed_total": 7.2,
+    "mean_expansions": 80.0
+   },
+   "rows": [
+    {
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 359,
+     "elapsed_sec": 4.336,
+     "budget_exhausted": true,
+     "width_pruned": 420,
+     "dedup_pruned": 19,
+     "por_pruned": 0
+    },
+    {
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "status": "BUDGET_EXHAUSTED",
+     "found": false,
+     "verified": false,
+     "route_len": 0,
+     "expansions": 80,
+     "engine_steps": 309,
+     "elapsed_sec": 2.863,
+     "budget_exhausted": true,
+     "width_pruned": 191,
+     "dedup_pruned": 12,
+     "por_pruned": 0
+    }
+   ]
+  }
+ }
+}

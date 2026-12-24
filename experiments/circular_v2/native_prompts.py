@@ -10,6 +10,13 @@ def _entry_loc8(p, o):
     return {"code": u32(p, o), "info": info(u32(p, o + 4))}
 
 
+def _entry_sum(p, o):
+    return {"code": u32(p, o),
+            "info": {"player": p[o + 4], "location": p[o + 5],
+                     "sequence": p[o + 6], "position": 0},
+            "param": u32(p, o + 7)}
+
+
 def parse_prompt(m):
     t, p = m["type"], m["payload"]
     d = {"type": t, "name": m["name"], "raw": m["raw"].hex()}
@@ -81,21 +88,19 @@ def parse_prompt(m):
     elif t == 19:
         d.update(player=p[0], code=u32(p, 1), positions=p[5])
     elif t == 23:
-        d["player"] = p[0]
-        d["mode"] = p[1]
-        d["max_mode"] = p[1] != 0
+        d["mode"] = p[0]
+        d["max_mode"] = p[0] == 0
+        d["player"] = p[1]
         d["acc"] = u32(p, 2)
         d["min"], d["max"] = p[6], p[7]
         o = 8
         n = p[o]
         o += 1
-        d["must"] = [dict(_entry_loc8(p, o + 11 * i), param=p[o + 11 * i + 7])
-                     for i in range(n)]
+        d["must"] = [_entry_sum(p, o + 11 * i) for i in range(n)]
         o += 11 * n
         n = p[o]
         o += 1
-        d["cards"] = [dict(_entry_loc8(p, o + 11 * i), param=p[o + 11 * i + 7])
-                      for i in range(n)]
+        d["cards"] = [_entry_sum(p, o + 11 * i) for i in range(n)]
     elif t == 25:
         n = p[1]
         d["player"] = p[0]

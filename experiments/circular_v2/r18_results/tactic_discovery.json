@@ -1,0 +1,384 @@
+{
+ "cases": {
+  "D1_A_zhanji_vs_yaosheng_seed7": {
+   "tactics": [
+    {
+     "tactic_id": "T1",
+     "kind": "normal_summon",
+     "route_index": 7,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "summon:c36521307:2:0",
+     "card_code": 36521307,
+     "card_name": "斩机 圆武",
+     "legal_count": 14,
+     "obs": {
+      "hand": [
+       36521307,
+       10045474,
+       20455229,
+       79015062,
+       86605184,
+       57160136
+      ],
+      "mzone": [],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "summon:c20455229:2:2",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "summon:c86605184:2:4",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.3376
+    },
+    {
+     "tactic_id": "T2",
+     "kind": "extra_summon",
+     "route_index": 13,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "spsummon:c30342076:64:1",
+     "card_code": 30342076,
+     "card_name": "连接解码员",
+     "legal_count": 9,
+     "obs": {
+      "hand": [
+       10045474,
+       20455229,
+       79015062,
+       86605184,
+       57160136
+      ],
+      "mzone": [
+       [
+        36521307,
+        0
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "spsummon:c24842059:64:9",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "sset:c10045474:2:0",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.0
+    },
+    {
+     "tactic_id": "T3",
+     "kind": "search",
+     "route_index": 32,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c79015062:8:1:d1264240992",
+     "card_code": 79015062,
+     "card_name": "相连相系-协“艾”-",
+     "legal_count": 4,
+     "obs": {
+      "hand": [
+       20455229,
+       86605184
+      ],
+      "mzone": [
+       [
+        30342076,
+        5
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "activate:c57160136:8:2:d0",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "to_bp",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.125
+    },
+    {
+     "tactic_id": "T4",
+     "kind": "deck_search",
+     "route_index": 43,
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c74652966@p1:1:0",
+     "card_code": 74652966,
+     "card_name": "炽魂代码人",
+     "legal_count": 12,
+     "obs": {
+      "hand": [
+       20455229
+      ],
+      "mzone": [
+       [
+        30342076,
+        5
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "select:c30118811@p1:1:1",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "select:c30118811@p1:1:2",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.125
+    }
+   ],
+   "win": null,
+   "route_steps": 144,
+   "route_starter_coverage": 0.4271
+  },
+  "D2_B_yaosheng_vs_zhanji_seed7": {
+   "tactics": [
+    {
+     "tactic_id": "T1",
+     "kind": "normal_summon",
+     "route_index": 118,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "summon:c12375297:2:4",
+     "card_code": 12375297,
+     "card_name": "耀圣诗之狱神精",
+     "legal_count": 10,
+     "obs": {
+      "hand": [
+       59581480,
+       10266279,
+       70488851,
+       24092792,
+       12375297,
+       94145021
+      ],
+      "mzone": [],
+      "lp": [
+       8000,
+       5700
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "summon:c94145021:2:5",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "spsummon:c59581480:2:0",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.2372
+    }
+   ],
+   "win": null,
+   "route_steps": 125,
+   "route_starter_coverage": 0.2372
+  },
+  "D3_C_r10_vs_zhanji_seed7": {
+   "tactics": [
+    {
+     "tactic_id": "T1",
+     "kind": "deck_search",
+     "route_index": 17,
+     "prompt": "SELECT_CARD",
+     "chosen": "select:c13597785@p1:1:6",
+     "card_code": 13597785,
+     "card_name": "耀圣之花诗 卢西娜",
+     "legal_count": 9,
+     "obs": {
+      "hand": [
+       97268402,
+       25661743,
+       42141493,
+       23434538
+      ],
+      "mzone": [
+       [
+        56651978,
+        2
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 1
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "select:c12375297@p1:1:0",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "select:c12375297@p1:1:1",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.3376
+    },
+    {
+     "tactic_id": "T2",
+     "kind": "normal_summon",
+     "route_index": 70,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "summon:c42141493:2:1",
+     "card_code": 42141493,
+     "card_name": "欢聚友伴·茸茸长尾山雀",
+     "legal_count": 10,
+     "obs": {
+      "hand": [
+       25661743,
+       42141493,
+       70488851
+      ],
+      "mzone": [
+       [
+        56651978,
+        1
+       ],
+       [
+        13597785,
+        2
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "reposition:c56651978:4:1",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "reposition:c13597785:4:2",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.3376
+    },
+    {
+     "tactic_id": "T3",
+     "kind": "search",
+     "route_index": 86,
+     "prompt": "SELECT_IDLECMD",
+     "chosen": "activate:c25661743:8:0:d410587888",
+     "card_code": 25661743,
+     "card_name": "绝解的狱神门-忒耳弥努斯",
+     "legal_count": 5,
+     "obs": {
+      "hand": [
+       70488851
+      ],
+      "mzone": [
+       [
+        56651978,
+        1
+       ],
+       [
+        42141493,
+        0
+       ],
+       [
+        13597785,
+        2
+       ]
+      ],
+      "lp": [
+       8000,
+       8000
+      ],
+      "phase": 4
+     },
+     "counterfactual": {
+      "tested": 2,
+      "alternatives": [
+       {
+        "alternative": "activate:c13597785:4:2:d217564560",
+        "outcome": "horizon"
+       },
+       {
+        "alternative": "activate:c70488851:2:0:d1160",
+        "outcome": "horizon"
+       }
+      ],
+      "alternative_wins": 0
+     },
+     "validated": true,
+     "coverage_opening_prob": 0.3376
+    }
+   ],
+   "win": null,
+   "route_steps": 95,
+   "route_starter_coverage": 0.7418
+  }
+ },
+ "elapsed_sec": 0.66
+}

@@ -1,0 +1,2279 @@
+{
+ "budget": 1500,
+ "time_limit": 25.0,
+ "records": {
+  "A_zhanji_vs_yaosheng_seed1": {
+   "status": "BUDGET_EXHAUSTED",
+   "found": false,
+   "route_len": 0,
+   "stats": {
+    "budget_remaining": 1110,
+    "decision_expansions": 390,
+    "decision_nodes": 390,
+    "engine_steps": 2442,
+    "auto_steps": 1619,
+    "macro_steps": 0,
+    "elapsed_sec": 25.013,
+    "distinct_visited": 2009,
+    "dedup_pruned": 308,
+    "por_pruned": 0,
+    "cycles": 125,
+    "max_depth_seen": 165,
+    "width_pruned": 0,
+    "by_prompt": {
+     "SELECT_IDLECMD": 110,
+     "SELECT_BATTLECMD": 86,
+     "SELECT_UNSELECT_CARD": 82,
+     "SELECT_PLACE": 79,
+     "SELECT_CARD": 15,
+     "SELECT_POSITION": 8,
+     "SELECT_CHAIN": 6,
+     "SELECT_EFFECTYN": 4
+    },
+    "by_action": {
+     "place": 268,
+     "to_ep": 196,
+     "unselect_pick": 123,
+     "spsummon": 86,
+     "to_m2": 86,
+     "cancel": 85,
+     "select": 56,
+     "attack": 56,
+     "to_bp": 53,
+     "sset": 37,
+     "activate": 23,
+     "position": 16,
+     "summon": 11,
+     "mset": 11,
+     "chain": 7,
+     "no_chain": 6,
+     "yes": 4,
+     "no": 4
+    },
+    "by_action_card": {
+     "G石人·水晶心": 105,
+     "转码语者": 66,
+     "电子界小男巫": 51,
+     "斩机超阶乘": 37,
+     "块斩机 算子拉普拉斯": 31,
+     "斩机 圆武": 19,
+     "斩机 径武": 17,
+     "飞溅闪屏法师": 16,
+     "并行超限龙": 14,
+     "灰流丽": 12,
+     "斩机 减武": 11,
+     "男巫@火灵天星": 7,
+     "连环栗仔球": 6,
+     "连接解码员": 6,
+     "块斩机 算子达朗贝尔": 6,
+     "小丑与锁鸟": 4,
+     "防火防守者": 3,
+     "斩机 西格马": 3,
+     "小世界现象": 2,
+     "欢聚友伴·茸茸长尾山雀": 2,
+     "幽鬼兔": 2,
+     "斩机方程式": 2,
+     "屋敷童": 1,
+     "转生炎兽 独角兔": 1,
+     "防火龙·暗流体": 1,
+     "防火龙·暗流体-新电磁泄密风": 1,
+     "协心代码语者@火灵天星": 1
+    },
+    "leaf_reasons": {
+     "turn_changed": 120,
+     "cycle_SELECT_IDLECMD": 119,
+     "cycle_SELECT_CHAIN": 6
+    },
+    "by_first_action": {
+     "activate:c89558743:2:5:d0": 389,
+     "None": 1
+    },
+    "leaf_first_action": {
+     "activate:c89558743:2:5:d0": 245
+    },
+    "legal_counts": {
+     "2": 210,
+     "3": 116,
+     "5": 34,
+     "4": 17,
+     "12": 3,
+     "9": 3,
+     "11": 2,
+     "6": 2,
+     "10": 1,
+     "7": 1,
+     "8": 1
+    },
+    "depth_hist": {
+     "50": 19,
+     "52": 16,
+     "67": 15,
+     "128": 13,
+     "132": 11,
+     "147": 11,
+     "134": 11,
+     "131": 11,
+     "46": 10,
+     "145": 10,
+     "146": 10,
+     "148": 10,
+     "133": 10,
+     "48": 8,
+     "63": 8,
+     "127": 8,
+     "124": 7,
+     "130": 7,
+     "143": 7,
+     "129": 7,
+     "122": 6,
+     "136": 6,
+     "139": 6,
+     "158": 6,
+     "126": 6,
+     "120": 6,
+     "47": 5,
+     "151": 5,
+     "160": 5,
+     "161": 5,
+     "162": 5,
+     "163": 5,
+     "65": 4,
+     "66": 4,
+     "51": 4,
+     "142": 4,
+     "149": 3,
+     "150": 3,
+     "34": 2,
+     "35": 2,
+     "36": 2,
+     "39": 2,
+     "42": 2,
+     "61": 2,
+     "43": 2,
+     "110": 2,
+     "116": 2,
+     "123": 2,
+     "125": 2,
+     "135": 2,
+     "157": 2,
+     "141": 2,
+     "144": 2,
+     "118": 2,
+     "117": 2,
+     "113": 2,
+     "2": 1,
+     "3": 1,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "11": 1,
+     "12": 1,
+     "15": 1,
+     "16": 1,
+     "19": 1,
+     "20": 1,
+     "23": 1,
+     "24": 1,
+     "28": 1,
+     "29": 1,
+     "30": 1,
+     "33": 1,
+     "40": 1,
+     "44": 1,
+     "59": 1,
+     "62": 1,
+     "55": 1,
+     "56": 1,
+     "57": 1,
+     "58": 1,
+     "68": 1,
+     "69": 1,
+     "70": 1,
+     "71": 1,
+     "74": 1,
+     "75": 1,
+     "78": 1,
+     "81": 1,
+     "82": 1,
+     "83": 1,
+     "84": 1,
+     "87": 1,
+     "88": 1,
+     "94": 1,
+     "95": 1,
+     "96": 1,
+     "97": 1,
+     "102": 1,
+     "108": 1,
+     "109": 1,
+     "111": 1,
+     "154": 1,
+     "156": 1,
+     "159": 1,
+     "164": 1,
+     "165": 1,
+     "121": 1,
+     "112": 1,
+     "114": 1,
+     "115": 1,
+     "119": 1
+    }
+   },
+   "conditions": {
+    "exhaustive": false,
+    "budget_exhausted": true,
+    "limit_hit": false,
+    "time_exhausted": true,
+    "width_pruned": 0,
+    "por_pruned": 0,
+    "unsupported": null,
+    "error": null,
+    "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+    "heuristic_admissible": false
+   },
+   "checks": [
+    {
+     "assumption": "起始手牌无致命伤害",
+     "hit": true,
+     "evidence": "root field ATK=0; 需展开而非手牌直击"
+    },
+    {
+     "assumption": "合法行动缺口",
+     "hit": false,
+     "evidence": "unsupported=None"
+    },
+    {
+     "assumption": "状态合并/去重误剪",
+     "hit": true,
+     "evidence": "dedup_pruned=308 por=0"
+    },
+    {
+     "assumption": "自锁/限制未处理",
+     "hit": true,
+     "evidence": "root restrictions={'0': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}, '1': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}}"
+    },
+    {
+     "assumption": "深度/步数上限",
+     "hit": false,
+     "evidence": "max_depth=165 limit_hit=False"
+    },
+    {
+     "assumption": "排序偏置（首动作集中）",
+     "hit": true,
+     "evidence": "top_first=389/390"
+    },
+    {
+     "assumption": "循环/回到同状态",
+     "hit": true,
+     "evidence": "cycles=125 leaf={'turn_changed': 120, 'cycle_SELECT_IDLECMD': 119, 'cycle_SELECT_CHAIN': 6}"
+    },
+    {
+     "assumption": "搜索爆炸/预算耗尽",
+     "hit": true,
+     "evidence": "expansions=390 budget_left=1110"
+    },
+    {
+     "assumption": "缺少计划引导",
+     "hit": true,
+     "evidence": "max_legal=12; H1 为排序 DFS，无显式资源反向计划"
+    },
+    {
+     "assumption": "动作/卡牌过集中",
+     "hit": false,
+     "evidence": "top_card=105/427"
+    }
+   ],
+   "fail_samples": [
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "activate:c89558743:2:5:d0"
+    }
+   ],
+   "decision_samples": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": null,
+     "depth": 2,
+     "ordered": [
+      "activate:c89558743:2:5:d0",
+      "summon:c17946349:2:1",
+      "summon:c14558127:2:0",
+      "summon:c94145021:2:3",
+      "to_bp",
+      "summon:c3723262:2:2",
+      "mset:c14558127:2:0",
+      "mset:c17946349:2:1",
+      "mset:c3723262:2:2",
+      "mset:c94145021:2:3",
+      "sset:c89558743:2:5",
+      "to_ep"
+     ],
+     "legal_count": 12,
+     "utility": 1199.9
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 3,
+     "ordered": [
+      "place:1/8/0",
+      "place:1/8/1",
+      "place:1/8/2",
+      "place:1/8/3",
+      "place:1/8/4"
+     ],
+     "legal_count": 5,
+     "utility": 1199.85
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 5,
+     "ordered": [
+      "no_chain",
+      "chain:0:c14558127:d0:2:0"
+     ],
+     "legal_count": 2,
+     "utility": 1119.75
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 6,
+     "ordered": [
+      "select:c94145021@p1:2:3",
+      "select:c14558127@p1:2:0",
+      "select:c17946349@p1:2:1",
+      "select:c3723262@p1:2:2",
+      "select:c71278040@p1:2:4"
+     ],
+     "legal_count": 5,
+     "utility": 1119.7
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 7,
+     "ordered": [
+      "select:c42141493@p1:1:5",
+      "select:c42141493@p1:1:6",
+      "select:c71278040@p1:1:7",
+      "select:c71278040@p1:1:8",
+      "select:c73642296@p1:1:0",
+      "select:c59438930@p1:1:1",
+      "select:c59438930@p1:1:2",
+      "select:c14558127@p1:1:3",
+      "select:c14558127@p1:1:4"
+     ],
+     "legal_count": 9,
+     "utility": 1119.65
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 8,
+     "ordered": [
+      "select:c36521307@p1:1:1",
+      "select:c36521307@p1:1:2",
+      "select:c36521307@p1:1:3",
+      "select:c20455229@p1:1:5",
+      "select:c20455229@p1:1:6",
+      "select:c20455229@p1:1:7",
+      "select:c16360142@p1:1:8",
+      "select:c27182739@p1:1:4",
+      "select:c71278040@p1:1:9",
+      "select:c71278040@p1:1:10",
+      "select:c94145021@p1:1:0"
+     ],
+     "legal_count": 11,
+     "utility": 1119.6
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 11,
+     "ordered": [
+      "activate:c36521307:2:1:d584340912",
+      "summon:c17946349:2:4",
+      "summon:c14558127:2:0",
+      "to_bp",
+      "summon:c3723262:2:2",
+      "summon:c36521307:2:1",
+      "mset:c14558127:2:0",
+      "mset:c36521307:2:1",
+      "mset:c3723262:2:2",
+      "mset:c17946349:2:4",
+      "to_ep"
+     ],
+     "legal_count": 11,
+     "utility": 1499.45
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c89558743:2:5:d0",
+     "depth": 12,
+     "ordered": [
+      "select:c16360142@p1:1:1",
+      "select:c27182739@p1:1:0"
+     ],
+     "legal_count": 2,
+     "utility": 1499.4
+    }
+   ],
+   "wall_sec": 25.013
+  },
+  "A_zhanji_vs_yaosheng_seed7": {
+   "status": "FOUND_LETHAL",
+   "found": true,
+   "route_len": 144,
+   "stats": {
+    "budget_remaining": 1441,
+    "decision_expansions": 59,
+    "decision_nodes": 59,
+    "engine_steps": 139,
+    "auto_steps": 80,
+    "macro_steps": 0,
+    "elapsed_sec": 2.226,
+    "distinct_visited": 139,
+    "dedup_pruned": 0,
+    "por_pruned": 0,
+    "cycles": 0,
+    "max_depth_seen": 128,
+    "width_pruned": 0,
+    "by_prompt": {
+     "SELECT_IDLECMD": 14,
+     "SELECT_PLACE": 14,
+     "SELECT_CARD": 12,
+     "SELECT_POSITION": 7,
+     "SELECT_UNSELECT_CARD": 7,
+     "SELECT_EFFECTYN": 4,
+     "SELECT_BATTLECMD": 1
+    },
+    "by_action": {
+     "spsummon": 64,
+     "place": 54,
+     "select": 47,
+     "activate": 16,
+     "to_ep": 15,
+     "to_bp": 14,
+     "sset": 14,
+     "position": 14,
+     "unselect_pick": 14,
+     "cancel": 9,
+     "summon": 7,
+     "mset": 7,
+     "yes": 4,
+     "no": 4,
+     "attack": 1,
+     "to_m2": 1
+    },
+    "by_action_card": {
+     "斩机 圆武": 18,
+     "防火守护者": 16,
+     "防火防守者": 14,
+     "电脑网挖矿": 12,
+     "连接解码员": 11,
+     "连环栗仔球": 11,
+     "G石人·水晶心": 11,
+     "电子界小男巫": 11,
+     "飞溅闪屏法师": 9,
+     "转码语者": 9,
+     "块斩机 算子达朗贝尔": 8,
+     "无限泡影": 7,
+     "斩机 径武": 7,
+     "炽魂代码人": 6,
+     "防火剑刃龙": 5,
+     "防火龙·暗流体": 5,
+     "相连相系-协“艾”-": 4,
+     "斩机 西格马": 4,
+     "斩机 减武": 4,
+     "备份员@火灵天星": 3,
+     "防火龙·暗流体-新电磁泄密风": 2,
+     "协心代码语者@火灵天星": 2,
+     "块斩机 算子拉普拉斯": 1,
+     "斩机超阶乘": 1,
+     "斩机方程式": 1,
+     "男巫@火灵天星": 1
+    },
+    "leaf_reasons": {
+     "win": 1
+    },
+    "by_first_action": {
+     "activate:c36521307:2:0:d584340912": 58,
+     "None": 1
+    },
+    "leaf_first_action": {
+     "activate:c36521307:2:0:d584340912": 1
+    },
+    "legal_counts": {
+     "2": 20,
+     "3": 8,
+     "5": 8,
+     "4": 8,
+     "7": 3,
+     "13": 2,
+     "9": 2,
+     "8": 2,
+     "14": 1,
+     "15": 1,
+     "6": 1,
+     "11": 1,
+     "10": 1,
+     "12": 1
+    },
+    "depth_hist": {
+     "4": 1,
+     "5": 1,
+     "8": 1,
+     "9": 1,
+     "12": 1,
+     "13": 1,
+     "14": 1,
+     "17": 1,
+     "18": 1,
+     "19": 1,
+     "22": 1,
+     "23": 1,
+     "28": 1,
+     "29": 1,
+     "30": 1,
+     "31": 1,
+     "34": 1,
+     "38": 1,
+     "41": 1,
+     "42": 1,
+     "45": 1,
+     "46": 1,
+     "47": 1,
+     "50": 1,
+     "51": 1,
+     "52": 1,
+     "55": 1,
+     "58": 1,
+     "59": 1,
+     "60": 1,
+     "61": 1,
+     "64": 1,
+     "67": 1,
+     "68": 1,
+     "71": 1,
+     "72": 1,
+     "75": 1,
+     "78": 1,
+     "81": 1,
+     "82": 1,
+     "85": 1,
+     "86": 1,
+     "88": 1,
+     "89": 1,
+     "92": 1,
+     "93": 1,
+     "98": 1,
+     "99": 1,
+     "100": 1,
+     "102": 1,
+     "107": 1,
+     "113": 1,
+     "114": 1,
+     "115": 1,
+     "116": 1,
+     "117": 1,
+     "120": 1,
+     "125": 1,
+     "128": 1
+    }
+   },
+   "conditions": {
+    "exhaustive": false,
+    "budget_exhausted": false,
+    "limit_hit": false,
+    "time_exhausted": false,
+    "width_pruned": 0,
+    "por_pruned": 0,
+    "unsupported": null,
+    "error": null,
+    "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+    "heuristic_admissible": false
+   },
+   "checks": [
+    {
+     "assumption": "起始手牌无致命伤害",
+     "hit": true,
+     "evidence": "root field ATK=0; 需展开而非手牌直击"
+    },
+    {
+     "assumption": "合法行动缺口",
+     "hit": false,
+     "evidence": "unsupported=None"
+    },
+    {
+     "assumption": "状态合并/去重误剪",
+     "hit": false,
+     "evidence": "dedup_pruned=0 por=0"
+    },
+    {
+     "assumption": "自锁/限制未处理",
+     "hit": true,
+     "evidence": "root restrictions={'0': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}, '1': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}}"
+    },
+    {
+     "assumption": "深度/步数上限",
+     "hit": false,
+     "evidence": "max_depth=128 limit_hit=False"
+    },
+    {
+     "assumption": "排序偏置（首动作集中）",
+     "hit": true,
+     "evidence": "top_first=58/59"
+    },
+    {
+     "assumption": "循环/回到同状态",
+     "hit": false,
+     "evidence": "cycles=0 leaf={'win': 1}"
+    },
+    {
+     "assumption": "搜索爆炸/预算耗尽",
+     "hit": false,
+     "evidence": "expansions=59 budget_left=1441"
+    },
+    {
+     "assumption": "缺少计划引导",
+     "hit": true,
+     "evidence": "max_legal=15; H1 为排序 DFS，无显式资源反向计划"
+    },
+    {
+     "assumption": "动作/卡牌过集中",
+     "hit": false,
+     "evidence": "top_card=18/183"
+    }
+   ],
+   "fail_samples": [],
+   "decision_samples": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": null,
+     "depth": 4,
+     "ordered": [
+      "activate:c36521307:2:0:d584340912",
+      "activate:c79015062:2:3:d1264240992",
+      "activate:c57160136:2:5:d0",
+      "summon:c20455229:2:2",
+      "summon:c86605184:2:4",
+      "to_bp",
+      "summon:c36521307:2:0",
+      "mset:c36521307:2:0",
+      "mset:c20455229:2:2",
+      "mset:c86605184:2:4",
+      "sset:c10045474:2:1",
+      "sset:c79015062:2:3"
+     ],
+     "legal_count": 14,
+     "utility": 919.8
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 5,
+     "ordered": [
+      "select:c17946349@p1:1:1",
+      "select:c27182739@p1:1:0",
+      "select:c16360142@p1:1:2"
+     ],
+     "legal_count": 3,
+     "utility": 919.75
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 8,
+     "ordered": [
+      "place:1/4/2",
+      "place:1/4/1",
+      "place:1/4/3",
+      "place:1/4/0",
+      "place:1/4/4"
+     ],
+     "legal_count": 5,
+     "utility": 1169.6
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 9,
+     "ordered": [
+      "position:1",
+      "position:4"
+     ],
+     "legal_count": 2,
+     "utility": 1169.55
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 12,
+     "ordered": [
+      "activate:c79015062:2:2:d1264240992",
+      "summon:c20455229:2:1",
+      "summon:c86605184:2:3",
+      "activate:c57160136:2:4:d0",
+      "spsummon:c30342076:64:1",
+      "spsummon:c24842059:64:9",
+      "to_bp",
+      "mset:c20455229:2:1",
+      "mset:c86605184:2:3",
+      "sset:c10045474:2:0",
+      "sset:c79015062:2:2",
+      "sset:c57160136:2:4"
+     ],
+     "legal_count": 13,
+     "utility": 2294.4
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 13,
+     "ordered": [
+      "place:1/8/0",
+      "place:1/8/1",
+      "place:1/8/2",
+      "place:1/8/3",
+      "place:1/8/4"
+     ],
+     "legal_count": 5,
+     "utility": 2294.35
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 14,
+     "ordered": [
+      "select:c86605184@p1:2:2",
+      "select:c20455229@p1:2:1"
+     ],
+     "legal_count": 2,
+     "utility": 2234.3
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "activate:c36521307:2:0:d584340912",
+     "depth": 17,
+     "ordered": [
+      "place:1/4/1",
+      "place:1/4/3",
+      "place:1/4/0",
+      "place:1/4/4"
+     ],
+     "legal_count": 4,
+     "utility": 2234.15
+    }
+   ],
+   "wall_sec": 2.539
+  },
+  "B_yaosheng_vs_zhanji_seed1": {
+   "status": "BUDGET_EXHAUSTED",
+   "found": false,
+   "route_len": 0,
+   "stats": {
+    "budget_remaining": 1095,
+    "decision_expansions": 405,
+    "decision_nodes": 405,
+    "engine_steps": 3043,
+    "auto_steps": 2165,
+    "macro_steps": 0,
+    "elapsed_sec": 25.005,
+    "distinct_visited": 2570,
+    "dedup_pruned": 473,
+    "por_pruned": 0,
+    "cycles": 0,
+    "max_depth_seen": 114,
+    "width_pruned": 0,
+    "by_prompt": {
+     "SELECT_CHAIN": 192,
+     "SELECT_BATTLECMD": 87,
+     "SELECT_IDLECMD": 81,
+     "SELECT_PLACE": 18,
+     "SELECT_CARD": 17,
+     "SELECT_POSITION": 6,
+     "SELECT_EFFECTYN": 2,
+     "SELECT_YESNO": 1,
+     "SELECT_SUM": 1
+    },
+    "by_action": {
+     "chain": 206,
+     "no_chain": 192,
+     "to_ep": 168,
+     "select": 116,
+     "activate": 112,
+     "to_m2": 87,
+     "attack": 78,
+     "place": 52,
+     "to_bp": 39,
+     "position": 12,
+     "spsummon": 9,
+     "summon": 7,
+     "mset": 7,
+     "yes": 3,
+     "no": 3,
+     "cancel": 2,
+     "select_sum": 2
+    },
+    "by_action_card": {
+     "增殖的G": 249,
+     "黑蔷薇龙": 56,
+     "耀圣之花诗 卢西娜": 47,
+     "欢聚友伴·茸茸长尾山雀": 41,
+     "耀圣之波诗 狄娜": 39,
+     "耀圣之风诗 蕾吉娜": 30,
+     "耀圣诗之狱神精": 29,
+     "狱神影精-朱诺白化精": 27,
+     "耀圣之月诗 福尔图娜": 13,
+     "狱花之大耀圣 鹤望兰": 3,
+     "风飞马@火灵天星": 2,
+     "方程式运动员 电光赛道名将": 2,
+     "耀圣之诗～回乡之平行体～": 2,
+     "耀圣之诗～狂奏之狂想曲～": 1
+    },
+    "leaf_reasons": {
+     "turn_changed": 86
+    },
+    "by_first_action": {
+     "no_chain": 404,
+     "None": 1
+    },
+    "leaf_first_action": {
+     "no_chain": 86
+    },
+    "legal_counts": {
+     "2": 277,
+     "3": 66,
+     "4": 34,
+     "8": 12,
+     "5": 9,
+     "12": 2,
+     "7": 2,
+     "9": 1,
+     "13": 1,
+     "6": 1
+    },
+    "depth_hist": {
+     "73": 24,
+     "70": 19,
+     "72": 18,
+     "76": 18,
+     "91": 15,
+     "106": 15,
+     "88": 14,
+     "75": 12,
+     "74": 12,
+     "104": 12,
+     "89": 12,
+     "66": 11,
+     "68": 11,
+     "69": 9,
+     "79": 9,
+     "87": 8,
+     "102": 8,
+     "108": 8,
+     "93": 8,
+     "78": 8,
+     "103": 8,
+     "67": 7,
+     "71": 7,
+     "90": 7,
+     "94": 7,
+     "64": 6,
+     "62": 5,
+     "82": 5,
+     "109": 5,
+     "110": 5,
+     "95": 5,
+     "80": 5,
+     "77": 4,
+     "97": 4,
+     "112": 4,
+     "65": 3,
+     "81": 3,
+     "96": 3,
+     "84": 3,
+     "59": 2,
+     "60": 2,
+     "114": 2,
+     "99": 2,
+     "107": 2,
+     "92": 2,
+     "85": 2,
+     "100": 2,
+     "0": 1,
+     "2": 1,
+     "4": 1,
+     "6": 1,
+     "7": 1,
+     "10": 1,
+     "12": 1,
+     "13": 1,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "21": 1,
+     "22": 1,
+     "25": 1,
+     "27": 1,
+     "29": 1,
+     "30": 1,
+     "31": 1,
+     "32": 1,
+     "33": 1,
+     "34": 1,
+     "35": 1,
+     "36": 1,
+     "38": 1,
+     "39": 1,
+     "40": 1,
+     "41": 1,
+     "43": 1,
+     "44": 1,
+     "45": 1,
+     "46": 1,
+     "47": 1,
+     "49": 1,
+     "50": 1,
+     "51": 1,
+     "52": 1,
+     "53": 1,
+     "56": 1,
+     "57": 1,
+     "98": 1,
+     "105": 1,
+     "83": 1
+    }
+   },
+   "conditions": {
+    "exhaustive": false,
+    "budget_exhausted": true,
+    "limit_hit": false,
+    "time_exhausted": true,
+    "width_pruned": 0,
+    "por_pruned": 0,
+    "unsupported": null,
+    "error": null,
+    "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+    "heuristic_admissible": false
+   },
+   "checks": [
+    {
+     "assumption": "起始手牌无致命伤害",
+     "hit": true,
+     "evidence": "root field ATK=0; 需展开而非手牌直击"
+    },
+    {
+     "assumption": "合法行动缺口",
+     "hit": false,
+     "evidence": "unsupported=None"
+    },
+    {
+     "assumption": "状态合并/去重误剪",
+     "hit": true,
+     "evidence": "dedup_pruned=473 por=0"
+    },
+    {
+     "assumption": "自锁/限制未处理",
+     "hit": true,
+     "evidence": "root restrictions={'0': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}, '1': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}}"
+    },
+    {
+     "assumption": "深度/步数上限",
+     "hit": false,
+     "evidence": "max_depth=114 limit_hit=False"
+    },
+    {
+     "assumption": "排序偏置（首动作集中）",
+     "hit": true,
+     "evidence": "top_first=404/405"
+    },
+    {
+     "assumption": "循环/回到同状态",
+     "hit": false,
+     "evidence": "cycles=0 leaf={'turn_changed': 86}"
+    },
+    {
+     "assumption": "搜索爆炸/预算耗尽",
+     "hit": true,
+     "evidence": "expansions=405 budget_left=1095"
+    },
+    {
+     "assumption": "缺少计划引导",
+     "hit": true,
+     "evidence": "max_legal=13; H1 为排序 DFS，无显式资源反向计划"
+    },
+    {
+     "assumption": "动作/卡牌过集中",
+     "hit": true,
+     "evidence": "top_card=249/541"
+    }
+   ],
+   "fail_samples": [
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    },
+    {
+     "leaf": "turn_changed",
+     "prompt": null,
+     "first": "no_chain"
+    }
+   ],
+   "decision_samples": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": null,
+     "depth": 0,
+     "ordered": [
+      "no_chain",
+      "chain:0:c42141493:d674263888:2:4",
+      "chain:1:c23434538:d374952608:2:5"
+     ],
+     "legal_count": 3,
+     "utility": 2660.0
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": "no_chain",
+     "depth": 2,
+     "ordered": [
+      "no_chain",
+      "chain:0:c42141493:d674263888:2:4",
+      "chain:1:c23434538:d374952608:2:5"
+     ],
+     "legal_count": 3,
+     "utility": 2659.9
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": "no_chain",
+     "depth": 4,
+     "ordered": [
+      "no_chain",
+      "chain:0:c42141493:d674263888:2:4",
+      "chain:1:c23434538:d374952608:2:5"
+     ],
+     "legal_count": 3,
+     "utility": 2659.8
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "no_chain",
+     "depth": 6,
+     "ordered": [
+      "spsummon:c13597785:2:1",
+      "spsummon:c13597785:2:3",
+      "activate:c23434538:2:5:d374952608",
+      "activate:c42141493:2:4:d674263888",
+      "summon:c23434538:2:5",
+      "summon:c12375297:2:2",
+      "summon:c42141493:2:4",
+      "to_bp",
+      "mset:c12375297:2:2",
+      "mset:c42141493:2:4",
+      "mset:c23434538:2:5",
+      "to_ep"
+     ],
+     "legal_count": 12,
+     "utility": 2659.7
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "first": "no_chain",
+     "depth": 7,
+     "ordered": [
+      "position:1",
+      "position:4"
+     ],
+     "legal_count": 2,
+     "utility": 2659.65
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": "no_chain",
+     "depth": 10,
+     "ordered": [
+      "no_chain",
+      "chain:0:c23434538:d374952608:2:4"
+     ],
+     "legal_count": 2,
+     "utility": 4494.5
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "no_chain",
+     "depth": 12,
+     "ordered": [
+      "summon:c12375297:2:1",
+      "activate:c13597785:4:2:d217564560",
+      "activate:c23434538:2:4:d374952608",
+      "summon:c23434538:2:4",
+      "summon:c42141493:2:3",
+      "to_bp",
+      "mset:c12375297:2:1",
+      "mset:c13597785:2:2",
+      "mset:c42141493:2:3",
+      "mset:c23434538:2:4",
+      "summon:c13597785:2:2",
+      "to_ep"
+     ],
+     "legal_count": 12,
+     "utility": 4494.4
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "no_chain",
+     "depth": 13,
+     "ordered": [
+      "place:1/4/1",
+      "place:1/4/3",
+      "place:1/4/0",
+      "place:1/4/4"
+     ],
+     "legal_count": 4,
+     "utility": 4494.35
+    }
+   ],
+   "wall_sec": 25.005
+  },
+  "B_yaosheng_vs_zhanji_seed7": {
+   "status": "FOUND_LETHAL",
+   "found": true,
+   "route_len": 125,
+   "stats": {
+    "budget_remaining": 1460,
+    "decision_expansions": 40,
+    "decision_nodes": 40,
+    "engine_steps": 120,
+    "auto_steps": 80,
+    "macro_steps": 0,
+    "elapsed_sec": 1.536,
+    "distinct_visited": 120,
+    "dedup_pruned": 0,
+    "por_pruned": 0,
+    "cycles": 0,
+    "max_depth_seen": 109,
+    "width_pruned": 0,
+    "by_prompt": {
+     "SELECT_CARD": 8,
+     "SELECT_PLACE": 7,
+     "SELECT_CHAIN": 7,
+     "SELECT_IDLECMD": 6,
+     "SELECT_POSITION": 5,
+     "SELECT_BATTLECMD": 4,
+     "SELECT_EFFECTYN": 1,
+     "SELECT_SUM": 1,
+     "SELECT_YESNO": 1
+    },
+    "by_action": {
+     "select": 42,
+     "place": 28,
+     "activate": 18,
+     "to_ep": 10,
+     "position": 10,
+     "chain": 10,
+     "attack": 10,
+     "summon": 9,
+     "mset": 9,
+     "no_chain": 7,
+     "to_bp": 6,
+     "sset": 6,
+     "spsummon": 5,
+     "to_m2": 4,
+     "yes": 2,
+     "no": 2,
+     "select_sum": 2,
+     "cancel": 1
+    },
+    "by_action_card": {
+     "耀圣诗之狱神精": 18,
+     "耀圣之风诗 蕾吉娜": 16,
+     "耀圣之花诗 卢西娜": 14,
+     "灰流丽": 12,
+     "耀圣之波诗 狄娜": 11,
+     "狱神影精-朱诺白化精": 10,
+     "混绝狱神 比托利姆": 7,
+     "耀圣之诗～狂奏之狂想曲～": 7,
+     "狱花之大耀圣 鹤望兰": 7,
+     "耀圣之诗～回乡之平行体～": 5,
+     "耀圣之月诗 福尔图娜": 3,
+     "黑蔷薇龙": 1,
+     "风飞马@火灵天星": 1,
+     "方程式运动员 电光赛道名将": 1
+    },
+    "leaf_reasons": {
+     "win": 1
+    },
+    "by_first_action": {
+     "spsummon:c59581480:2:0": 39,
+     "None": 1
+    },
+    "leaf_first_action": {
+     "spsummon:c59581480:2:0": 1
+    },
+    "legal_counts": {
+     "2": 15,
+     "3": 7,
+     "5": 4,
+     "10": 3,
+     "6": 3,
+     "7": 2,
+     "4": 2,
+     "8": 1,
+     "12": 1,
+     "11": 1,
+     "9": 1
+    },
+    "depth_hist": {
+     "2": 1,
+     "3": 1,
+     "8": 1,
+     "11": 1,
+     "12": 1,
+     "15": 1,
+     "16": 1,
+     "18": 1,
+     "19": 1,
+     "20": 1,
+     "21": 1,
+     "23": 1,
+     "24": 1,
+     "25": 1,
+     "26": 1,
+     "29": 1,
+     "30": 1,
+     "33": 1,
+     "35": 1,
+     "36": 1,
+     "37": 1,
+     "38": 1,
+     "39": 1,
+     "42": 1,
+     "43": 1,
+     "45": 1,
+     "48": 1,
+     "49": 1,
+     "50": 1,
+     "51": 1,
+     "52": 1,
+     "53": 1,
+     "54": 1,
+     "57": 1,
+     "58": 1,
+     "61": 1,
+     "64": 1,
+     "79": 1,
+     "94": 1,
+     "109": 1
+    }
+   },
+   "conditions": {
+    "exhaustive": false,
+    "budget_exhausted": false,
+    "limit_hit": false,
+    "time_exhausted": false,
+    "width_pruned": 0,
+    "por_pruned": 0,
+    "unsupported": null,
+    "error": null,
+    "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+    "heuristic_admissible": false
+   },
+   "checks": [
+    {
+     "assumption": "起始手牌无致命伤害",
+     "hit": true,
+     "evidence": "root field ATK=0; 需展开而非手牌直击"
+    },
+    {
+     "assumption": "合法行动缺口",
+     "hit": false,
+     "evidence": "unsupported=None"
+    },
+    {
+     "assumption": "状态合并/去重误剪",
+     "hit": false,
+     "evidence": "dedup_pruned=0 por=0"
+    },
+    {
+     "assumption": "自锁/限制未处理",
+     "hit": true,
+     "evidence": "root restrictions={'0': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}, '1': {'cannot_ss': False, 'cannot_summon': False, 'cannot_activate': False}}"
+    },
+    {
+     "assumption": "深度/步数上限",
+     "hit": false,
+     "evidence": "max_depth=109 limit_hit=False"
+    },
+    {
+     "assumption": "排序偏置（首动作集中）",
+     "hit": true,
+     "evidence": "top_first=39/40"
+    },
+    {
+     "assumption": "循环/回到同状态",
+     "hit": false,
+     "evidence": "cycles=0 leaf={'win': 1}"
+    },
+    {
+     "assumption": "搜索爆炸/预算耗尽",
+     "hit": false,
+     "evidence": "expansions=40 budget_left=1460"
+    },
+    {
+     "assumption": "缺少计划引导",
+     "hit": true,
+     "evidence": "max_legal=12; H1 为排序 DFS，无显式资源反向计划"
+    },
+    {
+     "assumption": "动作/卡牌过集中",
+     "hit": false,
+     "evidence": "top_card=18/113"
+    }
+   ],
+   "fail_samples": [],
+   "decision_samples": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": null,
+     "depth": 2,
+     "ordered": [
+      "spsummon:c59581480:2:0",
+      "summon:c12375297:2:5",
+      "summon:c14558127:2:1",
+      "activate:c70488851:2:3:d1160",
+      "activate:c10266279:2:2:d1160",
+      "to_bp",
+      "mset:c14558127:2:1",
+      "mset:c12375297:2:5",
+      "sset:c24092792:2:4",
+      "to_ep"
+     ],
+     "legal_count": 10,
+     "utility": 2519.9
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 3,
+     "ordered": [
+      "position:1",
+      "position:4"
+     ],
+     "legal_count": 2,
+     "utility": 2519.85
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 8,
+     "ordered": [
+      "activate:c59581480:4:2:d953303680",
+      "summon:c12375297:2:4",
+      "summon:c14558127:2:0",
+      "activate:c70488851:2:2:d1160",
+      "activate:c10266279:2:1:d1160",
+      "to_bp",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "to_ep"
+     ],
+     "legal_count": 10,
+     "utility": 4319.6
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 11,
+     "ordered": [
+      "select:c64491754@p1:1:0",
+      "select:c64491754@p1:1:1"
+     ],
+     "legal_count": 2,
+     "utility": 4319.45
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 12,
+     "ordered": [
+      "place:1/8/0",
+      "place:1/8/1",
+      "place:1/8/2",
+      "place:1/8/3",
+      "place:1/8/4"
+     ],
+     "legal_count": 5,
+     "utility": 4319.4
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 15,
+     "ordered": [
+      "activate:c64491754:8:0:d1031868064",
+      "summon:c12375297:2:4",
+      "summon:c14558127:2:0",
+      "activate:c70488851:2:2:d1160",
+      "activate:c10266279:2:1:d1160",
+      "to_bp",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "to_ep"
+     ],
+     "legal_count": 10,
+     "utility": 4379.25
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 16,
+     "ordered": [
+      "select:c59581480@p1:4:2",
+      "select:c14558127@p1:2:0",
+      "select:c12375297@p1:2:4",
+      "select:c10266279@p1:2:1",
+      "select:c70488851@p1:2:2"
+     ],
+     "legal_count": 5,
+     "utility": 4379.2
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "first": "spsummon:c59581480:2:0",
+     "depth": 18,
+     "ordered": [
+      "no_chain",
+      "chain:0:c14558127:d0:2:0"
+     ],
+     "legal_count": 2,
+     "utility": 2199.1
+    }
+   ],
+   "wall_sec": 1.812
+  }
+ },
+ "representative_traces": {
+  "A_zhanji_vs_yaosheng_seed1": [
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c89558743:2:5:d0",
+    "utility": 1119.85,
+    "legal": 12
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/8/0",
+    "utility": 1119.8,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 1119.7,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c94145021@p1:2:3",
+    "utility": 1119.65,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c42141493@p1:1:5",
+    "utility": 1119.6,
+    "legal": 9
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c36521307@p1:1:1",
+    "utility": 1499.55,
+    "legal": 11
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c36521307:2:1:d584340912",
+    "utility": 1499.4,
+    "legal": 11
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c16360142@p1:1:1",
+    "utility": 2754.35,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 2754.2,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 2754.15,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "summon:c17946349:2:3",
+    "utility": 3464.0,
+    "legal": 10
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 3463.95,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:1:c36521307:d584340913:4:2",
+    "utility": 3463.8,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:0:c17946349:d287141584:4:1",
+    "utility": 4163.75,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/3",
+    "utility": 4163.55,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 4163.5,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c87804365@p1:1:0",
+    "utility": 4203.45,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c88021907:64:2",
+    "utility": 4203.3,
+    "legal": 12
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c17946349@p1:4:1,c36521307@p1:4:2,c16360142@p1:4:3",
+    "utility": 2778.25,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 2778.2,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 2778.15,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "label": "yes:c88021907",
+    "utility": 2778.0,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c36521307@p1:132:2",
+    "utility": 3152.95,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "to_bp",
+    "utility": 3152.65,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_BATTLECMD",
+    "label": "attack:c88021907:2",
+    "utility": 3152.55,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_BATTLECMD",
+    "label": "to_m2",
+    "utility": 3151.8,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "sset:c87804365:2:2",
+    "utility": 3151.7,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/8/0",
+    "utility": 3111.65,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "summon:c14558127:2:2",
+    "utility": 4201.1,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 4201.05,
+    "legal": 4
+   }
+  ],
+  "A_zhanji_vs_yaosheng_seed7": [
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c36521307:2:0:d584340912",
+    "utility": 919.75,
+    "legal": 14
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c17946349@p1:1:1",
+    "utility": 2294.7,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 2294.55,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 2294.5,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c79015062:2:2:d1264240992",
+    "utility": 2234.35,
+    "legal": 13
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/8/0",
+    "utility": 2234.3,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c86605184@p1:2:2",
+    "utility": 2469.25,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 2469.1,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 2469.05,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c36521307@p1:1:1",
+    "utility": 2679.0,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "summon:c20455229:2:3",
+    "utility": 3688.85,
+    "legal": 15
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/3",
+    "utility": 3688.8,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c85692042:64:8",
+    "utility": 3688.55,
+    "legal": 13
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c36521307@p1:4:2,c20455229@p1:4:3",
+    "utility": 2773.5,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 2773.45,
+    "legal": 6
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 2773.4,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "label": "yes:c85692042",
+    "utility": 3448.25,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c36521307@p1:1:2",
+    "utility": 3788.05,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c85692042:4:2:d1371072675",
+    "utility": 3787.9,
+    "legal": 11
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c85692042@p1:4:2",
+    "utility": 2287.85,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c17946349@p1:16:0",
+    "utility": 3437.7,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 3437.65,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 3437.6,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c57160136:2:0:d0",
+    "utility": 3477.45,
+    "legal": 10
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/8/0",
+    "utility": 3477.4,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c10045474@p1:2:2",
+    "utility": 3477.35,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c74652966@p1:1:0",
+    "utility": 3577.2,
+    "legal": 9
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c59859086:64:5",
+    "utility": 3402.05,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_UNSELECT_CARD",
+    "label": "unselect_pick:c86605184@p1:4:1:i0",
+    "utility": 3402.0,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_UNSELECT_CARD",
+    "label": "unselect_pick:c17946349@p1:4:2:i0",
+    "utility": 3401.95,
+    "legal": 2
+   }
+  ],
+  "B_yaosheng_vs_zhanji_seed1": [
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 2659.95,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 2659.85,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 2659.75,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c13597785:2:1",
+    "utility": 4494.65,
+    "legal": 12
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 4494.6,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 4494.45,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "summon:c12375297:2:1",
+    "utility": 3929.35,
+    "legal": 12
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 3929.3,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 3929.15,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c42302563:64:2",
+    "utility": 3929.05,
+    "legal": 9
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c12375297@p1:4:1",
+    "utility": 5294.0,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 5293.9,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 5293.85,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "label": "yes:c12375297",
+    "utility": 5293.7,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:1:c42302563:d676841008:4:2",
+    "utility": 5293.6,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 5293.5,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c12375297@p1:16:0",
+    "utility": 5428.45,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 5428.4,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 5428.35,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_YESNO",
+    "label": "no:d676841009",
+    "utility": 5428.3,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c56651978@p1:1:8",
+    "utility": 5988.25,
+    "legal": 13
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:2:c56651978:d906431648:2:1",
+    "utility": 5988.2,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c42302563@p1:4:2",
+    "utility": 3388.15,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 4778.05,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 4778.0,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 4777.95,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "label": "yes:c56651978",
+    "utility": 4777.9,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 4777.8,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c13597785@p1:1:5",
+    "utility": 7652.75,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/3",
+    "utility": 7652.7,
+    "legal": 3
+   }
+  ],
+  "B_yaosheng_vs_zhanji_seed7": [
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c59581480:2:0",
+    "utility": 4319.85,
+    "legal": 10
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 4319.8,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c59581480:4:2:d953303680",
+    "utility": 4319.55,
+    "legal": 10
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c64491754@p1:1:0",
+    "utility": 4379.4,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/8/0",
+    "utility": 4379.35,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "activate:c64491754:8:0:d1031868064",
+    "utility": 4379.2,
+    "legal": 10
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c59581480@p1:4:2",
+    "utility": 2199.15,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 2199.05,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c56651978@p1:1:2",
+    "utility": 3949.0,
+    "legal": 8
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 3948.95,
+    "legal": 5
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "label": "yes:c56651978",
+    "utility": 3948.9,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 3948.8,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c13597785@p1:1:4",
+    "utility": 6823.75,
+    "legal": 7
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/1",
+    "utility": 6823.7,
+    "legal": 4
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 6823.65,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "summon:c12375297:2:4",
+    "utility": 7398.5,
+    "legal": 12
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/3",
+    "utility": 7398.45,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "no_chain",
+    "utility": 7398.3,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "label": "spsummon:c42302563:64:12",
+    "utility": 7398.2,
+    "legal": 11
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c12375297@p1:4:3",
+    "utility": 7398.15,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_SUM",
+    "label": "select_sum:c56651978@4:2",
+    "utility": 8213.1,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/2",
+    "utility": 8213.05,
+    "legal": 6
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 8213.0,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:1:c56651978:d906431650:16:1",
+    "utility": 8212.85,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:0:c12375297:d198004753:16:2",
+    "utility": 8212.8,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:1:c42302563:d676841008:4:2",
+    "utility": 8212.7,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "label": "select:c59581480@p1:16:0",
+    "utility": 9892.55,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "label": "place:1/4/3",
+    "utility": 9892.5,
+    "legal": 3
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "label": "position:1",
+    "utility": 9892.45,
+    "legal": 2
+   },
+   {
+    "prompt": "SELECT_YESNO",
+    "label": "no:d676841009",
+    "utility": 9892.4,
+    "legal": 2
+   }
+  ]
+ }
+}
