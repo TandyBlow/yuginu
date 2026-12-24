@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R23.1 卡牌角色与反事实分析</title>
+<style>
+:root{--bg:#10131a;--panel:#181d28;--line:#2b3445;--text:#e7edf7;--muted:#98a7bd;--ok:#3ddc97;--warn:#ffb454;--bad:#ff6b7a;--acc:#7aa2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,"Segoe UI",sans-serif}
+header{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 12px 0 0}header span{color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;padding:14px;max-width:1500px;margin:auto}
+aside,.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+aside{height:calc(100vh - 100px);overflow:auto;position:sticky;top:14px}
+.panel{margin-bottom:14px}.panel h2{font-size:14px;margin:0 0 10px;color:#cbd8ee}
+select,input,textarea,button{background:#111622;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit}
+button{cursor:pointer}button:hover{border-color:var(--acc)}button.primary{background:#263761;border-color:#3a5a9d}
+.cards{display:flex;flex-direction:column;gap:4px;margin-top:10px}.card-item{padding:6px 8px;border:1px solid transparent;border-radius:6px;cursor:pointer}
+.card-item:hover,.card-item.active{border-color:var(--acc);background:#1e293b}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{padding:3px 8px;border-radius:99px;background:#20304d;border:1px solid #36507d;font-size:12px}
+.chip.warn{background:#3a2c16;border-color:#6f5123;color:var(--warn)}.chip.bad{background:#3d1d24;border-color:#74313d;color:var(--bad)}.chip.ok{background:#17362b;border-color:#2b6650;color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kv{border:1px solid var(--line);border-radius:8px;padding:8px;background:#121824}.kv b{display:block;color:var(--muted);font-size:11px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500}.yes{color:var(--ok)}.no{color:var(--muted)}pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12px/1.45 ui-monospace,Consolas,monospace;color:#c6d3e8;background:#101622;border:1px solid var(--line);border-radius:8px;padding:8px;max-height:280px;overflow:auto}
+.card-title{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.card-title h2{font-size:20px;margin:0}.muted{color:var(--muted)}.error{color:var(--bad);white-space:pre-wrap}
+.trace-step{border-left:2px solid var(--acc);padding:5px 9px;margin:6px 0;background:#121a2a;border-radius:0 6px 6px 0;font-size:12px}
+.trace-step b{color:#dbe7ff}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{height:auto;position:static}}
+</style>
+</head>
+<body>
+<header>
+  <h1>R23.1 卡牌角色与反事实分析</h1>
+  <span>只读本地模型 · 不修改 MDPro3 / 数据库</span>
+  <span id="status" class="muted">就绪</span>
+</header>
+<div class="layout">
+<aside>
+  <div class="panel">
+    <h2>卡组</h2>
+    <select id="deckSelect" style="width:100%"></select>
+    <div class="row" style="margin-top:8px"><button id="loadDeck" class="primary">加载卡组</button></div>
+    <hr style="border-color:var(--line)">
+    <h2>任意 YDK</h2>
+    <input id="ydkFile" type="file" accept=".ydk,text/plain" style="width:100%">
+    <div class="row" style="margin-top:6px">
+      <input id="ydkCard" type="number" placeholder="卡号" style="width:110px">
+      <button id="analyzeYdk">分析上传卡组</button>
+    </div>
+    <div id="uploadInfo" class="muted" style="font-size:12px;margin-top:6px"></div>
+  </div>
+  <div class="panel">
+    <h2>卡牌列表</h2>
+    <input id="cardFilter" placeholder="按名称/卡号筛选" style="width:100%">
+    <div id="cardList" class="cards"></div>
+  </div>
+</aside>
+<main>
+  <div class="panel" id="welcome"><h2>选择卡牌</h2><p class="muted">从左侧选择卡组和卡牌，或上传任意 YDK 后输入卡号。页面会显示身份/效果、当前卡组角色、条件上下文、每步资源变化、反事实、关联卡、额外卡组、未知项与引擎证据。</p></div>
+  <div id="content" style="display:none">
+    <div class="panel">
+      <div class="card-title"><h2 id="cardName"></h2><span id="cardMeta" class="muted"></span></div>
+      <p id="cardDesc" class="muted" style="margin:8px 0"></p>
+      <div id="roles" class="chips"></div>
+      <div id="flags" class="chips" style="margin-top:8px"></div>
+    </div>
+    <div class="panel"><h2>未知 / 语义状态 / 引擎证据</h2><div id="unknown"></div></div>
+    <div class="panel"><h2>条件上下文与每步资源变化</h2><div id="contexts"></div></div>
+    <div class="panel"><h2>效果结构</h2><div id="effects"></div></div>
+    <div class="panel"><h2>反事实 A/B/C</h2><div class="row"><button id="cfBtn" class="primary">运行反事实</button></div><div id="cfOut" style="margin-top:10px"></div></div>
+    <div class="panel"><h2>关联卡 / 额外卡组变化</h2><div class="grid"><div id="related"></div><div id="extraDeck"></div></div></div>
+    <div class="panel"><h2>静态分析与证据</h2><pre id="raw"></pre></div>
+  </div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let decks={}, currentDeck=null, currentCards=[], uploadedText=null, currentCard=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts){const r=await fetch(path,opts);const d=await r.json();if(!r.ok)throw new Error(d.error||JSON.stringify(d));return d}
+async function init(){
+  decks=await api('/api/decks');
+  $('deckSelect').innerHTML=Object.entries(decks).map(([k,v])=>`<option value="${k}">${esc(v)} (${esc(k)})</option>`).join('');
+  await loadDeck();
+  $('loadDeck').onclick=loadDeck;
+}
+async function loadDeck(){
+  try{
+    const name=$('deckSelect').value;setStatus('加载卡组...');
+    const d=await api('/api/deck?name='+encodeURIComponent(name));
+    currentDeck=name;currentCards=d.cards;renderCardList();setStatus('已加载 '+name);
+  }catch(e){setStatus('加载失败: '+e.message)}
+}
+function setStatus(t){$('status').textContent=t}
+function renderCardList(){
+  const q=$('cardFilter').value.trim().toLowerCase();
+  const list=currentCards.filter(c=>!q||String(c.cid).includes(q)||(c.name||'').toLowerCase().includes(q));
+  $('cardList').innerHTML=list.slice(0,200).map(c=>`<div class="card-item" data-cid="${c.cid}"><b>${esc(c.name)}</b> <span class="muted">#${c.cid} ×${c.count}</span></div>`).join('');
+  document.querySelectorAll('.card-item').forEach(el=>el.onclick=()=>{document.querySelectorAll('.card-item').forEach(x=>x.classList.remove('active'));el.classList.add('active');analyzeCard(Number(el.dataset.cid),currentDeck,null)});
+}
+$('cardFilter').oninput=renderCardList;
+$('ydkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;uploadedText=await f.text();$('uploadInfo').textContent='已读取 '+f.name+'（'+(uploadedText.split(/\r?\n/).filter(x=>x.trim()&&!x.startsWith('#')&&!x.startsWith('!')).length)+' 行）';};
+$('analyzeYdk').onclick=()=>{const cid=Number($('ydkCard').value);if(!uploadedText||!cid){alert('请先选择 YDK 文件并输入卡号');return}analyzeCard(cid,null,uploadedText)};
+async function analyzeCard(cid,deck,ydk_text){
+  try{
+    setStatus('分析中...');
+    let d;
+    if(ydk_text){
+      d=await api('/api/analyze_ydk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ydk_text,card:cid})});
+    }else{
+      d=await api('/api/analyze?deck='+encodeURIComponent(deck)+'&card='+encodeURIComponent(cid));
+    }
+    currentCard={cid,deck,ydk_text};renderAnalysis(d);setStatus('分析完成');
+  }catch(e){setStatus('分析失败: '+e.message);$('content').style.display='block';$('raw').textContent=e.message}
+}
+function chip(x,cls=''){return `<span class="chip ${cls}">${esc(x)}</span>`}
+function renderAnalysis(d){
+  $('welcome').style.display='none';$('content').style.display='block';
+  $('cardName').textContent=d.name||('#'+d.card);
+  const f=d.flags||{};
+  $('cardMeta').textContent=`#${d.card} · 等级/阶/连接 ${d.level||d.rank||d.link||0} · ${d.attr||''} ${d.race||''} · 攻${d.atk??'-'}/守${d.def??'-'}`;
+  $('cardDesc').textContent=d.desc||'（无文本）';
+  $('roles').innerHTML=(d.roles||[]).map(r=>chip(r,r==='hand_brick'?'warn':'')).join('')||chip('无角色','no');
+  const flagNames=Object.entries(f).filter(([,v])=>v).map(([k])=>k);
+  $('flags').innerHTML=flagNames.map(x=>chip(x)).join('');
+  const u=d.unknown||{}, eng=d.engine_evidence;
+  const unk=(u.semantic_status&&u.semantic_status!=='ok')?chip('语义:'+u.semantic_status,'warn'):chip('语义:ok','ok');
+  const ex=u.budget_exhausted?chip('搜索预算/深度耗尽','warn'):chip('未截断','ok');
+  const engHtml=eng?eng.map(p=>`<pre>${esc(JSON.stringify({prompt:p.prompt,labels:p.labels.slice(0,12),verification:p.verification},null,1))}</pre>`).join(''):'<span class="muted">无对应引擎探针</span>';
+  $('unknown').innerHTML=`<div class="chips">${unk}${ex}${u.unmodeled&&u.unmodeled.length?chip('未建模:'+u.unmodeled.length,'warn'):''}</div>${engHtml}`;
+  const ctx=d.contexts||{};
+  let ch='<table><thead><tr><th>上下文</th><th>有效</th><th>相对基线改善</th><th>增益</th><th>节点</th><th>轨迹/资源变化</th></tr></thead><tbody>';
+  for(const [name,v] of Object.entries(ctx)){
+    const tr=(v.trace||[]).map((s,i)=>`<div class="trace-step"><b>${i+1}. ${esc(s.type||'')}</b> ${s.cid?('# '+s.cid):''} ${s.eid?(' '+esc(s.eid)):''} ${s.zone?(' @'+esc(s.zone)):''}${s.added?`<br><span class="muted">变化: ${esc(JSON.stringify(s.added))}</span>`:''}</div>`).join('')||'<span class="muted">无</span>';
+    ch+=`<tr><td><b>${esc(name)}</b>${v.budget_exhausted?' <span class="chip warn">预算耗尽</span>':''}${v.depth_exhausted?' <span class="chip warn">深度耗尽</span>':''}</td><td class="${v.effective?'yes':'no'}">${v.effective?'是':'否'}</td><td>${v.improves?'是':'否'}</td><td>${v.gain??0}</td><td>${v.nodes??0}</td><td>${tr}</td></tr>`;
+  }
+  $('contexts').innerHTML=ch+'</tbody></table>';
+  $('effects').innerHTML=(d.effects||[]).map(e=>`<div class="kv" style="margin-bottom:8px"><b>${esc(e.eid)} · ${esc(e.kind)} · zones ${esc((e.zones||[]).join(','))}</b><pre>${esc(JSON.stringify({demands:e.demands,supplies:e.supplies,locks:e.locks,hopt:e.hopt_key,status:e.status},null,1))}</pre></div>`).join('')||'<span class="muted">无解析效果</span>';
+  const rel=d.related||{};
+  $('related').innerHTML=`<h2 style="font-size:13px">关联卡</h2><pre>${esc(JSON.stringify(rel,null,1))}</pre>`;
+  $('extraDeck').innerHTML=`<h2 style="font-size:13px">额外卡组</h2><pre>${esc(JSON.stringify(d.extra_deck||[],null,1))}</pre>`;
+  $('raw').textContent=JSON.stringify({roles:d.roles,static:d.static,evidence:d.evidence},null,1);
+  $('cfOut').innerHTML='';$('cfBtn').onclick=runCF;
+}
+async function runCF(){
+  if(!currentCard)return;
+  $('cfOut').textContent='运行中...';
+  try{
+    const body=currentCard.ydk_text?{ydk_text:currentCard.ydk_text,card:currentCard.cid}:{deck:currentCard.deck,card:currentCard.cid};
+    const d=await api('/api/counterfactual',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    $('cfOut').innerHTML=`<div class="grid"><div class="kv"><b>A 正常可用</b>${esc((d.A_allow||[]).join(', '))}</div><div class="kv"><b>B 保留身份禁用效果</b>${esc((d.B_disable||[]).join(', '))}</div><div class="kv"><b>C 等量中性手卡</b>${esc(JSON.stringify(d.C_neutral_hand))}</div><div class="kv"><b>空手基线</b>${esc(JSON.stringify(d.empty_hand))}</div></div>`;
+  }catch(e){$('cfOut').innerHTML=`<div class="error">${esc(e.message)}</div>`}
+}
+init();
+</script>
+</body>
+</html>

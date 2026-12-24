@@ -1,0 +1,2416 @@
+{
+ "schema": "r231_counterfactual_v1",
+ "rows": [
+  {
+   "label": "A_speedroid",
+   "cid": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "deck": "speedroid",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "search_access",
+     "starter_direct"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "field_empty",
+      "free_mzone"
+     ],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S0_lone",
+       "type": "trigger",
+       "eid": "e3"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "trigger",
+       "eid": "e3"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      14577226,
+      27315304,
+      30674956,
+      42110604,
+      64880894,
+      70913714,
+      82044279,
+      90512490
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 9,
+    "kept": 2,
+    "ratio": 0.222
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "B_zhanji",
+   "cid": 36521307,
+   "name": "斩机 圆武",
+   "deck": "zhanji",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "search_access",
+     "starter_direct",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "consume_zone",
+      "free_mzone"
+     ],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_post_starter",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_extra_field",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      16926971,
+      24842059,
+      30342076,
+      39138610,
+      46947713,
+      52698008,
+      59859086,
+      61668670
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 57160136,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 87804365,
+       "kind": "summon",
+       "zones": [
+        "hand",
+        "deck",
+        "grave"
+       ]
+      },
+      {
+       "by": 89558743,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 10,
+    "kept": 7,
+    "ratio": 0.7
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "C_icebarrier",
+   "cid": 18319762,
+   "name": "冰结界的照魔师",
+   "deck": "icebarrier_built",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_pseudo"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "starter_pseudo"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "cost_any",
+      "free_mzone",
+      "have_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S1_filler",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S1_partner",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "normal_summon",
+       "eid": null
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      37675907,
+      42566602,
+      50321796,
+      52687916,
+      52687917,
+      65749035,
+      70583986,
+      70980824
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 9396662,
+       "kind": "search",
+       "zones": [
+        "deck",
+        "removed"
+       ]
+      },
+      {
+       "by": 17197110,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 84206435,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 2,
+    "kept": 2,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "D_mirror_link",
+   "cid": 9396662,
+   "name": "冰结界的镜魔师",
+   "deck": "d_icebarrier_link",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "search_access",
+     "starter_direct",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "consume_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S0_lone",
+       "type": "trigger",
+       "eid": "e2"
+      },
+      {
+       "context": "S1_filler",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S1_filler",
+       "type": "trigger",
+       "eid": "e2"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "trigger",
+       "eid": "e2"
+      },
+      {
+       "context": "S1_partner",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S1_partner",
+       "type": "trigger",
+       "eid": "e2"
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "trigger",
+       "eid": "e2"
+      },
+      {
+       "context": "S_gy_target_l2",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S_gy_target_l2",
+       "type": "trigger",
+       "eid": "e2"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      22850702,
+      37675907,
+      42566602,
+      50321796,
+      50954680,
+      52687916,
+      52687917,
+      60303245
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 17197110,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 18319762,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 70703416,
+       "kind": "send_to_grave",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 84206435,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 3,
+    "kept": 3,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "E_draw",
+   "cid": 55144522,
+   "name": "强欲之壶",
+   "deck": "zhanji",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "random_gain"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": []
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 2,
+    "kept": 2,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "F_reinforce",
+   "cid": 32807846,
+   "name": "增援",
+   "deck": "hero",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "search_access",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "engine_piece",
+     "extender_any",
+     "extender_pre",
+     "search_access",
+     "starter_indirect",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 5,
+    "kept": 5,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "F_reinforce_empty",
+   "cid": 32807846,
+   "name": "增援",
+   "deck": "d_plain",
+   "A_allow_normal_use": [
+    "hand_brick"
+   ],
+   "B_identity_effects_disabled": [
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [],
+    "identity_contribution": [
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": []
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "G_burial",
+   "cid": 81439173,
+   "name": "愚蠢的埋葬",
+   "deck": "hero",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "starter_extender",
+    "starter_indirect"
+   ],
+   "B_identity_effects_disabled": [
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "starter_extender",
+     "starter_indirect"
+    ],
+    "identity_contribution": [
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_post_starter",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 6,
+    "kept": 3,
+    "ratio": 0.5
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "H_reborn",
+   "cid": 83764718,
+   "name": "死者苏生",
+   "deck": "zhanji",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "revive_utility",
+    "starter_conditional"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "revive_utility",
+     "starter_conditional"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "free_mzone",
+      "target_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S_grave_target",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_partner",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_gy_target_l2",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_gy_target_archetype",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "I_bonfire",
+   "cid": 85106525,
+   "name": "篝火",
+   "deck": "d_snake_eye",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "search_access",
+    "starter_extender",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "search_access",
+     "starter_extender",
+     "starter_indirect",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_post_starter",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": false,
+     "called_by": []
+    }
+   },
+   "dominance": {
+    "raw": 6,
+    "kept": 6,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "J_heavy",
+   "cid": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "deck": "vs",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "random_gain",
+    "support"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "random_gain",
+     "support"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "have_zone"
+     ],
+     "card_steps": []
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      28168628,
+      29301450
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 9091064,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 35550352,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 54562327,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "J_jiaolong",
+   "cid": 9091064,
+   "name": "征服斗魂 蛟龙",
+   "deck": "vs",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "search_access",
+     "starter_conditional",
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "free_mzone",
+      "have_zone",
+      "target_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S2_field_body",
+       "type": "tribute_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e3"
+      },
+      {
+       "context": "S_extra_field",
+       "type": "tribute_summon",
+       "eid": null
+      },
+      {
+       "context": "S_extra_field",
+       "type": "activate",
+       "eid": "e3"
+      },
+      {
+       "context": "S1_partner",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "tribute_summon",
+       "eid": null
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "activate",
+       "eid": "e3"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      27420823,
+      28168628,
+      29301450,
+      34876719,
+      40673853,
+      49456901,
+      54919528
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 35550352,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 54562327,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "K_zansheng",
+   "cid": 35552985,
+   "name": "刻魔的赞圣",
+   "deck": "fiendsmith",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "interaction",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "interaction",
+     "starter_direct",
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "absent_zone",
+      "free_mzone"
+     ],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 28803166,
+       "kind": "send_to_grave",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 28803166,
+       "kind": "send_to_grave",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 60764609,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 3,
+    "kept": 3,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "K_coffin",
+   "cid": 2463794,
+   "name": "刻魔的镇魂棺",
+   "deck": "fiendsmith",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "starter_conditional",
+    "starter_extender",
+    "support"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "starter_conditional",
+     "starter_extender",
+     "support"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "consume_self",
+      "free_mzone"
+     ],
+     "card_steps": [
+      {
+       "context": "S2_field_body",
+       "type": "extra_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_post_starter",
+       "type": "extra_summon",
+       "eid": null
+      },
+      {
+       "context": "S_post_starter",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_partner",
+       "type": "extra_summon",
+       "eid": null
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "extra_summon",
+       "eid": null
+      },
+      {
+       "context": "S_field_vs_reveal",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      2463794,
+      9839945,
+      18843291,
+      46640168,
+      49867899,
+      65330383,
+      84815190,
+      98095162
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 28803166,
+       "kind": "send_to_grave",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 28803166,
+       "kind": "send_to_grave",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 98567237,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "L_clock",
+   "cid": 2511,
+   "name": "白银之城的狂时钟",
+   "deck": "labrynth",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "consume_self",
+      "free_mzone"
+     ],
+     "card_steps": []
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      22850702,
+      24269961,
+      29301450,
+      71607202,
+      94259633
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 1225009,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 1225009,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 5380979,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 92714517,
+       "kind": "summon",
+       "zones": [
+        "deck",
+        "hand",
+        "grave"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 3,
+    "kept": 3,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "L_ariana",
+   "cid": 1225009,
+   "name": "白银之城的召使 阿里安娜",
+   "deck": "labrynth",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "random_gain",
+    "revive_utility",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "random_gain",
+     "revive_utility",
+     "search_access",
+     "starter_direct",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S0_lone",
+       "type": "trigger",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S1_filler",
+       "type": "trigger",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "trigger",
+       "eid": "e1"
+      },
+      {
+       "context": "S_grave_target",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S_grave_target",
+       "type": "trigger",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      22850702,
+      24269961,
+      29301450,
+      71607202
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 5380979,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 92714517,
+       "kind": "summon",
+       "zones": [
+        "deck",
+        "hand",
+        "grave"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 5,
+    "kept": 3,
+    "ratio": 0.6
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "L_lovely",
+   "cid": 2347656,
+   "name": "白银之城的拉比林斯",
+   "deck": "labrynth",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "interaction",
+     "random_gain",
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "field_nonempty",
+      "target_zone"
+     ],
+     "card_steps": []
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      22850702,
+      24269961,
+      29301450,
+      71607202
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 1225009,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 1225009,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 5380979,
+       "kind": "summon",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 92714517,
+       "kind": "summon",
+       "zones": [
+        "deck",
+        "hand",
+        "grave"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 1,
+    "kept": 1,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "M_robin",
+   "cid": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "deck": "floowandereeze_built",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_pre",
+     "search_access",
+     "starter_direct",
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S0_lone",
+       "type": "trigger",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S1_filler",
+       "type": "trigger",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S2_field_body",
+       "type": "trigger",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      39138610,
+      46947713,
+      60303245,
+      68934651
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 69087397,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 5,
+    "kept": 3,
+    "ratio": 0.6
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "M_toucan",
+   "cid": 17827173,
+   "name": "随风旅鸟×巨嘴鸟",
+   "deck": "floowandereeze_built",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "starter_conditional",
+     "support"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "target_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S_removed_archetype",
+       "type": "normal_summon",
+       "eid": null
+      },
+      {
+       "context": "S_removed_archetype",
+       "type": "trigger",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      39138610,
+      46947713,
+      60303245,
+      68934651
+     ]
+    },
+    "target_contribution": {
+     "search_access": false,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 18940725,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 18940725,
+       "kind": "to_hand",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 69087397,
+       "kind": "search",
+       "zones": [
+        "deck"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 3,
+    "kept": 3,
+    "ratio": 1.0
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "N_ecclesia",
+   "cid": 60303688,
+   "name": "教导的圣女 艾克莉西娅",
+   "deck": "dogmatika",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "search_access",
+     "starter_conditional",
+     "support",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [
+      "free_mzone",
+      "have_zone"
+     ],
+     "card_steps": [
+      {
+       "context": "S_extra_field",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_extra_field",
+       "type": "trigger",
+       "eid": "e3"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": true,
+     "extra_material_for": [
+      11765832,
+      24915933,
+      41373230,
+      53971455,
+      74586817,
+      79606837
+     ]
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 1984618,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra"
+       ]
+      },
+      {
+       "by": 31002402,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra"
+       ]
+      },
+      {
+       "by": 35569555,
+       "kind": "to_hand",
+       "zones": [
+        "deck"
+       ]
+      },
+      {
+       "by": 35569555,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra"
+       ]
+      },
+      {
+       "by": 51522296,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra",
+        "hand"
+       ]
+      },
+      {
+       "by": 95679145,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 5,
+    "kept": 3,
+    "ratio": 0.6
+   },
+   "semantic_status": null
+  },
+  {
+   "label": "N_nexus",
+   "cid": 1984618,
+   "name": "天底的使徒",
+   "deck": "dogmatika",
+   "A_allow_normal_use": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "search_access",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "B_identity_effects_disabled": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "C_equal_neutral_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "empty_hand": {
+    "effective": false,
+    "max_cap": 0,
+    "nodes": 1
+   },
+   "contributions": {
+    "effect_contribution": [
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "search_access",
+     "starter_indirect",
+     "terminal_resource"
+    ],
+    "identity_contribution": [
+     "engine_piece",
+     "hand_brick"
+    ],
+    "hand_count_contribution": {
+     "neutral_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     },
+     "empty_hand": {
+      "effective": false,
+      "max_cap": 0,
+      "nodes": 1
+     }
+    },
+    "cost_contribution": {
+     "demand_kinds": [],
+     "card_steps": [
+      {
+       "context": "S0_lone",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S1_filler",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S2_field_body",
+       "type": "activate",
+       "eid": "e1"
+      },
+      {
+       "context": "S_post_starter",
+       "type": "activate",
+       "eid": "e1"
+      }
+     ]
+    },
+    "material_contribution": {
+     "material_for_extra": false,
+     "extra_material_for": []
+    },
+    "target_contribution": {
+     "search_access": true,
+     "deck_target": true,
+     "called_by": [
+      {
+       "by": 51522296,
+       "kind": "send_to_grave",
+       "zones": [
+        "extra",
+        "hand"
+       ]
+      }
+     ]
+    }
+   },
+   "dominance": {
+    "raw": 9,
+    "kept": 7,
+    "ratio": 0.778
+   },
+   "semantic_status": null
+  }
+ ],
+ "elapsed_s": 1.199,
+ "note": "A/B/C 均为只读运行；B 通过虚拟语义与空文本禁用效果，不改数据库。"
+}

@@ -1,0 +1,2200 @@
+{
+ "schema": "r231_hand_api_v1",
+ "sample_envs": {
+  "zhanji": {
+   "hand": [
+    36521307,
+    16360142
+   ],
+   "effective": true,
+   "max_cap": 13,
+   "nodes": 75,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     16360142,
+     36521307
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": [
+    "activate",
+    "activate",
+    "trigger"
+   ]
+  },
+  "yaosheng": {
+   "hand": [
+    13597785,
+    59581480
+   ],
+   "effective": true,
+   "max_cap": 4,
+   "nodes": 22,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": [
+    "activate",
+    "activate",
+    "activate"
+   ]
+  },
+  "hero": {
+   "hand": [
+    40044918,
+    32807846
+   ],
+   "effective": true,
+   "max_cap": 4,
+   "nodes": 32,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": [
+    "normal_summon",
+    "trigger",
+    "activate"
+   ]
+  },
+  "icebarrier_built": {
+   "hand": [
+    18319762,
+    9396662
+   ],
+   "effective": true,
+   "max_cap": 2,
+   "nodes": 11,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     9396662,
+     18319762
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": [
+    "normal_summon",
+    "activate",
+    "trigger"
+   ]
+  },
+  "fiendsmith": {
+   "hand": [
+    2463794,
+    57774843
+   ],
+   "effective": false,
+   "max_cap": 0,
+   "nodes": 1,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": []
+  },
+  "labrynth": {
+   "hand": [
+    2347656,
+    2511
+   ],
+   "effective": true,
+   "max_cap": 1,
+   "nodes": 3,
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "top_trace_types": [
+    "normal_summon",
+    "extra_summon"
+   ]
+  }
+ },
+ "r24_cases": [
+  {
+   "case": "h01_one_starter_4_bricks",
+   "deck": "zhanji",
+   "hand": [
+    36521307,
+    94145021,
+    57160136,
+    3723262,
+    30118811
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 12,
+   "nodes": 150,
+   "budget_exhausted": true,
+   "trace_types": [
+    "normal_summon",
+    "activate",
+    "activate"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     3723262,
+     30118811,
+     36521307,
+     94145021
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h02_two_starters_contest_normal",
+   "deck": "zhanji",
+   "hand": [
+    36521307,
+    16360142
+   ],
+   "state": {
+    "normal_used": 0
+   },
+   "effective": true,
+   "max_cap": 13,
+   "nodes": 75,
+   "budget_exhausted": false,
+   "trace_types": [
+    "activate",
+    "activate",
+    "trigger"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     16360142,
+     36521307
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h03_starter_plus_legal_extender",
+   "deck": "zhanji",
+   "hand": [
+    36521307,
+    16360142
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 13,
+   "nodes": 75,
+   "budget_exhausted": false,
+   "trace_types": [
+    "activate",
+    "activate",
+    "trigger"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     16360142,
+     36521307
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h04_starter_plus_mismatched",
+   "deck": "hero",
+   "hand": [
+    40044918,
+    14558127
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 3,
+   "nodes": 8,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "trigger",
+    "activate"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     14558127,
+     40044918
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h05_starter_two_same_name",
+   "deck": "zhanji",
+   "hand": [
+    36521307,
+    36521307
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 11,
+   "nodes": 37,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "activate",
+    "trigger"
+   ],
+   "conflicts": {
+    "duplicate_cards": [
+     {
+      "cid": 36521307,
+      "count": 2,
+      "hopt": [
+       "g:36521307",
+       "g:36521308"
+      ]
+     }
+    ],
+    "hopt_duplicates": [
+     {
+      "cid": 36521307,
+      "count": 2,
+      "keys": [
+       "g:36521307",
+       "g:36521308"
+      ]
+     }
+    ],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h06_pseudo_plus_usable_cost",
+   "deck": "icebarrier_built",
+   "hand": [
+    18319762,
+    9396662
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 2,
+   "nodes": 11,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "activate",
+    "trigger"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     9396662,
+     18319762
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h07_pseudo_plus_harmful_cost",
+   "deck": "icebarrier_built",
+   "hand": [
+    18319762,
+    23950192
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 1,
+   "nodes": 7,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "activate",
+    "skip_pending"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     18319762,
+     23950192
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h08_search_targets_in_hand",
+   "deck": "hero",
+   "hand": [
+    32807846,
+    40044918,
+    14558127
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 4,
+   "nodes": 37,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "trigger",
+    "activate"
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     14558127,
+     40044918
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h09_deck_targets_in_hand",
+   "deck": "icebarrier_built",
+   "hand": [
+    18319762,
+    9396662,
+    23950192
+   ],
+   "state": {
+    "normal_used": 1
+   },
+   "effective": false,
+   "max_cap": 0,
+   "nodes": 1,
+   "budget_exhausted": false,
+   "trace_types": [],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  },
+  {
+   "case": "h10_five_bricks_combine",
+   "deck": "icebarrier_built",
+   "hand": [
+    9396662,
+    50088247,
+    23950192,
+    23950192,
+    18319762
+   ],
+   "state": {},
+   "effective": true,
+   "max_cap": 5,
+   "nodes": 30,
+   "budget_exhausted": false,
+   "trace_types": [
+    "normal_summon",
+    "activate",
+    "activate"
+   ],
+   "conflicts": {
+    "duplicate_cards": [
+     {
+      "cid": 23950192,
+      "count": 2,
+      "hopt": []
+     }
+    ],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     9396662,
+     18319762,
+     23950192,
+     50088247
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "distinguishable": true
+  }
+ ],
+ "query_examples": {
+  "analyze_card": {
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "search_access",
+    "engine_piece",
+    "material_for_extra",
+    "terminal_resource",
+    "normal_summon_body"
+   ],
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 3
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ],
+         "has_effect": true
+        },
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ]
+        },
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 5
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ],
+         "has_effect": true
+        },
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ]
+        },
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 5
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "search_access": [
+     {
+      "reason": "deterministic search target exists"
+     }
+    ],
+    "terminal_resource": [
+     {
+      "reason": "terminal/restriction effect",
+      "search_terminal": true
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [
+       {
+        "by": 57160136,
+        "kind": "search",
+        "zones": [
+         "deck"
+        ]
+       },
+       {
+        "by": 87804365,
+        "kind": "summon",
+        "zones": [
+         "hand",
+         "deck",
+         "grave"
+        ]
+       },
+       {
+        "by": 89558743,
+        "kind": "search",
+        "zones": [
+         "deck"
+        ]
+       }
+      ],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": [
+       {
+        "by": 3723262,
+        "kind": "have_zone",
+        "zones": [
+         "mzone"
+        ]
+       },
+       {
+        "by": 30118811,
+        "kind": "have_zone",
+        "zones": [
+         "mzone"
+        ]
+       },
+       {
+        "by": 52698008,
+        "kind": "consume_zone",
+        "zones": [
+         "grave"
+        ]
+       },
+       {
+        "by": 57160136,
+        "kind": "consume_zone",
+        "zones": [
+         "hand"
+        ]
+       }
+      ]
+     }
+    ],
+    "material_for_extra": [
+     {
+      "extra_material_for": [
+       16926971,
+       24842059,
+       30342076,
+       39138610,
+       46947713,
+       52698008,
+       59859086,
+       61668670,
+       64211118,
+       68934651,
+       85692042,
+       88021907,
+       92422871
+      ],
+      "extra_material_candidates": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "static": {
+    "semantic_status": null,
+    "v2_present": true,
+    "effects": 3,
+    "unmodeled": [],
+    "hopt_keys": [
+     "g:36521307",
+     "g:36521308"
+    ],
+    "triggers": [
+     {
+      "eid": "e2",
+      "events": [
+       "SUMMON_SUCCESS"
+      ],
+      "subject_self": false
+     },
+     {
+      "eid": "e3",
+      "events": [
+       "SPSUMMON_SUCCESS"
+      ],
+      "subject_self": false
+     }
+    ],
+    "supply_kinds": [
+     "self_summon",
+     "search"
+    ],
+    "demand_kinds": [
+     "consume_zone",
+     "free_mzone"
+    ],
+    "called_by": [
+     {
+      "by": 57160136,
+      "kind": "search",
+      "zones": [
+       "deck"
+      ]
+     },
+     {
+      "by": 87804365,
+      "kind": "summon",
+      "zones": [
+       "hand",
+       "deck",
+       "grave"
+      ]
+     },
+     {
+      "by": 89558743,
+      "kind": "search",
+      "zones": [
+       "deck"
+      ]
+     }
+    ],
+    "deck_target": true,
+    "extra_material_for": [
+     16926971,
+     24842059,
+     30342076,
+     39138610,
+     46947713,
+     52698008,
+     59859086,
+     61668670,
+     64211118,
+     68934651,
+     85692042,
+     88021907,
+     92422871
+    ],
+    "material_for_extra": true,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": true,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": true,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": true
+   },
+   "contexts": {
+    "S0_lone": {
+     "context": "S0_lone",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 3,
+     "new_items": 3,
+     "nodes": 10,
+     "states": 10,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 3
+     },
+     "stochastic": false
+    },
+    "S1_filler": {
+     "context": "S1_filler",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 3,
+     "new_items": 3,
+     "nodes": 10,
+     "states": 10,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 3
+     },
+     "stochastic": false
+    },
+    "S2_field_body": {
+     "context": "S2_field_body",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 5,
+     "new_items": 5,
+     "nodes": 13,
+     "states": 13,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 5
+     },
+     "stochastic": false
+    },
+    "S_post_starter": {
+     "context": "S_post_starter",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 5,
+     "new_items": 5,
+     "nodes": 9,
+     "states": 9,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 5
+     },
+     "stochastic": false
+    },
+    "S_extra_field": {
+     "context": "S_extra_field",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": true,
+     "improves": true,
+     "gain": 7,
+     "new_items": 8,
+     "nodes": 61,
+     "states": 61,
+     "budget_exhausted": false,
+     "depth_exhausted": true,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "extra_summon",
+       "cid": 59859086,
+       "materials": [
+        2,
+        1
+       ],
+       "added": {
+        "field_added": [
+         59859086
+        ],
+        "grave_added": [
+         16926971,
+         36521307
+        ]
+       },
+       "material_cids": [
+        16926971,
+        36521307
+       ],
+       "_stoch": false
+      },
+      {
+       "type": "activate",
+       "cid": 59859086,
+       "eid": "e1",
+       "zone": "emz",
+       "added": {
+        "field_added": [
+         36521307
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 46947713,
+        "materials": [
+         1,
+         4
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 52698008,
+        "materials": [
+         4
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       },
+       {
+        "cid": 59859086,
+        "zone": "emz",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 46947713,
+        "materials": [
+         1,
+         4
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 52698008,
+        "materials": [
+         4
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 8
+     },
+     "stochastic": false
+    }
+   },
+   "explanation": "starter_direct：直接动点；extender_pre：前场补点；extender_post：后场补点；extender_any：补点；search_access：有可检索目标；engine_piece：展开件；material_for_extra：额外素材；terminal_resource：终场资源；normal_summon_body：通召身板"
+  },
+  "find_start_routes": {
+   "card": 36521307,
+   "roles": [
+    "starter_direct"
+   ],
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 3
+      }
+     }
+    ]
+   },
+   "state_trace": null
+  },
+  "find_extension_routes": {
+   "card": 36521307,
+   "roles": [
+    "extender_pre",
+    "extender_post",
+    "extender_any"
+   ],
+   "evidence": {
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ],
+         "has_effect": true
+        },
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ]
+        },
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 5
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 36521307,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          36521307
+         ],
+         "grave_added": [
+          16360142
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [
+        {
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ],
+         "has_effect": true
+        },
+        {
+         "cid": 30342076,
+         "materials": [
+          1
+         ],
+         "has_effect": true
+        }
+       ],
+       "field_power": [
+        {
+         "cid": 36521307,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [
+        {
+         "type": "extra_summon",
+         "cid": 16926971,
+         "materials": [
+          2,
+          1
+         ]
+        },
+        {
+         "type": "extra_summon",
+         "cid": 30342076,
+         "materials": [
+          1
+         ]
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 5
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ]
+   },
+   "state_trace": null
+  },
+  "compare_card_effects": {
+   "a": 36521307,
+   "b": 16360142,
+   "shared_roles": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "only_a": [
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "only_b": [
+    "hand_brick",
+    "support"
+   ],
+   "contexts_a": {
+    "S0_lone": {
+     "context": "S0_lone",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 3,
+     "new_items": 3,
+     "nodes": 10,
+     "states": 10,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 3
+     },
+     "stochastic": false
+    },
+    "S1_filler": {
+     "context": "S1_filler",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 3,
+     "new_items": 3,
+     "nodes": 10,
+     "states": 10,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 3
+     },
+     "stochastic": false
+    },
+    "S2_field_body": {
+     "context": "S2_field_body",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 5,
+     "new_items": 5,
+     "nodes": 13,
+     "states": 13,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 5
+     },
+     "stochastic": false
+    },
+    "S_post_starter": {
+     "context": "S_post_starter",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 5,
+     "new_items": 5,
+     "nodes": 9,
+     "states": 9,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 16926971,
+        "materials": [
+         2,
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 5
+     },
+     "stochastic": false
+    },
+    "S_extra_field": {
+     "context": "S_extra_field",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": true,
+     "improves": true,
+     "gain": 7,
+     "new_items": 8,
+     "nodes": 61,
+     "states": 61,
+     "budget_exhausted": false,
+     "depth_exhausted": true,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 36521307,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         36521307
+        ],
+        "grave_added": [
+         16360142
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "extra_summon",
+       "cid": 59859086,
+       "materials": [
+        2,
+        1
+       ],
+       "added": {
+        "field_added": [
+         59859086
+        ],
+        "grave_added": [
+         16926971,
+         36521307
+        ]
+       },
+       "material_cids": [
+        16926971,
+        36521307
+       ],
+       "_stoch": false
+      },
+      {
+       "type": "activate",
+       "cid": 59859086,
+       "eid": "e1",
+       "zone": "emz",
+       "added": {
+        "field_added": [
+         36521307
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [
+       {
+        "cid": 30342076,
+        "materials": [
+         1
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 46947713,
+        "materials": [
+         1,
+         4
+        ],
+        "has_effect": true
+       },
+       {
+        "cid": 52698008,
+        "materials": [
+         4
+        ],
+        "has_effect": true
+       }
+      ],
+      "field_power": [
+       {
+        "cid": 36521307,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       },
+       {
+        "cid": 59859086,
+        "zone": "emz",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [
+       {
+        "type": "extra_summon",
+        "cid": 30342076,
+        "materials": [
+         1
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 46947713,
+        "materials": [
+         1,
+         4
+        ]
+       },
+       {
+        "type": "extra_summon",
+        "cid": 52698008,
+        "materials": [
+         4
+        ]
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 8
+     },
+     "stochastic": false
+    }
+   },
+   "contexts_b": {
+    "S0_lone": {
+     "context": "S0_lone",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 5,
+     "states": 5,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": null,
+     "capability": null,
+     "stochastic": false
+    },
+    "S1_filler": {
+     "context": "S1_filler",
+     "partner": null,
+     "effective": true,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 5,
+     "states": 5,
+     "budget_exhausted": false,
+     "depth_exhausted": false,
+     "trace": null,
+     "capability": null,
+     "stochastic": false
+    },
+    "S2_field_body": {
+     "context": "S2_field_body",
+     "error": "'emz'",
+     "effective": false,
+     "improves": false,
+     "nodes": 0
+    },
+    "S_post_starter": {
+     "context": "S_post_starter",
+     "error": "'emz'",
+     "effective": false,
+     "improves": false,
+     "nodes": 0
+    },
+    "S_extra_field": {
+     "context": "S_extra_field",
+     "error": "'emz'",
+     "effective": false,
+     "improves": false,
+     "nodes": 0
+    }
+   }
+  },
+  "compare_card_identity": {
+   "card": 36521307,
+   "overrides": {
+    "level_raw": 5
+   },
+   "base_roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "variant_roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "only_base": [
+    "normal_summon_body"
+   ],
+   "only_variant": []
+  },
+  "analyze_resource_conflicts": {
+   "hand": [
+    36521307,
+    16360142
+   ],
+   "conflicts": {
+    "duplicate_cards": [],
+    "hopt_duplicates": [],
+    "normal_summon_contention": [
+     16360142,
+     36521307
+    ],
+    "active_locks": [],
+    "same_name": []
+   },
+   "effective": true,
+   "max_cap": 13,
+   "top_trace": [
+    {
+     "type": "activate",
+     "cid": 36521307,
+     "eid": "e1",
+     "zone": "hand",
+     "added": {
+      "field_added": [
+       36521307
+      ],
+      "grave_added": [
+       27182739
+      ]
+     },
+     "_stoch": false
+    },
+    {
+     "type": "activate",
+     "cid": 16360142,
+     "eid": "e1",
+     "zone": "hand",
+     "added": {
+      "field_added": [
+       16360142
+      ]
+     },
+     "_stoch": false
+    },
+    {
+     "type": "trigger",
+     "cid": 36521307,
+     "eid": "e3",
+     "zone": "mzone",
+     "added": {
+      "hand_added": [
+       14025912
+      ]
+     },
+     "_stoch": false
+    }
+   ],
+   "top_capability": {
+    "effective": true,
+    "terminal": [],
+    "extra": [
+     {
+      "cid": 30342076,
+      "materials": [
+       1
+      ],
+      "has_effect": true
+     },
+     {
+      "cid": 52698008,
+      "materials": [
+       1,
+       2
+      ],
+      "has_effect": true
+     },
+     {
+      "cid": 59859086,
+      "materials": [
+       1,
+       2
+      ],
+      "has_effect": true
+     },
+     {
+      "cid": 85692042,
+      "materials": [
+       1,
+       2
+      ],
+      "has_effect": true
+     }
+    ],
+    "field_power": [
+     {
+      "cid": 36521307,
+      "zone": "mzone",
+      "reason": "special_summoned_value"
+     },
+     {
+      "cid": 16360142,
+      "zone": "mzone",
+      "reason": "special_summoned_value"
+     }
+    ],
+    "actions": [
+     {
+      "type": "activate",
+      "cid": 14025912,
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 27182739,
+      "eid": "e1"
+     },
+     {
+      "type": "extra_summon",
+      "cid": 30342076,
+      "materials": [
+       1
+      ]
+     },
+     {
+      "type": "extra_summon",
+      "cid": 30342076,
+      "materials": [
+       2
+      ]
+     },
+     {
+      "type": "extra_summon",
+      "cid": 52698008,
+      "materials": [
+       1,
+       2
+      ]
+     },
+     {
+      "type": "extra_summon",
+      "cid": 59859086,
+      "materials": [
+       1,
+       2
+      ]
+     },
+     {
+      "type": "extra_summon",
+      "cid": 85692042,
+      "materials": [
+       1,
+       2
+      ]
+     }
+    ],
+    "extra_normal": false,
+    "pending": 0,
+    "cap_count": 13
+   }
+  },
+  "explain_role": "starter_direct：直接动点；extender_pre：前场补点；extender_post：后场补点；extender_any：补点；search_access：有可检索目标；engine_piece：展开件；material_for_extra：额外素材；terminal_resource：终场资源；normal_summon_body：通召身板"
+ },
+ "no_hand_composite_score": true,
+ "elapsed_s": 2.0
+}

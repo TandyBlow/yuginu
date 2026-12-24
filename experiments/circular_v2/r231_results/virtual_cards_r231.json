@@ -1,0 +1,2942 @@
+{
+ "schema": "r231_virtual_cards_v1",
+ "rows": [
+  {
+   "label": "F",
+   "cid": 910001001,
+   "deck": "virtual_F",
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [],
+    "triggers": [],
+    "supply_kinds": [
+     "self_summon"
+    ],
+    "demand_kinds": [
+     "free_mzone"
+    ],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": false,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": true,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": false
+   },
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001001,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001001
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001001,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001001,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001001
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001001,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001001,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001001
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001001,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001001,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001001
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001001,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S1_filler": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001001,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001001
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001001,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001001,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001001
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001001,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_post_starter": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 2,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001001,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001001
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001001,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_extra_field": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001001,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001001
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001001,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    }
+   },
+   "expected": [
+    "extender conditional single-field-value"
+   ]
+  },
+  {
+   "label": "G",
+   "cid": 910001002,
+   "deck": "virtual_G",
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "random_gain",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [],
+    "triggers": [],
+    "supply_kinds": [
+     "self_summon",
+     "draw"
+    ],
+    "demand_kinds": [
+     "free_mzone"
+    ],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": false,
+    "has_send": false,
+    "has_draw": true,
+    "has_self_ss": true,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": false
+   },
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001002,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001002
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001002,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001002,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001002
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001002,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001002,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "field_added": [
+          910001002
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001002,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "random_gain": [
+     {
+      "reason": "draw or top-deck randomness"
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001002,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001002
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001002,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S1_filler": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001002,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001002
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001002,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001002,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001002
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001002,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_post_starter": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 2,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001002,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001002
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001002,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_extra_field": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001002,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "field_added": [
+         910001002
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001002,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    }
+   },
+   "expected": [
+    "F",
+    "random draw"
+   ]
+  },
+  {
+   "label": "H",
+   "cid": 910001003,
+   "deck": "virtual_H",
+   "roles": [
+    "starter_direct",
+    "starter_extender",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "search_access",
+    "engine_piece",
+    "terminal_resource",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [],
+    "triggers": [],
+    "supply_kinds": [
+     "self_summon",
+     "search"
+    ],
+    "demand_kinds": [
+     "free_mzone"
+    ],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": true,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": true,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": true
+   },
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001003,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001012
+         ],
+         "field_added": [
+          910001003
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "set_trap",
+        "cid": 910001012,
+        "added": {
+         "szone_added": [
+          910001012
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [
+        {
+         "cid": 910001012,
+         "zone": "szone",
+         "eid": "e1",
+         "reason": "active"
+        }
+       ],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001003,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 2
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001003,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001012
+         ],
+         "field_added": [
+          910001003
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "set_trap",
+        "cid": 910001012,
+        "added": {
+         "szone_added": [
+          910001012
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [
+        {
+         "cid": 910001012,
+         "zone": "szone",
+         "eid": "e1",
+         "reason": "active"
+        }
+       ],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001003,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 2
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001003,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001012
+         ],
+         "field_added": [
+          910001003
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "set_trap",
+        "cid": 910001012,
+        "added": {
+         "szone_added": [
+          910001012
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [
+        {
+         "cid": 910001012,
+         "zone": "szone",
+         "eid": "e1",
+         "reason": "active"
+        }
+       ],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001003,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 2
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "starter_extender": [
+     {
+      "starter": [
+       "starter_direct"
+      ],
+      "extender_contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "search_access": [
+     {
+      "reason": "deterministic search target exists"
+     }
+    ],
+    "terminal_resource": [
+     {
+      "reason": "terminal/restriction effect",
+      "search_terminal": true
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 2,
+     "new_items": 2,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001003,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001012
+        ],
+        "field_added": [
+         910001003
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "set_trap",
+       "cid": 910001012,
+       "added": {
+        "szone_added": [
+         910001012
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [
+       {
+        "cid": 910001012,
+        "zone": "szone",
+        "eid": "e1",
+        "reason": "active"
+       }
+      ],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001003,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 2
+     }
+    },
+    "S1_filler": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 2,
+     "new_items": 2,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001003,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001012
+        ],
+        "field_added": [
+         910001003
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "set_trap",
+       "cid": 910001012,
+       "added": {
+        "szone_added": [
+         910001012
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [
+       {
+        "cid": 910001012,
+        "zone": "szone",
+        "eid": "e1",
+        "reason": "active"
+       }
+      ],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001003,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 2
+     }
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 2,
+     "new_items": 2,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001003,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001012
+        ],
+        "field_added": [
+         910001003
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "set_trap",
+       "cid": 910001012,
+       "added": {
+        "szone_added": [
+         910001012
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [
+       {
+        "cid": 910001012,
+        "zone": "szone",
+        "eid": "e1",
+        "reason": "active"
+       }
+      ],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001003,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 2
+     }
+    },
+    "S_post_starter": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 2,
+     "new_items": 2,
+     "nodes": 3,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001003,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001012
+        ],
+        "field_added": [
+         910001003
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "set_trap",
+       "cid": 910001012,
+       "added": {
+        "szone_added": [
+         910001012
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [
+       {
+        "cid": 910001012,
+        "zone": "szone",
+        "eid": "e1",
+        "reason": "active"
+       }
+      ],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001003,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 2
+     }
+    },
+    "S_extra_field": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 2,
+     "new_items": 2,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001003,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001012
+        ],
+        "field_added": [
+         910001003
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "set_trap",
+       "cid": 910001012,
+       "added": {
+        "szone_added": [
+         910001012
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [
+       {
+        "cid": 910001012,
+        "zone": "szone",
+        "eid": "e1",
+        "reason": "active"
+       }
+      ],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001003,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 2
+     }
+    }
+   },
+   "expected": [
+    "F",
+    "terminal resource"
+   ]
+  },
+  {
+   "label": "I",
+   "cid": 910001004,
+   "deck": "virtual_I",
+   "roles": [
+    "starter_conditional",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "search_access",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [],
+    "triggers": [],
+    "supply_kinds": [
+     "self_summon",
+     "search"
+    ],
+    "demand_kinds": [
+     "free_mzone",
+     "have_zone"
+    ],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": true,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": true,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": false
+   },
+   "evidence": {
+    "starter_conditional": [
+     {
+      "context": "S_field_vs_reveal",
+      "partner": 910001010,
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001004,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001011
+         ],
+         "field_added": [
+          910001004
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001004,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001004,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001011
+         ],
+         "field_added": [
+          910001004
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001004,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_post_starter",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001004,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001011
+         ],
+         "field_added": [
+          910001004
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001004,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     },
+     {
+      "context": "S1_partner",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001010,
+        "added": {
+         "field_added": [
+          910001010
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "activate",
+        "cid": 910001004,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001011
+         ],
+         "field_added": [
+          910001004
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001004,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body",
+       "S_post_starter"
+      ]
+     }
+    ],
+    "search_access": [
+     {
+      "reason": "deterministic search target exists"
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S1_filler": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001004,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "field_added": [
+         910001004
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001004,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_post_starter": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 2,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001004,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "field_added": [
+         910001004
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001004,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_extra_field": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S1_partner": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001010,
+       "added": {
+        "field_added": [
+         910001010
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "activate",
+       "cid": 910001004,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "field_added": [
+         910001004
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001004,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_field_vs_reveal": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 4,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001004,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "field_added": [
+         910001004
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001004,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_gy_target_l2": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S_gy_target_archetype": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S_removed_archetype": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    }
+   },
+   "expected": [
+    "field value",
+    "deterministic expansion"
+   ]
+  },
+  {
+   "label": "J",
+   "cid": 910001005,
+   "deck": "virtual_J",
+   "roles": [
+    "support",
+    "hand_brick"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [],
+    "triggers": [],
+    "supply_kinds": [
+     "extra_normal_summon"
+    ],
+    "demand_kinds": [],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": false,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": true,
+    "has_search": false,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": false,
+    "has_tokens": false,
+    "has_extra_normal": true,
+    "has_interaction": false,
+    "has_support": true,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": false
+   },
+   "evidence": {
+    "support": [
+     {
+      "reason": "support/protection/utility supply"
+     }
+    ],
+    "hand_brick": [
+     {
+      "states": [
+       "no_use_in_hand",
+       "no_start_alone"
+      ]
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S1_filler": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S2_field_body": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    },
+    "S_post_starter": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    }
+   },
+   "expected": [
+    "cannot standalone extender without consumer"
+   ]
+  },
+  {
+   "label": "K",
+   "cid": 910001006,
+   "deck": "virtual_K",
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [
+     "g:virtualK"
+    ],
+    "triggers": [
+     {
+      "eid": "e1",
+      "events": [
+       "SUMMON_SUCCESS"
+      ],
+      "subject_self": true
+     }
+    ],
+    "supply_kinds": [
+     "summon"
+    ],
+    "demand_kinds": [],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": false,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": false,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": true,
+    "search_terminal": false
+   },
+   "evidence": {
+    "starter_direct": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_pre": [
+     {
+      "context": "S2_field_body",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_post": [
+     {
+      "context": "S_gy_target_l2",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     },
+     {
+      "context": "S_gy_target_archetype",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     },
+     {
+      "context": "S_removed_archetype",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     },
+     {
+      "context": "S1_partner",
+      "trace": [
+       {
+        "type": "normal_summon",
+        "cid": 910001006,
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       },
+       {
+        "type": "trigger",
+        "cid": 910001006,
+        "eid": "e1",
+        "zone": "mzone",
+        "added": {
+         "field_added": [
+          910001006
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [
+        {
+         "cid": 910001006,
+         "zone": "mzone",
+         "reason": "special_summoned_value"
+        }
+       ],
+       "actions": [],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "extender_any": [
+     {
+      "contexts": [
+       "S2_field_body"
+      ]
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": true,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S1_filler": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_post_starter": {
+     "effective": false,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 1,
+     "trace": null,
+     "capability": null
+    },
+    "S1_partner": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 6,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_field_vs_reveal": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_gy_target_l2": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_gy_target_archetype": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S_removed_archetype": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "normal_summon",
+       "cid": 910001006,
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      },
+      {
+       "type": "trigger",
+       "cid": 910001006,
+       "eid": "e1",
+       "zone": "mzone",
+       "added": {
+        "field_added": [
+         910001006
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [
+       {
+        "cid": 910001006,
+        "zone": "mzone",
+        "reason": "special_summoned_value"
+       }
+      ],
+      "actions": [],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    }
+   },
+   "expected": [
+    "independent starter"
+   ]
+  },
+  {
+   "label": "L",
+   "cid": 910001007,
+   "deck": "virtual_L",
+   "roles": [
+    "starter_indirect",
+    "search_access",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static": {
+    "semantic_status": "ok",
+    "v2_present": true,
+    "effects": 1,
+    "unmodeled": [],
+    "hopt_keys": [
+     "g:virtualL"
+    ],
+    "triggers": [],
+    "supply_kinds": [
+     "search"
+    ],
+    "demand_kinds": [
+     "consume_self"
+    ],
+    "called_by": [],
+    "deck_target": false,
+    "extra_material_for": [],
+    "material_for_extra": false,
+    "grave_usable": false,
+    "hand_usable": true,
+    "normal_summonable": true,
+    "requires_tribute": false,
+    "cannot_normal_summon": false,
+    "is_extra": false,
+    "is_vanilla": false,
+    "has_search": true,
+    "has_send": false,
+    "has_draw": false,
+    "has_self_ss": false,
+    "has_tokens": false,
+    "has_extra_normal": false,
+    "has_interaction": false,
+    "has_support": false,
+    "has_terminal": false,
+    "has_revive": false,
+    "extra_summon_effect": false,
+    "has_deck_ss": false,
+    "search_terminal": false
+   },
+   "evidence": {
+    "starter_indirect": [
+     {
+      "context": "S0_lone",
+      "trace": [
+       {
+        "type": "activate",
+        "cid": 910001007,
+        "eid": "e1",
+        "zone": "hand",
+        "added": {
+         "hand_added": [
+          910001011
+         ],
+         "grave_added": [
+          910001007
+         ]
+        },
+        "_stoch": false
+       }
+      ],
+      "capability": {
+       "effective": true,
+       "terminal": [],
+       "extra": [],
+       "field_power": [],
+       "actions": [
+        {
+         "type": "activate",
+         "cid": 910001011,
+         "eid": "e1"
+        }
+       ],
+       "extra_normal": false,
+       "pending": 0,
+       "cap_count": 1
+      }
+     }
+    ],
+    "search_access": [
+     {
+      "reason": "deterministic search target exists"
+     }
+    ],
+    "engine_piece": [
+     {
+      "called_by": [],
+      "grave_usable": false,
+      "extra_summon_effect": false,
+      "has_deck_ss": false,
+      "has_revive": false,
+      "reveal_partners": []
+     }
+    ],
+    "normal_summon_body": [
+     {
+      "reason": "level 1-4 normal summons"
+     }
+    ]
+   },
+   "contexts": {
+    "S0_lone": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001007,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "grave_added": [
+         910001007
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [],
+      "actions": [
+       {
+        "type": "activate",
+        "cid": 910001011,
+        "eid": "e1"
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S1_filler": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": true,
+     "gain": 1,
+     "new_items": 1,
+     "nodes": 5,
+     "trace": [
+      {
+       "type": "activate",
+       "cid": 910001007,
+       "eid": "e1",
+       "zone": "hand",
+       "added": {
+        "hand_added": [
+         910001011
+        ],
+        "grave_added": [
+         910001007
+        ]
+       },
+       "_stoch": false
+      }
+     ],
+     "capability": {
+      "effective": true,
+      "terminal": [],
+      "extra": [],
+      "field_power": [],
+      "actions": [
+       {
+        "type": "activate",
+        "cid": 910001011,
+        "eid": "e1"
+       }
+      ],
+      "extra_normal": false,
+      "pending": 0,
+      "cap_count": 1
+     }
+    },
+    "S2_field_body": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 4,
+     "trace": null,
+     "capability": null
+    },
+    "S_post_starter": {
+     "effective": true,
+     "baseline_effective": false,
+     "improves": false,
+     "gain": 0,
+     "new_items": 0,
+     "nodes": 2,
+     "trace": null,
+     "capability": null
+    }
+   },
+   "expected": [
+    "indirect starter"
+   ]
+  }
+ ],
+ "extra": {
+  "J_with_target": {
+   "context": "S1_partner",
+   "improves": true,
+   "gain": 1,
+   "effective": true,
+   "trace": [
+    {
+     "type": "activate",
+     "cid": 910001005,
+     "eid": "e1",
+     "zone": "hand",
+     "added": {
+      "grave_added": [
+       910001005
+      ]
+     },
+     "_stoch": false
+    }
+   ],
+   "capability": {
+    "effective": true,
+    "terminal": [],
+    "extra": [],
+    "field_power": [],
+    "actions": [],
+    "extra_normal": true,
+    "pending": 0,
+    "cap_count": 1
+   },
+   "actions_before": [
+    "activate",
+    "normal_summon"
+   ]
+  },
+  "J_floo_partner": {
+   "context": "S1_partner",
+   "partner": 14558127,
+   "partner_name": "灰流丽",
+   "improves": true,
+   "effective": true,
+   "gain": 0,
+   "trace": [
+    {
+     "type": "activate",
+     "cid": 910001005,
+     "eid": "e1",
+     "zone": "hand",
+     "added": {
+      "grave_added": [
+       910001005
+      ]
+     },
+     "_stoch": false
+    }
+   ]
+  }
+ },
+ "note": "虚拟卡仅在内存注册，不改 MDPro3 或数据库。",
+ "elapsed_s": 0.027
+}

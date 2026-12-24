@@ -1,0 +1,128 @@
+{
+ "schema": "r231_virtual_identity_v1",
+ "F_identity": {
+  "F_level4": {
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static_material": false,
+   "static_requires_tribute": false
+  },
+  "F_level5": {
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "engine_piece"
+   ],
+   "static_material": false,
+   "static_requires_tribute": true
+  },
+  "F_normal_identity": {
+   "roles": [
+    "support",
+    "normal_summon_body",
+    "hand_brick"
+   ],
+   "static_material": false,
+   "static_requires_tribute": false
+  },
+  "F_light_fiend_identity": {
+   "roles": [
+    "starter_direct",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "engine_piece",
+    "normal_summon_body"
+   ],
+   "static_material": false,
+   "static_requires_tribute": false
+  },
+  "rank4_material_actions": 1,
+  "rank5_material_actions_with_lvl5": 1,
+  "F_level4_vs_rank4_material": true,
+  "F_level5_vs_rank4_material": false,
+  "F_level5_vs_rank5_material": true
+ },
+ "H_identity": {
+  "no_suitable_trap": {
+   "roles": [
+    "support",
+    "normal_summon_body",
+    "hand_brick"
+   ],
+   "static_material": false,
+   "static_requires_tribute": false
+  },
+  "normal_terminal_trap": {
+   "roles": [
+    "starter_direct",
+    "starter_extender",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "search_access",
+    "engine_piece",
+    "terminal_resource",
+    "normal_summon_body"
+   ],
+   "static_material": false,
+   "static_requires_tribute": false
+  },
+  "labrynth_env": {
+   "roles": [
+    "starter_direct",
+    "starter_extender",
+    "extender_pre",
+    "extender_post",
+    "extender_any",
+    "search_access",
+    "engine_piece",
+    "material_for_extra",
+    "terminal_resource",
+    "normal_summon_body"
+   ],
+   "static_material": true,
+   "static_requires_tribute": false
+  }
+ },
+ "J_identity": {
+  "normal_unused": {
+   "j_activation_reachable": true,
+   "extra_normal_capability": true,
+   "nodes": 5
+  },
+  "normal_used": {
+   "j_activation_reachable": true,
+   "extra_normal_capability": true,
+   "nodes": 2
+  },
+  "no_target": {
+   "j_activation_reachable": true,
+   "extra_normal_capability": false
+  }
+ },
+ "K_identity": {
+  "extra_deck_present": {
+   "extra_actions_before_lock": 2,
+   "extra_actions_after_lock": 0,
+   "lock_changed_actions": true
+  },
+  "extra_combo_already_done": {
+   "extra_actions": 0,
+   "lock_effect": "none"
+  },
+  "pre_activation_extra_actions_before": 1,
+  "pre_activation_extra_actions_after": 0,
+  "pre_lock_blocks_extra": true
+ },
+ "elapsed_s": 0.072,
+ "note": "所有虚拟变体仅在内存注册；锁效果按可达动作集合差异计算。"
+}

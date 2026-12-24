@@ -1,0 +1,220 @@
+{
+ "acceptance": {
+  "user_entries": 31,
+  "user_passed": 30,
+  "heldout_non_disputed_entries": 67,
+  "heldout_non_disputed_passed": 66,
+  "heldout_disputed_entries": 35,
+  "heldout_disputed_passed": 30,
+  "unknown": 21,
+  "role_metrics_n": {
+   "engine_piece": 1,
+   "extender_any": 4,
+   "extender_post": 1,
+   "extender_pre": 3,
+   "hand_brick": 12,
+   "interaction": 1,
+   "material_for_extra": 2,
+   "random_gain": 2,
+   "revive_utility": 2,
+   "search_access": 5,
+   "starter_any": 8,
+   "starter_conditional": 2,
+   "starter_direct": 21,
+   "starter_extender": 1,
+   "starter_indirect": 3,
+   "starter_pseudo": 3,
+   "support": 5
+  },
+  "nodes": 5953,
+  "budget_exhausted_rows": 48,
+  "semantic_status": {
+   "null": 133
+  }
+ },
+ "engine": {
+  "probes": 16,
+  "sequences": 14,
+  "verified": 10,
+  "unverified": 4,
+  "errors": 0,
+  "unimplemented_rules": 4
+ },
+ "starter_quality": {
+  "environments": 8,
+  "dimensions": 16,
+  "pairwise": {
+   "pure_archetype": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "non_archetype_dependent": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "no_normal_dependent": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "incomparable",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "incomparable",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "many_hand_costs": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "gy_limited": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "few_search_targets": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "duplicate_opening": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   },
+   "contest_normal": {
+    "A_vs_B": "incomparable",
+    "A_vs_C": "a_dominates_b",
+    "A_vs_D": "incomparable",
+    "B_vs_C": "a_dominates_b",
+    "B_vs_D": "incomparable",
+    "C_vs_D": "incomparable"
+   }
+  }
+ },
+ "counterfactual": {
+  "rows": 21
+ },
+ "virtual_cards": {
+  "rows": 7
+ },
+ "virtual_identity": {
+  "F_identity": [
+   "F_level4",
+   "F_level5",
+   "F_normal_identity",
+   "F_light_fiend_identity",
+   "rank4_material_actions",
+   "rank5_material_actions_with_lvl5",
+   "F_level4_vs_rank4_material",
+   "F_level5_vs_rank4_material",
+   "F_level5_vs_rank5_material"
+  ],
+  "H_identity": [
+   "no_suitable_trap",
+   "normal_terminal_trap",
+   "labrynth_env"
+  ],
+  "J_identity": [
+   "normal_unused",
+   "normal_used",
+   "no_target"
+  ],
+  "K_identity": [
+   "extra_deck_present",
+   "extra_combo_already_done",
+   "pre_activation_extra_actions_before",
+   "pre_activation_extra_actions_after",
+   "pre_lock_blocks_extra"
+  ]
+ },
+ "hand_api": {
+  "sample_envs": 6,
+  "r24_cases": 10
+ },
+ "audit": {
+  "r23_reported": {
+   "user": {
+    "total": 21,
+    "matched": 21,
+    "match_rate": 1.0,
+    "assertion_total": 42,
+    "miss_rows": 0,
+    "unexpected_rows": 0,
+    "multi_role_cards": 17,
+    "partial_or_conditional": 18
+   },
+   "heldout": {
+    "total": 30,
+    "matched": 27,
+    "match_rate": 0.9,
+    "assertion_total": 76,
+    "miss_rows": 2,
+    "unexpected_rows": 1,
+    "multi_role_cards": 26,
+    "partial_or_conditional": 26
+   }
+  },
+  "r23_original_recomputed": {
+   "user_cards_matched": 21,
+   "user_cards_total": 21,
+   "heldout_cards_matched": 27,
+   "heldout_cards_total": 30
+  },
+  "r23_true_acceptance_with_corrected_expectations": {
+   "user_cards_matched": 17,
+   "user_cards_total": 21,
+   "lenient_excluding_fire_test_design": 18,
+   "note": "篝火按原 hero 环境测不出目标，属测试环境不足；严格计为未通过，宽限计为测试设计问题。"
+  },
+  "r231_user_frozen_eval": {
+   "entries_passed": 30,
+   "entries_total": 31,
+   "cards_all_pass": 20,
+   "cards_total": 21
+  },
+  "r23_heldout_rechecked_with_r231_model": {
+   "passed": 17,
+   "total": 30
+  },
+  "conflict_cards": [
+   9396662,
+   32807846,
+   85106525,
+   92895501
+  ]
+ },
+ "run": {
+  "steps": [
+   "acceptance",
+   "audit",
+   "counterfactual",
+   "virtual_cards",
+   "virtual_identity",
+   "starter_quality",
+   "engine",
+   "hand_api"
+  ],
+  "elapsed_s": 14.466,
+  "rss_before": 24633344,
+  "rss_after": 202948608
+ }
+}

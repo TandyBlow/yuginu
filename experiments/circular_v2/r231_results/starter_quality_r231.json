@@ -1,0 +1,1388 @@
+{
+ "schema": "r231_starter_quality_v1",
+ "dimensions": [
+  "hand_count_needed",
+  "hand_cost_kind",
+  "normal_summon_cost",
+  "extra_normal_cost",
+  "deterministic_followup_steps",
+  "searchable_targets",
+  "targets_with_different_uses",
+  "usable_field_value",
+  "main_deck_targets_consumed",
+  "extra_deck_resources_consumed",
+  "target_remains_in_deck",
+  "hopt_key_present",
+  "actions_disabled_by_locks",
+  "reuse_on_duplicate",
+  "usable_after_another_starter",
+  "retained_expansion_after_interruption"
+ ],
+ "matrix": {
+  "pure_archetype": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_pure_archetype"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_pure_archetype"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_pure_archetype"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_pure_archetype"
+   }
+  },
+  "non_archetype_dependent": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 33,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_non_archetype_dependent"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 33,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_non_archetype_dependent"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 33,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_non_archetype_dependent"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 66,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_non_archetype_dependent"
+   }
+  },
+  "no_normal_dependent": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_no_normal_dependent"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_no_normal_dependent"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 40,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_no_normal_dependent"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 5,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_no_normal_dependent"
+   }
+  },
+  "many_hand_costs": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_many_hand_costs"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_many_hand_costs"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_many_hand_costs"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_many_hand_costs"
+   }
+  },
+  "gy_limited": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 5,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_gy_limited"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 5,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_gy_limited"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 4,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_gy_limited"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 4,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_gy_limited"
+   }
+  },
+  "few_search_targets": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 4,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_few_search_targets"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 4,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_few_search_targets"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 3,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_few_search_targets"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 3,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_few_search_targets"
+   }
+  },
+  "duplicate_opening": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_duplicate_opening"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_duplicate_opening"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_duplicate_opening"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_duplicate_opening"
+   }
+  },
+  "contest_normal": {
+   "A": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003001,
+    "deck": "starter_contest_normal"
+   },
+   "B": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 2,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 7,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003002,
+    "deck": "starter_contest_normal"
+   },
+   "C": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "none"
+     ],
+     "normal_summon_cost": true,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 1,
+     "searchable_targets": 39,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 1,
+     "main_deck_targets_consumed": 0,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": false,
+     "actions_disabled_by_locks": 0,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_pre",
+     "extender_post",
+     "extender_any",
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "cid": 910003003,
+    "deck": "starter_contest_normal"
+   },
+   "D": {
+    "dimensions": {
+     "hand_count_needed": 1,
+     "hand_cost_kind": [
+      "self"
+     ],
+     "normal_summon_cost": false,
+     "extra_normal_cost": false,
+     "deterministic_followup_steps": 0,
+     "searchable_targets": 78,
+     "targets_with_different_uses": 6,
+     "usable_field_value": 2,
+     "main_deck_targets_consumed": 1,
+     "extra_deck_resources_consumed": 0,
+     "target_remains_in_deck": true,
+     "hopt_key_present": true,
+     "actions_disabled_by_locks": 3,
+     "reuse_on_duplicate": true,
+     "usable_after_another_starter": false,
+     "retained_expansion_after_interruption": null
+    },
+    "missing": {
+     "retained_expansion_after_interruption": "interruption/negation not modeled"
+    },
+    "roles": [
+     "starter_direct",
+     "extender_post",
+     "extender_any",
+     "search_access",
+     "engine_piece",
+     "material_for_extra",
+     "terminal_resource",
+     "normal_summon_body"
+    ],
+    "cid": 910003004,
+    "deck": "starter_contest_normal"
+   }
+  }
+ },
+ "pairwise_env": {
+  "pure_archetype": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "non_archetype_dependent": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "no_normal_dependent": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "incomparable",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "incomparable",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "many_hand_costs": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "gy_limited": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "few_search_targets": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "duplicate_opening": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  },
+  "contest_normal": {
+   "A_vs_B": "incomparable",
+   "A_vs_C": "a_dominates_b",
+   "A_vs_D": "incomparable",
+   "B_vs_C": "a_dominates_b",
+   "B_vs_D": "incomparable",
+   "C_vs_D": "incomparable"
+  }
+ },
+ "dimensions_changing_with_env": {
+  "A": {
+   "deterministic_followup_steps": {
+    "pure_archetype": 2,
+    "non_archetype_dependent": 2,
+    "no_normal_dependent": 1,
+    "many_hand_costs": 2,
+    "gy_limited": 2,
+    "few_search_targets": 2,
+    "duplicate_opening": 2,
+    "contest_normal": 2
+   },
+   "searchable_targets": {
+    "pure_archetype": 39,
+    "non_archetype_dependent": 33,
+    "no_normal_dependent": 39,
+    "many_hand_costs": 39,
+    "gy_limited": 39,
+    "few_search_targets": 39,
+    "duplicate_opening": 39,
+    "contest_normal": 39
+   },
+   "targets_with_different_uses": {
+    "pure_archetype": 7,
+    "non_archetype_dependent": 7,
+    "no_normal_dependent": 6,
+    "many_hand_costs": 7,
+    "gy_limited": 5,
+    "few_search_targets": 4,
+    "duplicate_opening": 7,
+    "contest_normal": 7
+   },
+   "usable_field_value": {
+    "pure_archetype": 2,
+    "non_archetype_dependent": 2,
+    "no_normal_dependent": 1,
+    "many_hand_costs": 2,
+    "gy_limited": 2,
+    "few_search_targets": 2,
+    "duplicate_opening": 2,
+    "contest_normal": 2
+   },
+   "main_deck_targets_consumed": {
+    "pure_archetype": 1,
+    "non_archetype_dependent": 1,
+    "no_normal_dependent": 0,
+    "many_hand_costs": 1,
+    "gy_limited": 1,
+    "few_search_targets": 1,
+    "duplicate_opening": 1,
+    "contest_normal": 1
+   }
+  },
+  "B": {
+   "deterministic_followup_steps": {
+    "pure_archetype": 2,
+    "non_archetype_dependent": 2,
+    "no_normal_dependent": 1,
+    "many_hand_costs": 2,
+    "gy_limited": 2,
+    "few_search_targets": 2,
+    "duplicate_opening": 2,
+    "contest_normal": 2
+   },
+   "searchable_targets": {
+    "pure_archetype": 39,
+    "non_archetype_dependent": 33,
+    "no_normal_dependent": 39,
+    "many_hand_costs": 39,
+    "gy_limited": 39,
+    "few_search_targets": 39,
+    "duplicate_opening": 39,
+    "contest_normal": 39
+   },
+   "targets_with_different_uses": {
+    "pure_archetype": 7,
+    "non_archetype_dependent": 7,
+    "no_normal_dependent": 6,
+    "many_hand_costs": 7,
+    "gy_limited": 5,
+    "few_search_targets": 4,
+    "duplicate_opening": 7,
+    "contest_normal": 7
+   },
+   "usable_field_value": {
+    "pure_archetype": 2,
+    "non_archetype_dependent": 2,
+    "no_normal_dependent": 1,
+    "many_hand_costs": 2,
+    "gy_limited": 2,
+    "few_search_targets": 2,
+    "duplicate_opening": 2,
+    "contest_normal": 2
+   }
+  },
+  "C": {
+   "searchable_targets": {
+    "pure_archetype": 39,
+    "non_archetype_dependent": 33,
+    "no_normal_dependent": 40,
+    "many_hand_costs": 39,
+    "gy_limited": 39,
+    "few_search_targets": 39,
+    "duplicate_opening": 39,
+    "contest_normal": 39
+   },
+   "targets_with_different_uses": {
+    "pure_archetype": 6,
+    "non_archetype_dependent": 6,
+    "no_normal_dependent": 6,
+    "many_hand_costs": 6,
+    "gy_limited": 4,
+    "few_search_targets": 3,
+    "duplicate_opening": 6,
+    "contest_normal": 6
+   },
+   "main_deck_targets_consumed": {
+    "pure_archetype": 0,
+    "non_archetype_dependent": 0,
+    "no_normal_dependent": 1,
+    "many_hand_costs": 0,
+    "gy_limited": 0,
+    "few_search_targets": 0,
+    "duplicate_opening": 0,
+    "contest_normal": 0
+   }
+  },
+  "D": {
+   "searchable_targets": {
+    "pure_archetype": 78,
+    "non_archetype_dependent": 66,
+    "no_normal_dependent": 78,
+    "many_hand_costs": 78,
+    "gy_limited": 78,
+    "few_search_targets": 78,
+    "duplicate_opening": 78,
+    "contest_normal": 78
+   },
+   "targets_with_different_uses": {
+    "pure_archetype": 6,
+    "non_archetype_dependent": 6,
+    "no_normal_dependent": 5,
+    "many_hand_costs": 6,
+    "gy_limited": 4,
+    "few_search_targets": 3,
+    "duplicate_opening": 6,
+    "contest_normal": 6
+   }
+  }
+ },
+ "no_weighted_sum": true,
+ "elapsed_s": 1.29,
+ "note": "维度向量不做归一化或加权求和；缺失项保留为 null。"
+}

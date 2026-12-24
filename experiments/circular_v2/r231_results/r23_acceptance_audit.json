@@ -1,0 +1,2348 @@
+{
+ "schema": "r231_audit_r23_v1",
+ "user_cards": [
+  {
+   "case": "A",
+   "cid": 81275020,
+   "deck": "speedroid",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "starter_direct"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "手卡空场自跳并触发检索"
+  },
+  {
+   "case": "B",
+   "cid": 36521307,
+   "deck": "zhanji",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "starter_direct",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "堆墓自身起跳并触发检索"
+  },
+  {
+   "case": "C",
+   "cid": 18319762,
+   "deck": "icebarrier_built",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_pseudo"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "material_for_extra",
+     "normal_summon_body",
+     "starter_pseudo"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S1_filler",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "starter_pseudo"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "需要丢弃一张手卡"
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "deck": "icebarrier_built",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_card_evaluation",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "extender_pre"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "normal_summon_body",
+     "search_access"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": {
+    "changed": true,
+    "reason": "R23 仅给补点且排除动点；用户定义镜魔师为劣质动点/优质展开件，正常召唤→Link-1→送墓检索反例需计入。",
+    "corrected_expected_present": [
+     "starter_any",
+     "extender_any"
+    ],
+    "corrected_expected_absent": []
+   },
+   "corrected_r231_results": [
+    {
+     "context": "S2_field_body",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "需要解放场上其他效果怪兽"
+  },
+  {
+   "case": "E",
+   "cid": 55144522,
+   "deck": "zhanji",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "plus_earner"
+   ],
+   "original_expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "plus_earner"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "random_gain"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "纯抽牌不产生展开资源"
+  },
+  {
+   "case": "F",
+   "cid": 32807846,
+   "deck": "hero",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct",
+    "search_access"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "search_access",
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": {
+    "changed": true,
+    "reason": "用户定义间接动点；检索战士族动点不自行建立展开，R23 误标直接动点。",
+    "corrected_expected_present": [
+     "starter_indirect",
+     "search_access"
+    ],
+    "corrected_expected_absent": [
+     "starter_direct"
+    ]
+   },
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_pre",
+      "search_access",
+      "starter_indirect",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "检索战士族并依赖卡组目标"
+  },
+  {
+   "case": "G",
+   "cid": 81439173,
+   "deck": "hero",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_indirect"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "starter_indirect"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "starter_extender",
+      "starter_indirect"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "堆墓需墓地触发卡承接"
+  },
+  {
+   "case": "H",
+   "cid": 83764718,
+   "deck": "zhanji",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "revive_utility"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "extender_pre",
+     "revive_utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    },
+    {
+     "context": "S_grave_target",
+     "roles": [
+      "engine_piece",
+      "extender_post",
+      "revive_utility"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "空墓地不能发动"
+  },
+  {
+   "case": "I",
+   "cid": 85106525,
+   "deck": "hero",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "search_access"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "search_access"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": {
+    "changed": true,
+    "reason": "R23 仅测 hero 无合法目标环境；在炎族环境可检索蛇眼动点，应识别动补一体，原测试不足以否定。",
+    "corrected_expected_present": [
+     "starter_any",
+     "extender_any"
+    ],
+    "corrected_expected_absent": [
+     "starter_direct"
+    ]
+   },
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "hand_brick"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "检索4星以下炎族；hero 无合法目标时仅条件检索"
+  },
+  {
+   "case": "J",
+   "cid": 92895501,
+   "deck": "vs",
+   "source": [
+    "user_provided_card_evaluation",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "extender_post"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "plus_earner"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": {
+    "changed": true,
+    "reason": "R23 标为 extender_post；用户判定为辅助卡，不自动转补点。",
+    "corrected_expected_present": [
+     "auxiliary"
+    ],
+    "corrected_expected_absent": [
+     "extender_any",
+     "starter_direct"
+    ]
+   },
+   "corrected_r231_results": [
+    {
+     "context": "S2_field_body",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "random_gain",
+      "support"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    },
+    {
+     "context": "S2_field_body_partner_dark",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "random_gain",
+      "support"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "需场上有可回手的本家怪兽"
+  },
+  {
+   "case": "J",
+   "cid": 9091064,
+   "deck": "vs",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_pseudo"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "material_for_extra",
+     "search_access",
+     "starter_pseudo",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S1_partner",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "material_for_extra",
+      "search_access",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    },
+    {
+     "context": "S_field_vs_reveal",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "search_access",
+      "starter_conditional",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "需展示另一张本家卡才能自跳；空手牌不可"
+  },
+  {
+   "case": "K",
+   "cid": 35552985,
+   "deck": "fiendsmith",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "starter_direct",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "interaction",
+      "starter_direct",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "赞圣一卡出衍生物连接镇魂棺"
+  },
+  {
+   "case": "K",
+   "cid": 2463794,
+   "deck": "fiendsmith",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "extender_post",
+    "material_for_extra"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "material_for_extra",
+      "support"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "镇魂棺需额外资源/场上载体"
+  },
+  {
+   "case": "K",
+   "cid": 11464648,
+   "deck": "fiendsmith",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "material_for_extra"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "brick_in_hand",
+     "engine_piece",
+     "extender_post",
+     "material_for_extra"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "额外融合怪兽不能从手卡直接起跳"
+  },
+  {
+   "case": "L",
+   "cid": 2511,
+   "deck": "labrynth",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "utility"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra",
+      "normal_summon_body",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "狂时钟服务盖放回合发动"
+  },
+  {
+   "case": "L",
+   "cid": 1225009,
+   "deck": "labrynth",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_any"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "plus_earner",
+     "revive_utility",
+     "search_access",
+     "starter_direct",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "random_gain",
+      "search_access",
+      "starter_direct",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "召唤检索本家"
+  },
+  {
+   "case": "L",
+   "cid": 2347656,
+   "deck": "labrynth",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "interaction",
+      "material_for_extra",
+      "random_gain",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "拉比林斯依赖陷阱与连锁"
+  },
+  {
+   "case": "M",
+   "cid": 18940725,
+   "deck": "floowandereeze_built",
+   "source": [
+    "engine_verified_fact",
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "starter_direct",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "通召检索并追加召唤"
+  },
+  {
+   "case": "M",
+   "cid": 17827173,
+   "deck": "floowandereeze_built",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "extender_post",
+    "utility"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra",
+      "normal_summon_body",
+      "support"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    },
+    {
+     "context": "S_removed_archetype",
+     "roles": [
+      "engine_piece",
+      "extender_post",
+      "material_for_extra",
+      "normal_summon_body",
+      "starter_conditional",
+      "support"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "需除外区本家卡"
+  },
+  {
+   "case": "N",
+   "cid": 60303688,
+   "deck": "dogmatika",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    },
+    {
+     "context": "S_extra_field",
+     "roles": [
+      "engine_piece",
+      "material_for_extra",
+      "normal_summon_body",
+      "search_access",
+      "starter_conditional",
+      "support",
+      "terminal_resource"
+     ],
+     "passed": true,
+     "missing": [],
+     "unexpected": []
+    }
+   ],
+   "note": "通召/额外存在时自跳并检索"
+  },
+  {
+   "case": "N",
+   "cid": 1984618,
+   "deck": "dogmatika",
+   "source": [
+    "user_provided_definition"
+   ],
+   "original_expected_present": [
+    "starter_direct"
+   ],
+   "original_expected_absent": [],
+   "original_r23_result": {
+    "roles": [
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_results": [
+    {
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "search_access",
+      "starter_indirect",
+      "terminal_resource"
+     ],
+     "passed": false,
+     "missing": [
+      "starter_direct"
+     ],
+     "unexpected": []
+    }
+   ],
+   "note": "额外送墓加检索"
+  }
+ ],
+ "heldout_cards": [
+  {
+   "cid": 14558127,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any",
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "normal_summon_body"
+    ],
+    "passed": false,
+    "missing": [
+     "interaction"
+    ],
+    "unexpected": [
+     "brick_in_hand"
+    ]
+   },
+   "semantic_status": "partial",
+   "note": "手坑"
+  },
+  {
+   "cid": 10045474,
+   "deck": "labrynth",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "泡影"
+  },
+  {
+   "cid": 97268402,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "遮蒙者"
+  },
+  {
+   "cid": 73642296,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "passed": false,
+    "missing": [
+     "interaction"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "partial",
+   "note": "屋敷童"
+  },
+  {
+   "cid": 94145021,
+   "deck": "floowandereeze_built",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "锁鸟"
+  },
+  {
+   "cid": 23434538,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "G"
+  },
+  {
+   "cid": 24224830,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "interaction"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "墓指"
+  },
+  {
+   "cid": 65681983,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "interaction"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "抹指"
+  },
+  {
+   "cid": 49238328,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "plus_earner"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "plus_earner"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "random_gain"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "金满壶"
+  },
+  {
+   "cid": 84211599,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "search_access",
+    "utility"
+   ],
+   "original_expected_absent": [],
+   "original_r23_result": {
+    "roles": [
+     "starter_direct"
+    ],
+    "passed": false,
+    "missing": [
+     "search_access",
+     "utility"
+    ],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "random_gain",
+     "terminal_resource"
+    ],
+    "passed": false,
+    "missing": [
+     "search_access",
+     "utility"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "谦虚壶"
+  },
+  {
+   "cid": 40044918,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "starter_any"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_pre",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "天空侠"
+  },
+  {
+   "cid": 50720316,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "search_access",
+    "extender_post",
+    "engine_piece"
+   ],
+   "original_expected_absent": [
+    "starter_direct",
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "terminal_resource"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_post"
+    ],
+    "unexpected": [
+     "brick_in_hand"
+    ]
+   },
+   "semantic_status": "ok",
+   "note": "影雾女郎"
+  },
+  {
+   "cid": 9411399,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "extender_post",
+    "engine_piece"
+   ],
+   "original_expected_absent": [
+    "starter_direct",
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "brick_in_hand",
+     "engine_piece",
+     "extender_post",
+     "material_for_extra"
+    ],
+    "passed": false,
+    "missing": [],
+    "unexpected": [
+     "brick_in_hand"
+    ]
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "material_for_extra",
+     "starter_conditional"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "魔性人"
+  },
+  {
+   "cid": 21143940,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "extender_post",
+    "utility"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "brick_in_hand",
+     "engine_piece"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_post",
+     "utility"
+    ],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_post",
+     "utility"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "假面变化需场上英雄"
+  },
+  {
+   "cid": 59392529,
+   "deck": "hero",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "engine_piece",
+    "extender_post"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "plus_earner",
+     "revive_utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "random_gain",
+     "revive_utility",
+     "starter_conditional",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "partial",
+   "note": "液态侠需墓地目标"
+  },
+  {
+   "cid": 17946349,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "engine_piece",
+    "extender_post",
+    "material_for_extra"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "revive_utility",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "revive_utility",
+     "starter_conditional",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "径武需墓地目标"
+  },
+  {
+   "cid": 16360142,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "extender_any"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body",
+     "support"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_any"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "减武需场上怪兽"
+  },
+  {
+   "cid": 80965043,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "extender_any"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "normal_summon_body",
+     "support"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_any"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "加武需场上怪兽"
+  },
+  {
+   "cid": 85692042,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "material_for_extra",
+    "engine_piece"
+   ],
+   "original_expected_absent": [
+    "starter_any"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "revive_utility",
+     "search_access"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "material_for_extra",
+     "revive_utility",
+     "search_access",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "partial",
+   "note": "块斩机额外超量"
+  },
+  {
+   "cid": 87804365,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "utility"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "revive_utility",
+     "starter_conditional",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "revive_utility",
+     "starter_conditional",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "超阶乘需墓地与盖放"
+  },
+  {
+   "cid": 14025912,
+   "deck": "zhanji",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "revive_utility",
+    "extender_any"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_pre",
+     "revive_utility",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "revive_utility",
+     "starter_conditional",
+     "support"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "方程式需墓地斩机"
+  },
+  {
+   "cid": 53932291,
+   "deck": "speedroid",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "extender_any"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "starter_direct"
+    ],
+    "passed": false,
+    "missing": [],
+    "unexpected": [
+     "starter_direct"
+    ]
+   },
+   "semantic_status": "partial",
+   "note": "竹蜻蜓需风属性场上"
+  },
+  {
+   "cid": 53054833,
+   "deck": "speedroid",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "engine_piece",
+    "extender_post"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "revive_utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "revive_utility",
+     "starter_conditional"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "双球需墓地目标"
+  },
+  {
+   "cid": 88494899,
+   "deck": "icebarrier_built",
+   "source": [
+    "agent_inferred_from_text",
+    "expectation_modified_to_fit_implementation"
+   ],
+   "original_expected_present": [],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "brick_in_hand",
+     "engine_piece",
+     "material_for_extra"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": {
+    "changed": true,
+    "reason": "期望按模型缺失对手字段放宽，属实现适配。"
+   },
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "material_for_extra",
+     "starter_direct"
+    ],
+    "passed": false,
+    "missing": [],
+    "unexpected": [
+     "starter_direct"
+    ]
+   },
+   "semantic_status": "ok",
+   "note": "交灵师需对方场面差，本地模型无对手字段"
+  },
+  {
+   "cid": 23950192,
+   "deck": "icebarrier_built",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "normal_summon_body"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "术者持续限制"
+  },
+  {
+   "cid": 81275309,
+   "deck": "icebarrier_built",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_pre",
+     "interaction",
+     "material_for_extra",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "莱蓬持续效果"
+  },
+  {
+   "cid": 69680031,
+   "deck": "dogmatika",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "extender_any",
+    "interaction"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "interaction",
+     "material_for_extra",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "interaction",
+     "material_for_extra",
+     "starter_conditional",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_any"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "partial",
+   "note": "骑士需额外怪兽在场"
+  },
+  {
+   "cid": 80433039,
+   "deck": "floowandereeze_built",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "utility",
+    "extender_post",
+    "engine_piece"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "extender_pre",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "normal_summon_body",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_post"
+    ],
+    "unexpected": [
+     "brick_in_hand"
+    ]
+   },
+   "semantic_status": "partial",
+   "note": "鸵鸟通召除外墓地"
+  },
+  {
+   "cid": 54334420,
+   "deck": "floowandereeze_built",
+   "source": [
+    "agent_inferred_from_text",
+    "unverified_model_inference"
+   ],
+   "original_expected_present": [
+    "starter_any"
+   ],
+   "original_expected_absent": [
+    "brick_in_hand"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "starter_direct",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "extender_any",
+     "extender_pre",
+     "material_for_extra",
+     "normal_summon_body",
+     "search_access",
+     "support"
+    ],
+    "passed": false,
+    "missing": [
+     "starter_any"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "partial",
+   "note": "白头鹰通召检索上级"
+  },
+  {
+   "cid": 53212882,
+   "deck": "floowandereeze_built",
+   "source": [
+    "agent_inferred_from_text"
+   ],
+   "original_expected_present": [
+    "utility",
+    "extender_post"
+   ],
+   "original_expected_absent": [
+    "starter_direct"
+   ],
+   "original_r23_result": {
+    "roles": [
+     "engine_piece",
+     "extender_post",
+     "material_for_extra",
+     "utility"
+    ],
+    "passed": true,
+    "missing": [],
+    "unexpected": []
+   },
+   "modification": null,
+   "corrected_r231_result": {
+    "roles": [
+     "engine_piece",
+     "hand_brick",
+     "interaction",
+     "material_for_extra",
+     "support",
+     "terminal_resource"
+    ],
+    "passed": false,
+    "missing": [
+     "extender_post"
+    ],
+    "unexpected": []
+   },
+   "semantic_status": "ok",
+   "note": "雪猫头鹰追加通召"
+  }
+ ],
+ "summary": {
+  "r23_reported": {
+   "user": {
+    "total": 21,
+    "matched": 21,
+    "match_rate": 1.0,
+    "assertion_total": 42,
+    "miss_rows": 0,
+    "unexpected_rows": 0,
+    "multi_role_cards": 17,
+    "partial_or_conditional": 18
+   },
+   "heldout": {
+    "total": 30,
+    "matched": 27,
+    "match_rate": 0.9,
+    "assertion_total": 76,
+    "miss_rows": 2,
+    "unexpected_rows": 1,
+    "multi_role_cards": 26,
+    "partial_or_conditional": 26
+   }
+  },
+  "r23_original_recomputed": {
+   "user_cards_matched": 21,
+   "user_cards_total": 21,
+   "heldout_cards_matched": 27,
+   "heldout_cards_total": 30
+  },
+  "r23_true_acceptance_with_corrected_expectations": {
+   "user_cards_matched": 17,
+   "user_cards_total": 21,
+   "lenient_excluding_fire_test_design": 18,
+   "note": "篝火按原 hero 环境测不出目标，属测试环境不足；严格计为未通过，宽限计为测试设计问题。"
+  },
+  "r231_user_frozen_eval": {
+   "entries_passed": 30,
+   "entries_total": 31,
+   "cards_all_pass": 20,
+   "cards_total": 21
+  },
+  "r23_heldout_rechecked_with_r231_model": {
+   "passed": 17,
+   "total": 30
+  },
+  "conflict_cards": [
+   9396662,
+   32807846,
+   85106525,
+   92895501
+  ]
+ },
+ "elapsed_s": 0.535,
+ "note": "只读历史冻结文件；校正结果另存，不覆盖原报告。"
+}
