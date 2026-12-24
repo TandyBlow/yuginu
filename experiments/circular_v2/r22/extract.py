@@ -10,73 +10,9 @@ from . import resources as RS
 from .paths import sha_obj
 
 
-def _op_sig(op):
-    role = op.get("role") or {}
-    return {
-        "prompt": op.get("prompt"), "type": op.get("type"),
-        "code": op.get("code"), "desc": op.get("desc"),
-        "codes": sorted(op.get("codes") or []),
-        "value": op.get("value"), "loc": op.get("loc"),
-        "role": {k: role.get(k) for k in
-                 ("location", "zone", "patterns", "count", "at_least",
-                  "material_rule")} if role else None,
-    }
+from .extract_sig import tactic_signature
+from .extract_stats import CounterStage, db_stats
 
-
-def _req_sig(r):
-    k = r.get("kind")
-    if k == "card":
-        return (k, r.get("code"), r.get("zone"), r.get("count"),
-                bool(r.get("consume")))
-    if k == "generic_card":
-        return (k, r.get("zone"), tuple(r.get("patterns") or []),
-                r.get("count"), bool(r.get("consume")),
-                (r.get("material_rule") or {}).get("kind"))
-    if k in ("deck_card",):
-        return (k, r.get("code"), r.get("count"), bool(r.get("consume")))
-    if k in ("deck_count", "normal_summon"):
-        return (k, r.get("count"), bool(r.get("consume")))
-    if k == "lp":
-        return (k, r.get("amount"))
-    if k == "effect_use":
-        return (k, r.get("key"))
-    return (k, str(r.get("value")))
-
-
-def _out_sig(o):
-    k = o.get("kind")
-    if k == "card":
-        return (k, o.get("code"), o.get("zone"), o.get("count"),
-                o.get("source_zone"))
-    if k == "card_state":
-        return (k, o.get("code"), o.get("zone"), tuple(o.get("after") or []))
-    if k == "damage":
-        return (k, o.get("amount"))
-    if k == "lp_gain":
-        return (k, o.get("amount"))
-    return (k, str(o.get("opponent_lp")))
-
-
-def _restr_sig(r):
-    return tuple(sorted((k, str(r.get(k))) for k in
-                        ("kind", "value", "engine_code", "source", "scope")
-                        if r.get(k) is not None))
-
-
-def tactic_signature(ops, factors):
-    A = factors["A"]
-    return sha_obj({
-        "ops": [_op_sig(o) for o in ops],
-        "P": sorted(_req_sig(r) for r in factors["P"]),
-        "C": sorted(_req_sig(r) for r in factors["C"]),
-        "O": sorted(_out_sig(o) for o in factors["O"]),
-        "R": sorted(_restr_sig(r) for r in factors["R"]),
-        "effect_uses": sorted(set(a.get("hopt_key") or
-                                  f"{a.get('code')}:{a.get('desc')}"
-                                  for a in A.get("activations") or []
-                                  if a.get("type") in ("activate",
-                                                       "chain"))),
-    })
 
 
 def classify_stage(ops, factors, a):
@@ -225,43 +161,3 @@ def merge_into(db, tactics):
     return added
 
 
-def db_stats(tactics):
-    n = len(tactics)
-    src_tags = set()
-    win_tags, fail_tags = set(), set()
-    for t in tactics:
-        for s in t.get("support") or []:
-            src_tags.add(s.get("tag"))
-            (win_tags if s.get("win") else fail_tags).add(s.get("tag"))
-    n_ops = [len(t.get("ops") or []) for t in tactics]
-    n_p = [len(t.get("P") or []) for t in tactics]
-    n_c = [len(t.get("C") or []) for t in tactics]
-    n_o = [len(t.get("O") or []) for t in tactics]
-    n_r = [len(t.get("R") or []) for t in tactics]
-    return {
-        "n_tactics": n, "n_source_trajectories": len(src_tags),
-        "n_win_source_trajectories": len(win_tags),
-        "n_fail_source_trajectories": len(fail_tags),
-        "n_multi_source": sum(1 for t in tactics
-                              if t.get("n_sources", 1) > 1),
-        "n_with_restrictions": sum(1 for t in tactics if t.get("R")),
-        "n_with_generic_requirement": sum(
-            1 for t in tactics if any(
-                r.get("kind") == "generic_card" for r in
-                (t.get("P") or []) + (t.get("C") or []))),
-        "avg_ops": round(sum(n_ops) / n, 3) if n else 0,
-        "avg_P": round(sum(n_p) / n, 3) if n else 0,
-        "avg_C": round(sum(n_c) / n, 3) if n else 0,
-        "avg_O": round(sum(n_o) / n, 3) if n else 0,
-        "avg_R": round(sum(n_r) / n, 3) if n else 0,
-        "max_ops": max(n_ops) if n_ops else 0,
-        "stage_counts": dict(sorted(CounterStage(tactics).items())),
-    }
-
-
-def CounterStage(tactics):
-    c = defaultdict(int)
-    for t in tactics:
-        for s in t.get("stage") or []:
-            c[s] += 1
-    return c

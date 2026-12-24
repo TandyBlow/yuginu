@@ -1,0 +1,500 @@
+{
+ "deck": "zhanji",
+ "n_cards": 39,
+ "n_generic_reqs": 31,
+ "n_equivalence_classes": 8,
+ "n_cards_in_nontrivial_classes": 33,
+ "n_unique_vector_cards": 6,
+ "classes": [
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 10,
+   "cards": [
+    24842059,
+    30342076,
+    39138610,
+    46947713,
+    52698008,
+    59859086,
+    60303245,
+    61668670,
+    64211118,
+    68934651
+   ],
+   "names": [
+    "连环栗仔球",
+    "连接解码员",
+    "协心代码语者@火灵天星",
+    "转码语者",
+    "电子界小男巫",
+    "飞溅闪屏法师",
+    "转生炎兽 独角兔",
+    "G石人·水晶心",
+    "防火龙·暗流体-新电磁泄密风",
+    "防火龙·暗流体"
+   ],
+   "matched_requirements": 13,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_BE_EFFECT_TARGET",
+     "EFFECT_EXTRA_ATTACK",
+     "EFFECT_EXTRA_ATTACK_MONSTER",
+     "EFFECT_INDESTRUCTABLE_BATTLE",
+     "EFFECT_INDESTRUCTABLE_EFFECT",
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EFFECT_PIERCE",
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_CHAIN_NEGATED",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "attribute_change",
+     "banish",
+     "disable_card",
+     "disable_effect",
+     "grant_effect",
+     "negate_activation",
+     "negate_effect",
+     "restrict_special_summon",
+     "search",
+     "send_to_grave",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 8,
+   "cards": [
+    10045474,
+    14025912,
+    25311006,
+    57160136,
+    65681983,
+    79015062,
+    87804365,
+    89558743
+   ],
+   "names": [
+    "无限泡影",
+    "斩机方程式",
+    "三战之才",
+    "电脑网挖矿",
+    "抹杀之指名者",
+    "相连相系-协“艾”-",
+    "斩机超阶乘",
+    "小世界现象"
+   ],
+   "matched_requirements": 1,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_DISABLE_TRAPMONSTER",
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_DECK",
+     "EVENT_TO_HAND",
+     "banish",
+     "disable_card",
+     "disable_effect",
+     "grant_effect",
+     "negate_effect",
+     "negate_related_chain",
+     "restrict_special_summon",
+     "search",
+     "special_summon",
+     "to_deck",
+     "to_hand",
+     "trap_from_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 4,
+   "cards": [
+    16926971,
+    85692042,
+    88021907,
+    92422871
+   ],
+   "names": [
+    "防火剑刃龙",
+    "块斩机 算子达朗贝尔",
+    "块斩机 算子拉普拉斯",
+    "电子界无效亚龙"
+   ],
+   "matched_requirements": 12,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CHANGE_LEVEL",
+     "EFFECT_DESTROY_REPLACE",
+     "EVENT_CHAIN_NEGATED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "negate_activation",
+     "search",
+     "send_to_grave",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 3,
+   "cards": [
+    3723262,
+    20455229,
+    86605184
+   ],
+   "names": [
+    "男巫@火灵天星",
+    "防火防守者",
+    "防火守护者"
+   ],
+   "matched_requirements": 24,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_DESTROY_REPLACE",
+     "EFFECT_IMMUNE_EFFECT",
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EFFECT_SET_BASE_ATTACK_FINAL",
+     "EVENT_ATTACK_DISABLED",
+     "EVENT_CHANGE_POS",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "banish",
+     "change_position",
+     "grant_effect",
+     "negate_attack",
+     "restrict_special_summon",
+     "special_summon"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    14558127,
+    73642296
+   ],
+   "names": [
+    "灰流丽",
+    "屋敷童"
+   ],
+   "matched_requirements": 5,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_CHAIN_NEGATED",
+     "negate_activation",
+     "negate_effect"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    17946349,
+    27182739
+   ],
+   "names": [
+    "斩机 径武",
+    "斩机 西格马"
+   ],
+   "matched_requirements": 18,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_ADD_TYPE",
+     "EFFECT_CANNOT_TRIGGER",
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EFFECT_NONTUNER",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "grant_effect",
+     "negate_effect",
+     "restrict_special_summon",
+     "special_summon"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    23434538,
+    94145021
+   ],
+   "names": [
+    "增殖的G",
+    "小丑与锁鸟"
+   ],
+   "matched_requirements": 6,
+   "total_generic_requirements": 31,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_DRAW",
+     "EFFECT_CANNOT_TO_HAND",
+     "EVENT_CUSTOM:94145021",
+     "EVENT_DRAW",
+     "draw"
+    ]
+   ]
+  },
+  {
+   "category": "context_equivalent",
+   "n": 2,
+   "cards": [
+    42141493,
+    84192580
+   ],
+   "names": [
+    "欢聚友伴·茸茸长尾山雀",
+    "欢聚友伴·抖抖海月水母"
+   ],
+   "matched_requirements": 7,
+   "total_generic_requirements": 31,
+   "features_differ": false,
+   "provisions": [
+    [
+     "EVENT_DRAW",
+     "EVENT_TO_DECK",
+     "draw",
+     "restrict_activate",
+     "to_deck"
+    ]
+   ]
+  }
+ ],
+ "one_way_examples": [],
+ "material_only": [
+  {
+   "code": 39138610,
+   "name": "协心代码语者@火灵天星"
+  },
+  {
+   "code": 92422871,
+   "name": "电子界无效亚龙"
+  }
+ ],
+ "not_substitutable": [
+  3723262,
+  14025912,
+  14558127,
+  16360142,
+  16926971,
+  17946349,
+  20455229,
+  23434538,
+  24842059,
+  27182739,
+  30118811,
+  30342076,
+  36521307,
+  42141493,
+  46947713,
+  52698008,
+  57160136,
+  59438930,
+  59859086,
+  60303245,
+  61668670,
+  64211118,
+  65681983,
+  68934651,
+  71278040,
+  73642296,
+  74652966,
+  79015062,
+  85692042,
+  86605184,
+  87804365,
+  88021907,
+  89558743,
+  94145021
+ ],
+ "substitution_tests": [
+  {
+   "zone": "overlay",
+   "patterns": [
+    "attr:LIGHT",
+    "effect_monster",
+    "faceup_monster",
+    "level:4",
+    "level_le_4",
+    "monster",
+    "race:CYBERSE",
+    "zone:overlay"
+   ],
+   "accepted": 17946349,
+   "accepted_name": "斩机 径武",
+   "planner_accept": true,
+   "rejected": 3723262,
+   "rejected_name": "男巫@火灵天星",
+   "planner_reject": true
+  },
+  {
+   "zone": "mzone",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "race:CYBERSE",
+    "zone:mzone"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "mzone",
+   "patterns": [
+    "effect_monster",
+    "extra_deck_monster",
+    "faceup_monster",
+    "monster",
+    "non_tuner",
+    "race:CYBERSE",
+    "zone:mzone"
+   ],
+   "accepted": 16926971,
+   "accepted_name": "防火剑刃龙",
+   "planner_accept": true,
+   "rejected": 3723262,
+   "rejected_name": "男巫@火灵天星",
+   "planner_reject": true
+  },
+  {
+   "zone": "grave",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "race:CYBERSE",
+    "zone:grave"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level_le_4",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "overlay",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "non_tuner",
+    "race:CYBERSE",
+    "zone:overlay"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level_le_4",
+    "monster",
+    "race:CYBERSE",
+    "zone:hand"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  },
+  {
+   "zone": "mzone",
+   "patterns": [
+    "attr:DARK",
+    "effect_monster",
+    "faceup_monster",
+    "level:4",
+    "level_le_4",
+    "monster",
+    "non_tuner",
+    "race:CYBERSE",
+    "zone:mzone"
+   ],
+   "accepted": 3723262,
+   "accepted_name": "男巫@火灵天星",
+   "planner_accept": true,
+   "rejected": 10045474,
+   "rejected_name": "无限泡影",
+   "planner_reject": true
+  }
+ ],
+ "engine_substitution_evidence": "zhanji_composed_win.json replays real ocgcore win after plan chooses material codes not identical to source tactic sample; generic requirements and dynamic output bindings are verified by original-engine replay."
+}

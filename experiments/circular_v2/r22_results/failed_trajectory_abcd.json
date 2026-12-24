@@ -1,0 +1,276 @@
+{
+ "deck": "zhanji",
+ "seed": 14003,
+ "goal": {
+  "kind": "lethal",
+  "opp_lp": 8000
+ },
+ "split_definition": {
+  "empty": "no tactics",
+  "win_only": "tactics with >=1 winning trajectory support (local tactics, not full route replay)",
+  "failure_only": "tactics observed only in non-winning trajectories",
+  "union": "all tactics from frozen local DB"
+ },
+ "variants": {
+  "empty": {
+   "n_tactics": 0,
+   "n_graph_edges": 0,
+   "ok": false,
+   "win": false,
+   "verified": null,
+   "failure": "planner_exhausted",
+   "repair_success_attempt": null,
+   "n_attempts": 1,
+   "attempt_failures": [
+    {
+     "attempt": 1,
+     "stage": "planner",
+     "status": null,
+     "failure_category": null,
+     "failure_type": "exhausted",
+     "marked_suspect": null
+    }
+   ],
+   "planner_nodes_total": 1,
+   "provenance": {
+    "support_seeds_union": [],
+    "support_seeds_intersection": [],
+    "must_cross_trajectory": false,
+    "failure_only_tactics": [],
+    "uses_failure_only_tactic": false,
+    "n_steps": 0
+   },
+   "elapsed": 0.347,
+   "final_lp": null
+  },
+  "win_only": {
+   "n_tactics": 78,
+   "n_graph_edges": 78,
+   "ok": false,
+   "win": false,
+   "verified": null,
+   "failure": "planner_time_limit",
+   "repair_success_attempt": null,
+   "n_attempts": 4,
+   "attempt_failures": [
+    {
+     "attempt": 1,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_53b9e34287b2"
+    },
+    {
+     "attempt": 2,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_255b7d4a5874"
+    },
+    {
+     "attempt": 3,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_3b5c45280b4b"
+    },
+    {
+     "attempt": 4,
+     "stage": "planner",
+     "status": null,
+     "failure_category": null,
+     "failure_type": "time_limit",
+     "marked_suspect": null
+    }
+   ],
+   "planner_nodes_total": 4384,
+   "provenance": {
+    "support_seeds_union": [],
+    "support_seeds_intersection": [],
+    "must_cross_trajectory": false,
+    "failure_only_tactics": [],
+    "uses_failure_only_tactic": false,
+    "n_steps": 0
+   },
+   "elapsed": 6.462,
+   "final_lp": null
+  },
+  "failure_only": {
+   "n_tactics": 66,
+   "n_graph_edges": 66,
+   "ok": false,
+   "win": false,
+   "verified": null,
+   "failure": "planner_exhausted",
+   "repair_success_attempt": null,
+   "n_attempts": 1,
+   "attempt_failures": [
+    {
+     "attempt": 1,
+     "stage": "planner",
+     "status": null,
+     "failure_category": null,
+     "failure_type": "exhausted",
+     "marked_suspect": null
+    }
+   ],
+   "planner_nodes_total": 1,
+   "provenance": {
+    "support_seeds_union": [],
+    "support_seeds_intersection": [],
+    "must_cross_trajectory": false,
+    "failure_only_tactics": [],
+    "uses_failure_only_tactic": false,
+    "n_steps": 0
+   },
+   "elapsed": 0.038,
+   "final_lp": null
+  },
+  "union": {
+   "n_tactics": 144,
+   "n_graph_edges": 144,
+   "ok": true,
+   "win": true,
+   "verified": true,
+   "failure": null,
+   "repair_success_attempt": 12,
+   "n_attempts": 12,
+   "attempt_failures": [
+    {
+     "attempt": 1,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_a4d68032cf8d"
+    },
+    {
+     "attempt": 2,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_62e56b5c0202"
+    },
+    {
+     "attempt": 3,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_ce3d73070f43"
+    },
+    {
+     "attempt": 4,
+     "stage": "execute",
+     "status": "op_not_available",
+     "failure_category": "material_target_or_zone",
+     "failure_type": "op_not_available",
+     "marked_suspect": "t_a728d81a41b7"
+    },
+    {
+     "attempt": 5,
+     "stage": "execute",
+     "status": "op_not_available",
+     "failure_category": "material_target_or_zone",
+     "failure_type": "op_not_available",
+     "marked_suspect": "t_06591a682ba2"
+    },
+    {
+     "attempt": 6,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_53b9e34287b2"
+    },
+    {
+     "attempt": 7,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_255b7d4a5874"
+    },
+    {
+     "attempt": 8,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_5f364734ea5b"
+    },
+    {
+     "attempt": 9,
+     "stage": "execute",
+     "status": "prompt_mismatch",
+     "failure_category": "fixed_order_or_zone",
+     "failure_type": "prompt_mismatch",
+     "marked_suspect": "t_d1037268acb9"
+    },
+    {
+     "attempt": 10,
+     "stage": "execute",
+     "status": "goal_not_met",
+     "failure_category": "goal_resource_shortfall",
+     "failure_type": "goal_not_met",
+     "marked_suspect": "t_b0152c56576b"
+    },
+    {
+     "attempt": 11,
+     "stage": "execute",
+     "status": "goal_not_met",
+     "failure_category": "goal_resource_shortfall",
+     "failure_type": "goal_not_met",
+     "marked_suspect": "t_8237fb06a42b"
+    },
+    {
+     "attempt": 12,
+     "stage": "execute",
+     "status": "win",
+     "failure_category": null,
+     "failure_type": null,
+     "marked_suspect": null
+    }
+   ],
+   "planner_nodes_total": 9453,
+   "provenance": {
+    "support_seeds_union": [
+     14002,
+     14003,
+     14004,
+     14005
+    ],
+    "support_seeds_intersection": [],
+    "must_cross_trajectory": true,
+    "failure_only_tactics": [
+     "t_26390acfddb9",
+     "t_2324765f71ed"
+    ],
+    "uses_failure_only_tactic": true,
+    "n_steps": 9
+   },
+   "elapsed": 16.6,
+   "final_lp": [
+    0,
+    8000
+   ]
+  }
+ },
+ "wall_elapsed": 23.461,
+ "comparison": {
+  "union_wins": true,
+  "win_only_wins": false,
+  "failure_only_wins": false,
+  "union_uses_failure_only": true,
+  "union_must_cross_trajectory": true,
+  "union_planner_nodes": 9453,
+  "win_only_planner_nodes": 4384,
+  "failure_only_planner_nodes": 1,
+  "b_vs_d_mcnemar_seed_level_not_applicable": true,
+  "note": "single-seed paired diagnostic on dev seed; holdout evaluation is reported separately in eval_official_all"
+ }
+}

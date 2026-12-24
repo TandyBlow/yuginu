@@ -1,0 +1,557 @@
+{
+ "environment": {
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.3",
+  "cpu_count": 20,
+  "measurement_rss_mb": 21.84,
+  "psutil_available": true
+ },
+ "discovery": {
+  "zhanji": {
+   "n_tactics": 476,
+   "n_raw": 2532,
+   "dedup_ratio": 0.812,
+   "n_source_trajectories": 76,
+   "n_win_source_trajectories": 4,
+   "n_fail_source_trajectories": 72,
+   "engine_nodes": 4404,
+   "engine_steps": 37815,
+   "wall_elapsed": 13.083,
+   "seed_elapsed_sum": 19.032,
+   "nodes_per_sec_engine": 231.4,
+   "tactics_per_sec": 36.383,
+   "n_battle_observations": 76,
+   "db_json_bytes": 5964341,
+   "graph_json_bytes": 3872492,
+   "html_bytes": 2328411,
+   "isolation_violations": 0,
+   "avg_ops": 5.221,
+   "n_with_generic_requirement": 377
+  },
+  "yaosheng": {
+   "n_tactics": 285,
+   "n_raw": 1721,
+   "dedup_ratio": 0.8344,
+   "n_source_trajectories": 78,
+   "n_win_source_trajectories": 1,
+   "n_fail_source_trajectories": 77,
+   "engine_nodes": 4775,
+   "engine_steps": 47567,
+   "wall_elapsed": 9.522,
+   "seed_elapsed_sum": 16.763,
+   "nodes_per_sec_engine": 284.86,
+   "tactics_per_sec": 29.931,
+   "n_battle_observations": 74,
+   "db_json_bytes": 3200672,
+   "graph_json_bytes": 2113754,
+   "html_bytes": 1335309,
+   "isolation_violations": 0,
+   "avg_ops": 5.491,
+   "n_with_generic_requirement": 105
+  },
+  "hero": {
+   "n_tactics": 173,
+   "n_raw": 888,
+   "dedup_ratio": 0.8052,
+   "n_source_trajectories": 80,
+   "n_win_source_trajectories": 1,
+   "n_fail_source_trajectories": 79,
+   "engine_nodes": 4875,
+   "engine_steps": 50724,
+   "wall_elapsed": 8.125,
+   "seed_elapsed_sum": 15.18,
+   "nodes_per_sec_engine": 321.15,
+   "tactics_per_sec": 21.292,
+   "n_battle_observations": 80,
+   "db_json_bytes": 1996321,
+   "graph_json_bytes": 1280266,
+   "html_bytes": 852996,
+   "isolation_violations": 0,
+   "avg_ops": 5.786,
+   "n_with_generic_requirement": 70
+  }
+ },
+ "planning_execution_example": {
+  "seed": 14003,
+  "db": "experiments\\circular_v2\\r22_results\\db\\zhanji_abcd.json",
+  "planner_nodes": 252,
+  "planner_elapsed": 0.2647,
+  "planner_nodes_per_sec": 952.02,
+  "execution_ops": 54,
+  "execution_engine_steps": 135,
+  "execution_elapsed": 0.0639,
+  "exec_engine_steps_per_sec": 2112.68,
+  "repair_attempts": 12,
+  "total_wall_elapsed": 11.633
+ },
+ "official_eval_100_seeds_workers_4": {
+  "zhanji": {
+   "balanced": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.8707,
+    "statuses": {
+     "planner_exhausted": 7,
+     "planner_time_limit": 84,
+     "max_attempts": 9
+    }
+   },
+   "cross": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.8871,
+    "statuses": {
+     "planner_exhausted": 6,
+     "planner_time_limit": 89,
+     "max_attempts": 5
+    }
+   },
+   "empty": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "empty_db": 100
+    }
+   },
+   "failure_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.8724,
+    "statuses": {
+     "planner_exhausted": 6,
+     "planner_time_limit": 89,
+     "max_attempts": 5
+    }
+   },
+   "h1": {
+    "wins": 19,
+    "n": 100,
+    "win_rate": 0.19,
+    "ci95": [
+     0.1251,
+     0.2778
+    ],
+    "mean_elapsed": 0.998,
+    "statuses": {
+     "node_budget": 81,
+     "win": 19
+    }
+   },
+   "hyper": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0464,
+    "statuses": {
+     "plan_fail": 84,
+     "prompt_mismatch": 12,
+     "op_not_available": 4
+    }
+   },
+   "r21_p2": {
+    "wins": 1,
+    "n": 100,
+    "win_rate": 0.01,
+    "ci95": [
+     0.0018,
+     0.0545
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "frozen": 100
+    }
+   },
+   "r21_p5": {
+    "wins": 6,
+    "n": 100,
+    "win_rate": 0.06,
+    "ci95": [
+     0.0278,
+     0.1248
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "frozen": 100
+    }
+   },
+   "repair": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.8818,
+    "statuses": {
+     "planner_exhausted": 6,
+     "planner_time_limit": 89,
+     "max_attempts": 5
+    }
+   },
+   "single": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "plan_fail": 100
+    }
+   },
+   "win_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.5141,
+    "statuses": {
+     "planner_exhausted": 47,
+     "planner_time_limit": 52,
+     "max_attempts": 1
+    }
+   }
+  },
+  "yaosheng": {
+   "balanced": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.6184,
+    "statuses": {
+     "max_attempts": 21,
+     "planner_time_limit": 27,
+     "planner_node_budget": 7,
+     "planner_exhausted": 45
+    }
+   },
+   "cross": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.6074,
+    "statuses": {
+     "max_attempts": 27,
+     "planner_time_limit": 26,
+     "planner_node_budget": 15,
+     "planner_exhausted": 32
+    }
+   },
+   "empty": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "empty_db": 100
+    }
+   },
+   "failure_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.589,
+    "statuses": {
+     "max_attempts": 26,
+     "planner_time_limit": 25,
+     "planner_node_budget": 16,
+     "planner_exhausted": 33
+    }
+   },
+   "h1": {
+    "wins": 11,
+    "n": 100,
+    "win_rate": 0.11,
+    "ci95": [
+     0.0625,
+     0.1863
+    ],
+    "mean_elapsed": 0.8609,
+    "statuses": {
+     "node_budget": 88,
+     "win": 11,
+     "budget": 1
+    }
+   },
+   "hyper": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0646,
+    "statuses": {
+     "op_not_available": 47,
+     "plan_fail": 47,
+     "prompt_mismatch": 6
+    }
+   },
+   "r21_p2": {
+    "wins": 21,
+    "n": 100,
+    "win_rate": 0.21,
+    "ci95": [
+     0.1417,
+     0.2998
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "frozen": 100
+    }
+   },
+   "r21_p5": {
+    "wins": 22,
+    "n": 100,
+    "win_rate": 0.22,
+    "ci95": [
+     0.15,
+     0.3107
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "frozen": 100
+    }
+   },
+   "repair": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.6135,
+    "statuses": {
+     "max_attempts": 27,
+     "planner_time_limit": 25,
+     "planner_node_budget": 15,
+     "planner_exhausted": 33
+    }
+   },
+   "single": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "plan_fail": 100
+    }
+   },
+   "win_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0334,
+    "statuses": {
+     "planner_exhausted": 100
+    }
+   }
+  },
+  "hero": {
+   "balanced": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.3641,
+    "statuses": {
+     "planner_exhausted": 77,
+     "planner_time_limit": 22,
+     "max_attempts": 1
+    }
+   },
+   "cross": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.3931,
+    "statuses": {
+     "planner_time_limit": 24,
+     "planner_exhausted": 75,
+     "max_attempts": 1
+    }
+   },
+   "empty": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "empty_db": 100
+    }
+   },
+   "failure_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.3771,
+    "statuses": {
+     "planner_exhausted": 76,
+     "planner_time_limit": 23,
+     "max_attempts": 1
+    }
+   },
+   "h1": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 1.1786,
+    "statuses": {
+     "node_budget": 100
+    }
+   },
+   "hyper": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0248,
+    "statuses": {
+     "plan_fail": 73,
+     "op_not_available": 7,
+     "prompt_mismatch": 20
+    }
+   },
+   "r21_p2": {
+    "wins": 0,
+    "n": 0,
+    "win_rate": null,
+    "ci95": null,
+    "mean_elapsed": null,
+    "statuses": {}
+   },
+   "r21_p5": {
+    "wins": 0,
+    "n": 0,
+    "win_rate": null,
+    "ci95": null,
+    "mean_elapsed": null,
+    "statuses": {}
+   },
+   "repair": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.384,
+    "statuses": {
+     "planner_time_limit": 24,
+     "planner_exhausted": 75,
+     "max_attempts": 1
+    }
+   },
+   "single": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0,
+    "statuses": {
+     "plan_fail": 100
+    }
+   },
+   "win_only": {
+    "wins": 0,
+    "n": 100,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.037
+    ],
+    "mean_elapsed": 0.0428,
+    "statuses": {
+     "planner_exhausted": 100
+    }
+   }
+  }
+ },
+ "notes": [
+  "official eval wall per seed includes planner+executor up to configured limits (0.8s hyper, 5 repair attempts); frozen R21 baselines have 0 elapsed by definition",
+  "memory measured only for metrics process RSS; full worker peak not instrumented"
+ ]
+}

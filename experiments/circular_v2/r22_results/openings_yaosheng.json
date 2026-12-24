@@ -1,0 +1,2980 @@
+{
+ "deck": "yaosheng",
+ "main_cards": 19,
+ "extra_cards": 14,
+ "n_single_cards": 13,
+ "n_two_card_pairs": 161,
+ "top_single_cards": [
+  {
+   "code": 25661743,
+   "name": "绝解的狱神门-忒耳弥努斯",
+   "single_tactics": 4,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 4,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 70488851,
+   "name": "混绝狱神 比托利姆",
+   "single_tactics": 4,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "single_tactics": 3,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 12375297,
+   "name": "耀圣诗之狱神精",
+   "single_tactics": 2,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 1,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 85976588,
+   "name": "耀圣之月诗 福尔图娜",
+   "single_tactics": 2,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 97556336,
+   "name": "无垢者 米底乌斯",
+   "single_tactics": 2,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 9742784,
+   "name": "喷气同调士",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 14558127,
+   "name": "灰流丽",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 59438930,
+   "name": "幽鬼兔",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 1,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 94145021,
+   "name": "小丑与锁鸟",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 97268402,
+   "name": "效果遮蒙者",
+   "single_tactics": 1,
+   "pair_tactics": 18,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  }
+ ],
+ "top_two_card_pairs": [
+  {
+   "cards": [
+    13597785,
+    56651978
+   ],
+   "names": [
+    "耀圣之花诗 卢西娜",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 23,
+   "tactics": [
+    {
+     "tactic_id": "t_a13016879aba",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_abc8ceb5e98e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e28e9e060457",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_91913f4de805",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_06089e12e9f5",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    59581480
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之波诗 狄娜"
+   ],
+   "n_tactics": 21,
+   "tactics": [
+    {
+     "tactic_id": "t_a901a28d4de2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "multi_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d18f1d86b429",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "multi_effect",
+      "search_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a13016879aba",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_abc8ceb5e98e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e28e9e060457",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_935c5a5f27a8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "search_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    85976588
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之月诗 福尔图娜"
+   ],
+   "n_tactics": 21,
+   "tactics": [
+    {
+     "tactic_id": "t_8b227cfc91a0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a13016879aba",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_abc8ceb5e98e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e28e9e060457",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_1c104dea8cdb",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a1dcb3af534c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "search_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    70488851
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "混绝狱神 比托利姆"
+   ],
+   "n_tactics": 19,
+   "tactics": [
+    {
+     "tactic_id": "t_3afc2f301d3c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b122578aba3",
+     "relation": "same_tactic",
+     "stage": [
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_939d370f689d",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "search_effect",
+      "single_decision"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_91913f4de805",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_06089e12e9f5",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    12375297,
+    56651978
+   ],
+   "names": [
+    "耀圣诗之狱神精",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 17,
+   "tactics": [
+    {
+     "tactic_id": "t_84191a354e01",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_9261b5b6104a",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_bd508bc35e6d",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    10266279,
+    56651978
+   ],
+   "names": [
+    "狱神影精-朱诺白化精",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 15,
+   "tactics": [
+    {
+     "tactic_id": "t_91913f4de805",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_06089e12e9f5",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    9742784,
+    56651978
+   ],
+   "names": [
+    "喷气同调士",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 14,
+   "tactics": [
+    {
+     "tactic_id": "t_43149dc7d9b5",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_bd508bc35e6d",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_117e7efb09e1",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    14558127,
+    56651978
+   ],
+   "names": [
+    "灰流丽",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 14,
+   "tactics": [
+    {
+     "tactic_id": "t_4fe352b3e489",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_bd508bc35e6d",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_117e7efb09e1",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    97556336
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "无垢者 米底乌斯"
+   ],
+   "n_tactics": 13,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4c93d59e79b6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_81b2caaa0ca0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    25661743,
+    56651978
+   ],
+   "names": [
+    "绝解的狱神门-忒耳弥努斯",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 12,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_426148f7af7d",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_677e517dcd13",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    59438930
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "幽鬼兔"
+   ],
+   "n_tactics": 12,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_cfbba8cb1732",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    94145021
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "小丑与锁鸟"
+   ],
+   "n_tactics": 12,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_08ac5216143a",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    97268402
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "效果遮蒙者"
+   ],
+   "n_tactics": 12,
+   "tactics": [
+    {
+     "tactic_id": "t_f9806ea1f0b2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    23434538,
+    56651978
+   ],
+   "names": [
+    "增殖的G",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 11,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_2767ab0860d4",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    42141493,
+    56651978
+   ],
+   "names": [
+    "欢聚友伴·茸茸长尾山雀",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 11,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_2767ab0860d4",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    70088809
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "调和之天救龙"
+   ],
+   "n_tactics": 11,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_2767ab0860d4",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    56651978,
+    64491754
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之诗～回乡之平行体～"
+   ],
+   "n_tactics": 9,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_2767ab0860d4",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    24092792,
+    56651978
+   ],
+   "names": [
+    "耀圣之诗～狂奏之狂想曲～",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "n_tactics": 8,
+   "tactics": [
+    {
+     "tactic_id": "t_ce4a531492f0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4aa0828c5d25",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f34967acd0d6",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "extra_deck_summon",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b924e02dd4c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_6a74455515a2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_2767ab0860d4",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "names": [
+    "绝解的狱神门-忒耳弥努斯",
+    "混绝狱神 比托利姆"
+   ],
+   "n_tactics": 8,
+   "tactics": [
+    {
+     "tactic_id": "t_3afc2f301d3c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0b122578aba3",
+     "relation": "same_tactic",
+     "stage": [
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_939d370f689d",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "search_effect",
+      "single_decision"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_426148f7af7d",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_677e517dcd13",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d1caa1d80da6",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    25661743,
+    59581480
+   ],
+   "names": [
+    "绝解的狱神门-忒耳弥努斯",
+    "耀圣之波诗 狄娜"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_a901a28d4de2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "multi_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d18f1d86b429",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "multi_effect",
+      "search_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_935c5a5f27a8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "search_effect",
+      "special_summon"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_426148f7af7d",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_677e517dcd13",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d1caa1d80da6",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "chain_pairs": [
+  {
+   "cards": [
+    59581480,
+    64491754
+   ],
+   "first": "t_d18f1d86b429",
+   "second": "t_c7de8f078d62",
+   "via_output": 64491754,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    59581480,
+    64491754
+   ],
+   "first": "t_935c5a5f27a8",
+   "second": "t_c7de8f078d62",
+   "via_output": 64491754,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_3afc2f301d3c",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_0b122578aba3",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_939d370f689d",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_1f6b55b808e1",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_a01699f2b552",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": true
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_426148f7af7d",
+   "second": "t_0b229387accb",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_3afc2f301d3c",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_0b122578aba3",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_939d370f689d",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    70488851
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_1f6b55b808e1",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_a01699f2b552",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": true
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_677e517dcd13",
+   "second": "t_0b229387accb",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    97556336
+   ],
+   "first": "t_d1caa1d80da6",
+   "second": "t_4c93d59e79b6",
+   "via_output": 97556336,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    97556336
+   ],
+   "first": "t_d1caa1d80da6",
+   "second": "t_81b2caaa0ca0",
+   "via_output": 97556336,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_d1caa1d80da6",
+   "second": "t_a01699f2b552",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": true
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_d1caa1d80da6",
+   "second": "t_0b229387accb",
+   "via_output": 12375297,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    97556336
+   ],
+   "first": "t_4e45a072fbcd",
+   "second": "t_4c93d59e79b6",
+   "via_output": 97556336,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    97556336
+   ],
+   "first": "t_4e45a072fbcd",
+   "second": "t_81b2caaa0ca0",
+   "via_output": 97556336,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_4e45a072fbcd",
+   "second": "t_a01699f2b552",
+   "via_output": 12375297,
+   "normal_summon_contention": true,
+   "self_lock_conflict": true
+  },
+  {
+   "cards": [
+    25661743,
+    12375297
+   ],
+   "first": "t_4e45a072fbcd",
+   "second": "t_0b229387accb",
+   "via_output": 12375297,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    97556336,
+    70488851
+   ],
+   "first": "t_81b2caaa0ca0",
+   "second": "t_3afc2f301d3c",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    97556336,
+    70488851
+   ],
+   "first": "t_81b2caaa0ca0",
+   "second": "t_0b122578aba3",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    97556336,
+    70488851
+   ],
+   "first": "t_81b2caaa0ca0",
+   "second": "t_939d370f689d",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    97556336,
+    70488851
+   ],
+   "first": "t_81b2caaa0ca0",
+   "second": "t_1f6b55b808e1",
+   "via_output": 70488851,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  }
+ ],
+ "n_chain_pairs": 26,
+ "limitations": "structural enumeration from tactic P/C/O factors; candidates require engine execution, not strength labels or hand-authored combo lists"
+}

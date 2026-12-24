@@ -1,0 +1,38 @@
+{
+ "deck": "hero",
+ "label": "英雄",
+ "third_deck_type": "public fusion/link deck copied from repository survey assets; not used in R1-R21 user deck experiments",
+ "source_rel": "experiments\\circular_v2\\r17\\_survey_tmp\\bindings-search\\ygo-agent\\assets\\deck\\Hero.ydk",
+ "source_sha256": "9f406364572268736c432491665f13bc8aec9b57f93e3783ef3248680b35904c",
+ "copy_rel": "experiments\\circular_v2\\r22\\decks\\hero_third.ydk",
+ "copy_sha256": "9f406364572268736c432491665f13bc8aec9b57f93e3783ef3248680b35904c",
+ "counts": {
+  "main": 40,
+  "extra": 15,
+  "side": 0
+ },
+ "rules_and_data_sources": {
+  "cards_cdb": {
+   "path": "cards.cdb",
+   "exists": true,
+   "sha256": "38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3"
+  },
+  "v2_script_db": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\script_model\\_out\\v2.sqlite3",
+   "exists": true,
+   "sha256": "1b93e8b3c31a1b2096e1d0ecc53bffeb0fc185db9a14945420743bdb30ce6fdd"
+  },
+  "v2_index_db": {
+   "path": "experiments\\circular_v2\\r12_cache\\index_v2.sqlite3",
+   "exists": true,
+   "sha256": "acdd2978839344238d5be42bbcadf2c3041f13ff38674a23255b71b0f526400f"
+  },
+  "arena_dll": {
+   "path": "experiments\\circular_v2\\r17\\_vendor\\ocgcore-arena\\build\\bin\\x64\\Release\\ocgcore.dll",
+   "exists": true,
+   "sha256": "4a6a1617f2d1066768ec9bdbc5f04335eeee41db210c041d90f926db7dc8fdd6"
+  }
+ },
+ "cold_start_manifest": "experiments\\circular_v2\\r22_cache\\coldstart\\9f4063645722\\manifest.json",
+ "isolation_note": "discovery executed under sys.addaudithook guard; zero forbidden reads recorded"
+}

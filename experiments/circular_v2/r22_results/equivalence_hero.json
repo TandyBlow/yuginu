@@ -1,0 +1,534 @@
+{
+ "deck": "hero",
+ "n_cards": 37,
+ "n_generic_reqs": 17,
+ "n_equivalence_classes": 9,
+ "n_cards_in_nontrivial_classes": 35,
+ "n_unique_vector_cards": 2,
+ "classes": [
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 9,
+   "cards": [
+    8949584,
+    21143940,
+    24094653,
+    24224830,
+    32807846,
+    45906428,
+    52947044,
+    75047173,
+    81439173
+   ],
+   "names": [
+    "英雄到来",
+    "假面变化",
+    "融合",
+    "墓穴的指名者",
+    "增援",
+    "奇迹融合",
+    "融合命运",
+    "至爱接触",
+    "愚蠢的埋葬"
+   ],
+   "matched_requirements": 0,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_TO_DECK",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "banish",
+     "destroy",
+     "disable_card",
+     "grant_effect",
+     "negate_effect",
+     "restrict_special_summon",
+     "search",
+     "send_to_grave",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 6,
+   "cards": [
+    22908820,
+    32828466,
+    40854197,
+    56733747,
+    89870349,
+    93347961
+   ],
+   "names": [
+    "元素英雄 日出侠",
+    "唤醒你沉睡的元素英雄",
+    "元素英雄 绝对零度侠",
+    "元素英雄 闪光新宇翼侠",
+    "假面英雄 阵风",
+    "元素英雄 火焰翼侠-火焰一击"
+   ],
+   "matched_requirements": 9,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_EXTRA_ATTACK_MONSTER",
+     "EFFECT_INDESTRUCTABLE_EFFECT",
+     "EFFECT_MATERIAL_CHECK",
+     "EFFECT_SET_ATTACK_FINAL",
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_DAMAGE",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_HAND",
+     "damage",
+     "destroy",
+     "grant_effect",
+     "search",
+     "special_summon",
+     "special_summon_block",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 5,
+   "cards": [
+    14558127,
+    19324993,
+    23434538,
+    90590303,
+    94145021
+   ],
+   "names": [
+    "灰流丽",
+    "特异英雄 地狱裂魔",
+    "增殖的G",
+    "No.41 泥睡魔兽 睡梦貘",
+    "小丑与锁鸟"
+   ],
+   "matched_requirements": 2,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_BE_EFFECT_TARGET",
+     "EFFECT_CANNOT_DRAW",
+     "EFFECT_CANNOT_TO_HAND",
+     "EFFECT_INDESTRUCTABLE_EFFECT",
+     "EFFECT_SET_POSITION",
+     "EFFECT_UPDATE_ATTACK",
+     "EFFECT_UPDATE_DEFENSE",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_CUSTOM:94145021",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_DRAW",
+     "EVENT_TO_HAND",
+     "destroy",
+     "draw",
+     "negate_effect",
+     "restrict_special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 4,
+   "cards": [
+    30757127,
+    46759931,
+    58481572,
+    60461804
+   ],
+   "names": [
+    "命运英雄 绝命人",
+    "幻影英雄 三一人",
+    "假面英雄 暗爪",
+    "命运英雄 毁灭凤凰人"
+   ],
+   "matched_requirements": 14,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_DIRECT_ATTACK",
+     "EFFECT_EXTRA_ATTACK",
+     "EFFECT_SET_ATTACK",
+     "EFFECT_TO_GRAVE_REDIRECT",
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "banish",
+     "destroy",
+     "grant_effect",
+     "send_to_grave",
+     "special_summon",
+     "special_summon_block"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 3,
+   "cards": [
+    9411399,
+    18094166,
+    83965310
+   ],
+   "names": [
+    "命运英雄 魔性人",
+    "幻影英雄 独善人",
+    "命运英雄 血魔-D"
+   ],
+   "matched_requirements": 11,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CHANGE_TYPE",
+     "EFFECT_EQUIP_LIMIT",
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_EQUIP",
+     "EVENT_RELEASE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "disable_card",
+     "equip",
+     "grant_effect",
+     "place_field",
+     "release",
+     "restrict_special_summon",
+     "self_special_summon",
+     "special_summon",
+     "special_summon_block"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    1948619,
+    14124483
+   ],
+   "names": [
+    "特异英雄 神杖先驱",
+    "元素英雄 真诚新宇侠"
+   ],
+   "matched_requirements": 7,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_UPDATE_ATTACK",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_SSET",
+     "grant_effect",
+     "set_szone",
+     "special_summon"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    16605586,
+    22865492
+   ],
+   "names": [
+    "命运英雄 否定人",
+    "幻影英雄 增量人"
+   ],
+   "matched_requirements": 11,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CHANGE_TYPE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_DECK",
+     "place_field",
+     "special_summon",
+     "to_deck"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    27780618,
+    50720316
+   ],
+   "names": [
+    "幻影英雄 仿生人",
+    "元素英雄 影雾女郎"
+   ],
+   "matched_requirements": 13,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "search",
+     "send_to_grave",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    40044918,
+    59392529
+   ],
+   "names": [
+    "元素英雄 天空侠",
+    "元素英雄 液态侠"
+   ],
+   "matched_requirements": 10,
+   "total_generic_requirements": 17,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_DISCARD",
+     "EVENT_DRAW",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_HAND",
+     "destroy",
+     "discard",
+     "draw",
+     "search",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  }
+ ],
+ "one_way_examples": [],
+ "material_only": [
+  {
+   "code": 19324993,
+   "name": "特异英雄 地狱裂魔"
+  },
+  {
+   "code": 40854197,
+   "name": "元素英雄 绝对零度侠"
+  },
+  {
+   "code": 46759931,
+   "name": "幻影英雄 三一人"
+  },
+  {
+   "code": 56733747,
+   "name": "元素英雄 闪光新宇翼侠"
+  },
+  {
+   "code": 93347961,
+   "name": "元素英雄 火焰翼侠-火焰一击"
+  }
+ ],
+ "not_substitutable": [
+  1948619,
+  8949584,
+  9411399,
+  14124483,
+  14558127,
+  16605586,
+  18094166,
+  21143940,
+  22865492,
+  22908820,
+  23434538,
+  24094653,
+  27780618,
+  30757127,
+  32807846,
+  32828466,
+  40044918,
+  45906428,
+  50720316,
+  52947044,
+  58004362,
+  58481572,
+  59392529,
+  60461804,
+  81439173,
+  83965310,
+  89870349,
+  89943723,
+  90590303,
+  94145021
+ ],
+ "substitution_tests": [
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level:4",
+    "level_le_4",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:hand"
+   ],
+   "accepted": 27780618,
+   "accepted_name": "幻影英雄 仿生人",
+   "planner_accept": true,
+   "rejected": 1948619,
+   "rejected_name": "特异英雄 神杖先驱",
+   "planner_reject": true
+  },
+  {
+   "zone": "mzone",
+   "patterns": [
+    "effect_monster",
+    "extra_deck_monster",
+    "faceup_monster",
+    "fusion",
+    "level_ge_5",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:mzone"
+   ],
+   "accepted": 22908820,
+   "accepted_name": "元素英雄 日出侠",
+   "planner_accept": true,
+   "rejected": 1948619,
+   "rejected_name": "特异英雄 神杖先驱",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:hand"
+   ],
+   "accepted": 1948619,
+   "accepted_name": "特异英雄 神杖先驱",
+   "planner_accept": true,
+   "rejected": 8949584,
+   "rejected_name": "英雄到来",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level_le_4",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:hand"
+   ],
+   "accepted": 16605586,
+   "accepted_name": "命运英雄 否定人",
+   "planner_accept": true,
+   "rejected": 1948619,
+   "rejected_name": "特异英雄 神杖先驱",
+   "planner_reject": true
+  },
+  {
+   "zone": "grave",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:grave"
+   ],
+   "accepted": 1948619,
+   "accepted_name": "特异英雄 神杖先驱",
+   "planner_accept": true,
+   "rejected": 8949584,
+   "rejected_name": "英雄到来",
+   "planner_reject": true
+  },
+  {
+   "zone": "mzone",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:mzone"
+   ],
+   "accepted": 1948619,
+   "accepted_name": "特异英雄 神杖先驱",
+   "planner_accept": true,
+   "rejected": 8949584,
+   "rejected_name": "英雄到来",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "attr:DARK",
+    "effect_monster",
+    "faceup_monster",
+    "level_ge_5",
+    "monster",
+    "non_tuner",
+    "race:WARRIOR",
+    "zone:hand"
+   ],
+   "accepted": 9411399,
+   "accepted_name": "命运英雄 魔性人",
+   "planner_accept": true,
+   "rejected": 1948619,
+   "rejected_name": "特异英雄 神杖先驱",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "faceup_monster",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 1948619,
+   "accepted_name": "特异英雄 神杖先驱",
+   "planner_accept": true,
+   "rejected": 8949584,
+   "rejected_name": "英雄到来",
+   "planner_reject": true
+  }
+ ],
+ "engine_substitution_evidence": "zhanji_composed_win.json replays real ocgcore win after plan chooses material codes not identical to source tactic sample; generic requirements and dynamic output bindings are verified by original-engine replay."
+}

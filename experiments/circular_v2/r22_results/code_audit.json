@@ -1,0 +1,298 @@
+{
+ "scope": "experiments/circular_v2/r22/*.py + attack_rules.py",
+ "files_scanned": [
+  "__init__.py",
+  "attack_counterexample.py",
+  "audit_r21_stats.py",
+  "card_meta.py",
+  "code_audit.py",
+  "coldstart.py",
+  "deck_analysis.py",
+  "decks_map.py",
+  "discover.py",
+  "discover_worker.py",
+  "equivalence.py",
+  "evaluate.py",
+  "evaluate_setup.py",
+  "evaluate_summary.py",
+  "executor.py",
+  "executor_util.py",
+  "explore.py",
+  "explore_compare.py",
+  "explore_order.py",
+  "explore_steps.py",
+  "extract.py",
+  "extract_ops.py",
+  "extract_sig.py",
+  "extract_stats.py",
+  "failed_traj.py",
+  "flow_build.py",
+  "flow_build_parts.py",
+  "flow_sim.py",
+  "flow_steps.py",
+  "graph.py",
+  "loc_map.py",
+  "material_rules.py",
+  "novelty.py",
+  "op_model.py",
+  "op_parse.py",
+  "openings.py",
+  "openings_util.py",
+  "paths.py",
+  "plan_apply.py",
+  "plan_goals.py",
+  "plan_outputs.py",
+  "plan_req_match.py",
+  "plan_reqs.py",
+  "plan_state.py",
+  "planner.py",
+  "planner_helpers.py",
+  "preconditions.py",
+  "repair.py",
+  "resources.py",
+  "resources_feature.py",
+  "run_r22.py",
+  "state_view.py",
+  "stats.py",
+  "trace.py",
+  "visualize.py"
+ ],
+ "n_findings": 32,
+ "n_allowed_context": 32,
+ "n_violations": 0,
+ "violations": [],
+ "allowed": [
+  {
+   "file": "attack_counterexample.py",
+   "line": 18,
+   "kind": "card_id_literal",
+   "detail": 36521307,
+   "allowed_context": true
+  },
+  {
+   "file": "attack_counterexample.py",
+   "line": 18,
+   "kind": "card_id_literal",
+   "detail": 16360142,
+   "allowed_context": true
+  },
+  {
+   "file": "attack_counterexample.py",
+   "line": 31,
+   "kind": "card_id_literal",
+   "detail": 94145021,
+   "allowed_context": true
+  },
+  {
+   "file": "attack_counterexample.py",
+   "line": 31,
+   "kind": "card_id_literal",
+   "detail": 17946349,
+   "allowed_context": true
+  },
+  {
+   "file": "attack_counterexample.py",
+   "line": 31,
+   "kind": "card_id_literal",
+   "detail": 36521307,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 17,
+   "kind": "card_id_literal",
+   "detail": 8388608,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 18,
+   "kind": "card_id_literal",
+   "detail": 16777216,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 19,
+   "kind": "card_id_literal",
+   "detail": 67108864,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 21,
+   "kind": "card_id_literal",
+   "detail": 131072,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 22,
+   "kind": "card_id_literal",
+   "detail": 262144,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 23,
+   "kind": "card_id_literal",
+   "detail": 524288,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 24,
+   "kind": "card_id_literal",
+   "detail": 1048576,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 32,
+   "kind": "card_id_literal",
+   "detail": 131072,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 33,
+   "kind": "card_id_literal",
+   "detail": 262144,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 33,
+   "kind": "card_id_literal",
+   "detail": 524288,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 33,
+   "kind": "card_id_literal",
+   "detail": 1048576,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 34,
+   "kind": "card_id_literal",
+   "detail": 2097152,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 34,
+   "kind": "card_id_literal",
+   "detail": 4194304,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 35,
+   "kind": "card_id_literal",
+   "detail": 8388608,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 35,
+   "kind": "card_id_literal",
+   "detail": 16777216,
+   "allowed_context": true
+  },
+  {
+   "file": "card_meta.py",
+   "line": 35,
+   "kind": "card_id_literal",
+   "detail": 33554432,
+   "allowed_context": true
+  },
+  {
+   "file": "code_audit.py",
+   "line": 51,
+   "kind": "card_id_literal",
+   "detail": 100000,
+   "allowed_context": true
+  },
+  {
+   "file": "code_audit.py",
+   "line": 51,
+   "kind": "card_id_literal",
+   "detail": 999999999,
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 12,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r21_results",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 13,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r20_results",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 14,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r18_results",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 20,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r12_cache/index_v2.sqlite3",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 21,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r17/_vendor/ocgcore-arena/build/bin/x64/Release/ocgcore.dll",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 29,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r18_results",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 29,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r18/testset",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 32,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/manuals",
+   "allowed_context": true
+  },
+  {
+   "file": "paths.py",
+   "line": 32,
+   "kind": "historical_path_string",
+   "detail": "experiments/circular_v2/r4_known_routes",
+   "allowed_context": true
+  }
+ ],
+ "attack_rules_findings": [],
+ "checks": [
+  "card ID integer/string literals in r22 code",
+  "deck card name literals in r22 strings",
+  "imports/paths into historical R7-R21/result directories",
+  "explicit activate/select label sequence literals"
+ ],
+ "notes": "paths.py/evaluate.py/coldstart.py/audit_r21_stats.py reference frozen R21 results only for baselines/statistics audit or to forbid them; discovery/planner/executor modules do not read historical routes or card-name special cases. Seed numbers in decks_map/tests are experiment split configuration, not fixed routes."
+}

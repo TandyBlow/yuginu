@@ -60,7 +60,7 @@ R21 未纳入 Holm，且旧 p 与正确 p 可能方向相反（例如 human vs z
     `k=min(a,b)`，`p=min(1, 2*sum_{i=0..k} C(n,i)/2^n)`；`n=0 -> 1`。
   - `mcnemar_from_sets(a_set, b_set)`：以配对单位（种子）取差集，重复样本不影响
     计数；`holm_adjust` 同族多重性。
-- 回归测试：`experiments/circular_v2/tests/test_r22.py`
+- 回归测试：`experiments/circular_v2/tests/test_r22_p0.py`
   - 手工可验值：14/0 -> 0.0001220703125；0/14 同值；5/5 -> 1；
     0/0 -> 1；8/0 -> 0.0078125；3/2 -> 1；1/1 -> 1。
   - 旧错误调用复现：`binom_p_two_sided(a_only, a_only+b_only)` 与审计 JSON

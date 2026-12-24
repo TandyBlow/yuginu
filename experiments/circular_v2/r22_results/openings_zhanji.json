@@ -1,0 +1,2637 @@
+{
+ "deck": "zhanji",
+ "main_cards": 25,
+ "extra_cards": 14,
+ "n_single_cards": 13,
+ "n_two_card_pairs": 245,
+ "top_single_cards": [
+  {
+   "code": 36521307,
+   "name": "斩机 圆武",
+   "single_tactics": 4,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 4,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 71278040,
+   "name": "并行超限龙",
+   "single_tactics": 3,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 14558127,
+   "name": "灰流丽",
+   "single_tactics": 2,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 0,
+    "extra_deck": 1,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 17946349,
+   "name": "斩机 径武",
+   "single_tactics": 2,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 0,
+    "extra_deck": 1,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 20455229,
+   "name": "防火防守者",
+   "single_tactics": 2,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 0,
+    "extra_deck": 1,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 73642296,
+   "name": "屋敷童",
+   "single_tactics": 2,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 2,
+    "self_lock": 0,
+    "extra_deck": 1,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 3723262,
+   "name": "男巫@火灵天星",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 23434538,
+   "name": "增殖的G",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 27182739,
+   "name": "斩机 西格马",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 1,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 42141493,
+   "name": "欢聚友伴·茸茸长尾山雀",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 65681983,
+   "name": "抹杀之指名者",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 74652966,
+   "name": "炽魂代码人",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 86605184,
+   "name": "防火守护者",
+   "single_tactics": 1,
+   "pair_tactics": 24,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  }
+ ],
+ "top_two_card_pairs": [
+  {
+   "cards": [
+    20455229,
+    36521307
+   ],
+   "names": [
+    "防火防守者",
+    "斩机 圆武"
+   ],
+   "n_tactics": 8,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5f6aebf355bd",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_0a803c265af8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5585634b6e6c",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    36521307,
+    57160136
+   ],
+   "names": [
+    "斩机 圆武",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 8,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    36521307,
+    71278040
+   ],
+   "names": [
+    "斩机 圆武",
+    "并行超限龙"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_a64b05428288",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_260f195445e2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    36521307,
+    73642296
+   ],
+   "names": [
+    "斩机 圆武",
+    "屋敷童"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_32faa8c269a7",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7ce91c71a090",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_16d672451b9a",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    57160136,
+    71278040
+   ],
+   "names": [
+    "电脑网挖矿",
+    "并行超限龙"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a64b05428288",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_260f195445e2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    14558127,
+    36521307
+   ],
+   "names": [
+    "灰流丽",
+    "斩机 圆武"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_4fe352b3e489",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_b449a0b81c57",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    14558127,
+    57160136
+   ],
+   "names": [
+    "灰流丽",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_4fe352b3e489",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_b449a0b81c57",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    17946349,
+    36521307
+   ],
+   "names": [
+    "斩机 径武",
+    "斩机 圆武"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d3bc60020a61",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_bdcdd2ff9bfe",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    17946349,
+    57160136
+   ],
+   "names": [
+    "斩机 径武",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_d3bc60020a61",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_bdcdd2ff9bfe",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    20455229,
+    57160136
+   ],
+   "names": [
+    "防火防守者",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_0a803c265af8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_824ef30640d3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    36521307,
+    86605184
+   ],
+   "names": [
+    "斩机 圆武",
+    "防火守护者"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_68546121d5a1",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_e9fbbc1b9fff",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    57160136,
+    73642296
+   ],
+   "names": [
+    "电脑网挖矿",
+    "屋敷童"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_32faa8c269a7",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7ce91c71a090",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    3723262,
+    36521307
+   ],
+   "names": [
+    "男巫@火灵天星",
+    "斩机 圆武"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_8a022cafd67e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    3723262,
+    57160136
+   ],
+   "names": [
+    "男巫@火灵天星",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_8a022cafd67e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    14558127,
+    71278040
+   ],
+   "names": [
+    "灰流丽",
+    "并行超限龙"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4fe352b3e489",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_b449a0b81c57",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a64b05428288",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_260f195445e2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e570ac6b17d3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    16360142,
+    36521307
+   ],
+   "names": [
+    "斩机 减武",
+    "斩机 圆武"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_737a62c6d3e3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "attack_limit",
+       "cannot_attack",
+       "special_summon_restriction",
+       "cannot_attack"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    17946349,
+    71278040
+   ],
+   "names": [
+    "斩机 径武",
+    "并行超限龙"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_d3bc60020a61",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a64b05428288",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_260f195445e2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_bdcdd2ff9bfe",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e570ac6b17d3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    20455229,
+    71278040
+   ],
+   "names": [
+    "防火防守者",
+    "并行超限龙"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_0a803c265af8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_a64b05428288",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_260f195445e2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_824ef30640d3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "extra_deck_summon",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e570ac6b17d3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    23434538,
+    36521307
+   ],
+   "names": [
+    "增殖的G",
+    "斩机 圆武"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_45784734c9ec",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d6be358fe059",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c012962c0841",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_ff21398085dc",
+     "relation": "same_tactic",
+     "stage": [
+      "grave_setup",
+      "single_decision"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_f2e03c18d0aa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "attack_limit"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    23434538,
+    57160136
+   ],
+   "names": [
+    "增殖的G",
+    "电脑网挖矿"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_299eb8b65676",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ff21398085dc",
+     "relation": "same_tactic",
+     "stage": [
+      "grave_setup",
+      "single_decision"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e87afd3a8893",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_12bde964d6b0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0c4e35260326",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  }
+ ],
+ "chain_pairs": [
+  {
+   "cards": [
+    36521307,
+    27182739
+   ],
+   "first": "t_d6be358fe059",
+   "second": "t_7c3e83bb8451",
+   "via_output": 27182739,
+   "normal_summon_contention": false,
+   "self_lock_conflict": true
+  },
+  {
+   "cards": [
+    36521307,
+    17946349
+   ],
+   "first": "t_c012962c0841",
+   "second": "t_d3bc60020a61",
+   "via_output": 17946349,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    36521307,
+    17946349
+   ],
+   "first": "t_c012962c0841",
+   "second": "t_bdcdd2ff9bfe",
+   "via_output": 17946349,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    36521307,
+    17946349
+   ],
+   "first": "t_f2e03c18d0aa",
+   "second": "t_d3bc60020a61",
+   "via_output": 17946349,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    36521307,
+    17946349
+   ],
+   "first": "t_f2e03c18d0aa",
+   "second": "t_bdcdd2ff9bfe",
+   "via_output": 17946349,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    20455229,
+    27182739
+   ],
+   "first": "t_824ef30640d3",
+   "second": "t_7c3e83bb8451",
+   "via_output": 30342076,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    17946349,
+    27182739
+   ],
+   "first": "t_bdcdd2ff9bfe",
+   "second": "t_7c3e83bb8451",
+   "via_output": 30342076,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    14558127,
+    27182739
+   ],
+   "first": "t_b449a0b81c57",
+   "second": "t_7c3e83bb8451",
+   "via_output": 60303245,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    65681983,
+    3723262
+   ],
+   "first": "t_b73887effa7f",
+   "second": "t_8a022cafd67e",
+   "via_output": 3723262,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    73642296,
+    27182739
+   ],
+   "first": "t_7ce91c71a090",
+   "second": "t_7c3e83bb8451",
+   "via_output": 60303245,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  }
+ ],
+ "n_chain_pairs": 10,
+ "limitations": "structural enumeration from tactic P/C/O factors; candidates require engine execution, not strength labels or hand-authored combo lists"
+}

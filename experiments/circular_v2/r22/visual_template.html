@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>__TITLE__ · R22 卡组可视化</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--ink:#1f2937;--mut:#6b7280;--line:#e5e7eb;
+--acc:#2563eb;--warn:#b45309;--ok:#047857;--bad:#b91c1c}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;
+background:var(--bg);color:var(--ink)}header{padding:16px 20px;background:#0f172a;color:#fff}
+header h1{margin:0 0 6px;font-size:20px}header .sub{opacity:.8;font-size:12px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:12px;padding:12px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+input,select,button{font:inherit}input[type=search]{width:100%;padding:7px 9px;
+border:1px solid var(--line);border-radius:6px}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 9px}
+button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cardlist{max-height:76vh;overflow:auto;margin-top:8px}
+.carditem{padding:5px 7px;border-radius:6px;cursor:pointer;display:flex;gap:6px;justify-content:space-between}
+.carditem:hover,.carditem.sel{background:#eff6ff}.carditem .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:11px;padding:1px 6px;border-radius:999px;background:#e5e7eb;color:#374151;white-space:nowrap}
+.b-win{background:#d1fae5;color:#065f46}.b-fail{background:#fee2e2;color:#991b1b}.b-r{background:#fef3c7;color:#92400e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.kv{font-size:12px;color:var(--mut)}.kv b{color:var(--ink)}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:4px;background:#f3f4f6;margin:1px 3px 1px 0}
+.res{display:block;font-size:12px;margin:2px 0}.res .z{color:var(--acc);font-weight:600}
+.tactic{border:1px solid var(--line);border-radius:7px;padding:8px;margin:7px 0}
+.tactic h4{margin:0 0 4px;font-size:13px}.tactic .ops{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:#374151;word-break:break-all}
+details summary{cursor:pointer;color:var(--acc)}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--line);
+padding:4px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}
+h2{font-size:16px;margin:14px 0 8px}h3{font-size:14px;margin:10px 0 6px}
+.muted{color:var(--mut);font-size:12px}.warn{color:var(--warn)}.ok{color:var(--ok)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1 id="title"></h1><div class="sub" id="sub"></div></header>
+<div class="layout">
+ <aside class="panel">
+  <div style="display:flex;gap:6px;margin-bottom:8px">
+   <button id="modeCard" class="on">卡牌邻域</button>
+   <button id="modeRes">资源层级</button>
+  </div>
+  <input id="q" type="search" placeholder="搜索卡名 / 卡号 / 效果文字">
+  <div class="cardlist" id="cardlist"></div>
+ </aside>
+ <main>
+  <div class="panel" id="summary"></div>
+  <div class="panel" id="detail" style="margin-top:12px">点击左侧卡牌查看资源邻域；或切到“资源层级”。</div>
+  <div class="panel" id="examples" style="margin-top:12px"></div>
+  <div class="panel" id="subs" style="margin-top:12px"></div>
+ </main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const card=c=>D.cards[String(c)]||{name:'#'+c,code:c};
+const nm=c=>card(c).name;
+let selected=null, mode='card', selectedNode=null;
+const el=id=>document.getElementById(id);
+const CATZH={'context_equivalent':'上下文等价','extra_cost_or_benefit':'额外代价/收益','conditional_or_extra_effect':'条件/额外效果'};
+function esc(s){return String(s??'').replace(/[&<>]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[x]));}
+function resLine(r){const z=r.zone||'?';let s='';if(r.name)s+=esc(r.name);else if(r.patterns&&r.patterns.length)s+=esc(r.patterns.filter(p=>!p.startsWith('zone:')).join('+'));
+if(r.code)s+=' #'+r.code;s+=r.absent?' [要求不存在]':'';if(r.kind==='normal_summon')s+='通常召唤';if(r.kind==='effect_use')s+='效果使用 '+(r.key||'');
+if(r.layer)s+=' '+r.layer;if(r.mode)s+=' '+r.mode;if(r.material_rule)s+=' [素材约束 '+esc(r.material_rule.kind||'')+']';
+return `<span class="res"><span class="z">${esc(z)}</span> ${s||esc(r.kind||'')}</span>`;}
+function tacticHtml(t,compact){
+ const sup=(t.support_seeds||[]).join(', ');
+ const st=(t.stage||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('');
+ const P=(t.P||[]).map(resLine).join('')||'<span class="muted">无</span>';
+ const C=(t.C||[]).map(resLine).join('')||'<span class="muted">无</span>';
+ const O=(t.O||[]).map(resLine).join('')||'<span class="muted">无</span>';
+ const R=(t.R||[]).map(resLine).join('')||'<span class="muted">无</span>';
+ const cons=t.conservation||{};
+ return `<div class="tactic"><h4>${esc(t.id)} <span class="badge ${t.root_safe?'b-win':'b-fail'}">${t.root_safe?'根安全':'非根安全'}</span>
+ <span class="badge">源 ${t.n_sources||0}</span><span class="badge b-win">胜源 ${t.n_win||0}</span><span class="badge b-fail">败源 ${t.n_fail||0}</span></h4>
+ <div>${st}</div>
+ ${compact?'':`<h3>前置 P</h3>${P}<h3>消耗 C</h3>${C}<h3>产出 O</h3>${O}<h3>自肃/限制 R</h3>${R}`}
+ ${compact?`<div class="res"><b>消耗</b> ${(t.C||[]).map(r=>esc(r.name||r.kind)).join('、')||'无'}</div><div class="res"><b>产出</b> ${(t.O||[]).map(r=>esc(r.name||r.kind)).join('、')||'无'}</div>`:''}
+ <div class="kv">来源种子: ${esc(sup||'未知')} · 步骤 ${t.n_ops} · 配平 ${cons.balanced?'是':'否('+(cons.delta??'')+')'} · 验证 ${esc(JSON.stringify(t.verification||{}))}</div>
+ <details><summary>操作序列（引擎轨迹原样步骤）</summary><div class="ops">${esc((t.op_labels||[]).join(' → '))}</div></details></div>`;
+}
+function summaryHtml(){
+ const s=D.stats||{},g=D.graph_stats||{};
+ return `<h2>${esc(D.label)} · 冷启动局部战术与资源超图</h2>
+ <div class="grid">
+ <div class="kv">卡组：<b>${CARD_MAIN}主卡 ${countMain()} / 额外 ${countExtra()}</b><br>文件：${esc(D.deck_file)}<br>对手：${esc(D.opp_file)}</div>
+ <div class="kv">发现种子：<b>${(D.meta.discovery_seeds||[]).length}</b> 个（开发集）<br>胜轨迹：<b>${s.n_win_source_trajectories??0}</b> · 败轨迹：<b>${s.n_fail_source_trajectories??0}</b><br>隔离违规：<b>${(D.meta.isolation_violations??0)}</b></div>
+ <div class="kv">局部战术：<b>${s.n_tactics??0}</b>（原始 ${s.n_raw_tactics_collected??0}，去重率 ${s.dedup_ratio??0}）<br>平均操作：${s.avg_ops??0} · 多源复用：${s.n_multi_source??0}<br>引擎节点/秒：${((s.engine_nodes||0)/Math.max(.001,s.wall_elapsed||1)).toFixed(1)}</div>
+ <div class="kv">超图节点：<b>${g.n_nodes??0}</b> · 超边：<b>${g.n_hyperedges??0}</b><br>平衡守恒：${g.n_balanced_conservation??0} / 非平衡：${g.n_unbalanced_conservation??0}<br>胜源边 ${g.n_win_source_edges??0} · 仅败源边 ${g.n_fail_only_edges??0}</div>
+ </div><div class="muted" style="margin-top:6px">注：胜/败源只表示该局部战术在哪些已执行轨迹窗口被观察到；静态超图路径不是合法性证明，最终以原 ocgcore 回放为准。本页所有卡名/效果来自 cards.cdb，未使用历史路线库。</div>`;
+}
+function countMain(){return Object.values(D.cards).filter(c=>c.in_main).reduce((a,c)=>a+ (c.copies||1),0);}
+function countExtra(){return Object.values(D.cards).filter(c=>c.in_extra).reduce((a,c)=>a+(c.copies||1),0);}
+function renderList(){
+ const q=el('q').value.trim().toLowerCase();
+ const list=el('cardlist');
+ if(mode==='res'){const nodes=[...D.nodes].sort((a,b)=>b.degree-a.degree);
+  list.innerHTML=nodes.map(n=>`<div class="carditem ${selectedNode===n.id?'sel':''}" data-node="${esc(n.id)}"><span class="nm">${esc(n.id)}</span><span class="badge">${n.degree}</span></div>`).join('');
+  list.querySelectorAll('[data-node]').forEach(x=>x.onclick=()=>{selectedNode=x.dataset.node;selected=null;renderList();renderDetail();});
+  return;}
+ const cards=Object.values(D.cards).filter(c=>{const blob=(c.name+' '+c.code+' '+c.desc).toLowerCase();return blob.includes(q);})
+  .sort((a,b)=>(b.copies||0)-(a.copies||0)||a.name.localeCompare(b.name,'zh'));
+ list.innerHTML=cards.map(c=>`<div class="carditem ${selected===String(c.code)?'sel':''}" data-code="${c.code}"><span class="nm">${esc(c.name)}</span><span class="badge">${c.copies||0}</span></div>`).join('');
+ list.querySelectorAll('[data-code]').forEach(x=>x.onclick=()=>{selected=x.dataset.code;selectedNode=null;renderList();renderDetail();});
+}
+function allEdges(){return [...(D.edges||[]),...(D.example_edges||[])];}
+function cardEdges(c){const cs=String(c);return allEdges().filter(t=>[...(t.P||[]),...(t.C||[]),...(t.O||[])].some(r=>String(r.code)===cs));}
+function renderDetail(){
+ if(mode==='res'){
+  if(!selectedNode){el('detail').innerHTML='<div class="muted">选择一个资源节点查看上游产出与下游消耗战术。</div>';return;}
+  const n=(D.nodes||[]).find(x=>x.id===selectedNode);
+  const related=(D.edges||[]).filter(t=>(t.inputs||[]).includes(selectedNode)||(t.outputs||[]).includes(selectedNode)||(t.C||[]).some(r=>String(r.code)&&selectedNode.includes(String(r.code))));
+  el('detail').innerHTML=`<h2>资源节点：${esc(selectedNode)}</h2>
+   <div class="kv">度：<b>${n?n.degree:0}</b> · 角色：${esc((n?.roles||[]).join(', '))} · 示例卡：${esc((n?.sample_names||[]).join('、'))}</div>
+   <div class="muted">资源层级视图：列出输入/消耗/产出涉及该节点的局部战术；${related.length} 条。</div>
+   ${related.slice(0,80).map(t=>tacticHtml(t,true)).join('')||'<div class="muted">无匹配边</div>'}`;
+  return;}
+ if(!selected){el('detail').innerHTML='<div class="muted">点击左侧卡牌查看资源邻域。</div>';return;}
+ const c=D.cards[selected]||{name:'#'+selected,code:selected};
+ const es=cardEdges(selected);
+ const prod=es.filter(t=>(t.O||[]).some(r=>String(r.code)===selected));
+ const used=es.filter(t=>[...(t.P||[]),...(t.C||[])].some(r=>String(r.code)===selected));
+ const cls=(D.classes||[]).find(k=>(k.cards||[]).map(String).includes(selected));
+ el('detail').innerHTML=`<h2>${esc(c.name)} <span class="muted">#${c.code}</span></h2>
+  <div class="kv">${c.in_main?`主卡组×${D.cards[selected].copies} `:''}${c.in_extra?`额外×${D.cards[selected].copies}`:''}
+   · ${esc(c.kind)} · ${esc((c.type_flags||[]).join('/'))}${c.level?` · 等级 ${c.level}`:''}${c.atk!==null&&c.atk!==undefined?` · 攻 ${c.atk}`:''}${c.def!==null&&c.def!==undefined?` / 守 ${c.def}`:''}
+   · ${esc(c.attr||'')} ${esc(c.race||'')}</div>
+  <details open><summary>卡牌效果（cards.cdb 原文）</summary><pre>${esc(c.desc||'无文本')}</pre></details>
+  ${cls?`<div class="kv">功能等价类 #${cls.id}（${esc(CATZH[cl.category]||cls.category)}）：<b>${esc((cls.names||[]).join('、'))}</b></div>`:'<div class="muted">未进入非平凡等价类（按已观测通用素材要求向量）。</div>'}
+  <div class="kv">引擎/轨迹验证证据：${es.length} 条局部战术，其中产出/移动该卡 ${prod.length} 条、作为前置或消耗 ${used.length} 条。</div>
+  <h3>上游（产出/移动到此卡）</h3><div class="muted">这些战术的 O 含此卡或把它送到可观测量区。</div>
+  ${prod.slice(0,25).map(t=>tacticHtml(t,true)).join('')||'<span class="muted">无</span>'}
+  <h3>下游（把此卡当资源消耗）</h3><div class="muted">这些战术的 P/C 要求此卡或匹配素材。</div>
+  ${used.slice(0,25).map(t=>tacticHtml(t,false)).join('')||'<span class="muted">无</span>'}
+  <details><summary>展开此卡全部 ${es.length} 条战术</summary>${es.map(t=>tacticHtml(t,true)).join('')}</details>
+  <div class="muted">注意：P/C/O 由轨迹窗口的因果资源模拟抽取；通用素材要求可跨卡替代，具体卡号要求不可替代；未建模素材限制会在规划时拒绝而非猜满足。</div>`;
+}
+function renderExamples(){
+ let h='<h2>真实引擎示例与轨迹来源</h2>';
+ h+='<div class="kv">发现种子结果：'+D.seed_summaries.map(s=>`#${s.seed} ${s.win?'胜':'败'}(${s.nodes_used??'?'}节点)`).join(' · ')+'</div>';
+ if(D.deck==='zhanji'){h+='<div class="muted">种子 14003 独立规划+执行组合路线：9 条局部战术跨种子 14002–14005 拼装，包含仅失败轨迹战术；原 ocgcore 回放 verified=true，终局 LP [0,8000]。</div>';}
+ h+='<h3>示例战术（来自真实探索轨迹窗口）</h3>';
+ for(const ex of (D.examples||[]).slice(0,24)){
+  const t=allEdges().find(x=>x.id===ex.tactic_id); if(!t)continue;
+  h+=`<div class="tactic"><h4>${ex.type==='composed_win_step'?'组合致胜步骤':'获胜轨迹局部战术'} · ${esc(t.id)}</h4>`+tacticHtml(t,true)+`</div>`;}
+ el('examples').innerHTML=h;
+}
+function renderSubs(){
+ const da=D.deck_analysis||{};
+ let h='<h2>功能等价类与构筑结构数据</h2>';
+ h+='<h3>等价类（基于本卡组已观测通用素材要求）</h3><table><tr><th>类</th><th>类别</th><th>卡牌</th><th>满足通用要求</th></tr>';
+ for(const cl of (D.classes||[]).slice(0,30)) h+=`<tr><td>#${cl.id}</td><td>${esc(CATZH[cl.category]||cl.category)}</td><td>${esc((cl.names||[]).join('、'))}</td><td>${cl.matched_requirements}/${cl.total_generic_requirements}</td></tr>`;
+ h+='</table>';
+ h+='<div class="grid" style="margin-top:10px">';
+ h+=`<div><h3>角色计数</h3>${Object.entries(da.role_index_counts||{}).map(([k,v])=>`<span class="tag">${esc(k)} ${v}</span>`).join('')}</div>`;
+ h+=`<div><h3>重叠卡（多角色）</h3>${(da.overlap_cards||[]).slice(0,12).map(x=>`<span class="tag">${esc(x.name)}(${x.n_roles})</span>`).join('')}</div>`;
+ h+=`<div><h3>桥接卡（既消耗又产出）</h3>${(da.bridge_cards||[]).slice(0,12).map(x=>`<span class="tag">${esc(x.name)}</span>`).join('')}</div>`;
+ h+=`<div><h3>可能必经/稀缺（仅结构候选，未做删除验证）</h3>${(da.must_stay_candidates||[]).slice(0,10).map(x=>`<span class="tag">${esc(x.name)} ${x.hand_req_tactics}战术</span>`).join('')}</div>`;
+ h+='</div>';
+ h+='<div class="muted" style="margin-top:8px">频率、度数、中心性不等于价值；must-stay 与稀缺仅作候选提示，未知项保留未知。</div>';
+ el('subs').innerHTML=h;
+}
+el('title').textContent=D.label+' · R22 可视化';
+el('sub').textContent='冷启动局部战术 / 资源约束超图 / 观测轨迹示例 · 数据：'+D.deck_file;
+el('summary').innerHTML=summaryHtml();renderList();renderDetail();renderExamples();renderSubs();
+el('q').oninput=renderList;
+el('modeCard').onclick=()=>{mode='card';el('modeCard').classList.add('on');el('modeRes').classList.remove('on');renderList();renderDetail();};
+el('modeRes').onclick=()=>{mode='res';el('modeRes').classList.add('on');el('modeCard').classList.remove('on');renderList();renderDetail();};
+</script></body></html>

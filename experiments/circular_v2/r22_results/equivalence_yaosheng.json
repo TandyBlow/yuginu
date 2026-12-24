@@ -1,0 +1,504 @@
+{
+ "deck": "yaosheng",
+ "n_cards": 33,
+ "n_generic_reqs": 15,
+ "n_equivalence_classes": 9,
+ "n_cards_in_nontrivial_classes": 30,
+ "n_unique_vector_cards": 3,
+ "classes": [
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 8,
+   "cards": [
+    33158448,
+    50954680,
+    60465049,
+    70488851,
+    78693036,
+    84815190,
+    87188910,
+    98506199
+   ],
+   "names": [
+    "方程式运动员 电光赛道名将",
+    "水晶翼同调龙",
+    "念力终结处刑者",
+    "混绝狱神 比托利姆",
+    "咒雷神 折罗",
+    "鲜花女男爵",
+    "饥鳄龙 古鱼龙",
+    "风飞马@火灵天星"
+   ],
+   "matched_requirements": 9,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_IMMUNE_EFFECT",
+     "EFFECT_MATERIAL_CHECK",
+     "EFFECT_PIERCE",
+     "EFFECT_UPDATE_ATTACK",
+     "EFFECT_UPDATE_DEFENSE",
+     "EVENT_CHAIN_NEGATED",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_DRAW",
+     "EVENT_RECOVER",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_DECK",
+     "EVENT_TO_HAND",
+     "banish",
+     "destroy",
+     "draw",
+     "level_change",
+     "negate_activation",
+     "recover",
+     "search",
+     "self_special_summon",
+     "special_summon",
+     "special_summon_block",
+     "to_deck",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 5,
+   "cards": [
+    23434538,
+    42141493,
+    79606837,
+    94145021,
+    97556336
+   ],
+   "names": [
+    "增殖的G",
+    "欢聚友伴·茸茸长尾山雀",
+    "虹光之宣告者",
+    "小丑与锁鸟",
+    "无垢者 米底乌斯"
+   ],
+   "matched_requirements": 6,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_DRAW",
+     "EFFECT_CANNOT_TO_HAND",
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EFFECT_TO_GRAVE_REDIRECT",
+     "EVENT_CHAIN_NEGATED",
+     "EVENT_CUSTOM:94145021",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_DRAW",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_DECK",
+     "EVENT_TO_HAND",
+     "destroy",
+     "draw",
+     "negate_activation",
+     "restrict_activate",
+     "search",
+     "special_summon",
+     "to_deck",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 3,
+   "cards": [
+    24092792,
+    25661743,
+    64491754
+   ],
+   "names": [
+    "耀圣之诗～狂奏之狂想曲～",
+    "绝解的狱神门-忒耳弥努斯",
+    "耀圣之诗～回乡之平行体～"
+   ],
+   "matched_requirements": 2,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_CANNOT_ATTACK_ANNOUNCE",
+     "EFFECT_CANNOT_SELECT_BATTLE_TARGET",
+     "EFFECT_DISABLE_TRAPMONSTER",
+     "EFFECT_INDESTRUCTABLE_EFFECT",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "banish",
+     "disable_card",
+     "disable_effect",
+     "grant_effect",
+     "negate_related_chain",
+     "restrict_special_summon",
+     "search",
+     "send_to_grave",
+     "set_available",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 3,
+   "cards": [
+    37675907,
+    70088809,
+    93125329
+   ],
+   "names": [
+    "加速同调士",
+    "调和之天救龙",
+    "金云兽-马龙"
+   ],
+   "matched_requirements": 6,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "destroy",
+     "level_change",
+     "restrict_activate",
+     "restrict_special_summon",
+     "send_to_grave",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 3,
+   "cards": [
+    56651978,
+    59581480,
+    85976588
+   ],
+   "names": [
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之波诗 狄娜",
+    "耀圣之月诗 福尔图娜"
+   ],
+   "matched_requirements": 12,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_HAND",
+     "banish",
+     "place_field",
+     "self_special_summon",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    9742784,
+    14558127
+   ],
+   "names": [
+    "喷气同调士",
+    "灰流丽"
+   ],
+   "matched_requirements": 7,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_LEAVE_FIELD_REDIRECT",
+     "EVENT_CHAIN_DISABLED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_HAND",
+     "negate_effect",
+     "search",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    10266279,
+    22850702
+   ],
+   "names": [
+    "狱神影精-朱诺白化精",
+    "混沌之双翼"
+   ],
+   "matched_requirements": 10,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_IMMUNE_EFFECT",
+     "EFFECT_INDESTRUCTABLE_BATTLE",
+     "EFFECT_MATERIAL_CHECK",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_DRAW",
+     "EVENT_REMOVE",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "EVENT_TO_GRAVE",
+     "EVENT_TO_HAND",
+     "banish",
+     "destroy",
+     "draw",
+     "send_to_grave",
+     "special_summon",
+     "to_hand"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    42302563,
+    73580471
+   ],
+   "names": [
+    "狱花之大耀圣 鹤望兰",
+    "黑蔷薇龙"
+   ],
+   "matched_requirements": 11,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EFFECT_SET_ATTACK_FINAL",
+     "EFFECT_SET_BASE_ATTACK",
+     "EVENT_CHANGE_POS",
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "EVENT_SPSUMMON",
+     "EVENT_SPSUMMON_SUCCESS",
+     "change_position",
+     "destroy",
+     "grant_effect",
+     "level_change",
+     "restrict_special_summon",
+     "special_summon"
+    ]
+   ]
+  },
+  {
+   "category": "conditional_or_extra_effect",
+   "n": 2,
+   "cards": [
+    59438930,
+    97268402
+   ],
+   "names": [
+    "幽鬼兔",
+    "效果遮蒙者"
+   ],
+   "matched_requirements": 5,
+   "total_generic_requirements": 15,
+   "features_differ": true,
+   "provisions": [
+    [
+     "EVENT_DESTROY",
+     "EVENT_DESTROYED",
+     "destroy",
+     "disable_card",
+     "disable_effect",
+     "grant_effect",
+     "negate_related_chain"
+    ]
+   ]
+  }
+ ],
+ "one_way_examples": [],
+ "material_only": [
+  {
+   "code": 5914858,
+   "name": "调狱神 朱诺拉"
+  },
+  {
+   "code": 33158448,
+   "name": "方程式运动员 电光赛道名将"
+  },
+  {
+   "code": 60465049,
+   "name": "念力终结处刑者"
+  },
+  {
+   "code": 78693036,
+   "name": "咒雷神 折罗"
+  },
+  {
+   "code": 79606837,
+   "name": "虹光之宣告者"
+  },
+  {
+   "code": 93125329,
+   "name": "金云兽-马龙"
+  },
+  {
+   "code": 98506199,
+   "name": "风飞马@火灵天星"
+  }
+ ],
+ "not_substitutable": [
+  9742784,
+  10266279,
+  12375297,
+  13597785,
+  14558127,
+  22850702,
+  23434538,
+  24092792,
+  25661743,
+  37675907,
+  42141493,
+  42302563,
+  50954680,
+  56651978,
+  59438930,
+  59581480,
+  64491754,
+  70488851,
+  73580471,
+  84815190,
+  85976588,
+  87188910,
+  94145021,
+  97268402,
+  97556336
+ ],
+ "substitution_tests": [
+  {
+   "zone": "mzone",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level:6",
+    "level_ge_5",
+    "monster",
+    "non_tuner",
+    "race:SPELLCASTER",
+    "zone:mzone"
+   ],
+   "accepted": 13597785,
+   "accepted_name": "耀圣之花诗 卢西娜",
+   "planner_accept": true,
+   "rejected": 5914858,
+   "rejected_name": "调狱神 朱诺拉",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level:6",
+    "level_ge_5",
+    "monster",
+    "non_tuner",
+    "race:SPELLCASTER",
+    "zone:hand"
+   ],
+   "accepted": 13597785,
+   "accepted_name": "耀圣之花诗 卢西娜",
+   "planner_accept": true,
+   "rejected": 5914858,
+   "rejected_name": "调狱神 朱诺拉",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 5914858,
+   "accepted_name": "调狱神 朱诺拉",
+   "planner_accept": true,
+   "rejected": 24092792,
+   "rejected_name": "耀圣之诗～狂奏之狂想曲～",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level_ge_5",
+    "monster",
+    "non_tuner",
+    "zone:hand"
+   ],
+   "accepted": 5914858,
+   "accepted_name": "调狱神 朱诺拉",
+   "planner_accept": true,
+   "rejected": 9742784,
+   "rejected_name": "喷气同调士",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "attr:FIRE",
+    "effect_monster",
+    "faceup_monster",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 5914858,
+   "accepted_name": "调狱神 朱诺拉",
+   "planner_accept": true,
+   "rejected": 10266279,
+   "rejected_name": "狱神影精-朱诺白化精",
+   "planner_reject": true
+  },
+  {
+   "zone": "hand",
+   "patterns": [
+    "effect_monster",
+    "faceup_monster",
+    "level_ge_5",
+    "monster",
+    "zone:hand"
+   ],
+   "accepted": 5914858,
+   "accepted_name": "调狱神 朱诺拉",
+   "planner_accept": true,
+   "rejected": 9742784,
+   "rejected_name": "喷气同调士",
+   "planner_reject": true
+  }
+ ],
+ "engine_substitution_evidence": "zhanji_composed_win.json replays real ocgcore win after plan chooses material codes not identical to source tactic sample; generic requirements and dynamic output bindings are verified by original-engine replay."
+}

@@ -1,0 +1,2691 @@
+{
+ "deck": "hero",
+ "main_cards": 23,
+ "extra_cards": 14,
+ "n_single_cards": 12,
+ "n_two_card_pairs": 202,
+ "top_single_cards": [
+  {
+   "code": 40044918,
+   "name": "元素英雄 天空侠",
+   "single_tactics": 4,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 4,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 27780618,
+   "name": "幻影英雄 仿生人",
+   "single_tactics": 3,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 3,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 81439173,
+   "name": "愚蠢的埋葬",
+   "single_tactics": 3,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 32807846,
+   "name": "增援",
+   "single_tactics": 2,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 52947044,
+   "name": "融合命运",
+   "single_tactics": 2,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 2,
+    "extra_deck": 2,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 8949584,
+   "name": "英雄到来",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 14558127,
+   "name": "灰流丽",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 16605586,
+   "name": "命运英雄 否定人",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 23434538,
+   "name": "增殖的G",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 0,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 50720316,
+   "name": "元素英雄 影雾女郎",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 59392529,
+   "name": "元素英雄 液态侠",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  },
+  {
+   "code": 94145021,
+   "name": "小丑与锁鸟",
+   "single_tactics": 1,
+   "pair_tactics": 22,
+   "flags": {
+    "normal_summon": 1,
+    "self_lock": 0,
+    "extra_deck": 0,
+    "generic_material": 0
+   }
+  }
+ ],
+ "top_two_card_pairs": [
+  {
+   "cards": [
+    18094166,
+    40044918
+   ],
+   "names": [
+    "幻影英雄 独善人",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 11,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d3d4a77bfbde",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    18094166,
+    27780618
+   ],
+   "names": [
+    "幻影英雄 独善人",
+    "幻影英雄 仿生人"
+   ],
+   "n_tactics": 8,
+   "tactics": [
+    {
+     "tactic_id": "t_0f995ad6dc30",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d3d4a77bfbde",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5531352f94cc",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_541207798c17",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    27780618,
+    40044918
+   ],
+   "names": [
+    "幻影英雄 仿生人",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_541207798c17",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_3d978e0f3a2e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    32807846,
+    40044918
+   ],
+   "names": [
+    "增援",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ee240d475a1d",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d8846437507e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_139c18f9a9bf",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon",
+      "search_effect"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    40044918,
+    81439173
+   ],
+   "names": [
+    "元素英雄 天空侠",
+    "愚蠢的埋葬"
+   ],
+   "n_tactics": 7,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ca7a5176d269",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_efc86c5efac0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    8949584,
+    40044918
+   ],
+   "names": [
+    "英雄到来",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_d6d1bcbdf8c8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_cfc5297870f2",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    21143940,
+    40044918
+   ],
+   "names": [
+    "假面变化",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_257ae77ecd5b",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_1060dae32f9b",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    23434538,
+    40044918
+   ],
+   "names": [
+    "增殖的G",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_ff21398085dc",
+     "relation": "same_tactic",
+     "stage": [
+      "grave_setup",
+      "single_decision"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_204a9dc7159f",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    27780618,
+    81439173
+   ],
+   "names": [
+    "幻影英雄 仿生人",
+    "愚蠢的埋葬"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_ca7a5176d269",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_efc86c5efac0",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_541207798c17",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_3d978e0f3a2e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_8e6a444886e8",
+     "relation": "same_tactic",
+     "stage": [
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_fb1953bcab39",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    40044918,
+    52947044
+   ],
+   "names": [
+    "元素英雄 天空侠",
+    "融合命运"
+   ],
+   "n_tactics": 6,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_0efdc2bcc6fa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_22b18cfd03ac",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    8949584,
+    27780618
+   ],
+   "names": [
+    "英雄到来",
+    "幻影英雄 仿生人"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_d6d1bcbdf8c8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_5cff6656d068",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_541207798c17",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_3d978e0f3a2e",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_fb1953bcab39",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    9411399,
+    18094166
+   ],
+   "names": [
+    "命运英雄 魔性人",
+    "幻影英雄 独善人"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_87e502b3d482",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c733ad88fa83",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d9a28513b083",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    14558127,
+    40044918
+   ],
+   "names": [
+    "灰流丽",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4fe352b3e489",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    16605586,
+    18094166
+   ],
+   "names": [
+    "命运英雄 否定人",
+    "幻影英雄 独善人"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d3d4a77bfbde",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5531352f94cc",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f9ae76d67b52",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    16605586,
+    21143940
+   ],
+   "names": [
+    "命运英雄 否定人",
+    "假面变化"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_f9ae76d67b52",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_ae2059a8bdc0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_b629c2e76405",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_c17bf8121dd8",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_9bbda5388c21",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "grave_setup",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    16605586,
+    40044918
+   ],
+   "names": [
+    "命运英雄 否定人",
+    "元素英雄 天空侠"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_c859da3adb05",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_db24be4f3fca",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_7dd88d672f78",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_e36ed07d0642",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    },
+    {
+     "tactic_id": "t_f9ae76d67b52",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    16605586,
+    52947044
+   ],
+   "names": [
+    "命运英雄 否定人",
+    "融合命运"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_488e6ff12110",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_2dbdde1cf282",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_0efdc2bcc6fa",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_22b18cfd03ac",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": true,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_f9ae76d67b52",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    18094166,
+    50720316
+   ],
+   "names": [
+    "幻影英雄 独善人",
+    "元素英雄 影雾女郎"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d3d4a77bfbde",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5531352f94cc",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_1a78dbc98317",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    18094166,
+    59392529
+   ],
+   "names": [
+    "幻影英雄 独善人",
+    "元素英雄 液态侠"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d3d4a77bfbde",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_5531352f94cc",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_27c672125bd0",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "multi_effect",
+      "normal_summon"
+     ],
+     "flags": {
+      "normal_summon": true,
+      "self_lock": false,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": []
+     }
+    }
+   ]
+  },
+  {
+   "cards": [
+    18094166,
+    83965310
+   ],
+   "names": [
+    "幻影英雄 独善人",
+    "命运英雄 血魔-D"
+   ],
+   "n_tactics": 5,
+   "tactics": [
+    {
+     "tactic_id": "t_4f94527a3ca3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_6dec6e410cb3",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_87e502b3d482",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_c733ad88fa83",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    },
+    {
+     "tactic_id": "t_d9a28513b083",
+     "relation": "same_tactic",
+     "stage": [
+      "body_on_field",
+      "deck_to_resource",
+      "from_opening",
+      "grave_setup",
+      "multi_effect",
+      "restriction"
+     ],
+     "flags": {
+      "normal_summon": false,
+      "self_lock": true,
+      "extra_deck": false,
+      "generic_material": false,
+      "restrictions": [
+       "cannot_ss",
+       "cannot_ss",
+       "special_summon_restriction"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "chain_pairs": [
+  {
+   "cards": [
+    40044918,
+    59392529
+   ],
+   "first": "t_db24be4f3fca",
+   "second": "t_27c672125bd0",
+   "via_output": 59392529,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    50720316
+   ],
+   "first": "t_ca7a5176d269",
+   "second": "t_1a78dbc98317",
+   "via_output": 50720316,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    40044918
+   ],
+   "first": "t_efc86c5efac0",
+   "second": "t_c859da3adb05",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    40044918
+   ],
+   "first": "t_efc86c5efac0",
+   "second": "t_db24be4f3fca",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    40044918
+   ],
+   "first": "t_efc86c5efac0",
+   "second": "t_7dd88d672f78",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    40044918
+   ],
+   "first": "t_efc86c5efac0",
+   "second": "t_e36ed07d0642",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    50720316
+   ],
+   "first": "t_efc86c5efac0",
+   "second": "t_1a78dbc98317",
+   "via_output": 50720316,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    59392529
+   ],
+   "first": "t_8e6a444886e8",
+   "second": "t_27c672125bd0",
+   "via_output": 59392529,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    81439173,
+    50720316
+   ],
+   "first": "t_8e6a444886e8",
+   "second": "t_1a78dbc98317",
+   "via_output": 50720316,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    32807846,
+    59392529
+   ],
+   "first": "t_ee240d475a1d",
+   "second": "t_27c672125bd0",
+   "via_output": 59392529,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    32807846,
+    59392529
+   ],
+   "first": "t_139c18f9a9bf",
+   "second": "t_27c672125bd0",
+   "via_output": 59392529,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    8949584,
+    59392529
+   ],
+   "first": "t_d6d1bcbdf8c8",
+   "second": "t_27c672125bd0",
+   "via_output": 59392529,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    27780618,
+    40044918
+   ],
+   "first": "t_fb1953bcab39",
+   "second": "t_c859da3adb05",
+   "via_output": 40044918,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    27780618,
+    40044918
+   ],
+   "first": "t_fb1953bcab39",
+   "second": "t_db24be4f3fca",
+   "via_output": 40044918,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    27780618,
+    40044918
+   ],
+   "first": "t_fb1953bcab39",
+   "second": "t_7dd88d672f78",
+   "via_output": 40044918,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    27780618,
+    40044918
+   ],
+   "first": "t_fb1953bcab39",
+   "second": "t_e36ed07d0642",
+   "via_output": 40044918,
+   "normal_summon_contention": true,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    50720316
+   ],
+   "first": "t_0efdc2bcc6fa",
+   "second": "t_1a78dbc98317",
+   "via_output": 50720316,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    40044918
+   ],
+   "first": "t_22b18cfd03ac",
+   "second": "t_c859da3adb05",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    40044918
+   ],
+   "first": "t_22b18cfd03ac",
+   "second": "t_db24be4f3fca",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    40044918
+   ],
+   "first": "t_22b18cfd03ac",
+   "second": "t_7dd88d672f78",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    40044918
+   ],
+   "first": "t_22b18cfd03ac",
+   "second": "t_e36ed07d0642",
+   "via_output": 40044918,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  },
+  {
+   "cards": [
+    52947044,
+    50720316
+   ],
+   "first": "t_22b18cfd03ac",
+   "second": "t_1a78dbc98317",
+   "via_output": 50720316,
+   "normal_summon_contention": false,
+   "self_lock_conflict": false
+  }
+ ],
+ "n_chain_pairs": 22,
+ "limitations": "structural enumeration from tactic P/C/O factors; candidates require engine execution, not strength labels or hand-authored combo lists"
+}
