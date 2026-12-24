@@ -1,0 +1,1645 @@
+{
+ "tactic_id": "T_c337582ddf8d12bd",
+ "source_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+ "summary": {
+  "n_scenarios": 6,
+  "n_triggered": 4,
+  "triggered_scenarios": [
+   "ash_blossom",
+   "effect_veiler",
+   "ghost_belle_grave",
+   "infinite_impermanence"
+  ],
+  "not_triggered_scenarios": [
+   "called_by_grave_banish",
+   "solemn_judgment"
+  ],
+  "triggered_denominator": 4,
+  "A_fixed_route_wins": 0,
+  "A0_parametric_continuation_wins": 0,
+  "B_semantic_rematch_wins": 0,
+  "C_local_repair_wins": 1,
+  "C_win_via_repair": 1,
+  "D_dynamic_switch_wins": 1,
+  "E_full_search_post_state_wins": 1,
+  "F_online_unknown_interference_wins": 1,
+  "note": "A-D and E all start from the same post-interference prefix saved per scenario; E is searched from that state with an opponent that declines, not re-created from root."
+ },
+ "scenarios": [
+  {
+   "scenario": "ash_blossom",
+   "card": 14558127,
+   "card_name": "灰流丽",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": true,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 17,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "spsummon:c42302563:64:12",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp",
+      "to_ep"
+     ]
+    },
+    "route_len": 30,
+    "elapsed_sec": 0.017
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 17,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.017,
+    "deepest_prefix_len": 24
+   },
+   "post_prefix_len": 24,
+   "post_prefix_sha": "f4cfd7950de968f2d03c5cc025628f204bcf115e8dd9cc1a76a4c0e48cf1a798",
+   "post_prefix_file": "experiments\\circular_v2\\r21_results\\interference_prefixes\\ash_blossom.json",
+   "activated_in_parametric": true,
+   "B_semantic_rematch": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 24,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "elapsed_sec": 0.05,
+    "win": false
+   },
+   "C_local_repair": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 24,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "repair": {
+     "attempted": true,
+     "budget": 200,
+     "time_limit": 3.0,
+     "prefix_len": 24,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "elapsed_sec": 3.01
+    },
+    "elapsed_sec": 3.027,
+    "win": false,
+    "win_via_repair": false
+   },
+   "D_dynamic_switch": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 110,
+    "switches": 0,
+    "plan_actions": 0,
+    "fallback_actions": 52,
+    "active_tactic": null,
+    "elapsed_sec": 0.05
+   },
+   "E_full_search_post_state": {
+    "method": "post_interference_full_search",
+    "win": false,
+    "verified_ok": false,
+    "status": "BUDGET_EXHAUSTED",
+    "prefix_len": 24,
+    "route_len": 0,
+    "expansions": 92,
+    "elapsed_sec": 10.024
+   },
+   "F_online_unknown_interference": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 110,
+    "switches": 0,
+    "plan_actions": 14,
+    "fallback_actions": 52,
+    "active_tactic": "T_c337582ddf8d12bd",
+    "elapsed_sec": 0.099
+   }
+  },
+  {
+   "scenario": "called_by_grave_banish",
+   "card": 24224830,
+   "card_name": "墓穴的指名者",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": false,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.121
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.137,
+    "deepest_prefix_len": 122
+   },
+   "note": "interference never legally activated in this window; excluded from triggered denominator"
+  },
+  {
+   "scenario": "effect_veiler",
+   "card": 97268402,
+   "card_name": "效果遮蒙者",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": true,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "activate:c64491754:8:0:d1031868064",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "activate:c59581480:4:2:d953303680"
+     ]
+    },
+    "route_len": 15,
+    "elapsed_sec": 0.019
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 20,
+    "elapsed_sec": 0.02,
+    "deepest_prefix_len": 20
+   },
+   "post_prefix_len": 20,
+   "post_prefix_sha": "97048c34fbc3c981711d531ef6063f2ced5a817c0261f1c51bf954475b483057",
+   "post_prefix_file": "experiments\\circular_v2\\r21_results\\interference_prefixes\\effect_veiler.json",
+   "activated_in_parametric": true,
+   "B_semantic_rematch": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 20,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "elapsed_sec": 0.017,
+    "win": false
+   },
+   "C_local_repair": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 20,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "repair": {
+     "attempted": true,
+     "budget": 200,
+     "time_limit": 3.0,
+     "prefix_len": 20,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "elapsed_sec": 3.03
+    },
+    "elapsed_sec": 3.084,
+    "win": false,
+    "win_via_repair": false
+   },
+   "D_dynamic_switch": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 143,
+    "switches": 0,
+    "plan_actions": 0,
+    "fallback_actions": 85,
+    "active_tactic": null,
+    "elapsed_sec": 0.111
+   },
+   "E_full_search_post_state": {
+    "method": "post_interference_full_search",
+    "win": false,
+    "verified_ok": false,
+    "status": "BUDGET_EXHAUSTED",
+    "prefix_len": 20,
+    "route_len": 0,
+    "expansions": 96,
+    "elapsed_sec": 10.016
+   },
+   "F_online_unknown_interference": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 143,
+    "switches": 0,
+    "plan_actions": 10,
+    "fallback_actions": 85,
+    "active_tactic": "T_c337582ddf8d12bd",
+    "elapsed_sec": 0.156
+   }
+  },
+  {
+   "scenario": "ghost_belle_grave",
+   "card": 73642296,
+   "card_name": "屋敷童",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": true,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 46,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c73642296:d1178276736:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "select:c59581480@p1:16:0",
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:0",
+      "select:c12375297@p1:1:1",
+      "select:c85976588@p1:1:2",
+      "select:c59581480@p1:1:3",
+      "select:c59581480@p1:1:4",
+      "select:c56651978@p1:1:5",
+      "select:c56651978@p1:1:6",
+      "select:c13597785@p1:1:7"
+     ]
+    },
+    "route_len": 51,
+    "elapsed_sec": 0.033
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 46,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c73642296:d1178276736:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:0",
+      "select:c12375297@p1:1:1",
+      "select:c85976588@p1:1:2",
+      "select:c59581480@p1:1:3",
+      "select:c59581480@p1:1:4",
+      "select:c56651978@p1:1:5",
+      "select:c56651978@p1:1:6",
+      "select:c13597785@p1:1:7"
+     ]
+    },
+    "route_len": 51,
+    "elapsed_sec": 0.036,
+    "deepest_prefix_len": 51
+   },
+   "post_prefix_len": 51,
+   "post_prefix_sha": "a392e4ff4d37e6bb60b393fa19511886bb1ddc33f04817e4ccd30c421b82aab2",
+   "post_prefix_file": "experiments\\circular_v2\\r21_results\\interference_prefixes\\ghost_belle_grave.json",
+   "activated_in_parametric": true,
+   "B_semantic_rematch": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:*",
+      "select:c12375297@p1:1:*",
+      "select:c85976588@p1:1:*",
+      "select:c59581480@p1:1:*",
+      "select:c59581480@p1:1:*",
+      "select:c56651978@p1:1:*",
+      "select:c56651978@p1:1:*",
+      "select:c13597785@p1:1:*"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 51,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "elapsed_sec": 0.031,
+    "win": false
+   },
+   "C_local_repair": {
+    "ok": true,
+    "status": "WIN_VIA_REPAIR",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:*",
+      "select:c12375297@p1:1:*",
+      "select:c85976588@p1:1:*",
+      "select:c59581480@p1:1:*",
+      "select:c59581480@p1:1:*",
+      "select:c56651978@p1:1:*",
+      "select:c56651978@p1:1:*",
+      "select:c13597785@p1:1:*"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 51,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "repair": {
+     "attempted": true,
+     "budget": 200,
+     "time_limit": 3.0,
+     "prefix_len": 51,
+     "status": "FOUND_LETHAL",
+     "win": true,
+     "route_len": 168,
+     "elapsed_sec": 2.755
+    },
+    "route_len": 168,
+    "verified": {
+     "ok": true,
+     "source": "run_search_independent_replay"
+    },
+    "elapsed_sec": 3.295,
+    "win": true,
+    "win_via_repair": true
+   },
+   "D_dynamic_switch": {
+    "win": true,
+    "status": "WIN_SELF",
+    "verified_ok": true,
+    "route_len": 140,
+    "switches": 0,
+    "plan_actions": 0,
+    "fallback_actions": 56,
+    "active_tactic": null,
+    "elapsed_sec": 0.074
+   },
+   "E_full_search_post_state": {
+    "method": "post_interference_full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "prefix_len": 51,
+    "route_len": 168,
+    "expansions": 38,
+    "elapsed_sec": 2.548
+   },
+   "F_online_unknown_interference": {
+    "win": true,
+    "status": "WIN_SELF",
+    "verified_ok": true,
+    "route_len": 140,
+    "switches": 0,
+    "plan_actions": 35,
+    "fallback_actions": 56,
+    "active_tactic": "T_c337582ddf8d12bd",
+    "elapsed_sec": 0.159
+   }
+  },
+  {
+   "scenario": "infinite_impermanence",
+   "card": 10045474,
+   "card_name": "无限泡影",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": true,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {},
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "activate:c64491754:8:0:d1031868064",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "activate:c59581480:4:2:d953303680"
+     ]
+    },
+    "route_len": 19,
+    "elapsed_sec": 0.017
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {},
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.019,
+    "deepest_prefix_len": 24
+   },
+   "post_prefix_len": 24,
+   "post_prefix_sha": "b9a57fb6b3373e915d55af91c5d45ac82c052c42a6a82e32e05b35dcbe87740e",
+   "post_prefix_file": "experiments\\circular_v2\\r21_results\\interference_prefixes\\infinite_impermanence.json",
+   "activated_in_parametric": true,
+   "B_semantic_rematch": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 24,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "elapsed_sec": 0.017,
+    "win": false
+   },
+   "C_local_repair": {
+    "ok": false,
+    "status": "DIVERGED",
+    "tier": "T1",
+    "reason": "no_match",
+    "divergence": {
+     "reason": "no_match",
+     "wanted": {
+      "op_id": 2,
+      "route_index": 7,
+      "prompt": "SELECT_IDLECMD",
+      "type": "spsummon",
+      "label": "spsummon:c59581480:2:0",
+      "actor": 1,
+      "refs": [
+       {
+        "code": 59581480,
+        "player": 1,
+        "location": 2,
+        "sequence": 0,
+        "var": "hand:59581480",
+        "role": null,
+        "hand_min_required": true
+       }
+      ],
+      "effect": null,
+      "desc": null,
+      "place": null,
+      "position": null,
+      "value": null,
+      "relation_hint": "idle_command",
+      "preconditions": {
+       "turn": 2,
+       "phase": 4,
+       "turn_player": 1,
+       "turn_count": 2,
+       "chain_len": 0,
+       "restrictions": {
+        "0": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        },
+        "1": {
+         "cannot_ss": false,
+         "cannot_summon": false,
+         "cannot_activate": false
+        }
+       },
+       "normal_activity": [
+        0,
+        0
+       ],
+       "n_legal": 10,
+       "requires_normal": false
+      },
+      "zone": 2,
+      "expected_events": [],
+      "produces_codes": [],
+      "allowed_interrupt": true,
+      "provenance": {
+       "route_index": 7,
+       "prompt_hash": null,
+       "source_route_digest": "c337582ddf8d12bd"
+      },
+      "future_vars": [
+       "deck:13597785",
+       "deck:56651978",
+       "deck:64491754",
+       "extra:42302563",
+       "field:0:56651978",
+       "field:3:59581480",
+       "field:mzone:12375297",
+       "field:mzone:42302563",
+       "field:mzone:56651978",
+       "field:mzone:59581480",
+       "field:szone:64491754",
+       "grave:12375297",
+       "grave:56651978",
+       "grave:59581480",
+       "hand:12375297",
+       "hand:42302563",
+       "hand:56651978"
+      ],
+      "alt_codes": []
+     },
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ],
+     "op_id": 1
+    },
+    "executed_ops": 0,
+    "planned_ops": 77,
+    "stats": {
+     "nodes": 0,
+     "steps": 0,
+     "reorders": 0,
+     "skips": 0,
+     "auto": 0,
+     "decisions": 0,
+     "substitutions": 0,
+     "ops_consumed": 0
+    },
+    "deepest_prefix_len": 24,
+    "plan_id": "P_T_c337582ddf8d12bd",
+    "tactic_id": "T_c337582ddf8d12bd",
+    "failure_class": "response_mapping",
+    "repair": {
+     "attempted": true,
+     "budget": 200,
+     "time_limit": 3.0,
+     "prefix_len": 24,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "elapsed_sec": 3.026
+    },
+    "elapsed_sec": 3.082,
+    "win": false,
+    "win_via_repair": false
+   },
+   "D_dynamic_switch": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 144,
+    "switches": 0,
+    "plan_actions": 0,
+    "fallback_actions": 85,
+    "active_tactic": null,
+    "elapsed_sec": 0.103
+   },
+   "E_full_search_post_state": {
+    "method": "post_interference_full_search",
+    "win": false,
+    "verified_ok": false,
+    "status": "BUDGET_EXHAUSTED",
+    "prefix_len": 24,
+    "route_len": 0,
+    "expansions": 96,
+    "elapsed_sec": 10.002
+   },
+   "F_online_unknown_interference": {
+    "win": false,
+    "status": "TURN_CHANGED",
+    "verified_ok": false,
+    "route_len": 144,
+    "switches": 0,
+    "plan_actions": 10,
+    "fallback_actions": 85,
+    "active_tactic": "T_c337582ddf8d12bd",
+    "elapsed_sec": 0.153
+   }
+  },
+  {
+   "scenario": "solemn_judgment",
+   "card": 41420027,
+   "card_name": "神之宣告",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "triggered": false,
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.13
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.139,
+    "deepest_prefix_len": 122
+   },
+   "note": "interference never legally activated in this window; excluded from triggered denominator"
+  }
+ ],
+ "elapsed_sec": 21.22
+}

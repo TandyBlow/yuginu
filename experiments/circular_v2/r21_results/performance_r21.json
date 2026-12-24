@@ -1,0 +1,63 @@
+{
+ "library": {
+  "library_load_sec": 0.1735,
+  "tactic_match_ms": 0.0476,
+  "tactic_mass_ms": 801.221,
+  "peak_memory_mb_library": 19.01,
+  "n_tactics": 29
+ },
+ "decision": {
+  "first_decision_ms_incl_init": 830.846
+ },
+ "latency_by_mode_from_revaluation": {
+  "P0_h1": {
+   "n": 420,
+   "mean": 5.2284,
+   "max": 8.234
+  },
+  "P1_direct": {
+   "n": 180,
+   "mean": 0.1995,
+   "max": 0.854
+  },
+  "P2_plan": {
+   "n": 420,
+   "mean": 0.4945,
+   "max": 3.92
+  },
+  "P3_plan_repair": {
+   "n": 180,
+   "mean": 0.5328,
+   "max": 4.634
+  },
+  "P5_online": {
+   "n": 420,
+   "mean": 0.358,
+   "max": 2.648
+  }
+ },
+ "optimization_cost_yaosheng": {
+  "total_sec": 56.84,
+  "round_optimizer_sec": [
+   0.27,
+   0.27
+  ],
+  "final_online_mean_elapsed": 0.46
+ },
+ "optimization_cost_zhanji": {
+  "total_sec": 57.24,
+  "round_optimizer_sec": [
+   0.96,
+   0.99
+  ],
+  "final_online_mean_elapsed": 0.626
+ },
+ "acceptance_throughput": {
+  "workers": 12,
+  "hands_per_sec_single_core": 2.97,
+  "hands_per_sec_pool_est": 35.63,
+  "mean_elapsed_per_hand": 0.337
+ },
+ "db_size_tactics": 29,
+ "elapsed_sec": 85.21
+}

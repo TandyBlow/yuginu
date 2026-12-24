@@ -1,0 +1,917 @@
+{
+ "seeds": [
+  31001,
+  31002,
+  31003,
+  31004,
+  31005,
+  31006,
+  31007,
+  31008,
+  31009,
+  31010,
+  31011,
+  31012,
+  31013,
+  31014,
+  31015,
+  31016,
+  31017,
+  31018,
+  31019,
+  31020,
+  31021,
+  31022,
+  31023,
+  31024
+ ],
+ "discovery_seeds": [
+  20001,
+  20002,
+  20003,
+  20004,
+  20005,
+  20006,
+  20007,
+  20008,
+  20009,
+  20010,
+  20011,
+  20012,
+  20013,
+  20014,
+  20015,
+  20016,
+  20017,
+  20018,
+  20019,
+  20020,
+  20021,
+  20022,
+  20023,
+  20024
+ ],
+ "shared_library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+ "rows": [
+  {
+   "profile": "yaosheng",
+   "build_tag": "r19",
+   "cap": "cap2",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+   "disc_wins": 1,
+   "disc_seeds": 24,
+   "n_dedicated": 1,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\yaosheng_r19_cap2_dedicated.json",
+   "dedicated_clause_cards": [
+    12375297,
+    64491754,
+    97268402
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 2,
+     "win_rate": 0.083333,
+     "ci95": [
+      0.023158,
+      0.258492
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "TURN_CHANGED": 22,
+      "WIN_SELF": 2
+     },
+     "mean_elapsed": 0.517,
+     "total_elapsed": 12.42,
+     "seeds_won": [
+      31005,
+      31013
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 2,
+     "win_rate": 0.083333,
+     "ci95": [
+      0.023158,
+      0.258492
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "NO_MATCH": 22,
+      "WIN_CONFIRMED": 2
+     },
+     "mean_elapsed": 0.435,
+     "total_elapsed": 10.43,
+     "seeds_won": [
+      31005,
+      31013
+     ]
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.184,
+     "total_elapsed": 4.42,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.1,
+     "total_elapsed": 2.39,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "yaosheng",
+   "build_tag": "r19",
+   "cap": "singleton",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+   "disc_wins": 0,
+   "disc_seeds": 24,
+   "n_dedicated": 0,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\yaosheng_r19_singleton_dedicated.json",
+   "dedicated_clause_cards": [],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.299,
+     "total_elapsed": 7.17,
+     "seeds_won": [
+      31005,
+      31008,
+      31023
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 2,
+     "win_rate": 0.083333,
+     "ci95": [
+      0.023158,
+      0.258492
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "NO_MATCH": 22,
+      "WIN_CONFIRMED": 2
+     },
+     "mean_elapsed": 0.238,
+     "total_elapsed": 5.7,
+     "seeds_won": [
+      31008,
+      31023
+     ]
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 1,
+     "win_rate": 0.041667,
+     "ci95": [
+      0.007393,
+      0.202422
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 23,
+      "WIN_SELF": 1
+     },
+     "mean_elapsed": 0.184,
+     "total_elapsed": 4.42,
+     "seeds_won": [
+      31005
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.108,
+     "total_elapsed": 2.58,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "yaosheng",
+   "build_tag": "r20",
+   "cap": "cap2",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+   "disc_wins": 3,
+   "disc_seeds": 24,
+   "n_dedicated": 3,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\yaosheng_r20_cap2_dedicated.json",
+   "dedicated_clause_cards": [
+    9742784,
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    64491754,
+    97268402
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 3,
+     "matched_rate": 0.125,
+     "matched_wins": 3,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.513,
+     "total_elapsed": 12.32,
+     "seeds_won": [
+      31005,
+      31013,
+      31015
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 3,
+     "matched_rate": 0.125,
+     "matched_wins": 3,
+     "statuses": {
+      "NO_MATCH": 21,
+      "WIN_CONFIRMED": 3
+     },
+     "mean_elapsed": 0.45,
+     "total_elapsed": 10.8,
+     "seeds_won": [
+      31005,
+      31013,
+      31015
+     ]
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.177,
+     "total_elapsed": 4.25,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 22,
+      "PLAN_FAIL": 2
+     },
+     "mean_elapsed": 0.096,
+     "total_elapsed": 2.3,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "yaosheng",
+   "build_tag": "r20",
+   "cap": "singleton",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+   "disc_wins": 0,
+   "disc_seeds": 24,
+   "n_dedicated": 0,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\yaosheng_r20_singleton_dedicated.json",
+   "dedicated_clause_cards": [],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.299,
+     "total_elapsed": 7.17,
+     "seeds_won": [
+      31005,
+      31008,
+      31023
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 2,
+     "win_rate": 0.083333,
+     "ci95": [
+      0.023158,
+      0.258492
+     ],
+     "matched": 2,
+     "matched_rate": 0.083333,
+     "matched_wins": 2,
+     "statuses": {
+      "NO_MATCH": 22,
+      "WIN_CONFIRMED": 2
+     },
+     "mean_elapsed": 0.238,
+     "total_elapsed": 5.7,
+     "seeds_won": [
+      31008,
+      31023
+     ]
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 1,
+     "win_rate": 0.041667,
+     "ci95": [
+      0.007393,
+      0.202422
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 23,
+      "WIN_SELF": 1
+     },
+     "mean_elapsed": 0.172,
+     "total_elapsed": 4.13,
+     "seeds_won": [
+      31005
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.104,
+     "total_elapsed": 2.49,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "zhanji",
+   "build_tag": "r19",
+   "cap": "cap2",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+   "disc_wins": 1,
+   "disc_seeds": 24,
+   "n_dedicated": 1,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\zhanji_r19_cap2_dedicated.json",
+   "dedicated_clause_cards": [
+    3723262,
+    14025912,
+    27182739,
+    30118811,
+    57160136,
+    89558743
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.467,
+     "total_elapsed": 11.21,
+     "seeds_won": [
+      31004,
+      31016,
+      31024
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.256,
+     "total_elapsed": 6.14,
+     "seeds_won": []
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.504,
+     "total_elapsed": 12.1,
+     "seeds_won": [
+      31004,
+      31016,
+      31024
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.15,
+     "total_elapsed": 3.61,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "zhanji",
+   "build_tag": "r19",
+   "cap": "singleton",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+   "disc_wins": 1,
+   "disc_seeds": 24,
+   "n_dedicated": 1,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\zhanji_r19_singleton_dedicated.json",
+   "dedicated_clause_cards": [
+    16360142,
+    17946349,
+    32056070,
+    74652966
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.429,
+     "total_elapsed": 10.29,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.225,
+     "total_elapsed": 5.4,
+     "seeds_won": []
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.405,
+     "total_elapsed": 9.72,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.177,
+     "total_elapsed": 4.25,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "zhanji",
+   "build_tag": "r20",
+   "cap": "cap2",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+   "disc_wins": 1,
+   "disc_seeds": 24,
+   "n_dedicated": 1,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\zhanji_r20_cap2_dedicated.json",
+   "dedicated_clause_cards": [
+    3723262,
+    14025912,
+    27182739,
+    30118811,
+    57160136,
+    89558743
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.467,
+     "total_elapsed": 11.21,
+     "seeds_won": [
+      31004,
+      31016,
+      31024
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.256,
+     "total_elapsed": 6.14,
+     "seeds_won": []
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 3,
+     "win_rate": 0.125,
+     "ci95": [
+      0.043443,
+      0.310043
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 21,
+      "WIN_SELF": 3
+     },
+     "mean_elapsed": 0.484,
+     "total_elapsed": 11.62,
+     "seeds_won": [
+      31004,
+      31016,
+      31024
+     ]
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.159,
+     "total_elapsed": 3.81,
+     "seeds_won": []
+    }
+   }
+  },
+  {
+   "profile": "zhanji",
+   "build_tag": "r20",
+   "cap": "singleton",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+   "disc_wins": 1,
+   "disc_seeds": 24,
+   "n_dedicated": 1,
+   "dedicated_library": "experiments\\circular_v2\\r21_results\\libraries\\singleton\\zhanji_r20_singleton_dedicated.json",
+   "dedicated_clause_cards": [
+    16360142,
+    17946349,
+    32056070,
+    74652966
+   ],
+   "shared": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.429,
+     "total_elapsed": 10.29,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.225,
+     "total_elapsed": 5.4,
+     "seeds_won": []
+    }
+   },
+   "dedicated": {
+    "online": {
+     "mode": "P5_online",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "TURN_CHANGED": 24
+     },
+     "mean_elapsed": 0.386,
+     "total_elapsed": 9.27,
+     "seeds_won": []
+    },
+    "plan": {
+     "mode": "P2_plan",
+     "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+     "seeds": 24,
+     "wins": 0,
+     "win_rate": 0.0,
+     "ci95": [
+      0.0,
+      0.137981
+     ],
+     "matched": 0,
+     "matched_rate": 0.0,
+     "matched_wins": 0,
+     "statuses": {
+      "NO_MATCH": 24
+     },
+     "mean_elapsed": 0.168,
+     "total_elapsed": 4.03,
+     "seeds_won": []
+    }
+   }
+  }
+ ],
+ "elapsed_sec": 167.81
+}

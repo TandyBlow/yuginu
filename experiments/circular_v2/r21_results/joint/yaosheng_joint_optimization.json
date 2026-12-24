@@ -1,0 +1,897 @@
+{
+ "profile": "yaosheng",
+ "human_deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+ "opp_deck": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+ "base_deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+ "discovery_seeds": [
+  20001,
+  20002,
+  20003,
+  20004,
+  20005,
+  20006,
+  20007,
+  20008,
+  20009,
+  20010,
+  20011,
+  20012,
+  20013,
+  20014,
+  20015,
+  20016,
+  20017,
+  20018,
+  20019,
+  20020,
+  20021,
+  20022,
+  20023,
+  20024,
+  20025,
+  20026,
+  20027,
+  20028,
+  20029,
+  20030,
+  20031,
+  20032,
+  20033,
+  20034,
+  20035,
+  20036,
+  20037,
+  20038,
+  20039,
+  20040
+ ],
+ "eval_seeds": [
+  20041,
+  20042,
+  20043,
+  20044,
+  20045,
+  20046,
+  20047,
+  20048,
+  20049,
+  20050,
+  20051,
+  20052,
+  20053,
+  20054,
+  20055,
+  20056,
+  20057,
+  20058,
+  20059,
+  20060,
+  20061,
+  20062,
+  20063,
+  20064
+ ],
+ "cap": 3,
+ "rounds": [
+  {
+   "round": 1,
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "next_deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+   "discovery": {
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+    "seeds": 40,
+    "workers": 12,
+    "budget": 400,
+    "time_limit": 5.0,
+    "wins": 8,
+    "statuses": {
+     "BUDGET_EXHAUSTED": 32,
+     "FOUND_LETHAL": 8
+    },
+    "n_tactics": 8,
+    "elapsed_sec": 0.44
+   },
+   "n_new_tactics": 8,
+   "new_tactic_ids": [
+    "T_disc_d0d99eac37d5ff92",
+    "T_disc_75aa269738b8c15f",
+    "T_disc_b9e2a281dca37afa",
+    "T_disc_9ea91ec203fd4c5a",
+    "T_disc_f50dedf6f4e7497d",
+    "T_disc_de3c773e945a4237",
+    "T_disc_d00a3d056d697a81",
+    "T_disc_0cad86aca065129f"
+   ],
+   "n_T_disc": 8,
+   "n_candidate": 21,
+   "n_executable": 8,
+   "executable_ids": [
+    "T_487818d888b57865",
+    "T_013357b304e06f6e",
+    "T_c337582ddf8d12bd",
+    "T_63a98ad8dbf15f48",
+    "T_42edd28cd7268b86",
+    "T_6a062291d84e836b",
+    "T_92af07b9a9574461",
+    "T_8767380d4f0f8f9f"
+   ],
+   "exec_eval": {
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "n_seeds": 24,
+    "seeds_with_match": 11,
+    "seeds_with_plan_win": 7,
+    "executable_ids": [
+     "T_013357b304e06f6e",
+     "T_42edd28cd7268b86",
+     "T_487818d888b57865",
+     "T_63a98ad8dbf15f48",
+     "T_6a062291d84e836b",
+     "T_8767380d4f0f8f9f",
+     "T_92af07b9a9574461",
+     "T_c337582ddf8d12bd"
+    ],
+    "elapsed_sec": 0.31
+   },
+   "static_percent_before": 31.7694,
+   "optimizer": {
+    "numerator": 1219431,
+    "percent": 31.769418,
+    "history": [
+     {
+      "round": 0,
+      "numerator": 1219431,
+      "percent": 31.769418,
+      "move": null
+     }
+    ],
+    "evaluated": 11,
+    "two_card": {
+     "enabled": false,
+     "evaluated": 0,
+     "improved": false
+    },
+    "elapsed_sec": 0.27,
+    "classes": 11
+   },
+   "online_eval": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 9,
+    "matched_rate": 0.375,
+    "matched_wins": 9,
+    "statuses": {
+     "TURN_CHANGED": 15,
+     "WIN_SELF": 9
+    },
+    "mean_elapsed": 0.433,
+    "total_elapsed": 10.38,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   },
+   "plan_eval": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 9,
+    "matched_rate": 0.375,
+    "matched_wins": 9,
+    "statuses": {
+     "NO_MATCH": 15,
+     "WIN_CONFIRMED": 9
+    },
+    "mean_elapsed": 0.362,
+    "total_elapsed": 8.69,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   }
+  },
+  {
+   "round": 2,
+   "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+   "next_deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round2.ydk",
+   "discovery": {
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+    "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+    "seeds": 40,
+    "workers": 12,
+    "budget": 400,
+    "time_limit": 5.0,
+    "wins": 8,
+    "statuses": {
+     "BUDGET_EXHAUSTED": 32,
+     "FOUND_LETHAL": 8
+    },
+    "n_tactics": 8,
+    "elapsed_sec": 0.36
+   },
+   "n_new_tactics": 8,
+   "new_tactic_ids": [
+    "T_disc_d0d99eac37d5ff92",
+    "T_disc_75aa269738b8c15f",
+    "T_disc_b9e2a281dca37afa",
+    "T_disc_9ea91ec203fd4c5a",
+    "T_disc_f50dedf6f4e7497d",
+    "T_disc_de3c773e945a4237",
+    "T_disc_d00a3d056d697a81",
+    "T_disc_0cad86aca065129f"
+   ],
+   "n_T_disc": 8,
+   "n_candidate": 21,
+   "n_executable": 8,
+   "executable_ids": [
+    "T_487818d888b57865",
+    "T_013357b304e06f6e",
+    "T_c337582ddf8d12bd",
+    "T_63a98ad8dbf15f48",
+    "T_42edd28cd7268b86",
+    "T_6a062291d84e836b",
+    "T_92af07b9a9574461",
+    "T_8767380d4f0f8f9f"
+   ],
+   "exec_eval": {
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round1.ydk",
+    "n_seeds": 24,
+    "seeds_with_match": 11,
+    "seeds_with_plan_win": 7,
+    "executable_ids": [
+     "T_013357b304e06f6e",
+     "T_42edd28cd7268b86",
+     "T_487818d888b57865",
+     "T_63a98ad8dbf15f48",
+     "T_6a062291d84e836b",
+     "T_8767380d4f0f8f9f",
+     "T_92af07b9a9574461",
+     "T_c337582ddf8d12bd"
+    ],
+    "elapsed_sec": 0.12
+   },
+   "static_percent_before": 31.7694,
+   "optimizer": {
+    "numerator": 1219431,
+    "percent": 31.769418,
+    "history": [
+     {
+      "round": 0,
+      "numerator": 1219431,
+      "percent": 31.769418,
+      "move": null
+     }
+    ],
+    "evaluated": 11,
+    "two_card": {
+     "enabled": false,
+     "evaluated": 0,
+     "improved": false
+    },
+    "elapsed_sec": 0.27,
+    "classes": 11
+   },
+   "online_eval": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round2.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 9,
+    "matched_rate": 0.375,
+    "matched_wins": 9,
+    "statuses": {
+     "TURN_CHANGED": 15,
+     "WIN_SELF": 9
+    },
+    "mean_elapsed": 0.42,
+    "total_elapsed": 10.07,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   },
+   "plan_eval": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_round2.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 9,
+    "matched_rate": 0.375,
+    "matched_wins": 9,
+    "statuses": {
+     "NO_MATCH": 15,
+     "WIN_CONFIRMED": 9
+    },
+    "mean_elapsed": 0.355,
+    "total_elapsed": 8.52,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   }
+  }
+ ],
+ "final_deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_free.ydk",
+ "final_library": "experiments\\circular_v2\\r21_results\\libraries\\yaosheng_r21_library.json",
+ "n_final_tactics": 16,
+ "final_online": {
+  "mode": "P5_online",
+  "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_free.ydk",
+  "seeds": 24,
+  "wins": 9,
+  "win_rate": 0.375,
+  "ci95": [
+   0.211591,
+   0.572904
+  ],
+  "matched": 9,
+  "matched_rate": 0.375,
+  "matched_wins": 9,
+  "statuses": {
+   "TURN_CHANGED": 15,
+   "WIN_SELF": 9
+  },
+  "mean_elapsed": 0.46,
+  "total_elapsed": 11.03,
+  "seeds_won": [
+   20043,
+   20048,
+   20049,
+   20052,
+   20054,
+   20058,
+   20059,
+   20063,
+   20064
+  ]
+ },
+ "final_plan": {
+  "mode": "P2_plan",
+  "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_free.ydk",
+  "seeds": 24,
+  "wins": 3,
+  "win_rate": 0.125,
+  "ci95": [
+   0.043443,
+   0.310043
+  ],
+  "matched": 9,
+  "matched_rate": 0.375,
+  "matched_wins": 3,
+  "statuses": {
+   "NO_MATCH": 15,
+   "PLAN_FAIL": 6,
+   "WIN_CONFIRMED": 3
+  },
+  "mean_elapsed": 0.35,
+  "total_elapsed": 8.4,
+  "seeds_won": [
+   20054,
+   20059,
+   20064
+  ]
+ },
+ "shared_executable_eval": {
+  "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+  "n_seeds": 24,
+  "seeds_with_match": 13,
+  "seeds_with_plan_win": 11,
+  "winning_tactics": {
+   "T_013357b304e06f6e": 3,
+   "T_c337582ddf8d12bd": 6,
+   "T_8767380d4f0f8f9f": 3,
+   "T_63a98ad8dbf15f48": 4,
+   "T_92af07b9a9574461": 4,
+   "T_disc_11ad6409a3496e04": 1,
+   "T_487818d888b57865": 1,
+   "T_812cc185c2552877": 1,
+   "T_45aadf7369453a30": 1,
+   "T_6a062291d84e836b": 1,
+   "T_42edd28cd7268b86": 1,
+   "T_disc_a2dd153c0d8ed8ae": 1,
+   "T_a3193813e58bb738": 1
+  },
+  "executable_ids": [
+   "T_013357b304e06f6e",
+   "T_42edd28cd7268b86",
+   "T_45aadf7369453a30",
+   "T_487818d888b57865",
+   "T_63a98ad8dbf15f48",
+   "T_6a062291d84e836b",
+   "T_812cc185c2552877",
+   "T_8767380d4f0f8f9f",
+   "T_92af07b9a9574461",
+   "T_a3193813e58bb738",
+   "T_c337582ddf8d12bd",
+   "T_disc_11ad6409a3496e04",
+   "T_disc_a2dd153c0d8ed8ae"
+  ],
+  "elapsed_sec": 0.28
+ },
+ "controls": {
+  "A_r19_free_shared": {
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+   "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+    "seeds": 24,
+    "wins": 6,
+    "win_rate": 0.25,
+    "ci95": [
+     0.119992,
+     0.448998
+    ],
+    "matched": 5,
+    "matched_rate": 0.208333,
+    "matched_wins": 5,
+    "statuses": {
+     "WIN_SELF": 6,
+     "TURN_CHANGED": 18
+    },
+    "mean_elapsed": 0.809,
+    "total_elapsed": 19.42,
+    "seeds_won": [
+     20041,
+     20050,
+     20053,
+     20057,
+     20059,
+     20064
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+    "seeds": 24,
+    "wins": 5,
+    "win_rate": 0.208333,
+    "ci95": [
+     0.092447,
+     0.404708
+    ],
+    "matched": 5,
+    "matched_rate": 0.208333,
+    "matched_wins": 5,
+    "statuses": {
+     "WIN_CONFIRMED": 5,
+     "NO_MATCH": 19
+    },
+    "mean_elapsed": 0.738,
+    "total_elapsed": 17.7,
+    "seeds_won": [
+     20041,
+     20050,
+     20057,
+     20059,
+     20064
+    ]
+   }
+  },
+  "B_r20_free_shared": {
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 10,
+    "win_rate": 0.416667,
+    "ci95": [
+     0.244673,
+     0.611657
+    ],
+    "matched": 13,
+    "matched_rate": 0.541667,
+    "matched_wins": 10,
+    "statuses": {
+     "TURN_CHANGED": 14,
+     "WIN_SELF": 10
+    },
+    "mean_elapsed": 0.642,
+    "total_elapsed": 15.4,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20050,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 11,
+    "win_rate": 0.458333,
+    "ci95": [
+     0.278911,
+     0.649254
+    ],
+    "matched": 13,
+    "matched_rate": 0.541667,
+    "matched_wins": 11,
+    "statuses": {
+     "NO_MATCH": 11,
+     "WIN_CONFIRMED": 11,
+     "PLAN_FAIL": 2
+    },
+    "mean_elapsed": 0.631,
+    "total_elapsed": 15.14,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20050,
+     20052,
+     20054,
+     20058,
+     20059,
+     20061,
+     20063,
+     20064
+    ]
+   }
+  },
+  "human_shared": {
+   "deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+    "seeds": 24,
+    "wins": 3,
+    "win_rate": 0.125,
+    "ci95": [
+     0.043443,
+     0.310043
+    ],
+    "matched": 3,
+    "matched_rate": 0.125,
+    "matched_wins": 3,
+    "statuses": {
+     "TURN_CHANGED": 21,
+     "WIN_SELF": 3
+    },
+    "mean_elapsed": 1.144,
+    "total_elapsed": 27.45,
+    "seeds_won": [
+     20044,
+     20046,
+     20054
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+    "seeds": 24,
+    "wins": 3,
+    "win_rate": 0.125,
+    "ci95": [
+     0.043443,
+     0.310043
+    ],
+    "matched": 3,
+    "matched_rate": 0.125,
+    "matched_wins": 3,
+    "statuses": {
+     "NO_MATCH": 21,
+     "WIN_CONFIRMED": 3
+    },
+    "mean_elapsed": 1.076,
+    "total_elapsed": 25.83,
+    "seeds_won": [
+     20044,
+     20046,
+     20054
+    ]
+   }
+  },
+  "C_r20_executable_set": {
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "library": "experiments\\circular_v2\\r21_cache\\joint\\yaosheng\\shared_exec.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 11,
+    "matched_rate": 0.458333,
+    "matched_wins": 9,
+    "statuses": {
+     "TURN_CHANGED": 15,
+     "WIN_SELF": 9
+    },
+    "mean_elapsed": 0.489,
+    "total_elapsed": 11.74,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 9,
+    "win_rate": 0.375,
+    "ci95": [
+     0.211591,
+     0.572904
+    ],
+    "matched": 11,
+    "matched_rate": 0.458333,
+    "matched_wins": 9,
+    "statuses": {
+     "NO_MATCH": 13,
+     "WIN_CONFIRMED": 9,
+     "PLAN_FAIL": 2
+    },
+    "mean_elapsed": 0.435,
+    "total_elapsed": 10.44,
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20052,
+     20054,
+     20058,
+     20059,
+     20063,
+     20064
+    ]
+   }
+  },
+  "C_exec_optimized_deck_exec_set": {
+   "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlC_exec.ydk",
+   "library": "experiments\\circular_v2\\r21_cache\\joint\\yaosheng\\shared_exec.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlC_exec.ydk",
+    "seeds": 24,
+    "wins": 8,
+    "win_rate": 0.333333,
+    "ci95": [
+     0.17972,
+     0.53294
+    ],
+    "matched": 11,
+    "matched_rate": 0.458333,
+    "matched_wins": 8,
+    "statuses": {
+     "TURN_CHANGED": 16,
+     "WIN_SELF": 8
+    },
+    "mean_elapsed": 0.525,
+    "total_elapsed": 12.6,
+    "seeds_won": [
+     20043,
+     20046,
+     20048,
+     20049,
+     20052,
+     20053,
+     20054,
+     20064
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlC_exec.ydk",
+    "seeds": 24,
+    "wins": 8,
+    "win_rate": 0.333333,
+    "ci95": [
+     0.17972,
+     0.53294
+    ],
+    "matched": 11,
+    "matched_rate": 0.458333,
+    "matched_wins": 8,
+    "statuses": {
+     "NO_MATCH": 13,
+     "WIN_CONFIRMED": 8,
+     "PLAN_FAIL": 3
+    },
+    "mean_elapsed": 0.43,
+    "total_elapsed": 10.32,
+    "seeds_won": [
+     20043,
+     20046,
+     20048,
+     20049,
+     20052,
+     20053,
+     20054,
+     20064
+    ]
+   }
+  },
+  "D_fixed_deck_disc_only": {
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "library": "experiments\\circular_v2\\r21_cache\\joint\\yaosheng\\disc_only_r1.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 0,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.137981
+    ],
+    "matched": 7,
+    "matched_rate": 0.291667,
+    "matched_wins": 0,
+    "statuses": {
+     "TURN_CHANGED": 24
+    },
+    "mean_elapsed": 0.408,
+    "total_elapsed": 9.79,
+    "seeds_won": []
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+    "seeds": 24,
+    "wins": 0,
+    "win_rate": 0.0,
+    "ci95": [
+     0.0,
+     0.137981
+    ],
+    "matched": 7,
+    "matched_rate": 0.291667,
+    "matched_wins": 0,
+    "statuses": {
+     "NO_MATCH": 17,
+     "PLAN_FAIL": 7
+    },
+    "mean_elapsed": 0.295,
+    "total_elapsed": 7.08,
+    "seeds_won": []
+   }
+  },
+  "E_static_shared_deck": {
+   "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlE_static.ydk",
+   "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+   "online": {
+    "mode": "P5_online",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlE_static.ydk",
+    "seeds": 24,
+    "wins": 11,
+    "win_rate": 0.458333,
+    "ci95": [
+     0.278911,
+     0.649254
+    ],
+    "matched": 13,
+    "matched_rate": 0.541667,
+    "matched_wins": 11,
+    "statuses": {
+     "TURN_CHANGED": 13,
+     "WIN_SELF": 11
+    },
+    "mean_elapsed": 0.722,
+    "total_elapsed": 17.33,
+    "seeds_won": [
+     20043,
+     20044,
+     20046,
+     20048,
+     20049,
+     20050,
+     20052,
+     20053,
+     20054,
+     20063,
+     20064
+    ]
+   },
+   "plan": {
+    "mode": "P2_plan",
+    "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_controlE_static.ydk",
+    "seeds": 24,
+    "wins": 12,
+    "win_rate": 0.5,
+    "ci95": [
+     0.314271,
+     0.685729
+    ],
+    "matched": 13,
+    "matched_rate": 0.541667,
+    "matched_wins": 12,
+    "statuses": {
+     "NO_MATCH": 11,
+     "WIN_CONFIRMED": 12,
+     "PLAN_FAIL": 1
+    },
+    "mean_elapsed": 0.703,
+    "total_elapsed": 16.86,
+    "seeds_won": [
+     20043,
+     20044,
+     20046,
+     20048,
+     20049,
+     20050,
+     20052,
+     20053,
+     20054,
+     20061,
+     20063,
+     20064
+    ]
+   }
+  }
+ },
+ "elapsed_sec": 56.84
+}

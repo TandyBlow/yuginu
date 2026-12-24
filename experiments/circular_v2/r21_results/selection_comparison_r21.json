@@ -1,0 +1,123 @@
+{
+ "seeds": [
+  6001,
+  6002,
+  6003,
+  6004,
+  6005,
+  6006,
+  6007,
+  6008,
+  6009,
+  6010,
+  6011,
+  6012,
+  6013,
+  6014,
+  6015,
+  6016,
+  6017,
+  6018,
+  6019,
+  6020
+ ],
+ "rows": [
+  {
+   "profile": "yaosheng",
+   "selection": "first",
+   "wins": 5,
+   "seeds": 20,
+   "matched": 4,
+   "statuses": {
+    "WIN_SELF": 5,
+    "TURN_CHANGED": 15
+   },
+   "mean_elapsed": 0.506
+  },
+  {
+   "profile": "yaosheng",
+   "selection": "coverage",
+   "wins": 5,
+   "seeds": 20,
+   "matched": 4,
+   "statuses": {
+    "WIN_SELF": 5,
+    "TURN_CHANGED": 15
+   },
+   "mean_elapsed": 0.533
+  },
+  {
+   "profile": "yaosheng",
+   "selection": "empirical",
+   "wins": 5,
+   "seeds": 20,
+   "matched": 4,
+   "statuses": {
+    "WIN_SELF": 5,
+    "TURN_CHANGED": 15
+   },
+   "mean_elapsed": 0.502
+  },
+  {
+   "profile": "yaosheng",
+   "selection": "shared_prefix",
+   "wins": 5,
+   "seeds": 20,
+   "matched": 4,
+   "statuses": {
+    "WIN_SELF": 5,
+    "TURN_CHANGED": 15
+   },
+   "mean_elapsed": 0.498
+  },
+  {
+   "profile": "zhanji",
+   "selection": "first",
+   "wins": 1,
+   "seeds": 20,
+   "matched": 0,
+   "statuses": {
+    "TURN_CHANGED": 19,
+    "WIN_SELF": 1
+   },
+   "mean_elapsed": 0.558
+  },
+  {
+   "profile": "zhanji",
+   "selection": "coverage",
+   "wins": 1,
+   "seeds": 20,
+   "matched": 0,
+   "statuses": {
+    "TURN_CHANGED": 19,
+    "WIN_SELF": 1
+   },
+   "mean_elapsed": 0.575
+  },
+  {
+   "profile": "zhanji",
+   "selection": "empirical",
+   "wins": 1,
+   "seeds": 20,
+   "matched": 0,
+   "statuses": {
+    "TURN_CHANGED": 19,
+    "WIN_SELF": 1
+   },
+   "mean_elapsed": 0.563
+  },
+  {
+   "profile": "zhanji",
+   "selection": "shared_prefix",
+   "wins": 1,
+   "seeds": 20,
+   "matched": 0,
+   "statuses": {
+    "TURN_CHANGED": 19,
+    "WIN_SELF": 1
+   },
+   "mean_elapsed": 0.56
+  }
+ ],
+ "elapsed_sec": 8.58
+}

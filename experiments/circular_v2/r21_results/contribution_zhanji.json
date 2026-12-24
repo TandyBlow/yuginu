@@ -1,0 +1,1036 @@
+{
+ "profile": "zhanji",
+ "base_deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+ "opp_deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+ "seeds": [
+  20041,
+  20042,
+  20043,
+  20044,
+  20045,
+  20046,
+  20047,
+  20048,
+  20049,
+  20050,
+  20051,
+  20052,
+  20053,
+  20054,
+  20055,
+  20056
+ ],
+ "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+ "cap": 3,
+ "clause_occurrences": {
+  "20455229": 2,
+  "30118811": 2,
+  "36521307": 2,
+  "16360142": 1,
+  "42141493": 1,
+  "59438930": 1,
+  "71278040": 1,
+  "87804365": 1,
+  "57160136": 1,
+  "79015062": 1,
+  "86605184": 1
+ },
+ "rows": [
+  {
+   "code": 16360142,
+   "name": "斩机 减武",
+   "v_by_k": {
+    "0": {
+     "code": 16360142,
+     "k": 0,
+     "name": "斩机 减武",
+     "evaluated": true,
+     "start_percent": 0.183593,
+     "static_percent": 4.007863,
+     "numerator": 153837,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 1,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 2,
+      "27182739": 2,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_16360142_k0.ydk",
+     "online": {
+      "tag": "zhanji_16360142_k0",
+      "wins": 2,
+      "seeds": 16,
+      "win_rate": 0.125,
+      "ci95": [
+       0.034977,
+       0.360233
+      ],
+      "matched": 1,
+      "matched_rate": 0.0625,
+      "statuses": {
+       "WIN_SELF": 2,
+       "TURN_CHANGED": 14
+      },
+      "seeds_won": [
+       20041,
+       20049
+      ]
+     }
+    },
+    "1": {
+     "code": 16360142,
+     "k": 1,
+     "name": "斩机 减武",
+     "evaluated": true,
+     "start_percent": 4.007863,
+     "static_percent": 4.356994,
+     "numerator": 167238,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 2,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 2,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_16360142_k1.ydk",
+     "online": {
+      "tag": "zhanji_16360142_k1",
+      "wins": 1,
+      "seeds": 16,
+      "win_rate": 0.0625,
+      "ci95": [
+       0.011119,
+       0.283293
+      ],
+      "matched": 1,
+      "matched_rate": 0.0625,
+      "statuses": {
+       "TURN_CHANGED": 15,
+       "WIN_SELF": 1
+      },
+      "seeds_won": [
+       20049
+      ]
+     }
+    },
+    "2": {
+     "code": 16360142,
+     "k": 2,
+     "name": "斩机 减武",
+     "evaluated": true,
+     "start_percent": 4.356994,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_16360142_k2.ydk",
+     "online": {
+      "tag": "zhanji_16360142_k2",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 16360142,
+     "k": 3,
+     "name": "斩机 减武",
+     "evaluated": true,
+     "start_percent": 4.3788,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_16360142_k3.ydk",
+     "online": {
+      "tag": "zhanji_16360142_k3",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 20455229,
+   "name": "防火防守者",
+   "v_by_k": {
+    "0": {
+     "code": 20455229,
+     "k": 0,
+     "name": "防火防守者",
+     "evaluated": true,
+     "start_percent": 0.0,
+     "static_percent": 1.590671,
+     "numerator": 61056,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 1,
+      "23434538": 1,
+      "25311006": 2,
+      "27182739": 2,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_20455229_k0.ydk",
+     "online": {
+      "tag": "zhanji_20455229_k0",
+      "wins": 2,
+      "seeds": 16,
+      "win_rate": 0.125,
+      "ci95": [
+       0.034977,
+       0.360233
+      ],
+      "matched": 1,
+      "matched_rate": 0.0625,
+      "statuses": {
+       "TURN_CHANGED": 14,
+       "WIN_SELF": 2
+      },
+      "seeds_won": [
+       20049,
+       20053
+      ]
+     }
+    },
+    "1": {
+     "code": 20455229,
+     "k": 1,
+     "name": "防火防守者",
+     "evaluated": true,
+     "start_percent": 1.590671,
+     "static_percent": 3.047692,
+     "numerator": 116982,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 2,
+      "23434538": 1,
+      "25311006": 2,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_20455229_k1.ydk",
+     "online": {
+      "tag": "zhanji_20455229_k1",
+      "wins": 1,
+      "seeds": 16,
+      "win_rate": 0.0625,
+      "ci95": [
+       0.011119,
+       0.283293
+      ],
+      "matched": 1,
+      "matched_rate": 0.0625,
+      "statuses": {
+       "TURN_CHANGED": 15,
+       "WIN_SELF": 1
+      },
+      "seeds_won": [
+       20049
+      ]
+     }
+    },
+    "2": {
+     "code": 20455229,
+     "k": 2,
+     "name": "防火防守者",
+     "evaluated": true,
+     "start_percent": 3.047692,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_20455229_k2.ydk",
+     "online": {
+      "tag": "zhanji_20455229_k2",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 20455229,
+     "k": 3,
+     "name": "防火防守者",
+     "evaluated": true,
+     "start_percent": 4.3788,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_20455229_k3.ydk",
+     "online": {
+      "tag": "zhanji_20455229_k3",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 30118811,
+   "name": "备份员@火灵天星",
+   "v_by_k": {
+    "0": {
+     "code": 30118811,
+     "k": 0,
+     "name": "备份员@火灵天星",
+     "evaluated": true,
+     "start_percent": 0.183593,
+     "static_percent": 0.183593,
+     "numerator": 7047,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 2,
+      "25311006": 2,
+      "27182739": 2,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_30118811_k0.ydk",
+     "online": {
+      "tag": "zhanji_30118811_k0",
+      "wins": 0,
+      "seeds": 16,
+      "win_rate": 0.0,
+      "ci95": [
+       0.0,
+       0.193613
+      ],
+      "matched": 0,
+      "matched_rate": 0.0,
+      "statuses": {
+       "TURN_CHANGED": 16
+      },
+      "seeds_won": []
+     }
+    },
+    "1": {
+     "code": 30118811,
+     "k": 1,
+     "name": "备份员@火灵天星",
+     "evaluated": true,
+     "start_percent": 0.183593,
+     "static_percent": 2.980398,
+     "numerator": 114399,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 2,
+      "27182739": 1,
+      "30118811": 2,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_30118811_k1.ydk",
+     "online": {
+      "tag": "zhanji_30118811_k1",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 1,
+      "matched_rate": 0.0625,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20046,
+       20049,
+       20050
+      ]
+     }
+    },
+    "2": {
+     "code": 30118811,
+     "k": 2,
+     "name": "备份员@火灵天星",
+     "evaluated": true,
+     "start_percent": 2.980398,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_30118811_k2.ydk",
+     "online": {
+      "tag": "zhanji_30118811_k2",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 30118811,
+     "k": 3,
+     "name": "备份员@火灵天星",
+     "evaluated": true,
+     "start_percent": 4.3788,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_30118811_k3.ydk",
+     "online": {
+      "tag": "zhanji_30118811_k3",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 36521307,
+   "name": "斩机 圆武",
+   "v_by_k": {
+    "0": {
+     "code": 36521307,
+     "k": 0,
+     "name": "斩机 圆武",
+     "evaluated": true,
+     "start_percent": 0.0,
+     "static_percent": 0.0,
+     "numerator": 0,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 2,
+      "25311006": 2,
+      "27182739": 2,
+      "30118811": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_36521307_k0.ydk",
+     "online": {
+      "tag": "zhanji_36521307_k0",
+      "wins": 1,
+      "seeds": 16,
+      "win_rate": 0.0625,
+      "ci95": [
+       0.011119,
+       0.283293
+      ],
+      "matched": 0,
+      "matched_rate": 0.0,
+      "statuses": {
+       "TURN_CHANGED": 15,
+       "WIN_SELF": 1
+      },
+      "seeds_won": [
+       20049
+      ]
+     }
+    },
+    "1": {
+     "code": 36521307,
+     "k": 1,
+     "name": "斩机 圆武",
+     "evaluated": true,
+     "start_percent": 0.0,
+     "static_percent": 2.809466,
+     "numerator": 107838,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 1,
+      "20455229": 3,
+      "23434538": 2,
+      "25311006": 2,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 2,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_36521307_k1.ydk",
+     "online": {
+      "tag": "zhanji_36521307_k1",
+      "wins": 2,
+      "seeds": 16,
+      "win_rate": 0.125,
+      "ci95": [
+       0.034977,
+       0.360233
+      ],
+      "matched": 0,
+      "matched_rate": 0.0,
+      "statuses": {
+       "TURN_CHANGED": 14,
+       "WIN_SELF": 2
+      },
+      "seeds_won": [
+       20049,
+       20053
+      ]
+     }
+    },
+    "2": {
+     "code": 36521307,
+     "k": 2,
+     "name": "斩机 圆武",
+     "evaluated": true,
+     "start_percent": 2.809466,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_36521307_k2.ydk",
+     "online": {
+      "tag": "zhanji_36521307_k2",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 36521307,
+     "k": 3,
+     "name": "斩机 圆武",
+     "evaluated": true,
+     "start_percent": 4.3788,
+     "static_percent": 4.3788,
+     "numerator": 168075,
+     "best_counts": {
+      "3723262": 3,
+      "16360142": 3,
+      "17946349": 2,
+      "20455229": 3,
+      "23434538": 1,
+      "25311006": 1,
+      "27182739": 1,
+      "30118811": 3,
+      "36521307": 3,
+      "42141493": 1,
+      "57160136": 3,
+      "59438930": 1,
+      "65681983": 1,
+      "71278040": 1,
+      "73642296": 1,
+      "74652966": 2,
+      "79015062": 3,
+      "84192580": 1,
+      "86605184": 3,
+      "87804365": 1,
+      "89558743": 1,
+      "94145021": 1
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_36521307_k3.ydk",
+     "online": {
+      "tag": "zhanji_36521307_k3",
+      "wins": 3,
+      "seeds": 16,
+      "win_rate": 0.1875,
+      "ci95": [
+       0.065915,
+       0.430094
+      ],
+      "matched": 2,
+      "matched_rate": 0.125,
+      "statuses": {
+       "TURN_CHANGED": 13,
+       "WIN_SELF": 3
+      },
+      "seeds_won": [
+       20049,
+       20050,
+       20054
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "interaction": {
+  "A": {
+   "code": 20455229,
+   "name": "防火防守者",
+   "clause_occurrences": 2,
+   "copies_in_deck": 3
+  },
+  "B": {
+   "code": 30118811,
+   "name": "备份员@火灵天星",
+   "clause_occurrences": 2,
+   "copies_in_deck": 3
+  },
+  "decks": {
+   "none": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_pair_none.ydk",
+   "A": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_pair_A.ydk",
+   "B": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_pair_B.ydk",
+   "AB": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\zhanji_pair_AB.ydk"
+  },
+  "online": {
+   "none": {
+    "tag": "zhanji_pair_none",
+    "wins": 3,
+    "seeds": 16,
+    "win_rate": 0.1875,
+    "ci95": [
+     0.065915,
+     0.430094
+    ],
+    "matched": 2,
+    "matched_rate": 0.125,
+    "statuses": {
+     "TURN_CHANGED": 13,
+     "WIN_SELF": 3
+    },
+    "seeds_won": [
+     20049,
+     20050,
+     20054
+    ]
+   },
+   "B": {
+    "tag": "zhanji_pair_B",
+    "wins": 3,
+    "seeds": 16,
+    "win_rate": 0.1875,
+    "ci95": [
+     0.065915,
+     0.430094
+    ],
+    "matched": 1,
+    "matched_rate": 0.0625,
+    "statuses": {
+     "TURN_CHANGED": 13,
+     "WIN_SELF": 3
+    },
+    "seeds_won": [
+     20046,
+     20049,
+     20050
+    ]
+   },
+   "A": {
+    "tag": "zhanji_pair_A",
+    "wins": 2,
+    "seeds": 16,
+    "win_rate": 0.125,
+    "ci95": [
+     0.034977,
+     0.360233
+    ],
+    "matched": 1,
+    "matched_rate": 0.0625,
+    "statuses": {
+     "TURN_CHANGED": 14,
+     "WIN_SELF": 2
+    },
+    "seeds_won": [
+     20049,
+     20054
+    ]
+   },
+   "AB": {
+    "tag": "zhanji_pair_AB",
+    "wins": 2,
+    "seeds": 16,
+    "win_rate": 0.125,
+    "ci95": [
+     0.034977,
+     0.360233
+    ],
+    "matched": 1,
+    "matched_rate": 0.0625,
+    "statuses": {
+     "TURN_CHANGED": 14,
+     "WIN_SELF": 2
+    },
+    "seeds_won": [
+     20046,
+     20049
+    ]
+   }
+  },
+  "I_win_rate": 0.0,
+  "formula": "I(A,B)=W(D+A+B)-W(D+A)-W(D+B)+W(D), paired P5 wins on the same 16 training seeds; 2 copies each, same pool"
+ },
+ "limitations": "Local static optimization (max_rounds=1, cap=3, same pool/extra); online evaluation uses P5 on 16 discovery-independent tuning seeds; no per-k new tactic discovery or deck-specific executable filtering (reported as evidence gap).",
+ "elapsed_sec": 177.56
+}

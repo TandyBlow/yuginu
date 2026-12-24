@@ -1,0 +1,392 @@
+{
+ "sample_size": 30,
+ "modes": {
+  "P0_h1": {
+   "n_per_deck": 30,
+   "total_elapsed": 1197.82,
+   "wall_elapsed_est_serial": null,
+   "by_deck": {
+    "yaosheng_human": {
+     "wins": 4,
+     "n": 30,
+     "mean_elapsed": 5.456,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 26,
+      "FOUND_LETHAL": 4
+     }
+    },
+    "yaosheng_r19_free": {
+     "wins": 4,
+     "n": 30,
+     "mean_elapsed": 5.188,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 26,
+      "FOUND_LETHAL": 4
+     }
+    },
+    "yaosheng_r20_free": {
+     "wins": 13,
+     "n": 30,
+     "mean_elapsed": 4.287,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 17,
+      "FOUND_LETHAL": 13
+     }
+    },
+    "yaosheng_r21_free": {
+     "wins": 13,
+     "n": 30,
+     "mean_elapsed": 4.11,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 17,
+      "FOUND_LETHAL": 13
+     }
+    },
+    "zhanji_human": {
+     "wins": 5,
+     "n": 30,
+     "mean_elapsed": 5.163,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 25,
+      "FOUND_LETHAL": 5
+     }
+    },
+    "zhanji_r19_free": {
+     "wins": 2,
+     "n": 30,
+     "mean_elapsed": 5.234,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 28,
+      "FOUND_LETHAL": 2
+     }
+    },
+    "zhanji_r20_free": {
+     "wins": 6,
+     "n": 30,
+     "mean_elapsed": 5.276,
+     "statuses": {
+      "FOUND_LETHAL": 6,
+      "BUDGET_EXHAUSTED": 24
+     }
+    },
+    "zhanji_r21_free": {
+     "wins": 7,
+     "n": 30,
+     "mean_elapsed": 5.213,
+     "statuses": {
+      "BUDGET_EXHAUSTED": 23,
+      "FOUND_LETHAL": 7
+     }
+    }
+   }
+  },
+  "P1_direct": {
+   "n_per_deck": 30,
+   "total_elapsed": 18.91,
+   "wall_elapsed_est_serial": null,
+   "by_deck": {
+    "yaosheng_human": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.228,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "yaosheng_r19_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.063,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "yaosheng_r20_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.069,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "yaosheng_r21_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.078,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "zhanji_human": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.05,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "zhanji_r19_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.049,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "zhanji_r20_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.048,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    },
+    "zhanji_r21_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.045,
+     "statuses": {
+      "DIRECT_FAIL": 30
+     }
+    }
+   }
+  },
+  "P2_plan": {
+   "n_per_deck": 30,
+   "total_elapsed": 99.16,
+   "wall_elapsed_est_serial": null,
+   "by_deck": {
+    "yaosheng_human": {
+     "wins": 8,
+     "n": 30,
+     "mean_elapsed": 0.98,
+     "statuses": {
+      "NO_MATCH": 22,
+      "WIN_CONFIRMED": 8
+     }
+    },
+    "yaosheng_r19_free": {
+     "wins": 9,
+     "n": 30,
+     "mean_elapsed": 0.589,
+     "statuses": {
+      "WIN_CONFIRMED": 9,
+      "NO_MATCH": 21
+     }
+    },
+    "yaosheng_r20_free": {
+     "wins": 10,
+     "n": 30,
+     "mean_elapsed": 0.387,
+     "statuses": {
+      "NO_MATCH": 19,
+      "WIN_CONFIRMED": 10,
+      "PLAN_FAIL": 1
+     }
+    },
+    "yaosheng_r21_free": {
+     "wins": 10,
+     "n": 30,
+     "mean_elapsed": 0.177,
+     "statuses": {
+      "NO_MATCH": 19,
+      "WIN_CONFIRMED": 10,
+      "PLAN_FAIL": 1
+     }
+    },
+    "zhanji_human": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.29,
+     "statuses": {
+      "NO_MATCH": 30
+     }
+    },
+    "zhanji_r19_free": {
+     "wins": 1,
+     "n": 30,
+     "mean_elapsed": 0.283,
+     "statuses": {
+      "NO_MATCH": 29,
+      "WIN_CONFIRMED": 1
+     }
+    },
+    "zhanji_r20_free": {
+     "wins": 2,
+     "n": 30,
+     "mean_elapsed": 0.327,
+     "statuses": {
+      "WIN_CONFIRMED": 2,
+      "NO_MATCH": 28
+     }
+    },
+    "zhanji_r21_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.272,
+     "statuses": {
+      "NO_MATCH": 30
+     }
+    }
+   }
+  },
+  "P3_plan_repair": {
+   "n_per_deck": 30,
+   "total_elapsed": 105.25,
+   "wall_elapsed_est_serial": null,
+   "by_deck": {
+    "yaosheng_human": {
+     "wins": 8,
+     "n": 30,
+     "mean_elapsed": 0.998,
+     "statuses": {
+      "NO_MATCH": 22,
+      "WIN_CONFIRMED": 8
+     }
+    },
+    "yaosheng_r19_free": {
+     "wins": 9,
+     "n": 30,
+     "mean_elapsed": 0.586,
+     "statuses": {
+      "WIN_CONFIRMED": 9,
+      "NO_MATCH": 21
+     }
+    },
+    "yaosheng_r20_free": {
+     "wins": 10,
+     "n": 30,
+     "mean_elapsed": 0.489,
+     "statuses": {
+      "NO_MATCH": 19,
+      "WIN_CONFIRMED": 10,
+      "PLAN_FAIL": 1
+     }
+    },
+    "yaosheng_r21_free": {
+     "wins": 10,
+     "n": 30,
+     "mean_elapsed": 0.304,
+     "statuses": {
+      "NO_MATCH": 19,
+      "WIN_CONFIRMED": 10,
+      "PLAN_FAIL": 1
+     }
+    },
+    "zhanji_human": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.284,
+     "statuses": {
+      "NO_MATCH": 30
+     }
+    },
+    "zhanji_r19_free": {
+     "wins": 1,
+     "n": 30,
+     "mean_elapsed": 0.255,
+     "statuses": {
+      "NO_MATCH": 29,
+      "WIN_CONFIRMED": 1
+     }
+    },
+    "zhanji_r20_free": {
+     "wins": 2,
+     "n": 30,
+     "mean_elapsed": 0.307,
+     "statuses": {
+      "WIN_CONFIRMED": 2,
+      "NO_MATCH": 28
+     }
+    },
+    "zhanji_r21_free": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.285,
+     "statuses": {
+      "NO_MATCH": 30
+     }
+    }
+   }
+  },
+  "P5_online": {
+   "n_per_deck": 30,
+   "total_elapsed": 131.25,
+   "wall_elapsed_est_serial": null,
+   "by_deck": {
+    "yaosheng_human": {
+     "wins": 8,
+     "n": 30,
+     "mean_elapsed": 1.018,
+     "statuses": {
+      "TURN_CHANGED": 22,
+      "WIN_SELF": 8
+     }
+    },
+    "yaosheng_r19_free": {
+     "wins": 9,
+     "n": 30,
+     "mean_elapsed": 0.572,
+     "statuses": {
+      "WIN_SELF": 9,
+      "TURN_CHANGED": 21
+     }
+    },
+    "yaosheng_r20_free": {
+     "wins": 11,
+     "n": 30,
+     "mean_elapsed": 0.381,
+     "statuses": {
+      "TURN_CHANGED": 19,
+      "WIN_SELF": 11
+     }
+    },
+    "yaosheng_r21_free": {
+     "wins": 11,
+     "n": 30,
+     "mean_elapsed": 0.205,
+     "statuses": {
+      "TURN_CHANGED": 19,
+      "WIN_SELF": 11
+     }
+    },
+    "zhanji_human": {
+     "wins": 0,
+     "n": 30,
+     "mean_elapsed": 0.573,
+     "statuses": {
+      "TURN_CHANGED": 30
+     }
+    },
+    "zhanji_r19_free": {
+     "wins": 2,
+     "n": 30,
+     "mean_elapsed": 0.515,
+     "statuses": {
+      "TURN_CHANGED": 28,
+      "WIN_SELF": 2
+     }
+    },
+    "zhanji_r20_free": {
+     "wins": 2,
+     "n": 30,
+     "mean_elapsed": 0.568,
+     "statuses": {
+      "WIN_SELF": 2,
+      "TURN_CHANGED": 28
+     }
+    },
+    "zhanji_r21_free": {
+     "wins": 4,
+     "n": 30,
+     "mean_elapsed": 0.542,
+     "statuses": {
+      "TURN_CHANGED": 26,
+      "WIN_SELF": 4
+     }
+    }
+   }
+  }
+ },
+ "elapsed_sec": 28.07
+}

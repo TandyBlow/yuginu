@@ -1,0 +1,229 @@
+{
+ "round": "R21",
+ "frozen": true,
+ "policy_version": "r21-public-v3",
+ "eval_version": "r21-eval-v1",
+ "engine_version": "75a60697e152e2c1af345aa275aeb9b110cf463511963d4dca84b23a975f742f",
+ "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+ "library_sha": "4ec7263e8e64285d83e7660581778dfb316c5fe006184a98a41c64fc088ec1dd",
+ "normalized_library_sha": "5ee2de258266ac57f8f9dca656c5543a65f02d4b8724fab79d6a30bd65c5a083",
+ "code_hashes": {
+  "__init__.py": "6bda3611bcbc9a83b38516ba567b6d8317c9b180736304b8fa13191460cc4427",
+  "acceptance.py": "6d07c8e75fd46c604419b2a7bbeee6d0ec8e041b2e4dc860b336271984adb5fd",
+  "audit_r20.py": "acc3c3dd91e0d2da2cb015cb5e0fc1b95bff9141a169e46e9f935ecd73f88006",
+  "compare_policies.py": "26c22bfe69c09a557f8058e0c88a41294ff91d098067c0a8d17a8655f18bfe6a",
+  "contribution.py": "7566818f00e121758f111b7a8c187dfa09767209dab9e48cd6a1f9dd501b0821",
+  "cross_eval.py": "9cccd4d087d507abc44b34eb02a268fa4cc3697c525629ebb56646c578988458",
+  "discover.py": "d3ca2ffdf965b422e393e19926c868f8a1b0db1d31a34f4db5ef82eef216fdd0",
+  "evaluate.py": "632914b4ec131773c9c9b329a4f818430ff218c0f5583690f7424b42b2eb75a3",
+  "fairness.py": "752b81af7834dd55d41620b981a4a615b8332248bdde08b42f0096b1949fa773",
+  "generate_guide.py": "e1134f52fbb89e5e88e2c82958dd7426c84b5526620e7443ecbe4894414f0dea",
+  "guide.py": "c7b03bf3a0b42d707c61ddd17f4a1081f64fe20a6014441a5db0def77bb35861",
+  "interference.py": "1938400050124b07a32711e110d52a1ada82dfd82a606431500e610ebd2755e2",
+  "joint_opt.py": "5b375d828b12d15ae17ba16b7250e4e05a5f86a298e167009247736b28309bfe",
+  "library.py": "2ef89552066c02c0de37d0eb7362f04ae06082a93d51b794b53d505634b7affd",
+  "narrate.py": "795e08af2dee2b5595c10ea03c1f39bffd7b227aceb2b9c71c27aa178db29b47",
+  "optimize_joint.py": "fe5671efd44f75c06352830eb10e6e7db5fa591f618376c2e2d6310856e39f7d",
+  "paths.py": "f2efa13446962b35a12ef37a836783658323f47a34821cc41dd694fb34b410f5",
+  "performance.py": "bd0a977419e92b106bc6f830a6a534004595612383be2ae8a55f6cc8a72bdfef",
+  "play_hand.py": "727e20a84276003a101b7b6a5555f570948261cbd3d749a533bbb88ca4c6f3ed",
+  "policy.py": "46ac565dd6bf2b7155d3d26d4c2f5b82c30af7bbdf0685d6cbfe0e1ffcd543fe",
+  "policy_stats.py": "8c07cac1f416f85114a7beb9864166851661cfc7751bb0f4e5efa5d4af290f13",
+  "run_r21.py": "e882cbada41681d9efddec6740997093d24fae703495a156adb410b69fe94826",
+  "singleton.py": "50b1b43f1eda57ed7287b736107cc6a5d00361d25efbc68720845bd78675182e",
+  "zhanji_diag.py": "752b4f7c2c42a18cc94f0311e22d283cc9bdd6e8a247961661f5c5dc8a672f8a"
+ },
+ "mode_defaults": {
+  "P0_h1": {
+   "budget": 400,
+   "time_limit": 5.0
+  },
+  "P1_direct": {},
+  "P2_plan": {
+   "max_tactics": 3,
+   "max_nodes": 200,
+   "time_limit": 4.0
+  },
+  "P3_plan_repair": {
+   "repair_budget": 200,
+   "repair_time": 3.0,
+   "max_nodes": 200,
+   "time_limit": 4.0
+  },
+  "P4_plan_then_h1": {
+   "max_tactics": 3,
+   "max_nodes": 200,
+   "time_limit": 4.0,
+   "budget": 400,
+   "h1_time_limit": 5.0
+  },
+  "P5_online": {
+   "selection": "coverage",
+   "max_steps": 700
+  },
+  "P6_exists": {
+   "budget": 1500,
+   "time_limit": 15.0
+  }
+ },
+ "mode_descriptions": {
+  "P0_h1": "R19/R20 baseline H1 search from root (fixed-order existence)",
+  "P1_direct": "direct historical route replay (exact prompt-hash match)",
+  "P2_plan": "parametric tactic plan execution (T1, no repair)",
+  "P3_plan_repair": "parametric plan + H1 local repair from deepest prefix",
+  "P4_plan_then_h1": "tactic plan selection then H1 search from root",
+  "P5_online": "leak-free public-information online policy with selection",
+  "P6_exists": "higher-budget offline fixed-order existence search (H1)"
+ },
+ "seed_start": 14001,
+ "sample_sizes": {
+  "primary": 300,
+  "secondary": 100,
+  "exists": 30,
+  "rest": 100
+ },
+ "primary_decks": [
+  {
+   "deck_key": "yaosheng_human",
+   "profile": "yaosheng",
+   "tag": "human",
+   "deck": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "sha": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "opp_sha": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b"
+  },
+  {
+   "deck_key": "yaosheng_r19_free",
+   "profile": "yaosheng",
+   "tag": "r19_free",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+   "sha": "0f94be77968f3169317405813ffc1a34c12f204ee541a8ea68306cc4bc644161",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "opp_sha": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b"
+  },
+  {
+   "deck_key": "yaosheng_r20_free",
+   "profile": "yaosheng",
+   "tag": "r20_free",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "sha": "c7b4295ce6531fd28b420e7df0259e07b80823aab84cdfaa4becec99323e4999",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "opp_sha": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b"
+  },
+  {
+   "deck_key": "yaosheng_r21_free",
+   "profile": "yaosheng",
+   "tag": "r21_free",
+   "deck": "experiments\\circular_v2\\r21_results\\decks\\yaosheng_r21_free.ydk",
+   "sha": "c7b4295ce6531fd28b420e7df0259e07b80823aab84cdfaa4becec99323e4999",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "opp_sha": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b"
+  },
+  {
+   "deck_key": "zhanji_human",
+   "profile": "zhanji",
+   "tag": "human",
+   "deck": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "sha": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "opp_sha": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1"
+  },
+  {
+   "deck_key": "zhanji_r19_free",
+   "profile": "zhanji",
+   "tag": "r19_free",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_free.ydk",
+   "sha": "b08ab1a7fdede6dea2905f869f48aa41e615f649975eb28aa3949db9f95423d8",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "opp_sha": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1"
+  },
+  {
+   "deck_key": "zhanji_r20_free",
+   "profile": "zhanji",
+   "tag": "r20_free",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+   "sha": "053ff959ee5f9c7889d89a67e83d1c3a64ce98e9544f3adbee2680dde68a794d",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "opp_sha": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1"
+  },
+  {
+   "deck_key": "zhanji_r21_free",
+   "profile": "zhanji",
+   "tag": "r21_free",
+   "deck": "experiments\\circular_v2\\r21_results\\decks\\zhanji_r21_free.ydk",
+   "sha": "60af8ae398eccb9fa6e1ae37dcd26e41086205fb2a333d200aeea1ce524e54a3",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "opp_sha": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1"
+  }
+ ],
+ "secondary_decks": [
+  {
+   "deck_key": "yaosheng_r20_cap2",
+   "profile": "yaosheng",
+   "tag": "r20_cap2",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+   "sha": "50ff4436fb39a7fa6b0547c23199918c5faff7a76e595901b2a1f2ea886cf116",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk"
+  },
+  {
+   "deck_key": "yaosheng_r20_singleton",
+   "profile": "yaosheng",
+   "tag": "r20_singleton",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+   "sha": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk"
+  },
+  {
+   "deck_key": "yaosheng_r19_cap2",
+   "profile": "yaosheng",
+   "tag": "r19_cap2",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+   "sha": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk"
+  },
+  {
+   "deck_key": "yaosheng_r19_singleton",
+   "profile": "yaosheng",
+   "tag": "r19_singleton",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+   "sha": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+   "opp": "experiments\\circular_v2\\r5_decks\\原神.ydk"
+  },
+  {
+   "deck_key": "zhanji_r20_cap2",
+   "profile": "zhanji",
+   "tag": "r20_cap2",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+   "sha": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk"
+  },
+  {
+   "deck_key": "zhanji_r20_singleton",
+   "profile": "zhanji",
+   "tag": "r20_singleton",
+   "deck": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+   "sha": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk"
+  },
+  {
+   "deck_key": "zhanji_r19_cap2",
+   "profile": "zhanji",
+   "tag": "r19_cap2",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+   "sha": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk"
+  },
+  {
+   "deck_key": "zhanji_r19_singleton",
+   "profile": "zhanji",
+   "tag": "r19_singleton",
+   "deck": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+   "sha": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+   "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk"
+  }
+ ],
+ "opponent_behavior": "opponent declines optional actions during viewer's lethal turn; root prefix includes forced/declined opening turn only",
+ "goal": "normal going-second hand after opponent's declined first turn; win within viewer's turn under real rules",
+ "statistics": "Wilson 95% CI per cell; exact McNemar two-sided paired test between decks; status-category split; probe=30 samples/deck",
+ "seeds_generated_from": "fixed range 14001+ frozen before first run"
+}

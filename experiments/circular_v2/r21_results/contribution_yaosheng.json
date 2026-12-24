@@ -1,0 +1,1007 @@
+{
+ "profile": "yaosheng",
+ "base_deck": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+ "opp_deck": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+ "seeds": [
+  20041,
+  20042,
+  20043,
+  20044,
+  20045,
+  20046,
+  20047,
+  20048,
+  20049,
+  20050,
+  20051,
+  20052,
+  20053,
+  20054,
+  20055,
+  20056
+ ],
+ "library": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+ "cap": 3,
+ "clause_occurrences": {
+  "42141493": 3,
+  "59581480": 7,
+  "97268402": 6,
+  "9742784": 9,
+  "23434538": 2,
+  "64491754": 8,
+  "12375297": 3,
+  "13597785": 2,
+  "85976588": 2,
+  "24092792": 3,
+  "56651978": 4,
+  "97556336": 2,
+  "10266279": 2,
+  "59438930": 3,
+  "14558127": 1,
+  "70488851": 1
+ },
+ "rows": [
+  {
+   "code": 9742784,
+   "name": "喷气同调士",
+   "v_by_k": {
+    "0": {
+     "code": 9742784,
+     "k": 0,
+     "name": "喷气同调士",
+     "evaluated": true,
+     "start_percent": 25.172547,
+     "static_percent": 31.099657,
+     "numerator": 1193723,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_9742784_k0.ydk",
+     "online": {
+      "tag": "yaosheng_9742784_k0",
+      "wins": 5,
+      "seeds": 16,
+      "win_rate": 0.3125,
+      "ci95": [
+       0.141644,
+       0.555961
+      ],
+      "matched": 5,
+      "matched_rate": 0.3125,
+      "statuses": {
+       "TURN_CHANGED": 11,
+       "WIN_SELF": 5
+      },
+      "seeds_won": [
+       20043,
+       20048,
+       20049,
+       20052,
+       20054
+      ]
+     }
+    },
+    "1": {
+     "code": 9742784,
+     "k": 1,
+     "name": "喷气同调士",
+     "evaluated": true,
+     "start_percent": 31.099657,
+     "static_percent": 36.297501,
+     "numerator": 1393236,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_9742784_k1.ydk",
+     "online": {
+      "tag": "yaosheng_9742784_k1",
+      "wins": 5,
+      "seeds": 16,
+      "win_rate": 0.3125,
+      "ci95": [
+       0.141644,
+       0.555961
+      ],
+      "matched": 7,
+      "matched_rate": 0.4375,
+      "statuses": {
+       "TURN_CHANGED": 11,
+       "WIN_SELF": 5
+      },
+      "seeds_won": [
+       20043,
+       20048,
+       20049,
+       20052,
+       20054
+      ]
+     }
+    },
+    "2": {
+     "code": 9742784,
+     "k": 2,
+     "name": "喷气同调士",
+     "evaluated": true,
+     "start_percent": 36.014438,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_9742784_k2.ydk",
+     "online": {
+      "tag": "yaosheng_9742784_k2",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 9742784,
+     "k": 3,
+     "name": "喷气同调士",
+     "evaluated": true,
+     "start_percent": 39.9703,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_9742784_k3.ydk",
+     "online": {
+      "tag": "yaosheng_9742784_k3",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "v_by_k": {
+    "0": {
+     "code": 59581480,
+     "k": 0,
+     "name": "耀圣之波诗 狄娜",
+     "evaluated": true,
+     "start_percent": 15.273866,
+     "static_percent": 25.013052,
+     "numerator": 960096,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 1,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_59581480_k0.ydk",
+     "online": {
+      "tag": "yaosheng_59581480_k0",
+      "wins": 4,
+      "seeds": 16,
+      "win_rate": 0.25,
+      "ci95": [
+       0.101819,
+       0.494988
+      ],
+      "matched": 6,
+      "matched_rate": 0.375,
+      "statuses": {
+       "TURN_CHANGED": 12,
+       "WIN_SELF": 4
+      },
+      "seeds_won": [
+       20043,
+       20048,
+       20050,
+       20054
+      ]
+     }
+    },
+    "1": {
+     "code": 59581480,
+     "k": 1,
+     "name": "耀圣之波诗 狄娜",
+     "evaluated": true,
+     "start_percent": 25.013052,
+     "static_percent": 33.489441,
+     "numerator": 1285452,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 2,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_59581480_k1.ydk",
+     "online": {
+      "tag": "yaosheng_59581480_k1",
+      "wins": 6,
+      "seeds": 16,
+      "win_rate": 0.375,
+      "ci95": [
+       0.18481,
+       0.613594
+      ],
+      "matched": 8,
+      "matched_rate": 0.5,
+      "statuses": {
+       "TURN_CHANGED": 10,
+       "WIN_SELF": 6
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20054
+      ]
+     }
+    },
+    "2": {
+     "code": 59581480,
+     "k": 2,
+     "name": "耀圣之波诗 狄娜",
+     "evaluated": true,
+     "start_percent": 33.00533,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_59581480_k2.ydk",
+     "online": {
+      "tag": "yaosheng_59581480_k2",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 59581480,
+     "k": 3,
+     "name": "耀圣之波诗 狄娜",
+     "evaluated": true,
+     "start_percent": 39.9703,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_59581480_k3.ydk",
+     "online": {
+      "tag": "yaosheng_59581480_k3",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "v_by_k": {
+    "0": {
+     "code": 64491754,
+     "k": 0,
+     "name": "耀圣之诗～回乡之平行体～",
+     "evaluated": true,
+     "start_percent": 3.12882,
+     "static_percent": 33.089585,
+     "numerator": 1270104,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 1,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_64491754_k0.ydk",
+     "online": {
+      "tag": "yaosheng_64491754_k0",
+      "wins": 9,
+      "seeds": 16,
+      "win_rate": 0.5625,
+      "ci95": [
+       0.331782,
+       0.769016
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 7,
+       "WIN_SELF": 9
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20046,
+       20048,
+       20050,
+       20052,
+       20053,
+       20054,
+       20056
+      ]
+     }
+    },
+    "1": {
+     "code": 64491754,
+     "k": 1,
+     "name": "耀圣之诗～回乡之平行体～",
+     "evaluated": true,
+     "start_percent": 33.089585,
+     "static_percent": 38.074813,
+     "numerator": 1461456,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 2,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_64491754_k1.ydk",
+     "online": {
+      "tag": "yaosheng_64491754_k1",
+      "wins": 9,
+      "seeds": 16,
+      "win_rate": 0.5625,
+      "ci95": [
+       0.331782,
+       0.769016
+      ],
+      "matched": 10,
+      "matched_rate": 0.625,
+      "statuses": {
+       "TURN_CHANGED": 7,
+       "WIN_SELF": 9
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20046,
+       20048,
+       20049,
+       20050,
+       20052,
+       20053,
+       20054
+      ]
+     }
+    },
+    "2": {
+     "code": 64491754,
+     "k": 2,
+     "name": "耀圣之诗～回乡之平行体～",
+     "evaluated": true,
+     "start_percent": 37.721877,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_64491754_k2.ydk",
+     "online": {
+      "tag": "yaosheng_64491754_k2",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 64491754,
+     "k": 3,
+     "name": "耀圣之诗～回乡之平行体～",
+     "evaluated": true,
+     "start_percent": 39.9703,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_64491754_k3.ydk",
+     "online": {
+      "tag": "yaosheng_64491754_k3",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    }
+   }
+  },
+  {
+   "code": 97268402,
+   "name": "效果遮蒙者",
+   "v_by_k": {
+    "0": {
+     "code": 97268402,
+     "k": 0,
+     "name": "效果遮蒙者",
+     "evaluated": true,
+     "start_percent": 33.078069,
+     "static_percent": 36.055966,
+     "numerator": 1383965,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 1,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_97268402_k0.ydk",
+     "online": {
+      "tag": "yaosheng_97268402_k0",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 7,
+      "matched_rate": 0.4375,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20050,
+       20052,
+       20053,
+       20056
+      ]
+     }
+    },
+    "1": {
+     "code": 97268402,
+     "k": 1,
+     "name": "效果遮蒙者",
+     "evaluated": true,
+     "start_percent": 36.055966,
+     "static_percent": 38.644272,
+     "numerator": 1483314,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 3,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 2,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_97268402_k1.ydk",
+     "online": {
+      "tag": "yaosheng_97268402_k1",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 8,
+      "matched_rate": 0.5,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20046,
+       20048,
+       20049,
+       20050,
+       20053
+      ]
+     }
+    },
+    "2": {
+     "code": 97268402,
+     "k": 2,
+     "name": "效果遮蒙者",
+     "evaluated": true,
+     "start_percent": 38.189783,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_97268402_k2.ydk",
+     "online": {
+      "tag": "yaosheng_97268402_k2",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    },
+    "3": {
+     "code": 97268402,
+     "k": 3,
+     "name": "效果遮蒙者",
+     "evaluated": true,
+     "start_percent": 39.9703,
+     "static_percent": 40.456599,
+     "numerator": 1552878,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 2,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "24092792": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 2,
+      "59581480": 3,
+      "64491754": 3,
+      "70488851": 3,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "deck": "experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_97268402_k3.ydk",
+     "online": {
+      "tag": "yaosheng_97268402_k3",
+      "wins": 7,
+      "seeds": 16,
+      "win_rate": 0.4375,
+      "ci95": [
+       0.230984,
+       0.668218
+      ],
+      "matched": 9,
+      "matched_rate": 0.5625,
+      "statuses": {
+       "TURN_CHANGED": 9,
+       "WIN_SELF": 7
+      },
+      "seeds_won": [
+       20043,
+       20044,
+       20048,
+       20049,
+       20050,
+       20052,
+       20054
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "interaction": {
+  "A": {
+   "code": 9742784,
+   "name": "喷气同调士",
+   "clause_occurrences": 9,
+   "copies_in_deck": 3
+  },
+  "B": {
+   "code": 64491754,
+   "name": "耀圣之诗～回乡之平行体～",
+   "clause_occurrences": 8,
+   "copies_in_deck": 3
+  },
+  "decks": {
+   "none": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_pair_none.ydk",
+   "A": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_pair_A.ydk",
+   "B": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_pair_B.ydk",
+   "AB": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r21_results\\contribution_decks\\yaosheng_pair_AB.ydk"
+  },
+  "online": {
+   "none": {
+    "tag": "yaosheng_pair_none",
+    "wins": 6,
+    "seeds": 16,
+    "win_rate": 0.375,
+    "ci95": [
+     0.18481,
+     0.613594
+    ],
+    "matched": 8,
+    "matched_rate": 0.5,
+    "statuses": {
+     "TURN_CHANGED": 10,
+     "WIN_SELF": 6
+    },
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20050,
+     20052,
+     20054
+    ]
+   },
+   "B": {
+    "tag": "yaosheng_pair_B",
+    "wins": 8,
+    "seeds": 16,
+    "win_rate": 0.5,
+    "ci95": [
+     0.279992,
+     0.720008
+    ],
+    "matched": 9,
+    "matched_rate": 0.5625,
+    "statuses": {
+     "TURN_CHANGED": 8,
+     "WIN_SELF": 8
+    },
+    "seeds_won": [
+     20043,
+     20046,
+     20048,
+     20049,
+     20050,
+     20052,
+     20053,
+     20054
+    ]
+   },
+   "AB": {
+    "tag": "yaosheng_pair_AB",
+    "wins": 8,
+    "seeds": 16,
+    "win_rate": 0.5,
+    "ci95": [
+     0.279992,
+     0.720008
+    ],
+    "matched": 9,
+    "matched_rate": 0.5625,
+    "statuses": {
+     "TURN_CHANGED": 8,
+     "WIN_SELF": 8
+    },
+    "seeds_won": [
+     20043,
+     20046,
+     20048,
+     20049,
+     20050,
+     20052,
+     20053,
+     20054
+    ]
+   },
+   "A": {
+    "tag": "yaosheng_pair_A",
+    "wins": 6,
+    "seeds": 16,
+    "win_rate": 0.375,
+    "ci95": [
+     0.18481,
+     0.613594
+    ],
+    "matched": 8,
+    "matched_rate": 0.5,
+    "statuses": {
+     "TURN_CHANGED": 10,
+     "WIN_SELF": 6
+    },
+    "seeds_won": [
+     20043,
+     20048,
+     20049,
+     20050,
+     20052,
+     20054
+    ]
+   }
+  },
+  "I_win_rate": 0.0,
+  "formula": "I(A,B)=W(D+A+B)-W(D+A)-W(D+B)+W(D), paired P5 wins on the same 16 training seeds; 2 copies each, same pool"
+ },
+ "limitations": "Local static optimization (max_rounds=1, cap=3, same pool/extra); online evaluation uses P5 on 16 discovery-independent tuning seeds; no per-k new tactic discovery or deck-specific executable filtering (reported as evidence gap).",
+ "elapsed_sec": 89.65
+}
