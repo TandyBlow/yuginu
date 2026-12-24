@@ -1,0 +1,2369 @@
+{
+ "n_cases": 6,
+ "budgets": [
+  [
+   10,
+   0.5
+  ],
+  [
+   30,
+   1.0
+  ],
+  [
+   100,
+   2.0
+  ],
+  [
+   400,
+   5.0
+  ],
+  [
+   1500,
+   15.0
+  ]
+ ],
+ "summary": {
+  "10": {
+   "budget": 10,
+   "time_limit": 0.5,
+   "n": 6,
+   "repair_attempted": 3,
+   "wins_via_repair": 0,
+   "any_win": 3,
+   "verified_ok": 3,
+   "mean_repair_sec": 0.26,
+   "statuses": {
+    "WIN_CONFIRMED": 3,
+    "DIVERGED": 3
+   }
+  },
+  "30": {
+   "budget": 30,
+   "time_limit": 1.0,
+   "n": 6,
+   "repair_attempted": 3,
+   "wins_via_repair": 0,
+   "any_win": 3,
+   "verified_ok": 3,
+   "mean_repair_sec": 0.527,
+   "statuses": {
+    "WIN_CONFIRMED": 3,
+    "DIVERGED": 3
+   }
+  },
+  "100": {
+   "budget": 100,
+   "time_limit": 2.0,
+   "n": 6,
+   "repair_attempted": 3,
+   "wins_via_repair": 0,
+   "any_win": 3,
+   "verified_ok": 3,
+   "mean_repair_sec": 1.051,
+   "statuses": {
+    "WIN_CONFIRMED": 3,
+    "DIVERGED": 3
+   }
+  },
+  "400": {
+   "budget": 400,
+   "time_limit": 5.0,
+   "n": 6,
+   "repair_attempted": 3,
+   "wins_via_repair": 0,
+   "any_win": 3,
+   "verified_ok": 3,
+   "mean_repair_sec": 2.511,
+   "statuses": {
+    "WIN_CONFIRMED": 3,
+    "DIVERGED": 3
+   }
+  },
+  "1500": {
+   "budget": 1500,
+   "time_limit": 15.0,
+   "n": 6,
+   "repair_attempted": 3,
+   "wins_via_repair": 0,
+   "any_win": 3,
+   "verified_ok": 3,
+   "mean_repair_sec": 7.511,
+   "statuses": {
+    "WIN_CONFIRMED": 3,
+    "DIVERGED": 3
+   }
+  }
+ },
+ "cases": [
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 0,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 42141493,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 132,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 39,
+      "steps": 85,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 40,
+      "decisions": 39,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.773
+    },
+    "30": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 132,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 39,
+      "steps": 85,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 40,
+      "decisions": 39,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.651
+    },
+    "100": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 132,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 39,
+      "steps": 85,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 40,
+      "decisions": 39,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.673
+    },
+    "400": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 132,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 39,
+      "steps": 85,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 40,
+      "decisions": 39,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.951
+    },
+    "1500": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 132,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 39,
+      "steps": 85,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 40,
+      "decisions": 39,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.915
+    }
+   }
+  },
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 1,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 24092792,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 133,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 69,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.871
+    },
+    "30": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 133,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 69,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.839
+    },
+    "100": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 133,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 69,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.786
+    },
+    "400": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 133,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 69,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.928
+    },
+    "1500": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 133,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 69,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.999
+    }
+   }
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 2,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 14558127,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 127,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 66,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.839
+    },
+    "30": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 127,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 66,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.919
+    },
+    "100": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 127,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 66,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.898
+    },
+    "400": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 127,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 66,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 1.036
+    },
+    "1500": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified_ok": true,
+     "route_len": 127,
+     "executed_ops": 77,
+     "planned_ops": 77,
+     "failure_class": null,
+     "divergence": null,
+     "stats": {
+      "nodes": 56,
+      "steps": 66,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 24,
+      "decisions": 56,
+      "substitutions": 0,
+      "ops_consumed": 77
+     },
+     "repair": null,
+     "elapsed_sec": 0.761
+    }
+   }
+  },
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 2,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 24092792,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c42141493:2:2",
+       "summon:c23434538:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:1",
+       "spsummon:c13597785:2:3",
+       "mset:c42141493:2:2",
+       "mset:c23434538:2:4",
+       "mset:c12375297:2:5"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 5,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 10,
+      "time_limit": 0.5,
+      "prefix_len": 14,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 0.54
+     },
+     "elapsed_sec": 0.616
+    },
+    "30": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c42141493:2:2",
+       "summon:c23434538:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:1",
+       "spsummon:c13597785:2:3",
+       "mset:c42141493:2:2",
+       "mset:c23434538:2:4",
+       "mset:c12375297:2:5"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 5,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 30,
+      "time_limit": 1.0,
+      "prefix_len": 14,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 1.024
+     },
+     "elapsed_sec": 1.084
+    },
+    "100": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c42141493:2:2",
+       "summon:c23434538:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:1",
+       "spsummon:c13597785:2:3",
+       "mset:c42141493:2:2",
+       "mset:c23434538:2:4",
+       "mset:c12375297:2:5"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 5,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 100,
+      "time_limit": 2.0,
+      "prefix_len": 14,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 2.006
+     },
+     "elapsed_sec": 2.076
+    },
+    "400": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c42141493:2:2",
+       "summon:c23434538:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:1",
+       "spsummon:c13597785:2:3",
+       "mset:c42141493:2:2",
+       "mset:c23434538:2:4",
+       "mset:c12375297:2:5"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 5,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 400,
+      "time_limit": 5.0,
+      "prefix_len": 14,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 5.016
+     },
+     "elapsed_sec": 5.099
+    },
+    "1500": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c42141493:2:2",
+       "summon:c23434538:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:1",
+       "spsummon:c13597785:2:3",
+       "mset:c42141493:2:2",
+       "mset:c23434538:2:4",
+       "mset:c12375297:2:5"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 5,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 1500,
+      "time_limit": 15.0,
+      "prefix_len": 14,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 15.043
+     },
+     "elapsed_sec": 15.102
+    }
+   }
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 0,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 14558127,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c97268402:2:2",
+       "summon:c94145021:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:3",
+       "mset:c14558127:2:0",
+       "mset:c97268402:2:2",
+       "mset:c94145021:2:4"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 10,
+      "time_limit": 0.5,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 0.514
+     },
+     "elapsed_sec": 0.598
+    },
+    "30": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c97268402:2:2",
+       "summon:c94145021:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:3",
+       "mset:c14558127:2:0",
+       "mset:c97268402:2:2",
+       "mset:c94145021:2:4"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 30,
+      "time_limit": 1.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 1.059
+     },
+     "elapsed_sec": 1.158
+    },
+    "100": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c97268402:2:2",
+       "summon:c94145021:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:3",
+       "mset:c14558127:2:0",
+       "mset:c97268402:2:2",
+       "mset:c94145021:2:4"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 100,
+      "time_limit": 2.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 2.066
+     },
+     "elapsed_sec": 2.198
+    },
+    "400": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c97268402:2:2",
+       "summon:c94145021:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:3",
+       "mset:c14558127:2:0",
+       "mset:c97268402:2:2",
+       "mset:c94145021:2:4"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 400,
+      "time_limit": 5.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 5.008
+     },
+     "elapsed_sec": 5.08
+    },
+    "1500": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c97268402:2:2",
+       "summon:c94145021:2:4",
+       "summon:c12375297:2:5",
+       "spsummon:c85976588:2:3",
+       "mset:c14558127:2:0",
+       "mset:c97268402:2:2",
+       "mset:c94145021:2:4"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 1500,
+      "time_limit": 15.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 15.018
+     },
+     "elapsed_sec": 15.073
+    }
+   }
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 1,
+   "swap": {
+    "hand_pos": 0,
+    "removed_code": 59581480,
+    "added_code": 14558127,
+    "replacement_pos": 6
+   },
+   "plan_id": "P_T_c337582ddf8d12bd",
+   "runs": {
+    "10": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c42141493:2:1",
+       "summon:c12375297:2:3",
+       "summon:c97268402:2:4",
+       "summon:c12375297:2:5",
+       "mset:c14558127:2:0",
+       "mset:c42141493:2:1",
+       "mset:c12375297:2:3"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 10,
+      "time_limit": 0.5,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 0.503
+     },
+     "elapsed_sec": 0.578
+    },
+    "30": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c42141493:2:1",
+       "summon:c12375297:2:3",
+       "summon:c97268402:2:4",
+       "summon:c12375297:2:5",
+       "mset:c14558127:2:0",
+       "mset:c42141493:2:1",
+       "mset:c12375297:2:3"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 30,
+      "time_limit": 1.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 1.081
+     },
+     "elapsed_sec": 1.202
+    },
+    "100": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c42141493:2:1",
+       "summon:c12375297:2:3",
+       "summon:c97268402:2:4",
+       "summon:c12375297:2:5",
+       "mset:c14558127:2:0",
+       "mset:c42141493:2:1",
+       "mset:c12375297:2:3"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 100,
+      "time_limit": 2.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 2.237
+     },
+     "elapsed_sec": 2.357
+    },
+    "400": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c42141493:2:1",
+       "summon:c12375297:2:3",
+       "summon:c97268402:2:4",
+       "summon:c12375297:2:5",
+       "mset:c14558127:2:0",
+       "mset:c42141493:2:1",
+       "mset:c12375297:2:3"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 400,
+      "time_limit": 5.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 5.04
+     },
+     "elapsed_sec": 5.178
+    },
+    "1500": {
+     "status": "DIVERGED",
+     "ok": false,
+     "verified_ok": false,
+     "route_len": null,
+     "executed_ops": 1,
+     "planned_ops": 77,
+     "failure_class": "condition_false",
+     "divergence": {
+      "reason": "no_match",
+      "wanted": {
+       "op_id": 2,
+       "route_index": 7,
+       "prompt": "SELECT_IDLECMD",
+       "type": "spsummon",
+       "label": "spsummon:c59581480:2:0",
+       "actor": 1,
+       "refs": [
+        {
+         "code": 59581480,
+         "player": 1,
+         "location": 2,
+         "sequence": 0,
+         "var": "hand:59581480",
+         "role": null,
+         "hand_min_required": true
+        }
+       ],
+       "effect": null,
+       "desc": null,
+       "place": null,
+       "position": null,
+       "value": null,
+       "relation_hint": "idle_command",
+       "preconditions": {
+        "turn": 2,
+        "phase": 4,
+        "turn_player": 1,
+        "turn_count": 2,
+        "chain_len": 0,
+        "restrictions": {
+         "0": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         },
+         "1": {
+          "cannot_ss": false,
+          "cannot_summon": false,
+          "cannot_activate": false
+         }
+        },
+        "normal_activity": [
+         0,
+         0
+        ],
+        "n_legal": 10,
+        "requires_normal": false
+       },
+       "zone": 2,
+       "expected_events": [],
+       "produces_codes": [],
+       "allowed_interrupt": true,
+       "provenance": {
+        "route_index": 7,
+        "prompt_hash": null,
+        "source_route_digest": "c337582ddf8d12bd"
+       },
+       "future_vars": [
+        "deck:13597785",
+        "deck:56651978",
+        "deck:64491754",
+        "extra:42302563",
+        "field:0:56651978",
+        "field:3:59581480",
+        "field:mzone:12375297",
+        "field:mzone:42302563",
+        "field:mzone:56651978",
+        "field:mzone:59581480",
+        "field:szone:64491754",
+        "grave:12375297",
+        "grave:56651978",
+        "grave:59581480",
+        "hand:12375297",
+        "hand:42302563",
+        "hand:56651978"
+       ],
+       "alt_codes": []
+      },
+      "prompt": "SELECT_IDLECMD",
+      "legal": [
+       "summon:c14558127:2:0",
+       "summon:c42141493:2:1",
+       "summon:c12375297:2:3",
+       "summon:c97268402:2:4",
+       "summon:c12375297:2:5",
+       "mset:c14558127:2:0",
+       "mset:c42141493:2:1",
+       "mset:c12375297:2:3"
+      ],
+      "op_id": 2
+     },
+     "stats": {
+      "nodes": 1,
+      "steps": 3,
+      "reorders": 0,
+      "skips": 0,
+      "auto": 2,
+      "decisions": 1,
+      "substitutions": 0,
+      "ops_consumed": 1
+     },
+     "repair": {
+      "attempted": true,
+      "budget": 1500,
+      "time_limit": 15.0,
+      "prefix_len": 9,
+      "status": "BUDGET_EXHAUSTED",
+      "win": false,
+      "route_len": 0,
+      "elapsed_sec": 15.003
+     },
+     "elapsed_sec": 15.078
+    }
+   }
+  }
+ ],
+ "elapsed_sec": 28.36,
+ "note": "T1 plan is run on a hand with one hand_min card swapped to the deck; local repair is H1 search from the deepest plan prefix with repair_budget nodes and repair_time."
+}

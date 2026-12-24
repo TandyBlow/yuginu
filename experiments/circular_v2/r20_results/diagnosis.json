@@ -1,0 +1,1064 @@
+{
+ "variants": {
+  "yaosheng:base": {
+   "n": 100,
+   "r19_win_confirmed": 8,
+   "r19_proven_no_win": 2,
+   "r19_budget_exhausted": 90,
+   "static_old_percent": 81.85224,
+   "static_fixed_percent": 23.670559,
+   "corrected_matched": 20,
+   "r19_matched": 83,
+   "win_confirmed_audit": 24,
+   "matched_win": 20,
+   "unmatched_win": 4,
+   "constraint_hit_rate": 0.2,
+   "classes": {
+    "D": 20,
+    "H": 4,
+    "I": 2,
+    "J": 74
+   },
+   "decompose": {
+    "D_matched_other_route_win": 20,
+    "H_unmatched_search_win": 4,
+    "I_unmatched_proven_no_win": 2,
+    "J_unmatched_unresolved": 74
+   },
+   "undetermined": 74,
+   "proven_no_win": 2,
+   "b_recheck_win": 8,
+   "b_recheck_n": 8,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5010,
+     "opening": [
+      25661743,
+      56651978,
+      59581480,
+      24092792,
+      13597785,
+      97268402
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_63a98ad8dbf15f48",
+      "T_92af07b9a9574461"
+     ],
+     "wins": [
+      "F_plan:T_63a98ad8dbf15f48",
+      "F_plan:T_92af07b9a9574461"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_63a98ad8dbf15f48": "T1",
+      "T_92af07b9a9574461": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5011,
+     "opening": [
+      25661743,
+      94145021,
+      97268402,
+      59581480,
+      14558127,
+      97556336
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_63a98ad8dbf15f48",
+      "T_92af07b9a9574461"
+     ],
+     "wins": [
+      "B_search",
+      "F_plan:T_63a98ad8dbf15f48",
+      "F_plan:T_92af07b9a9574461"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_63a98ad8dbf15f48": "T1",
+      "T_92af07b9a9574461": "T1"
+     },
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5013,
+     "opening": [
+      56651978,
+      59581480,
+      59438930,
+      70488851,
+      9742784,
+      42141493
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_013357b304e06f6e",
+      "T_f1acb9a4042ed9a8",
+      "T_8767380d4f0f8f9f"
+     ],
+     "wins": [
+      "F_plan:T_013357b304e06f6e",
+      "F_plan:T_f1acb9a4042ed9a8",
+      "F_plan:T_8767380d4f0f8f9f"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_013357b304e06f6e": "T1",
+      "T_f1acb9a4042ed9a8": "T1",
+      "T_8767380d4f0f8f9f": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5006,
+     "opening": [
+      94145021,
+      64491754,
+      9742784,
+      56651978,
+      14558127,
+      97556336
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5028,
+     "opening": [
+      14558127,
+      25661743,
+      13597785,
+      9742784,
+      56651978,
+      14558127
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5053,
+     "opening": [
+      9742784,
+      64491754,
+      56651978,
+      70488851,
+      70088809,
+      42141493
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    }
+   ]
+  },
+  "yaosheng:free": {
+   "n": 100,
+   "r19_win_confirmed": 17,
+   "r19_proven_no_win": 0,
+   "r19_budget_exhausted": 83,
+   "static_old_percent": 91.561987,
+   "static_fixed_percent": 26.724191,
+   "corrected_matched": 33,
+   "r19_matched": 94,
+   "win_confirmed_audit": 43,
+   "matched_win": 33,
+   "unmatched_win": 10,
+   "constraint_hit_rate": 0.33,
+   "classes": {
+    "B": 2,
+    "D": 31,
+    "H": 10,
+    "J": 57
+   },
+   "decompose": {
+    "B_matched_semantic_win": 2,
+    "D_matched_other_route_win": 31,
+    "H_unmatched_search_win": 9,
+    "J_unmatched_unresolved": 58
+   },
+   "undetermined": 57,
+   "proven_no_win": 0,
+   "b_recheck_win": 17,
+   "b_recheck_n": 17,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5008,
+     "opening": [
+      59581480,
+      70088809,
+      59581480,
+      94145021,
+      97268402,
+      70088809
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_63a98ad8dbf15f48",
+      "T_92af07b9a9574461"
+     ],
+     "wins": [
+      "B_search",
+      "F_plan:T_63a98ad8dbf15f48",
+      "F_plan:T_92af07b9a9574461"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_63a98ad8dbf15f48": "T1",
+      "T_92af07b9a9574461": "T1"
+     },
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5010,
+     "opening": [
+      59581480,
+      13597785,
+      12375297,
+      42141493,
+      10266279,
+      70088809
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_c337582ddf8d12bd"
+     ],
+     "wins": [
+      "F_plan:T_c337582ddf8d12bd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_c337582ddf8d12bd": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5011,
+     "opening": [
+      59581480,
+      70088809,
+      70088809,
+      12375297,
+      97268402,
+      56651978
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_c337582ddf8d12bd",
+      "T_63a98ad8dbf15f48",
+      "T_92af07b9a9574461"
+     ],
+     "wins": [
+      "F_plan:T_c337582ddf8d12bd",
+      "F_plan:T_63a98ad8dbf15f48",
+      "F_plan:T_92af07b9a9574461"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_c337582ddf8d12bd": "T1",
+      "T_63a98ad8dbf15f48": "T1",
+      "T_92af07b9a9574461": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5001,
+     "opening": [
+      59581480,
+      97556336,
+      94145021,
+      59438930,
+      42141493,
+      97556336
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "G_higher_budget:5000"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5003,
+     "opening": [
+      10266279,
+      70488851,
+      97268402,
+      42141493,
+      97268402,
+      56651978
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5005,
+     "opening": [
+      14558127,
+      9742784,
+      59438930,
+      42141493,
+      13597785,
+      64491754
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    }
+   ]
+  },
+  "zhanji:base": {
+   "n": 100,
+   "r19_win_confirmed": 0,
+   "r19_proven_no_win": 0,
+   "r19_budget_exhausted": 100,
+   "static_old_percent": 2.869726,
+   "static_fixed_percent": 2.869726,
+   "corrected_matched": 1,
+   "r19_matched": 1,
+   "win_confirmed_audit": 2,
+   "matched_win": 1,
+   "unmatched_win": 1,
+   "constraint_hit_rate": 0.01,
+   "classes": {
+    "D": 1,
+    "H": 1,
+    "J": 98
+   },
+   "decompose": {
+    "D_matched_other_route_win": 1,
+    "J_unmatched_unresolved": 99
+   },
+   "undetermined": 98,
+   "proven_no_win": 0,
+   "b_recheck_win": 0,
+   "b_recheck_n": 0,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5071,
+     "opening": [
+      20455229,
+      94145021,
+      36521307,
+      27182739,
+      30118811,
+      14558127
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "wins": [
+      "F_plan:T_0c137f70a101f3fd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_0c137f70a101f3fd": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5001,
+     "opening": [
+      59438930,
+      71278040,
+      89558743,
+      23434538,
+      86605184,
+      71278040
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "G_higher_budget:1500"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "budget_exhausted"
+    }
+   ]
+  },
+  "zhanji:free": {
+   "n": 100,
+   "r19_win_confirmed": 0,
+   "r19_proven_no_win": 0,
+   "r19_budget_exhausted": 100,
+   "static_old_percent": 4.24515,
+   "static_fixed_percent": 4.24515,
+   "corrected_matched": 3,
+   "r19_matched": 3,
+   "win_confirmed_audit": 3,
+   "matched_win": 3,
+   "unmatched_win": 0,
+   "constraint_hit_rate": 0.03,
+   "classes": {
+    "D": 3,
+    "J": 97
+   },
+   "decompose": {
+    "D_matched_other_route_win": 3,
+    "J_unmatched_unresolved": 97
+   },
+   "undetermined": 97,
+   "proven_no_win": 0,
+   "b_recheck_win": 0,
+   "b_recheck_n": 0,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5012,
+     "opening": [
+      94145021,
+      36521307,
+      30118811,
+      74652966,
+      79015062,
+      20455229
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "wins": [
+      "F_plan:T_0c137f70a101f3fd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_0c137f70a101f3fd": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5026,
+     "opening": [
+      20455229,
+      59438930,
+      30118811,
+      84192580,
+      86605184,
+      36521307
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "wins": [
+      "F_plan:T_0c137f70a101f3fd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_0c137f70a101f3fd": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5063,
+     "opening": [
+      36521307,
+      20455229,
+      84192580,
+      30118811,
+      14025912,
+      79015062
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "wins": [
+      "F_plan:T_0c137f70a101f3fd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_0c137f70a101f3fd": "T1"
+     },
+     "B_category": "budget_exhausted"
+    }
+   ]
+  },
+  "yaosheng:cap2": {
+   "n": 100,
+   "r19_win_confirmed": 16,
+   "r19_proven_no_win": 1,
+   "r19_budget_exhausted": 83,
+   "static_old_percent": 58.004132,
+   "static_fixed_percent": 15.970852,
+   "corrected_matched": 17,
+   "r19_matched": 60,
+   "win_confirmed_audit": 24,
+   "matched_win": 17,
+   "unmatched_win": 7,
+   "constraint_hit_rate": 0.17,
+   "classes": {
+    "D": 17,
+    "H": 7,
+    "I": 2,
+    "J": 74
+   },
+   "decompose": {
+    "D_matched_other_route_win": 17,
+    "H_unmatched_search_win": 7,
+    "I_unmatched_proven_no_win": 2,
+    "J_unmatched_unresolved": 74
+   },
+   "undetermined": 74,
+   "proven_no_win": 2,
+   "b_recheck_win": 16,
+   "b_recheck_n": 16,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5002,
+     "opening": [
+      59581480,
+      70488851,
+      59581480,
+      59438930,
+      97268402,
+      70088809
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_63a98ad8dbf15f48",
+      "T_92af07b9a9574461"
+     ],
+     "wins": [
+      "F_plan:T_63a98ad8dbf15f48",
+      "F_plan:T_92af07b9a9574461"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_63a98ad8dbf15f48": "T1",
+      "T_92af07b9a9574461": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5007,
+     "opening": [
+      70088809,
+      9742784,
+      59581480,
+      59581480,
+      23434538,
+      25661743
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_013357b304e06f6e",
+      "T_8767380d4f0f8f9f"
+     ],
+     "wins": [
+      "B_search",
+      "F_plan:T_013357b304e06f6e",
+      "F_plan:T_8767380d4f0f8f9f"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_013357b304e06f6e": "T1",
+      "T_8767380d4f0f8f9f": "T1"
+     },
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5010,
+     "opening": [
+      50590801,
+      14558127,
+      12375297,
+      25652655,
+      10266279,
+      59581480
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_c337582ddf8d12bd"
+     ],
+     "wins": [
+      "B_search",
+      "F_plan:T_c337582ddf8d12bd"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_c337582ddf8d12bd": "T1"
+     },
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5018,
+     "opening": [
+      70088809,
+      97268402,
+      97556336,
+      64491754,
+      10266279,
+      12375297
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5020,
+     "opening": [
+      48421595,
+      9742784,
+      20932152,
+      56651978,
+      70088809,
+      13597785
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5023,
+     "opening": [
+      50590801,
+      56651978,
+      42141493,
+      9742784,
+      97268402,
+      19642774
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    }
+   ]
+  },
+  "yaosheng:singleton": {
+   "n": 100,
+   "r19_win_confirmed": 4,
+   "r19_proven_no_win": 4,
+   "r19_budget_exhausted": 92,
+   "static_old_percent": 1.650097,
+   "static_fixed_percent": 1.650097,
+   "corrected_matched": 2,
+   "r19_matched": 2,
+   "win_confirmed_audit": 7,
+   "matched_win": 2,
+   "unmatched_win": 5,
+   "constraint_hit_rate": 0.02,
+   "classes": {
+    "D": 2,
+    "H": 5,
+    "I": 4,
+    "J": 89
+   },
+   "decompose": {
+    "D_matched_other_route_win": 2,
+    "H_unmatched_search_win": 4,
+    "I_unmatched_proven_no_win": 4,
+    "J_unmatched_unresolved": 90
+   },
+   "undetermined": 89,
+   "proven_no_win": 4,
+   "b_recheck_win": 4,
+   "b_recheck_n": 4,
+   "r19_category_agreement": 100,
+   "representative": [
+    {
+     "seed": 5020,
+     "opening": [
+      56897896,
+      9742784,
+      25661743,
+      59581480,
+      71971554,
+      20932152
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_8767380d4f0f8f9f"
+     ],
+     "wins": [
+      "F_plan:T_8767380d4f0f8f9f"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_8767380d4f0f8f9f": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5055,
+     "opening": [
+      40348946,
+      97268402,
+      59581480,
+      9742784,
+      94145021,
+      10266279
+     ],
+     "matched": true,
+     "matched_tactics": [
+      "T_8767380d4f0f8f9f"
+     ],
+     "wins": [
+      "F_plan:T_8767380d4f0f8f9f"
+     ],
+     "taxonomy": "D",
+     "plan_status": {
+      "T_8767380d4f0f8f9f": "T1"
+     },
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5002,
+     "opening": [
+      62125438,
+      83295594,
+      64491754,
+      60283232,
+      87126721,
+      70488851
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "G_higher_budget:5000"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "budget_exhausted"
+    },
+    {
+     "seed": 5005,
+     "opening": [
+      25652655,
+      9742784,
+      56651978,
+      48421595,
+      24092792,
+      60283232
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    },
+    {
+     "seed": 5032,
+     "opening": [
+      20932152,
+      25661743,
+      94145021,
+      59581480,
+      67270095,
+      36643046
+     ],
+     "matched": false,
+     "matched_tactics": [],
+     "wins": [
+      "B_search"
+     ],
+     "taxonomy": "H",
+     "plan_status": {},
+     "B_category": "win_confirmed"
+    }
+   ],
+   "singleton_study": {
+    "r19_win_seeds": [
+     5005,
+     5032,
+     5033,
+     5074
+    ],
+    "r19_proven_no_win_seeds": [
+     5001,
+     5036,
+     5054,
+     5097
+    ],
+    "matched_seeds": [
+     5020,
+     5055
+    ],
+    "matched_details": [
+     {
+      "seed": 5020,
+      "hand": [
+       56897896,
+       9742784,
+       25661743,
+       59581480,
+       71971554,
+       20932152
+      ],
+      "tactics": [
+       "T_8767380d4f0f8f9f"
+      ],
+      "wins": [
+       "F_plan:T_8767380d4f0f8f9f"
+      ],
+      "taxonomy": "D"
+     },
+     {
+      "seed": 5055,
+      "hand": [
+       40348946,
+       97268402,
+       59581480,
+       9742784,
+       94145021,
+       10266279
+      ],
+      "tactics": [
+       "T_8767380d4f0f8f9f"
+      ],
+      "wins": [
+       "F_plan:T_8767380d4f0f8f9f"
+      ],
+      "taxonomy": "D"
+     }
+    ],
+    "unmatched_win_details": [
+     {
+      "seed": 5002,
+      "hand": [
+       62125438,
+       83295594,
+       64491754,
+       60283232,
+       87126721,
+       70488851
+      ],
+      "wins": [
+       "G_higher_budget:5000"
+      ]
+     },
+     {
+      "seed": 5005,
+      "hand": [
+       25652655,
+       9742784,
+       56651978,
+       48421595,
+       24092792,
+       60283232
+      ],
+      "wins": [
+       "B_search"
+      ]
+     },
+     {
+      "seed": 5032,
+      "hand": [
+       20932152,
+       25661743,
+       94145021,
+       59581480,
+       67270095,
+       36643046
+      ],
+      "wins": [
+       "B_search"
+      ]
+     },
+     {
+      "seed": 5033,
+      "hand": [
+       50590801,
+       59581480,
+       59438930,
+       57458399,
+       25652655,
+       70488851
+      ],
+      "wins": [
+       "B_search"
+      ]
+     },
+     {
+      "seed": 5074,
+      "hand": [
+       97268402,
+       52840598,
+       64491754,
+       9742784,
+       15310033,
+       24092792
+      ],
+      "wins": [
+       "B_search"
+      ]
+     }
+    ]
+   }
+  },
+  "zhanji:cap2": {
+   "n": 100,
+   "r19_win_confirmed": 0,
+   "r19_proven_no_win": 0,
+   "r19_budget_exhausted": 100,
+   "static_old_percent": 1.27856,
+   "static_fixed_percent": 1.27856,
+   "corrected_matched": 0,
+   "r19_matched": 0,
+   "win_confirmed_audit": 0,
+   "matched_win": 0,
+   "unmatched_win": 0,
+   "constraint_hit_rate": 0.0,
+   "classes": {
+    "J": 100
+   },
+   "decompose": {
+    "J_unmatched_unresolved": 100
+   },
+   "undetermined": 100,
+   "proven_no_win": 0,
+   "b_recheck_win": 0,
+   "b_recheck_n": 0,
+   "r19_category_agreement": 100,
+   "representative": []
+  },
+  "zhanji:singleton": {
+   "n": 100,
+   "r19_win_confirmed": 0,
+   "r19_proven_no_win": 0,
+   "r19_budget_exhausted": 100,
+   "static_old_percent": 0.0,
+   "static_fixed_percent": 0.0,
+   "corrected_matched": 0,
+   "r19_matched": 0,
+   "win_confirmed_audit": 0,
+   "matched_win": 0,
+   "unmatched_win": 0,
+   "constraint_hit_rate": 0.0,
+   "classes": {
+    "J": 100
+   },
+   "decompose": {
+    "J_unmatched_unresolved": 100
+   },
+   "undetermined": 100,
+   "proven_no_win": 0,
+   "b_recheck_win": 0,
+   "b_recheck_n": 0,
+   "r19_category_agreement": 100,
+   "representative": []
+  }
+ },
+ "zhanji_zero_summary": {
+  "r19_wins_all_variants": 0,
+  "audit_wins_all_variants": 5,
+  "matched_samples": 4,
+  "matched_wins": 4,
+  "unmatched_wins": 1,
+  "note": "zhanji R19 0/100 came from the old DB matching almost no zhanji hands (r19_matched tiny) and H1 400/5s finding none; corrected DB matches few hands but plan T1 wins them; unmatched zhanji hands remain unresolved at 400/5s"
+ },
+ "yaosheng_gap_summary": {
+  "yaosheng:base": {
+   "static_fixed_percent": 23.670559,
+   "constraint_hit_rate": 0.2,
+   "matched_win": 20,
+   "unmatched_win": 4,
+   "win_confirmed_audit": 24,
+   "r19_win_confirmed": 8,
+   "decompose": {
+    "D_matched_other_route_win": 20,
+    "H_unmatched_search_win": 4,
+    "I_unmatched_proven_no_win": 2,
+    "J_unmatched_unresolved": 74
+   }
+  },
+  "yaosheng:free": {
+   "static_fixed_percent": 26.724191,
+   "constraint_hit_rate": 0.33,
+   "matched_win": 33,
+   "unmatched_win": 10,
+   "win_confirmed_audit": 43,
+   "r19_win_confirmed": 17,
+   "decompose": {
+    "B_matched_semantic_win": 2,
+    "D_matched_other_route_win": 31,
+    "H_unmatched_search_win": 9,
+    "J_unmatched_unresolved": 58
+   }
+  },
+  "yaosheng:cap2": {
+   "static_fixed_percent": 15.970852,
+   "constraint_hit_rate": 0.17,
+   "matched_win": 17,
+   "unmatched_win": 7,
+   "win_confirmed_audit": 24,
+   "r19_win_confirmed": 16,
+   "decompose": {
+    "D_matched_other_route_win": 17,
+    "H_unmatched_search_win": 7,
+    "I_unmatched_proven_no_win": 2,
+    "J_unmatched_unresolved": 74
+   }
+  },
+  "yaosheng:singleton": {
+   "static_fixed_percent": 1.650097,
+   "constraint_hit_rate": 0.02,
+   "matched_win": 2,
+   "unmatched_win": 5,
+   "win_confirmed_audit": 7,
+   "r19_win_confirmed": 4,
+   "decompose": {
+    "D_matched_other_route_win": 2,
+    "H_unmatched_search_win": 4,
+    "I_unmatched_proven_no_win": 4,
+    "J_unmatched_unresolved": 90
+   }
+  }
+ }
+}

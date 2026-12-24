@@ -1,0 +1,306 @@
+{
+ "n_changed": 8,
+ "diffs": [
+  {
+   "tactic_id": "T_59cd6e371a30dd2b",
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed37",
+   "root_prefix_len": 1,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "16360142": 1,
+    "30118811": 1,
+    "42141493": 1,
+    "59438930": 1,
+    "71278040": 1,
+    "87804365": 1
+   },
+   "hand_min_after": {
+    "16360142": 1,
+    "30118811": 1,
+    "42141493": 1,
+    "59438930": 1,
+    "71278040": 1,
+    "87804365": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "any": true
+    }
+   ],
+   "roles_after": [],
+   "signature_v2": "42dc3a9c30beefc4"
+  },
+  {
+   "tactic_id": "T_6f3d1812f353dc1b",
+   "case_id": "D3_C_r10_vs_zhanji_seed18",
+   "root_prefix_len": 1,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "10266279": 1,
+    "12375297": 1,
+    "56651978": 1,
+    "70488851": 1,
+    "97268402": 1
+   },
+   "hand_min_after": {
+    "10266279": 1,
+    "12375297": 1,
+    "56651978": 1,
+    "70488851": 1,
+    "97268402": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      10266279,
+      12375297
+     ]
+    },
+    {
+     "need": 1,
+     "any": true
+    }
+   ],
+   "roles_after": [
+    {
+     "need": 1,
+     "any": true
+    }
+   ],
+   "signature_v2": "e51e5bb70c44284c"
+  },
+  {
+   "tactic_id": "T_42edd28cd7268b86",
+   "case_id": "D3_C_r10_vs_zhanji_seed7",
+   "root_prefix_len": 1,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "13597785": 1,
+    "23434538": 1,
+    "56651978": 1,
+    "97268402": 1
+   },
+   "hand_min_after": {
+    "13597785": 1,
+    "23434538": 1,
+    "56651978": 1,
+    "97268402": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      9742784,
+      12375297,
+      13597785,
+      14558127
+     ]
+    }
+   ],
+   "roles_after": [],
+   "signature_v2": "0e74301ac8aba63c"
+  },
+  {
+   "tactic_id": "T_f2b213985729ef34",
+   "case_id": "D4_C_r10_vs_zhanji_seed30",
+   "root_prefix_len": 0,
+   "trials_hand_sum": 10,
+   "trial_errors": 5,
+   "hand_min_before": {},
+   "hand_min_after": {
+    "42141493": 1,
+    "64491754": 1,
+    "70088809": 1,
+    "70488851": 1,
+    "97268402": 1,
+    "97556336": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      70088809,
+      70488851,
+      97268402,
+      97556336
+     ]
+    }
+   ],
+   "roles_after": [],
+   "signature_v2": "3c050043f3da9261"
+  },
+  {
+   "tactic_id": "T_a3193813e58bb738",
+   "case_id": "D4_C_r10_vs_zhanji_seed42",
+   "root_prefix_len": 0,
+   "trials_hand_sum": 10,
+   "trial_errors": 5,
+   "hand_min_before": {},
+   "hand_min_after": {
+    "12375297": 1,
+    "23434538": 1,
+    "59581480": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      56651978,
+      64491754
+     ]
+    }
+   ],
+   "roles_after": [
+    {
+     "need": 1,
+     "eligible": [
+      56651978,
+      64491754
+     ]
+    }
+   ],
+   "signature_v2": "11b5f9ed1e0ad3f1"
+  },
+  {
+   "tactic_id": "T_45aadf7369453a30",
+   "case_id": "D5_D_r11_vs_yaosheng_seed14",
+   "root_prefix_len": 3,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "59581480": 1,
+    "64491754": 1,
+    "97268402": 1
+   },
+   "hand_min_after": {
+    "59581480": 1,
+    "64491754": 1,
+    "97268402": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      64491754
+     ]
+    }
+   ],
+   "roles_after": [],
+   "signature_v2": "d29cb9f807ec3f07"
+  },
+  {
+   "tactic_id": "T_848f7ac53984a0ad",
+   "case_id": "D5_D_r11_vs_yaosheng_seed3",
+   "root_prefix_len": 1,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "12375297": 2,
+    "42141493": 1,
+    "64491754": 1
+   },
+   "hand_min_after": {
+    "12375297": 2,
+    "42141493": 1,
+    "64491754": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      9742784,
+      10266279,
+      12375297,
+      13597785,
+      14558127,
+      23434538,
+      42141493,
+      56651978,
+      59438930,
+      59581480,
+      70088809,
+      85976588,
+      94145021,
+      97268402
+     ]
+    }
+   ],
+   "roles_after": [],
+   "signature_v2": "733c8f244e7ede83"
+  },
+  {
+   "tactic_id": "T_e02e1833da506e27",
+   "case_id": "D6_D_r11_vs_yaosheng_seed51",
+   "root_prefix_len": 1,
+   "trials_hand_sum": 6,
+   "trial_errors": 0,
+   "hand_min_before": {
+    "13597785": 1,
+    "24092792": 1,
+    "85976588": 1,
+    "97268402": 1
+   },
+   "hand_min_after": {
+    "13597785": 1,
+    "24092792": 1,
+    "85976588": 1,
+    "97268402": 1
+   },
+   "roles_before": [
+    {
+     "need": 1,
+     "eligible": [
+      9742784,
+      10266279,
+      12375297,
+      13597785,
+      14558127,
+      23434538,
+      42141493,
+      56651978,
+      59438930,
+      59581480,
+      70088809,
+      85976588,
+      94145021,
+      97268402
+     ]
+    },
+    {
+     "need": 1,
+     "eligible": [
+      24092792
+     ]
+    }
+   ],
+   "roles_after": [
+    {
+     "need": 1,
+     "eligible": [
+      9742784,
+      10266279,
+      12375297,
+      13597785,
+      14558127,
+      23434538,
+      42141493,
+      56651978,
+      59438930,
+      59581480,
+      70088809,
+      85976588,
+      94145021,
+      97268402
+     ]
+    }
+   ],
+   "signature_v2": "c1a669a1beb20a9f"
+  }
+ ],
+ "db_sha256": "21b830e2116064f733de026e713c4badfa9686cda332c3f625816cb655ce36dd"
+}

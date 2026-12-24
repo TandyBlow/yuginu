@@ -1,0 +1,709 @@
+{
+ "summary": {
+  "n": 6,
+  "raw_fail": 6,
+  "raw_matches_r19": 6,
+  "divergence_owner": {
+   "viewer_plan": 4,
+   "opponent_prefix": 2
+  },
+  "root_T1_win": 6,
+  "root_T2_win": 6,
+  "root_T3_win": 6,
+  "duel_start_T1_win": 0,
+  "instance_remap_win": 6,
+  "local_120_win": 0,
+  "local_400_win": 0,
+  "full_400_win": 0,
+  "elapsed_sec": 69.92
+ },
+ "cases": [
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 0,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    59581480,
+    13597785,
+    24092792,
+    94145021,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_c337582ddf8d12bd"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 1,
+     "label": "spsummon:c59581480:2:0",
+     "pt": "SELECT_IDLECMD",
+     "ph": "aa0d9818f7ce5e6a",
+     "player": 1
+    },
+    "divergence_owner": "viewer_plan",
+    "prefix_len": 7
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.134
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.12
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.122
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.01
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.123
+    }
+   },
+   "local_replan_120": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 67,
+    "elapsed_sec": 3.003
+   },
+   "local_replan_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 99,
+    "elapsed_sec": 5.021
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 74,
+    "elapsed_sec": 5.014
+   },
+   "alternative_tactics": [],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 13.86
+  },
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 1,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    59581480,
+    23434538,
+    14558127,
+    42141493,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_c337582ddf8d12bd"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 2,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 7,
+     "label": "to_ep",
+     "pt": "SELECT_IDLECMD",
+     "ph": "4eac94ff6f6e769c",
+     "player": 0
+    },
+    "divergence_owner": "opponent_prefix",
+    "prefix_len": 2
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.19
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.21
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.21
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.053
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.195
+    }
+   },
+   "local_replan_120": {
+    "status": "NOT_SELF_TURN",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": null,
+    "elapsed_sec": 0.016
+   },
+   "local_replan_400": {
+    "status": "NOT_SELF_TURN",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": null,
+    "elapsed_sec": 0.016
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 102,
+    "elapsed_sec": 5.012
+   },
+   "alternative_tactics": [],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 19.83
+  },
+  {
+   "target_case": "D5_D_r11_vs_yaosheng_seed3",
+   "sample": 2,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    85976588,
+    42141493,
+    13597785,
+    23434538,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_c337582ddf8d12bd"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 2,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 7,
+     "label": "to_ep",
+     "pt": "SELECT_IDLECMD",
+     "ph": "4eac94ff6f6e769c",
+     "player": 0
+    },
+    "divergence_owner": "opponent_prefix",
+    "prefix_len": 2
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.181
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.222
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 133,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.299
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.023
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.265
+    }
+   },
+   "local_replan_120": {
+    "status": "NOT_SELF_TURN",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": null,
+    "elapsed_sec": 0.017
+   },
+   "local_replan_400": {
+    "status": "NOT_SELF_TURN",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": null,
+    "elapsed_sec": 0.016
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 113,
+    "elapsed_sec": 5.003
+   },
+   "alternative_tactics": [],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 25.93
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 0,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    56651978,
+    97268402,
+    85976588,
+    94145021,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_c337582ddf8d12bd",
+    "T_63a98ad8dbf15f48",
+    "T_a3193813e58bb738",
+    "T_92af07b9a9574461"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 1,
+     "label": "spsummon:c59581480:2:0",
+     "pt": "SELECT_IDLECMD",
+     "ph": "aa0d9818f7ce5e6a",
+     "player": 1
+    },
+    "divergence_owner": "viewer_plan",
+    "prefix_len": 7
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.181
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.161
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.175
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.02
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.176
+    }
+   },
+   "local_replan_120": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 70,
+    "elapsed_sec": 3.002
+   },
+   "local_replan_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 104,
+    "elapsed_sec": 5.005
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 97,
+    "elapsed_sec": 5.018
+   },
+   "alternative_tactics": [
+    {
+     "tactic_id": "T_63a98ad8dbf15f48",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_a3193813e58bb738",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_92af07b9a9574461",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    }
+   ],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 40.67
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 1,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    42141493,
+    56651978,
+    12375297,
+    97268402,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_487818d888b57865",
+    "T_c337582ddf8d12bd",
+    "T_63a98ad8dbf15f48",
+    "T_812cc185c2552877",
+    "T_a3193813e58bb738",
+    "T_92af07b9a9574461"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 1,
+     "label": "spsummon:c59581480:2:0",
+     "pt": "SELECT_IDLECMD",
+     "ph": "aa0d9818f7ce5e6a",
+     "player": 1
+    },
+    "divergence_owner": "viewer_plan",
+    "prefix_len": 7
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.15
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.157
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 126,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.168
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.015
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.152
+    }
+   },
+   "local_replan_120": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 66,
+    "elapsed_sec": 3.007
+   },
+   "local_replan_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 99,
+    "elapsed_sec": 5.002
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 99,
+    "elapsed_sec": 5.002
+   },
+   "alternative_tactics": [
+    {
+     "tactic_id": "T_487818d888b57865",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_63a98ad8dbf15f48",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_812cc185c2552877",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_a3193813e58bb738",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    },
+    {
+     "tactic_id": "T_92af07b9a9574461",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    }
+   ],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 55.76
+  },
+  {
+   "target_case": "D6_D_r11_vs_yaosheng_seed17",
+   "sample": 2,
+   "target_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "target_opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "hand": [
+    59581480,
+    85976588,
+    23434538,
+    59581480,
+    56651978,
+    12375297
+   ],
+   "source_tactic": "T_c337582ddf8d12bd",
+   "source_case": "D2_B_yaosheng_vs_zhanji_seed7",
+   "matched_tactics": [
+    "T_c337582ddf8d12bd",
+    "T_a3193813e58bb738"
+   ],
+   "raw_semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+    "matches_r19": true,
+    "divergence_entry": {
+     "kind": "i",
+     "value": 1,
+     "label": "spsummon:c59581480:2:0",
+     "pt": "SELECT_IDLECMD",
+     "ph": "aa0d9818f7ce5e6a",
+     "player": 1
+    },
+    "divergence_owner": "viewer_plan",
+    "prefix_len": 7
+   },
+   "variants": {
+    "root_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.17
+    },
+    "root_T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.148
+    },
+    "root_T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 127,
+     "failure_class": null,
+     "divergence": null,
+     "elapsed_sec": 0.14
+    },
+    "duel_start_T1": {
+     "status": "TURN_CHANGED",
+     "ok": false,
+     "verified": false,
+     "route_len": null,
+     "elapsed_sec": 0.015
+    },
+    "instance_remap_T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "hand_order_reversed": true,
+     "elapsed_sec": 0.162
+    }
+   },
+   "local_replan_120": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 66,
+    "elapsed_sec": 3.004
+   },
+   "local_replan_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 84,
+    "elapsed_sec": 5.013
+   },
+   "full_search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "expansions": 86,
+    "elapsed_sec": 5.014
+   },
+   "alternative_tactics": [
+    {
+     "tactic_id": "T_a3193813e58bb738",
+     "status": "WIN_CONFIRMED",
+     "ok": true
+    }
+   ],
+   "verification": "original ocgcore verify_route for every plan success",
+   "elapsed_sec": 69.92
+  }
+ ]
+}

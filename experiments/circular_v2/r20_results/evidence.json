@@ -1,0 +1,1820 @@
+{
+ "db_sha256": "9a75925fc11517dcb153599b2af95c5a4418fd0d5eb81de43f9664963bf1cc26",
+ "n": 21,
+ "evidence": [
+  {
+   "tactic_id": "T_0c137f70a101f3fd",
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed3",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 4,
+    "direct_attempts": 4,
+    "direct_successes": 0,
+    "semantic_attempts": 4,
+    "semantic_successes": 0,
+    "plan_attempts": 4,
+    "plan_successes": 4,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 4,
+    "transfer_successes": 4,
+    "variants": {
+     "base": 1,
+     "free": 3
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ]
+    },
+    "plan_success": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_59cd6e371a30dd2b",
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed37",
+   "status": "verified_instance",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 0,
+    "direct_attempts": 0,
+    "direct_successes": 0,
+    "semantic_attempts": 0,
+    "semantic_successes": 0,
+    "plan_attempts": 0,
+    "plan_successes": 0,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 0,
+    "transfer_successes": 0,
+    "variants": {},
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "plan_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": false,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_5e8180a831bb1484",
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+   "status": "proven_domain",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 0,
+    "direct_attempts": 0,
+    "direct_successes": 0,
+    "semantic_attempts": 0,
+    "semantic_successes": 0,
+    "plan_attempts": 0,
+    "plan_successes": 0,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 0,
+    "transfer_successes": 0,
+    "variants": {},
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "plan_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "proven_domain": {
+    "domain": "all 64 subsets of the source 6-card opening positions",
+    "n": 64,
+    "matches": 64,
+    "accuracy": 1.0,
+    "claim": "static clause predicts semantic replay of the source route",
+    "note": "not a domain proof of win existence; full replan may win elsewhere",
+    "mismatches": []
+   },
+   "verified_instance": true,
+   "verified_transfer": false,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_487818d888b57865",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 11,
+    "direct_attempts": 11,
+    "direct_successes": 0,
+    "semantic_attempts": 11,
+    "semantic_successes": 0,
+    "plan_attempts": 11,
+    "plan_successes": 11,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 11,
+    "transfer_successes": 11,
+    "variants": {
+     "base": 6,
+     "cap2": 3,
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 11,
+     "n": 11,
+     "rate": 1.0,
+     "ci95": [
+      0.74116,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    },
+    "plan_success": {
+     "k": 11,
+     "n": 11,
+     "rate": 1.0,
+     "ci95": [
+      0.74116,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_0882c35e25d2b2a3",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed26",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 2,
+    "direct_attempts": 2,
+    "direct_successes": 0,
+    "semantic_attempts": 2,
+    "semantic_successes": 0,
+    "plan_attempts": 2,
+    "plan_successes": 2,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 2,
+    "transfer_successes": 2,
+    "variants": {
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "plan_success": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_013357b304e06f6e",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+   "status": "verified_substitution",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 21,
+    "direct_attempts": 21,
+    "direct_successes": 0,
+    "semantic_attempts": 21,
+    "semantic_successes": 0,
+    "plan_attempts": 21,
+    "plan_successes": 21,
+    "substitution_attempts": 1,
+    "substitution_successes": 1,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 22,
+    "transfer_successes": 22,
+    "variants": {
+     "base": 5,
+     "cap2": 6,
+     "free": 10
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 22,
+     "n": 22,
+     "rate": 1.0,
+     "ci95": [
+      0.85134,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.154644
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 21,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.154644
+     ]
+    },
+    "plan_success": {
+     "k": 21,
+     "n": 21,
+     "rate": 1.0,
+     "ci95": [
+      0.845356,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.206543,
+      1.0
+     ]
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 22,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.14866
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": true,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_c337582ddf8d12bd",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "status": "proven_domain",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 34,
+    "direct_attempts": 34,
+    "direct_successes": 0,
+    "semantic_attempts": 34,
+    "semantic_successes": 0,
+    "plan_attempts": 34,
+    "plan_successes": 34,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 40,
+    "transfer_successes": 40,
+    "variants": {
+     "base": 7,
+     "cap2": 6,
+     "free": 21
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 40,
+     "n": 40,
+     "rate": 1.0,
+     "ci95": [
+      0.912375,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 34,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.101518
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 34,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.101518
+     ]
+    },
+    "plan_success": {
+     "k": 34,
+     "n": 34,
+     "rate": 1.0,
+     "ci95": [
+      0.898482,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 40,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.087625
+     ]
+    }
+   },
+   "proven_domain": {
+    "domain": "all 64 subsets of the source 6-card opening positions",
+    "n": 64,
+    "matches": 64,
+    "accuracy": 1.0,
+    "claim": "static clause predicts semantic replay of the source route",
+    "note": "not a domain proof of win existence; full replan may win elsewhere",
+    "mismatches": []
+   },
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_f1acb9a4042ed9a8",
+   "case_id": "D3_C_r10_vs_zhanji_seed17",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 3,
+    "direct_attempts": 3,
+    "direct_successes": 0,
+    "semantic_attempts": 3,
+    "semantic_successes": 0,
+    "plan_attempts": 3,
+    "plan_successes": 3,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 4,
+    "transfer_successes": 4,
+    "variants": {
+     "base": 1,
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 4,
+     "n": 4,
+     "rate": 1.0,
+     "ci95": [
+      0.5101,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    },
+    "plan_success": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.438494,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 4,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.4899
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_6f3d1812f353dc1b",
+   "case_id": "D3_C_r10_vs_zhanji_seed18",
+   "status": "verified_substitution",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 1,
+    "direct_attempts": 1,
+    "direct_successes": 0,
+    "semantic_attempts": 1,
+    "semantic_successes": 0,
+    "plan_attempts": 1,
+    "plan_successes": 1,
+    "substitution_attempts": 1,
+    "substitution_successes": 1,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 3,
+    "transfer_successes": 3,
+    "variants": {
+     "base": 1
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.438494,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.793457
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.793457
+     ]
+    },
+    "plan_success": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.206543,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.206543,
+      1.0
+     ]
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": true,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_63a98ad8dbf15f48",
+   "case_id": "D3_C_r10_vs_zhanji_seed28",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 32,
+    "direct_attempts": 32,
+    "direct_successes": 0,
+    "semantic_attempts": 32,
+    "semantic_successes": 0,
+    "plan_attempts": 32,
+    "plan_successes": 32,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 32,
+    "transfer_successes": 32,
+    "variants": {
+     "base": 13,
+     "cap2": 7,
+     "free": 12
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.892817,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107183
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107183
+     ]
+    },
+    "plan_success": {
+     "k": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.892817,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107183
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_42edd28cd7268b86",
+   "case_id": "D3_C_r10_vs_zhanji_seed7",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 2,
+    "direct_attempts": 2,
+    "direct_successes": 0,
+    "semantic_attempts": 2,
+    "semantic_successes": 0,
+    "plan_attempts": 2,
+    "plan_successes": 2,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 2,
+    "transfer_successes": 2,
+    "variants": {
+     "cap2": 1,
+     "free": 1
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "plan_success": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_f2b213985729ef34",
+   "case_id": "D4_C_r10_vs_zhanji_seed30",
+   "status": "verified_instance",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 0,
+    "direct_attempts": 0,
+    "direct_successes": 0,
+    "semantic_attempts": 0,
+    "semantic_successes": 0,
+    "plan_attempts": 0,
+    "plan_successes": 0,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 0,
+    "transfer_successes": 0,
+    "variants": {},
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "plan_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": false,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_812cc185c2552877",
+   "case_id": "D4_C_r10_vs_zhanji_seed37",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 11,
+    "direct_attempts": 11,
+    "direct_successes": 0,
+    "semantic_attempts": 11,
+    "semantic_successes": 0,
+    "plan_attempts": 11,
+    "plan_successes": 11,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 11,
+    "transfer_successes": 11,
+    "variants": {
+     "base": 6,
+     "cap2": 3,
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 11,
+     "n": 11,
+     "rate": 1.0,
+     "ci95": [
+      0.74116,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    },
+    "plan_success": {
+     "k": 11,
+     "n": 11,
+     "rate": 1.0,
+     "ci95": [
+      0.74116,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 11,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.25884
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_a3193813e58bb738",
+   "case_id": "D4_C_r10_vs_zhanji_seed42",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 2,
+    "direct_attempts": 2,
+    "direct_successes": 0,
+    "semantic_attempts": 2,
+    "semantic_successes": 0,
+    "plan_attempts": 2,
+    "plan_successes": 2,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 2,
+    "transfer_successes": 2,
+    "variants": {
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "plan_success": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_6a062291d84e836b",
+   "case_id": "D4_C_r10_vs_zhanji_seed57",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 3,
+    "direct_attempts": 3,
+    "direct_successes": 0,
+    "semantic_attempts": 3,
+    "semantic_successes": 0,
+    "plan_attempts": 3,
+    "plan_successes": 3,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 3,
+    "transfer_successes": 3,
+    "variants": {
+     "base": 1,
+     "cap2": 1,
+     "free": 1
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.438494,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    },
+    "plan_success": {
+     "k": 3,
+     "n": 3,
+     "rate": 1.0,
+     "ci95": [
+      0.438494,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 3,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.561506
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_45aadf7369453a30",
+   "case_id": "D5_D_r11_vs_yaosheng_seed14",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 9,
+    "direct_attempts": 9,
+    "direct_successes": 0,
+    "semantic_attempts": 9,
+    "semantic_successes": 0,
+    "plan_attempts": 9,
+    "plan_successes": 9,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 10,
+    "transfer_successes": 10,
+    "variants": {
+     "base": 2,
+     "cap2": 4,
+     "free": 3
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 10,
+     "n": 10,
+     "rate": 1.0,
+     "ci95": [
+      0.72246,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.299153
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 9,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.299153
+     ]
+    },
+    "plan_success": {
+     "k": 9,
+     "n": 9,
+     "rate": 1.0,
+     "ci95": [
+      0.700847,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 10,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.27754
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_92af07b9a9574461",
+   "case_id": "D5_D_r11_vs_yaosheng_seed15",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 32,
+    "direct_attempts": 32,
+    "direct_successes": 0,
+    "semantic_attempts": 32,
+    "semantic_successes": 2,
+    "plan_attempts": 32,
+    "plan_successes": 32,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 32,
+    "transfer_successes": 32,
+    "variants": {
+     "base": 13,
+     "cap2": 7,
+     "free": 12
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.892817,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107183
+     ]
+    },
+    "semantic_success": {
+     "k": 2,
+     "n": 32,
+     "rate": 0.0625,
+     "ci95": [
+      0.01731,
+      0.201475
+     ]
+    },
+    "plan_success": {
+     "k": 32,
+     "n": 32,
+     "rate": 1.0,
+     "ci95": [
+      0.892817,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 32,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.107183
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_848f7ac53984a0ad",
+   "case_id": "D5_D_r11_vs_yaosheng_seed3",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 2,
+    "direct_attempts": 2,
+    "direct_successes": 0,
+    "semantic_attempts": 2,
+    "semantic_successes": 0,
+    "plan_attempts": 2,
+    "plan_successes": 2,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 2,
+    "transfer_successes": 2,
+    "variants": {
+     "free": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    },
+    "plan_success": {
+     "k": 2,
+     "n": 2,
+     "rate": 1.0,
+     "ci95": [
+      0.342372,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 2,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.657628
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_8767380d4f0f8f9f",
+   "case_id": "D6_D_r11_vs_yaosheng_seed17",
+   "status": "empirical_generalization",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 25,
+    "direct_attempts": 25,
+    "direct_successes": 0,
+    "semantic_attempts": 25,
+    "semantic_successes": 0,
+    "plan_attempts": 25,
+    "plan_successes": 25,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 25,
+    "transfer_successes": 25,
+    "variants": {
+     "base": 5,
+     "cap2": 8,
+     "free": 10,
+     "singleton": 2
+    },
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 25,
+     "n": 25,
+     "rate": 1.0,
+     "ci95": [
+      0.866804,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.133196
+     ]
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.133196
+     ]
+    },
+    "plan_success": {
+     "k": 25,
+     "n": 25,
+     "rate": 1.0,
+     "ci95": [
+      0.866804,
+      1.0
+     ]
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 25,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.133196
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": true,
+   "invalidated": false,
+   "unknown_evidence": false
+  },
+  {
+   "tactic_id": "T_aae891cca328231f",
+   "case_id": "D6_D_r11_vs_yaosheng_seed22",
+   "status": "verified_instance",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 0,
+    "direct_attempts": 0,
+    "direct_successes": 0,
+    "semantic_attempts": 0,
+    "semantic_successes": 0,
+    "plan_attempts": 0,
+    "plan_successes": 0,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 0,
+    "transfer_successes": 0,
+    "variants": {},
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "plan_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": false,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  },
+  {
+   "tactic_id": "T_e02e1833da506e27",
+   "case_id": "D6_D_r11_vs_yaosheng_seed51",
+   "status": "verified_transfer",
+   "claims": {
+    "route_exec_claim": "constraint holds => source route/plan executes on this hand",
+    "win_claim": "constraint holds => hand has a winning route"
+   },
+   "counts": {
+    "matched_samples": 0,
+    "direct_attempts": 0,
+    "direct_successes": 0,
+    "semantic_attempts": 0,
+    "semantic_successes": 0,
+    "plan_attempts": 0,
+    "plan_successes": 0,
+    "substitution_attempts": 0,
+    "substitution_successes": 0,
+    "route_counterexamples": 0,
+    "win_counterexamples": 0,
+    "transfer_attempts": 1,
+    "transfer_successes": 1,
+    "variants": {},
+    "failure_classes": {}
+   },
+   "rates": {
+    "transfer_success_given_matched": {
+     "k": 1,
+     "n": 1,
+     "rate": 1.0,
+     "ci95": [
+      0.206543,
+      1.0
+     ]
+    },
+    "direct_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "semantic_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "plan_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "substitution_success": {
+     "k": 0,
+     "n": 0,
+     "rate": null,
+     "ci95": null
+    },
+    "route_counterexample_rate": {
+     "k": 0,
+     "n": 1,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.793457
+     ]
+    }
+   },
+   "proven_domain": null,
+   "verified_instance": true,
+   "verified_transfer": true,
+   "verified_substitution": false,
+   "empirical_generalization": false,
+   "invalidated": false,
+   "unknown_evidence": true
+  }
+ ],
+ "note": "no numeric reliability score; layers are boolean flags, counts, Wilson intervals and an enumerated finite domain"
+}

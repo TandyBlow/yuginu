@@ -1,0 +1,894 @@
+{
+ "tactic_id": "T_c337582ddf8d12bd",
+ "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+ "source_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+ "baseline_no_interference": {
+  "fixed_route": {
+   "method": "fixed_route_ops",
+   "win": true,
+   "verified_ok": true,
+   "activations": [],
+   "n_activations": 0,
+   "divergence": null,
+   "route_len": 125,
+   "elapsed_sec": 0.075
+  },
+  "parametric": {
+   "method": "parametric",
+   "win": true,
+   "verified_ok": true,
+   "activations": [],
+   "n_activations": 0,
+   "divergence": null,
+   "route_len": 125,
+   "elapsed_sec": 0.073,
+   "deepest_prefix_len": 125
+  },
+  "full_search": {
+   "method": "full_search",
+   "win": true,
+   "verified_ok": true,
+   "status": "FOUND_LETHAL",
+   "route_len": 125,
+   "expansions": 40,
+   "elapsed_sec": 1.88
+  }
+ },
+ "summary": {
+  "n_scenarios": 7,
+  "n_triggered": 4,
+  "triggered_scenarios": [
+   "ash_blossom",
+   "effect_veiler",
+   "ghost_belle_grave",
+   "infinite_impermanence"
+  ],
+  "not_triggered_scenarios": [
+   "called_by_grave_banish",
+   "raigeki_destruction",
+   "solemn_judgment_negate_summon"
+  ],
+  "fixed_route_wins": 3,
+  "parametric_wins": 3,
+  "parametric_repair_wins": 4,
+  "repair_only_wins": 1,
+  "full_search_wins_optimistic": 7,
+  "note": "full search uses H1 400/5s whose opponent policy is decline and does not activate injected interference; it is an optimistic passive-opponent baseline. Parametric repair searches from the post-interference deepest prefix."
+ },
+ "scenarios": [
+  {
+   "scenario": "ash_blossom",
+   "card": 14558127,
+   "card_name": "灰流丽",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 17,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "spsummon:c42302563:64:12",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp",
+      "to_ep"
+     ]
+    },
+    "route_len": 30,
+    "elapsed_sec": 0.029
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 17,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.028,
+    "deepest_prefix_len": 24
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 17,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.029,
+    "repair": {
+     "budget": 400,
+     "time_limit": 5.0,
+     "prefix_len": 24,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "expansions": 67,
+     "elapsed_sec": 5.011
+    },
+    "win_via_repair": false,
+    "deepest_prefix_len": 24
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 2.905
+   }
+  },
+  {
+   "scenario": "called_by_grave_banish",
+   "card": 24224830,
+   "card_name": "墓穴的指名者",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.09
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.108,
+    "deepest_prefix_len": 122
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.087,
+    "deepest_prefix_len": 122
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 2.083
+   }
+  },
+  {
+   "scenario": "effect_veiler",
+   "card": 97268402,
+   "card_name": "效果遮蒙者",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "activate:c64491754:8:0:d1031868064",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "activate:c59581480:4:2:d953303680"
+     ]
+    },
+    "route_len": 15,
+    "elapsed_sec": 0.022
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 20,
+    "elapsed_sec": 0.026,
+    "deepest_prefix_len": 20
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 20,
+    "elapsed_sec": 0.028,
+    "repair": {
+     "budget": 400,
+     "time_limit": 5.0,
+     "prefix_len": 20,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "expansions": 69,
+     "elapsed_sec": 5.027
+    },
+    "win_via_repair": false,
+    "deepest_prefix_len": 20
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 2.931
+   }
+  },
+  {
+   "scenario": "ghost_belle_grave",
+   "card": 73642296,
+   "card_name": "屋敷童",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 46,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c73642296:d1178276736:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "select:c59581480@p1:16:0",
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:0",
+      "select:c12375297@p1:1:1",
+      "select:c85976588@p1:1:2",
+      "select:c59581480@p1:1:3",
+      "select:c59581480@p1:1:4",
+      "select:c56651978@p1:1:5",
+      "select:c56651978@p1:1:6",
+      "select:c13597785@p1:1:7"
+     ]
+    },
+    "route_len": 51,
+    "elapsed_sec": 0.034
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 46,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c73642296:d1178276736:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:0",
+      "select:c12375297@p1:1:1",
+      "select:c85976588@p1:1:2",
+      "select:c59581480@p1:1:3",
+      "select:c59581480@p1:1:4",
+      "select:c56651978@p1:1:5",
+      "select:c56651978@p1:1:6",
+      "select:c13597785@p1:1:7"
+     ]
+    },
+    "route_len": 51,
+    "elapsed_sec": 0.024,
+    "deepest_prefix_len": 51
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 46,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c73642296:d1178276736:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {
+         "hand": -1,
+         "grave": 1
+        },
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_CARD",
+     "legal": [
+      "select:c64491754@p1:1:0",
+      "select:c12375297@p1:1:1",
+      "select:c85976588@p1:1:2",
+      "select:c59581480@p1:1:3",
+      "select:c59581480@p1:1:4",
+      "select:c56651978@p1:1:5",
+      "select:c56651978@p1:1:6",
+      "select:c13597785@p1:1:7"
+     ]
+    },
+    "route_len": 51,
+    "elapsed_sec": 0.057,
+    "repair": {
+     "budget": 400,
+     "time_limit": 5.0,
+     "prefix_len": 51,
+     "status": "FOUND_LETHAL",
+     "win": true,
+     "route_len": 168,
+     "expansions": 38,
+     "elapsed_sec": 2.197
+    },
+    "win_via_repair": true,
+    "deepest_prefix_len": 51
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 1.771
+   }
+  },
+  {
+   "scenario": "infinite_impermanence",
+   "card": 10045474,
+   "card_name": "无限泡影",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {},
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "want": "activate:c64491754:8:0:d1031868064",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "activate:c59581480:4:2:d953303680"
+     ]
+    },
+    "route_len": 19,
+    "elapsed_sec": 0.028
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {},
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.024,
+    "deepest_prefix_len": 24
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": false,
+    "verified_ok": false,
+    "activations": [
+     {
+      "step": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "turn": 2,
+      "lost_resources": {
+       "lp": [
+        [
+         8000,
+         8000
+        ],
+        [
+         8000,
+         8000
+        ]
+       ],
+       "zones": {
+        "0": {},
+        "1": {}
+       }
+      }
+     }
+    ],
+    "n_activations": 1,
+    "divergence": {
+     "reason": "no_match",
+     "prompt": "SELECT_IDLECMD",
+     "legal": [
+      "summon:c14558127:2:0",
+      "summon:c12375297:2:4",
+      "mset:c14558127:2:0",
+      "mset:c12375297:2:4",
+      "sset:c24092792:2:3",
+      "activate:c10266279:2:1:d1160",
+      "activate:c70488851:2:2:d1160",
+      "to_bp"
+     ]
+    },
+    "route_len": 24,
+    "elapsed_sec": 0.028,
+    "repair": {
+     "budget": 400,
+     "time_limit": 5.0,
+     "prefix_len": 24,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "route_len": 0,
+     "expansions": 70,
+     "elapsed_sec": 5.006
+    },
+    "win_via_repair": false,
+    "deepest_prefix_len": 24
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 125,
+    "expansions": 40,
+    "elapsed_sec": 2.917
+   }
+  },
+  {
+   "scenario": "raigeki_destruction",
+   "card": 12580477,
+   "card_name": "雷击",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.089
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.126,
+    "deepest_prefix_len": 122
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.069,
+    "deepest_prefix_len": 122
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 2.039
+   }
+  },
+  {
+   "scenario": "solemn_judgment_negate_summon",
+   "card": 41420027,
+   "card_name": "神之宣告",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "fixed_route": {
+    "method": "fixed_route_ops",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.096
+   },
+   "parametric": {
+    "method": "parametric",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.13,
+    "deepest_prefix_len": 122
+   },
+   "parametric_repair": {
+    "method": "parametric_repair",
+    "win": true,
+    "verified_ok": true,
+    "activations": [],
+    "n_activations": 0,
+    "divergence": null,
+    "route_len": 122,
+    "elapsed_sec": 0.086,
+    "deepest_prefix_len": 122
+   },
+   "full_search": {
+    "method": "full_search",
+    "win": true,
+    "verified_ok": true,
+    "status": "FOUND_LETHAL",
+    "route_len": 122,
+    "expansions": 40,
+    "elapsed_sec": 2.078
+   }
+  }
+ ],
+ "elapsed_sec": 11.26
+}

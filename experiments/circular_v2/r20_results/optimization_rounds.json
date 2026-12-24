@@ -1,0 +1,853 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "db_start_sha256": "5eedba07d4db8b45082e2f2fbd6d8a2a06aed2bbaa39ca665aaa245f9544e263",
+   "db_start_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round1_start.json",
+   "db_end_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round1_end.json",
+   "db_end_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+   "optimizer": {
+    "yaosheng_cap1": {
+     "percent": 0.440186,
+     "numerator": 16896,
+     "start": "human",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton_round1.ydk",
+     "ydk_sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+     "evaluated": 0.47,
+     "starts": {
+      "human": {
+       "percent": 0.440186,
+       "numerator": 16896,
+       "evaluated": 14,
+       "elapsed_sec": 0.2
+      },
+      "r19": {
+       "percent": 0.440186,
+       "numerator": 16896,
+       "evaluated": 14,
+       "elapsed_sec": 0.19
+      }
+     }
+    },
+    "yaosheng_cap2": {
+     "percent": 12.925218,
+     "numerator": 496119,
+     "start": "r19",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2_round1.ydk",
+     "ydk_sha256": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650",
+     "evaluated": 10.15,
+     "starts": {
+      "human": {
+       "percent": 12.912296,
+       "numerator": 495623,
+       "evaluated": 92,
+       "elapsed_sec": 8.32
+      },
+      "r19": {
+       "percent": 12.925218,
+       "numerator": 496119,
+       "evaluated": 14,
+       "elapsed_sec": 1.47
+      }
+     }
+    },
+    "yaosheng_cap3": {
+     "percent": 28.908289,
+     "numerator": 1109610,
+     "start": "r19",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free_round1.ydk",
+     "ydk_sha256": "62de4d979ade48167ed468e546b3702036b930175bc026f6c58727affa1debca",
+     "evaluated": 29.47,
+     "starts": {
+      "human": {
+       "percent": 26.342676,
+       "numerator": 1011132,
+       "evaluated": 196,
+       "elapsed_sec": 19.44
+      },
+      "r19": {
+       "percent": 28.908289,
+       "numerator": 1109610,
+       "evaluated": 79,
+       "elapsed_sec": 9.65
+      }
+     }
+    },
+    "zhanji_cap1": {
+     "percent": 0.0,
+     "numerator": 0,
+     "start": "human",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton_round1.ydk",
+     "ydk_sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+     "evaluated": 0.04,
+     "starts": {
+      "human": {
+       "percent": 0.0,
+       "numerator": 0,
+       "evaluated": 11,
+       "elapsed_sec": 0.02
+      },
+      "r19": {
+       "percent": 0.0,
+       "numerator": 0,
+       "evaluated": 11,
+       "elapsed_sec": 0.01
+      }
+     }
+    },
+    "zhanji_cap2": {
+     "percent": 1.27856,
+     "numerator": 49076,
+     "start": "r19",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2_round1.ydk",
+     "ydk_sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+     "evaluated": 0.93,
+     "starts": {
+      "human": {
+       "percent": 1.072744,
+       "numerator": 41176,
+       "evaluated": 151,
+       "elapsed_sec": 0.68
+      },
+      "r19": {
+       "percent": 1.27856,
+       "numerator": 49076,
+       "evaluated": 38,
+       "elapsed_sec": 0.23
+      }
+     }
+    },
+    "zhanji_cap3": {
+     "percent": 4.344333,
+     "numerator": 166752,
+     "start": "r19",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free_round1.ydk",
+     "ydk_sha256": "ccc59eb5df88629a71fb28a6da2cc00475be32feffdd5f46b27017cef3a5d61c",
+     "evaluated": 2.22,
+     "starts": {
+      "human": {
+       "percent": 3.478421,
+       "numerator": 133515,
+       "evaluated": 161,
+       "elapsed_sec": 0.94
+      },
+      "r19": {
+       "percent": 4.344333,
+       "numerator": 166752,
+       "evaluated": 101,
+       "elapsed_sec": 1.24
+      }
+     }
+    }
+   },
+   "fresh_seeds": [
+    9001,
+    9012
+   ],
+   "fresh_n": 12,
+   "controls": {
+    "yaosheng": {
+     "A_human": {
+      "static_percent": 23.821378,
+      "empirical": {
+       "n": 12,
+       "matched": 4,
+       "plan_win": 4,
+       "search_win_unmatched": 0,
+       "any_win": 4,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 28.286751,
+      "empirical": {
+       "n": 12,
+       "matched": 7,
+       "plan_win": 7,
+       "search_win_unmatched": 1,
+       "any_win": 8,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 34.962328,
+      "empirical": {
+       "n": 12,
+       "matched": 6,
+       "plan_win": 6,
+       "search_win_unmatched": 1,
+       "any_win": 7,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 27.964271,
+      "removed_tactic": "T_c337582ddf8d12bd",
+      "removed_numerator": 518551,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 93.410788,
+      "empirical_note": "static only in this run"
+     }
+    },
+    "zhanji": {
+     "A_human": {
+      "static_percent": 2.869726,
+      "empirical": {
+       "n": 12,
+       "matched": 0,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 4.24515,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 4.344333,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 0.170931,
+      "removed_tactic": "T_0c137f70a101f3fd",
+      "removed_numerator": 160920,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 4.344333,
+      "empirical_note": "static only in this run"
+     }
+    }
+   },
+   "counterexamples": [
+    {
+     "profile": "zhanji",
+     "seed": 9012,
+     "hand": [
+      87804365,
+      79015062,
+      30118811,
+      42141493,
+      20455229,
+      36521307
+     ],
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_0c137f70a101f3fd",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    },
+    {
+     "profile": "zhanji",
+     "seed": 9012,
+     "hand": [
+      86605184,
+      79015062,
+      30118811,
+      42141493,
+      20455229,
+      36521307
+     ],
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_0c137f70a101f3fd",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    }
+   ],
+   "new_tactics_extracted": [
+    "T_iter_88cfa0e885b57c96"
+   ],
+   "db_added": [
+    {
+     "tactic_id": "T_disc_23521033100089c5",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_203a37b67cf93fe3",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_a2dd153c0d8ed8ae",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_967eac6c027a9cae",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_271019ef8242a553",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_11ad6409a3496e04",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_disc_34a0368bf60915f3",
+     "source": "active_discovery"
+    },
+    {
+     "tactic_id": "T_iter_88cfa0e885b57c96",
+     "source": "fresh_round_eval"
+    }
+   ],
+   "elapsed_sec": 42.82
+  },
+  {
+   "round": 2,
+   "db_start_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+   "db_start_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round2_start.json",
+   "db_end_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round2_end.json",
+   "db_end_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+   "optimizer": {
+    "yaosheng_cap1": {
+     "percent": 0.875161,
+     "numerator": 33592,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton_round2.ydk",
+     "ydk_sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+     "evaluated": 1.45,
+     "starts": {
+      "given": {
+       "percent": 0.875161,
+       "numerator": 33592,
+       "evaluated": 17,
+       "elapsed_sec": 1.2
+      }
+     }
+    },
+    "yaosheng_cap2": {
+     "percent": 15.725098,
+     "numerator": 603589,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2_round2.ydk",
+     "ydk_sha256": "50ff4436fb39a7fa6b0547c23199918c5faff7a76e595901b2a1f2ea886cf116",
+     "evaluated": 36.93,
+     "starts": {
+      "given": {
+       "percent": 15.725098,
+       "numerator": 603589,
+       "evaluated": 81,
+       "elapsed_sec": 35.99
+      }
+     }
+    },
+    "yaosheng_cap3": {
+     "percent": 36.551436,
+     "numerator": 1402983,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free_round2.ydk",
+     "ydk_sha256": "6467189b4943bcdda1933c75c97dce05584cfd29f6e6f262217b68eaff7c60ce",
+     "evaluated": 47.87,
+     "starts": {
+      "given": {
+       "percent": 36.551436,
+       "numerator": 1402983,
+       "evaluated": 149,
+       "elapsed_sec": 47.3
+      }
+     }
+    },
+    "zhanji_cap1": {
+     "percent": 0.0,
+     "numerator": 0,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton_round2.ydk",
+     "ydk_sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+     "evaluated": 0.02,
+     "starts": {
+      "given": {
+       "percent": 0.0,
+       "numerator": 0,
+       "evaluated": 11,
+       "elapsed_sec": 0.02
+      }
+     }
+    },
+    "zhanji_cap2": {
+     "percent": 1.27856,
+     "numerator": 49076,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2_round2.ydk",
+     "ydk_sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+     "evaluated": 0.26,
+     "starts": {
+      "given": {
+       "percent": 1.27856,
+       "numerator": 49076,
+       "evaluated": 38,
+       "elapsed_sec": 0.24
+      }
+     }
+    },
+    "zhanji_cap3": {
+     "percent": 4.37247,
+     "numerator": 167832,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free_round2.ydk",
+     "ydk_sha256": "3e0339910985588d31954bdc0174a4e88ee62655f6f01021b29a721fd96d36b2",
+     "evaluated": 1.1,
+     "starts": {
+      "given": {
+       "percent": 4.37247,
+       "numerator": 167832,
+       "evaluated": 71,
+       "elapsed_sec": 1.06
+      }
+     }
+    }
+   },
+   "fresh_seeds": [
+    9101,
+    9112
+   ],
+   "fresh_n": 12,
+   "controls": {
+    "yaosheng": {
+     "A_human": {
+      "static_percent": 23.821378,
+      "empirical": {
+       "n": 12,
+       "matched": 5,
+       "plan_win": 4,
+       "search_win_unmatched": 0,
+       "any_win": 4,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 28.286751,
+      "empirical": {
+       "n": 12,
+       "matched": 2,
+       "plan_win": 2,
+       "search_win_unmatched": 0,
+       "any_win": 2,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 36.551436,
+      "empirical": {
+       "n": 12,
+       "matched": 6,
+       "plan_win": 6,
+       "search_win_unmatched": 0,
+       "any_win": 6,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 30.3663,
+      "removed_tactic": "T_c337582ddf8d12bd",
+      "removed_numerator": 518551,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 93.040788,
+      "empirical_note": "static only in this run"
+     }
+    },
+    "zhanji": {
+     "A_human": {
+      "static_percent": 2.869726,
+      "empirical": {
+       "n": 12,
+       "matched": 0,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 4.24515,
+      "empirical": {
+       "n": 12,
+       "matched": 0,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 4.37247,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 1,
+       "search_win_unmatched": 0,
+       "any_win": 1,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 0.177262,
+      "removed_tactic": "T_0c137f70a101f3fd",
+      "removed_numerator": 161757,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 4.37247,
+      "empirical_note": "static only in this run"
+     }
+    }
+   },
+   "counterexamples": [
+    {
+     "profile": "yaosheng",
+     "seed": 9107,
+     "hand": [
+      94145021,
+      9742784,
+      64491754,
+      12375297,
+      97556336,
+      14558127
+     ],
+     "matched_tactics": [
+      "T_disc_203a37b67cf93fe3"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_disc_203a37b67cf93fe3",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    }
+   ],
+   "new_tactics_extracted": [],
+   "db_added": [],
+   "elapsed_sec": 64.52
+  },
+  {
+   "round": 3,
+   "db_start_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+   "db_start_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round3_start.json",
+   "db_end_path": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_round3_end.json",
+   "db_end_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+   "optimizer": {
+    "yaosheng_cap1": {
+     "percent": 0.875161,
+     "numerator": 33592,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+     "ydk_sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+     "evaluated": 2.26,
+     "starts": {
+      "given": {
+       "percent": 0.875161,
+       "numerator": 33592,
+       "evaluated": 17,
+       "elapsed_sec": 1.87
+      }
+     }
+    },
+    "yaosheng_cap2": {
+     "percent": 15.725098,
+     "numerator": 603589,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+     "ydk_sha256": "50ff4436fb39a7fa6b0547c23199918c5faff7a76e595901b2a1f2ea886cf116",
+     "evaluated": 10.35,
+     "starts": {
+      "given": {
+       "percent": 15.725098,
+       "numerator": 603589,
+       "evaluated": 17,
+       "elapsed_sec": 9.06
+      }
+     }
+    },
+    "yaosheng_cap3": {
+     "percent": 37.120348,
+     "numerator": 1424820,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+     "ydk_sha256": "c7b4295ce6531fd28b420e7df0259e07b80823aab84cdfaa4becec99323e4999",
+     "evaluated": 45.37,
+     "starts": {
+      "given": {
+       "percent": 37.120348,
+       "numerator": 1424820,
+       "evaluated": 145,
+       "elapsed_sec": 44.76
+      }
+     }
+    },
+    "zhanji_cap1": {
+     "percent": 0.0,
+     "numerator": 0,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+     "ydk_sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+     "evaluated": 0.03,
+     "starts": {
+      "given": {
+       "percent": 0.0,
+       "numerator": 0,
+       "evaluated": 11,
+       "elapsed_sec": 0.02
+      }
+     }
+    },
+    "zhanji_cap2": {
+     "percent": 1.27856,
+     "numerator": 49076,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+     "ydk_sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+     "evaluated": 0.38,
+     "starts": {
+      "given": {
+       "percent": 1.27856,
+       "numerator": 49076,
+       "evaluated": 38,
+       "elapsed_sec": 0.36
+      }
+     }
+    },
+    "zhanji_cap3": {
+     "percent": 4.3788,
+     "numerator": 168075,
+     "start": "given",
+     "ydk": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+     "ydk_sha256": "053ff959ee5f9c7889d89a67e83d1c3a64ce98e9544f3adbee2680dde68a794d",
+     "evaluated": 1.71,
+     "starts": {
+      "given": {
+       "percent": 4.3788,
+       "numerator": 168075,
+       "evaluated": 61,
+       "elapsed_sec": 1.65
+      }
+     }
+    }
+   },
+   "fresh_seeds": [
+    9201,
+    9212
+   ],
+   "fresh_n": 12,
+   "controls": {
+    "yaosheng": {
+     "A_human": {
+      "static_percent": 23.821378,
+      "empirical": {
+       "n": 12,
+       "matched": 3,
+       "plan_win": 3,
+       "search_win_unmatched": 0,
+       "any_win": 3,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 28.286751,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 1,
+       "search_win_unmatched": 1,
+       "any_win": 2,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 37.120348,
+      "empirical": {
+       "n": 12,
+       "matched": 5,
+       "plan_win": 5,
+       "search_win_unmatched": 0,
+       "any_win": 5,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 30.939433,
+      "removed_tactic": "T_c337582ddf8d12bd",
+      "removed_numerator": 518551,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 91.735159,
+      "empirical_note": "static only in this run"
+     }
+    },
+    "zhanji": {
+     "A_human": {
+      "static_percent": 2.869726,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "B_r19": {
+      "static_percent": 4.24515,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "C_r20": {
+      "static_percent": 4.3788,
+      "empirical": {
+       "n": 12,
+       "matched": 1,
+       "plan_win": 0,
+       "search_win_unmatched": 0,
+       "any_win": 0,
+       "proven_no_win": 0
+      }
+     },
+     "D_ablate_top_tactic": {
+      "static_percent": 0.183593,
+      "removed_tactic": "T_0c137f70a101f3fd",
+      "removed_numerator": 161757,
+      "empirical_note": "static only in this run"
+     },
+     "E_old_r19_db": {
+      "static_percent": 4.3788,
+      "empirical_note": "static only in this run"
+     }
+    }
+   },
+   "counterexamples": [
+    {
+     "profile": "zhanji",
+     "seed": 9201,
+     "hand": [
+      57160136,
+      20455229,
+      30118811,
+      36521307,
+      94145021,
+      71278040
+     ],
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_0c137f70a101f3fd",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    },
+    {
+     "profile": "zhanji",
+     "seed": 9212,
+     "hand": [
+      57160136,
+      10045474,
+      42141493,
+      20455229,
+      36521307,
+      30118811
+     ],
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_0c137f70a101f3fd",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    },
+    {
+     "profile": "zhanji",
+     "seed": 9212,
+     "hand": [
+      57160136,
+      3723262,
+      42141493,
+      20455229,
+      36521307,
+      30118811
+     ],
+     "matched_tactics": [
+      "T_0c137f70a101f3fd"
+     ],
+     "plan_tries": [
+      {
+       "tactic_id": "T_0c137f70a101f3fd",
+       "status": "DIVERGED",
+       "ok": false
+      }
+     ],
+     "search_win": false
+    }
+   ],
+   "new_tactics_extracted": [],
+   "db_added": [],
+   "elapsed_sec": 64.95
+  }
+ ],
+ "final_db": "experiments\\circular_v2\\r20_results\\db_snapshots\\db_final.json",
+ "final_db_sha256": "c45d506ccfcc96b5ae284a583d40bdf4f5f9f3ad1e400425352cf57e3df002c6",
+ "final_decks": {
+  "yaosheng_cap3": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+  "yaosheng_cap2": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+  "yaosheng_cap1": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+  "zhanji_cap3": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+  "zhanji_cap2": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+  "zhanji_cap1": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk"
+ },
+ "max_rounds_optimizer": 2,
+ "controls_definition": {
+  "A_human": "original human 40-card deck",
+  "B_r19": "R19 optimized free deck",
+  "C_r20": "R20 free deck optimized on the round-start DB",
+  "D_ablate_top_tactic": "C_r20 deck with top per-tactic contributor removed from DB (static only)",
+  "E_old_r19_db": "C_r20 deck scored by old R19 DB (static only)"
+ },
+ "elapsed_sec": 172.64
+}

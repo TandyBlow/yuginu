@@ -1,0 +1,602 @@
+{
+ "summary": {
+  "selected": 16,
+  "completed": 16,
+  "budgets": [
+   {
+    "label": "1500",
+    "budget": 1500,
+    "time_limit": 15.0
+   },
+   {
+    "label": "5000",
+    "budget": 5000,
+    "time_limit": 45.0
+   }
+  ],
+  "wins": 3,
+  "proven_no_lethal": 1
+ },
+ "results": [
+  {
+   "profile": "zhanji",
+   "variant": "base",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "FOUND_LETHAL",
+     "win": true,
+     "verified_ok": true,
+     "replay_ok": true,
+     "route_len": 202,
+     "expansions": 87,
+     "elapsed_sec": 6.457
+    }
+   },
+   "first_win_budget": "1500",
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_base_5001.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "cap2",
+   "seed": 5003,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 102,
+     "elapsed_sec": 15.014
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 2,
+     "status": "PROVEN_NO_LETHAL",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 116,
+     "elapsed_sec": 18.012
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_cap2_5003.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "singleton",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 132,
+     "elapsed_sec": 15.035
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "FOUND_LETHAL",
+     "win": true,
+     "verified_ok": true,
+     "replay_ok": true,
+     "route_len": 162,
+     "expansions": 187,
+     "elapsed_sec": 22.226
+    }
+   },
+   "first_win_budget": "5000",
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_singleton_5002.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "free",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 143,
+     "elapsed_sec": 15.012
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "FOUND_LETHAL",
+     "win": true,
+     "verified_ok": true,
+     "replay_ok": true,
+     "route_len": 120,
+     "expansions": 239,
+     "elapsed_sec": 25.918
+    }
+   },
+   "first_win_budget": "5000",
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_free_5001.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "base",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 154,
+     "elapsed_sec": 15.029
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 418,
+     "elapsed_sec": 45.022
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_base_5001.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "base",
+   "seed": 5003,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 168,
+     "elapsed_sec": 15.008
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 470,
+     "elapsed_sec": 45.019
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_base_5003.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "free",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 120,
+     "elapsed_sec": 15.003
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 333,
+     "elapsed_sec": 45.026
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_free_5002.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "cap2",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 134,
+     "elapsed_sec": 15.009
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 387,
+     "elapsed_sec": 45.021
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_cap2_5001.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "cap2",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 138,
+     "elapsed_sec": 15.01
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 354,
+     "elapsed_sec": 45.008
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_cap2_5001.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "free",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 139,
+     "elapsed_sec": 15.014
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 8,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 322,
+     "elapsed_sec": 45.023
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_free_5001.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "cap2",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 149,
+     "elapsed_sec": 15.025
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 262,
+     "elapsed_sec": 45.02
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_cap2_5002.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "free",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 141,
+     "elapsed_sec": 15.029
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 371,
+     "elapsed_sec": 45.019
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_free_5002.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "base",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 136,
+     "elapsed_sec": 15.014
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 2,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 301,
+     "elapsed_sec": 45.098
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_base_5002.json"
+  },
+  {
+   "profile": "yaosheng",
+   "variant": "singleton",
+   "seed": 5003,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 140,
+     "elapsed_sec": 15.003
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 299,
+     "elapsed_sec": 45.038
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\yaosheng_singleton_5003.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "singleton",
+   "seed": 5001,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 126,
+     "elapsed_sec": 15.044
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 315,
+     "elapsed_sec": 45.009
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_singleton_5001.json"
+  },
+  {
+   "profile": "zhanji",
+   "variant": "singleton",
+   "seed": 5002,
+   "matched": false,
+   "kind": "unmatched_unresolved",
+   "budget_results": {
+    "1500": {
+     "attempted": true,
+     "budget": 1500,
+     "time_limit": 15.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 144,
+     "elapsed_sec": 15.01
+    },
+    "5000": {
+     "attempted": true,
+     "budget": 5000,
+     "time_limit": 45.0,
+     "prefix_len": 5,
+     "status": "BUDGET_EXHAUSTED",
+     "win": false,
+     "verified_ok": false,
+     "replay_ok": false,
+     "route_len": 0,
+     "expansions": 424,
+     "elapsed_sec": 45.006
+    }
+   },
+   "first_win_budget": null,
+   "cache_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_cache\\highbudget\\zhanji_singleton_5002.json"
+  }
+ ],
+ "elapsed_sec": 94.53
+}

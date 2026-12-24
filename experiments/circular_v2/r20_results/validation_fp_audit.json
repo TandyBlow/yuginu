@@ -1,0 +1,318 @@
+{
+ "summary": {
+  "n_fp": 6,
+  "reconstructed": 6,
+  "plan_T1_win": 6,
+  "search_400_win": 3,
+  "constraint_true_winning_hands": 6,
+  "elapsed_sec": 25.8
+ },
+ "cases": [
+  {
+   "tactic_id": "T_013357b304e06f6e",
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+   "source": "generated_swap_pos",
+   "r19_reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+   "reconstruction": {
+    "kind": "pos",
+    "k": 1,
+    "pos": 2,
+    "swap_with": 36
+   },
+   "hand": [
+    9742784,
+    56651978,
+    59581480,
+    59581480,
+    64491754,
+    97268402
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 136,
+     "elapsed_sec": 0.165
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 136,
+     "elapsed_sec": 0.146
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 136,
+     "elapsed_sec": 0.139
+    }
+   },
+   "search_400": {
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "expansions": 40,
+    "elapsed_sec": 1.424
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  },
+  {
+   "tactic_id": "T_f1acb9a4042ed9a8",
+   "case_id": "D3_C_r10_vs_zhanji_seed17",
+   "source": "generated_swap_pos",
+   "r19_reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+   "reconstruction": {
+    "kind": "pos",
+    "k": 0,
+    "pos": 0,
+    "swap_with": 23
+   },
+   "hand": [
+    9742784,
+    23434538,
+    25661743,
+    42141493,
+    59581480,
+    70488851
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 131,
+     "elapsed_sec": 0.132
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 131,
+     "elapsed_sec": 0.135
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 131,
+     "elapsed_sec": 0.171
+    }
+   },
+   "search_400": {
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "expansions": 57,
+    "elapsed_sec": 1.372
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  },
+  {
+   "tactic_id": "T_6f3d1812f353dc1b",
+   "case_id": "D3_C_r10_vs_zhanji_seed18",
+   "source": "generated_swap_pos",
+   "r19_reason": "prompt SELECT_UNSELECT_CARD != SELECT_PLACE",
+   "reconstruction": {
+    "kind": "pos",
+    "k": 0,
+    "pos": 4,
+    "swap_with": 35
+   },
+   "hand": [
+    10266279,
+    12375297,
+    42141493,
+    56651978,
+    70488851,
+    97268402
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 175,
+     "elapsed_sec": 0.172
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 175,
+     "elapsed_sec": 0.193
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 175,
+     "elapsed_sec": 0.236
+    }
+   },
+   "search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "expansions": 98,
+    "elapsed_sec": 5.009
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  },
+  {
+   "tactic_id": "T_6f3d1812f353dc1b",
+   "case_id": "D3_C_r10_vs_zhanji_seed18",
+   "source": "generated_swap_neg",
+   "r19_reason": "no match for select:c25661743@p1:16:3",
+   "reconstruction": {
+    "kind": "neg",
+    "k": 0,
+    "pos": 0,
+    "swap_with": 23
+   },
+   "hand": [
+    10266279,
+    12375297,
+    12375297,
+    56651978,
+    70488851,
+    97268402
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 174,
+     "elapsed_sec": 0.274
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 174,
+     "elapsed_sec": 0.311
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 174,
+     "elapsed_sec": 0.273
+    }
+   },
+   "search_400": {
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "expansions": 58,
+    "elapsed_sec": 2.232
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  },
+  {
+   "tactic_id": "T_45aadf7369453a30",
+   "case_id": "D5_D_r11_vs_yaosheng_seed14",
+   "source": "generated_swap_pos",
+   "r19_reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+   "reconstruction": {
+    "kind": "pos",
+    "k": 0,
+    "pos": 2,
+    "swap_with": 29
+   },
+   "hand": [
+    14558127,
+    56651978,
+    59581480,
+    64491754,
+    97268402,
+    97268402
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 130,
+     "elapsed_sec": 0.247
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 130,
+     "elapsed_sec": 0.222
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 130,
+     "elapsed_sec": 0.283
+    }
+   },
+   "search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "expansions": 74,
+    "elapsed_sec": 5.014
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  },
+  {
+   "tactic_id": "T_e02e1833da506e27",
+   "case_id": "D6_D_r11_vs_yaosheng_seed51",
+   "source": "generated_swap_pos",
+   "r19_reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+   "reconstruction": {
+    "kind": "pos",
+    "k": 0,
+    "pos": 0,
+    "swap_with": 23
+   },
+   "hand": [
+    10266279,
+    13597785,
+    24092792,
+    56651978,
+    85976588,
+    97268402
+   ],
+   "plan_tiers": {
+    "T1": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 121,
+     "elapsed_sec": 0.21
+    },
+    "T2": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 121,
+     "elapsed_sec": 0.192
+    },
+    "T3": {
+     "status": "WIN_CONFIRMED",
+     "ok": true,
+     "verified": true,
+     "route_len": 121,
+     "elapsed_sec": 0.203
+    }
+   },
+   "search_400": {
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "expansions": 88,
+    "elapsed_sec": 5.001
+   },
+   "r19_class_wrong": true,
+   "audit_class": "A_route_replay_failure_winning_hand"
+  }
+ ]
+}

@@ -1,0 +1,1912 @@
+{
+ "profile": "yaosheng",
+ "deck": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+ "cap": 3,
+ "domain": "F(i,k) restricted to 40-card decks reachable from the R19 free deck by class moves with fixed count k of i, cap=3, same pool and extra deck; local maximum, not a global proof over all 40-card decks",
+ "tactics_used": [
+  "T_487818d888b57865",
+  "T_0882c35e25d2b2a3",
+  "T_013357b304e06f6e",
+  "T_c337582ddf8d12bd",
+  "T_f1acb9a4042ed9a8",
+  "T_6f3d1812f353dc1b",
+  "T_63a98ad8dbf15f48",
+  "T_42edd28cd7268b86",
+  "T_f2b213985729ef34",
+  "T_812cc185c2552877",
+  "T_a3193813e58bb738",
+  "T_6a062291d84e836b"
+ ],
+ "rows": [
+  {
+   "code": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "copies_in_deck": 3,
+   "clause_occurrences": 8,
+   "v_by_k": {
+    "0": {
+     "numerator": 701488,
+     "percent": 18.275627,
+     "exact_count": false,
+     "start_percent": 1.129747,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 2,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 2,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 18.76
+    },
+    "1": {
+     "numerator": 977722,
+     "percent": 25.472257,
+     "exact_count": false,
+     "start_percent": 10.186355,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 23.75
+    },
+    "2": {
+     "numerator": 1047525,
+     "percent": 27.29081,
+     "exact_count": false,
+     "start_percent": 18.275627,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 89,
+     "elapsed_sec": 21.97
+    },
+    "3": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": true,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 73,
+     "elapsed_sec": 19.2
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 28.908289,
+   "v_static_counts": {
+    "9742784": 3,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": false,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_59581480_k3.ydk",
+   "p_verified_percent": 28.889297,
+   "delta1_pp": -0.018992,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.598037,
+    "1": 0.347185,
+    "2": 0.052763,
+    "3": 0.002015
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 59581480,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 59581480,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 59581480,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 57
+     },
+     {
+      "code": 59581480,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 52
+     },
+     {
+      "code": 59581480,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 70
+     },
+     {
+      "code": 59581480,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       24092792,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 55
+     },
+     {
+      "code": 59581480,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       9742784
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 64
+     },
+     {
+      "code": 59581480,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 76
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -16.389297,
+   "delta3_pp": 12.5,
+   "explanation_zh": "耀圣之波诗 狄娜(59581480) 在修正后条件中出现 8 次，原卡组带 3 张。局部可行域内 V_static: k=0:18.28% k=1:25.47% k=2:27.29% k=3:28.91%；最优 k=3，P_static=28.91%，P_verified=28.89%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-16.39pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  },
+  {
+   "code": 97268402,
+   "name": "效果遮蒙者",
+   "copies_in_deck": 3,
+   "clause_occurrences": 7,
+   "v_by_k": {
+    "0": {
+     "numerator": 873658,
+     "percent": 22.761113,
+     "exact_count": false,
+     "start_percent": 16.171119,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 2,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 2,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 19.56
+    },
+    "1": {
+     "numerator": 977722,
+     "percent": 25.472257,
+     "exact_count": false,
+     "start_percent": 19.673482,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 23.91
+    },
+    "2": {
+     "numerator": 1047525,
+     "percent": 27.29081,
+     "exact_count": false,
+     "start_percent": 22.761113,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 89,
+     "elapsed_sec": 22.14
+    },
+    "3": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": true,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 73,
+     "elapsed_sec": 19.76
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 28.908289,
+   "v_static_counts": {
+    "9742784": 3,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": false,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_97268402_k3.ydk",
+   "p_verified_percent": 28.889297,
+   "delta1_pp": -0.018992,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.594063,
+    "1": 0.349903,
+    "2": 0.053892,
+    "3": 0.002142
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 97268402,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 97268402,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 97268402,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 57
+     },
+     {
+      "code": 97268402,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 52
+     },
+     {
+      "code": 97268402,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 71
+     },
+     {
+      "code": 97268402,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 78
+     },
+     {
+      "code": 97268402,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       9742784
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 66
+     },
+     {
+      "code": 97268402,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       24092792,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 59
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -16.389297,
+   "delta3_pp": 12.5,
+   "explanation_zh": "效果遮蒙者(97268402) 在修正后条件中出现 7 次，原卡组带 3 张。局部可行域内 V_static: k=0:22.76% k=1:25.47% k=2:27.29% k=3:28.91%；最优 k=3，P_static=28.91%，P_verified=28.89%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-16.39pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  },
+  {
+   "code": 42141493,
+   "name": "欢聚友伴·茸茸长尾山雀",
+   "copies_in_deck": 3,
+   "clause_occurrences": 4,
+   "v_by_k": {
+    "0": {
+     "numerator": 1050876,
+     "percent": 27.378113,
+     "exact_count": true,
+     "start_percent": 24.844335,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 2,
+      "23434538": 1,
+      "24092792": 1,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 99,
+     "elapsed_sec": 17.44
+    },
+    "1": {
+     "numerator": 1072899,
+     "percent": 27.95187,
+     "exact_count": true,
+     "start_percent": 25.077168,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 1,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 99,
+     "elapsed_sec": 23.77
+    },
+    "2": {
+     "numerator": 1092408,
+     "percent": 28.460132,
+     "exact_count": true,
+     "start_percent": 25.28585,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 2,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 99,
+     "elapsed_sec": 24.88
+    },
+    "3": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": true,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 73,
+     "elapsed_sec": 19.42
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 28.908289,
+   "v_static_counts": {
+    "9742784": 3,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": true,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_42141493_k3.ydk",
+   "p_verified_percent": 28.889297,
+   "delta1_pp": -0.018992,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.602211,
+    "1": 0.34423,
+    "2": 0.05164,
+    "3": 0.00192
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 42141493,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 42141493,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 42141493,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 60
+     },
+     {
+      "code": 42141493,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 54
+     },
+     {
+      "code": 42141493,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       9742784
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 66
+     },
+     {
+      "code": 42141493,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       24092792,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 58
+     },
+     {
+      "code": 42141493,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 73
+     },
+     {
+      "code": 42141493,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 80
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -16.389297,
+   "delta3_pp": 12.5,
+   "explanation_zh": "欢聚友伴·茸茸长尾山雀(42141493) 在修正后条件中出现 4 次，原卡组带 3 张。局部可行域内 V_static: k=0:27.38% k=1:27.95% k=2:28.46% k=3:28.91%；最优 k=3，P_static=28.91%，P_verified=28.89%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-16.39pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  },
+  {
+   "code": 23434538,
+   "name": "增殖的G",
+   "copies_in_deck": 1,
+   "clause_occurrences": 4,
+   "v_by_k": {
+    "0": {
+     "numerator": 1053273,
+     "percent": 27.440561,
+     "exact_count": true,
+     "start_percent": 24.727359,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 75,
+     "elapsed_sec": 15.71
+    },
+    "1": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": true,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 75,
+     "elapsed_sec": 20.1
+    },
+    "2": {
+     "numerator": 1087006,
+     "percent": 28.319395,
+     "exact_count": true,
+     "start_percent": 23.742256,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 2,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 73,
+     "elapsed_sec": 15.33
+    },
+    "3": {
+     "numerator": 1123020,
+     "percent": 29.257656,
+     "exact_count": true,
+     "start_percent": 24.027611,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 3,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 48,
+     "elapsed_sec": 10.54
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 29.257656,
+   "v_static_counts": {
+    "9742784": 2,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 3,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": true,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_23434538_k3.ydk",
+   "p_verified_percent": 29.238663,
+   "delta1_pp": -0.018993,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.849058,
+    "1": 0.150942
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 23434538,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 23434538,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 60
+     },
+     {
+      "code": 23434538,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 54
+     },
+     {
+      "code": 23434538,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 79
+     },
+     {
+      "code": 23434538,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 23434538,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       10266279
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 60
+     },
+     {
+      "code": 23434538,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 69
+     },
+     {
+      "code": 23434538,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       23434538,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 65
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -16.738663,
+   "delta3_pp": 12.5,
+   "explanation_zh": "增殖的G(23434538) 在修正后条件中出现 4 次，原卡组带 1 张。局部可行域内 V_static: k=0:27.44% k=1:28.91% k=2:28.32% k=3:29.26%；最优 k=3，P_static=29.26%，P_verified=29.24%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-16.74pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  },
+  {
+   "code": 12375297,
+   "name": "耀圣诗之狱神精",
+   "copies_in_deck": 3,
+   "clause_occurrences": 3,
+   "v_by_k": {
+    "0": {
+     "numerator": 878566,
+     "percent": 22.888979,
+     "exact_count": false,
+     "start_percent": 16.578166,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 2,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 2,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 16.47
+    },
+    "1": {
+     "numerator": 977722,
+     "percent": 25.472257,
+     "exact_count": false,
+     "start_percent": 19.936953,
+     "best_counts": {
+      "9742784": 1,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "14558127": 1,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 102,
+     "elapsed_sec": 19.16
+    },
+    "2": {
+     "numerator": 1047525,
+     "percent": 27.29081,
+     "exact_count": false,
+     "start_percent": 22.888979,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 89,
+     "elapsed_sec": 17.91
+    },
+    "3": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": true,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 73,
+     "elapsed_sec": 15.51
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 28.908289,
+   "v_static_counts": {
+    "9742784": 3,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 1,
+    "24092792": 1,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": false,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_12375297_k3.ydk",
+   "p_verified_percent": 28.889297,
+   "delta1_pp": -0.018992,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.600301,
+    "1": 0.345374,
+    "2": 0.052339,
+    "3": 0.001986
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 12375297,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 12375297,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 12375297,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 55
+     },
+     {
+      "code": 12375297,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 52
+     },
+     {
+      "code": 12375297,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 71
+     },
+     {
+      "code": 12375297,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       9742784
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 64
+     },
+     {
+      "code": 12375297,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       24092792,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 57
+     },
+     {
+      "code": 12375297,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 80
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -16.389297,
+   "delta3_pp": 12.5,
+   "explanation_zh": "耀圣诗之狱神精(12375297) 在修正后条件中出现 3 次，原卡组带 3 张。局部可行域内 V_static: k=0:22.89% k=1:25.47% k=2:27.29% k=3:28.91%；最优 k=3，P_static=28.91%，P_verified=28.89%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-16.39pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  },
+  {
+   "code": 9742784,
+   "name": "喷气同调士",
+   "copies_in_deck": 1,
+   "clause_occurrences": 3,
+   "v_by_k": {
+    "0": {
+     "numerator": 1047525,
+     "percent": 27.29081,
+     "exact_count": false,
+     "start_percent": 23.436502,
+     "best_counts": {
+      "9742784": 2,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "15310033": 1,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 77,
+     "elapsed_sec": 14.17
+    },
+    "1": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": false,
+     "start_percent": 25.472257,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 77,
+     "elapsed_sec": 16.57
+    },
+    "2": {
+     "numerator": 1109610,
+     "percent": 28.908289,
+     "exact_count": false,
+     "start_percent": 26.16643,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 1,
+      "24092792": 1,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 61,
+     "elapsed_sec": 10.88
+    },
+    "3": {
+     "numerator": 1160973,
+     "percent": 30.246432,
+     "exact_count": true,
+     "start_percent": 27.440561,
+     "best_counts": {
+      "9742784": 3,
+      "10266279": 3,
+      "12375297": 3,
+      "13597785": 3,
+      "23434538": 2,
+      "42141493": 3,
+      "56651978": 3,
+      "59438930": 1,
+      "59581480": 3,
+      "64491754": 3,
+      "70088809": 3,
+      "70488851": 3,
+      "94145021": 1,
+      "97268402": 3,
+      "97556336": 3
+     },
+     "evaluated": 48,
+     "elapsed_sec": 10.06
+    }
+   },
+   "best_k": 3,
+   "v_static_percent": 30.246432,
+   "v_static_counts": {
+    "9742784": 3,
+    "10266279": 3,
+    "12375297": 3,
+    "13597785": 3,
+    "23434538": 2,
+    "42141493": 3,
+    "56651978": 3,
+    "59438930": 1,
+    "59581480": 3,
+    "64491754": 3,
+    "70088809": 3,
+    "70488851": 3,
+    "94145021": 1,
+    "97268402": 3,
+    "97556336": 3
+   },
+   "all_k_exact": false,
+   "best_deck_ydk": "experiments\\circular_v2\\r20_results\\decks\\v_decks\\yaosheng_9742784_k3.ydk",
+   "p_verified_percent": 30.22744,
+   "delta1_pp": -0.018992,
+   "r19_v_table_conditional_by_k": {
+    "0": 0.84821,
+    "1": 0.15179
+   },
+   "empirical": {
+    "n": 8,
+    "fresh_seed_start": 8001,
+    "matched": 1,
+    "plan_win": 1,
+    "search_win": 2,
+    "proven_no_lethal": 0,
+    "samples": [
+     {
+      "code": 9742784,
+      "seed": 8002,
+      "matched": false,
+      "hand": [
+       42141493,
+       70088809,
+       70088809,
+       64491754,
+       9742784,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 39
+     },
+     {
+      "code": 9742784,
+      "seed": 8001,
+      "matched": false,
+      "hand": [
+       97268402,
+       97556336,
+       97268402,
+       42141493,
+       13597785,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 58
+     },
+     {
+      "code": 9742784,
+      "seed": 8003,
+      "matched": false,
+      "hand": [
+       97556336,
+       64491754,
+       97268402,
+       12375297,
+       13597785,
+       97556336
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 56
+     },
+     {
+      "code": 9742784,
+      "seed": 8005,
+      "matched": false,
+      "hand": [
+       70488851,
+       70088809,
+       97556336,
+       64491754,
+       42141493,
+       12375297
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": true,
+      "search_status": "FOUND_LETHAL",
+      "expansions": 49
+     },
+     {
+      "code": 9742784,
+      "seed": 8004,
+      "matched": true,
+      "hand": [
+       9742784,
+       59581480,
+       13597785,
+       97268402,
+       10266279,
+       12375297
+      ],
+      "plan_win": true,
+      "plan_tries": [
+       {
+        "tactic_id": "T_013357b304e06f6e",
+        "status": "WIN_CONFIRMED",
+        "ok": true
+       }
+      ],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 97
+     },
+     {
+      "code": 9742784,
+      "seed": 8006,
+      "matched": false,
+      "hand": [
+       23434538,
+       13597785,
+       97556336,
+       97556336,
+       42141493,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 100
+     },
+     {
+      "code": 9742784,
+      "seed": 8007,
+      "matched": false,
+      "hand": [
+       10266279,
+       59438930,
+       12375297,
+       97556336,
+       70488851,
+       9742784
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 90
+     },
+     {
+      "code": 9742784,
+      "seed": 8008,
+      "matched": false,
+      "hand": [
+       97556336,
+       23434538,
+       42141493,
+       70088809,
+       12375297,
+       56651978
+      ],
+      "plan_win": false,
+      "plan_tries": [],
+      "search_win": false,
+      "search_status": "BUDGET_EXHAUSTED",
+      "expansions": 87
+     }
+    ]
+   },
+   "p_policy": 0.125,
+   "p_found": 0.25,
+   "delta2_pp": -17.72744,
+   "delta3_pp": 12.5,
+   "explanation_zh": "喷气同调士(9742784) 在修正后条件中出现 3 次，原卡组带 1 张。局部可行域内 V_static: k=0:27.29% k=1:28.91% k=2:28.91% k=3:30.25%；最优 k=3，P_static=30.25%，P_verified=30.23%（Δ1=-0.02pp），8 个新种子实测 P_policy=12.50%（Δ2=-17.73pp），P_found=25.00%（Δ3=+12.50pp）。Δ 为正表示下游实测高于静态条件预测，为负表示条件高估或执行/搜索未找到。"
+  }
+ ],
+ "elapsed_sec": 20.21,
+ "empirical_seeds": [
+  8001,
+  8008
+ ],
+ "n_fresh": 8,
+ "verified_tactics": [
+  "T_013357b304e06f6e",
+  "T_0882c35e25d2b2a3",
+  "T_0c137f70a101f3fd",
+  "T_42edd28cd7268b86",
+  "T_45aadf7369453a30",
+  "T_487818d888b57865",
+  "T_5e8180a831bb1484",
+  "T_63a98ad8dbf15f48",
+  "T_6a062291d84e836b",
+  "T_6f3d1812f353dc1b",
+  "T_812cc185c2552877",
+  "T_848f7ac53984a0ad",
+  "T_8767380d4f0f8f9f",
+  "T_92af07b9a9574461",
+  "T_a3193813e58bb738",
+  "T_c337582ddf8d12bd",
+  "T_e02e1833da506e27",
+  "T_f1acb9a4042ed9a8"
+ ],
+ "definitions": {
+  "P_static": "exact opening-hand coverage of corrected DB tactics",
+  "P_verified": "static coverage of evidence-verified tactics on the same V_static deck (not independently re-optimized)",
+  "P_policy": "fresh-seed fraction where executing matched tactic plans (T1, up to 3 tactics) wins and verifies",
+  "P_found": "fresh-seed fraction where H1 400/5s from scratch finds a verified win",
+  "delta1_pp": "P_verified - P_static",
+  "delta2_pp": "P_policy - P_verified",
+  "delta3_pp": "P_found - P_policy"
+ },
+ "r19_v_table_note": "R19 v_table rows are conditional shares over winning hands of one fixed deck; the rows here are max over a restricted F(i,k) domain."
+}

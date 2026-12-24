@@ -1,0 +1,223 @@
+{
+ "seed_start_core": 6001,
+ "seed_start_extended": 6001,
+ "pairing_note": "all variants share the same fresh seed block from 6001; cap2/singleton use the first 50 for pairing",
+ "budget": 400,
+ "time_limit": 5.0,
+ "opponent_policy": "decline_first_turn",
+ "information_mode": "public_info",
+ "criterion": "win_confirmed iff H1 FOUND_LETHAL + independent replay WIN_SELF",
+ "variants": [
+  {
+   "key": "human_yaosheng",
+   "profile": "yaosheng",
+   "family": "human",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "deck_sha256": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r19_free_yaosheng",
+   "profile": "yaosheng",
+   "family": "r19_free",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+   "deck_sha256": "0f94be77968f3169317405813ffc1a34c12f204ee541a8ea68306cc4bc644161",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r20_free_yaosheng",
+   "profile": "yaosheng",
+   "family": "r20_free",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "deck_sha256": "c7b4295ce6531fd28b420e7df0259e07b80823aab84cdfaa4becec99323e4999",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r19_cap2_yaosheng",
+   "profile": "yaosheng",
+   "family": "r19_cap2",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+   "deck_sha256": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r20_cap2_yaosheng",
+   "profile": "yaosheng",
+   "family": "r20_cap2",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+   "deck_sha256": "50ff4436fb39a7fa6b0547c23199918c5faff7a76e595901b2a1f2ea886cf116",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r19_singleton_yaosheng",
+   "profile": "yaosheng",
+   "family": "r19_singleton",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+   "deck_sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r20_singleton_yaosheng",
+   "profile": "yaosheng",
+   "family": "r20_singleton",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+   "deck_sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "human_zhanji",
+   "profile": "zhanji",
+   "family": "human",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "deck_sha256": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r19_free_zhanji",
+   "profile": "zhanji",
+   "family": "r19_free",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_free.ydk",
+   "deck_sha256": "b08ab1a7fdede6dea2905f869f48aa41e615f649975eb28aa3949db9f95423d8",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r20_free_zhanji",
+   "profile": "zhanji",
+   "family": "r20_free",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+   "deck_sha256": "053ff959ee5f9c7889d89a67e83d1c3a64ce98e9544f3adbee2680dde68a794d",
+   "n_samples": 100,
+   "seed_start": 6001,
+   "seed_end": 6100
+  },
+  {
+   "key": "r19_cap2_zhanji",
+   "profile": "zhanji",
+   "family": "r19_cap2",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+   "deck_sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r20_cap2_zhanji",
+   "profile": "zhanji",
+   "family": "r20_cap2",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+   "deck_sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r19_singleton_zhanji",
+   "profile": "zhanji",
+   "family": "r19_singleton",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+   "deck_sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  },
+  {
+   "key": "r20_singleton_zhanji",
+   "profile": "zhanji",
+   "family": "r20_singleton",
+   "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+   "deck_sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+   "n_samples": 50,
+   "seed_start": 6001,
+   "seed_end": 6050
+  }
+ ],
+ "files": [
+  {
+   "path": "experiments\\circular_v2\\r20_results\\tactics_db_final.json",
+   "sha256": "4ec7263e8e64285d83e7660581778dfb316c5fe006184a98a41c64fc088ec1dd"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\tactics_db_fixed.json",
+   "sha256": "daffc1b29129059ca3f94bf0e2ec093669db2f7201d8ee9eccb3130a53e97fc1"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\tactics_db_fixed_v2.json",
+   "sha256": "2b88176a85380b0610a03ec8068c2643620c8aa5c815f8430af6ad4227c5e9a5"
+  },
+  {
+   "path": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "sha256": "7c915407daf7c293c56455f63eb1fddcd0a3cb4225cecb9576ce8c3fef3036f1"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+   "sha256": "0f94be77968f3169317405813ffc1a34c12f204ee541a8ea68306cc4bc644161"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_free.ydk",
+   "sha256": "c7b4295ce6531fd28b420e7df0259e07b80823aab84cdfaa4becec99323e4999"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+   "sha256": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_cap2.ydk",
+   "sha256": "50ff4436fb39a7fa6b0547c23199918c5faff7a76e595901b2a1f2ea886cf116"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+   "sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\yaosheng_r20_singleton.ydk",
+   "sha256": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc"
+  },
+  {
+   "path": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "sha256": "bb1dfa69e7e22dc7efcd0e0237dd2daf6da10c5828620c18a4e11744e9881e9b"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_free.ydk",
+   "sha256": "b08ab1a7fdede6dea2905f869f48aa41e615f649975eb28aa3949db9f95423d8"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_free.ydk",
+   "sha256": "053ff959ee5f9c7889d89a67e83d1c3a64ce98e9544f3adbee2680dde68a794d"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+   "sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_cap2.ydk",
+   "sha256": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245"
+  },
+  {
+   "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+   "sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18"
+  },
+  {
+   "path": "experiments\\circular_v2\\r20_results\\decks\\zhanji_r20_singleton.ydk",
+   "sha256": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18"
+  }
+ ],
+ "note": "fresh seeds disjoint from R18/R19/discovery/iteration; numbers fixed before run; no sample dropping"
+}

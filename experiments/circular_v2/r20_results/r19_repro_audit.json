@@ -1,0 +1,871 @@
+{
+ "manifest": {
+  "manifest": {
+   "seed_start": 5001,
+   "n_samples": 100,
+   "seed_end": 5100,
+   "budget": 400,
+   "time_limit": 5.0,
+   "sensitivity_budget": 80,
+   "sensitivity_time_limit": 2.0,
+   "opponent_policy": "decline_first_turn",
+   "information_mode": "public_info",
+   "criterion": "win_confirmed iff H1 FOUND_LETHAL + independent replay WIN_SELF",
+   "note": "optimizer never consumed acceptance seeds; samples fixed before run"
+  },
+  "files": [
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_free.ydk",
+    "exists": true,
+    "expected": "b08ab1a7fdede6dea2905f869f48aa41e615f649975eb28aa3949db9f95423d8",
+    "actual": "b08ab1a7fdede6dea2905f869f48aa41e615f649975eb28aa3949db9f95423d8",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_free.ydk",
+    "exists": true,
+    "expected": "0f94be77968f3169317405813ffc1a34c12f204ee541a8ea68306cc4bc644161",
+    "actual": "0f94be77968f3169317405813ffc1a34c12f204ee541a8ea68306cc4bc644161",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_cap2.ydk",
+    "exists": true,
+    "expected": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+    "actual": "ad97f5843da567d844b137362c5bc61228e3d686e07ab1dc3efdcb13b7b21245",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_cap2.ydk",
+    "exists": true,
+    "expected": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650",
+    "actual": "62b36d1b4bf2ef09a89b7921e14a5a46381ff99c86cc0ade5238548bcc910650",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\zhanji_r19_singleton.ydk",
+    "exists": true,
+    "expected": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+    "actual": "fbe51e1358c8ccd943e8251351c89eba5970de004a9bf5cbcbf5454cea987c18",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\decks\\yaosheng_r19_singleton.ydk",
+    "exists": true,
+    "expected": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+    "actual": "519292d4abbfca40b162a842ea979fd08a7c0b7fc80388d3a82ee4e2423951dc",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\tactics_db_refined.json",
+    "exists": true,
+    "expected": "774321869bb48f6bf0886d13eb7eee6e1bda99f5eb42da5f3d4cf1d2ef23b973",
+    "actual": "774321869bb48f6bf0886d13eb7eee6e1bda99f5eb42da5f3d4cf1d2ef23b973",
+    "ok": true
+   },
+   {
+    "path": "experiments\\circular_v2\\r19_results\\deck_optimization.json",
+    "exists": true,
+    "expected": "19f831b45ca14dc45382c9b6c6c93e534e8f85c19aa26e599d7c0f91caadab3d",
+    "actual": "19f831b45ca14dc45382c9b6c6c93e534e8f85c19aa26e599d7c0f91caadab3d",
+    "ok": true
+   }
+  ],
+  "all_ok": true,
+  "missing": []
+ },
+ "counts": {
+  "r18_answers": 21,
+  "r18_verified": 21,
+  "tactics_ok": 21,
+  "unique_route_digests": 21,
+  "duplicate_route_digests": [],
+  "constraint_clusters": 19,
+  "duplicate_signature_groups": [
+   [
+    {
+     "tactic_id": "T_487818d888b57865",
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+     "group": "B_yaosheng_vs_zhanji"
+    },
+    {
+     "tactic_id": "T_812cc185c2552877",
+     "case_id": "D4_C_r10_vs_zhanji_seed37",
+     "group": "C_r10_vs_zhanji"
+    }
+   ],
+   [
+    {
+     "tactic_id": "T_63a98ad8dbf15f48",
+     "case_id": "D3_C_r10_vs_zhanji_seed28",
+     "group": "C_r10_vs_zhanji"
+    },
+    {
+     "tactic_id": "T_92af07b9a9574461",
+     "case_id": "D5_D_r11_vs_yaosheng_seed15",
+     "group": "D_r11_vs_yaosheng"
+    }
+   ]
+  ],
+  "duplicate_signature_extra_entries": 2
+ },
+ "cluster_id_determinism": {
+  "stored_cluster_id": "C_66124430",
+  "recomputed_values": [
+   {
+    "PYTHONHASHSEED": "0",
+    "value": "45176655"
+   },
+   {
+    "PYTHONHASHSEED": "1",
+    "value": "22350180"
+   },
+   {
+    "PYTHONHASHSEED": "12345",
+    "value": "69126599"
+   }
+  ],
+  "deterministic": false,
+  "uses_builtin_hash": true
+ },
+ "v_table_audit": {
+  "zhanji": {
+   "total_numerator": 162945,
+   "rows": 24,
+   "all_partition_matches_total": true,
+   "definition": "V_i(k) numerator = number of winning 6-card hands of the fixed deck containing exactly k copies of i; sum_k = total coverage; it is a conditional distribution over winning hands, not max_{D in F(i,k)} P(D)",
+   "example_conditional_vs_hypergeom": [
+    {
+     "code": 3723262,
+     "copies": 2,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.834521,
+     "fixed_deck_hypergeom_pmf": 0.719231,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 3723262,
+     "copies": 2,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.165479,
+     "fixed_deck_hypergeom_pmf": 0.261538,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 3723262,
+     "copies": 2,
+     "k": 2,
+     "conditional_share_of_winning_hands": 0.0,
+     "fixed_deck_hypergeom_pmf": 0.019231,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10045474,
+     "copies": 1,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.912124,
+     "fixed_deck_hypergeom_pmf": 0.85,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10045474,
+     "copies": 1,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.087876,
+     "fixed_deck_hypergeom_pmf": 0.15,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 14025912,
+     "copies": 1,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.912124,
+     "fixed_deck_hypergeom_pmf": 0.85,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 14025912,
+     "copies": 1,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.087876,
+     "fixed_deck_hypergeom_pmf": 0.15,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 16360142,
+     "copies": 3,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.752278,
+     "fixed_deck_hypergeom_pmf": 0.605668,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 16360142,
+     "copies": 3,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.232312,
+     "fixed_deck_hypergeom_pmf": 0.340688,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 16360142,
+     "copies": 3,
+     "k": 2,
+     "conditional_share_of_winning_hands": 0.01541,
+     "fixed_deck_hypergeom_pmf": 0.051619,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 16360142,
+     "copies": 3,
+     "k": 3,
+     "conditional_share_of_winning_hands": 0.0,
+     "fixed_deck_hypergeom_pmf": 0.002024,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 17946349,
+     "copies": 1,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.912621,
+     "fixed_deck_hypergeom_pmf": 0.85,
+     "denominator_is_winning_hands": true
+    }
+   ]
+  },
+  "yaosheng": {
+   "total_numerator": 3578286,
+   "rows": 17,
+   "all_partition_matches_total": true,
+   "definition": "V_i(k) numerator = number of winning 6-card hands of the fixed deck containing exactly k copies of i; sum_k = total coverage; it is a conditional distribution over winning hands, not max_{D in F(i,k)} P(D)",
+   "example_conditional_vs_hypergeom": [
+    {
+     "code": 9742784,
+     "copies": 1,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.84821,
+     "fixed_deck_hypergeom_pmf": 0.85,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 9742784,
+     "copies": 1,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.15179,
+     "fixed_deck_hypergeom_pmf": 0.15,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10266279,
+     "copies": 3,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.604003,
+     "fixed_deck_hypergeom_pmf": 0.605668,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10266279,
+     "copies": 3,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.34345,
+     "fixed_deck_hypergeom_pmf": 0.340688,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10266279,
+     "copies": 3,
+     "k": 2,
+     "conditional_share_of_winning_hands": 0.051529,
+     "fixed_deck_hypergeom_pmf": 0.051619,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 10266279,
+     "copies": 3,
+     "k": 3,
+     "conditional_share_of_winning_hands": 0.001018,
+     "fixed_deck_hypergeom_pmf": 0.002024,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 12375297,
+     "copies": 3,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.600301,
+     "fixed_deck_hypergeom_pmf": 0.605668,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 12375297,
+     "copies": 3,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.345374,
+     "fixed_deck_hypergeom_pmf": 0.340688,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 12375297,
+     "copies": 3,
+     "k": 2,
+     "conditional_share_of_winning_hands": 0.052339,
+     "fixed_deck_hypergeom_pmf": 0.051619,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 12375297,
+     "copies": 3,
+     "k": 3,
+     "conditional_share_of_winning_hands": 0.001986,
+     "fixed_deck_hypergeom_pmf": 0.002024,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 13597785,
+     "copies": 3,
+     "k": 0,
+     "conditional_share_of_winning_hands": 0.604797,
+     "fixed_deck_hypergeom_pmf": 0.605668,
+     "denominator_is_winning_hands": true
+    },
+    {
+     "code": 13597785,
+     "copies": 3,
+     "k": 1,
+     "conditional_share_of_winning_hands": 0.343661,
+     "fixed_deck_hypergeom_pmf": 0.340688,
+     "denominator_is_winning_hands": true
+    }
+   ]
+  }
+ },
+ "validation_audit": {
+  "n_rows": 312,
+  "n_unique_inputs": 299,
+  "duplicate_input_extra_rows": 13,
+  "duplicate_groups": 13,
+  "class_counts_rows": {
+   "TN": 202,
+   "TP": 104,
+   "FP_route_or_other": 6
+  },
+  "class_counts_unique": {
+   "TN": 195,
+   "TP": 98,
+   "FP_route_or_other": 6
+  },
+  "accuracy_known_as_reported": 0.9808,
+  "what_it_measures": "agreement between DNF static clause and semantic replay of the extracted historical route; TN only means route replay failed, not that no winning route exists",
+  "subset_experiment": {
+   "tn_rows": 110,
+   "tn_with_full_replan_win": 6,
+   "tn_with_full_status": {
+    "D1_A_zhanji_vs_yaosheng_seed7|TN|full_win=False": 60,
+    "D1_A_zhanji_vs_yaosheng_seed7|TN|full_win=True": 2,
+    "D2_B_yaosheng_vs_zhanji_seed7|TN|full_win=False": 44,
+    "D2_B_yaosheng_vs_zhanji_seed7|TN|full_win=True": 4
+   },
+   "tn_fullwin_examples": [
+    {
+     "tactic_id": "T_5e8180a831bb1484",
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "mask": 60,
+     "predicted": false,
+     "semantic_engine_ok": false
+    },
+    {
+     "tactic_id": "T_5e8180a831bb1484",
+     "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+     "mask": 62,
+     "predicted": false,
+     "semantic_engine_ok": false
+    },
+    {
+     "tactic_id": "T_c337582ddf8d12bd",
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "mask": 1,
+     "predicted": false,
+     "semantic_engine_ok": false
+    },
+    {
+     "tactic_id": "T_c337582ddf8d12bd",
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "mask": 15,
+     "predicted": false,
+     "semantic_engine_ok": false
+    },
+    {
+     "tactic_id": "T_c337582ddf8d12bd",
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "mask": 17,
+     "predicted": false,
+     "semantic_engine_ok": false
+    },
+    {
+     "tactic_id": "T_c337582ddf8d12bd",
+     "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+     "mask": 31,
+     "predicted": false,
+     "semantic_engine_ok": false
+    }
+   ]
+  },
+  "fp_rows": [
+   {
+    "tactic_id": "T_013357b304e06f6e",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+    "source": "generated_swap_pos",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD"
+   },
+   {
+    "tactic_id": "T_f1acb9a4042ed9a8",
+    "case_id": "D3_C_r10_vs_zhanji_seed17",
+    "source": "generated_swap_pos",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD"
+   },
+   {
+    "tactic_id": "T_6f3d1812f353dc1b",
+    "case_id": "D3_C_r10_vs_zhanji_seed18",
+    "source": "generated_swap_pos",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "prompt SELECT_UNSELECT_CARD != SELECT_PLACE"
+   },
+   {
+    "tactic_id": "T_6f3d1812f353dc1b",
+    "case_id": "D3_C_r10_vs_zhanji_seed18",
+    "source": "generated_swap_neg",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "no match for select:c25661743@p1:16:3"
+   },
+   {
+    "tactic_id": "T_45aadf7369453a30",
+    "case_id": "D5_D_r11_vs_yaosheng_seed14",
+    "source": "generated_swap_pos",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD"
+   },
+   {
+    "tactic_id": "T_e02e1833da506e27",
+    "case_id": "D6_D_r11_vs_yaosheng_seed51",
+    "source": "generated_swap_pos",
+    "predicted": true,
+    "engine_ok": false,
+    "full_win": null,
+    "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD"
+   }
+  ],
+  "random_tactic_rows": 6,
+  "generated_swap_neg_TP": [
+   {
+    "tactic_id": "T_0c137f70a101f3fd",
+    "case_id": "D1_A_zhanji_vs_yaosheng_seed3",
+    "hand": [
+     14558127,
+     20455229,
+     25311006,
+     30118811,
+     36521307,
+     73642296
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_487818d888b57865",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+    "hand": [
+     14558127,
+     24092792,
+     42141493,
+     59438930,
+     59581480,
+     97268402
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_013357b304e06f6e",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+    "hand": [
+     9742784,
+     59581480,
+     64491754,
+     70088809,
+     70488851,
+     97268402
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_6f3d1812f353dc1b",
+    "case_id": "D3_C_r10_vs_zhanji_seed18",
+    "hand": [
+     10266279,
+     12375297,
+     56651978,
+     70488851,
+     97268402,
+     97268402
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_63a98ad8dbf15f48",
+    "case_id": "D3_C_r10_vs_zhanji_seed28",
+    "hand": [
+     10266279,
+     14558127,
+     59438930,
+     59581480,
+     70088809,
+     97268402
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_45aadf7369453a30",
+    "case_id": "D5_D_r11_vs_yaosheng_seed14",
+    "hand": [
+     13597785,
+     14558127,
+     59438930,
+     59581480,
+     64491754,
+     97268402
+    ],
+    "reason": null
+   },
+   {
+    "tactic_id": "T_92af07b9a9574461",
+    "case_id": "D5_D_r11_vs_yaosheng_seed15",
+    "hand": [
+     59438930,
+     59581480,
+     85976588,
+     94145021,
+     97268402,
+     97268402
+    ],
+    "reason": null
+   }
+  ],
+  "win_truth_counts": {
+   "pred_true_and_win_confirmed": 104,
+   "pred_true_and_not_win_confirmed": 6,
+   "pred_false_and_win_confirmed": 6,
+   "pred_false_and_not_win_confirmed": 196,
+   "note": "removal/generated rows have no full replan and subset negatives are mostly budget-exhausted; non-win is not proven non-win"
+  }
+ },
+ "hands_and_seeds": {
+  "n_records": 800,
+  "variants": [
+   [
+    "yaosheng",
+    "base"
+   ],
+   [
+    "yaosheng",
+    "cap2"
+   ],
+   [
+    "yaosheng",
+    "free"
+   ],
+   [
+    "yaosheng",
+    "singleton"
+   ],
+   [
+    "zhanji",
+    "base"
+   ],
+   [
+    "zhanji",
+    "cap2"
+   ],
+   [
+    "zhanji",
+    "free"
+   ],
+   [
+    "zhanji",
+    "singleton"
+   ]
+  ],
+  "opening_len_not_6": 0,
+  "hand_mismatches": [],
+  "hand_mismatch_count": 0,
+  "same_seed_all_variants": true,
+  "seed_overlap": {
+   "r18_cases": [
+    2,
+    3,
+    7,
+    14,
+    15,
+    17,
+    18,
+    22,
+    26,
+    28,
+    30,
+    37,
+    42,
+    51,
+    57
+   ],
+   "optimizer_random_starts": [
+    101,
+    202
+   ],
+   "acceptance": [
+    5001,
+    5100
+   ],
+   "r18_vs_acceptance": [],
+   "opt_vs_acceptance": []
+  },
+  "pairing_note": "same seed across variants, but different decks shuffle different card lists; pairs are matched by RNG seed, not by identical opening hand",
+  "categories": {
+   "budget_exhausted": 748,
+   "proven_no_win": 7,
+   "win_confirmed": 45
+  }
+ },
+ "budget": {
+  "labeled_budget": 400,
+  "labeled_time_limit": 5.0,
+  "expansions_min": 7,
+  "expansions_mean": 51.81,
+  "expansions_max": 74,
+  "expansions_ge_400": 0,
+  "search_sec_mean": 4.914,
+  "note": "budget 400 was not reached: wall-clock 5s is the binding limit (mean ~50-60 expansions); comparisons against R18 400/5s are budget-label comparisons, not equal expansions"
+ },
+ "extraction_audit": {
+  "tactics": [
+   {
+    "tactic_id": "T_0c137f70a101f3fd",
+    "case_id": "D1_A_zhanji_vs_yaosheng_seed3",
+    "root_prefix_len": 3,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_59cd6e371a30dd2b",
+    "case_id": "D1_A_zhanji_vs_yaosheng_seed37",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 6
+   },
+   {
+    "tactic_id": "T_5e8180a831bb1484",
+    "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+    "root_prefix_len": 3,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 5
+   },
+   {
+    "tactic_id": "T_487818d888b57865",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_0882c35e25d2b2a3",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed26",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_013357b304e06f6e",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+    "root_prefix_len": 3,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 2
+   },
+   {
+    "tactic_id": "T_c337582ddf8d12bd",
+    "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+    "root_prefix_len": 3,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 2
+   },
+   {
+    "tactic_id": "T_f1acb9a4042ed9a8",
+    "case_id": "D3_C_r10_vs_zhanji_seed17",
+    "root_prefix_len": 3,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_6f3d1812f353dc1b",
+    "case_id": "D3_C_r10_vs_zhanji_seed18",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 5
+   },
+   {
+    "tactic_id": "T_63a98ad8dbf15f48",
+    "case_id": "D3_C_r10_vs_zhanji_seed28",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 2
+   },
+   {
+    "tactic_id": "T_42edd28cd7268b86",
+    "case_id": "D3_C_r10_vs_zhanji_seed7",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 4
+   },
+   {
+    "tactic_id": "T_f2b213985729ef34",
+    "case_id": "D4_C_r10_vs_zhanji_seed30",
+    "root_prefix_len": 0,
+    "trials": 5,
+    "hand_count_sum": 10,
+    "trial_errors": 5,
+    "hand_min_size": 0
+   },
+   {
+    "tactic_id": "T_812cc185c2552877",
+    "case_id": "D4_C_r10_vs_zhanji_seed37",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_a3193813e58bb738",
+    "case_id": "D4_C_r10_vs_zhanji_seed42",
+    "root_prefix_len": 0,
+    "trials": 5,
+    "hand_count_sum": 10,
+    "trial_errors": 5,
+    "hand_min_size": 0
+   },
+   {
+    "tactic_id": "T_6a062291d84e836b",
+    "case_id": "D4_C_r10_vs_zhanji_seed57",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_45aadf7369453a30",
+    "case_id": "D5_D_r11_vs_yaosheng_seed14",
+    "root_prefix_len": 3,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_92af07b9a9574461",
+    "case_id": "D5_D_r11_vs_yaosheng_seed15",
+    "root_prefix_len": 3,
+    "trials": 4,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 2
+   },
+   {
+    "tactic_id": "T_848f7ac53984a0ad",
+    "case_id": "D5_D_r11_vs_yaosheng_seed3",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 3
+   },
+   {
+    "tactic_id": "T_8767380d4f0f8f9f",
+    "case_id": "D6_D_r11_vs_yaosheng_seed17",
+    "root_prefix_len": 1,
+    "trials": 5,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 2
+   },
+   {
+    "tactic_id": "T_aae891cca328231f",
+    "case_id": "D6_D_r11_vs_yaosheng_seed22",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 4
+   },
+   {
+    "tactic_id": "T_e02e1833da506e27",
+    "case_id": "D6_D_r11_vs_yaosheng_seed51",
+    "root_prefix_len": 1,
+    "trials": 6,
+    "hand_count_sum": 6,
+    "trial_errors": 0,
+    "hand_min_size": 4
+   }
+  ],
+  "affected": [
+   {
+    "tactic_id": "T_f2b213985729ef34",
+    "case_id": "D4_C_r10_vs_zhanji_seed30",
+    "root_prefix_len": 0,
+    "trials": 5,
+    "hand_count_sum": 10,
+    "trial_errors": 5,
+    "hand_min_size": 0
+   },
+   {
+    "tactic_id": "T_a3193813e58bb738",
+    "case_id": "D4_C_r10_vs_zhanji_seed42",
+    "root_prefix_len": 0,
+    "trials": 5,
+    "hand_count_sum": 10,
+    "trial_errors": 5,
+    "hand_min_size": 0
+   }
+  ],
+  "affected_count": 2,
+  "note": "prefix_len=0 tactics root_snap is the 5-card opening hand; R19 added the initial 5-card deal draw as if it were the turn draw, doubling counts and forcing empty hand_min"
+ }
+}
