@@ -1,4 +1,5 @@
 """Win-condition goal system derived from public state and V2 card features."""
+from ..attack_rules import attack_summary
 from . import v2_features as VF
 from .goals_extra import (_faceup_mz, _link_mats_cost, _synchro_ok,
                           _xyz_mats_cost, extra_gain, extra_potential,
@@ -9,15 +10,8 @@ GOAL_KINDS = ("battle_damage", "effect_damage", "combo", "special_victory",
 
 
 def _field_attack(obs, player):
-    rows = (obs.get("atkdef") or {}).get(str(player), [])
-    total = 0
-    attackers = 0
-    for r in rows:
-        pos = r.get("position", 0)
-        if pos & 0x1 and not (pos & 0x8):
-            total += max(0, r.get("atk", 0))
-            attackers += 1
-    return total, attackers
+    s = attack_summary(obs, player)
+    return s["cap"], s["n_attackers"]
 
 
 def field_all_atk(obs, player):
@@ -54,6 +48,8 @@ def hand_summon_potential(obs, player):
             can = True
         if m["extra"]:
             can = False
+        if can and f.get("cannot_attack"):
+            can = False
         if can:
             total += m["atk_eff"]
             bodies += 1
@@ -63,27 +59,36 @@ def hand_summon_potential(obs, player):
 def evaluate_goals(obs, player, ctx=None):
     """Return goals ordered by relevance; every optimistic bound is marked."""
     opp_lp = int(obs["lp"][1 - player])
-    atk, attackers = _field_attack(obs, player)
+    cap_info = attack_summary(obs, player)
+    atk, attackers = cap_info["cap"], cap_info["n_attackers"]
+    safe_atk = cap_info["safe"]
     all_atk = field_all_atk(obs, player)
     hand_atk, hand_bodies = hand_summon_potential(obs, player)
     deck_feats = getattr(ctx, "own_deck", None)
     extra_atk, extra_code = extra_potential(obs, player, deck_feats)
-    visible = all_atk + hand_atk
-    optimistic = max(visible, all_atk + extra_atk)
+    visible = atk + hand_atk
+    optimistic = max(visible, atk + extra_atk)
     goals = []
     goals.append({
         "kind": "battle_damage", "target": opp_lp,
         "current_bound": min(visible, opp_lp),
-        "verified_lower_bound": min(atk, opp_lp),
+        "verified_lower_bound": min(safe_atk, opp_lp),
         "optimistic_upper_bound": min(max(optimistic, visible), opp_lp),
-        "verified": atk >= opp_lp,
+        "verified": safe_atk >= opp_lp,
         "can_finish_optimistic": optimistic >= opp_lp,
         "basis": {
-            "field_atk": atk, "field_all_atk": all_atk,
+            "field_atk": atk, "field_safe_atk": safe_atk,
+            "field_all_atk": all_atk,
             "field_attackers": attackers,
+            "attack_restrictions": {
+                "player_blocked": cap_info.get("player_blocked"),
+                "player_announce": cap_info.get("player_announce"),
+                "monsters": [a for a in cap_info.get("attackers", [])
+                             if a.get("reasons")],
+            },
             "hand_atk": hand_atk, "hand_bodies": hand_bodies,
             "extra_atk": extra_atk, "extra_code": extra_code,
-            "verified": "field attack-position ATK only",
+            "verified": "safe attack cap (runtime attack restrictions applied)",
             "optimistic": "adds unverified hand summons and extra targets",
         },
     })

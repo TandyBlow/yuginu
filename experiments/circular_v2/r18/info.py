@@ -3,6 +3,7 @@ import hashlib
 import json
 
 from ..r16.state_hash import public_snapshot, state_digest
+from ..attack_rules import attack_summary
 
 # Public observable fields: drop SM hook tables that can leak hidden cards.
 PUBLIC_KEYS = (
@@ -98,6 +99,7 @@ def public_observation(snap, viewer):
         out["zones"][str(p)] = nz
     out["deck_order"] = [[], []]
     out["sm_digest"] = public_sm_digest(snap, viewer)
+    out["attack_state"] = attack_summary(snap, viewer)
     return out
 
 

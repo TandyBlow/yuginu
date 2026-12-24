@@ -1,0 +1,5764 @@
+{
+ "deck": "experiments\\circular_v2\\r5_decks\\原神.ydk",
+ "opp": "experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+ "seed": 14003,
+ "goal": {
+  "kind": "lethal",
+  "opp_lp": 8000
+ },
+ "db_stats": {
+  "n_tactics": 144,
+  "n_source_trajectories": 16,
+  "n_win_source_trajectories": 2,
+  "n_fail_source_trajectories": 14,
+  "n_multi_source": 142,
+  "n_with_restrictions": 44,
+  "n_with_generic_requirement": 102,
+  "avg_ops": 4.889,
+  "avg_P": 0.653,
+  "avg_C": 3.465,
+  "avg_O": 2.812,
+  "avg_R": 0.438,
+  "max_ops": 10,
+  "stage_counts": {
+   "body_on_field": 128,
+   "deck_to_resource": 40,
+   "extra_deck_summon": 79,
+   "from_opening": 8,
+   "grave_setup": 101,
+   "interaction": 7,
+   "multi_effect": 139,
+   "normal_summon": 13,
+   "restriction": 44,
+   "search_effect": 31,
+   "single_decision": 5
+  },
+  "n_raw_tactics_collected": 512,
+  "dedup_ratio": 0.7188,
+  "wall_elapsed": 0.156,
+  "n_discovery_seeds": 5,
+  "n_explorer_wins": 2,
+  "n_trajectories": 16,
+  "engine_nodes": 898,
+  "engine_steps": 6034,
+  "tactics_per_sec": 923.077,
+  "n_battle_observations": 16,
+  "n_attack_profile_cards": 5,
+  "n_profiled_with_battle_boost": 3
+ },
+ "db_isolation": {
+  "violations": [],
+  "guard_summaries": [
+   {
+    "events_n": 6,
+    "elapsed": 0.15402984619140625
+   }
+  ],
+  "root_reads": [
+   "experiments/circular_v2/r22_cache/coldstart/bb1dfa69e7e2/seeds/v2-passwindow-mat5-overlay_E2_b250_t3500_br3_sow1_k2_bank72c7bf83/seed_14001.json",
+   "experiments/circular_v2/r22_cache/coldstart/bb1dfa69e7e2/seeds/v2-passwindow-mat5-overlay_E2_b250_t3500_br3_sow1_k2_bank72c7bf83/seed_14002.json",
+   "experiments/circular_v2/r22_cache/coldstart/bb1dfa69e7e2/seeds/v2-passwindow-mat5-overlay_E2_b250_t3500_br3_sow1_k2_bank72c7bf83/seed_14003.json",
+   "experiments/circular_v2/r22_cache/coldstart/bb1dfa69e7e2/seeds/v2-passwindow-mat5-overlay_E2_b250_t3500_br3_sow1_k2_bank72c7bf83/seed_14004.json",
+   "experiments/circular_v2/r22_cache/coldstart/bb1dfa69e7e2/seeds/v2-passwindow-mat5-overlay_E2_b250_t3500_br3_sow1_k2_bank72c7bf83/seed_14005.json",
+   "experiments/circular_v2/r5_decks/原神.ydk"
+  ],
+  "allowed_engine_reads": []
+ },
+ "planner": {
+  "nodes": 252,
+  "elapsed": 0.2647,
+  "depth": 9,
+  "predicted_state": {
+   "lp": 8000,
+   "opp_lp": 8000,
+   "field_attack": 8000,
+   "hand": [
+    {
+     "code": 94145021,
+     "count": 1,
+     "name": "小丑与锁鸟"
+    }
+   ],
+   "mzone": [
+    {
+     "code": 68934651,
+     "count": 1,
+     "name": "防火龙·暗流体"
+    }
+   ],
+   "grave": [
+    {
+     "code": 3723262,
+     "count": 1,
+     "name": "男巫@火灵天星"
+    },
+    {
+     "code": 16360142,
+     "count": 1,
+     "name": "斩机 减武"
+    },
+    {
+     "code": 16926971,
+     "count": 1,
+     "name": "防火剑刃龙"
+    },
+    {
+     "code": 27182739,
+     "count": 1,
+     "name": "斩机 西格马"
+    },
+    {
+     "code": 30118811,
+     "count": 1,
+     "name": "备份员@火灵天星"
+    },
+    {
+     "code": 46947713,
+     "count": 1,
+     "name": "转码语者"
+    },
+    {
+     "code": 59859086,
+     "count": 1,
+     "name": "飞溅闪屏法师"
+    },
+    {
+     "code": 61668670,
+     "count": 1,
+     "name": "G石人·水晶心"
+    },
+    {
+     "code": 79015062,
+     "count": 1,
+     "name": "相连相系-协“艾”-"
+    },
+    {
+     "code": 85692042,
+     "count": 1,
+     "name": "块斩机 算子达朗贝尔"
+    }
+   ],
+   "removed": [],
+   "overlay": [
+    {
+     "code": 20455229,
+     "count": 1,
+     "name": "防火防守者"
+    },
+    {
+     "code": 36521307,
+     "count": 1,
+     "name": "斩机 圆武"
+    }
+   ],
+   "extra_count": 8,
+   "deck_count": 31,
+   "normal_summon": 0,
+   "used_effects": [
+    "79015062:1264240992",
+    "36521307:584340912",
+    "30118811:481900976",
+    "30118811:trigger",
+    "3723262:59572192",
+    "59859086:957745376",
+    "61668670:986698720",
+    "46947713:751163408"
+   ],
+   "restrictions": [
+    {
+     "kind": "cannot_ss",
+     "scope": "player"
+    },
+    {
+     "kind": "cannot_ss",
+     "engine_code": 22
+    },
+    {
+     "kind": "attack_limit",
+     "value": "one_attacker",
+     "engine_code": 86,
+     "source": 36521307
+    },
+    {
+     "kind": "special_summon_restriction",
+     "source": 79015062,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    },
+    {
+     "kind": "special_summon_restriction",
+     "source": 3723262,
+     "scope": "extra_deck",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    },
+    {
+     "kind": "special_summon_restriction",
+     "source": 59859086,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    },
+    {
+     "kind": "extra_attack",
+     "source": 61668670
+    },
+    {
+     "kind": "special_summon_restriction",
+     "source": 46947713,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    }
+   ],
+   "damage_dealt": 0
+  }
+ },
+ "provenance": {
+  "support_tags_by_step": [
+   [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   [
+    "E2:14005:0",
+    "E2:14005:1",
+    "E2:14005:2",
+    "E2:14005:3"
+   ],
+   [
+    "E2:14002:0",
+    "E2:14002:1"
+   ],
+   [
+    "E2:14004:0",
+    "E2:14004:1",
+    "E2:14004:2",
+    "E2:14004:3",
+    "E2:14005:0",
+    "E2:14005:1",
+    "E2:14005:2",
+    "E2:14005:3"
+   ],
+   [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14004:0",
+    "E2:14004:1",
+    "E2:14004:2",
+    "E2:14004:3"
+   ],
+   [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14003:0",
+    "E2:14003:1"
+   ]
+  ],
+  "common_support_tags": [],
+  "pair_common_tags": [
+   {
+    "steps": [
+     0,
+     1
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     0,
+     2
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     0,
+     3
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     0,
+     4
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     0,
+     5
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     0,
+     6
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     0,
+     7
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     0,
+     8
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     1,
+     2
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     1,
+     3
+    ],
+    "common_tags": [
+     "E2:14005:0",
+     "E2:14005:1",
+     "E2:14005:2",
+     "E2:14005:3"
+    ]
+   },
+   {
+    "steps": [
+     1,
+     4
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     1,
+     5
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     1,
+     6
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     1,
+     7
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     1,
+     8
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     2,
+     3
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     2,
+     4
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     2,
+     5
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     2,
+     6
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1"
+    ]
+   },
+   {
+    "steps": [
+     2,
+     7
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1"
+    ]
+   },
+   {
+    "steps": [
+     2,
+     8
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1"
+    ]
+   },
+   {
+    "steps": [
+     3,
+     4
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     3,
+     5
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     3,
+     6
+    ],
+    "common_tags": [
+     "E2:14004:0",
+     "E2:14004:1",
+     "E2:14004:2",
+     "E2:14004:3"
+    ]
+   },
+   {
+    "steps": [
+     3,
+     7
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     3,
+     8
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     4,
+     5
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     4,
+     6
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     4,
+     7
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     4,
+     8
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     5,
+     6
+    ],
+    "common_tags": []
+   },
+   {
+    "steps": [
+     5,
+     7
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     5,
+     8
+    ],
+    "common_tags": [
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   },
+   {
+    "steps": [
+     6,
+     7
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1"
+    ]
+   },
+   {
+    "steps": [
+     6,
+     8
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1"
+    ]
+   },
+   {
+    "steps": [
+     7,
+     8
+    ],
+    "common_tags": [
+     "E2:14002:0",
+     "E2:14002:1",
+     "E2:14003:0",
+     "E2:14003:1"
+    ]
+   }
+  ],
+  "must_be_cross_trajectory": true,
+  "uses_failure_only_tactic": true
+ },
+ "steps": [
+  {
+   "index": 0,
+   "tactic_id": "t_4fdffa12adf4",
+   "stage": [
+    "body_on_field",
+    "deck_to_resource",
+    "from_opening",
+    "grave_setup",
+    "multi_effect",
+    "restriction",
+    "search_effect"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c79015062:2:4:d1264240992",
+     "codes": [
+      79015062
+     ],
+     "code": 79015062,
+     "desc": 1264240992,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 79015062,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "orig_step": 2
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/8/0",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 8,
+     "seq": 0,
+     "value": null,
+     "cards": [],
+     "orig_step": 3
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c86605184@p1:2:4",
+     "codes": [
+      86605184
+     ],
+     "code": 86605184,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 86605184,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "role": {
+      "location": 2,
+      "zone": "hand",
+      "patterns": [
+       "effect_monster",
+       "faceup_monster",
+       "level_le_4",
+       "monster",
+       "race:CYBERSE",
+       "zone:hand"
+      ],
+      "count": 1,
+      "at_least": false,
+      "evidence": {
+       "source": "legal_alternatives",
+       "n_alts": 4,
+       "distinct_codes": 4
+      }
+     },
+     "orig_step": 4
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/2",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 2,
+     "value": null,
+     "cards": [],
+     "orig_step": 7
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "type": "position",
+     "label": "position:1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": 1,
+     "cards": [],
+     "orig_step": 8
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c36521307@p1:1:1",
+     "codes": [
+      36521307
+     ],
+     "code": 36521307,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 36521307,
+       "player": 1,
+       "location": 1
+      }
+     ],
+     "orig_step": 9
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c36521307:2:0:d584340912",
+     "codes": [
+      36521307
+     ],
+     "code": 36521307,
+     "desc": 584340912,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 36521307,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "orig_step": 12
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c16360142@p1:1:1",
+     "codes": [
+      16360142
+     ],
+     "code": 16360142,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 16360142,
+       "player": 1,
+       "location": 1
+      }
+     ],
+     "orig_step": 13
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 1,
+     "value": null,
+     "cards": [],
+     "orig_step": 16
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "type": "position",
+     "label": "position:1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": 1,
+     "cards": [],
+     "orig_step": 17
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v2",
+     "kind": "generic_card",
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      20455229
+     ],
+     "consume": false
+    },
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 79015062,
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      79015062
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 86605184,
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      86605184
+     ],
+     "consume": true
+    },
+    {
+     "var": "v3",
+     "kind": "deck_card",
+     "code": 16360142,
+     "zone": "deck",
+     "count": 1,
+     "matched": [
+      16360142
+     ],
+     "consume": true
+    },
+    {
+     "var": "v4",
+     "kind": "deck_card",
+     "code": 36521307,
+     "zone": "deck",
+     "count": 1,
+     "matched": [
+      36521307
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "79015062:1264240992",
+     "matched": [
+      "79015062:1264240992"
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "36521307:584340912",
+     "matched": [
+      "36521307:584340912"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 86605184,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 20455229,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 79015062,
+     "zone": "grave",
+     "count": 1
+    },
+    {
+     "var": "o3",
+     "kind": "card",
+     "code": 16360142,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   "source": {
+    "seed": 14003,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": -1,
+    "boundary_end": 17,
+    "rooted": true,
+    "source_tag": "E2:14003:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v2",
+      "kind": "generic_card",
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       20455229
+      ],
+      "consume": false
+     },
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 79015062,
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       79015062
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 86605184,
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       86605184
+      ],
+      "consume": true
+     },
+     {
+      "var": "v3",
+      "kind": "deck_card",
+      "code": 16360142,
+      "zone": "deck",
+      "count": 1,
+      "matched": [
+       16360142
+      ],
+      "consume": true
+     },
+     {
+      "var": "v4",
+      "kind": "deck_card",
+      "code": 36521307,
+      "zone": "deck",
+      "count": 1,
+      "matched": [
+       36521307
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "79015062:1264240992",
+      "matched": [
+       "79015062:1264240992"
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "36521307:584340912",
+      "matched": [
+       "36521307:584340912"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 86605184,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 20455229,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 79015062,
+      "zone": "grave",
+      "count": 1
+     },
+     {
+      "var": "o3",
+      "kind": "card",
+      "code": 16360142,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 79015062,
+      "from_zone": "hand",
+      "to_zone": "szone",
+      "step": 3
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 86605184,
+      "from_zone": "hand",
+      "to_zone": "mzone",
+      "step": 8
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 79015062,
+      "from_zone": "szone",
+      "to_zone": "grave",
+      "step": 9
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 36521307,
+      "from_zone": "hand",
+      "to_zone": "mzone",
+      "step": 17
+     }
+    ]
+   },
+   "restrictions": [
+    {
+     "kind": "cannot_ss",
+     "scope": "player"
+    },
+    {
+     "kind": "cannot_ss",
+     "engine_code": 22
+    },
+    {
+     "kind": "attack_limit",
+     "value": "one_attacker",
+     "engine_code": 86,
+     "source": 36521307
+    },
+    {
+     "kind": "special_summon_restriction",
+     "source": 79015062,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "tactic_id": "t_26390acfddb9",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "multi_effect",
+    "normal_summon"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "summon",
+     "label": "summon:c20455229:2:3",
+     "codes": [
+      20455229
+     ],
+     "code": 20455229,
+     "desc": null,
+     "player": 1,
+     "loc": 2,
+     "seq": 3,
+     "value": null,
+     "cards": [
+      {
+       "code": 20455229,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "orig_step": 12
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 1,
+     "value": null,
+     "cards": [],
+     "orig_step": 13
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c85692042:64:0",
+     "codes": [
+      85692042
+     ],
+     "code": 85692042,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 0,
+     "value": null,
+     "cards": [
+      {
+       "code": 85692042,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 18
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c20455229@p1:4:1,c36521307@p1:4:2",
+     "codes": [
+      20455229,
+      36521307
+     ],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 20455229,
+       "player": 1,
+       "location": 4
+      },
+      {
+       "code": 36521307,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "level:4",
+       "zone:mzone"
+      ],
+      "count": 2,
+      "at_least": false,
+      "material_rule": {
+       "text": "4星怪兽×2只以上",
+       "source": 85692042,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "level:4"
+         ],
+         "count": 2,
+         "at_least": true
+        }
+       ],
+       "kind": "xyz"
+      },
+      "material_used_total": 2,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "4星怪兽×2只以上"
+      }
+     },
+     "orig_step": 19
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/2",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 2,
+     "value": null,
+     "cards": [],
+     "orig_step": 20
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "type": "position",
+     "label": "position:1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": 1,
+     "cards": [],
+     "orig_step": 21
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 85692042,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      85692042
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 20455229,
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      20455229
+     ],
+     "consume": true
+    },
+    {
+     "var": "v2",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 1,
+     "matched": [
+      20455229
+     ],
+     "matched_counts": {
+      "20455229": 1
+     },
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "normal_summon",
+     "count": 1,
+     "matched": [
+      "normal_summon"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 85692042,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 20455229,
+     "zone": "overlay",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 36521307,
+     "zone": "overlay",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14005:0",
+    "E2:14005:1",
+    "E2:14005:2",
+    "E2:14005:3"
+   ],
+   "source": {
+    "seed": 14005,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": false,
+    "terminal": "turn",
+    "boundary_start": 11,
+    "boundary_end": 23,
+    "rooted": false,
+    "source_tag": "E2:14005:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 85692042,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       85692042
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 20455229,
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       20455229
+      ],
+      "consume": true
+     },
+     {
+      "var": "v2",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 1,
+      "matched": [
+       20455229
+      ],
+      "matched_counts": {
+       "20455229": 1
+      },
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "normal_summon",
+      "count": 1,
+      "matched": [
+       "normal_summon"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 85692042,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 20455229,
+      "zone": "overlay",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 36521307,
+      "zone": "overlay",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 20455229,
+      "from_zone": "hand",
+      "to_zone": "mzone",
+      "step": 15
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 85692042,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 23
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 20455229,
+      "from_zone": "mzone",
+      "to_zone": "overlay",
+      "step": 23
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 36521307,
+      "from_zone": "mzone",
+      "to_zone": "overlay",
+      "step": 23
+     }
+    ]
+   },
+   "restrictions": []
+  },
+  {
+   "index": 2,
+   "tactic_id": "t_54f408e21da9",
+   "stage": [
+    "body_on_field",
+    "deck_to_resource",
+    "grave_setup",
+    "multi_effect",
+    "search_effect"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c30118811:2:2:d481900976",
+     "codes": [
+      30118811
+     ],
+     "code": 30118811,
+     "desc": 481900976,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 30118811,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "orig_step": 59
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/3",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 3,
+     "value": null,
+     "cards": [],
+     "orig_step": 62
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "type": "position",
+     "label": "position:1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": 1,
+     "cards": [],
+     "orig_step": 63
+    },
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "type": "yes",
+     "label": "yes:c30118811",
+     "codes": [
+      30118811
+     ],
+     "code": 30118811,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": "yes:c30118811",
+     "cards": [
+      {
+       "code": 30118811,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 64
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c3723262@p1:1:4",
+     "codes": [
+      3723262
+     ],
+     "code": 3723262,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 3723262,
+       "player": 1,
+       "location": 1
+      }
+     ],
+     "orig_step": 67
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c10045474@p1:2:0",
+     "codes": [
+      10045474
+     ],
+     "code": 10045474,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 10045474,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "role": {
+      "location": 2,
+      "zone": "hand",
+      "patterns": [
+       "zone:hand"
+      ],
+      "count": 1,
+      "at_least": false,
+      "evidence": {
+       "source": "legal_alternatives",
+       "n_alts": 3,
+       "distinct_codes": 3
+      }
+     },
+     "orig_step": 68
+    }
+   ],
+   "inputs": [
+    {
+     "var": "pc5",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 1,
+     "matched": [
+      85692042
+     ],
+     "consume": false
+    },
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 30118811,
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      30118811
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "generic_card",
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      27182739
+     ],
+     "matched_counts": {
+      "27182739": 1
+     },
+     "consume": true
+    },
+    {
+     "var": "v2",
+     "kind": "deck_card",
+     "code": 3723262,
+     "zone": "deck",
+     "count": 1,
+     "matched": [
+      3723262
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "30118811:481900976",
+     "matched": [
+      "30118811:481900976"
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "30118811:trigger",
+     "matched": [
+      "30118811:trigger"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "hand",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 30118811,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 27182739,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14002:0",
+    "E2:14002:1"
+   ],
+   "source": {
+    "seed": 14002,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 56,
+    "boundary_end": 68,
+    "rooted": false,
+    "source_tag": "E2:14002:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "pc5",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 1,
+      "matched": [
+       85692042
+      ],
+      "consume": false
+     },
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 30118811,
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       30118811
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "generic_card",
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       27182739
+      ],
+      "matched_counts": {
+       "27182739": 1
+      },
+      "consume": true
+     },
+     {
+      "var": "v2",
+      "kind": "deck_card",
+      "code": 3723262,
+      "zone": "deck",
+      "count": 1,
+      "matched": [
+       3723262
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "30118811:481900976",
+      "matched": [
+       "30118811:481900976"
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "30118811:trigger",
+      "matched": [
+       "30118811:trigger"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "hand",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 30118811,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 27182739,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 30118811,
+      "from_zone": "hand",
+      "to_zone": "mzone",
+      "step": 63
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 10045474,
+      "from_zone": "hand",
+      "to_zone": "grave",
+      "step": 68
+     }
+    ]
+   },
+   "restrictions": []
+  },
+  {
+   "index": 3,
+   "tactic_id": "t_2324765f71ed",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "grave_setup",
+    "multi_effect"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c46947713:64:1",
+     "codes": [
+      46947713
+     ],
+     "code": 46947713,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 1,
+     "value": null,
+     "cards": [
+      {
+       "code": 46947713,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 94
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c71278040@p1:4:0:i0",
+     "codes": [
+      71278040
+     ],
+     "code": 71278040,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 71278040,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽2只以上",
+       "source": 46947713,
+       "kind": "link",
+       "link_rating": 3,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 2,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 3
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽2只以上"
+      }
+     },
+     "orig_step": 95
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c71278040@p1:4:2:i0",
+     "codes": [
+      71278040
+     ],
+     "code": 71278040,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 71278040,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽2只以上",
+       "source": 46947713,
+       "kind": "link",
+       "link_rating": 3,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 2,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 3
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽2只以上"
+      }
+     },
+     "orig_step": 96
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c24842059@p1:4:5:i0",
+     "codes": [
+      24842059
+     ],
+     "code": 24842059,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 24842059,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽2只以上",
+       "source": 46947713,
+       "kind": "link",
+       "link_rating": 3,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 2,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 3
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽2只以上"
+      }
+     },
+     "orig_step": 97
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/5",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 5,
+     "value": null,
+     "cards": [],
+     "orig_step": 98
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      46947713
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 3,
+     "matched": [
+      30118811,
+      85692042,
+      86605184
+     ],
+     "matched_counts": {
+      "30118811": 1,
+      "85692042": 1,
+      "86605184": 1
+     },
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 30118811,
+     "zone": "grave",
+     "count": 2
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 85692042,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14004:0",
+    "E2:14004:1",
+    "E2:14004:2",
+    "E2:14004:3",
+    "E2:14005:0",
+    "E2:14005:1",
+    "E2:14005:2",
+    "E2:14005:3"
+   ],
+   "source": {
+    "seed": 14004,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": false,
+    "terminal": "turn",
+    "boundary_start": 91,
+    "boundary_end": 100,
+    "rooted": false,
+    "source_tag": "E2:14004:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       46947713
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 3,
+      "matched": [
+       30118811,
+       85692042,
+       86605184
+      ],
+      "matched_counts": {
+       "30118811": 1,
+       "85692042": 1,
+       "86605184": 1
+      },
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 30118811,
+      "zone": "grave",
+      "count": 2
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 85692042,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 71278040,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 97
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 24842059,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 97
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 46947713,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 100
+     }
+    ]
+   },
+   "restrictions": []
+  },
+  {
+   "index": 4,
+   "tactic_id": "t_0434fdf79bb7",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "grave_setup",
+    "multi_effect",
+    "restriction"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c3723262:2:0:d59572192",
+     "codes": [
+      3723262
+     ],
+     "code": 3723262,
+     "desc": 59572192,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 3723262,
+       "player": 1,
+       "location": 2
+      }
+     ],
+     "orig_step": 67
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c30118811@p1:16:4",
+     "codes": [
+      30118811
+     ],
+     "code": 30118811,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 30118811,
+       "player": 1,
+       "location": 16
+      }
+     ],
+     "role": {
+      "location": 16,
+      "zone": "grave",
+      "patterns": [
+       "attr:DARK",
+       "effect_monster",
+       "faceup_monster",
+       "level_le_4",
+       "monster",
+       "race:CYBERSE",
+       "zone:grave"
+      ],
+      "count": 1,
+      "at_least": false,
+      "evidence": {
+       "source": "legal_alternatives",
+       "n_alts": 3,
+       "distinct_codes": 3
+      }
+     },
+     "orig_step": 68
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/2",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 2,
+     "value": null,
+     "cards": [],
+     "orig_step": 71
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 1,
+     "value": null,
+     "cards": [],
+     "orig_step": 72
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c16926971:64:11",
+     "codes": [
+      16926971
+     ],
+     "code": 16926971,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 11,
+     "value": null,
+     "cards": [
+      {
+       "code": 16926971,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 75
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c30118811@p1:4:1",
+     "codes": [
+      30118811
+     ],
+     "code": 30118811,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 30118811,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 76
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/2",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 2,
+     "value": null,
+     "cards": [],
+     "orig_step": 78
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "type": "position",
+     "label": "position:1",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": 1,
+     "cards": [],
+     "orig_step": 79
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v3",
+     "kind": "generic_card",
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      30118811
+     ],
+     "consume": false
+    },
+    {
+     "var": "pc6",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 1,
+     "matched": [
+      46947713
+     ],
+     "consume": false
+    },
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 16926971,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      16926971
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 30118811,
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      30118811
+     ],
+     "consume": true
+    },
+    {
+     "var": "v2",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "hand",
+     "count": 1,
+     "matched": [
+      3723262
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "3723262:59572192",
+     "matched": [
+      "3723262:59572192"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 16926971,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   "source": {
+    "seed": 14003,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 66,
+    "boundary_end": 81,
+    "rooted": false,
+    "source_tag": "E2:14003:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v3",
+      "kind": "generic_card",
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       30118811
+      ],
+      "consume": false
+     },
+     {
+      "var": "pc6",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 1,
+      "matched": [
+       46947713
+      ],
+      "consume": false
+     },
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 16926971,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       16926971
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 30118811,
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       30118811
+      ],
+      "consume": true
+     },
+     {
+      "var": "v2",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "hand",
+      "count": 1,
+      "matched": [
+       3723262
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "3723262:59572192",
+      "matched": [
+       "3723262:59572192"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 16926971,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 30118811,
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "step": 72
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 3723262,
+      "from_zone": "hand",
+      "to_zone": "mzone",
+      "step": 72
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 30118811,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 77
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 3723262,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 77
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 16926971,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 81
+     }
+    ]
+   },
+   "restrictions": [
+    {
+     "kind": "special_summon_restriction",
+     "source": 3723262,
+     "scope": "extra_deck",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "tactic_id": "t_d8cb9b9042a8",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "grave_setup",
+    "multi_effect",
+    "restriction"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c59859086:64:6",
+     "codes": [
+      59859086
+     ],
+     "code": 59859086,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 6,
+     "value": null,
+     "cards": [
+      {
+       "code": 59859086,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 88
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c16926971@p1:4:2:i0",
+     "codes": [
+      16926971
+     ],
+     "code": 16926971,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 16926971,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "race:CYBERSE",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "电子界族怪兽2只",
+       "source": 59859086,
+       "kind": "link",
+       "link_rating": 2,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "race:CYBERSE"
+         ],
+         "count": 2,
+         "at_least": false,
+         "distinct_codes": false,
+         "link_rating": 2
+        }
+       ]
+      },
+      "material_used_total": 2,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "电子界族怪兽2只"
+      }
+     },
+     "orig_step": 89
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c46947713@p1:4:5:i0",
+     "codes": [
+      46947713
+     ],
+     "code": 46947713,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 46947713,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "race:CYBERSE",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "电子界族怪兽2只",
+       "source": 59859086,
+       "kind": "link",
+       "link_rating": 2,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "race:CYBERSE"
+         ],
+         "count": 2,
+         "at_least": false,
+         "distinct_codes": false,
+         "link_rating": 2
+        }
+       ]
+      },
+      "material_used_total": 2,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "电子界族怪兽2只"
+      }
+     },
+     "orig_step": 90
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/5",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 5,
+     "value": null,
+     "cards": [],
+     "orig_step": 91
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c59859086:4:5:d957745376",
+     "codes": [
+      59859086
+     ],
+     "code": 59859086,
+     "desc": 957745376,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 59859086,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 96
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "type": "select",
+     "label": "select:c3723262@p1:16:7",
+     "codes": [
+      3723262
+     ],
+     "code": 3723262,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 3723262,
+       "player": 1,
+       "location": 16
+      }
+     ],
+     "role": {
+      "location": 16,
+      "zone": "grave",
+      "patterns": [
+       "effect_monster",
+       "faceup_monster",
+       "monster",
+       "race:CYBERSE",
+       "zone:grave"
+      ],
+      "count": 1,
+      "at_least": false,
+      "evidence": {
+       "source": "legal_alternatives",
+       "n_alts": 7,
+       "distinct_codes": 7
+      }
+     },
+     "orig_step": 97
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/2",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 2,
+     "value": null,
+     "cards": [],
+     "orig_step": 100
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v3",
+     "kind": "generic_card",
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      3723262
+     ],
+     "consume": false
+    },
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      59859086
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      3723262
+     ],
+     "consume": true
+    },
+    {
+     "var": "v2",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 2,
+     "matched": [
+      16926971,
+      46947713
+     ],
+     "matched_counts": {
+      "16926971": 1,
+      "46947713": 1
+     },
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "59859086:957745376",
+     "matched": [
+      "59859086:957745376"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 16926971,
+     "zone": "grave",
+     "count": 1
+    },
+    {
+     "var": "o3",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   "source": {
+    "seed": 14003,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 87,
+    "boundary_end": 100,
+    "rooted": false,
+    "source_tag": "E2:14003:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v3",
+      "kind": "generic_card",
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       3723262
+      ],
+      "consume": false
+     },
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       59859086
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       3723262
+      ],
+      "consume": true
+     },
+     {
+      "var": "v2",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 2,
+      "matched": [
+       16926971,
+       46947713
+      ],
+      "matched_counts": {
+       "16926971": 1,
+       "46947713": 1
+      },
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "59859086:957745376",
+      "matched": [
+       "59859086:957745376"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 16926971,
+      "zone": "grave",
+      "count": 1
+     },
+     {
+      "var": "o3",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 46947713,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 90
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 16926971,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 90
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 59859086,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 93
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 3723262,
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "step": 100
+     }
+    ]
+   },
+   "restrictions": [
+    {
+     "kind": "special_summon_restriction",
+     "source": 59859086,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "tactic_id": "t_730015e9cdab",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "grave_setup",
+    "multi_effect",
+    "restriction"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c61668670:64:4",
+     "codes": [
+      61668670
+     ],
+     "code": 61668670,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 4,
+     "value": null,
+     "cards": [
+      {
+       "code": 61668670,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 139
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c71278040@p1:4:2:i0",
+     "codes": [
+      71278040
+     ],
+     "code": 71278040,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 71278040,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "race:CYBERSE",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "电子界族怪兽2只",
+       "source": 61668670,
+       "kind": "link",
+       "link_rating": 2,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "race:CYBERSE"
+         ],
+         "count": 2,
+         "at_least": false,
+         "distinct_codes": false,
+         "link_rating": 2
+        }
+       ]
+      },
+      "material_used_total": 2,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "电子界族怪兽2只"
+      }
+     },
+     "orig_step": 140
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c59859086@p1:4:5:i0",
+     "codes": [
+      59859086
+     ],
+     "code": 59859086,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 59859086,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "race:CYBERSE",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "电子界族怪兽2只",
+       "source": 61668670,
+       "kind": "link",
+       "link_rating": 2,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "race:CYBERSE"
+         ],
+         "count": 2,
+         "at_least": false,
+         "distinct_codes": false,
+         "link_rating": 2
+        }
+       ]
+      },
+      "material_used_total": 2,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "电子界族怪兽2只"
+      }
+     },
+     "orig_step": 141
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/5",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 5,
+     "value": null,
+     "cards": [],
+     "orig_step": 142
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c61668670:4:5:d986698720",
+     "codes": [
+      61668670
+     ],
+     "code": 61668670,
+     "desc": 986698720,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 61668670,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 147
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 61668670,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      61668670
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      46947713
+     ],
+     "consume": true
+    },
+    {
+     "var": "v2",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 2,
+     "matched": [
+      3723262,
+      59859086
+     ],
+     "matched_counts": {
+      "3723262": 1,
+      "59859086": 1
+     },
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "61668670:986698720",
+     "matched": [
+      "61668670:986698720"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 61668670,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 3723262,
+     "zone": "grave",
+     "count": 1
+    },
+    {
+     "var": "o3",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14004:0",
+    "E2:14004:1",
+    "E2:14004:2",
+    "E2:14004:3"
+   ],
+   "source": {
+    "seed": 14002,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 138,
+    "boundary_end": 150,
+    "rooted": false,
+    "source_tag": "E2:14002:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 61668670,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       61668670
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       46947713
+      ],
+      "consume": true
+     },
+     {
+      "var": "v2",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 2,
+      "matched": [
+       3723262,
+       59859086
+      ],
+      "matched_counts": {
+       "3723262": 1,
+       "59859086": 1
+      },
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "61668670:986698720",
+      "matched": [
+       "61668670:986698720"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 61668670,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 3723262,
+      "zone": "grave",
+      "count": 1
+     },
+     {
+      "var": "o3",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 71278040,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 141
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 59859086,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 141
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 61668670,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 144
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 46947713,
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "step": 150
+     }
+    ]
+   },
+   "restrictions": [
+    {
+     "kind": "extra_attack",
+     "source": 61668670
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "tactic_id": "t_7cd12b4bf0e7",
+   "stage": [
+    "body_on_field",
+    "restriction",
+    "single_decision"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "activate",
+     "label": "activate:c46947713:4:1:d751163408",
+     "codes": [
+      46947713
+     ],
+     "code": 46947713,
+     "desc": 751163408,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 46947713,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 153
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v1",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "mzone",
+     "count": 1,
+     "matched": [
+      46947713
+     ],
+     "consume": false
+    },
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "grave",
+     "count": 1,
+     "matched": [
+      59859086
+     ],
+     "consume": true
+    },
+    {
+     "var": null,
+     "kind": "effect_use",
+     "key": "46947713:751163408",
+     "matched": [
+      "46947713:751163408"
+     ],
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "mzone",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   "source": {
+    "seed": 14002,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 150,
+    "boundary_end": 156,
+    "rooted": false,
+    "source_tag": "E2:14002:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v1",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "mzone",
+      "count": 1,
+      "matched": [
+       46947713
+      ],
+      "consume": false
+     },
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "grave",
+      "count": 1,
+      "matched": [
+       59859086
+      ],
+      "consume": true
+     },
+     {
+      "var": null,
+      "kind": "effect_use",
+      "key": "46947713:751163408",
+      "matched": [
+       "46947713:751163408"
+      ],
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "mzone",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 59859086,
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "step": 156
+     }
+    ]
+   },
+   "restrictions": [
+    {
+     "kind": "special_summon_restriction",
+     "source": 46947713,
+     "scope": "any",
+     "allowed_race": "CYBERSE",
+     "text_fragment": "电子界族怪兽"
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "tactic_id": "t_11e7926b9baa",
+   "stage": [
+    "body_on_field",
+    "extra_deck_summon",
+    "grave_setup",
+    "multi_effect"
+   ],
+   "ops": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "type": "spsummon",
+     "label": "spsummon:c68934651:64:0",
+     "codes": [
+      68934651
+     ],
+     "code": 68934651,
+     "desc": null,
+     "player": 1,
+     "loc": 64,
+     "seq": 0,
+     "value": null,
+     "cards": [
+      {
+       "code": 68934651,
+       "player": 1,
+       "location": 64
+      }
+     ],
+     "orig_step": 159
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c46947713@p1:4:1:i0",
+     "codes": [
+      46947713
+     ],
+     "code": 46947713,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 46947713,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽3只以上",
+       "source": 68934651,
+       "kind": "link",
+       "link_rating": 5,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 3,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 5
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽3只以上"
+      }
+     },
+     "orig_step": 160
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c61668670@p1:4:5:i1",
+     "codes": [
+      61668670
+     ],
+     "code": 61668670,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 61668670,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽3只以上",
+       "source": 68934651,
+       "kind": "link",
+       "link_rating": 5,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 3,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 5
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽3只以上"
+      }
+     },
+     "orig_step": 161
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "type": "unselect_pick",
+     "label": "unselect_pick:c59859086@p1:4:2:i0",
+     "codes": [
+      59859086
+     ],
+     "code": 59859086,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": null,
+     "cards": [
+      {
+       "code": 59859086,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "role": {
+      "location": 4,
+      "zone": "mzone",
+      "patterns": [
+       "monster",
+       "effect_monster",
+       "zone:mzone"
+      ],
+      "count": 1,
+      "at_least": false,
+      "material_rule": {
+       "text": "效果怪兽3只以上",
+       "source": 68934651,
+       "kind": "link",
+       "link_rating": 5,
+       "unmodeled": false,
+       "parts": [
+        {
+         "patterns": [
+          "monster",
+          "effect_monster"
+         ],
+         "count": 3,
+         "at_least": true,
+         "distinct_codes": false,
+         "link_rating": 5
+        }
+       ]
+      },
+      "material_used_total": 3,
+      "evidence": {
+       "source": "card_text_rule",
+       "text": "效果怪兽3只以上"
+      }
+     },
+     "orig_step": 162
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "type": "place",
+     "label": "place:1/4/5",
+     "codes": [],
+     "code": null,
+     "desc": null,
+     "player": 1,
+     "loc": 4,
+     "seq": 5,
+     "value": null,
+     "cards": [],
+     "orig_step": 163
+    },
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "type": "yes",
+     "label": "yes:c68934651",
+     "codes": [
+      68934651
+     ],
+     "code": 68934651,
+     "desc": null,
+     "player": 1,
+     "loc": null,
+     "seq": null,
+     "value": "yes:c68934651",
+     "cards": [
+      {
+       "code": 68934651,
+       "player": 1,
+       "location": 4
+      }
+     ],
+     "orig_step": 166
+    }
+   ],
+   "inputs": [
+    {
+     "var": "v0",
+     "kind": "card",
+     "code": 68934651,
+     "zone": "extra",
+     "count": 1,
+     "matched": [
+      68934651
+     ],
+     "consume": true
+    },
+    {
+     "var": "v1",
+     "kind": "generic_card",
+     "zone": "mzone",
+     "count": 3,
+     "matched": [
+      46947713,
+      59859086,
+      61668670
+     ],
+     "matched_counts": {
+      "46947713": 1,
+      "59859086": 1,
+      "61668670": 1
+     },
+     "consume": true
+    }
+   ],
+   "outputs": [
+    {
+     "var": "o0",
+     "kind": "card",
+     "code": 68934651,
+     "zone": "mzone",
+     "count": 1
+    },
+    {
+     "var": "o1",
+     "kind": "card",
+     "code": 46947713,
+     "zone": "grave",
+     "count": 1
+    },
+    {
+     "var": "o2",
+     "kind": "card",
+     "code": 59859086,
+     "zone": "grave",
+     "count": 1
+    },
+    {
+     "var": "o3",
+     "kind": "card",
+     "code": 61668670,
+     "zone": "grave",
+     "count": 1
+    }
+   ],
+   "support_tags": [
+    "E2:14002:0",
+    "E2:14002:1",
+    "E2:14003:0",
+    "E2:14003:1"
+   ],
+   "source": {
+    "seed": 14002,
+    "mode": "E2",
+    "trajectory": 0,
+    "win": true,
+    "terminal": "win",
+    "boundary_start": 156,
+    "boundary_end": 168,
+    "rooted": false,
+    "source_tag": "E2:14002:0"
+   },
+   "binding": {
+    "inputs": [
+     {
+      "var": "v0",
+      "kind": "card",
+      "code": 68934651,
+      "zone": "extra",
+      "count": 1,
+      "matched": [
+       68934651
+      ],
+      "consume": true
+     },
+     {
+      "var": "v1",
+      "kind": "generic_card",
+      "zone": "mzone",
+      "count": 3,
+      "matched": [
+       46947713,
+       59859086,
+       61668670
+      ],
+      "matched_counts": {
+       "46947713": 1,
+       "59859086": 1,
+       "61668670": 1
+      },
+      "consume": true
+     }
+    ],
+    "outputs": [
+     {
+      "var": "o0",
+      "kind": "card",
+      "code": 68934651,
+      "zone": "mzone",
+      "count": 1
+     },
+     {
+      "var": "o1",
+      "kind": "card",
+      "code": 46947713,
+      "zone": "grave",
+      "count": 1
+     },
+     {
+      "var": "o2",
+      "kind": "card",
+      "code": 59859086,
+      "zone": "grave",
+      "count": 1
+     },
+     {
+      "var": "o3",
+      "kind": "card",
+      "code": 61668670,
+      "zone": "grave",
+      "count": 1
+     }
+    ],
+    "internal_moves": [
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 59859086,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 162
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 61668670,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 162
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 46947713,
+      "from_zone": "mzone",
+      "to_zone": "grave",
+      "step": 162
+     },
+     {
+      "from_var": null,
+      "to_var": null,
+      "relation": "internal_move",
+      "code": 68934651,
+      "from_zone": "extra",
+      "to_zone": "mzone",
+      "step": 165
+     }
+    ]
+   },
+   "restrictions": []
+  }
+ ],
+ "execution": {
+  "status": "win",
+  "win": true,
+  "verified": true,
+  "ops_done": 54,
+  "ops_total": 54,
+  "engine_steps": 135,
+  "elapsed": 0.0639,
+  "final_state": {
+   "lp": [
+    0,
+    8000
+   ],
+   "turn": 2,
+   "phase": 32,
+   "hand_codes": [
+    94145021
+   ],
+   "mzone_codes": [
+    68934651
+   ],
+   "grave_codes": [
+    20455229,
+    27182739,
+    30118811,
+    79015062,
+    86605184,
+    16360142,
+    36521307,
+    3723262,
+    85692042,
+    61668670,
+    59859086,
+    46947713,
+    16926971
+   ],
+   "restrictions": {
+    "cannot_ss": true,
+    "cannot_summon": false,
+    "cannot_activate": false
+   }
+  },
+  "route": [
+   {
+    "kind": "i",
+    "value": 7,
+    "label": "to_ep",
+    "pt": "SELECT_IDLECMD",
+    "ph": "63dd42d716f0dc4d",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "674e87c19dd7a30a",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "83905463d65b066d",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "44e87b1afa0347e3",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 65541,
+    "label": "activate:c79015062:2:4:d1264240992",
+    "pt": "SELECT_IDLECMD",
+    "ph": "e6a507503c7f8ef5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010800",
+    "label": "place:1/8/0",
+    "pt": "SELECT_PLACE",
+    "ph": "aa9954820ed7832d",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0103",
+    "label": "select:c86605184@p1:2:4",
+    "pt": "SELECT_CARD",
+    "ph": "356ca53295e3ee69",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010402",
+    "label": "place:1/4/2",
+    "pt": "SELECT_PLACE",
+    "ph": "124f13258eba48f2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "position:1",
+    "pt": "SELECT_POSITION",
+    "ph": "2ef6f88c28883db0",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0101",
+    "label": "select:c36521307@p1:1:1",
+    "pt": "SELECT_CARD",
+    "ph": "7a6340fa79c6caca",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "341b4222faf60569",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "0c697552f021c49b",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 65541,
+    "label": "activate:c36521307:2:0:d584340912",
+    "pt": "SELECT_IDLECMD",
+    "ph": "4f7d9f7510b58a2f",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0101",
+    "label": "select:c16360142@p1:1:1",
+    "pt": "SELECT_CARD",
+    "ph": "4dd649e6f28a17b2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010401",
+    "label": "place:1/4/1",
+    "pt": "SELECT_PLACE",
+    "ph": "6a4286b9e3932f46",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "position:1",
+    "pt": "SELECT_POSITION",
+    "ph": "024f9ce2776cebc2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "a5c77cef09a46ea7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "6807c3ec6203b197",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 196608,
+    "label": "summon:c20455229:2:3",
+    "pt": "SELECT_IDLECMD",
+    "ph": "a07bad81592ccf34",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010400",
+    "label": "place:1/4/0",
+    "pt": "SELECT_PLACE",
+    "ph": "df56050c045e2df5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "57ba5a8acaadea97",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "1da192bc1e27d1fe",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 196609,
+    "label": "spsummon:c85692042:64:5",
+    "pt": "SELECT_IDLECMD",
+    "ph": "845afebbb95c4006",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "020001",
+    "label": "select:c20455229@p1:4:0,c36521307@p1:4:1",
+    "pt": "SELECT_CARD",
+    "ph": "9469f93dbfa6bbe1",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010400",
+    "label": "place:1/4/0",
+    "pt": "SELECT_PLACE",
+    "ph": "092527fee923874c",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "position:1",
+    "pt": "SELECT_POSITION",
+    "ph": "98622b23a82d3977",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 0,
+    "label": "no:c85692042",
+    "pt": "SELECT_EFFECTYN",
+    "ph": "45d64ca4ced5054d",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "dd2ee22eb5a6e371",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "36b8f0ad99b683f4",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 65541,
+    "label": "activate:c30118811:2:2:d481900976",
+    "pt": "SELECT_IDLECMD",
+    "ph": "5091f3f1958aadc5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010403",
+    "label": "place:1/4/3",
+    "pt": "SELECT_PLACE",
+    "ph": "665cfbced49179e2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "position:1",
+    "pt": "SELECT_POSITION",
+    "ph": "614dd506d599ae24",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "yes:c30118811",
+    "pt": "SELECT_EFFECTYN",
+    "ph": "28c480039f8eff3f",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "efae42bcc8765a98",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0102",
+    "label": "select:c3723262@p1:1:2",
+    "pt": "SELECT_CARD",
+    "ph": "66f2199245a1ce0d",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "select:c27182739@p1:2:0",
+    "pt": "SELECT_CARD",
+    "ph": "2e5b3d7bfbf28e2e",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "5911673e9c522cf4",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "2478104f9e6a7dfb",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 327681,
+    "label": "spsummon:c46947713:64:8",
+    "pt": "SELECT_IDLECMD",
+    "ph": "4721968c8e0a9df2",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c85692042@p1:4:0:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "d6108eb4bf7d3201",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c86605184@p1:4:2:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "fa91e10468315809",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c30118811@p1:4:3:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "5e8ce8352551a1d4",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010405",
+    "label": "place:1/4/5",
+    "pt": "SELECT_PLACE",
+    "ph": "543702007fcef407",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 0,
+    "label": "no:c86605184",
+    "pt": "SELECT_EFFECTYN",
+    "ph": "31a0bec24bed9f00",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "dd2ee22eb5a6e371",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "36b8f0ad99b683f4",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 5,
+    "label": "activate:c3723262:2:0:d59572192",
+    "pt": "SELECT_IDLECMD",
+    "ph": "0f6847fc50539177",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0101",
+    "label": "select:c30118811@p1:16:5",
+    "pt": "SELECT_CARD",
+    "ph": "adda6bc39096166b",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010402",
+    "label": "place:1/4/2",
+    "pt": "SELECT_PLACE",
+    "ph": "124f13258eba48f2",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010401",
+    "label": "place:1/4/1",
+    "pt": "SELECT_PLACE",
+    "ph": "6a4286b9e3932f46",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "a5c77cef09a46ea7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "6807c3ec6203b197",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 524289,
+    "label": "spsummon:c16926971:64:11",
+    "pt": "SELECT_IDLECMD",
+    "ph": "d4b154d8be31c441",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "select:c30118811@p1:4:1",
+    "pt": "SELECT_CARD",
+    "ph": "ad894f1b00654dc7",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "020000",
+    "label": "select_sum:c3723262@4:2",
+    "pt": "SELECT_SUM",
+    "ph": "5e6e3a9fc4f6ff05",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010402",
+    "label": "place:1/4/2",
+    "pt": "SELECT_PLACE",
+    "ph": "124f13258eba48f2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "position:1",
+    "pt": "SELECT_POSITION",
+    "ph": "e28206df00c1a01d",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 0,
+    "label": "no:c16926971",
+    "pt": "SELECT_EFFECTYN",
+    "ph": "91a71862b4af6c44",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "dd2ee22eb5a6e371",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "36b8f0ad99b683f4",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 131073,
+    "label": "spsummon:c59859086:64:6",
+    "pt": "SELECT_IDLECMD",
+    "ph": "a1d321130ff982b4",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c16926971@p1:4:2:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "680d7e371903e1b6",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c46947713@p1:4:5:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "24cd686539bd3a7c",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010405",
+    "label": "place:1/4/5",
+    "pt": "SELECT_PLACE",
+    "ph": "543702007fcef407",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "dd2ee22eb5a6e371",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "36b8f0ad99b683f4",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 5,
+    "label": "activate:c59859086:4:5:d957745376",
+    "pt": "SELECT_IDLECMD",
+    "ph": "e03edd3a0e48cdab",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0101",
+    "label": "select:c3723262@p1:16:8",
+    "pt": "SELECT_CARD",
+    "ph": "acadcac0c49c8e35",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "efae42bcc8765a98",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010402",
+    "label": "place:1/4/2",
+    "pt": "SELECT_PLACE",
+    "ph": "124f13258eba48f2",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "a5c77cef09a46ea7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "6807c3ec6203b197",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 131073,
+    "label": "spsummon:c61668670:64:5",
+    "pt": "SELECT_IDLECMD",
+    "ph": "d4213f056191bc1b",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c3723262@p1:4:2:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "68b799a5b3d4c86e",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c59859086@p1:4:5:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "2c58730d41dc001e",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010405",
+    "label": "place:1/4/5",
+    "pt": "SELECT_PLACE",
+    "ph": "543702007fcef407",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "dd2ee22eb5a6e371",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "36b8f0ad99b683f4",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 5,
+    "label": "activate:c61668670:4:5:d986698720",
+    "pt": "SELECT_IDLECMD",
+    "ph": "5f8c6f04fae590ea",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "select:c46947713@p1:16:9",
+    "pt": "SELECT_CARD",
+    "ph": "910b3acf530aae49",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "efae42bcc8765a98",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "a5c77cef09a46ea7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "6807c3ec6203b197",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 5,
+    "label": "activate:c46947713:4:1:d751163408",
+    "pt": "SELECT_IDLECMD",
+    "ph": "b298698f8d62190c",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "select:c59859086@p1:16:10",
+    "pt": "SELECT_CARD",
+    "ph": "52fd4c2b4f3c61e3",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "efae42bcc8765a98",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "a5c77cef09a46ea7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "6807c3ec6203b197",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 65537,
+    "label": "spsummon:c68934651:64:3",
+    "pt": "SELECT_IDLECMD",
+    "ph": "9a063d7823b06a0d",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c46947713@p1:4:1:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "6fdf84e9ba7517bc",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c59859086@p1:4:2:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "5d39761ba170cd4e",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "0100",
+    "label": "unselect_pick:c61668670@p1:4:5:i0",
+    "pt": "SELECT_UNSELECT_CARD",
+    "ph": "ff282f7bfd6be967",
+    "player": 1
+   },
+   {
+    "kind": "b",
+    "value": "010405",
+    "label": "place:1/4/5",
+    "pt": "SELECT_PLACE",
+    "ph": "543702007fcef407",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "yes:c68934651",
+    "pt": "SELECT_EFFECTYN",
+    "ph": "916247b4fd0215d7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "efae42bcc8765a98",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "b11c3f11d3ebfdd4",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "32c3e1c681867a29",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 6,
+    "label": "to_bp",
+    "pt": "SELECT_IDLECMD",
+    "ph": "da72d84c4ba3718e",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "61860a2665d4f28b",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": 1,
+    "label": "attack:c68934651:5",
+    "pt": "SELECT_BATTLECMD",
+    "ph": "8c6a31404d919ea1",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "f575dafa08290517",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "68f88db88c96e26d",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "ed8da0ba06515234",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "cbab042eaa8ccb5f",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "e9c573f74da656c5",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "9c295866e61a4c7e",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "95d23b0c92bd260b",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "fc58f763a9c68390",
+    "player": 0
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "fa8d7a1fd96d66b7",
+    "player": 1
+   },
+   {
+    "kind": "i",
+    "value": -1,
+    "label": "no_chain",
+    "pt": "SELECT_CHAIN",
+    "ph": "012c94de2f8e45f6",
+    "player": 0
+   }
+  ]
+ },
+ "repair_attempts": [
+  {
+   "attempt": 1,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_83d43a5e4f8d",
+    "t_54f408e21da9",
+    "t_a4d68032cf8d",
+    "t_0434fdf79bb7",
+    "t_53b9e34287b2",
+    "t_08cb27cbf0b4",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 20,
+   "planner_elapsed": 0.0427,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 28,
+   "ops_total": 49,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 28,
+    "plan_step": 4,
+    "legal_labels": [
+     "spsummon:c52698008:64:4",
+     "spsummon:c61668670:64:5",
+     "spsummon:c46947713:64:6",
+     "activate:c59859086:4:5:d957745376",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [],
+   "marked_suspect": "t_a4d68032cf8d"
+  },
+  {
+   "attempt": 2,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_83d43a5e4f8d",
+    "t_54f408e21da9",
+    "t_62e56b5c0202",
+    "t_0434fdf79bb7",
+    "t_53b9e34287b2",
+    "t_08cb27cbf0b4",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 20,
+   "planner_elapsed": 0.031,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 28,
+   "ops_total": 49,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 28,
+    "plan_step": 4,
+    "legal_labels": [
+     "spsummon:c52698008:64:3",
+     "spsummon:c61668670:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c59859086:4:5:d957745376",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_a4d68032cf8d"
+   ],
+   "marked_suspect": "t_62e56b5c0202"
+  },
+  {
+   "attempt": 3,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_83d43a5e4f8d",
+    "t_54f408e21da9",
+    "t_ce3d73070f43",
+    "t_0434fdf79bb7",
+    "t_53b9e34287b2",
+    "t_08cb27cbf0b4",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 20,
+   "planner_elapsed": 0.0332,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 28,
+   "ops_total": 49,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 28,
+    "plan_step": 4,
+    "legal_labels": [
+     "spsummon:c52698008:64:3",
+     "spsummon:c61668670:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c59859086:4:5:d957745376",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d"
+   ],
+   "marked_suspect": "t_ce3d73070f43"
+  },
+  {
+   "attempt": 4,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_a728d81a41b7",
+    "t_54f408e21da9",
+    "t_53d2b3081f04",
+    "t_2324765f71ed",
+    "t_0434fdf79bb7",
+    "t_d8cb9b9042a8",
+    "t_730015e9cdab",
+    "t_b0152c56576b"
+   ],
+   "planner_nodes": 863,
+   "planner_elapsed": 1.0095,
+   "exec_status": "op_not_available",
+   "win": false,
+   "verified": null,
+   "ops_done": 17,
+   "ops_total": 63,
+   "failure": {
+    "type": "op_not_available",
+    "prompt": "SELECT_CARD",
+    "op_prompt": "SELECT_CARD",
+    "op_label": "select:c16360142@p1:16:3",
+    "op_type": "select",
+    "op_code": 16360142,
+    "pending_index": 17,
+    "plan_step": 2,
+    "legal_labels": [
+     "select:c85692042@p1:4:0",
+     "select:c86605184@p1:4:2"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_a728d81a41b7"
+  },
+  {
+   "attempt": 5,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_06591a682ba2",
+    "t_53d2b3081f04",
+    "t_54f408e21da9",
+    "t_2324765f71ed",
+    "t_0434fdf79bb7",
+    "t_d8cb9b9042a8",
+    "t_730015e9cdab",
+    "t_b0152c56576b"
+   ],
+   "planner_nodes": 844,
+   "planner_elapsed": 0.9678,
+   "exec_status": "op_not_available",
+   "win": false,
+   "verified": null,
+   "ops_done": 17,
+   "ops_total": 60,
+   "failure": {
+    "type": "op_not_available",
+    "prompt": "SELECT_CARD",
+    "op_prompt": "SELECT_CARD",
+    "op_label": "select:c16360142@p1:16:3",
+    "op_type": "select",
+    "op_code": 16360142,
+    "pending_index": 17,
+    "plan_step": 2,
+    "legal_labels": [
+     "select:c85692042@p1:4:0",
+     "select:c86605184@p1:4:2"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_06591a682ba2"
+  },
+  {
+   "attempt": 6,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_8cc1ddd51f55",
+    "t_0ce2abd54026",
+    "t_54f408e21da9",
+    "t_53b9e34287b2",
+    "t_0434fdf79bb7",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 2022,
+   "planner_elapsed": 2.3687,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 32,
+   "ops_total": 46,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 32,
+    "plan_step": 5,
+    "legal_labels": [
+     "spsummon:c52698008:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_53b9e34287b2"
+  },
+  {
+   "attempt": 7,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_8cc1ddd51f55",
+    "t_0ce2abd54026",
+    "t_54f408e21da9",
+    "t_255b7d4a5874",
+    "t_0434fdf79bb7",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 2022,
+   "planner_elapsed": 2.4801,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 32,
+   "ops_total": 46,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 32,
+    "plan_step": 5,
+    "legal_labels": [
+     "spsummon:c52698008:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_53b9e34287b2",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_255b7d4a5874"
+  },
+  {
+   "attempt": 8,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_8cc1ddd51f55",
+    "t_0ce2abd54026",
+    "t_54f408e21da9",
+    "t_5f364734ea5b",
+    "t_0434fdf79bb7",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 2022,
+   "planner_elapsed": 2.2354,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 32,
+   "ops_total": 46,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 32,
+    "plan_step": 5,
+    "legal_labels": [
+     "spsummon:c52698008:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_255b7d4a5874",
+    "t_53b9e34287b2",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_5f364734ea5b"
+  },
+  {
+   "attempt": 9,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_8cc1ddd51f55",
+    "t_0ce2abd54026",
+    "t_54f408e21da9",
+    "t_d1037268acb9",
+    "t_0434fdf79bb7",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 865,
+   "planner_elapsed": 0.9196,
+   "exec_status": "prompt_mismatch",
+   "win": false,
+   "verified": null,
+   "ops_done": 32,
+   "ops_total": 46,
+   "failure": {
+    "type": "prompt_mismatch",
+    "prompt": "SELECT_IDLECMD",
+    "op_prompt": "SELECT_PLACE",
+    "op_label": "place:1/4/5",
+    "op_type": "place",
+    "op_code": null,
+    "pending_index": 32,
+    "plan_step": 5,
+    "legal_labels": [
+     "spsummon:c61668670:64:4",
+     "spsummon:c46947713:64:6",
+     "activate:c3723262:2:0:d59572192",
+     "to_bp",
+     "to_ep"
+    ],
+    "turn": 2,
+    "phase": 4
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_255b7d4a5874",
+    "t_53b9e34287b2",
+    "t_5f364734ea5b",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43"
+   ],
+   "marked_suspect": "t_d1037268acb9"
+  },
+  {
+   "attempt": 10,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_54f408e21da9",
+    "t_2324765f71ed",
+    "t_0434fdf79bb7",
+    "t_d8cb9b9042a8",
+    "t_730015e9cdab",
+    "t_b0152c56576b"
+   ],
+   "planner_nodes": 251,
+   "planner_elapsed": 0.2666,
+   "exec_status": "goal_not_met",
+   "win": false,
+   "verified": null,
+   "ops_done": 53,
+   "ops_total": 53,
+   "failure": {
+    "type": "goal_not_met",
+    "prompt": "SELECT_BATTLECMD",
+    "opp_lp": 5000,
+    "attack_summary": {
+     "player": 1,
+     "attackers": [
+      {
+       "code": 68934651,
+       "sequence": 5,
+       "fid": 623,
+       "atk": 3000,
+       "can_attack": true,
+       "can_direct": true,
+       "extra_attack": 0,
+       "reasons": []
+      }
+     ],
+     "cap": 3000,
+     "safe": 0,
+     "player_blocked": false,
+     "player_announce": true,
+     "n_attackers": 1
+    }
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_255b7d4a5874",
+    "t_53b9e34287b2",
+    "t_5f364734ea5b",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_ce3d73070f43",
+    "t_d1037268acb9"
+   ],
+   "marked_suspect": "t_b0152c56576b"
+  },
+  {
+   "attempt": 11,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_54f408e21da9",
+    "t_2324765f71ed",
+    "t_0434fdf79bb7",
+    "t_d8cb9b9042a8",
+    "t_730015e9cdab",
+    "t_7cd12b4bf0e7",
+    "t_8237fb06a42b"
+   ],
+   "planner_nodes": 252,
+   "planner_elapsed": 0.2441,
+   "exec_status": "goal_not_met",
+   "win": false,
+   "verified": null,
+   "ops_done": 53,
+   "ops_total": 53,
+   "failure": {
+    "type": "goal_not_met",
+    "prompt": "SELECT_BATTLECMD",
+    "opp_lp": 5000,
+    "attack_summary": {
+     "player": 1,
+     "attackers": [
+      {
+       "code": 68934651,
+       "sequence": 5,
+       "fid": 623,
+       "atk": 3000,
+       "can_attack": true,
+       "can_direct": true,
+       "extra_attack": 0,
+       "reasons": []
+      }
+     ],
+     "cap": 3000,
+     "safe": 0,
+     "player_blocked": false,
+     "player_announce": true,
+     "n_attackers": 1
+    }
+   },
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_255b7d4a5874",
+    "t_53b9e34287b2",
+    "t_5f364734ea5b",
+    "t_62e56b5c0202",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_b0152c56576b",
+    "t_ce3d73070f43",
+    "t_d1037268acb9"
+   ],
+   "marked_suspect": "t_8237fb06a42b"
+  },
+  {
+   "attempt": 12,
+   "plan_ids": [
+    "t_4fdffa12adf4",
+    "t_26390acfddb9",
+    "t_54f408e21da9",
+    "t_2324765f71ed",
+    "t_0434fdf79bb7",
+    "t_d8cb9b9042a8",
+    "t_730015e9cdab",
+    "t_7cd12b4bf0e7",
+    "t_11e7926b9baa"
+   ],
+   "planner_nodes": 252,
+   "planner_elapsed": 0.2647,
+   "exec_status": "win",
+   "win": true,
+   "verified": true,
+   "ops_done": 54,
+   "ops_total": 54,
+   "failure": {},
+   "avoided_before": [
+    "t_06591a682ba2",
+    "t_255b7d4a5874",
+    "t_53b9e34287b2",
+    "t_5f364734ea5b",
+    "t_62e56b5c0202",
+    "t_8237fb06a42b",
+    "t_a4d68032cf8d",
+    "t_a728d81a41b7",
+    "t_b0152c56576b",
+    "t_ce3d73070f43",
+    "t_d1037268acb9"
+   ],
+   "win_step_index": 11
+  }
+ ],
+ "total_wall_elapsed": 11.633
+}

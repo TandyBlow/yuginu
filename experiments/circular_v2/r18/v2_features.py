@@ -114,6 +114,7 @@ def features(cid):
     m = meta(cid)
     allp = " ".join(sorted(provs))
     allr = " ".join(sorted(reqs))
+    names = provs | reqs
     feat = {
         "code": cid, "provisions": sorted(provs), "requirements": sorted(reqs),
         "special_summon": bool(provs & {"special_summon", "self_special_summon"}),
@@ -129,6 +130,14 @@ def features(cid):
         "level_change": "level_change" in provs,
         "attr_change": "attribute_change" in provs,
         "ss_restrict": "restrict_special_summon" in provs,
+        "cannot_attack": ("EFFECT_CANNOT_ATTACK" in names or
+                          "CANNOT_ATTACK" in names),
+        "attack_announce_restrict": ("EFFECT_CANNOT_ATTACK_ANNOUNCE" in names),
+        "cannot_direct_attack": any(
+            "CANNOT_DIRECT_ATTACK" in n for n in names),
+        "extra_attack": bool(names & {
+            "EFFECT_EXTRA_ATTACK", "EFFECT_EXTRA_ATTACK_MONSTER"}),
+        "direct_attack": "EFFECT_DIRECT_ATTACK" in names,
         "attack_restrict": ("CANNOT_ATTACK" in allp or
                             "CANNOT_ATTACK" in allr),
         "activate_restrict": "restrict_activate" in provs,

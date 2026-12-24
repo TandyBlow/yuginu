@@ -40,13 +40,8 @@ def _idle_rank(choice, snap, attacker, visible_cap):
 def attack_cap(snap, attacker):
     if not snap or not snap.get("atkdef"):
         return None
-    rows = snap["atkdef"].get(str(attacker), [])
-    total = 0
-    for r in rows:
-        pos = r.get("position", 0)
-        if pos & 0x1 and not (pos & 0x8):
-            total += max(0, r.get("atk", 0))
-    return total
+    from ..attack_rules import attack_summary
+    return attack_summary(snap, attacker)["cap"]
 
 
 def _card_rank(choice, attacker):

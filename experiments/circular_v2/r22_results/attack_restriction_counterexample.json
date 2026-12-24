@@ -1,0 +1,367 @@
+{
+ "ok": true,
+ "opp_lp": 1200,
+ "root_len": 5,
+ "prefix": [
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "aba7a6dfa05f1780",
+   "player": 0
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "df2eb6ee4932ae8d",
+   "player": 0
+  },
+  {
+   "kind": "i",
+   "value": 7,
+   "label": "to_ep",
+   "pt": "SELECT_IDLECMD",
+   "ph": "81397031d03adcaa",
+   "player": 0
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "674e87c19dd7a30a",
+   "player": 1
+  },
+  {
+   "kind": "i",
+   "value": -1,
+   "label": "no_chain",
+   "pt": "SELECT_CHAIN",
+   "ph": "5d6589357165e95c",
+   "player": 0
+  }
+ ],
+ "steps": [
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_IDLECMD",
+   "player": 1,
+   "label": "activate:c36521307:2:0:d584340912"
+  },
+  {
+   "pt": "SELECT_CARD",
+   "player": 1,
+   "label": "select:c27182739@p1:1:0"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_PLACE",
+   "player": 1,
+   "label": "place:1/4/2"
+  },
+  {
+   "pt": "SELECT_POSITION",
+   "player": 1,
+   "label": "position:1"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_IDLECMD",
+   "player": 1,
+   "label": "activate:c16360142:2:0:d0"
+  },
+  {
+   "pt": "SELECT_CARD",
+   "player": 1,
+   "label": "select:c36521307@p1:4:2"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_PLACE",
+   "player": 1,
+   "label": "place:1/4/0"
+  },
+  {
+   "pt": "SELECT_POSITION",
+   "player": 1,
+   "label": "position:1"
+  },
+  {
+   "pt": "SELECT_EFFECTYN",
+   "player": 1,
+   "label": "yes:c36521307"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CARD",
+   "player": 1,
+   "label": "select:c87804365@p1:1:0"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 1,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_IDLECMD",
+   "player": 1,
+   "label": "to_bp"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  },
+  {
+   "pt": "SELECT_CHAIN",
+   "player": 0,
+   "label": "no_chain"
+  }
+ ],
+ "legal_labels": [
+  "attack:c36521307:2",
+  "to_m2",
+  "to_ep"
+ ],
+ "attack_options": [
+  "attack:c36521307:2"
+ ],
+ "old_field_attack": 1500,
+ "old_verified": true,
+ "new_attack_summary": {
+  "player": 1,
+  "attackers": [
+   {
+    "code": 36521307,
+    "sequence": 2,
+    "fid": 502,
+    "atk": 500,
+    "can_attack": true,
+    "can_direct": true,
+    "extra_attack": 0,
+    "reasons": []
+   },
+   {
+    "code": 16360142,
+    "sequence": 0,
+    "fid": 515,
+    "atk": 1000,
+    "can_attack": false,
+    "can_direct": false,
+    "extra_attack": 0,
+    "reasons": [
+     "cannot_attack"
+    ]
+   }
+  ],
+  "cap": 500,
+  "safe": 0,
+  "player_blocked": false,
+  "player_announce": true,
+  "n_attackers": 1
+ },
+ "new_goal": {
+  "kind": "battle_damage",
+  "target": 1200,
+  "current_bound": 1200,
+  "verified_lower_bound": 0,
+  "optimistic_upper_bound": 1200,
+  "verified": false,
+  "can_finish_optimistic": true,
+  "basis": {
+   "field_atk": 500,
+   "field_safe_atk": 0,
+   "field_all_atk": 1500,
+   "field_attackers": 1,
+   "attack_restrictions": {
+    "player_blocked": false,
+    "player_announce": true,
+    "monsters": [
+     {
+      "code": 16360142,
+      "sequence": 0,
+      "fid": 515,
+      "atk": 1000,
+      "can_attack": false,
+      "can_direct": false,
+      "extra_attack": 0,
+      "reasons": [
+       "cannot_attack"
+      ]
+     }
+    ]
+   },
+   "hand_atk": 2500,
+   "hand_bodies": 4,
+   "extra_atk": 2000,
+   "extra_code": 88021907,
+   "verified": "safe attack cap (runtime attack restrictions applied)",
+   "optimistic": "adds unverified hand summons and extra targets"
+  }
+ },
+ "public_attack_state": {
+  "player": 1,
+  "attackers": [
+   {
+    "code": 36521307,
+    "sequence": 2,
+    "fid": 502,
+    "atk": 500,
+    "can_attack": true,
+    "can_direct": true,
+    "extra_attack": 0,
+    "reasons": []
+   },
+   {
+    "code": 16360142,
+    "sequence": 0,
+    "fid": 515,
+    "atk": 1000,
+    "can_attack": false,
+    "can_direct": false,
+    "extra_attack": 0,
+    "reasons": [
+     "cannot_attack"
+    ]
+   }
+  ],
+  "cap": 500,
+  "safe": 0,
+  "player_blocked": false,
+  "player_announce": true,
+  "n_attackers": 1
+ },
+ "mzone": [
+  [
+   36521307,
+   2,
+   1,
+   502
+  ],
+  [
+   16360142,
+   0,
+   1,
+   515
+  ]
+ ],
+ "player_effects": [
+  [
+   1130,
+   2058,
+   2
+  ],
+  [
+   86,
+   2,
+   2
+  ],
+  [
+   22,
+   2,
+   2
+  ]
+ ],
+ "dyn_effects": {
+  "502": [
+   [
+    100,
+    1,
+    0,
+    0,
+    2
+   ]
+  ],
+  "515": [
+   [
+    85,
+    1,
+    0,
+    1024,
+    2
+   ]
+  ]
+ },
+ "snapshot_keys": [
+  "activity",
+  "atkdef",
+  "blocked_effects",
+  "chain",
+  "deck_counts",
+  "deck_order",
+  "dyn_effects",
+  "flags",
+  "lp",
+  "normal_summon_activity",
+  "phase",
+  "player_effects",
+  "raw",
+  "restrictions",
+  "turn_count",
+  "turn_player",
+  "zones"
+ ]
+}

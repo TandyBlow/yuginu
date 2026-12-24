@@ -94,6 +94,8 @@ def _idle_rank(choice, obs, player, ctx, cap):
         atk = m.get("atk_eff", 0)
         bonus = 100.0 if f.get("special_summon") else 0.0
         pen = 60.0 if f.get("attack_restrict") else 0.0
+        if f.get("ss_restrict"):
+            pen += 30.0
         lv = m.get("level", 0)
         trib = 0 if lv <= 4 else (1 if lv <= 6 else 2)
         if pref == "summon":
