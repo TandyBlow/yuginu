@@ -67,13 +67,15 @@ def parse_prompt(m):
                            "release_param": p[5 + 8 * i + 7]} for i in range(n)]
     elif t == 16:
         n = p[1]
-        d.update(player=p[0], count=n, spe_count=p[2], forced=False)
+        d.update(player=p[0], count=n, spe_count=p[2], forced=False,
+                 hint_timing=[u32(p, 3), u32(p, 7)] if len(p) >= 11 else [])
         d["chains"] = [{
             "edesc": p[11 + 14 * i],
+            "flag": p[12 + 14 * i],
             "code": u32(p, 13 + 14 * i),
             "info": info(u32(p, 17 + 14 * i)),
             "desc": u32(p, 21 + 14 * i),
-        } for i in range(n)]
+        } for i in range(n) if len(p) >= 11 + 14 * (i + 1)]
     elif t in (18, 24):
         d.update(player=p[0], count=p[1], flag=u32(p, 2))
     elif t == 19:

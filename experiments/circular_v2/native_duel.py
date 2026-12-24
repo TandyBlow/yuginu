@@ -148,7 +148,7 @@ class DuelSession:
         if choice["kind"] == "i":
             self.core.dll.set_responsei(self.core.duel, int(choice["value"]))
         else:
-            buf = C.create_string_buffer(bytes(choice["value"]), 256)
+            buf = C.create_string_buffer(bytes(choice["value"]), 512)
             self.core.dll.set_responseb(self.core.duel, buf)
 
     def snapshot(self):

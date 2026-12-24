@@ -65,7 +65,12 @@ def choices(p):
         for i, e in enumerate(p["activate"]):
             out.append(_i((i << 16) | 0, f"activate:c{e['code']}:{e['location']}:{e['sequence']}", [_from_entry(e)]))
         for i, e in enumerate(p["attack"]):
-            out.append(_i((i << 16) | 1, f"attack:c{e['code']}:{e['sequence']}"))
+            c = _i((i << 16) | 1, f"attack:c{e['code']}:{e['sequence']}",
+                   [_from_entry(e)])
+            c["direct"] = e.get("direct", False)
+            c["sequence"] = e["sequence"]
+            c["code"] = e["code"]
+            out.append(c)
         if p.get("to_m2"):
             out.append(_i(2, "to_m2"))
         if p.get("to_ep"):

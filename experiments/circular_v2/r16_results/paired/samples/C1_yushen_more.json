@@ -1,0 +1,2247 @@
+{
+ "pair": "C1_yushen_more",
+ "samples": [
+  {
+   "pair": "C1_yushen_more",
+   "seed": 1,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     70088809,
+     13597785,
+     12375297,
+     13597785,
+     42141493
+    ],
+    "expected_opp_opening": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493
+    ],
+    "expected_next_draw_self": 23434538,
+    "expected_next_draw_opp": 14558127,
+    "seed": 1
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     70088809,
+     13597785,
+     10266279,
+     13597785,
+     42141493
+    ],
+    "expected_opp_opening": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493
+    ],
+    "expected_next_draw_self": 59438930,
+    "expected_next_draw_opp": 14558127,
+    "seed": 1
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       1700
+      ],
+      [
+       0,
+       1700
+      ],
+      [
+       1,
+       500
+      ],
+      [
+       0,
+       1700
+      ]
+     ],
+     "attacks": 4,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        42141493,
+        30118811,
+        20455229,
+        14558127,
+        42141493
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        70088809,
+        13597785,
+        12375297,
+        13597785,
+        42141493
+       ]
+      }
+     ],
+     "final_lp": [
+      2900,
+      7500
+     ],
+     "prompts": 209,
+     "action_count": 209,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.442
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 11,
+     "budget": 3,
+     "elapsed_sec": 0.186,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.245,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 6,
+     "budget": 2,
+     "elapsed_sec": 0.19,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       300
+      ],
+      [
+       0,
+       1900
+      ],
+      [
+       0,
+       2500
+      ]
+     ],
+     "attacks": 4,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        42141493,
+        30118811,
+        20455229,
+        14558127,
+        42141493
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        70088809,
+        13597785,
+        10266279,
+        13597785,
+        42141493
+       ]
+      }
+     ],
+     "final_lp": [
+      3600,
+      7700
+     ],
+     "prompts": 192,
+     "action_count": 192,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.482
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 14,
+     "budget": 3,
+     "elapsed_sec": 0.297,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.222,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.263,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.17
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 2,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     97268402,
+     59581480,
+     42141493,
+     97268402,
+     14558127
+    ],
+    "expected_opp_opening": [
+     87804365,
+     73642296,
+     23434538,
+     20455229,
+     3723262
+    ],
+    "expected_next_draw_self": 24092792,
+    "expected_next_draw_opp": 30118811,
+    "seed": 2
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     97268402,
+     59581480,
+     10266279,
+     97268402,
+     14558127
+    ],
+    "expected_opp_opening": [
+     87804365,
+     73642296,
+     23434538,
+     20455229,
+     3723262
+    ],
+    "expected_next_draw_self": 97556336,
+    "expected_next_draw_opp": 30118811,
+    "seed": 2
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       1700
+      ],
+      [
+       0,
+       1500
+      ],
+      [
+       0,
+       1000
+      ],
+      [
+       0,
+       200
+      ]
+     ],
+     "attacks": 4,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        87804365,
+        73642296,
+        23434538,
+        20455229,
+        3723262
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        97268402,
+        59581480,
+        42141493,
+        97268402,
+        14558127
+       ]
+      }
+     ],
+     "final_lp": [
+      3600,
+      8000
+     ],
+     "prompts": 281,
+     "action_count": 281,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.508
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 11,
+     "budget": 3,
+     "elapsed_sec": 0.311,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.221,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 11,
+     "budget": 2,
+     "elapsed_sec": 0.271,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       1800
+      ],
+      [
+       0,
+       2400
+      ],
+      [
+       0,
+       1000
+      ]
+     ],
+     "attacks": 3,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        87804365,
+        73642296,
+        23434538,
+        20455229,
+        3723262
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        97268402,
+        59581480,
+        10266279,
+        97268402,
+        14558127
+       ]
+      }
+     ],
+     "final_lp": [
+      2800,
+      8000
+     ],
+     "prompts": 269,
+     "action_count": 269,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.473
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 12,
+     "budget": 3,
+     "elapsed_sec": 0.235,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 8,
+     "budget": 2,
+     "elapsed_sec": 0.186,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.23,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.33
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 3,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     59581480,
+     64491754,
+     70488851,
+     59581480,
+     97268402
+    ],
+    "expected_opp_opening": [
+     36521307,
+     3723262,
+     42141493,
+     71278040,
+     87804365
+    ],
+    "expected_next_draw_self": 9742784,
+    "expected_next_draw_opp": 74652966,
+    "seed": 3
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     59581480,
+     24092792,
+     70488851,
+     59581480,
+     97268402
+    ],
+    "expected_opp_opening": [
+     36521307,
+     3723262,
+     42141493,
+     71278040,
+     87804365
+    ],
+    "expected_next_draw_self": 23434538,
+    "expected_next_draw_opp": 74652966,
+    "seed": 3
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       300
+      ],
+      [
+       1,
+       2300
+      ]
+     ],
+     "attacks": 2,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        36521307,
+        3723262,
+        42141493,
+        71278040,
+        87804365
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        59581480,
+        64491754,
+        70488851,
+        59581480,
+        97268402
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      5400
+     ],
+     "prompts": 247,
+     "action_count": 247,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.456
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 17,
+     "budget": 3,
+     "elapsed_sec": 0.193,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 8,
+     "budget": 2,
+     "elapsed_sec": 0.261,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.292,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       2300
+      ]
+     ],
+     "attacks": 1,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        36521307,
+        3723262,
+        42141493,
+        71278040,
+        87804365
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        59581480,
+        24092792,
+        70488851,
+        59581480,
+        97268402
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      5700
+     ],
+     "prompts": 231,
+     "action_count": 231,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.665
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 14,
+     "budget": 3,
+     "elapsed_sec": 0.241,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.372,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.27,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 4.19
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 4,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     97268402,
+     97268402,
+     97268402,
+     42141493,
+     70088809
+    ],
+    "expected_opp_opening": [
+     17946349,
+     73642296,
+     30118811,
+     65681983,
+     42141493
+    ],
+    "expected_next_draw_self": 42141493,
+    "expected_next_draw_opp": 14558127,
+    "seed": 4
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     94145021,
+     97268402,
+     97268402,
+     10266279,
+     70088809
+    ],
+    "expected_opp_opening": [
+     17946349,
+     73642296,
+     30118811,
+     65681983,
+     42141493
+    ],
+    "expected_next_draw_self": 42141493,
+    "expected_next_draw_opp": 14558127,
+    "seed": 4
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       2200
+      ]
+     ],
+     "attacks": 1,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        17946349,
+        73642296,
+        30118811,
+        65681983,
+        42141493
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        97268402,
+        97268402,
+        97268402,
+        42141493,
+        70088809
+       ]
+      }
+     ],
+     "final_lp": [
+      5800,
+      8000
+     ],
+     "prompts": 255,
+     "action_count": 255,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.557
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 11,
+     "budget": 3,
+     "elapsed_sec": 0.228,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.304,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.256,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       800
+      ],
+      [
+       0,
+       1700
+      ]
+     ],
+     "attacks": 3,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        17946349,
+        73642296,
+        30118811,
+        65681983,
+        42141493
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        94145021,
+        97268402,
+        97268402,
+        10266279,
+        70088809
+       ]
+      }
+     ],
+     "final_lp": [
+      6300,
+      7200
+     ],
+     "prompts": 183,
+     "action_count": 183,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.807
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 14,
+     "budget": 3,
+     "elapsed_sec": 0.457,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.407,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.37,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 4.55
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 5,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     70088809,
+     70088809,
+     59581480,
+     70488851,
+     42141493
+    ],
+    "expected_opp_opening": [
+     87804365,
+     89558743,
+     10045474,
+     71278040,
+     14558127
+    ],
+    "expected_next_draw_self": 25661743,
+    "expected_next_draw_opp": 36521307,
+    "seed": 5
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     70088809,
+     70088809,
+     59581480,
+     25661743,
+     42141493
+    ],
+    "expected_opp_opening": [
+     87804365,
+     89558743,
+     10045474,
+     71278040,
+     14558127
+    ],
+    "expected_next_draw_self": 25661743,
+    "expected_next_draw_opp": 36521307,
+    "seed": 5
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       300
+      ]
+     ],
+     "attacks": 2,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        87804365,
+        89558743,
+        10045474,
+        71278040,
+        14558127
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        70088809,
+        70088809,
+        59581480,
+        70488851,
+        42141493
+       ]
+      }
+     ],
+     "final_lp": [
+      7700,
+      8000
+     ],
+     "prompts": 195,
+     "action_count": 195,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.525
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 12,
+     "budget": 3,
+     "elapsed_sec": 0.303,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.271,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.324,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       2200
+      ],
+      [
+       0,
+       3100
+      ]
+     ],
+     "attacks": 2,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        87804365,
+        89558743,
+        10045474,
+        71278040,
+        14558127
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        70088809,
+        70088809,
+        59581480,
+        25661743,
+        42141493
+       ]
+      }
+     ],
+     "final_lp": [
+      2700,
+      8000
+     ],
+     "prompts": 185,
+     "action_count": 185,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.606
+    },
+    "turn2_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 10,
+     "budget": 3,
+     "elapsed_sec": 0.297,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.237,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.324,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 4.26
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 6,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     42141493,
+     70488851,
+     59438930,
+     97268402,
+     12375297
+    ],
+    "expected_opp_opening": [
+     79015062,
+     71278040,
+     89558743,
+     71278040,
+     14558127
+    ],
+    "expected_next_draw_self": 97268402,
+    "expected_next_draw_opp": 30118811,
+    "seed": 6
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     10266279,
+     25661743,
+     14558127,
+     97268402,
+     10266279
+    ],
+    "expected_opp_opening": [
+     79015062,
+     71278040,
+     89558743,
+     71278040,
+     14558127
+    ],
+    "expected_next_draw_self": 94145021,
+    "expected_next_draw_opp": 30118811,
+    "seed": 6
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [],
+     "attacks": 2,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        79015062,
+        71278040,
+        89558743,
+        71278040,
+        14558127
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        42141493,
+        70488851,
+        59438930,
+        97268402,
+        12375297
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      8000
+     ],
+     "prompts": 148,
+     "action_count": 148,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.595
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 12,
+     "budget": 3,
+     "elapsed_sec": 0.31,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.281,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 5,
+     "budget": 2,
+     "elapsed_sec": 0.213,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [],
+     "attacks": 3,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        79015062,
+        71278040,
+        89558743,
+        71278040,
+        14558127
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        10266279,
+        25661743,
+        14558127,
+        97268402,
+        10266279
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      8000
+     ],
+     "prompts": 157,
+     "action_count": 157,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.616
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 2
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 10,
+     "budget": 3,
+     "elapsed_sec": 0.342,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.263,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 5,
+     "budget": 2,
+     "elapsed_sec": 0.294,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.8
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 7,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     59581480,
+     14558127,
+     10266279,
+     70488851,
+     24092792
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136
+    ],
+    "expected_next_draw_self": 12375297,
+    "expected_next_draw_opp": 59438930,
+    "seed": 7
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     59581480,
+     14558127,
+     64491754,
+     25661743,
+     97556336
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136
+    ],
+    "expected_next_draw_self": 12375297,
+    "expected_next_draw_opp": 59438930,
+    "seed": 7
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       300
+      ]
+     ],
+     "attacks": 2,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        65681983,
+        71278040,
+        10045474,
+        30118811,
+        57160136
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        59581480,
+        14558127,
+        10266279,
+        70488851,
+        24092792
+       ]
+      }
+     ],
+     "final_lp": [
+      7700,
+      8000
+     ],
+     "prompts": 204,
+     "action_count": 204,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.548
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 15,
+     "budget": 3,
+     "elapsed_sec": 0.299,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.262,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.289,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       3200
+      ],
+      [
+       0,
+       500
+      ],
+      [
+       0,
+       500
+      ]
+     ],
+     "attacks": 3,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        65681983,
+        71278040,
+        10045474,
+        30118811,
+        57160136
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        59581480,
+        14558127,
+        64491754,
+        25661743,
+        97556336
+       ]
+      }
+     ],
+     "final_lp": [
+      3800,
+      8000
+     ],
+     "prompts": 211,
+     "action_count": 211,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.521
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 5
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 10,
+     "budget": 3,
+     "elapsed_sec": 0.238,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.246,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.261,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.54
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 8,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     13597785,
+     56651978,
+     12375297,
+     94145021,
+     64491754
+    ],
+    "expected_opp_opening": [
+     89558743,
+     65681983,
+     94145021,
+     59438930,
+     20455229
+    ],
+    "expected_next_draw_self": 59438930,
+    "expected_next_draw_opp": 73642296,
+    "seed": 8
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     13597785,
+     56651978,
+     12375297,
+     94145021,
+     64491754
+    ],
+    "expected_opp_opening": [
+     89558743,
+     65681983,
+     94145021,
+     59438930,
+     20455229
+    ],
+    "expected_next_draw_self": 14558127,
+    "expected_next_draw_opp": 73642296,
+    "seed": 8
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       300
+      ]
+     ],
+     "attacks": 1,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        89558743,
+        65681983,
+        94145021,
+        59438930,
+        20455229
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        13597785,
+        56651978,
+        12375297,
+        94145021,
+        64491754
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      7700
+     ],
+     "prompts": 115,
+     "action_count": 115,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.431
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 6,
+     "budget": 3,
+     "elapsed_sec": 0.24,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 5,
+     "budget": 2,
+     "elapsed_sec": 0.19,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.231,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       1,
+       300
+      ]
+     ],
+     "attacks": 1,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        89558743,
+        65681983,
+        94145021,
+        59438930,
+        20455229
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        13597785,
+        56651978,
+        12375297,
+        94145021,
+        64491754
+       ]
+      }
+     ],
+     "final_lp": [
+      8000,
+      7700
+     ],
+     "prompts": 115,
+     "action_count": 115,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.444
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 6,
+     "budget": 3,
+     "elapsed_sec": 0.193,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 5,
+     "budget": 2,
+     "elapsed_sec": 0.274,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.232,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.28
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 9,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     70088809,
+     97556336,
+     14558127,
+     59581480,
+     14558127
+    ],
+    "expected_opp_opening": [
+     71278040,
+     73642296,
+     27182739,
+     30118811,
+     3723262
+    ],
+    "expected_next_draw_self": 97268402,
+    "expected_next_draw_opp": 89558743,
+    "seed": 9
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     97268402,
+     97556336,
+     14558127,
+     59581480,
+     14558127
+    ],
+    "expected_opp_opening": [
+     71278040,
+     73642296,
+     27182739,
+     30118811,
+     3723262
+    ],
+    "expected_next_draw_self": 97268402,
+    "expected_next_draw_opp": 89558743,
+    "seed": 9
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "WIN_SELF",
+     "winner": 1,
+     "win_reason": 1,
+     "turns": 4,
+     "damage": [
+      [
+       0,
+       2300
+      ],
+      [
+       0,
+       1500
+      ],
+      [
+       0,
+       1500
+      ],
+      [
+       0,
+       1600
+      ],
+      [
+       0,
+       1500
+      ]
+     ],
+     "attacks": 5,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        71278040,
+        73642296,
+        27182739,
+        30118811,
+        3723262
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        70088809,
+        97556336,
+        14558127,
+        59581480,
+        14558127
+       ]
+      }
+     ],
+     "final_lp": [
+      -400,
+      6500
+     ],
+     "prompts": 277,
+     "action_count": 277,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.466
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 2
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 9,
+     "budget": 3,
+     "elapsed_sec": 0.194,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.275,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.208,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "TURN_LIMIT",
+     "winner": null,
+     "win_reason": null,
+     "turns": 5,
+     "damage": [
+      [
+       0,
+       1200
+      ],
+      [
+       0,
+       3100
+      ]
+     ],
+     "attacks": 3,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        71278040,
+        73642296,
+        27182739,
+        30118811,
+        3723262
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        97268402,
+        97556336,
+        14558127,
+        59581480,
+        14558127
+       ]
+      }
+     ],
+     "final_lp": [
+      3700,
+      8000
+     ],
+     "prompts": 251,
+     "action_count": 251,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.532
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 2
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 10,
+     "budget": 3,
+     "elapsed_sec": 0.305,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 9,
+     "budget": 2,
+     "elapsed_sec": 0.241,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 7,
+     "budget": 2,
+     "elapsed_sec": 0.274,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.38
+  },
+  {
+   "pair": "C1_yushen_more",
+   "seed": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base_meta": {
+    "expected_self_opening": [
+     14558127,
+     56651978,
+     56651978,
+     97268402,
+     85976588
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     23434538,
+     94145021,
+     14025912
+    ],
+    "expected_next_draw_self": 59581480,
+    "expected_next_draw_opp": 89558743,
+    "seed": 10
+   },
+   "mod_meta": {
+    "expected_self_opening": [
+     14558127,
+     56651978,
+     56651978,
+     97268402,
+     85976588
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     23434538,
+     94145021,
+     14025912
+    ],
+    "expected_next_draw_self": 59581480,
+    "expected_next_draw_opp": 89558743,
+    "seed": 10
+   },
+   "base": {
+    "deck": "耀圣.ydk",
+    "rollout": {
+     "status": "WIN_SELF",
+     "winner": 1,
+     "win_reason": 1,
+     "turns": 4,
+     "damage": [
+      [
+       0,
+       1700
+      ],
+      [
+       0,
+       2000
+      ],
+      [
+       0,
+       2200
+      ],
+      [
+       0,
+       1900
+      ],
+      [
+       0,
+       2000
+      ]
+     ],
+     "attacks": 5,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        65681983,
+        71278040,
+        23434538,
+        94145021,
+        14025912
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        14558127,
+        56651978,
+        56651978,
+        97268402,
+        85976588
+       ]
+      }
+     ],
+     "final_lp": [
+      -1800,
+      8000
+     ],
+     "prompts": 210,
+     "action_count": 210,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.669
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 6,
+     "budget": 3,
+     "elapsed_sec": 0.307,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.239,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.222,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "mod": {
+    "deck": "C1_yushen_more.ydk",
+    "rollout": {
+     "status": "WIN_SELF",
+     "winner": 1,
+     "win_reason": 1,
+     "turns": 4,
+     "damage": [
+      [
+       0,
+       1700
+      ],
+      [
+       0,
+       2000
+      ],
+      [
+       0,
+       2200
+      ],
+      [
+       0,
+       1900
+      ],
+      [
+       0,
+       2100
+      ]
+     ],
+     "attacks": 5,
+     "opening_draws": [
+      {
+       "player": 0,
+       "count": 5,
+       "codes": [
+        65681983,
+        71278040,
+        23434538,
+        94145021,
+        14025912
+       ]
+      },
+      {
+       "player": 1,
+       "count": 5,
+       "codes": [
+        14558127,
+        56651978,
+        56651978,
+        97268402,
+        85976588
+       ]
+      }
+     ],
+     "final_lp": [
+      -1900,
+      8000
+     ],
+     "prompts": 243,
+     "action_count": 243,
+     "replay_ok": true,
+     "fallback_scripts": [],
+     "elapsed_sec": 0.659
+    },
+    "turn_prefix": {
+     "status": "OK",
+     "prompts": 8
+    },
+    "current_lethal": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 3,
+     "engine_steps": 6,
+     "budget": 3,
+     "elapsed_sec": 0.325,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "interference_one": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.259,
+     "exhaustive": null,
+     "replay_ok": null
+    },
+    "next_turn_threat": {
+     "status": "BUDGET_EXHAUSTED",
+     "lethal": null,
+     "expansions": 2,
+     "engine_steps": 3,
+     "budget": 2,
+     "elapsed_sec": 0.292,
+     "exhaustive": null,
+     "replay_ok": null,
+     "turn": 3
+    }
+   },
+   "sample_elapsed_sec": 3.95
+  }
+ ]
+}

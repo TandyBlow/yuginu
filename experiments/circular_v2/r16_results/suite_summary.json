@@ -1,0 +1,508 @@
+{
+ "schema": "r16_suite_v1",
+ "out_dir": "experiments/circular_v2/r16_results",
+ "sections": {
+  "solver": {
+   "elapsed_sec": 10.4,
+   "brief": {
+    "three_be_lethal": {
+     "status": "FOUND_LETHAL",
+     "expansions": 4
+    },
+    "two_be_no_lethal": {
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 23
+    },
+    "one_be_budget1": {
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 1
+    },
+    "honest_damage_step_lethal": {
+     "status": "FOUND_LETHAL",
+     "expansions": 4
+    },
+    "piercing_lethal": {
+     "status": "FOUND_LETHAL",
+     "expansions": 3
+    },
+    "multiple_attacks_lethal": {
+     "status": "FOUND_LETHAL",
+     "expansions": 5
+    },
+    "effect_damage_lethal": {
+     "status": "FOUND_LETHAL",
+     "expansions": 2
+    },
+    "real_40_card_initial_state": {
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 3
+    }
+   }
+  },
+  "interference": {
+   "elapsed_sec": 17.18,
+   "brief": {
+    "no_robust": {
+     "modes": {
+      "A_decline": {
+       "status": "FOUND_LETHAL",
+       "expansions": 2,
+       "exhaustive": null
+      },
+      "B_one": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 3,
+       "exhaustive": true
+      },
+      "C_two": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 3,
+       "exhaustive": true
+      },
+      "D_three": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 3,
+       "exhaustive": true
+      },
+      "E_policy_activate": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 2,
+       "exhaustive": true
+      },
+      "F_enumerate_all": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 3,
+       "exhaustive": true
+      }
+     },
+     "replan_found": 0,
+     "replan_cases": 6,
+     "distinctions": {
+      "exists_route": true,
+      "no_interference_win": true,
+      "replan_after_any_single_interference": false,
+      "robust_strategy_one_interference": false,
+      "visible_info_robust_one_interference": false
+     }
+    },
+    "robust": {
+     "modes": {
+      "A_decline": {
+       "status": "FOUND_LETHAL",
+       "expansions": 3,
+       "exhaustive": null
+      },
+      "B_one": {
+       "status": "FOUND_LETHAL",
+       "expansions": 62,
+       "exhaustive": null
+      },
+      "C_two": {
+       "status": "FOUND_LETHAL",
+       "expansions": 62,
+       "exhaustive": null
+      },
+      "E_policy_activate": {
+       "status": "FOUND_LETHAL",
+       "expansions": 3,
+       "exhaustive": null
+      }
+     },
+     "replan_found": 8,
+     "replan_cases": 8,
+     "distinctions": {
+      "exists_route": true,
+      "no_interference_win": true,
+      "replan_after_any_single_interference": true,
+      "robust_strategy_one_interference": true,
+      "visible_info_robust_one_interference": true
+     }
+    }
+   }
+  },
+  "threat": {
+   "elapsed_sec": 4.12,
+   "brief": {
+    "no_defense": {
+     "status": "OK",
+     "modes": {
+      "no_defense": {
+       "status": "FOUND_LETHAL",
+       "expansions": 2
+      },
+      "defender_policy_activate": {
+       "status": "FOUND_LETHAL",
+       "expansions": 2
+      },
+      "defender_interference_1": {
+       "status": "FOUND_LETHAL",
+       "expansions": 2
+      }
+     },
+     "stopping_count": 0,
+     "answers": {
+      "opponent_has_lethal_if_ignored": true,
+      "opponent_lethal_vs_fixed_defense": true,
+      "opponent_lethal_through_up_to_k": {
+       "1": true
+      }
+     }
+    },
+    "negate_attack": {
+     "status": "OK",
+     "modes": {
+      "no_defense": {
+       "status": "FOUND_LETHAL",
+       "expansions": 2
+      },
+      "defender_policy_activate": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 5
+      },
+      "defender_interference_1": {
+       "status": "PROVEN_NO_LETHAL",
+       "expansions": 6
+      }
+     },
+     "stopping_count": 1,
+     "answers": {
+      "opponent_has_lethal_if_ignored": true,
+      "opponent_lethal_vs_fixed_defense": false,
+      "opponent_lethal_through_up_to_k": {
+       "1": false
+      }
+     }
+    }
+   }
+  },
+  "interval": {
+   "elapsed_sec": 14.76,
+   "brief": {
+    "chance": {
+     "full_win_U": 0.5,
+     "partial_win": [
+      0.5,
+      1.0
+     ],
+     "partial_unknown_U": 0.5
+    },
+    "three_be": {
+     "1": {
+      "complete": true,
+      "win": [
+       1.0,
+       1.0
+      ],
+      "win_by_T": 1.0,
+      "loss_by_T": 0.0,
+      "draw_by_T": 0.0,
+      "continue_at_T": 0.0,
+      "search_unknown": 0.0,
+      "expansions": 4
+     },
+     "2": {
+      "complete": true,
+      "win": [
+       1.0,
+       1.0
+      ],
+      "win_by_T": 1.0,
+      "loss_by_T": 0.0,
+      "draw_by_T": 0.0,
+      "continue_at_T": 0.0,
+      "search_unknown": 0.0,
+      "expansions": 4
+     },
+     "3": {
+      "complete": true,
+      "win": [
+       1.0,
+       1.0
+      ],
+      "win_by_T": 1.0,
+      "loss_by_T": 0.0,
+      "draw_by_T": 0.0,
+      "continue_at_T": 0.0,
+      "search_unknown": 0.0,
+      "expansions": 4
+     },
+     "4": {
+      "complete": true,
+      "win": [
+       1.0,
+       1.0
+      ],
+      "win_by_T": 1.0,
+      "loss_by_T": 0.0,
+      "draw_by_T": 0.0,
+      "continue_at_T": 0.0,
+      "search_unknown": 0.0,
+      "expansions": 4
+     }
+    },
+    "two_be": {
+     "1": {
+      "complete": true,
+      "win": [
+       0.0,
+       0.0
+      ],
+      "win_by_T": 0.0,
+      "loss_by_T": 0.0,
+      "draw_by_T": 0.0,
+      "continue_at_T": 1.0,
+      "search_unknown": 0.0,
+      "expansions": 18
+     },
+     "2": {
+      "complete": false,
+      "win": [
+       0.0,
+       1.0
+      ],
+      "win_by_T": null,
+      "loss_by_T": null,
+      "draw_by_T": null,
+      "continue_at_T": null,
+      "search_unknown": 1.0,
+      "expansions": 24
+     },
+     "3": {
+      "complete": false,
+      "win": [
+       0.0,
+       1.0
+      ],
+      "win_by_T": null,
+      "loss_by_T": null,
+      "draw_by_T": null,
+      "continue_at_T": null,
+      "search_unknown": 1.0,
+      "expansions": 24
+     },
+     "4": {
+      "complete": false,
+      "win": [
+       0.0,
+       1.0
+      ],
+      "win_by_T": null,
+      "loss_by_T": null,
+      "draw_by_T": null,
+      "continue_at_T": null,
+      "search_unknown": 1.0,
+      "expansions": 24
+     }
+    }
+   }
+  },
+  "incremental": {
+   "elapsed_sec": 7.91,
+   "brief": {
+    "base": {
+     "status": "FOUND_LETHAL",
+     "expansions": 4,
+     "elapsed_sec": 0.1262,
+     "route_len": 45
+    },
+    "unused_card": {
+     "direct": true,
+     "semantic": true
+    },
+    "attacker_replaced": {
+     "local_status": "FOUND_LETHAL",
+     "local_exp": 1,
+     "scratch_exp": 4,
+     "node_savings": 3,
+     "time_savings": -0.0509
+    },
+    "coverage": [
+     {
+      "budget_pct": 1.0,
+      "budget": 4,
+      "status": "FOUND_LETHAL",
+      "matches_reference_status": true,
+      "expansions": 4,
+      "elapsed_sec": 0.2287
+     },
+     {
+      "budget_pct": 0.5,
+      "budget": 2,
+      "status": "BUDGET_EXHAUSTED",
+      "matches_reference_status": false,
+      "expansions": 2,
+      "elapsed_sec": 0.1937
+     },
+     {
+      "budget_pct": 0.2,
+      "budget": 1,
+      "status": "BUDGET_EXHAUSTED",
+      "matches_reference_status": false,
+      "expansions": 1,
+      "elapsed_sec": 0.1201
+     },
+     {
+      "budget_pct": 0.1,
+      "budget": 1,
+      "status": "BUDGET_EXHAUSTED",
+      "matches_reference_status": false,
+      "expansions": 1,
+      "elapsed_sec": 0.1096
+     },
+     {
+      "budget_pct": 0.05,
+      "budget": 1,
+      "status": "BUDGET_EXHAUSTED",
+      "matches_reference_status": false,
+      "expansions": 1,
+      "elapsed_sec": 0.1652
+     },
+     {
+      "budget_pct": 0.01,
+      "budget": 1,
+      "status": "BUDGET_EXHAUSTED",
+      "matches_reference_status": false,
+      "expansions": 1,
+      "elapsed_sec": 0.1129
+     }
+    ]
+   }
+  },
+  "search": {
+   "elapsed_sec": 51.08,
+   "brief": {
+    "three_be_direct": {
+     "ordered": "FOUND_LETHAL",
+     "naive": "FOUND_LETHAL",
+     "ordered_exp": 4,
+     "naive_exp": 73
+    },
+    "two_be_clear_then_direct_target_order": {
+     "ordered": "FOUND_LETHAL",
+     "naive": "FOUND_LETHAL",
+     "ordered_exp": 4,
+     "naive_exp": 18
+    },
+    "two_be_proven_no_lethal": {
+     "ordered": "PROVEN_NO_LETHAL",
+     "naive": "PROVEN_NO_LETHAL",
+     "ordered_exp": 23,
+     "naive_exp": 23
+    },
+    "three_be_vs_negate_attack": {
+     "ordered": "FOUND_LETHAL",
+     "naive": "FOUND_LETHAL",
+     "ordered_exp": 4,
+     "naive_exp": 73
+    },
+    "universal_one_negate_attack": {
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 40,
+     "steps": 224,
+     "exhaustive": null,
+     "note": "active defender block enumerated before pass; no pruning"
+    }
+   }
+  },
+  "inventory": {
+   "elapsed_sec": 1.09,
+   "brief": {
+    "decks": 25,
+    "names": [
+     "active_loss.ydk",
+     "corrected_consistency.ydk",
+     "expanded_full.ydk",
+     "original.ydk",
+     "pareto_active_loss.ydk",
+     "pareto_corrected_consistency.ydk",
+     "pareto_crystal.ydk",
+     "pareto_expanded_full.ydk",
+     "pareto_full_normal.ydk",
+     "pareto_goal_union.ydk",
+     "pareto_hana.ydk",
+     "pareto_pair.ydk",
+     "pareto_program_r9.ydk",
+     "pareto_random_loss.ydk",
+     "pareto_user_end.ydk",
+     "program_r9.ydk",
+     "random_loss.ydk",
+     "yaosheng_r11_candidate.ydk",
+     "yaosheng_r11_candidate_alt975.ydk",
+     "math_minus_1.ydk",
+     "math_minus_2.ydk",
+     "math_minus_3.ydk",
+     "math_no_laplacian.ydk",
+     "原神.ydk",
+     "耀圣.ydk"
+    ]
+   }
+  },
+  "battle": {
+   "elapsed_sec": 11.25,
+   "brief": {
+    "scenarios": 25,
+    "all_replay_ok": true,
+    "all_no_fallback": true,
+    "raw_message_types": [
+     2,
+     5,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     18,
+     31,
+     32,
+     33,
+     40,
+     41,
+     50,
+     53,
+     60,
+     61,
+     62,
+     63,
+     70,
+     71,
+     72,
+     73,
+     74,
+     83,
+     90,
+     91,
+     92,
+     110,
+     111,
+     112,
+     113,
+     114,
+     162
+    ],
+    "prompt_types": [
+     "SELECT_BATTLECMD",
+     "SELECT_CARD",
+     "SELECT_CHAIN",
+     "SELECT_EFFECTYN",
+     "SELECT_IDLECMD",
+     "SELECT_PLACE",
+     "SELECT_YESNO"
+    ],
+    "lua_v2_match": {
+     "piercing": true,
+     "honest_damage_step": true,
+     "target_removed_replay": true,
+     "attack_negated": true,
+     "battle_destruction_trigger": true,
+     "acid_golem_no_attack": true,
+     "effect_damage_lethal": true,
+     "lp_recovery_with_heal": true,
+     "special_victory_exodia": true
+    }
+   }
+  }
+ },
+ "errors": {},
+ "elapsed_sec": 11.25
+}

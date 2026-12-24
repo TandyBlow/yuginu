@@ -106,8 +106,9 @@ def p0_legal_choices(prompt, spec):
                 if last_key is not None and key <= last_key:
                     continue
                 kept.append(c)
-            symmetry_pruned += len(legal) - len(kept)
-            legal = kept
+            if kept:
+                symmetry_pruned += len(legal) - len(kept)
+                legal = kept
         elif t == 19 and prune_position and len(legal) > 1:
             symmetry_pruned += len(legal) - 1
             legal = legal[:1]

@@ -37,9 +37,12 @@ def make_scenario(name="base", remove=None, seed=7, opp="passive"):
 def setup_lua(spec):
     sp = int(spec.get("self_player", 0))
     op = 1 - sp
+    start = int(spec.get("start_count", 0))
+    draw = int(spec.get("draw_count", 0))
+    opp_draw = int(spec.get("opp_draw_count", draw))
     lines = ["Debug.ReloadFieldBegin(0)",
-             f"Debug.SetPlayerInfo({sp},{int(spec.get('lp', 8000))},0,0)",
-             f"Debug.SetPlayerInfo({op},{int(spec.get('opp_lp', 8000))},0,0)"]
+             f"Debug.SetPlayerInfo({sp},{int(spec.get('lp', 8000))},{start},{draw})",
+             f"Debug.SetPlayerInfo({op},{int(spec.get('opp_lp', 8000))},{start},{opp_draw})"]
 
     def add(c, owner, ctrl, loc, seq, pos):
         lines.append(f"Debug.AddCard({c},{owner},{ctrl},{loc},{seq},{pos})")
@@ -76,5 +79,17 @@ def setup_lua(spec):
             add(e["code"], op, op, 0x10, e["sequence"], e.get("position", 0x08))
         else:
             add(e, op, op, 0x10, i, 0x08)
+    for i, e in enumerate(spec.get("removed", ())):
+        if isinstance(e, dict):
+            add(e["code"], sp, sp, 0x20, e["sequence"], e.get("position", 0x01))
+        else:
+            add(e, sp, sp, 0x20, i, 0x01)
+    for i, e in enumerate(spec.get("opp_removed", ())):
+        if isinstance(e, dict):
+            add(e["code"], op, op, 0x20, e["sequence"], e.get("position", 0x01))
+        else:
+            add(e, op, op, 0x20, i, 0x01)
+    for i, e in enumerate(spec.get("opp_fzone", ())):
+        add(e["code"], op, op, 0x100, e["sequence"], e.get("position", 0x04))
     lines.append("Debug.ReloadFieldEnd()")
     return "\n".join(lines).encode()

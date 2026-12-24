@@ -71,4 +71,10 @@ def parse_snap2(arr):
         fz = arr[27][p] if len(arr) > 27 else []
         snap["zones"][str(p)]["fzone"] = _zone(fz)
     snap["blocked_effects"] = list(arr[28]) if len(arr) > 28 else []
+    if len(arr) > 29:
+        snap["atkdef"] = {
+            str(p): [{"sequence": r[0], "atk": r[1], "defense": r[2],
+                      "position": r[3]} for r in rows]
+            for p, rows in enumerate(arr[29])
+        }
     return snap

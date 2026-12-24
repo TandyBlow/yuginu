@@ -1,0 +1,142 @@
+{
+ "schema": "r16_incremental_v1",
+ "transfer": {
+  "definitions": {
+   "direct_replay": "full route prefix replayed by prompt hash on the modified deck/state; win event re-verified",
+   "semantic_replay": "replay by prompt hash, falling back to equal action label at divergent public prompt",
+   "local_replan": "find_lethal from the matched prefix at the first divergence, with the modified state",
+   "from_scratch": "find_lethal from the root of the modified state"
+  },
+  "cases": {
+   "unused_deck_card_replaced": {
+    "removed": 2971090,
+    "added": 11091375,
+    "direct_replay": true,
+    "direct_elapsed_sec": 0.2148,
+    "direct_events": 12,
+    "semantic_replay": true,
+    "semantic_fallback_matches": 0,
+    "from_scratch_status": "FOUND_LETHAL",
+    "savings_note": "full route replay avoided new search nodes"
+   },
+   "attacker_code_replaced_same_atk": {
+    "removed": 89631139,
+    "added": 5405695,
+    "direct_replay": false,
+    "direct_reason": "replay_start: RuntimeError: prefix divergence at 2: SELECT_IDLECMD:4d866c453b64bbe1 vs SELECT_IDLECMD:95aac86f2e63db9d",
+    "semantic_replay": false,
+    "semantic_divergence": {
+     "index": 34,
+     "prompt": "SELECT_BATTLECMD",
+     "label": "attack:c89631139:2",
+     "reason": "label_missing"
+    },
+    "local_replan_divergence": {
+     "index": 34,
+     "prompt": "SELECT_BATTLECMD",
+     "label": "attack:c89631139:2"
+    },
+    "local_replan_prefix_len": 34,
+    "local_replan_status": "FOUND_LETHAL",
+    "local_replan_expansions": 1,
+    "local_replan_sec": 0.2871,
+    "from_scratch_status": "FOUND_LETHAL",
+    "from_scratch_expansions": 4,
+    "from_scratch_sec": 0.2362,
+    "node_savings": 3,
+    "time_savings_sec": -0.0509
+   },
+   "attacker_removed_no_lethal": {
+    "removed": 89631139,
+    "added": null,
+    "direct_replay": false,
+    "semantic_replay": false,
+    "from_scratch_status": "PROVEN_NO_LETHAL",
+    "from_scratch_expansions": 23,
+    "wrong_state_reuse_counterexample": {
+     "naive_cache_key": [
+      "turn",
+      2,
+      "lp",
+      [
+       8000,
+       8000
+      ]
+     ],
+     "base_cached_status": "FOUND_LETHAL",
+     "modified_actual_status": "PROVEN_NO_LETHAL",
+     "why_wrong": "same turn/LP key hides changed field composition and ATK total"
+    }
+   }
+  },
+  "base": {
+   "status": "FOUND_LETHAL",
+   "expansions": 4,
+   "elapsed_sec": 0.1262,
+   "route_len": 45
+  }
+ },
+ "coverage": {
+  "reference": {
+   "status": "FOUND_LETHAL",
+   "reference_budget": 4,
+   "exhaustive": null,
+   "truth_basis": "complete exhaustive search found a replay-verified lethal route"
+  },
+  "verifiable_range": [
+   1,
+   4
+  ],
+  "rows": [
+   {
+    "budget_pct": 1.0,
+    "budget": 4,
+    "status": "FOUND_LETHAL",
+    "matches_reference_status": true,
+    "expansions": 4,
+    "elapsed_sec": 0.2287
+   },
+   {
+    "budget_pct": 0.5,
+    "budget": 2,
+    "status": "BUDGET_EXHAUSTED",
+    "matches_reference_status": false,
+    "expansions": 2,
+    "elapsed_sec": 0.1937
+   },
+   {
+    "budget_pct": 0.2,
+    "budget": 1,
+    "status": "BUDGET_EXHAUSTED",
+    "matches_reference_status": false,
+    "expansions": 1,
+    "elapsed_sec": 0.1201
+   },
+   {
+    "budget_pct": 0.1,
+    "budget": 1,
+    "status": "BUDGET_EXHAUSTED",
+    "matches_reference_status": false,
+    "expansions": 1,
+    "elapsed_sec": 0.1096
+   },
+   {
+    "budget_pct": 0.05,
+    "budget": 1,
+    "status": "BUDGET_EXHAUSTED",
+    "matches_reference_status": false,
+    "expansions": 1,
+    "elapsed_sec": 0.1652
+   },
+   {
+    "budget_pct": 0.01,
+    "budget": 1,
+    "status": "BUDGET_EXHAUSTED",
+    "matches_reference_status": false,
+    "expansions": 1,
+    "elapsed_sec": 0.1129
+   }
+  ],
+  "note": "For an unresolved low budget, status must be BUDGET_EXHAUSTED not PROVEN_NO_LETHAL; a found route is not a win rate."
+ }
+}

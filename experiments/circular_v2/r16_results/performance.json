@@ -1,0 +1,84 @@
+{
+ "runner_init_v2_sec": 0.109607,
+ "runner_init_lua_sec": 0.091255,
+ "core_init_lua_load_v2_sec": 0.162943,
+ "core_init_lua_load_original_sec": 0.087178,
+ "initial_state_build_sec": 0.000597,
+ "prefix_replay_2_entries_sec": 0.000182,
+ "runner_init_with_prefix_sec": 0.106495,
+ "respond_roundtrip_avg_ms": 0.041,
+ "responses_in_battle_probe": 43,
+ "legal_enumeration_avg_us": 5.53,
+ "state_hash_avg_us": 55.02,
+ "snapshot2_cached_avg_us": 0.76,
+ "events_parsed": 27,
+ "snapshot_plain_ms": 0.137,
+ "plain_snapshot_cards": 0,
+ "three_be_full_battle_sec": 0.0013,
+ "three_be_full_battle_prompts": 43,
+ "three_be_win": {
+  "status": "WIN_SELF",
+  "winner": 1,
+  "reason": 1
+ },
+ "lethal_search_time_sec": 0.2908,
+ "lethal_search": {
+  "status": "FOUND_LETHAL",
+  "expansions": 4,
+  "engine_steps": 43
+ },
+ "no_lethal_exhaustive_time_sec": 4.7061,
+ "no_lethal_exhaustive": {
+  "status": "PROVEN_NO_LETHAL",
+  "expansions": 23,
+  "engine_steps": 205
+ },
+ "digest_10k_sec": 0.4057,
+ "cache_lookup_10k_sec": 0.0003,
+ "state_reconstruct_vs_init_ratio": 0.972,
+ "real_deck_greedy_rollout_sec": 0.4549,
+ "paired_sample_no_threat_sec": 2.4547,
+ "paired_sample_full_sec_estimate": 3.4366,
+ "tracemalloc_peak_mb": 45.991,
+ "multiprocess_tasks": {
+  "1": {
+   "tasks": 6,
+   "workers": 1,
+   "wall_sec": 1.7623,
+   "tasks_per_sec": 3.405,
+   "statuses": [
+    "FOUND_LETHAL"
+   ],
+   "avg_task_sec": 0.2596
+  },
+  "2": {
+   "tasks": 6,
+   "workers": 2,
+   "wall_sec": 0.9813,
+   "tasks_per_sec": 6.114,
+   "statuses": [
+    "FOUND_LETHAL"
+   ],
+   "avg_task_sec": 0.277
+  },
+  "3": {
+   "tasks": 6,
+   "workers": 3,
+   "wall_sec": 0.7167,
+   "tasks_per_sec": 8.371,
+   "statuses": [
+    "FOUND_LETHAL"
+   ],
+   "avg_task_sec": 0.2714
+  }
+ },
+ "cpu_count": 20,
+ "conclusions": {
+  "bottleneck": "fresh DuelSession creation + Lua/V2 load + prefix replay per search sibling; engine prompt roundtrip is ~1-2 ms while exhaustive search is dominated by spawning sessions",
+  "batch_calls_needed": false,
+  "native_interface_needed_soon": false,
+  "persistent_engine_or_snapshot_restore_needed": true,
+  "lower_overhead_message_parsing_needed": false,
+  "worker_scaling_measured": true
+ }
+}

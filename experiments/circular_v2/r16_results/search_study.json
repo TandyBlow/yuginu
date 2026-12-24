@@ -1,0 +1,111 @@
+{
+ "definitions": {
+  "naive_order": "engine-reported legal choice order, no heuristic",
+  "ordered": "sound ordering only (direct attack first, lethal cap to_bp first, opponent card targets first, pass last); no branch is pruned by ordering",
+  "pruning": "only repeated (prompt, prompt_hash, state_digest) on the current DFS path; no value-based pruning"
+ },
+ "cases": {
+  "three_be_direct": {
+   "ordered": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 4,
+    "steps": 43,
+    "elapsed_sec": 0.2885,
+    "route_len": 45,
+    "replay_ok": true
+   },
+   "naive": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 73,
+    "steps": 664,
+    "elapsed_sec": 14.7236,
+    "route_len": 45,
+    "replay_ok": true
+   },
+   "expansion_saving": 69,
+   "same_status": true
+  },
+  "two_be_clear_then_direct_target_order": {
+   "ordered": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 4,
+    "steps": 29,
+    "elapsed_sec": 0.3576,
+    "route_len": 31,
+    "replay_ok": true
+   },
+   "naive": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 18,
+    "steps": 125,
+    "elapsed_sec": 2.9372,
+    "route_len": 31,
+    "replay_ok": true
+   },
+   "expansion_saving": 14,
+   "same_status": true
+  },
+  "two_be_proven_no_lethal": {
+   "ordered": {
+    "status": "PROVEN_NO_LETHAL",
+    "lethal": false,
+    "expansions": 23,
+    "steps": 205,
+    "elapsed_sec": 4.7985,
+    "route_len": 0,
+    "replay_ok": null
+   },
+   "naive": {
+    "status": "PROVEN_NO_LETHAL",
+    "lethal": false,
+    "expansions": 23,
+    "steps": 205,
+    "elapsed_sec": 4.9202,
+    "route_len": 0,
+    "replay_ok": null
+   },
+   "expansion_saving": 0,
+   "same_status": true
+  },
+  "three_be_vs_negate_attack": {
+   "ordered": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 4,
+    "steps": 43,
+    "elapsed_sec": 0.2312,
+    "route_len": 45,
+    "replay_ok": true
+   },
+   "naive": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "expansions": 73,
+    "steps": 664,
+    "elapsed_sec": 15.2729,
+    "route_len": 45,
+    "replay_ok": true
+   },
+   "expansion_saving": 69,
+   "same_status": true
+  },
+  "universal_one_negate_attack": {
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 40,
+   "steps": 224,
+   "exhaustive": null,
+   "note": "active defender block enumerated before pass; no pruning"
+  }
+ },
+ "not_implemented_as_sound_pruning": [
+  "damage upper-bound pruning (only used for choice ordering)",
+  "common-prefix route cache across roots (state cache exists in horizon evaluator; solver uses live session for first child)",
+  "failed-prefix cache (not sound across changed hidden state)",
+  "attack-order symmetry breaking across identical attackers (would need identical code/ATK/effects proof; not implemented)"
+ ],
+ "schema": "r16_search_study_v1"
+}

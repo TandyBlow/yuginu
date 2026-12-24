@@ -1,0 +1,1087 @@
+{
+ "schema": "r16_interval_v1",
+ "chance_self_check": {
+  "chance_distribution": {
+   "win": 0.25,
+   "loss": 0.5,
+   "draw": 0.0,
+   "continue": 0.25
+  },
+  "chance_interval_check": {
+   "full_win_U": 0.5,
+   "partial_win": [
+    0.5,
+    1.0
+   ],
+   "partial_unknown_U": 0.5
+  },
+  "outcomes": [
+   "win",
+   "loss",
+   "draw",
+   "continue"
+  ]
+ },
+ "three_be": {
+  "player": 1,
+  "horizons": {
+   "1": {
+    "win": [
+     1.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     0.0
+    ],
+    "draw": [
+     0.0,
+     0.0
+    ],
+    "continue": [
+     0.0,
+     0.0
+    ],
+    "unknown": [
+     0.0,
+     0.0
+    ],
+    "complete": true,
+    "dist": {
+     "win": 1.0,
+     "loss": 0.0,
+     "draw": 0.0,
+     "continue": 0.0
+    },
+    "player": 1,
+    "horizon_T": 1,
+    "start_turn": 2,
+    "cutoff_turn": 2,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 2,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 2,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 10,
+     "budget_remaining": 6,
+     "expansions": 4,
+     "steps": 43,
+     "terminals": 1,
+     "unknown_leafs": 0,
+     "memo_hits": 0,
+     "memo_size": 0,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 0.2244
+    },
+    "win_by_T": 1.0,
+    "loss_by_T": 0.0,
+    "draw_by_T": 0.0,
+    "continue_at_T": 0.0,
+    "search_unknown": 0.0,
+    "future_win_interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "2": {
+    "win": [
+     1.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     0.0
+    ],
+    "draw": [
+     0.0,
+     0.0
+    ],
+    "continue": [
+     0.0,
+     0.0
+    ],
+    "unknown": [
+     0.0,
+     0.0
+    ],
+    "complete": true,
+    "dist": {
+     "win": 1.0,
+     "loss": 0.0,
+     "draw": 0.0,
+     "continue": 0.0
+    },
+    "player": 1,
+    "horizon_T": 2,
+    "start_turn": 2,
+    "cutoff_turn": 3,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 2,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 2,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 10,
+     "budget_remaining": 6,
+     "expansions": 4,
+     "steps": 43,
+     "terminals": 1,
+     "unknown_leafs": 0,
+     "memo_hits": 0,
+     "memo_size": 0,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 0.154
+    },
+    "win_by_T": 1.0,
+    "loss_by_T": 0.0,
+    "draw_by_T": 0.0,
+    "continue_at_T": 0.0,
+    "search_unknown": 0.0,
+    "future_win_interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "3": {
+    "win": [
+     1.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     0.0
+    ],
+    "draw": [
+     0.0,
+     0.0
+    ],
+    "continue": [
+     0.0,
+     0.0
+    ],
+    "unknown": [
+     0.0,
+     0.0
+    ],
+    "complete": true,
+    "dist": {
+     "win": 1.0,
+     "loss": 0.0,
+     "draw": 0.0,
+     "continue": 0.0
+    },
+    "player": 1,
+    "horizon_T": 3,
+    "start_turn": 2,
+    "cutoff_turn": 4,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 2,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 2,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 10,
+     "budget_remaining": 6,
+     "expansions": 4,
+     "steps": 43,
+     "terminals": 1,
+     "unknown_leafs": 0,
+     "memo_hits": 0,
+     "memo_size": 0,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 0.1228
+    },
+    "win_by_T": 1.0,
+    "loss_by_T": 0.0,
+    "draw_by_T": 0.0,
+    "continue_at_T": 0.0,
+    "search_unknown": 0.0,
+    "future_win_interval": [
+     1.0,
+     1.0
+    ]
+   },
+   "4": {
+    "win": [
+     1.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     0.0
+    ],
+    "draw": [
+     0.0,
+     0.0
+    ],
+    "continue": [
+     0.0,
+     0.0
+    ],
+    "unknown": [
+     0.0,
+     0.0
+    ],
+    "complete": true,
+    "dist": {
+     "win": 1.0,
+     "loss": 0.0,
+     "draw": 0.0,
+     "continue": 0.0
+    },
+    "player": 1,
+    "horizon_T": 4,
+    "start_turn": 2,
+    "cutoff_turn": 5,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 2,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 2,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 10,
+     "budget_remaining": 6,
+     "expansions": 4,
+     "steps": 43,
+     "terminals": 1,
+     "unknown_leafs": 0,
+     "memo_hits": 0,
+     "memo_size": 0,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 0.1877
+    },
+    "win_by_T": 1.0,
+    "loss_by_T": 0.0,
+    "draw_by_T": 0.0,
+    "continue_at_T": 0.0,
+    "search_unknown": 0.0,
+    "future_win_interval": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "config": {
+   "horizons": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "budget_nodes": 10,
+   "self_rule": "max",
+   "opp_rule": "min",
+   "information_mode": "public_info",
+   "mode": "v2",
+   "interpretation": {
+    "event_by_T": "win/loss/draw event occurs by horizon T; non-win at T means the event did not occur",
+    "whole_game_future": "the same continuing state is not a loss; future win interval includes continuing mass"
+   }
+  }
+ },
+ "two_be": {
+  "player": 1,
+  "horizons": {
+   "1": {
+    "win": [
+     0.0,
+     0.0
+    ],
+    "loss": [
+     0.0,
+     0.0
+    ],
+    "draw": [
+     0.0,
+     0.0
+    ],
+    "continue": [
+     1.0,
+     1.0
+    ],
+    "unknown": [
+     0.0,
+     0.0
+    ],
+    "complete": true,
+    "dist": {
+     "win": 0.0,
+     "loss": 0.0,
+     "draw": 0.0,
+     "continue": 1.0
+    },
+    "player": 1,
+    "horizon_T": 1,
+    "start_turn": 2,
+    "cutoff_turn": 2,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 24,
+     "budget_remaining": 6,
+     "expansions": 18,
+     "steps": 182,
+     "terminals": 26,
+     "unknown_leafs": 0,
+     "memo_hits": 4,
+     "memo_size": 18,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 4.1086
+    },
+    "win_by_T": 0.0,
+    "loss_by_T": 0.0,
+    "draw_by_T": 0.0,
+    "continue_at_T": 1.0,
+    "search_unknown": 0.0,
+    "future_win_interval": [
+     0.0,
+     1.0
+    ]
+   },
+   "2": {
+    "win": [
+     0.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     1.0
+    ],
+    "draw": [
+     0.0,
+     1.0
+    ],
+    "continue": [
+     0.0,
+     1.0
+    ],
+    "unknown": [
+     0.0,
+     1.0
+    ],
+    "complete": false,
+    "dist": null,
+    "player": 1,
+    "horizon_T": 2,
+    "start_turn": 2,
+    "cutoff_turn": 3,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 24,
+     "budget_remaining": 0,
+     "expansions": 24,
+     "steps": 176,
+     "terminals": 15,
+     "unknown_leafs": 5,
+     "memo_hits": 11,
+     "memo_size": 20,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 3.6735
+    },
+    "win_by_T": null,
+    "loss_by_T": null,
+    "draw_by_T": null,
+    "continue_at_T": null,
+    "search_unknown": 1.0,
+    "future_win_interval": [
+     0.0,
+     1.0
+    ]
+   },
+   "3": {
+    "win": [
+     0.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     1.0
+    ],
+    "draw": [
+     0.0,
+     1.0
+    ],
+    "continue": [
+     0.0,
+     1.0
+    ],
+    "unknown": [
+     0.0,
+     1.0
+    ],
+    "complete": false,
+    "dist": null,
+    "player": 1,
+    "horizon_T": 3,
+    "start_turn": 2,
+    "cutoff_turn": 4,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 24,
+     "budget_remaining": 0,
+     "expansions": 24,
+     "steps": 193,
+     "terminals": 23,
+     "unknown_leafs": 9,
+     "memo_hits": 3,
+     "memo_size": 15,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 3.5377
+    },
+    "win_by_T": null,
+    "loss_by_T": null,
+    "draw_by_T": null,
+    "continue_at_T": null,
+    "search_unknown": 1.0,
+    "future_win_interval": [
+     0.0,
+     1.0
+    ]
+   },
+   "4": {
+    "win": [
+     0.0,
+     1.0
+    ],
+    "loss": [
+     0.0,
+     1.0
+    ],
+    "draw": [
+     0.0,
+     1.0
+    ],
+    "continue": [
+     0.0,
+     1.0
+    ],
+    "unknown": [
+     0.0,
+     1.0
+    ],
+    "complete": false,
+    "dist": null,
+    "player": 1,
+    "horizon_T": 4,
+    "start_turn": 2,
+    "cutoff_turn": 5,
+    "self_rule": "max",
+    "opp_rule": "min",
+    "information_mode": "public_info",
+    "root_snapshot": {
+     "turn": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "deck_counts": [
+      20,
+      20
+     ],
+     "hand_counts": [
+      0,
+      0
+     ],
+     "mzone": {
+      "0": [],
+      "1": [
+       {
+        "code": 89631139,
+        "sequence": 0,
+        "position": 1
+       },
+       {
+        "code": 89631139,
+        "sequence": 1,
+        "position": 1
+       }
+      ]
+     },
+     "szone": {
+      "0": [],
+      "1": []
+     },
+     "grave": {
+      "0": [],
+      "1": []
+     },
+     "removed": {
+      "0": [],
+      "1": []
+     },
+     "extra": {
+      "0": [],
+      "1": []
+     },
+     "atkdef": {
+      "0": [],
+      "1": [
+       {
+        "sequence": 0,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       },
+       {
+        "sequence": 1,
+        "atk": 3000,
+        "defense": 2500,
+        "position": 1
+       }
+      ]
+     }
+    },
+    "stats": {
+     "budget_initial": 24,
+     "budget_remaining": 0,
+     "expansions": 24,
+     "steps": 172,
+     "terminals": 10,
+     "unknown_leafs": 12,
+     "memo_hits": 8,
+     "memo_size": 11,
+     "unsupported": null,
+     "error": null,
+     "elapsed_sec": 2.5121
+    },
+    "win_by_T": null,
+    "loss_by_T": null,
+    "draw_by_T": null,
+    "continue_at_T": null,
+    "search_unknown": 1.0,
+    "future_win_interval": [
+     0.0,
+     1.0
+    ]
+   }
+  },
+  "config": {
+   "horizons": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "budget_nodes": 24,
+   "self_rule": "max",
+   "opp_rule": "min",
+   "information_mode": "public_info",
+   "mode": "v2",
+   "interpretation": {
+    "event_by_T": "win/loss/draw event occurs by horizon T; non-win at T means the event did not occur",
+    "whole_game_future": "the same continuing state is not a loss; future win interval includes continuing mass"
+   }
+  }
+ },
+ "notes": [
+  "horizon_turns counts turn boundaries from the root turn; cutoff_turn = start_turn + horizon_turns - 1",
+  "horizon-expired non-win is reported as event not occurring by T; the same continuing state is not a loss for future whole-game win rate, so future_win_interval includes continuing mass",
+  "unresolved branches are BUDGET_EXHAUSTED-like unknown mass, never reported as equal win rates"
+ ]
+}

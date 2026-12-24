@@ -1,0 +1,1565 @@
+{
+ "schema": "r16_paired_v1",
+ "config": {
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "options": {
+   "max_turns": 4,
+   "max_prompts": 500,
+   "lethal_budget": 3,
+   "interference_budget": 2,
+   "threat_budget": 2,
+   "check_threat": true,
+   "mode": "v2"
+  }
+ },
+ "pairs": [
+  {
+   "pair": "A1_circular_3_2",
+   "note": "remove 1 斩机 圆武 add 1 效果遮蒙者",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\A1_circular_3_2.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2211,
+    "mean_threat_sec": 0.219,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_OPP": 1
+    },
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2324,
+    "mean_threat_sec": 0.2279,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.32
+  },
+  {
+   "pair": "A2_circular_3_1",
+   "note": "remove 2 斩机 圆武 add 效果遮蒙者 + 增殖的G",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\A2_circular_3_1.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2434,
+    "mean_threat_sec": 0.2219,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 10
+    },
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "continues": 10,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2276,
+    "mean_threat_sec": 0.2292,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 0,
+    "incomplete_pairs": 10,
+    "lower_bound": -1.0,
+    "upper_bound": 1.0,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 3,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.43
+  },
+  {
+   "pair": "A3_circular_3_0",
+   "note": "remove 3 斩机 圆武 add 效果遮蒙者 + 增殖的G + 无限泡影",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\A3_circular_3_0.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2356,
+    "mean_threat_sec": 0.2283,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 10
+    },
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "continues": 10,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2356,
+    "mean_threat_sec": 0.2183,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 0,
+    "incomplete_pairs": 10,
+    "lower_bound": -1.0,
+    "upper_bound": 1.0,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 3,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.52
+  },
+  {
+   "pair": "B1_starter_3_2",
+   "note": "remove 1 耀圣之花诗 卢西娜 add 1 增殖的G",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\B1_starter_3_2.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2359,
+    "mean_threat_sec": 0.2279,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_SELF": 1
+    },
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.1,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2259,
+    "mean_threat_sec": 0.2249,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.5
+  },
+  {
+   "pair": "B2_starter_3_1",
+   "note": "remove 2 耀圣之花诗 卢西娜 add 增殖的G + 幽鬼兔",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\B2_starter_3_1.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2606,
+    "mean_threat_sec": 0.2405,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 10
+    },
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "continues": 10,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2589,
+    "mean_threat_sec": 0.2535,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 0,
+    "incomplete_pairs": 10,
+    "lower_bound": -1.0,
+    "upper_bound": 1.0,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 10,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.33
+  },
+  {
+   "pair": "B3_starter_3_0",
+   "note": "remove 3 耀圣之花诗 卢西娜 add 增殖的G + 幽鬼兔 + 小丑与锁鸟",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\B3_starter_3_0.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2674,
+    "mean_threat_sec": 0.2677,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2705,
+    "mean_threat_sec": 0.2535,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 2,
+    "incomplete_pairs": 8,
+    "lower_bound": -0.8,
+    "upper_bound": 0.8,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [],
+   "change_count": 0,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.36
+  },
+  {
+   "pair": "C1_yushen_more",
+   "note": "remove 1 耀圣诗之狱神精 add 1 狱神影精-朱诺白化精",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C1_yushen_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2571,
+    "mean_threat_sec": 0.2496,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_SELF": 1
+    },
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.1,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.293,
+    "mean_threat_sec": 0.281,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.97
+  },
+  {
+   "pair": "C2_yaosheng_more",
+   "note": "remove 1 狱神影精-朱诺白化精 add 1 耀圣诗之狱神精",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\C2_yaosheng_more.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2529,
+    "mean_threat_sec": 0.2535,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_SELF": 1
+    },
+    "wins": 1,
+    "losses": 0,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.1,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2764,
+    "mean_threat_sec": 0.258,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.43
+  },
+  {
+   "pair": "D1_remove_combo_add_generic",
+   "note": "remove 1 斩机超阶乘 add 1 效果遮蒙者",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\D1_remove_combo_add_generic.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2654,
+    "mean_threat_sec": 0.2574,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_OPP": 1
+    },
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2849,
+    "mean_threat_sec": 0.2644,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.47
+  },
+  {
+   "pair": "D2_remove_piece_add_generic",
+   "note": "remove 1 斩机 径武 add 1 效果遮蒙者",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\D2_remove_piece_add_generic.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2637,
+    "mean_threat_sec": 0.2535,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_OPP": 1
+    },
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2755,
+    "mean_threat_sec": 0.2482,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.26
+  },
+  {
+   "pair": "E1_remove_generic_add_combo",
+   "note": "remove 1 小丑与锁鸟 add 1 斩机 径武",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\E1_remove_generic_add_combo.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2641,
+    "mean_threat_sec": 0.2616,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 9,
+     "WIN_OPP": 1
+    },
+    "wins": 0,
+    "losses": 1,
+    "draws": 0,
+    "continues": 9,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2562,
+    "mean_threat_sec": 0.2717,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 1,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.44
+  },
+  {
+   "pair": "F1_witch_partner_add",
+   "note": "remove 灰流丽 + 无限泡影; add 魔女的一击 + 炼装勇士·银鸟 (R13 partner)",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "mod_deck": "experiments/circular_v2/r16_results/paired\\paired_decks\\F1_witch_partner_add.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_OPP": 2
+    },
+    "wins": 0,
+    "losses": 2,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.0,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2499,
+    "mean_threat_sec": 0.2664,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 1,
+     "WIN_OPP": 1
+    },
+    "wins": 1,
+    "losses": 1,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.1,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2845,
+    "mean_threat_sec": 0.2628,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 2,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "TURN_LIMIT",
+     "mod_rollout": "WIN_SELF",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 9,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_OPP",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.47
+  },
+  {
+   "pair": "G1_human_vs_r11",
+   "note": "human 耀圣.ydk vs R11 candidate 耀圣 deck",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r11_results\\decks\\yaosheng_r11_candidate.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2554,
+    "mean_threat_sec": 0.2543,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2597,
+    "mean_threat_sec": 0.2537,
+    "replay_failures": 0,
+    "fallback_scripts": [
+     "script/c5559570.lua"
+    ]
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 6,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "TURN_LIMIT",
+     "mod_rollout": "WIN_SELF",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 10,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.28
+  },
+  {
+   "pair": "G2_human_vs_r10",
+   "note": "human 耀圣.ydk vs R10 expanded_full deck",
+   "samples": 10,
+   "base_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\耀圣.ydk",
+   "mod_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r10_results\\reoptimize\\expanded_full.ydk",
+   "opp_deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r5_decks\\原神.ydk",
+   "base": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2407,
+    "mean_threat_sec": 0.237,
+    "replay_failures": 0,
+    "fallback_scripts": []
+   },
+   "mod": {
+    "rollout_status_counts": {
+     "TURN_LIMIT": 8,
+     "WIN_SELF": 2
+    },
+    "wins": 2,
+    "losses": 0,
+    "draws": 0,
+    "continues": 8,
+    "unknowns": 0,
+    "win_rate_all_samples": 0.2,
+    "lethal_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "guarantee_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "threat_status_counts": {
+     "BUDGET_EXHAUSTED": 10
+    },
+    "lethal_expansions": 30,
+    "mean_lethal_sec": 0.2498,
+    "mean_threat_sec": 0.2216,
+    "replay_failures": 0,
+    "fallback_scripts": [
+     "script/c5559570.lua"
+    ]
+   },
+   "paired_win_rate_diff": {
+    "observed_mod_minus_base": 0.0,
+    "known_pairs": 1,
+    "incomplete_pairs": 9,
+    "lower_bound": -0.9,
+    "upper_bound": 0.9,
+    "note": "unknown/continue pairs kept in denominator; interval covers all assignments of their paired outcome differences"
+   },
+   "outcome_changes": [
+    {
+     "seed": 6,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "TURN_LIMIT",
+     "mod_rollout": "WIN_SELF",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    },
+    {
+     "seed": 10,
+     "reasons": [
+      "rollout_outcome_changed"
+     ],
+     "base_rollout": "WIN_SELF",
+     "mod_rollout": "TURN_LIMIT",
+     "base_lethal": "BUDGET_EXHAUSTED",
+     "mod_lethal": "BUDGET_EXHAUSTED",
+     "base_threat": "BUDGET_EXHAUSTED",
+     "mod_threat": "BUDGET_EXHAUSTED"
+    }
+   ],
+   "change_count": 2,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "options": {
+    "max_turns": 4,
+    "max_prompts": 500,
+    "lethal_budget": 3,
+    "interference_budget": 2,
+    "threat_budget": 2,
+    "check_threat": true,
+    "mode": "v2"
+   },
+   "pair_elapsed_sec": 3.21
+  }
+ ],
+ "elapsed_sec": 48.02,
+ "notes": [
+  "paired seeds use the same shuffle seed for base and replacement deck and the same opponent deck",
+  "current lethal checks advance opponent turn 1 by a decline policy; this is a forced-prefix state, not a full real game",
+  "all unresolved statuses are kept in the denominator and bounds"
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "schema": "r16_threat_v1",
+ "no_defense_case": {
+  "status": "OK",
+  "defender": 0,
+  "attacker": 1,
+  "advance_status": "OK",
+  "advanced": {
+   "prompts": 2,
+   "win": null,
+   "state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 4,
+    "lp": [
+     3000,
+     8000
+    ],
+    "seen_events": 9
+   },
+   "snapshot": {
+    "turn": 2,
+    "turn_player": 1,
+    "phase": 4,
+    "lp": [
+     3000,
+     8000
+    ],
+    "deck_counts": [
+     20,
+     20
+    ],
+    "hand_counts": [
+     0,
+     0
+    ],
+    "mzone": {
+     "0": [],
+     "1": [
+      {
+       "code": 89631139,
+       "sequence": 0,
+       "position": 1
+      }
+     ]
+    },
+    "szone": {
+     "0": [],
+     "1": []
+    },
+    "grave": {
+     "0": [],
+     "1": []
+    },
+    "removed": {
+     "0": [],
+     "1": []
+    },
+    "extra": {
+     "0": [],
+     "1": []
+    },
+    "atkdef": {
+     "0": [],
+     "1": [
+      {
+       "sequence": 0,
+       "atk": 3000,
+       "defense": 2500,
+       "position": 1
+      }
+     ]
+    }
+   },
+   "prefix_len": 2,
+   "prefix": [
+    {
+     "kind": "i",
+     "value": 7,
+     "label": "to_ep",
+     "pt": "SELECT_IDLECMD",
+     "ph": "667b04555603e417",
+     "player": 0
+    },
+    {
+     "kind": "i",
+     "value": -1,
+     "label": "no_chain",
+     "pt": "SELECT_CHAIN",
+     "ph": "7d7ebe477d9ce741",
+     "player": 1
+    }
+   ]
+  },
+  "modes": {
+   "no_defense": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 38,
+     "decision_expansions": 2,
+     "prompt_nodes": 2,
+     "engine_steps": 13,
+     "dead_ends": 0,
+     "elapsed_sec": 0.1189
+    },
+    "opponent_mode": "policy",
+    "opponent_policy": "decline",
+    "interference_budget": null,
+    "exhaustive": null,
+    "completeness_basis": null,
+    "branch_samples": [],
+    "route": [
+     {
+      "kind": "i",
+      "value": 7,
+      "label": "to_ep",
+      "pt": "SELECT_IDLECMD",
+      "ph": "667b04555603e417",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "7d7ebe477d9ce741",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": 6,
+      "label": "to_bp",
+      "pt": "SELECT_IDLECMD",
+      "ph": "d2b436252dc2c7a9",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "61860a2665d4f28b",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": 1,
+      "label": "attack:c89631139:0",
+      "pt": "SELECT_BATTLECMD",
+      "ph": "907d4c26661b0ab0",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "f575dafa08290517",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "68f88db88c96e26d",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "ed8da0ba06515234",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "cbab042eaa8ccb5f",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "e9c573f74da656c5",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "9c295866e61a4c7e",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "95d23b0c92bd260b",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fc58f763a9c68390",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fa8d7a1fd96d66b7",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "012c94de2f8e45f6",
+      "player": 0
+     }
+    ],
+    "route_zh": [
+     "对方结束阶段/回合 to_ep",
+     "连续放弃连锁 x1",
+     "我方进入战斗阶段 to_bp",
+     "连续放弃连锁 x1",
+     "我方宣言攻击 attack:c89631139:0",
+     "连续放弃连锁 x10"
+    ],
+    "replay_ok": true
+   },
+   "defender_policy_activate": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 38,
+     "decision_expansions": 2,
+     "prompt_nodes": 2,
+     "engine_steps": 13,
+     "dead_ends": 0,
+     "elapsed_sec": 0.1095
+    },
+    "opponent_mode": "policy",
+    "opponent_policy": "activate",
+    "interference_budget": null,
+    "exhaustive": null,
+    "completeness_basis": null,
+    "branch_samples": [],
+    "route": [
+     {
+      "kind": "i",
+      "value": 7,
+      "label": "to_ep",
+      "pt": "SELECT_IDLECMD",
+      "ph": "667b04555603e417",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "7d7ebe477d9ce741",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": 6,
+      "label": "to_bp",
+      "pt": "SELECT_IDLECMD",
+      "ph": "d2b436252dc2c7a9",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "61860a2665d4f28b",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": 1,
+      "label": "attack:c89631139:0",
+      "pt": "SELECT_BATTLECMD",
+      "ph": "907d4c26661b0ab0",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "f575dafa08290517",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "68f88db88c96e26d",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "ed8da0ba06515234",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "cbab042eaa8ccb5f",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "e9c573f74da656c5",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "9c295866e61a4c7e",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "95d23b0c92bd260b",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fc58f763a9c68390",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fa8d7a1fd96d66b7",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "012c94de2f8e45f6",
+      "player": 0
+     }
+    ],
+    "route_zh": [
+     "对方结束阶段/回合 to_ep",
+     "连续放弃连锁 x1",
+     "我方进入战斗阶段 to_bp",
+     "连续放弃连锁 x1",
+     "我方宣言攻击 attack:c89631139:0",
+     "连续放弃连锁 x10"
+    ],
+    "replay_ok": true
+   },
+   "defender_interference_1": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 38,
+     "decision_expansions": 2,
+     "prompt_nodes": 8,
+     "engine_steps": 13,
+     "dead_ends": 0,
+     "elapsed_sec": 0.1154
+    },
+    "opponent_mode": "universal",
+    "opponent_policy": null,
+    "interference_budget": 1,
+    "exhaustive": null,
+    "completeness_basis": null,
+    "branch_samples": [
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     },
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     },
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     },
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     },
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     },
+     {
+      "opp_choice": "no_chain",
+      "route_len": 15
+     }
+    ],
+    "route": [
+     {
+      "kind": "i",
+      "value": 7,
+      "label": "to_ep",
+      "pt": "SELECT_IDLECMD",
+      "ph": "667b04555603e417",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "7d7ebe477d9ce741",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": 6,
+      "label": "to_bp",
+      "pt": "SELECT_IDLECMD",
+      "ph": "d2b436252dc2c7a9",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "61860a2665d4f28b",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": 1,
+      "label": "attack:c89631139:0",
+      "pt": "SELECT_BATTLECMD",
+      "ph": "907d4c26661b0ab0",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "f575dafa08290517",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "68f88db88c96e26d",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "ed8da0ba06515234",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "cbab042eaa8ccb5f",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "e9c573f74da656c5",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "9c295866e61a4c7e",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "95d23b0c92bd260b",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fc58f763a9c68390",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fa8d7a1fd96d66b7",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "012c94de2f8e45f6",
+      "player": 0
+     }
+    ],
+    "route_zh": [
+     "对方结束阶段/回合 to_ep",
+     "连续放弃连锁 x1",
+     "我方进入战斗阶段 to_bp",
+     "连续放弃连锁 x1",
+     "我方宣言攻击 attack:c89631139:0",
+     "连续放弃连锁 x10"
+    ],
+    "replay_ok": true
+   }
+  },
+  "single_stopping_interference": {
+   "cases": [],
+   "all_replannable": false,
+   "case_count": 0,
+   "found_count": 0
+  },
+  "answers": {
+   "opponent_has_lethal_if_ignored": true,
+   "opponent_lethal_vs_fixed_defense": true,
+   "opponent_lethal_through_up_to_k": {
+    "1": true
+   },
+   "stopping_interferences": []
+  }
+ },
+ "defender_negate_attack_case": {
+  "status": "OK",
+  "defender": 0,
+  "attacker": 1,
+  "advance_status": "OK",
+  "advanced": {
+   "prompts": 2,
+   "win": null,
+   "state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 4,
+    "lp": [
+     3000,
+     8000
+    ],
+    "seen_events": 9
+   },
+   "snapshot": {
+    "turn": 2,
+    "turn_player": 1,
+    "phase": 4,
+    "lp": [
+     3000,
+     8000
+    ],
+    "deck_counts": [
+     20,
+     20
+    ],
+    "hand_counts": [
+     0,
+     0
+    ],
+    "mzone": {
+     "0": [],
+     "1": [
+      {
+       "code": 89631139,
+       "sequence": 0,
+       "position": 1
+      }
+     ]
+    },
+    "szone": {
+     "0": [
+      {
+       "code": 14315573,
+       "sequence": 0,
+       "position": 10
+      }
+     ],
+     "1": []
+    },
+    "grave": {
+     "0": [],
+     "1": []
+    },
+    "removed": {
+     "0": [],
+     "1": []
+    },
+    "extra": {
+     "0": [],
+     "1": []
+    },
+    "atkdef": {
+     "0": [],
+     "1": [
+      {
+       "sequence": 0,
+       "atk": 3000,
+       "defense": 2500,
+       "position": 1
+      }
+     ]
+    }
+   },
+   "prefix_len": 2,
+   "prefix": [
+    {
+     "kind": "i",
+     "value": 7,
+     "label": "to_ep",
+     "pt": "SELECT_IDLECMD",
+     "ph": "667b04555603e417",
+     "player": 0
+    },
+    {
+     "kind": "i",
+     "value": -1,
+     "label": "no_chain",
+     "pt": "SELECT_CHAIN",
+     "ph": "7d7ebe477d9ce741",
+     "player": 1
+    }
+   ]
+  },
+  "modes": {
+   "no_defense": {
+    "status": "FOUND_LETHAL",
+    "lethal": true,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 38,
+     "decision_expansions": 2,
+     "prompt_nodes": 2,
+     "engine_steps": 13,
+     "dead_ends": 0,
+     "elapsed_sec": 0.1128
+    },
+    "opponent_mode": "policy",
+    "opponent_policy": "decline",
+    "interference_budget": null,
+    "exhaustive": null,
+    "completeness_basis": null,
+    "branch_samples": [],
+    "route": [
+     {
+      "kind": "i",
+      "value": 7,
+      "label": "to_ep",
+      "pt": "SELECT_IDLECMD",
+      "ph": "667b04555603e417",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "7d7ebe477d9ce741",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": 6,
+      "label": "to_bp",
+      "pt": "SELECT_IDLECMD",
+      "ph": "d2b436252dc2c7a9",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "61860a2665d4f28b",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": 1,
+      "label": "attack:c89631139:0",
+      "pt": "SELECT_BATTLECMD",
+      "ph": "907d4c26661b0ab0",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "f575dafa08290517",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "e3d0fd3c7976ebf1",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "ed8da0ba06515234",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "cbab042eaa8ccb5f",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "e9c573f74da656c5",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "9c295866e61a4c7e",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "95d23b0c92bd260b",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fc58f763a9c68390",
+      "player": 0
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "fa8d7a1fd96d66b7",
+      "player": 1
+     },
+     {
+      "kind": "i",
+      "value": -1,
+      "label": "no_chain",
+      "pt": "SELECT_CHAIN",
+      "ph": "012c94de2f8e45f6",
+      "player": 0
+     }
+    ],
+    "route_zh": [
+     "对方结束阶段/回合 to_ep",
+     "连续放弃连锁 x1",
+     "我方进入战斗阶段 to_bp",
+     "连续放弃连锁 x1",
+     "我方宣言攻击 attack:c89631139:0",
+     "连续放弃连锁 x10"
+    ],
+    "replay_ok": true
+   },
+   "defender_policy_activate": {
+    "status": "PROVEN_NO_LETHAL",
+    "lethal": false,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 35,
+     "decision_expansions": 5,
+     "prompt_nodes": 5,
+     "engine_steps": 32,
+     "dead_ends": 0,
+     "elapsed_sec": 1.0633
+    },
+    "opponent_mode": "policy",
+    "opponent_policy": "activate",
+    "interference_budget": null,
+    "exhaustive": true,
+    "completeness_basis": "all engine-reported legal choices explored at every reached decision node; no value-based pruning; only same-path state cycles pruned",
+    "branch_samples": [],
+    "route": [],
+    "route_zh": []
+   },
+   "defender_interference_1": {
+    "status": "PROVEN_NO_LETHAL",
+    "lethal": false,
+    "search": {
+     "budget_initial": 40,
+     "budget_remaining": 34,
+     "decision_expansions": 6,
+     "prompt_nodes": 24,
+     "engine_steps": 32,
+     "dead_ends": 0,
+     "elapsed_sec": 1.1759
+    },
+    "opponent_mode": "universal",
+    "opponent_policy": null,
+    "interference_budget": 1,
+    "exhaustive": true,
+    "completeness_basis": "all engine-reported legal choices explored at every reached decision node; no value-based pruning; only same-path state cycles pruned",
+    "branch_samples": [],
+    "route": [],
+    "route_zh": []
+   }
+  },
+  "single_stopping_interference": {
+   "cases": [
+    {
+     "at": 6,
+     "prompt": "SELECT_CHAIN",
+     "interference": "chain:0:c14315573:d0:8:0",
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 0,
+     "route": []
+    }
+   ],
+   "all_replannable": false,
+   "case_count": 1,
+   "found_count": 0
+  },
+  "answers": {
+   "opponent_has_lethal_if_ignored": true,
+   "opponent_lethal_vs_fixed_defense": false,
+   "opponent_lethal_through_up_to_k": {
+    "1": false
+   },
+   "stopping_interferences": [
+    {
+     "at": 6,
+     "prompt": "SELECT_CHAIN",
+     "interference": "chain:0:c14315573:d0:8:0",
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 0,
+     "route": []
+    }
+   ]
+  }
+ },
+ "named_cards_script_check": [
+  {
+   "code": 87804365,
+   "name": "斩机超阶乘",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 88021907,
+   "name": "块斩机 算子拉普拉斯",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 17946349,
+   "name": "斩机 径武",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 39138610,
+   "name": "协心代码语者@火灵天星",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 68934651,
+   "name": "防火龙·暗流体",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 84815190,
+   "name": "鲜花女男爵",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  },
+  {
+   "code": 50954680,
+   "name": "水晶翼同调龙",
+   "script": {
+    "lua": true,
+    "v2": true
+   }
+  }
+ ],
+ "named_archetype_limitation": "Zhanji/Yaosheng end boards (超阶乘/拉普拉斯/径武/协心代码语者/暗流体, 鲜花女男爵/水晶翼) are not constructed by this round's combo search; threat results use real Negate Attack and Compulsory Evacuation Device only. Preset end boards would be human-set initial states and are not claimed as full real-hand routes."
+}

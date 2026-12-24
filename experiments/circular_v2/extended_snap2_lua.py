@@ -143,6 +143,18 @@ function SM.snap2()
   end
   table.insert(arr,fz)
   table.insert(arr,SM.blocked or {})
+  local ad={}
+  for p=0,1 do
+    local row={}
+    local g=Duel.GetFieldGroup(p,LOCATION_MZONE,0)
+    local c=g:GetFirst()
+    while c do
+      table.insert(row,{c:GetSequence(),c:GetAttack(),c:GetDefense(),c:GetPosition()})
+      c=g:GetNext()
+    end
+    table.insert(ad,row)
+  end
+  table.insert(arr,ad)
   local s=js(arr)
   SM.serial2=SM.serial2+1
   local count=math.ceil(#s/220)
