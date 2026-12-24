@@ -1,0 +1,98 @@
+[
+ {
+  "target_case": "D5_D_r11_vs_yaosheng_seed3",
+  "sample": 0,
+  "hand": [
+   59581480,
+   59581480,
+   13597785,
+   24092792,
+   94145021,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 7
+ },
+ {
+  "target_case": "D5_D_r11_vs_yaosheng_seed3",
+  "sample": 1,
+  "hand": [
+   59581480,
+   59581480,
+   23434538,
+   14558127,
+   42141493,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 2
+ },
+ {
+  "target_case": "D5_D_r11_vs_yaosheng_seed3",
+  "sample": 2,
+  "hand": [
+   59581480,
+   85976588,
+   42141493,
+   13597785,
+   23434538,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 2
+ },
+ {
+  "target_case": "D6_D_r11_vs_yaosheng_seed17",
+  "sample": 0,
+  "hand": [
+   59581480,
+   56651978,
+   97268402,
+   85976588,
+   94145021,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 7
+ },
+ {
+  "target_case": "D6_D_r11_vs_yaosheng_seed17",
+  "sample": 1,
+  "hand": [
+   59581480,
+   42141493,
+   56651978,
+   12375297,
+   97268402,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 7
+ },
+ {
+  "target_case": "D6_D_r11_vs_yaosheng_seed17",
+  "sample": 2,
+  "hand": [
+   59581480,
+   85976588,
+   23434538,
+   59581480,
+   56651978,
+   12375297
+  ],
+  "predicted": true,
+  "engine_ok": false,
+  "reason": "prompt SELECT_CHAIN != SELECT_IDLECMD",
+  "diverged_at": 7
+ }
+]

@@ -1,0 +1,2097 @@
+{
+ "surface": {
+  "opponent_hand_code_visible": false,
+  "opponent_extra_code_visible": false,
+  "opponent_faceup_mzone_code_visible": true,
+  "opponent_facedown_szone_code_visible_r18": true,
+  "opponent_facedown_szone_code_visible_strict": false,
+  "own_hand_code_visible": true,
+  "own_extra_code_visible": true,
+  "own_deck_sequence_in_legal_r18": [
+   "select:c27182739@p1:1:0",
+   "select:c17946349@p1:1:1"
+  ],
+  "own_deck_sequence_after_mask": [
+   "select:c27182739@p1:1:*",
+   "select:c17946349@p1:1:*"
+  ],
+  "own_deck_code_kept_after_mask": [
+   "select:c27182739@p1:1:*",
+   "select:c17946349@p1:1:*"
+  ],
+  "opponent_hidden_code_after_mask": "select:c777@p0:2:0",
+  "verdict": "R18 public_observation masks opponent hand/extra and deck_order, but keeps opponent face-down field card codes and exposes own-deck prompt enumeration sequences to ordering; public ordering is not given a masked legal/prompt view. Strict view masks face-down field codes and enumeration positions."
+ },
+ "lockstep_future_order": [
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      139,
+      139
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      139,
+      139
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      139,
+      139
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed3",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed37",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "PROMPT_LIMIT",
+      "PROMPT_LIMIT"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      500,
+      500
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D3_C_r10_vs_zhanji_seed7",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      87,
+      87
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      87,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D3_C_r10_vs_zhanji_seed18",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      166,
+      166
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      166,
+      166
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed26",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      123,
+      123
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      123,
+      123
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      123,
+      123
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D3_C_r10_vs_zhanji_seed17",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D4_C_r10_vs_zhanji_seed30",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "BUDGET_EXHAUSTED",
+      "BUDGET_EXHAUSTED"
+     ],
+     "search_first": [
+      null,
+      null
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "TURN_CHANGED",
+      "TURN_CHANGED"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      155,
+      155
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "TURN_CHANGED",
+      "TURN_CHANGED"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      155,
+      155
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D3_C_r10_vs_zhanji_seed28",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      124,
+      124
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      124,
+      124
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      124,
+      124
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D4_C_r10_vs_zhanji_seed37",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D5_D_r11_vs_yaosheng_seed3",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D4_C_r10_vs_zhanji_seed42",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      122,
+      122
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D4_C_r10_vs_zhanji_seed57",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      121,
+      121
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      121,
+      121
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      121,
+      121
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D5_D_r11_vs_yaosheng_seed14",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D5_D_r11_vs_yaosheng_seed15",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      126,
+      126
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D6_D_r11_vs_yaosheng_seed17",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      117,
+      117
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      117,
+      117
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      117,
+      117
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D6_D_r11_vs_yaosheng_seed22",
+   "split": "holdout",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      120,
+      120
+     ]
+    }
+   ]
+  },
+  {
+   "case_id": "D6_D_r11_vs_yaosheng_seed51",
+   "split": "dev",
+   "swaps": [
+    {
+     "swap": [
+      6,
+      25
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      114,
+      114
+     ]
+    },
+    {
+     "swap": [
+      10,
+      35
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      114,
+      114
+     ]
+    },
+    {
+     "swap": [
+      15,
+      39
+     ],
+     "public_equal": true,
+     "search_status": [
+      "FOUND_LETHAL",
+      "FOUND_LETHAL"
+     ],
+     "search_first": [
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ],
+      [
+       "SELECT_CHAIN",
+       "no_chain"
+      ]
+     ],
+     "search_choice_changed": false,
+     "policy_status": [
+      "WIN_SELF",
+      "WIN_SELF"
+     ],
+     "policy_choice_changed": false,
+     "policy_actions": [
+      114,
+      114
+     ]
+    }
+   ]
+  }
+ ],
+ "lockstep_opponent_hand": [
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed3",
+   "public_equal": true,
+   "prefix_len": [
+    5,
+    5
+   ],
+   "policy_status": [
+    "PROMPT_LIMIT",
+    "PROMPT_LIMIT"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+   "public_equal": true,
+   "prefix_len": [
+    5,
+    5
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D1_A_zhanji_vs_yaosheng_seed37",
+   "public_equal": true,
+   "prefix_len": [
+    8,
+    8
+   ],
+   "policy_status": [
+    "PROMPT_LIMIT",
+    "PROMPT_LIMIT"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed2",
+   "public_equal": true,
+   "prefix_len": [
+    8,
+    8
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed3",
+   "public_equal": true,
+   "prefix_len": [
+    5,
+    5
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "public_equal": true,
+   "prefix_len": [
+    5,
+    5
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed26",
+   "public_equal": true,
+   "prefix_len": [
+    8,
+    8
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  },
+  {
+   "case_id": "D3_C_r10_vs_zhanji_seed7",
+   "public_equal": true,
+   "prefix_len": [
+    8,
+    8
+   ],
+   "policy_status": [
+    "WIN_SELF",
+    "WIN_SELF"
+   ],
+   "policy_first": [
+    null,
+    null
+   ],
+   "policy_choice_changed": false
+  }
+ ],
+ "summary": {
+  "cases": 21,
+  "swap_pairs": 60,
+  "search_choice_changed": 0,
+  "policy_choice_changed": 0,
+  "public_digest_equal_pairs": 60,
+  "opp_hand_policy_choice_changed": 0
+ },
+ "elapsed_sec": 86.07
+}

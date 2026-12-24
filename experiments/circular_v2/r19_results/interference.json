@@ -1,0 +1,149 @@
+{
+ "case_id": "D1_A_zhanji_vs_yaosheng_seed7",
+ "interference_card": 14558127,
+ "interference_policy": "opponent activates Ash Blossom at first legal chain",
+ "no_interference": {
+  "route_ok": true,
+  "note": "R18 answer route is verified under opponent decline"
+ },
+ "base_probe": {
+  "route_ok_after_interference": false,
+  "ash_activations": [
+   {
+    "step": 20,
+    "prompt": "SELECT_CHAIN",
+    "label": "chain:0:c14558127:d0:2:0"
+   }
+  ],
+  "divergence": {
+   "at": 23,
+   "reason": "no match for position:1",
+   "legal": [
+    "no_chain"
+   ]
+  },
+  "replan": {
+   "status": "BUDGET_EXHAUSTED",
+   "found": false,
+   "replay_ok": false,
+   "win": false,
+   "route_len": 0,
+   "elapsed_sec": 5.015,
+   "budget_exhausted": true
+  },
+  "elapsed_sec": 5.02
+ },
+ "budget_rows": [
+  {
+   "budget": 120,
+   "time_limit": 3.0,
+   "route_ok_after_interference": false,
+   "ash_activations": [
+    {
+     "step": 20,
+     "prompt": "SELECT_CHAIN",
+     "label": "chain:0:c14558127:d0:2:0"
+    }
+   ],
+   "divergence": {
+    "at": 23,
+    "reason": "no match for position:1",
+    "legal": [
+     "no_chain"
+    ]
+   },
+   "replan": {
+    "status": "BUDGET_EXHAUSTED",
+    "found": false,
+    "replay_ok": false,
+    "win": false,
+    "route_len": 0,
+    "elapsed_sec": 3.007,
+    "budget_exhausted": true
+   },
+   "elapsed_sec": 3.01
+  },
+  {
+   "budget": 400,
+   "time_limit": 5.0,
+   "route_ok_after_interference": false,
+   "ash_activations": [
+    {
+     "step": 20,
+     "prompt": "SELECT_CHAIN",
+     "label": "chain:0:c14558127:d0:2:0"
+    }
+   ],
+   "divergence": {
+    "at": 23,
+    "reason": "no match for position:1",
+    "legal": [
+     "no_chain"
+    ]
+   },
+   "replan": {
+    "status": "BUDGET_EXHAUSTED",
+    "found": false,
+    "replay_ok": false,
+    "win": false,
+    "route_len": 0,
+    "elapsed_sec": 5.007,
+    "budget_exhausted": true
+   },
+   "elapsed_sec": 5.01
+  },
+  {
+   "budget": 1200,
+   "time_limit": 10.0,
+   "route_ok_after_interference": false,
+   "ash_activations": [
+    {
+     "step": 20,
+     "prompt": "SELECT_CHAIN",
+     "label": "chain:0:c14558127:d0:2:0"
+    }
+   ],
+   "divergence": {
+    "at": 23,
+    "reason": "no match for position:1",
+    "legal": [
+     "no_chain"
+    ]
+   },
+   "replan": {
+    "status": "BUDGET_EXHAUSTED",
+    "found": false,
+    "replay_ok": false,
+    "win": false,
+    "route_len": 0,
+    "elapsed_sec": 10.018,
+    "budget_exhausted": true
+   },
+   "elapsed_sec": 10.02
+  }
+ ],
+ "pareto": [
+  {
+   "budget": 120,
+   "win_after_ash": false,
+   "status": "BUDGET_EXHAUSTED",
+   "replan_sec": 3.007,
+   "fixed_route_win": false
+  },
+  {
+   "budget": 400,
+   "win_after_ash": false,
+   "status": "BUDGET_EXHAUSTED",
+   "replan_sec": 5.007,
+   "fixed_route_win": false
+  },
+  {
+   "budget": 1200,
+   "win_after_ash": false,
+   "status": "BUDGET_EXHAUSTED",
+   "replan_sec": 10.018,
+   "fixed_route_win": false
+  }
+ ],
+ "opponent_opening_has_ash": true
+}

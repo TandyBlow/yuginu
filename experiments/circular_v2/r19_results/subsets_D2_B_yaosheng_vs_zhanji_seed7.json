@@ -1,0 +1,4475 @@
+{
+ "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+ "summary": {
+  "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+  "route_len": 125,
+  "subsets": 64,
+  "fixed_wins": 1,
+  "semantic_wins": 16,
+  "local_wins": 26,
+  "full_wins": 20,
+  "full_budget_exhausted": 44,
+  "minimal": {
+   "fixed": [
+    {
+     "mask": 63,
+     "kept": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "cards": [
+      59581480,
+      14558127,
+      10266279,
+      70488851,
+      24092792,
+      12375297
+     ]
+    }
+   ],
+   "semantic": [
+    {
+     "mask": 33,
+     "kept": [
+      0,
+      5
+     ],
+     "cards": [
+      59581480,
+      12375297
+     ]
+    }
+   ],
+   "local": [
+    {
+     "mask": 1,
+     "kept": [
+      0
+     ],
+     "cards": [
+      59581480
+     ]
+    }
+   ],
+   "full": [
+    {
+     "mask": 1,
+     "kept": [
+      0
+     ],
+     "cards": [
+      59581480
+     ]
+    }
+   ]
+  },
+  "proven_irreducible_semantic": [
+   {
+    "mask": 33,
+    "kept": [
+     0,
+     5
+    ],
+    "cards": [
+     59581480,
+     12375297
+    ]
+   }
+  ],
+  "verified_upper_bound_semantic": true
+ },
+ "records": [
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 0,
+   "kept": [],
+   "kept_codes": [],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 756652
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.009
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.011,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.12
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 1,
+   "kept": [
+    0
+   ],
+   "kept_codes": [
+    59581480
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.533
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.024,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 4.459
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 2,
+   "kept": [
+    1
+   ],
+   "kept_codes": [
+    14558127
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.016
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.019,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.135
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 3,
+   "kept": [
+    0,
+    1
+   ],
+   "kept_codes": [
+    59581480,
+    14558127
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.015
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.028,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.137
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 4,
+   "kept": [
+    2
+   ],
+   "kept_codes": [
+    10266279
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.002
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.018,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.107
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 5,
+   "kept": [
+    0,
+    2
+   ],
+   "kept_codes": [
+    59581480,
+    10266279
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.513
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.03,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 7.04
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 6,
+   "kept": [
+    1,
+    2
+   ],
+   "kept_codes": [
+    14558127,
+    10266279
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.011
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.006,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.116
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 7,
+   "kept": [
+    0,
+    1,
+    2
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279
+   ],
+   "fillers": {
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.018
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.017,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.13
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 8,
+   "kept": [
+    3
+   ],
+   "kept_codes": [
+    70488851
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.014
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.013,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.112
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 9,
+   "kept": [
+    0,
+    3
+   ],
+   "kept_codes": [
+    59581480,
+    70488851
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.478
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.006,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 7.024
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 10,
+   "kept": [
+    1,
+    3
+   ],
+   "kept_codes": [
+    14558127,
+    70488851
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.029
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.01,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.13
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 11,
+   "kept": [
+    0,
+    1,
+    3
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    70488851
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.018
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.007,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.122
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 12,
+   "kept": [
+    2,
+    3
+   ],
+   "kept_codes": [
+    10266279,
+    70488851
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.021
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.003,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.119
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 13,
+   "kept": [
+    0,
+    2,
+    3
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    70488851
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.458
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.026,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 7.009
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 14,
+   "kept": [
+    1,
+    2,
+    3
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    70488851
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.003
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.015,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.113
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 15,
+   "kept": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    70488851
+   ],
+   "fillers": {
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 159,
+    "elapsed_sec": 1.971
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 159,
+    "elapsed_sec": 2.796,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 5.649
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 16,
+   "kept": [
+    4
+   ],
+   "kept_codes": [
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 756652
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.017
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.022,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.136
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 17,
+   "kept": [
+    0,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    24092792
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.601
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 1.867,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 4.456
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 18,
+   "kept": [
+    1,
+    4
+   ],
+   "kept_codes": [
+    14558127,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.026
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.017,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.132
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 19,
+   "kept": [
+    0,
+    1,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    24092792
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.017
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.002,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.113
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 20,
+   "kept": [
+    2,
+    4
+   ],
+   "kept_codes": [
+    10266279,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.006
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.011,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.105
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 21,
+   "kept": [
+    0,
+    2,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    24092792
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.396
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.026,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 6.909
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 22,
+   "kept": [
+    1,
+    2,
+    4
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.009
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.011,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.112
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 23,
+   "kept": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    24092792
+   ],
+   "fillers": {
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.016
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.013,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.113
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 24,
+   "kept": [
+    3,
+    4
+   ],
+   "kept_codes": [
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.006
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.01,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.108
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 25,
+   "kept": [
+    0,
+    3,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.387
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.022,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 6.913
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 26,
+   "kept": [
+    1,
+    3,
+    4
+   ],
+   "kept_codes": [
+    14558127,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.008
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.007,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.105
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 27,
+   "kept": [
+    0,
+    1,
+    3,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 34,
+    "route_len": 0,
+    "elapsed_sec": 3.02
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.024,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.124
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 28,
+   "kept": [
+    2,
+    3,
+    4
+   ],
+   "kept_codes": [
+    10266279,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.026
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.015,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.123
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 29,
+   "kept": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 131,
+    "elapsed_sec": 1.44
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.024,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 6.98
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 30,
+   "kept": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.013
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.019,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.115
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 31,
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    70488851,
+    24092792
+   ],
+   "fillers": {
+    "5": {
+     "removed": 12375297,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 34,
+    "reason": "no match for summon:c12375297:2:4",
+    "prefix_len": 34
+   },
+   "local": {
+    "attempted": true,
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "prefix_len": 34,
+    "route_len": 159,
+    "elapsed_sec": 1.899
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 159,
+    "elapsed_sec": 2.691,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 5.446
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 32,
+   "kept": [
+    5
+   ],
+   "kept_codes": [
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 756652
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.014
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.018,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.117
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 33,
+   "kept": [
+    0,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 1.932,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.518
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 34,
+   "kept": [
+    1,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.045
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.023,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.167
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 35,
+   "kept": [
+    0,
+    1,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    12375297
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.068,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.621
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 36,
+   "kept": [
+    2,
+    5
+   ],
+   "kept_codes": [
+    10266279,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.022
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.002,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.128
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 37,
+   "kept": [
+    0,
+    2,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.183,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.718
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 38,
+   "kept": [
+    1,
+    2,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.013
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.007,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.118
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 39,
+   "kept": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    12375297
+   ],
+   "fillers": {
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.231,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.737
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 40,
+   "kept": [
+    3,
+    5
+   ],
+   "kept_codes": [
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.015
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.009,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.122
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 41,
+   "kept": [
+    0,
+    3,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.046,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.569
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 42,
+   "kept": [
+    1,
+    3,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.009
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.005,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.104
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 43,
+   "kept": [
+    0,
+    1,
+    3,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.116,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.62
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 44,
+   "kept": [
+    2,
+    3,
+    5
+   ],
+   "kept_codes": [
+    10266279,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.013
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.003,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.105
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 45,
+   "kept": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.081,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.591
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 46,
+   "kept": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.012
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.005,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.1
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 47,
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    70488851,
+    12375297
+   ],
+   "fillers": {
+    "4": {
+     "removed": 24092792,
+     "filler": 10529441
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.087,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.601
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 48,
+   "kept": [
+    4,
+    5
+   ],
+   "kept_codes": [
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 756652
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.019
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.009,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.119
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 49,
+   "kept": [
+    0,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 1.946,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.443
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 50,
+   "kept": [
+    1,
+    4,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.001
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.009,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.1
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 51,
+   "kept": [
+    0,
+    1,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 1.888,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.385
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 52,
+   "kept": [
+    2,
+    4,
+    5
+   ],
+   "kept_codes": [
+    10266279,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.023
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.003,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.116
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 53,
+   "kept": [
+    0,
+    2,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 1.898,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.391
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 54,
+   "kept": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.018
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.011,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.122
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 55,
+   "kept": [
+    0,
+    1,
+    2,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "3": {
+     "removed": 70488851,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.117,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.654
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 56,
+   "kept": [
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.023
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.021,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.153
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 57,
+   "kept": [
+    0,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.192,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.84
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 58,
+   "kept": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.027
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.015,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.133
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 59,
+   "kept": [
+    0,
+    1,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "2": {
+     "removed": 10266279,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.448,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 3.023
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 60,
+   "kept": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    10266279,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    },
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.021
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.001,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.125
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 61,
+   "kept": [
+    0,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    10266279,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "1": {
+     "removed": 14558127,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.226,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.777
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 62,
+   "kept": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    14558127,
+    10266279,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {
+    "0": {
+     "removed": 59581480,
+     "filler": 1929294
+    }
+   },
+   "fixed": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "prompt_hash_changed"
+   },
+   "semantic": {
+    "ok": false,
+    "diverged_at": 7,
+    "reason": "no match for spsummon:c59581480:2:0",
+    "prefix_len": 7
+   },
+   "local": {
+    "attempted": true,
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "prefix_len": 7,
+    "route_len": 0,
+    "elapsed_sec": 3.002
+   },
+   "full": {
+    "found": false,
+    "status": "BUDGET_EXHAUSTED",
+    "win": false,
+    "replay_ok": false,
+    "route_len": 0,
+    "elapsed_sec": 5.012,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": true,
+     "limit_hit": false,
+     "time_exhausted": true,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 8.106
+  },
+  {
+   "case_id": "D2_B_yaosheng_vs_zhanji_seed7",
+   "mask": 63,
+   "kept": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "kept_codes": [
+    59581480,
+    14558127,
+    10266279,
+    70488851,
+    24092792,
+    12375297
+   ],
+   "fillers": {},
+   "fixed": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null
+   },
+   "semantic": {
+    "ok": true,
+    "diverged_at": null,
+    "reason": null,
+    "prefix_len": 125
+   },
+   "local": {
+    "attempted": false,
+    "found": true,
+    "status": "REPLAY_OK",
+    "win": true,
+    "route_len": 0
+   },
+   "full": {
+    "found": true,
+    "status": "FOUND_LETHAL",
+    "win": true,
+    "replay_ok": true,
+    "route_len": 125,
+    "elapsed_sec": 2.039,
+    "conditions": {
+     "exhaustive": false,
+     "budget_exhausted": false,
+     "limit_hit": false,
+     "time_exhausted": false,
+     "width_pruned": 0,
+     "por_pruned": 0,
+     "unsupported": null,
+     "error": null,
+     "completeness_basis": "not proven no-lethal; budget/width/limits leave outcome open",
+     "heuristic_admissible": false
+    }
+   },
+   "elapsed_sec": 2.576
+  }
+ ],
+ "elapsed_sec": 56.91,
+ "params": {
+  "local_budget": 120,
+  "local_time": 3.0,
+  "full_budget": 400,
+  "full_time": 5.0
+ }
+}
