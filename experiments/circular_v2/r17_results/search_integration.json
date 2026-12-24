@@ -1,0 +1,662 @@
+{
+ "schema": "r17_search_v1",
+ "integration": {
+  "three_be": {
+   "scenario": "three_be",
+   "budget": 200,
+   "reps": 2,
+   "opponent_mode": "policy",
+   "interference_budget": null,
+   "configs": {
+    "A_replay_baseline": {
+     "backend": "replay",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.03387,
+      "p50": 0.03328,
+      "p95": 0.03446,
+      "p99": 0.03446,
+      "min": 0.03328,
+      "max": 0.03446,
+      "mean": 0.03387
+     },
+     "median_sec": 0.03387,
+     "status": "RAW_FOUND",
+     "expansions": 4,
+     "steps": 43,
+     "route_len": 45,
+     "error": null,
+     "nodes_per_s": 120.19,
+     "prompts_per_s": 1292.02,
+     "first_victory_sec": 0.03328
+    },
+    "B_arena_baseline": {
+     "backend": "arena",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.02586,
+      "p50": 0.0238,
+      "p95": 0.02792,
+      "p99": 0.02792,
+      "min": 0.0238,
+      "max": 0.02792,
+      "mean": 0.02586
+     },
+     "median_sec": 0.02586,
+     "status": "RAW_FOUND",
+     "expansions": 4,
+     "steps": 43,
+     "route_len": 45,
+     "error": null,
+     "nodes_per_s": 168.03,
+     "prompts_per_s": 1806.35,
+     "first_victory_sec": 0.0238
+    },
+    "C_replay_opt": {
+     "backend": "replay",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.03389,
+      "p50": 0.03075,
+      "p95": 0.03702,
+      "p99": 0.03702,
+      "min": 0.03075,
+      "max": 0.03702,
+      "mean": 0.03389
+     },
+     "median_sec": 0.03389,
+     "status": "RAW_FOUND",
+     "expansions": 4,
+     "steps": 43,
+     "route_len": 45,
+     "error": null,
+     "nodes_per_s": 130.07,
+     "prompts_per_s": 1398.27,
+     "first_victory_sec": 0.03075
+    },
+    "D_arena_opt": {
+     "backend": "arena",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.01138,
+      "p50": 0.01083,
+      "p95": 0.01193,
+      "p99": 0.01193,
+      "min": 0.01083,
+      "max": 0.01193,
+      "mean": 0.01138
+     },
+     "median_sec": 0.01138,
+     "status": "RAW_FOUND",
+     "expansions": 4,
+     "steps": 43,
+     "route_len": 45,
+     "error": null,
+     "nodes_per_s": 369.4,
+     "prompts_per_s": 3971.04,
+     "first_victory_sec": 0.01083
+    }
+   },
+   "route_consistent": true,
+   "route_diff": {}
+  },
+  "two_be": {
+   "scenario": "two_be",
+   "budget": 60,
+   "reps": 2,
+   "opponent_mode": "policy",
+   "interference_budget": null,
+   "configs": {
+    "A_replay_baseline": {
+     "backend": "replay",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.47387,
+      "p50": 0.46101,
+      "p95": 0.48672,
+      "p99": 0.48672,
+      "min": 0.46101,
+      "max": 0.48672,
+      "mean": 0.47387
+     },
+     "median_sec": 0.47387,
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 23,
+     "steps": 205,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 49.89,
+     "prompts_per_s": 444.67,
+     "first_victory_sec": null
+    },
+    "B_arena_baseline": {
+     "backend": "arena",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.0893,
+      "p50": 0.08047,
+      "p95": 0.09812,
+      "p99": 0.09812,
+      "min": 0.08047,
+      "max": 0.09812,
+      "mean": 0.0893
+     },
+     "median_sec": 0.0893,
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 23,
+     "steps": 205,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 285.81,
+     "prompts_per_s": 2547.47,
+     "first_victory_sec": null
+    },
+    "C_replay_opt": {
+     "backend": "replay",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.45268,
+      "p50": 0.43436,
+      "p95": 0.471,
+      "p99": 0.471,
+      "min": 0.43436,
+      "max": 0.471,
+      "mean": 0.45268
+     },
+     "median_sec": 0.45268,
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 23,
+     "steps": 205,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 52.95,
+     "prompts_per_s": 471.96,
+     "first_victory_sec": null
+    },
+    "D_arena_opt": {
+     "backend": "arena",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.03172,
+      "p50": 0.03068,
+      "p95": 0.03277,
+      "p99": 0.03277,
+      "min": 0.03068,
+      "max": 0.03277,
+      "mean": 0.03172
+     },
+     "median_sec": 0.03172,
+     "status": "PROVEN_NO_LETHAL",
+     "expansions": 23,
+     "steps": 205,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 749.75,
+     "prompts_per_s": 6682.55,
+     "first_victory_sec": null
+    }
+   },
+   "route_consistent": true,
+   "route_diff": {}
+  },
+  "three_be_negate": {
+   "scenario": "three_be_negate",
+   "budget": 60,
+   "reps": 2,
+   "opponent_mode": "universal",
+   "interference_budget": 1,
+   "configs": {
+    "A_replay_baseline": {
+     "backend": "replay",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.89962,
+      "p50": 0.88304,
+      "p95": 0.9162,
+      "p99": 0.9162,
+      "min": 0.88304,
+      "max": 0.9162,
+      "mean": 0.89962
+     },
+     "median_sec": 0.89962,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 339,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 67.95,
+     "prompts_per_s": 383.9,
+     "first_victory_sec": null
+    },
+    "B_arena_baseline": {
+     "backend": "arena",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.18101,
+      "p50": 0.16849,
+      "p95": 0.19353,
+      "p99": 0.19353,
+      "min": 0.16849,
+      "max": 0.19353,
+      "mean": 0.18101
+     },
+     "median_sec": 0.18101,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 339,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 356.1,
+     "prompts_per_s": 2011.95,
+     "first_victory_sec": null
+    },
+    "C_replay_opt": {
+     "backend": "replay",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.87303,
+      "p50": 0.85416,
+      "p95": 0.89189,
+      "p99": 0.89189,
+      "min": 0.85416,
+      "max": 0.89189,
+      "mean": 0.87303
+     },
+     "median_sec": 0.87303,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 339,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 70.24,
+     "prompts_per_s": 396.88,
+     "first_victory_sec": null
+    },
+    "D_arena_opt": {
+     "backend": "arena",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.08294,
+      "p50": 0.0826,
+      "p95": 0.08328,
+      "p99": 0.08328,
+      "min": 0.0826,
+      "max": 0.08328,
+      "mean": 0.08294
+     },
+     "median_sec": 0.08294,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 339,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 726.37,
+     "prompts_per_s": 4103.98,
+     "first_victory_sec": null
+    }
+   },
+   "route_consistent": true,
+   "route_diff": {}
+  },
+  "real_40_zhanji": {
+   "scenario": "real_40_zhanji",
+   "budget": 60,
+   "reps": 2,
+   "opponent_mode": "policy",
+   "interference_budget": null,
+   "configs": {
+    "A_replay_baseline": {
+     "backend": "replay",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.80596,
+      "p50": 0.77991,
+      "p95": 0.83201,
+      "p99": 0.83201,
+      "min": 0.77991,
+      "max": 0.83201,
+      "mean": 0.80596
+     },
+     "median_sec": 0.80596,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 204,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 76.93,
+     "prompts_per_s": 261.57,
+     "first_victory_sec": null
+    },
+    "B_arena_baseline": {
+     "backend": "arena",
+     "algo": "baseline",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.26096,
+      "p50": 0.25265,
+      "p95": 0.26927,
+      "p99": 0.26927,
+      "min": 0.25265,
+      "max": 0.26927,
+      "mean": 0.26096
+     },
+     "median_sec": 0.26096,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 204,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 237.49,
+     "prompts_per_s": 807.45,
+     "first_victory_sec": null
+    },
+    "C_replay_opt": {
+     "backend": "replay",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.82778,
+      "p50": 0.77569,
+      "p95": 0.87987,
+      "p99": 0.87987,
+      "min": 0.77569,
+      "max": 0.87987,
+      "mean": 0.82778
+     },
+     "median_sec": 0.82778,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 204,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 77.35,
+     "prompts_per_s": 262.99,
+     "first_victory_sec": null
+    },
+    "D_arena_opt": {
+     "backend": "arena",
+     "algo": "opt",
+     "elapsed_sec": {
+      "n": 2,
+      "median": 0.15937,
+      "p50": 0.15915,
+      "p95": 0.15959,
+      "p99": 0.15959,
+      "min": 0.15915,
+      "max": 0.15959,
+      "mean": 0.15937
+     },
+     "median_sec": 0.15937,
+     "status": "BUDGET_EXHAUSTED",
+     "expansions": 60,
+     "steps": 238,
+     "route_len": 0,
+     "error": null,
+     "nodes_per_s": 376.99,
+     "prompts_per_s": 1495.41,
+     "first_victory_sec": null
+    }
+   },
+   "route_consistent": true,
+   "route_diff": {}
+  }
+ },
+ "route_consistency": {
+  "three_be": {
+   "route_consistent": true,
+   "configs_status": {
+    "A_replay_baseline": "RAW_FOUND",
+    "B_arena_baseline": "RAW_FOUND",
+    "C_replay_opt": "RAW_FOUND",
+    "D_arena_opt": "RAW_FOUND"
+   },
+   "configs_expansions": {
+    "A_replay_baseline": 4,
+    "B_arena_baseline": 4,
+    "C_replay_opt": 4,
+    "D_arena_opt": 4
+   }
+  },
+  "two_be": {
+   "route_consistent": true,
+   "configs_status": {
+    "A_replay_baseline": "PROVEN_NO_LETHAL",
+    "B_arena_baseline": "PROVEN_NO_LETHAL",
+    "C_replay_opt": "PROVEN_NO_LETHAL",
+    "D_arena_opt": "PROVEN_NO_LETHAL"
+   },
+   "configs_expansions": {
+    "A_replay_baseline": 23,
+    "B_arena_baseline": 23,
+    "C_replay_opt": 23,
+    "D_arena_opt": 23
+   }
+  },
+  "three_be_negate": {
+   "route_consistent": true,
+   "configs_status": {
+    "A_replay_baseline": "BUDGET_EXHAUSTED",
+    "B_arena_baseline": "BUDGET_EXHAUSTED",
+    "C_replay_opt": "BUDGET_EXHAUSTED",
+    "D_arena_opt": "BUDGET_EXHAUSTED"
+   },
+   "configs_expansions": {
+    "A_replay_baseline": 60,
+    "B_arena_baseline": 60,
+    "C_replay_opt": 60,
+    "D_arena_opt": 60
+   }
+  },
+  "real_40_zhanji": {
+   "route_consistent": true,
+   "configs_status": {
+    "A_replay_baseline": "BUDGET_EXHAUSTED",
+    "B_arena_baseline": "BUDGET_EXHAUSTED",
+    "C_replay_opt": "BUDGET_EXHAUSTED",
+    "D_arena_opt": "BUDGET_EXHAUSTED"
+   },
+   "configs_expansions": {
+    "A_replay_baseline": 60,
+    "B_arena_baseline": 60,
+    "C_replay_opt": 60,
+    "D_arena_opt": 60
+   }
+  }
+ },
+ "time_budget": {
+  "1": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.0091,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 1.0814,
+    "expansions": 288,
+    "time_exhausted": true,
+    "routes": 0
+   }
+  },
+  "5": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.009,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 5.1512,
+    "expansions": 1306,
+    "time_exhausted": true,
+    "routes": 0
+   }
+  },
+  "10": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.0093,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 10.173,
+    "expansions": 2929,
+    "time_exhausted": true,
+    "routes": 0
+   }
+  },
+  "30": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.013,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 2.4229,
+    "expansions": 500,
+    "time_exhausted": false,
+    "node_cap": 500,
+    "routes": 0
+   }
+  },
+  "60": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.0093,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 2.1844,
+    "expansions": 500,
+    "time_exhausted": false,
+    "node_cap": 500,
+    "routes": 0
+   }
+  },
+  "300": {
+   "three_be": {
+    "status": "RAW_FOUND",
+    "elapsed_sec": 0.0124,
+    "routes": 1
+   },
+   "real_40_zhanji": {
+    "status": "BUDGET_EXHAUSTED",
+    "elapsed_sec": 2.3612,
+    "expansions": 500,
+    "time_exhausted": false,
+    "node_cap": 500,
+    "routes": 0
+   }
+  }
+ },
+ "real_search_summary": [
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2688,
+   "elapsed_sec": 2.626,
+   "route_len": 0
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2818,
+   "elapsed_sec": 3.529,
+   "route_len": 0
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3518,
+   "elapsed_sec": 3.25,
+   "route_len": 0
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2996,
+   "elapsed_sec": 3.373,
+   "route_len": 0
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4996,
+   "elapsed_sec": 4.527,
+   "route_len": 0
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3000,
+   "elapsed_sec": 2.861,
+   "route_len": 0
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3561,
+   "elapsed_sec": 3.807,
+   "route_len": 0
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4584,
+   "elapsed_sec": 3.602,
+   "route_len": 0
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4996,
+   "elapsed_sec": 4.307,
+   "route_len": 0
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3000,
+   "elapsed_sec": 2.912,
+   "route_len": 0
+  }
+ ],
+ "real_search_path": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r17_results\\real_search\\summary.json",
+ "elapsed_sec": 71.613
+}

@@ -1,0 +1,5363 @@
+{
+ "schema": "r17_real_search_v1",
+ "config": {
+  "budget": 400,
+  "seeds": [
+   1,
+   7
+  ],
+  "backend": "arena",
+  "algo": "opt",
+  "information_mode": "public_info",
+  "self_player": 1,
+  "groups": [
+   "A_zhanji_vs_yaosheng",
+   "B_yaosheng_vs_zhanji",
+   "C_r10_vs_zhanji",
+   "D_r11_vs_yaosheng",
+   "E_r10_vs_r11"
+  ]
+ },
+ "summary": [
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2688,
+   "elapsed_sec": 2.626,
+   "route_len": 0
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2818,
+   "elapsed_sec": 3.529,
+   "route_len": 0
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3518,
+   "elapsed_sec": 3.25,
+   "route_len": 0
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 2996,
+   "elapsed_sec": 3.373,
+   "route_len": 0
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4996,
+   "elapsed_sec": 4.527,
+   "route_len": 0
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3000,
+   "elapsed_sec": 2.861,
+   "route_len": 0
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3561,
+   "elapsed_sec": 3.807,
+   "route_len": 0
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4584,
+   "elapsed_sec": 3.602,
+   "route_len": 0
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 1,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 4996,
+   "elapsed_sec": 4.307,
+   "route_len": 0
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 7,
+   "status": "BUDGET_EXHAUSTED",
+   "expansions": 400,
+   "steps": 3000,
+   "elapsed_sec": 2.912,
+   "route_len": 0
+  }
+ ],
+ "records": [
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 1,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "meta": {
+    "seed": 1,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "原神.ydk",
+    "opp_deck": "耀圣.ydk",
+    "self_main_order": [
+     14558127,
+     17946349,
+     3723262,
+     94145021,
+     71278040,
+     89558743,
+     36521307,
+     14025912,
+     30118811,
+     42141493,
+     10045474,
+     23434538,
+     71278040,
+     59438930,
+     74652966,
+     59438930,
+     57160136,
+     89558743,
+     30118811,
+     10045474,
+     71278040,
+     20455229,
+     73642296,
+     79015062,
+     20455229,
+     20455229,
+     94145021,
+     86605184,
+     36521307,
+     27182739,
+     14558127,
+     14558127,
+     42141493,
+     84192580,
+     25311006,
+     16360142,
+     30118811,
+     36521307,
+     65681983,
+     87804365
+    ],
+    "opp_main_order": [
+     94145021,
+     70488851,
+     64491754,
+     70088809,
+     94145021,
+     70088809,
+     14558127,
+     23434538,
+     13597785,
+     85976588,
+     59581480,
+     97268402,
+     97556336,
+     59438930,
+     97268402,
+     25661743,
+     59581480,
+     14558127,
+     12375297,
+     14558127,
+     70088809,
+     24092792,
+     59581480,
+     13597785,
+     10266279,
+     42141493,
+     56651978,
+     56651978,
+     70488851,
+     42141493,
+     97268402,
+     42141493,
+     25661743,
+     97556336,
+     13597785,
+     64491754,
+     25661743,
+     56651978,
+     12375297,
+     9742784
+    ],
+    "self_extra_order": [
+     24842059,
+     16926971,
+     88021907,
+     61668670,
+     85692042,
+     92422871,
+     39138610,
+     60303245,
+     68934651,
+     46947713,
+     64211118,
+     59859086,
+     52698008,
+     30342076
+    ],
+    "opp_extra_order": [
+     93125329,
+     87188910,
+     22850702,
+     60465049,
+     33158448,
+     37675907,
+     42302563,
+     5914858,
+     79606837,
+     73580471,
+     84815190,
+     98506199,
+     50954680,
+     78693036
+    ],
+    "expected_self_opening": [
+     14558127,
+     17946349,
+     3723262,
+     94145021,
+     71278040
+    ],
+    "expected_opp_opening": [
+     94145021,
+     70488851,
+     64491754,
+     70088809,
+     94145021
+    ],
+    "expected_next_draw_self": 89558743,
+    "expected_next_draw_opp": 70088809,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 2,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      94145021,
+      70488851,
+      64491754,
+      70088809,
+      94145021
+     ],
+     "1": [
+      14558127,
+      17946349,
+      3723262,
+      94145021,
+      71278040
+     ]
+    },
+    "decks": {
+     "0": [
+      70088809,
+      14558127,
+      23434538,
+      13597785,
+      85976588,
+      59581480,
+      97268402,
+      97556336,
+      59438930,
+      97268402,
+      25661743,
+      59581480,
+      14558127,
+      12375297,
+      14558127,
+      70088809,
+      24092792,
+      59581480,
+      13597785,
+      10266279,
+      42141493,
+      56651978,
+      56651978,
+      70488851,
+      42141493,
+      97268402,
+      42141493,
+      25661743,
+      97556336,
+      13597785,
+      64491754,
+      25661743,
+      56651978,
+      12375297,
+      9742784
+     ],
+     "1": [
+      89558743,
+      36521307,
+      14025912,
+      30118811,
+      42141493,
+      10045474,
+      23434538,
+      71278040,
+      59438930,
+      74652966,
+      59438930,
+      57160136,
+      89558743,
+      30118811,
+      10045474,
+      71278040,
+      20455229,
+      73642296,
+      79015062,
+      20455229,
+      20455229,
+      94145021,
+      86605184,
+      36521307,
+      27182739,
+      14558127,
+      14558127,
+      42141493,
+      84192580,
+      25311006,
+      16360142,
+      30118811,
+      36521307,
+      65681983,
+      87804365
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       94145021,
+       70488851,
+       64491754,
+       70088809,
+       94145021
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       14558127,
+       17946349,
+       3723262,
+       94145021,
+       71278040
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_IDLECMD"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 2688,
+     "dead_ends": 0,
+     "elapsed_sec": 2.3766
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        93125329,
+        87188910,
+        22850702,
+        60465049,
+        33158448,
+        37675907,
+        42302563,
+        5914858,
+        79606837,
+        73580471,
+        84815190,
+        98506199,
+        50954680,
+        78693036
+       ],
+       "1": [
+        24842059,
+        16926971,
+        88021907,
+        61668670,
+        85692042,
+        92422871,
+        39138610,
+        60303245,
+        68934651,
+        46947713,
+        64211118,
+        59859086,
+        52698008,
+        30342076
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    }
+   ],
+   "elapsed_sec": 2.626
+  },
+  {
+   "group": "A_zhanji_vs_yaosheng",
+   "seed": 7,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "meta": {
+    "seed": 7,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "原神.ydk",
+    "opp_deck": "耀圣.ydk",
+    "self_main_order": [
+     36521307,
+     10045474,
+     20455229,
+     79015062,
+     86605184,
+     57160136,
+     42141493,
+     59438930,
+     87804365,
+     3723262,
+     71278040,
+     94145021,
+     84192580,
+     20455229,
+     71278040,
+     30118811,
+     59438930,
+     25311006,
+     74652966,
+     14558127,
+     30118811,
+     89558743,
+     16360142,
+     73642296,
+     71278040,
+     20455229,
+     17946349,
+     94145021,
+     89558743,
+     30118811,
+     42141493,
+     65681983,
+     14558127,
+     27182739,
+     10045474,
+     36521307,
+     36521307,
+     14558127,
+     14025912,
+     23434538
+    ],
+    "opp_main_order": [
+     14558127,
+     42141493,
+     14558127,
+     70488851,
+     12375297,
+     25661743,
+     59581480,
+     70088809,
+     97556336,
+     56651978,
+     94145021,
+     9742784,
+     97556336,
+     59581480,
+     59581480,
+     23434538,
+     12375297,
+     70488851,
+     13597785,
+     59438930,
+     42141493,
+     13597785,
+     70088809,
+     97268402,
+     13597785,
+     14558127,
+     42141493,
+     64491754,
+     64491754,
+     25661743,
+     70088809,
+     85976588,
+     97268402,
+     56651978,
+     10266279,
+     56651978,
+     94145021,
+     97268402,
+     25661743,
+     24092792
+    ],
+    "self_extra_order": [
+     61668670,
+     30342076,
+     39138610,
+     52698008,
+     16926971,
+     59859086,
+     92422871,
+     68934651,
+     85692042,
+     24842059,
+     64211118,
+     60303245,
+     88021907,
+     46947713
+    ],
+    "opp_extra_order": [
+     87188910,
+     37675907,
+     42302563,
+     79606837,
+     73580471,
+     98506199,
+     78693036,
+     60465049,
+     5914858,
+     84815190,
+     33158448,
+     22850702,
+     50954680,
+     93125329
+    ],
+    "expected_self_opening": [
+     36521307,
+     10045474,
+     20455229,
+     79015062,
+     86605184
+    ],
+    "expected_opp_opening": [
+     14558127,
+     42141493,
+     14558127,
+     70488851,
+     12375297
+    ],
+    "expected_next_draw_self": 57160136,
+    "expected_next_draw_opp": 25661743,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 5,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      14558127,
+      42141493,
+      14558127,
+      70488851,
+      12375297
+     ],
+     "1": [
+      36521307,
+      10045474,
+      20455229,
+      79015062,
+      86605184
+     ]
+    },
+    "decks": {
+     "0": [
+      25661743,
+      59581480,
+      70088809,
+      97556336,
+      56651978,
+      94145021,
+      9742784,
+      97556336,
+      59581480,
+      59581480,
+      23434538,
+      12375297,
+      70488851,
+      13597785,
+      59438930,
+      42141493,
+      13597785,
+      70088809,
+      97268402,
+      13597785,
+      14558127,
+      42141493,
+      64491754,
+      64491754,
+      25661743,
+      70088809,
+      85976588,
+      97268402,
+      56651978,
+      10266279,
+      56651978,
+      94145021,
+      97268402,
+      25661743,
+      24092792
+     ],
+     "1": [
+      57160136,
+      42141493,
+      59438930,
+      87804365,
+      3723262,
+      71278040,
+      94145021,
+      84192580,
+      20455229,
+      71278040,
+      30118811,
+      59438930,
+      25311006,
+      74652966,
+      14558127,
+      30118811,
+      89558743,
+      16360142,
+      73642296,
+      71278040,
+      20455229,
+      17946349,
+      94145021,
+      89558743,
+      30118811,
+      42141493,
+      65681983,
+      14558127,
+      27182739,
+      10045474,
+      36521307,
+      36521307,
+      14558127,
+      14025912,
+      23434538
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       14558127,
+       42141493,
+       14558127,
+       70488851,
+       12375297
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       36521307,
+       10045474,
+       20455229,
+       79015062,
+       86605184
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 2818,
+     "dead_ends": 0,
+     "elapsed_sec": 3.2444
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        87188910,
+        37675907,
+        42302563,
+        79606837,
+        73580471,
+        98506199,
+        78693036,
+        60465049,
+        5914858,
+        84815190,
+        33158448,
+        22850702,
+        50954680,
+        93125329
+       ],
+       "1": [
+        61668670,
+        30342076,
+        39138610,
+        52698008,
+        16926971,
+        59859086,
+        92422871,
+        68934651,
+        85692042,
+        24842059,
+        64211118,
+        60303245,
+        88021907,
+        46947713
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "cycle": "SELECT_IDLECMD"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "cycle": "SELECT_IDLECMD"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    }
+   ],
+   "elapsed_sec": 3.529
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 1,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "meta": {
+    "seed": 1,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "耀圣.ydk",
+    "opp_deck": "原神.ydk",
+    "self_main_order": [
+     70088809,
+     13597785,
+     12375297,
+     13597785,
+     42141493,
+     23434538,
+     59581480,
+     56651978,
+     97556336,
+     94145021,
+     14558127,
+     25661743,
+     42141493,
+     25661743,
+     97268402,
+     25661743,
+     12375297,
+     59438930,
+     70488851,
+     14558127,
+     42141493,
+     64491754,
+     97268402,
+     70488851,
+     64491754,
+     10266279,
+     13597785,
+     24092792,
+     59581480,
+     85976588,
+     70088809,
+     70088809,
+     94145021,
+     97268402,
+     9742784,
+     56651978,
+     97556336,
+     59581480,
+     14558127,
+     56651978
+    ],
+    "opp_main_order": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493,
+     14558127,
+     10045474,
+     89558743,
+     94145021,
+     27182739,
+     36521307,
+     73642296,
+     30118811,
+     89558743,
+     74652966,
+     23434538,
+     36521307,
+     10045474,
+     3723262,
+     65681983,
+     14558127,
+     86605184,
+     36521307,
+     17946349,
+     20455229,
+     71278040,
+     87804365,
+     16360142,
+     79015062,
+     71278040,
+     84192580,
+     71278040,
+     59438930,
+     30118811,
+     94145021,
+     20455229,
+     59438930,
+     14025912,
+     57160136,
+     25311006
+    ],
+    "self_extra_order": [
+     87188910,
+     73580471,
+     42302563,
+     78693036,
+     5914858,
+     79606837,
+     37675907,
+     33158448,
+     50954680,
+     98506199,
+     93125329,
+     22850702,
+     60465049,
+     84815190
+    ],
+    "opp_extra_order": [
+     64211118,
+     24842059,
+     59859086,
+     52698008,
+     60303245,
+     39138610,
+     88021907,
+     85692042,
+     92422871,
+     16926971,
+     30342076,
+     46947713,
+     68934651,
+     61668670
+    ],
+    "expected_self_opening": [
+     70088809,
+     13597785,
+     12375297,
+     13597785,
+     42141493
+    ],
+    "expected_opp_opening": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493
+    ],
+    "expected_next_draw_self": 23434538,
+    "expected_next_draw_opp": 14558127,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 8,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      42141493,
+      30118811,
+      20455229,
+      14558127,
+      42141493
+     ],
+     "1": [
+      70088809,
+      13597785,
+      12375297,
+      13597785,
+      42141493
+     ]
+    },
+    "decks": {
+     "0": [
+      14558127,
+      10045474,
+      89558743,
+      94145021,
+      27182739,
+      36521307,
+      73642296,
+      30118811,
+      89558743,
+      74652966,
+      23434538,
+      36521307,
+      10045474,
+      3723262,
+      65681983,
+      14558127,
+      86605184,
+      36521307,
+      17946349,
+      20455229,
+      71278040,
+      87804365,
+      16360142,
+      79015062,
+      71278040,
+      84192580,
+      71278040,
+      59438930,
+      30118811,
+      94145021,
+      20455229,
+      59438930,
+      14025912,
+      57160136,
+      25311006
+     ],
+     "1": [
+      23434538,
+      59581480,
+      56651978,
+      97556336,
+      94145021,
+      14558127,
+      25661743,
+      42141493,
+      25661743,
+      97268402,
+      25661743,
+      12375297,
+      59438930,
+      70488851,
+      14558127,
+      42141493,
+      64491754,
+      97268402,
+      70488851,
+      64491754,
+      10266279,
+      13597785,
+      24092792,
+      59581480,
+      85976588,
+      70088809,
+      70088809,
+      94145021,
+      97268402,
+      9742784,
+      56651978,
+      97556336,
+      59581480,
+      14558127,
+      56651978
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       42141493,
+       30118811,
+       20455229,
+       14558127,
+       42141493
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       70088809,
+       13597785,
+       12375297,
+       13597785,
+       42141493
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 3518,
+     "dead_ends": 0,
+     "elapsed_sec": 2.9848
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        64211118,
+        24842059,
+        59859086,
+        52698008,
+        60303245,
+        39138610,
+        88021907,
+        85692042,
+        92422871,
+        16926971,
+        30342076,
+        46947713,
+        68934651,
+        61668670
+       ],
+       "1": [
+        87188910,
+        73580471,
+        42302563,
+        78693036,
+        5914858,
+        79606837,
+        37675907,
+        33158448,
+        50954680,
+        98506199,
+        93125329,
+        22850702,
+        60465049,
+        84815190
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    }
+   ],
+   "elapsed_sec": 3.25
+  },
+  {
+   "group": "B_yaosheng_vs_zhanji",
+   "seed": 7,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "meta": {
+    "seed": 7,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "耀圣.ydk",
+    "opp_deck": "原神.ydk",
+    "self_main_order": [
+     59581480,
+     14558127,
+     10266279,
+     70488851,
+     24092792,
+     12375297,
+     94145021,
+     25661743,
+     56651978,
+     12375297,
+     42141493,
+     13597785,
+     97268402,
+     64491754,
+     42141493,
+     70488851,
+     25661743,
+     9742784,
+     97268402,
+     70088809,
+     97556336,
+     23434538,
+     56651978,
+     97268402,
+     42141493,
+     64491754,
+     13597785,
+     13597785,
+     59438930,
+     97556336,
+     94145021,
+     14558127,
+     70088809,
+     85976588,
+     14558127,
+     59581480,
+     59581480,
+     70088809,
+     56651978,
+     25661743
+    ],
+    "opp_main_order": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136,
+     59438930,
+     36521307,
+     14558127,
+     30118811,
+     87804365,
+     42141493,
+     25311006,
+     30118811,
+     36521307,
+     36521307,
+     89558743,
+     3723262,
+     79015062,
+     17946349,
+     89558743,
+     71278040,
+     94145021,
+     14558127,
+     73642296,
+     94145021,
+     10045474,
+     71278040,
+     20455229,
+     20455229,
+     59438930,
+     14558127,
+     27182739,
+     74652966,
+     14025912,
+     20455229,
+     16360142,
+     42141493,
+     84192580,
+     23434538,
+     86605184
+    ],
+    "self_extra_order": [
+     78693036,
+     84815190,
+     37675907,
+     60465049,
+     73580471,
+     22850702,
+     79606837,
+     50954680,
+     5914858,
+     87188910,
+     93125329,
+     33158448,
+     42302563,
+     98506199
+    ],
+    "opp_extra_order": [
+     24842059,
+     39138610,
+     88021907,
+     92422871,
+     16926971,
+     46947713,
+     61668670,
+     52698008,
+     85692042,
+     30342076,
+     60303245,
+     59859086,
+     68934651,
+     64211118
+    ],
+    "expected_self_opening": [
+     59581480,
+     14558127,
+     10266279,
+     70488851,
+     24092792
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136
+    ],
+    "expected_next_draw_self": 12375297,
+    "expected_next_draw_opp": 59438930,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 5,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      65681983,
+      71278040,
+      10045474,
+      30118811,
+      57160136
+     ],
+     "1": [
+      59581480,
+      14558127,
+      10266279,
+      70488851,
+      24092792
+     ]
+    },
+    "decks": {
+     "0": [
+      59438930,
+      36521307,
+      14558127,
+      30118811,
+      87804365,
+      42141493,
+      25311006,
+      30118811,
+      36521307,
+      36521307,
+      89558743,
+      3723262,
+      79015062,
+      17946349,
+      89558743,
+      71278040,
+      94145021,
+      14558127,
+      73642296,
+      94145021,
+      10045474,
+      71278040,
+      20455229,
+      20455229,
+      59438930,
+      14558127,
+      27182739,
+      74652966,
+      14025912,
+      20455229,
+      16360142,
+      42141493,
+      84192580,
+      23434538,
+      86605184
+     ],
+     "1": [
+      12375297,
+      94145021,
+      25661743,
+      56651978,
+      12375297,
+      42141493,
+      13597785,
+      97268402,
+      64491754,
+      42141493,
+      70488851,
+      25661743,
+      9742784,
+      97268402,
+      70088809,
+      97556336,
+      23434538,
+      56651978,
+      97268402,
+      42141493,
+      64491754,
+      13597785,
+      13597785,
+      59438930,
+      97556336,
+      94145021,
+      14558127,
+      70088809,
+      85976588,
+      14558127,
+      59581480,
+      59581480,
+      70088809,
+      56651978,
+      25661743
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       65681983,
+       71278040,
+       10045474,
+       30118811,
+       57160136
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       59581480,
+       14558127,
+       10266279,
+       70488851,
+       24092792
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 2996,
+     "dead_ends": 0,
+     "elapsed_sec": 3.0762
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        24842059,
+        39138610,
+        88021907,
+        92422871,
+        16926971,
+        46947713,
+        61668670,
+        52698008,
+        85692042,
+        30342076,
+        60303245,
+        59859086,
+        68934651,
+        64211118
+       ],
+       "1": [
+        78693036,
+        84815190,
+        37675907,
+        60465049,
+        73580471,
+        22850702,
+        79606837,
+        50954680,
+        5914858,
+        87188910,
+        93125329,
+        33158448,
+        42302563,
+        98506199
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    }
+   ],
+   "elapsed_sec": 3.373
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 1,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "meta": {
+    "seed": 1,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "original.ydk",
+    "opp_deck": "原神.ydk",
+    "self_main_order": [
+     59581480,
+     12375297,
+     24092792,
+     10266279,
+     97268402,
+     85976588,
+     13597785,
+     14558127,
+     42141493,
+     70088809,
+     94145021,
+     56651978,
+     97556336,
+     59438930,
+     70088809,
+     59581480,
+     23434538,
+     94145021,
+     56651978,
+     97268402,
+     97556336,
+     25661743,
+     64491754,
+     56651978,
+     25661743,
+     25661743,
+     9742784,
+     42141493,
+     12375297,
+     13597785,
+     64491754,
+     59581480,
+     70488851,
+     70088809,
+     70488851,
+     14558127,
+     42141493,
+     13597785,
+     97268402,
+     14558127
+    ],
+    "opp_main_order": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493,
+     14558127,
+     10045474,
+     89558743,
+     94145021,
+     27182739,
+     36521307,
+     73642296,
+     30118811,
+     89558743,
+     74652966,
+     23434538,
+     36521307,
+     10045474,
+     3723262,
+     65681983,
+     14558127,
+     86605184,
+     36521307,
+     17946349,
+     20455229,
+     71278040,
+     87804365,
+     16360142,
+     79015062,
+     71278040,
+     84192580,
+     71278040,
+     59438930,
+     30118811,
+     94145021,
+     20455229,
+     59438930,
+     14025912,
+     57160136,
+     25311006
+    ],
+    "self_extra_order": [
+     87188910,
+     73580471,
+     42302563,
+     78693036,
+     5914858,
+     79606837,
+     37675907,
+     33158448,
+     50954680,
+     98506199,
+     93125329,
+     22850702,
+     60465049,
+     84815190
+    ],
+    "opp_extra_order": [
+     64211118,
+     24842059,
+     59859086,
+     52698008,
+     60303245,
+     39138610,
+     88021907,
+     85692042,
+     92422871,
+     16926971,
+     30342076,
+     46947713,
+     68934651,
+     61668670
+    ],
+    "expected_self_opening": [
+     59581480,
+     12375297,
+     24092792,
+     10266279,
+     97268402
+    ],
+    "expected_opp_opening": [
+     42141493,
+     30118811,
+     20455229,
+     14558127,
+     42141493
+    ],
+    "expected_next_draw_self": 85976588,
+    "expected_next_draw_opp": 14558127,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 5,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      42141493,
+      30118811,
+      20455229,
+      14558127,
+      42141493
+     ],
+     "1": [
+      59581480,
+      12375297,
+      24092792,
+      10266279,
+      97268402
+     ]
+    },
+    "decks": {
+     "0": [
+      14558127,
+      10045474,
+      89558743,
+      94145021,
+      27182739,
+      36521307,
+      73642296,
+      30118811,
+      89558743,
+      74652966,
+      23434538,
+      36521307,
+      10045474,
+      3723262,
+      65681983,
+      14558127,
+      86605184,
+      36521307,
+      17946349,
+      20455229,
+      71278040,
+      87804365,
+      16360142,
+      79015062,
+      71278040,
+      84192580,
+      71278040,
+      59438930,
+      30118811,
+      94145021,
+      20455229,
+      59438930,
+      14025912,
+      57160136,
+      25311006
+     ],
+     "1": [
+      85976588,
+      13597785,
+      14558127,
+      42141493,
+      70088809,
+      94145021,
+      56651978,
+      97556336,
+      59438930,
+      70088809,
+      59581480,
+      23434538,
+      94145021,
+      56651978,
+      97268402,
+      97556336,
+      25661743,
+      64491754,
+      56651978,
+      25661743,
+      25661743,
+      9742784,
+      42141493,
+      12375297,
+      13597785,
+      64491754,
+      59581480,
+      70488851,
+      70088809,
+      70488851,
+      14558127,
+      42141493,
+      13597785,
+      97268402,
+      14558127
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       42141493,
+       30118811,
+       20455229,
+       14558127,
+       42141493
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       59581480,
+       12375297,
+       24092792,
+       10266279,
+       97268402
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 4996,
+     "dead_ends": 0,
+     "elapsed_sec": 4.2854
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        64211118,
+        24842059,
+        59859086,
+        52698008,
+        60303245,
+        39138610,
+        88021907,
+        85692042,
+        92422871,
+        16926971,
+        30342076,
+        46947713,
+        68934651,
+        61668670
+       ],
+       "1": [
+        87188910,
+        73580471,
+        42302563,
+        78693036,
+        5914858,
+        79606837,
+        37675907,
+        33158448,
+        50954680,
+        98506199,
+        93125329,
+        22850702,
+        60465049,
+        84815190
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\original.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    }
+   ],
+   "elapsed_sec": 4.527
+  },
+  {
+   "group": "C_r10_vs_zhanji",
+   "seed": 7,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+   "meta": {
+    "seed": 7,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "original.ydk",
+    "opp_deck": "原神.ydk",
+    "self_main_order": [
+     13597785,
+     97268402,
+     25661743,
+     56651978,
+     42141493,
+     23434538,
+     70488851,
+     59438930,
+     14558127,
+     24092792,
+     97556336,
+     9742784,
+     70088809,
+     25661743,
+     97556336,
+     56651978,
+     59581480,
+     70488851,
+     70088809,
+     59581480,
+     42141493,
+     85976588,
+     14558127,
+     64491754,
+     97268402,
+     25661743,
+     12375297,
+     10266279,
+     94145021,
+     42141493,
+     70088809,
+     97268402,
+     59581480,
+     13597785,
+     94145021,
+     13597785,
+     12375297,
+     64491754,
+     14558127,
+     56651978
+    ],
+    "opp_main_order": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136,
+     59438930,
+     36521307,
+     14558127,
+     30118811,
+     87804365,
+     42141493,
+     25311006,
+     30118811,
+     36521307,
+     36521307,
+     89558743,
+     3723262,
+     79015062,
+     17946349,
+     89558743,
+     71278040,
+     94145021,
+     14558127,
+     73642296,
+     94145021,
+     10045474,
+     71278040,
+     20455229,
+     20455229,
+     59438930,
+     14558127,
+     27182739,
+     74652966,
+     14025912,
+     20455229,
+     16360142,
+     42141493,
+     84192580,
+     23434538,
+     86605184
+    ],
+    "self_extra_order": [
+     78693036,
+     84815190,
+     37675907,
+     60465049,
+     73580471,
+     22850702,
+     79606837,
+     50954680,
+     5914858,
+     87188910,
+     93125329,
+     33158448,
+     42302563,
+     98506199
+    ],
+    "opp_extra_order": [
+     24842059,
+     39138610,
+     88021907,
+     92422871,
+     16926971,
+     46947713,
+     61668670,
+     52698008,
+     85692042,
+     30342076,
+     60303245,
+     59859086,
+     68934651,
+     64211118
+    ],
+    "expected_self_opening": [
+     13597785,
+     97268402,
+     25661743,
+     56651978,
+     42141493
+    ],
+    "expected_opp_opening": [
+     65681983,
+     71278040,
+     10045474,
+     30118811,
+     57160136
+    ],
+    "expected_next_draw_self": 23434538,
+    "expected_next_draw_opp": 59438930,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 8,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      65681983,
+      71278040,
+      10045474,
+      30118811,
+      57160136
+     ],
+     "1": [
+      13597785,
+      97268402,
+      25661743,
+      56651978,
+      42141493
+     ]
+    },
+    "decks": {
+     "0": [
+      59438930,
+      36521307,
+      14558127,
+      30118811,
+      87804365,
+      42141493,
+      25311006,
+      30118811,
+      36521307,
+      36521307,
+      89558743,
+      3723262,
+      79015062,
+      17946349,
+      89558743,
+      71278040,
+      94145021,
+      14558127,
+      73642296,
+      94145021,
+      10045474,
+      71278040,
+      20455229,
+      20455229,
+      59438930,
+      14558127,
+      27182739,
+      74652966,
+      14025912,
+      20455229,
+      16360142,
+      42141493,
+      84192580,
+      23434538,
+      86605184
+     ],
+     "1": [
+      23434538,
+      70488851,
+      59438930,
+      14558127,
+      24092792,
+      97556336,
+      9742784,
+      70088809,
+      25661743,
+      97556336,
+      56651978,
+      59581480,
+      70488851,
+      70088809,
+      59581480,
+      42141493,
+      85976588,
+      14558127,
+      64491754,
+      97268402,
+      25661743,
+      12375297,
+      10266279,
+      94145021,
+      42141493,
+      70088809,
+      97268402,
+      59581480,
+      13597785,
+      94145021,
+      13597785,
+      12375297,
+      64491754,
+      14558127,
+      56651978
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       65681983,
+       71278040,
+       10045474,
+       30118811,
+       57160136
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       13597785,
+       97268402,
+       25661743,
+       56651978,
+       42141493
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 3000,
+     "dead_ends": 0,
+     "elapsed_sec": 2.6168
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        24842059,
+        39138610,
+        88021907,
+        92422871,
+        16926971,
+        46947713,
+        61668670,
+        52698008,
+        85692042,
+        30342076,
+        60303245,
+        59859086,
+        68934651,
+        64211118
+       ],
+       "1": [
+        78693036,
+        84815190,
+        37675907,
+        60465049,
+        73580471,
+        22850702,
+        79606837,
+        50954680,
+        5914858,
+        87188910,
+        93125329,
+        33158448,
+        42302563,
+        98506199
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\original.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/原神.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+    }
+   ],
+   "elapsed_sec": 2.861
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 1,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "meta": {
+    "seed": 1,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "yaosheng_r11_candidate.ydk",
+    "opp_deck": "耀圣.ydk",
+    "self_main_order": [
+     59581480,
+     10266279,
+     14558127,
+     10266279,
+     97268402,
+     85976588,
+     12375297,
+     14558127,
+     42141493,
+     70088809,
+     85976588,
+     56651978,
+     97268402,
+     56651978,
+     64491754,
+     59438930,
+     14558127,
+     85976588,
+     42141493,
+     94145021,
+     97268402,
+     24092792,
+     64491754,
+     56651978,
+     24092792,
+     23434538,
+     9742784,
+     24092792,
+     12375297,
+     13597785,
+     59581480,
+     59581480,
+     70088809,
+     64491754,
+     70088809,
+     13597785,
+     42141493,
+     12375297,
+     94145021,
+     13597785
+    ],
+    "opp_main_order": [
+     94145021,
+     70488851,
+     64491754,
+     70088809,
+     94145021,
+     70088809,
+     14558127,
+     23434538,
+     13597785,
+     85976588,
+     59581480,
+     97268402,
+     97556336,
+     59438930,
+     97268402,
+     25661743,
+     59581480,
+     14558127,
+     12375297,
+     14558127,
+     70088809,
+     24092792,
+     59581480,
+     13597785,
+     10266279,
+     42141493,
+     56651978,
+     56651978,
+     70488851,
+     42141493,
+     97268402,
+     42141493,
+     25661743,
+     97556336,
+     13597785,
+     64491754,
+     25661743,
+     56651978,
+     12375297,
+     9742784
+    ],
+    "self_extra_order": [
+     42302563,
+     37675907,
+     79606837,
+     50954680,
+     87188910,
+     73580471,
+     5559570,
+     5914858,
+     33158448,
+     78693036,
+     98506199,
+     93125329,
+     22850702,
+     60465049,
+     84815190
+    ],
+    "opp_extra_order": [
+     93125329,
+     87188910,
+     22850702,
+     60465049,
+     33158448,
+     37675907,
+     42302563,
+     5914858,
+     79606837,
+     73580471,
+     84815190,
+     98506199,
+     50954680,
+     78693036
+    ],
+    "expected_self_opening": [
+     59581480,
+     10266279,
+     14558127,
+     10266279,
+     97268402
+    ],
+    "expected_opp_opening": [
+     94145021,
+     70488851,
+     64491754,
+     70088809,
+     94145021
+    ],
+    "expected_next_draw_self": 85976588,
+    "expected_next_draw_opp": 70088809,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 2,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      94145021,
+      70488851,
+      64491754,
+      70088809,
+      94145021
+     ],
+     "1": [
+      59581480,
+      10266279,
+      14558127,
+      10266279,
+      97268402
+     ]
+    },
+    "decks": {
+     "0": [
+      70088809,
+      14558127,
+      23434538,
+      13597785,
+      85976588,
+      59581480,
+      97268402,
+      97556336,
+      59438930,
+      97268402,
+      25661743,
+      59581480,
+      14558127,
+      12375297,
+      14558127,
+      70088809,
+      24092792,
+      59581480,
+      13597785,
+      10266279,
+      42141493,
+      56651978,
+      56651978,
+      70488851,
+      42141493,
+      97268402,
+      42141493,
+      25661743,
+      97556336,
+      13597785,
+      64491754,
+      25661743,
+      56651978,
+      12375297,
+      9742784
+     ],
+     "1": [
+      85976588,
+      12375297,
+      14558127,
+      42141493,
+      70088809,
+      85976588,
+      56651978,
+      97268402,
+      56651978,
+      64491754,
+      59438930,
+      14558127,
+      85976588,
+      42141493,
+      94145021,
+      97268402,
+      24092792,
+      64491754,
+      56651978,
+      24092792,
+      23434538,
+      9742784,
+      24092792,
+      12375297,
+      13597785,
+      59581480,
+      59581480,
+      70088809,
+      64491754,
+      70088809,
+      13597785,
+      42141493,
+      12375297,
+      94145021,
+      13597785
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       94145021,
+       70488851,
+       64491754,
+       70088809,
+       94145021
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       59581480,
+       10266279,
+       14558127,
+       10266279,
+       97268402
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_IDLECMD"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 3561,
+     "dead_ends": 0,
+     "elapsed_sec": 3.6053
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        93125329,
+        87188910,
+        22850702,
+        60465049,
+        33158448,
+        37675907,
+        42302563,
+        5914858,
+        79606837,
+        73580471,
+        84815190,
+        98506199,
+        50954680,
+        78693036
+       ],
+       "1": [
+        42302563,
+        37675907,
+        79606837,
+        50954680,
+        87188910,
+        73580471,
+        5559570,
+        5914858,
+        33158448,
+        78693036,
+        98506199,
+        93125329,
+        22850702,
+        60465049,
+        84815190
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\yaosheng_r11_candidate.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    }
+   ],
+   "elapsed_sec": 3.807
+  },
+  {
+   "group": "D_r11_vs_yaosheng",
+   "seed": 7,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "meta": {
+    "seed": 7,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "yaosheng_r11_candidate.ydk",
+    "opp_deck": "耀圣.ydk",
+    "self_main_order": [
+     12375297,
+     94145021,
+     23434538,
+     56651978,
+     24092792,
+     14558127,
+     70088809,
+     56651978,
+     13597785,
+     14558127,
+     97268402,
+     9742784,
+     64491754,
+     24092792,
+     97268402,
+     42141493,
+     59438930,
+     70088809,
+     64491754,
+     59581480,
+     42141493,
+     85976588,
+     13597785,
+     64491754,
+     97268402,
+     24092792,
+     10266279,
+     10266279,
+     85976588,
+     42141493,
+     70088809,
+     94145021,
+     59581480,
+     13597785,
+     85976588,
+     12375297,
+     12375297,
+     59581480,
+     14558127,
+     56651978
+    ],
+    "opp_main_order": [
+     14558127,
+     42141493,
+     14558127,
+     70488851,
+     12375297,
+     25661743,
+     59581480,
+     70088809,
+     97556336,
+     56651978,
+     94145021,
+     9742784,
+     97556336,
+     59581480,
+     59581480,
+     23434538,
+     12375297,
+     70488851,
+     13597785,
+     59438930,
+     42141493,
+     13597785,
+     70088809,
+     97268402,
+     13597785,
+     14558127,
+     42141493,
+     64491754,
+     64491754,
+     25661743,
+     70088809,
+     85976588,
+     97268402,
+     56651978,
+     10266279,
+     56651978,
+     94145021,
+     97268402,
+     25661743,
+     24092792
+    ],
+    "self_extra_order": [
+     60465049,
+     50954680,
+     84815190,
+     79606837,
+     5559570,
+     78693036,
+     73580471,
+     22850702,
+     37675907,
+     5914858,
+     87188910,
+     93125329,
+     33158448,
+     42302563,
+     98506199
+    ],
+    "opp_extra_order": [
+     87188910,
+     37675907,
+     42302563,
+     79606837,
+     73580471,
+     98506199,
+     78693036,
+     60465049,
+     5914858,
+     84815190,
+     33158448,
+     22850702,
+     50954680,
+     93125329
+    ],
+    "expected_self_opening": [
+     12375297,
+     94145021,
+     23434538,
+     56651978,
+     24092792
+    ],
+    "expected_opp_opening": [
+     14558127,
+     42141493,
+     14558127,
+     70488851,
+     12375297
+    ],
+    "expected_next_draw_self": 14558127,
+    "expected_next_draw_opp": 25661743,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 8,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      14558127,
+      42141493,
+      14558127,
+      70488851,
+      12375297
+     ],
+     "1": [
+      12375297,
+      94145021,
+      23434538,
+      56651978,
+      24092792
+     ]
+    },
+    "decks": {
+     "0": [
+      25661743,
+      59581480,
+      70088809,
+      97556336,
+      56651978,
+      94145021,
+      9742784,
+      97556336,
+      59581480,
+      59581480,
+      23434538,
+      12375297,
+      70488851,
+      13597785,
+      59438930,
+      42141493,
+      13597785,
+      70088809,
+      97268402,
+      13597785,
+      14558127,
+      42141493,
+      64491754,
+      64491754,
+      25661743,
+      70088809,
+      85976588,
+      97268402,
+      56651978,
+      10266279,
+      56651978,
+      94145021,
+      97268402,
+      25661743,
+      24092792
+     ],
+     "1": [
+      14558127,
+      70088809,
+      56651978,
+      13597785,
+      14558127,
+      97268402,
+      9742784,
+      64491754,
+      24092792,
+      97268402,
+      42141493,
+      59438930,
+      70088809,
+      64491754,
+      59581480,
+      42141493,
+      85976588,
+      13597785,
+      64491754,
+      97268402,
+      24092792,
+      10266279,
+      10266279,
+      85976588,
+      42141493,
+      70088809,
+      94145021,
+      59581480,
+      13597785,
+      85976588,
+      12375297,
+      12375297,
+      59581480,
+      14558127,
+      56651978
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       14558127,
+       42141493,
+       14558127,
+       70488851,
+       12375297
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       12375297,
+       94145021,
+       23434538,
+       56651978,
+       24092792
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 4584,
+     "dead_ends": 0,
+     "elapsed_sec": 3.3945
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        87188910,
+        37675907,
+        42302563,
+        79606837,
+        73580471,
+        98506199,
+        78693036,
+        60465049,
+        5914858,
+        84815190,
+        33158448,
+        22850702,
+        50954680,
+        93125329
+       ],
+       "1": [
+        60465049,
+        50954680,
+        84815190,
+        79606837,
+        5559570,
+        78693036,
+        73580471,
+        22850702,
+        37675907,
+        5914858,
+        87188910,
+        93125329,
+        33158448,
+        42302563,
+        98506199
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "cycle": "SELECT_CHAIN"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "cycle": "SELECT_CHAIN"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\yaosheng_r11_candidate.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+    }
+   ],
+   "elapsed_sec": 3.602
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 1,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+   "opp_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "meta": {
+    "seed": 1,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "original.ydk",
+    "opp_deck": "yaosheng_r11_candidate.ydk",
+    "self_main_order": [
+     59581480,
+     12375297,
+     24092792,
+     10266279,
+     97268402,
+     85976588,
+     13597785,
+     14558127,
+     42141493,
+     70088809,
+     94145021,
+     56651978,
+     97556336,
+     59438930,
+     70088809,
+     59581480,
+     23434538,
+     94145021,
+     56651978,
+     97268402,
+     97556336,
+     25661743,
+     64491754,
+     56651978,
+     25661743,
+     25661743,
+     9742784,
+     42141493,
+     12375297,
+     13597785,
+     64491754,
+     59581480,
+     70488851,
+     70088809,
+     70488851,
+     14558127,
+     42141493,
+     13597785,
+     97268402,
+     14558127
+    ],
+    "opp_main_order": [
+     70088809,
+     42141493,
+     24092792,
+     59581480,
+     70088809,
+     59581480,
+     85976588,
+     85976588,
+     10266279,
+     13597785,
+     12375297,
+     64491754,
+     42141493,
+     85976588,
+     64491754,
+     56651978,
+     12375297,
+     94145021,
+     14558127,
+     94145021,
+     59581480,
+     24092792,
+     12375297,
+     10266279,
+     23434538,
+     97268402,
+     13597785,
+     13597785,
+     56651978,
+     97268402,
+     64491754,
+     97268402,
+     56651978,
+     42141493,
+     9742784,
+     24092792,
+     59438930,
+     14558127,
+     14558127,
+     70088809
+    ],
+    "self_extra_order": [
+     87188910,
+     73580471,
+     42302563,
+     78693036,
+     5914858,
+     79606837,
+     37675907,
+     33158448,
+     50954680,
+     98506199,
+     93125329,
+     22850702,
+     60465049,
+     84815190
+    ],
+    "opp_extra_order": [
+     5559570,
+     22850702,
+     60465049,
+     87188910,
+     37675907,
+     33158448,
+     42302563,
+     93125329,
+     5914858,
+     79606837,
+     73580471,
+     84815190,
+     98506199,
+     50954680,
+     78693036
+    ],
+    "expected_self_opening": [
+     59581480,
+     12375297,
+     24092792,
+     10266279,
+     97268402
+    ],
+    "expected_opp_opening": [
+     70088809,
+     42141493,
+     24092792,
+     59581480,
+     70088809
+    ],
+    "expected_next_draw_self": 85976588,
+    "expected_next_draw_opp": 59581480,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 5,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      70088809,
+      42141493,
+      24092792,
+      59581480,
+      70088809
+     ],
+     "1": [
+      59581480,
+      12375297,
+      24092792,
+      10266279,
+      97268402
+     ]
+    },
+    "decks": {
+     "0": [
+      59581480,
+      85976588,
+      85976588,
+      10266279,
+      13597785,
+      12375297,
+      64491754,
+      42141493,
+      85976588,
+      64491754,
+      56651978,
+      12375297,
+      94145021,
+      14558127,
+      94145021,
+      59581480,
+      24092792,
+      12375297,
+      10266279,
+      23434538,
+      97268402,
+      13597785,
+      13597785,
+      56651978,
+      97268402,
+      64491754,
+      97268402,
+      56651978,
+      42141493,
+      9742784,
+      24092792,
+      59438930,
+      14558127,
+      14558127,
+      70088809
+     ],
+     "1": [
+      85976588,
+      13597785,
+      14558127,
+      42141493,
+      70088809,
+      94145021,
+      56651978,
+      97556336,
+      59438930,
+      70088809,
+      59581480,
+      23434538,
+      94145021,
+      56651978,
+      97268402,
+      97556336,
+      25661743,
+      64491754,
+      56651978,
+      25661743,
+      25661743,
+      9742784,
+      42141493,
+      12375297,
+      13597785,
+      64491754,
+      59581480,
+      70488851,
+      70088809,
+      70488851,
+      14558127,
+      42141493,
+      13597785,
+      97268402,
+      14558127
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       70088809,
+       42141493,
+       24092792,
+       59581480,
+       70088809
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       59581480,
+       12375297,
+       24092792,
+       10266279,
+       97268402
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 4996,
+     "dead_ends": 0,
+     "elapsed_sec": 4.1347
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        5559570,
+        22850702,
+        60465049,
+        87188910,
+        37675907,
+        33158448,
+        42302563,
+        93125329,
+        5914858,
+        79606837,
+        73580471,
+        84815190,
+        98506199,
+        50954680,
+        78693036
+       ],
+       "1": [
+        87188910,
+        73580471,
+        42302563,
+        78693036,
+        5914858,
+        79606837,
+        37675907,
+        33158448,
+        50954680,
+        98506199,
+        93125329,
+        22850702,
+        60465049,
+        84815190
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\original.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\yaosheng_r11_candidate.ydk"
+    }
+   ],
+   "elapsed_sec": 4.307
+  },
+  {
+   "group": "E_r10_vs_r11",
+   "seed": 7,
+   "self_player": 1,
+   "self_deck": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+   "opp_deck": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+   "meta": {
+    "seed": 7,
+    "self_player": 1,
+    "first_player": 0,
+    "self_is_first": false,
+    "self_deck": "original.ydk",
+    "opp_deck": "yaosheng_r11_candidate.ydk",
+    "self_main_order": [
+     13597785,
+     97268402,
+     25661743,
+     56651978,
+     42141493,
+     23434538,
+     70488851,
+     59438930,
+     14558127,
+     24092792,
+     97556336,
+     9742784,
+     70088809,
+     25661743,
+     97556336,
+     56651978,
+     59581480,
+     70488851,
+     70088809,
+     59581480,
+     42141493,
+     85976588,
+     14558127,
+     64491754,
+     97268402,
+     25661743,
+     12375297,
+     10266279,
+     94145021,
+     42141493,
+     70088809,
+     97268402,
+     59581480,
+     13597785,
+     94145021,
+     13597785,
+     12375297,
+     64491754,
+     14558127,
+     56651978
+    ],
+    "opp_main_order": [
+     94145021,
+     97268402,
+     85976588,
+     42141493,
+     14558127,
+     56651978,
+     12375297,
+     59581480,
+     42141493,
+     13597785,
+     70088809,
+     70088809,
+     42141493,
+     12375297,
+     12375297,
+     85976588,
+     14558127,
+     56651978,
+     10266279,
+     85976588,
+     97268402,
+     10266279,
+     59581480,
+     64491754,
+     9742784,
+     94145021,
+     97268402,
+     24092792,
+     24092792,
+     59438930,
+     59581480,
+     13597785,
+     64491754,
+     14558127,
+     23434538,
+     13597785,
+     70088809,
+     64491754,
+     56651978,
+     24092792
+    ],
+    "self_extra_order": [
+     78693036,
+     84815190,
+     37675907,
+     60465049,
+     73580471,
+     22850702,
+     79606837,
+     50954680,
+     5914858,
+     87188910,
+     93125329,
+     33158448,
+     42302563,
+     98506199
+    ],
+    "opp_extra_order": [
+     42302563,
+     98506199,
+     37675907,
+     87188910,
+     60465049,
+     5559570,
+     73580471,
+     79606837,
+     78693036,
+     5914858,
+     84815190,
+     33158448,
+     22850702,
+     50954680,
+     93125329
+    ],
+    "expected_self_opening": [
+     13597785,
+     97268402,
+     25661743,
+     56651978,
+     42141493
+    ],
+    "expected_opp_opening": [
+     94145021,
+     97268402,
+     85976588,
+     42141493,
+     14558127
+    ],
+    "expected_next_draw_self": 23434538,
+    "expected_next_draw_opp": 56651978,
+    "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+   },
+   "prefix_status": "OK",
+   "prefix_len": 8,
+   "prefix_state": {
+    "turn_count": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "seen_events": 10
+   },
+   "opening_hands": {
+    "hands": {
+     "0": [
+      94145021,
+      97268402,
+      85976588,
+      42141493,
+      14558127
+     ],
+     "1": [
+      13597785,
+      97268402,
+      25661743,
+      56651978,
+      42141493
+     ]
+    },
+    "decks": {
+     "0": [
+      56651978,
+      12375297,
+      59581480,
+      42141493,
+      13597785,
+      70088809,
+      70088809,
+      42141493,
+      12375297,
+      12375297,
+      85976588,
+      14558127,
+      56651978,
+      10266279,
+      85976588,
+      97268402,
+      10266279,
+      59581480,
+      64491754,
+      9742784,
+      94145021,
+      97268402,
+      24092792,
+      24092792,
+      59438930,
+      59581480,
+      13597785,
+      64491754,
+      14558127,
+      23434538,
+      13597785,
+      70088809,
+      64491754,
+      56651978,
+      24092792
+     ],
+     "1": [
+      23434538,
+      70488851,
+      59438930,
+      14558127,
+      24092792,
+      97556336,
+      9742784,
+      70088809,
+      25661743,
+      97556336,
+      56651978,
+      59581480,
+      70488851,
+      70088809,
+      59581480,
+      42141493,
+      85976588,
+      14558127,
+      64491754,
+      97268402,
+      25661743,
+      12375297,
+      10266279,
+      94145021,
+      42141493,
+      70088809,
+      97268402,
+      59581480,
+      13597785,
+      94145021,
+      13597785,
+      12375297,
+      64491754,
+      14558127,
+      56651978
+     ]
+    },
+    "draw_events": [
+     [
+      0,
+      5,
+      [
+       94145021,
+       97268402,
+       85976588,
+       42141493,
+       14558127
+      ]
+     ],
+     [
+      1,
+      5,
+      [
+       13597785,
+       97268402,
+       25661743,
+       56651978,
+       42141493
+      ]
+     ]
+    ],
+    "first_prompt": "SELECT_CHAIN"
+   },
+   "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+   "search": {
+    "status": "BUDGET_EXHAUSTED",
+    "search": {
+     "budget_initial": 400,
+     "budget_remaining": 0,
+     "decision_expansions": 400,
+     "prompt_nodes": 400,
+     "engine_steps": 3000,
+     "dead_ends": 0,
+     "elapsed_sec": 2.7067
+    },
+    "conditions": {
+     "root_snapshot": {
+      "turn": 2,
+      "turn_player": 1,
+      "phase": 1,
+      "lp": [
+       8000,
+       8000
+      ],
+      "deck_counts": [
+       35,
+       34
+      ],
+      "hand_counts": [
+       5,
+       6
+      ],
+      "mzone": {
+       "0": [],
+       "1": []
+      },
+      "szone": {
+       "0": [],
+       "1": []
+      },
+      "grave": {
+       "0": [],
+       "1": []
+      },
+      "removed": {
+       "0": [],
+       "1": []
+      },
+      "extra": {
+       "0": [
+        42302563,
+        98506199,
+        37675907,
+        87188910,
+        60465049,
+        5559570,
+        73580471,
+        79606837,
+        78693036,
+        5914858,
+        84815190,
+        33158448,
+        22850702,
+        50954680,
+        93125329
+       ],
+       "1": [
+        78693036,
+        84815190,
+        37675907,
+        60465049,
+        73580471,
+        22850702,
+        79606837,
+        50954680,
+        5914858,
+        87188910,
+        93125329,
+        33158448,
+        42302563,
+        98506199
+       ]
+      },
+      "atkdef": {
+       "0": [],
+       "1": []
+      }
+     },
+     "opponent_mode": "policy",
+     "opponent_policy": "decline",
+     "interference_budget": null,
+     "time_limit": null,
+     "time_exhausted": false,
+     "information_mode": "public_info",
+     "start_turn": 2,
+     "start_turn_player": 1,
+     "unsupported": null,
+     "error": null,
+     "branch_samples": [],
+     "fail_reason_sample": [
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      },
+      {
+       "end": "turn_changed"
+      }
+     ],
+     "budget_exhausted": true,
+     "limit_hit": false
+    },
+    "error": null
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "why": {
+    "budget_exhausted": true,
+    "time_exhausted": false,
+    "limit_hit": false,
+    "unsupported": null,
+    "error": null,
+    "fail_reason_sample": [
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     },
+     {
+      "end": "turn_changed"
+     }
+    ],
+    "completeness_basis": null,
+    "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+   },
+   "deck_files": [
+    {
+     "source": "experiments/circular_v2/r10_results/reoptimize/original.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\original.ydk"
+    },
+    {
+     "source": "experiments/circular_v2/r11_results/decks/yaosheng_r11_candidate.ydk",
+     "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\yaosheng_r11_candidate.ydk"
+    }
+   ],
+   "elapsed_sec": 2.912
+  }
+ ]
+}

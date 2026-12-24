@@ -1,0 +1,524 @@
+{
+ "group": "A_zhanji_vs_yaosheng",
+ "seed": 1,
+ "self_player": 1,
+ "self_deck": "experiments/circular_v2/r5_decks/原神.ydk",
+ "opp_deck": "experiments/circular_v2/r5_decks/耀圣.ydk",
+ "meta": {
+  "seed": 1,
+  "self_player": 1,
+  "first_player": 0,
+  "self_is_first": false,
+  "self_deck": "原神.ydk",
+  "opp_deck": "耀圣.ydk",
+  "self_main_order": [
+   14558127,
+   17946349,
+   3723262,
+   94145021,
+   71278040,
+   89558743,
+   36521307,
+   14025912,
+   30118811,
+   42141493,
+   10045474,
+   23434538,
+   71278040,
+   59438930,
+   74652966,
+   59438930,
+   57160136,
+   89558743,
+   30118811,
+   10045474,
+   71278040,
+   20455229,
+   73642296,
+   79015062,
+   20455229,
+   20455229,
+   94145021,
+   86605184,
+   36521307,
+   27182739,
+   14558127,
+   14558127,
+   42141493,
+   84192580,
+   25311006,
+   16360142,
+   30118811,
+   36521307,
+   65681983,
+   87804365
+  ],
+  "opp_main_order": [
+   94145021,
+   70488851,
+   64491754,
+   70088809,
+   94145021,
+   70088809,
+   14558127,
+   23434538,
+   13597785,
+   85976588,
+   59581480,
+   97268402,
+   97556336,
+   59438930,
+   97268402,
+   25661743,
+   59581480,
+   14558127,
+   12375297,
+   14558127,
+   70088809,
+   24092792,
+   59581480,
+   13597785,
+   10266279,
+   42141493,
+   56651978,
+   56651978,
+   70488851,
+   42141493,
+   97268402,
+   42141493,
+   25661743,
+   97556336,
+   13597785,
+   64491754,
+   25661743,
+   56651978,
+   12375297,
+   9742784
+  ],
+  "self_extra_order": [
+   24842059,
+   16926971,
+   88021907,
+   61668670,
+   85692042,
+   92422871,
+   39138610,
+   60303245,
+   68934651,
+   46947713,
+   64211118,
+   59859086,
+   52698008,
+   30342076
+  ],
+  "opp_extra_order": [
+   93125329,
+   87188910,
+   22850702,
+   60465049,
+   33158448,
+   37675907,
+   42302563,
+   5914858,
+   79606837,
+   73580471,
+   84815190,
+   98506199,
+   50954680,
+   78693036
+  ],
+  "expected_self_opening": [
+   14558127,
+   17946349,
+   3723262,
+   94145021,
+   71278040
+  ],
+  "expected_opp_opening": [
+   94145021,
+   70488851,
+   64491754,
+   70088809,
+   94145021
+  ],
+  "expected_next_draw_self": 89558743,
+  "expected_next_draw_opp": 70088809,
+  "banlist": "no verified local official banlist loaded; experiments use same-name cap <= 3 as an explicit legality assumption and preserve non-40-card originals as separate controls"
+ },
+ "prefix_status": "OK",
+ "prefix_len": 2,
+ "prefix_state": {
+  "turn_count": 2,
+  "turn_player": 1,
+  "phase": 1,
+  "lp": [
+   8000,
+   8000
+  ],
+  "seen_events": 10
+ },
+ "opening_hands": {
+  "hands": {
+   "0": [
+    94145021,
+    70488851,
+    64491754,
+    70088809,
+    94145021
+   ],
+   "1": [
+    14558127,
+    17946349,
+    3723262,
+    94145021,
+    71278040
+   ]
+  },
+  "decks": {
+   "0": [
+    70088809,
+    14558127,
+    23434538,
+    13597785,
+    85976588,
+    59581480,
+    97268402,
+    97556336,
+    59438930,
+    97268402,
+    25661743,
+    59581480,
+    14558127,
+    12375297,
+    14558127,
+    70088809,
+    24092792,
+    59581480,
+    13597785,
+    10266279,
+    42141493,
+    56651978,
+    56651978,
+    70488851,
+    42141493,
+    97268402,
+    42141493,
+    25661743,
+    97556336,
+    13597785,
+    64491754,
+    25661743,
+    56651978,
+    12375297,
+    9742784
+   ],
+   "1": [
+    89558743,
+    36521307,
+    14025912,
+    30118811,
+    42141493,
+    10045474,
+    23434538,
+    71278040,
+    59438930,
+    74652966,
+    59438930,
+    57160136,
+    89558743,
+    30118811,
+    10045474,
+    71278040,
+    20455229,
+    73642296,
+    79015062,
+    20455229,
+    20455229,
+    94145021,
+    86605184,
+    36521307,
+    27182739,
+    14558127,
+    14558127,
+    42141493,
+    84192580,
+    25311006,
+    16360142,
+    30118811,
+    36521307,
+    65681983,
+    87804365
+   ]
+  },
+  "draw_events": [
+   [
+    0,
+    5,
+    [
+     94145021,
+     70488851,
+     64491754,
+     70088809,
+     94145021
+    ]
+   ],
+   [
+    1,
+    5,
+    [
+     14558127,
+     17946349,
+     3723262,
+     94145021,
+     71278040
+    ]
+   ]
+  ],
+  "first_prompt": "SELECT_IDLECMD"
+ },
+ "legal_notes": "second player; opponent turn passed with decline responses; search uses public_info (no hidden hand/deck information)",
+ "search": {
+  "status": "BUDGET_EXHAUSTED",
+  "search": {
+   "budget_initial": 400,
+   "budget_remaining": 0,
+   "decision_expansions": 400,
+   "prompt_nodes": 400,
+   "engine_steps": 2688,
+   "dead_ends": 0,
+   "elapsed_sec": 2.3766
+  },
+  "conditions": {
+   "root_snapshot": {
+    "turn": 2,
+    "turn_player": 1,
+    "phase": 1,
+    "lp": [
+     8000,
+     8000
+    ],
+    "deck_counts": [
+     35,
+     34
+    ],
+    "hand_counts": [
+     5,
+     6
+    ],
+    "mzone": {
+     "0": [],
+     "1": []
+    },
+    "szone": {
+     "0": [],
+     "1": []
+    },
+    "grave": {
+     "0": [],
+     "1": []
+    },
+    "removed": {
+     "0": [],
+     "1": []
+    },
+    "extra": {
+     "0": [
+      93125329,
+      87188910,
+      22850702,
+      60465049,
+      33158448,
+      37675907,
+      42302563,
+      5914858,
+      79606837,
+      73580471,
+      84815190,
+      98506199,
+      50954680,
+      78693036
+     ],
+     "1": [
+      24842059,
+      16926971,
+      88021907,
+      61668670,
+      85692042,
+      92422871,
+      39138610,
+      60303245,
+      68934651,
+      46947713,
+      64211118,
+      59859086,
+      52698008,
+      30342076
+     ]
+    },
+    "atkdef": {
+     "0": [],
+     "1": []
+    }
+   },
+   "opponent_mode": "policy",
+   "opponent_policy": "decline",
+   "interference_budget": null,
+   "time_limit": null,
+   "time_exhausted": false,
+   "information_mode": "public_info",
+   "start_turn": 2,
+   "start_turn_player": 1,
+   "unsupported": null,
+   "error": null,
+   "branch_samples": [],
+   "fail_reason_sample": [
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "cycle": "SELECT_IDLECMD"
+    },
+    {
+     "end": "turn_changed"
+    },
+    {
+     "end": "turn_changed"
+    }
+   ],
+   "budget_exhausted": true,
+   "limit_hit": false
+  },
+  "error": null
+ },
+ "status": "BUDGET_EXHAUSTED",
+ "why": {
+  "budget_exhausted": true,
+  "time_exhausted": false,
+  "limit_hit": false,
+  "unsupported": null,
+  "error": null,
+  "fail_reason_sample": [
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "cycle": "SELECT_IDLECMD"
+   },
+   {
+    "end": "turn_changed"
+   },
+   {
+    "end": "turn_changed"
+   }
+  ],
+  "completeness_basis": null,
+  "explanation": "not proven no-lethal unless exhaustive=True; budget/unsupported/limit leave outcome unknown"
+ },
+ "deck_files": [
+  {
+   "source": "experiments/circular_v2/r5_decks/原神.ydk",
+   "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\原神.ydk"
+  },
+  {
+   "source": "experiments/circular_v2/r5_decks/耀圣.ydk",
+   "copy": "experiments\\circular_v2\\r17_results\\real_search\\decks\\耀圣.ydk"
+  }
+ ],
+ "elapsed_sec": 2.626
+}

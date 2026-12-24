@@ -1,0 +1,834 @@
+{
+ "schema": "r17_verify_backend_v1",
+ "corpus": "shared",
+ "engine_dll_original": "D:\\software\\MDPro3\\MDPro3_Data\\Plugins\\x86_64\\ocgcore.dll",
+ "battle_v2": [
+  {
+   "name": "direct_3000",
+   "mode": "v2",
+   "steps": 17,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "e3a2e64fe6e25ee56c7e3acb9992177913414ef6"
+   }
+  },
+  {
+   "name": "three_blue_eyes_lethal",
+   "mode": "v2",
+   "steps": 43,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000000800000208"
+    },
+    "win": {
+     "status": "WIN_SELF",
+     "winner": 1,
+     "reason": 1
+    },
+    "digest": "cebcd8c7c913ea3e0e7eb0e2150664743647a1d4"
+   }
+  },
+  {
+   "name": "attack_position_battle",
+   "mode": "v2",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "31533ed5e7804599fd24544f1059de999aa981bd"
+   }
+  },
+  {
+   "name": "defense_position_attacked",
+   "mode": "v2",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "8c51f8797dddf0a881d2d932f6b492e06c1f1e30"
+   }
+  },
+  {
+   "name": "piercing",
+   "mode": "v2",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "79a74c088cbe63c4a6baa5e1e8391e37d9158d64"
+   }
+  },
+  {
+   "name": "equal_atk_mutual_destruction",
+   "mode": "v2",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "6356990ba85c84091ff3678ca482b0042423b41d"
+   }
+  },
+  {
+   "name": "lower_atk_attacker_loses",
+   "mode": "v2",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "be7f0b397b804d9d2dec9b2d174ae5dce267752d"
+   }
+  },
+  {
+   "name": "honest_damage_step",
+   "mode": "v2",
+   "steps": 21,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "a2d8988f612cf44a01b43289ca9120f97451d025"
+   }
+  },
+  {
+   "name": "target_removed_replay",
+   "mode": "v2",
+   "steps": 28,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "766dcfbe381b91b024e9d4c4f0098255ca1db516"
+   }
+  },
+  {
+   "name": "attack_cancel",
+   "mode": "v2",
+   "steps": 4,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "010001a3a95705010400000101"
+    },
+    "win": null,
+    "digest": "2a04d2461217702350facc75cc554c8e90cf074d"
+   }
+  },
+  {
+   "name": "attack_negated",
+   "mode": "v2",
+   "steps": 9,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000000000000000100"
+    },
+    "win": null,
+    "digest": "ad107681c1b8bc48822fd32ac269d3a275ad3c04"
+   }
+  },
+  {
+   "name": "battle_destruction_trigger",
+   "mode": "v2",
+   "steps": 23,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000116064300010400000101"
+    },
+    "win": null,
+    "digest": "55c9351ab6aea932917b6e4b6d77cf4d3fb4b5cb"
+   }
+  },
+  {
+   "name": "multiple_attacks",
+   "mode": "v2",
+   "steps": 32,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "abd2af53e5ffe2e477293bd07f613d8e852d8bb3"
+   }
+  },
+  {
+   "name": "cannot_direct_attack",
+   "mode": "v2",
+   "steps": 2,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "3d59cd6ec6cbf175fd20d87bb171776a484afcf0"
+   }
+  },
+  {
+   "name": "acid_golem_no_attack",
+   "mode": "v2",
+   "steps": 7,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "088bf388e4705339b94a0f0ba6a76b5129ca3347"
+   }
+  },
+  {
+   "name": "effect_damage_lethal",
+   "mode": "v2",
+   "steps": 4,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000080800000800200"
+    },
+    "win": {
+     "status": "WIN_SELF",
+     "winner": 0,
+     "reason": 1
+    },
+    "digest": "56babd701b390d09f14140553fa6897b4e85782b"
+   }
+  },
+  {
+   "name": "lp_recovery_no_heal",
+   "mode": "v2",
+   "steps": 15,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000800000208"
+    },
+    "win": {
+     "status": "WIN_OPP",
+     "winner": 0,
+     "reason": 1
+    },
+    "digest": "cf496aa49be18c41d2bd316d87e27a26eb49f0c3"
+   }
+  },
+  {
+   "name": "lp_recovery_with_heal",
+   "mode": "v2",
+   "steps": 21,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000800000208"
+    },
+    "win": null,
+    "digest": "3a55a24981ae4fd9ca97e20eb99b53f8630bab12"
+   }
+  },
+  {
+   "name": "deck_empty_overdraw",
+   "mode": "v2",
+   "steps": 2,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000210000000000"
+    },
+    "win": {
+     "status": "WIN_OPP",
+     "winner": 0,
+     "reason": 2
+    },
+    "digest": "7653a9d339b9f0fe38c1252051c0c4e55aa398b1"
+   }
+  },
+  {
+   "name": "special_victory_exodia",
+   "mode": "v2",
+   "steps": 2,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000210000000000"
+    },
+    "win": {
+     "status": "WIN_SELF",
+     "winner": 1,
+     "reason": 16
+    },
+    "digest": "88d4b14ea65cd6ba4ff18ef4cc07ba823d3fec8e"
+   }
+  },
+  {
+   "name": "first_turn_no_battle",
+   "mode": "v2",
+   "steps": 0,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "00000001a3a95705000400000000000100"
+    },
+    "win": null,
+    "digest": "e9dab861192222eeddbf37a2304a6eb4ad0c83e9"
+   }
+  },
+  {
+   "name": "turn2_battle_available",
+   "mode": "v2",
+   "steps": 0,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000001a3a95705010400000000010100"
+    },
+    "win": null,
+    "digest": "818fbe0f2128828fd0896495794c9be93c14bb6c"
+   }
+  },
+  {
+   "name": "mp2_after_battle",
+   "mode": "v2",
+   "steps": 19,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000000000000000100"
+    },
+    "win": null,
+    "digest": "631b1a1702dd5dde32dc444f822da9659ca6493b"
+   }
+  },
+  {
+   "name": "opponent_turn_draw_actions",
+   "mode": "v2",
+   "steps": 34,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "9f1d8d49f733ee536be091959d02b1f5b2cf3f71"
+   }
+  },
+  {
+   "name": "two_full_turns_real_draw",
+   "mode": "v2",
+   "steps": 120,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000010000000000000"
+    },
+    "win": null,
+    "digest": "6f73c5f3e24d5a6caa405a70eda90f7b25b3a6a6"
+   }
+  }
+ ],
+ "battle_lua": [
+  {
+   "name": "direct_3000",
+   "mode": "lua",
+   "steps": 17,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "e3a2e64fe6e25ee56c7e3acb9992177913414ef6"
+   }
+  },
+  {
+   "name": "attack_position_battle",
+   "mode": "lua",
+   "steps": 18,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "31533ed5e7804599fd24544f1059de999aa981bd"
+   }
+  },
+  {
+   "name": "honest_damage_step",
+   "mode": "lua",
+   "steps": 21,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "a2d8988f612cf44a01b43289ca9120f97451d025"
+   }
+  },
+  {
+   "name": "target_removed_replay",
+   "mode": "lua",
+   "steps": 28,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_BATTLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000101"
+    },
+    "win": null,
+    "digest": "766dcfbe381b91b024e9d4c4f0098255ca1db516"
+   }
+  },
+  {
+   "name": "two_full_turns_real_draw",
+   "mode": "lua",
+   "steps": 80,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000210000000000"
+    },
+    "win": null,
+    "digest": "8e73975fb8ec78af39d3d1520a04f7239bf5f943"
+   }
+  }
+ ],
+ "custom": [
+  {
+   "name": "wuzhi_r13_d",
+   "mode": "v2",
+   "steps": 80,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000000004000000"
+    },
+    "win": null,
+    "digest": "26e53a953c47a6478d2b7953d9fdb1d5ac7e8aa0"
+   }
+  },
+  {
+   "name": "real_40_zhanji_vs_yaosheng",
+   "mode": "v2",
+   "steps": 80,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000080000000"
+    },
+    "win": null,
+    "digest": "69009880cc4c5c172a7d7f052762632b2d45ab42"
+   }
+  },
+  {
+   "name": "real_40_yaosheng_vs_zhanji",
+   "mode": "v2",
+   "steps": 80,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000000000000000"
+    },
+    "win": null,
+    "digest": "db0c2fcfc9c68e44342c20c2c0300476eec8624f"
+   }
+  },
+  {
+   "name": "pendulum_xyz_synchro_link_setup",
+   "mode": "v2",
+   "steps": 50,
+   "ok": true,
+   "mismatch": null,
+   "final": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000000210000000000"
+    },
+    "win": null,
+    "digest": "80a7c72660002a25af0afc8fb0786a9702ee8df5"
+   }
+  }
+ ],
+ "branches": {
+  "arena": {
+   "backend": "arena",
+   "ok": true,
+   "errors": [],
+   "parent": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000001a3a95705010400000000010100"
+    },
+    "legal": [
+     "reposition:c89631139:4:0",
+     "to_bp",
+     "to_ep"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 9
+    },
+    "digest": "818fbe0f2128828fd0896495794c9be93c14bb6c"
+   },
+   "child_a0": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000008000000000000"
+    },
+    "legal": [
+     "no_chain"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 10
+    },
+    "digest": "00f30e6d15d7c1cdd0ebbf2581847eaebd5c0e06"
+   },
+   "child_a1": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000004000000"
+    },
+    "legal": [
+     "no_chain"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 9
+    },
+    "digest": "818fbe0f2128828fd0896495794c9be93c14bb6c"
+   }
+  },
+  "original": {
+   "backend": "original",
+   "ok": true,
+   "errors": [],
+   "parent": {
+    "prompt": {
+     "name": "SELECT_IDLECMD",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "01000001a3a95705010400000000010100"
+    },
+    "legal": [
+     "reposition:c89631139:4:0",
+     "to_bp",
+     "to_ep"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 9
+    },
+    "digest": "818fbe0f2128828fd0896495794c9be93c14bb6c"
+   },
+   "child_a0": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 1,
+     "desc": null,
+     "raw_payload_hex": "0100000008000000000000"
+    },
+    "legal": [
+     "no_chain"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 10
+    },
+    "digest": "00f30e6d15d7c1cdd0ebbf2581847eaebd5c0e06"
+   },
+   "child_a1": {
+    "prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000004000000"
+    },
+    "legal": [
+     "no_chain"
+    ],
+    "win": null,
+    "turn": {
+     "turn_count": 2,
+     "turn_player": 1,
+     "phase": 4,
+     "lp": [
+      8000,
+      8000
+     ],
+     "seen_events": 9
+    },
+    "digest": "818fbe0f2128828fd0896495794c9be93c14bb6c"
+   }
+  },
+  "cross_ok": true,
+  "cross_diffs": []
+ },
+ "mid_chain": {
+  "ok": true,
+  "found": true,
+  "errors": [],
+  "step": 0,
+  "prompt": {
+   "name": "SELECT_CHAIN",
+   "player": 0,
+   "desc": null,
+   "raw_payload_hex": "0000000000000004000000"
+  },
+  "chain_active": []
+ },
+ "long_branch_100": {
+  "ok": true,
+  "errors": [],
+  "children": [
+   {
+    "first_action": "summon:c11091375:2:0",
+    "steps": 101,
+    "ok": true,
+    "errors": [],
+    "final_prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000000400000"
+    },
+    "final_digest": "31c51ac2163377cd15adeaf10025fd4f77b169f1"
+   },
+   {
+    "first_action": "summon:c11091375:2:1",
+    "steps": 101,
+    "ok": true,
+    "errors": [],
+    "final_prompt": {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "desc": null,
+     "raw_payload_hex": "0000000000000000400000"
+    },
+    "final_digest": "63da97d6eff5263bd96a04a1a924e64f50b85758"
+   }
+  ],
+  "branch_prompt": {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "desc": null,
+   "raw_payload_hex": "0005af3da900000200af3da900000201af3da900000202af3da900000203af3da900000204000005af3da900000200af3da900000201af3da900000202af3da900000203af3da9000002040000000101"
+  }
+ },
+ "restore_fuzz": {
+  "ok": true,
+  "checks": 205,
+  "states": 5,
+  "errors": [],
+  "elapsed_sec": 0.0339
+ },
+ "sections": {
+  "battle_v2": true,
+  "battle_lua": true,
+  "custom": true,
+  "branches": true,
+  "mid_chain": true,
+  "long_branch_100": true,
+  "restore_fuzz": true
+ },
+ "all_ok": true,
+ "elapsed_sec": 18.58
+}
