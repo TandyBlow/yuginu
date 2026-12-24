@@ -1,5 +1,6 @@
 """Build the static Chinese player-facing HTML tool from R23 results."""
 import json
+import argparse
 from pathlib import Path
 
 from . import deck_analysis as DA
@@ -81,3 +82,15 @@ def build_html(decks=("zhanji", "yaosheng", "hero"), out=None):
     paths.write_text(out, html)
     paths.write_text(paths.OUT / "index.html", html)
     return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="visualize")
+    ap.add_argument("--decks", nargs="*", default=["zhanji", "yaosheng", "hero"])
+    ap.add_argument("--out")
+    args = ap.parse_args(argv)
+    print(str(build_html(decks=args.decks, out=args.out)))
+
+
+if __name__ == "__main__":
+    main()
