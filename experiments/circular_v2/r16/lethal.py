@@ -22,7 +22,9 @@ def search_spec(spec, prefix=(), player=None, search_budget=200,
                 interference_budget=None, information_mode="perfect_info",
                 mode="v2", corpus=None, max_prompts=600, max_depth=300,
                 strict_scripts=False, script_source=None, order_context=None,
-                require_turn_player=True):
+                require_turn_player=True, backend="replay", arena_dll=None,
+                reserve_bytes=None, stop_gc=True, algo="baseline",
+                time_limit=None):
     t0 = time.perf_counter()
     spec, player, prefix = _extract({"spec": spec, "prefix": prefix},
                                     player, list(prefix))
@@ -33,7 +35,9 @@ def search_spec(spec, prefix=(), player=None, search_budget=200,
                   max_prompts=max_prompts, max_depth=max_depth,
                   extended=True, script_source=script_source,
                   strict_scripts=strict_scripts, order_context=order_context,
-                  information_mode=information_mode)
+                  information_mode=information_mode, backend=backend,
+                  arena_dll=arena_dll, reserve_bytes=reserve_bytes,
+                  stop_gc=stop_gc, algo=algo, time_limit=time_limit)
     runner = None
     try:
         runner = ctx.make(prefix)
@@ -77,6 +81,8 @@ def search_spec(spec, prefix=(), player=None, search_budget=200,
             "opponent_policy": (opponent_policy if opponent_mode == "policy"
                                 else None),
             "interference_budget": interference_budget,
+            "time_limit": ctx.time_limit,
+            "time_exhausted": ctx.time_exhausted,
             "information_mode": information_mode,
             "start_turn": ctx.start_turn, "start_turn_player": ctx.start_player,
             "unsupported": ctx.unsupported,
@@ -90,8 +96,9 @@ def search_spec(spec, prefix=(), player=None, search_budget=200,
         return _wrap(STATUS_UNSUP, None, spec, player, ctx, prefix, t0, [], info)
     if res == ERROR:
         return _wrap(STATUS_ERR, None, spec, player, ctx, prefix, t0, [], info)
-    if res == BUDGET or ctx.budget_exhausted or ctx.limit_hit:
+    if res == BUDGET or ctx.budget_exhausted or ctx.limit_hit or ctx.time_exhausted:
         info["budget_exhausted"] = ctx.budget_exhausted
+        info["time_exhausted"] = ctx.time_exhausted
         info["limit_hit"] = ctx.limit_hit
         return _wrap(STATUS_BUDGET, None, spec, player, ctx, prefix, t0, [], info)
     info["exhaustive"] = True
@@ -126,7 +133,9 @@ def find_lethal(duel_state, player=None, search_budget=200,
                 opponent_policy="decline", information_mode="perfect_info",
                 mode="v2", corpus=None, max_prompts=600, max_depth=300,
                 prefix=None, strict_scripts=False, script_source=None,
-                order_context=None):
+                order_context=None, backend="replay", arena_dll=None,
+                reserve_bytes=None, stop_gc=True, algo="baseline",
+                time_limit=None):
     spec, player, prefix = _extract(duel_state, player, prefix)
     raw = search_spec(spec, prefix=prefix, player=player,
                       search_budget=search_budget, opponent_mode="policy",
@@ -134,7 +143,10 @@ def find_lethal(duel_state, player=None, search_budget=200,
                       information_mode=information_mode, mode=mode,
                       corpus=corpus, max_prompts=max_prompts,
                       max_depth=max_depth, strict_scripts=strict_scripts,
-                      script_source=script_source, order_context=order_context)
+                      script_source=script_source, order_context=order_context,
+                      backend=backend, arena_dll=arena_dll,
+                      reserve_bytes=reserve_bytes, stop_gc=stop_gc,
+                      algo=algo, time_limit=time_limit)
     if raw["status"] != "RAW_FOUND":
         raw["status"] = raw["status"] if raw["status"] != STATUS_NONE else STATUS_NONE
         return raw

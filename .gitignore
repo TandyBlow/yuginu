@@ -60,3 +60,13 @@ experiments/circular_v2/r12_results/discover_36458063_d1_smoke.json
 
 # --- R14 rebuildable cache ---
 experiments/circular_v2/r14_cache/
+
+# --- R17 local engines/build trees/diagnostics (binaries & caches never committed) ---
+experiments/circular_v2/r17/_vendor/
+experiments/circular_v2/r17/_survey_tmp/
+experiments/circular_v2/r17/native/_premake_cache/
+experiments/circular_v2/r17/**/__pycache__/
+!experiments/circular_v2/r17_results/real_search/decks/
+!experiments/circular_v2/r17_results/real_search/decks/*.ydk
+!experiments/circular_v2/r17_results/real_search_extended/decks/
+!experiments/circular_v2/r17_results/real_search_extended/decks/*.ydk

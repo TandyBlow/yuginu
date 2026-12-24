@@ -6,14 +6,19 @@ from .state_hash import state_digest, public_snapshot
 from .lethal_order import order_choices, order_attacker_choices
 from .search_core import (FOUND, FAIL, BUDGET, UNSUPPORTED, ERROR,
                           lite_entry, _do, _deterministic)
+from .search_branch_arena import branch_checkpoint
+from ..r17.optimizations import fast_state_digest
 
 
-def _explore(runner, ctx, prefix, path_sigs, depth, opp_budget):
+def _explore(runner, ctx, prefix, path_sigs, depth, opp_budget, owned=True):
     try:
         if runner.last_retry:
             return FAIL, None
         path = set(path_sigs)
         while True:
+            if getattr(ctx, "deadline", None) is not None and ctx.timed_out():
+                ctx.time_exhausted = True
+                return BUDGET, None
             win = runner.win_info()
             if win:
                 if win["winner"] == ctx.attacker:
@@ -33,10 +38,24 @@ def _explore(runner, ctx, prefix, path_sigs, depth, opp_budget):
                 return BUDGET, None
             ctx.steps += 1
             p = runner.prompt()
-            snap = runner.snapshot2()
-            obs = (public_snapshot(snap, ctx.attacker)
-                   if ctx.information_mode == "public_info" else snap)
-            sig = (p["name"], prompt_hash(p), state_digest(obs))
+            if getattr(ctx, "algo", "baseline") == "opt":
+                if (ctx.information_mode != "public_info"
+                        and hasattr(runner, "digest")):
+                    snap = (runner.snapshot2()
+                            if (p["name"] == "SELECT_IDLECMD"
+                                and p.get("player") == ctx.attacker) else None)
+                    obs = snap
+                    sig = (p["name"], prompt_hash(p), runner.digest())
+                else:
+                    snap = runner.snapshot2()
+                    obs = (public_snapshot(snap, ctx.attacker)
+                           if ctx.information_mode == "public_info" else snap)
+                    sig = (p["name"], prompt_hash(p), fast_state_digest(obs))
+            else:
+                snap = runner.snapshot2()
+                obs = (public_snapshot(snap, ctx.attacker)
+                       if ctx.information_mode == "public_info" else snap)
+                sig = (p["name"], prompt_hash(p), state_digest(obs))
             if sig in path:
                 ctx.note_fail({"cycle": p["name"]})
                 return FAIL, None
@@ -89,13 +108,21 @@ def _explore(runner, ctx, prefix, path_sigs, depth, opp_budget):
                 ctx.budget -= 1
                 ctx.expansions += 1
             ctx.nodes += 1
+            if (getattr(ctx, "backend", "replay") == "arena"
+                    and getattr(runner, "supports_checkpoints", False)):
+                return branch_checkpoint(runner, ctx, p, options, is_attacker,
+                                         prefix, path, depth, opp_budget,
+                                         _explore)
             live = runner
             runner = None
             results = []
             found_route = None
             for idx, (c, cost) in enumerate(options):
-                if idx > 0 and ctx.budget <= 0:
-                    ctx.budget_exhausted = True
+                if idx > 0 and (ctx.budget <= 0 or (ctx.deadline is not None and ctx.timed_out())):
+                    if ctx.deadline is not None and ctx.timed_out():
+                        ctx.time_exhausted = True
+                    else:
+                        ctx.budget_exhausted = True
                     results.append(BUDGET)
                     break
                 if idx == 0:
@@ -163,5 +190,5 @@ def _explore(runner, ctx, prefix, path_sigs, depth, opp_budget):
                 return BUDGET, None
             return FAIL, None
     finally:
-        if runner is not None:
+        if owned and runner is not None:
             runner.close()

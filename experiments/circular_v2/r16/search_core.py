@@ -23,10 +23,14 @@ class Context:
                  opponent_mode="policy", opponent_policy="decline",
                  interference_budget=None, max_prompts=600, max_depth=300,
                  extended=True, script_source=None, strict_scripts=False,
-                 order_context=None, information_mode="perfect_info"):
+                 order_context=None, information_mode="perfect_info",
+                 backend="replay", arena_dll=None, reserve_bytes=None,
+                 stop_gc=True, algo="baseline", time_limit=None):
         self.spec = normalize_spec(spec)
         self.attacker = attacker
         self.budget = int(budget)
+        self.time_limit = None if time_limit is None else float(time_limit)
+        self.time_exhausted = False
         self.mode, self.corpus = mode, corpus
         self.extended = extended
         self.script_source = script_source
@@ -38,6 +42,11 @@ class Context:
         self.max_prompts, self.max_depth = max_prompts, max_depth
         self.order_context = order_context
         self.information_mode = information_mode
+        self.backend = backend
+        self.algo = algo
+        self.arena_dll = arena_dll
+        self.reserve_bytes = reserve_bytes
+        self.stop_gc = stop_gc
         self.nodes = 0
         self.expansions = 0
         self.steps = 0
@@ -51,8 +60,23 @@ class Context:
         self.fail_reasons = []
         self.branch_samples = []
         self.t0 = time.perf_counter()
+        self.deadline = (None if self.time_limit is None
+                         else self.t0 + self.time_limit)
+
+    def timed_out(self):
+        return self.deadline is not None and time.perf_counter() >= self.deadline
 
     def make(self, prefix):
+        if self.backend in ("arena", "arena_replay"):
+            from ..r17.arena import ArenaRunner, DEFAULT_RESERVE
+            return ArenaRunner(
+                self.spec, mode=self.mode, corpus=self.corpus,
+                extended=self.extended, prefix=prefix,
+                script_source=self.script_source,
+                strict_scripts=self.strict_scripts,
+                arena_dll=self.arena_dll,
+                reserve_bytes=self.reserve_bytes or DEFAULT_RESERVE,
+                stop_gc=self.stop_gc)
         return make_runner(self.spec, mode=self.mode, corpus=self.corpus,
                            extended=self.extended, prefix=prefix,
                            script_source=self.script_source,

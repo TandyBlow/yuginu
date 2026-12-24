@@ -44,8 +44,8 @@ class Runner:
         self.mode = mode
         self.self_player = int(self.spec.get("self_player", 0))
         t0 = time.perf_counter()
-        self.session = DuelSession(
-            self.spec, mode=mode, corpus=corpus, extended=extended,
+        self.session = self._make_session(
+            mode=mode, corpus=corpus, extended=extended,
             script_source=script_source, strict_scripts=strict_scripts,
             store_history=store_history)
         self.ev = self.session.advance()
@@ -62,6 +62,9 @@ class Runner:
         self.replay_sec = 0.0
         if prefix:
             self.replay(prefix)
+
+    def _make_session(self, **kw):
+        return DuelSession(self.spec, **kw)
 
     def replay(self, prefix):
         t0 = time.perf_counter()

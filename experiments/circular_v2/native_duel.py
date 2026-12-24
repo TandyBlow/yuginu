@@ -99,8 +99,14 @@ class DuelSession:
                  "sha256": hashlib.sha256(data).hexdigest()})
             return data
 
-        self.core = Core(self.corpus.dll, self.corpus.cdb, loader)
-        self.core.create(spec["seed"])
+        self.core = self._make_core(loader)
+        self._start_duel()
+
+    def _make_core(self, loader):
+        return Core(self.corpus.dll, self.corpus.cdb, loader)
+
+    def _start_duel(self):
+        self.core.create(self.spec["seed"])
         self.core.load("sm_setup.lua")
         self.core.dll.start_duel(self.core.duel, 5 << 16)
 

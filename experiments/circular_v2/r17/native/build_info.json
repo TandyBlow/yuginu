@@ -1,0 +1,38 @@
+{
+ "upstream_repo": "https://github.com/Fluorohydride/ygopro-core",
+ "upstream_commit": "2032a6a02596258a55408bb28d0446deef034295",
+ "upstream_date": "2026-02-10",
+ "license": "MIT (Copyright (c) 2015 Fluorohydride)",
+ "lua_version": "5.4.6",
+ "mdpro3_dll_sha256": "8d101622f13e1e7117eb74bcba122630a37594c0741d28c8045a014adcf6ee29",
+ "baseline_dll_sha256": "0e118db9514fb2f68aabd0f2fe9cb699534e522220e03aee674a4185052bd7d8",
+ "arena_dll_sha256": "4a6a1617f2d1066768ec9bdbc5f04335eeee41db210c041d90f926db7dc8fdd6",
+ "modified_upstream_files": [
+  "mem.cpp",
+  "mtrandom.h",
+  "ocgapi.cpp",
+  "ocgapi.h",
+  "lua/src/lauxlib.c"
+ ],
+ "new_files": [
+  "r17_arena.h",
+  "r17_arena.cpp",
+  "r17_state.cpp"
+ ],
+ "exported_arena_api": [
+  "create_duel_arena",
+  "duel_lua_gc",
+  "duel_query_state",
+  "duel_query_state_mask",
+  "duel_call_snap2",
+  "duel_probe_units"
+ ],
+ "note": "ocgcore-arena DLL built locally at experiments/circular_v2/r17/_vendor/ocgcore-arena/build/bin/x64/Release/ocgcore.dll; override with env YUGINU_R17_ARENA_DLL",
+ "automated_build_test": {
+  "variant": "arena",
+  "work_dir": "experiments/circular_v2/r17/_vendor/_build_test/arena",
+  "out_dir": "experiments/circular_v2/r17/_vendor/_build_test/out_arena",
+  "dll_sha256": "b15363a18e52f49f9f3eb7b4fe0080519109fa666cc04a72b9961047ca75e3a9",
+  "note": "same patched sources; byte hash differs from existing local DLL due to PE/PDB/link metadata; test_r17_backend 7/7 passed with rebuilt DLL"
+ }
+}
