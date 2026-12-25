@@ -1,0 +1,27 @@
+{
+ "schema": "r251_performance_v1",
+ "index_counts": {
+  "card": 13221,
+  "requirement": 137508,
+  "provision": 82845
+ },
+ "compile_deck_cards": {
+  "cards": 40,
+  "actions": 64,
+  "elapsed_s": 0.0
+ },
+ "forward_search": {
+  "budget_nodes": 60,
+  "states_explored": 60,
+  "elapsed_s": 0.246,
+  "ms_per_state": 4.1,
+  "frontier_remaining": 457,
+  "budget_exhausted": true
+ },
+ "probability_dp_5card": 0.0,
+ "provider_actions_in_deck": 43,
+ "peak_rss_kb": 105940,
+ "total_elapsed_s": 1.56,
+ "notes": "full-pool index build is the existing R12 index; R251 provider queries scan compiled actions of the deck pool; full 13k-card compile timing not re-run here",
+ "_run_elapsed_s": 1.56
+}

@@ -1,0 +1,269 @@
+{
+ "schema": "r251_yaosheng_v1",
+ "auto": {
+  "cards": 34,
+  "actions": 68,
+  "cards_with_actions": 33,
+  "cap_counts": {
+   "erase": 3,
+   "lock": 5,
+   "recovery": 23,
+   "protection": 2,
+   "removal": 12,
+   "negate": 5,
+   "discard": 2,
+   "grave_banish": 1
+  },
+  "unmodeled_cards": 19
+ },
+ "extra_crystal_wing": {
+  "in_extra": true,
+  "procedure": {
+   "kind": "synchro",
+   "filter": {
+    "type_groups": [],
+    "race_groups": [],
+    "attr_groups": [],
+    "setcards": [],
+    "codes": [],
+    "not_codes": [],
+    "abilities": [],
+    "level_min": null,
+    "level_max": null,
+    "level_eq": null,
+    "rank_min": null,
+    "rank_max": null,
+    "rank_eq": null,
+    "link_min": null,
+    "link_max": null,
+    "link_eq": null,
+    "attack_min": null,
+    "attack_max": null,
+    "defense_min": null,
+    "defense_max": null,
+    "tuner": null,
+    "faceup": null,
+    "locations": [],
+    "seq_eq": null,
+    "wrapped": null,
+    "negated": [],
+    "or_groups": [],
+    "raw": [],
+    "unmodeled": []
+   },
+   "non_tuner_filter": {
+    "type_groups": [
+     {
+      "mask": 8192,
+      "names": [
+       "TYPE_SYNCHRO"
+      ],
+      "all": false
+     }
+    ],
+    "race_groups": [],
+    "attr_groups": [],
+    "setcards": [],
+    "codes": [],
+    "not_codes": [],
+    "abilities": [],
+    "level_min": null,
+    "level_max": null,
+    "level_eq": null,
+    "rank_min": null,
+    "rank_max": null,
+    "rank_eq": null,
+    "link_min": null,
+    "link_max": null,
+    "link_eq": null,
+    "attack_min": null,
+    "attack_max": null,
+    "defense_min": null,
+    "defense_max": null,
+    "tuner": null,
+    "faceup": null,
+    "locations": [],
+    "seq_eq": null,
+    "wrapped": "nontuner",
+    "negated": [],
+    "or_groups": [],
+    "raw": [],
+    "unmodeled": []
+   },
+   "non_tuner_min": 1,
+   "method": "aux.AddSynchroProcedure"
+  },
+  "material_test_tuner1_plus_synchro7": true
+ },
+ "name_question_chongguang_vs_hongguang": {
+  "41420027_in_deck": false,
+  "79606837_in_extra": true,
+  "79606837_name": "虹光之宣告者",
+  "41420027_name": "神之宣告"
+ },
+ "setcode_groups": {
+  "472": {
+   "count": 10,
+   "sample": [
+    "高傲自豪之耀圣诗-耀圣之诗",
+    "狱神影精-朱诺白化精",
+    "耀圣诗之狱神精",
+    "耀圣之花诗 卢西娜",
+    "耀圣之诗～狂奏之狂想曲～",
+    "狱花之大耀圣 鹤望兰"
+   ]
+  },
+  "462": {
+   "count": 5,
+   "sample": [
+    "调狱神 朱诺拉",
+    "狱神影精-朱诺白化精",
+    "耀圣诗之狱神精",
+    "绝解的狱神门-忒耳弥努斯",
+    "混绝狱神 比托利姆"
+   ]
+  },
+  "4119": {
+   "count": 2,
+   "sample": [
+    "喷气同调士",
+    "加速同调士"
+   ]
+  }
+ },
+ "forward": {
+  "huashi_single": {
+   "hand": [
+    13597785,
+    14558127,
+    23434538,
+    59438930,
+    42141493
+   ],
+   "states_explored": 50,
+   "frontier_remaining": 46,
+   "budget_exhausted": true,
+   "best_profile": {
+    "impedance": 1,
+    "removal": 1,
+    "discard": 1
+   },
+   "best_steps": [
+    {
+     "action": "13597785:e1",
+     "card": 13597785,
+     "kind": "hand_self_summon"
+    },
+    {
+     "action": "rule:normal_summon",
+     "card": 14558127
+    },
+    {
+     "action": "23434538:e1",
+     "card": 23434538,
+     "kind": "quick"
+    },
+    {
+     "action": "13597785:e2",
+     "card": 13597785,
+     "kind": "ignition"
+    },
+    {
+     "action": "59581480:e1",
+     "card": 59581480,
+     "kind": "hand_self_summon"
+    }
+   ],
+   "status": {
+    "mode": "M3",
+    "mode_def": "no specified card, terminal, or count",
+    "goal_met": null,
+    "capabilities_identified": true,
+    "abstract_plan_found": true,
+    "legal_order_found": true,
+    "engine_verified": false,
+    "response_window_realized": false,
+    "budget_exhausted": true,
+    "search_complete": false,
+    "states_explored": 50,
+    "frontier_remaining": 46,
+    "goal": null
+   }
+  },
+  "joint_lower": {
+   "hand": [
+    10266279,
+    13597785,
+    56651978,
+    25661743,
+    23434538
+   ],
+   "states_explored": 50,
+   "frontier_remaining": 61,
+   "budget_exhausted": true,
+   "best_profile": {
+    "impedance": 1,
+    "removal": 1,
+    "discard": 1
+   },
+   "best_steps": [
+    {
+     "action": "13597785:e1",
+     "card": 13597785,
+     "kind": "hand_self_summon"
+    },
+    {
+     "action": "56651978:e1",
+     "card": 56651978,
+     "kind": "quick"
+    },
+    {
+     "action": "56651978:e2",
+     "card": 56651978,
+     "kind": "trigger_optional"
+    },
+    {
+     "action": "rule:normal_summon",
+     "card": 23434538
+    },
+    {
+     "action": "13597785:e2",
+     "card": 13597785,
+     "kind": "ignition"
+    },
+    {
+     "action": "59581480:e1",
+     "card": 59581480,
+     "kind": "hand_self_summon"
+    },
+    {
+     "action": "rule:set",
+     "card": 25661743
+    },
+    {
+     "action": "25661743:e1",
+     "card": 25661743,
+     "kind": "activate"
+    }
+   ],
+   "status": {
+    "mode": "M3",
+    "mode_def": "no specified card, terminal, or count",
+    "goal_met": null,
+    "capabilities_identified": true,
+    "abstract_plan_found": true,
+    "legal_order_found": true,
+    "engine_verified": false,
+    "response_window_realized": false,
+    "budget_exhausted": true,
+    "search_complete": false,
+    "states_explored": 50,
+    "frontier_remaining": 61,
+    "goal": null
+   }
+  }
+ },
+ "crystal_wing_why_not_discovered": "procedure and material solver parse Crystal Wing (tuner + Synchro non-tuner Lv8); engine differential verified it; 50-node forward search from the single lower-monster hand did not assemble the 2-step tuner/synchro board before budget exhaustion (budget-exhausted, not proven unreachable)",
+ "elapsed_s": 11.25,
+ "_run_elapsed_s": 11.25
+}

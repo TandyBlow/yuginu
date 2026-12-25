@@ -1,0 +1,47 @@
+{
+ "schema": "r251_probability_v1",
+ "deck_size": 40,
+ "hand_size": 5,
+ "mathmech_lv4_others": {
+  "17946349": "斩机 径武",
+  "27182739": "斩机 西格马",
+  "16360142": "斩机 减武"
+ },
+ "p_at_least_one_circular": {
+  "probability": 0.3375506072874494,
+  "favorable_hands": 222111,
+  "total_hands": 658008
+ },
+ "p_circular_plus_other_lv4_mathmech": {
+  "probability": 0.09797753218805852,
+  "favorable_hands": 64470,
+  "total_hands": 658008
+ },
+ "p_circular_plus_superfactorial": {
+  "probability": 0.035479811795601265,
+  "favorable_hands": 23346,
+  "total_hands": 658008
+ },
+ "small_pool_check": {
+  "exact": {
+   "probability": 0.325,
+   "favorable_hands": 39,
+   "total_hands": 120
+  },
+  "exhaustive": {
+   "probability": 0.325,
+   "favorable_hands": 39,
+   "total_hands": 120
+  },
+  "match": true
+ },
+ "labels": {
+  "abstract_coverage_probability": 0.09797753218805852,
+  "proven_sufficient_lower_bound": null,
+  "real_engine_sampled_rate": null,
+  "solver_found_rate": null,
+  "undecided_rate": null
+ },
+ "elapsed_s": 0.0,
+ "_run_elapsed_s": 0.0
+}

@@ -1,0 +1,384 @@
+{
+ "schema": "r251_r25_audit_v1",
+ "target_units_ablation": {
+  "zhanji_five_card_combo": {
+   "1": {
+    "reached": true,
+    "nodes": 2,
+    "budget_exhausted": false,
+    "steps": 1,
+    "step_types": [
+     "normal_summon"
+    ],
+    "independent": 1,
+    "providers": 1,
+    "elapsed_s": 0.002
+   },
+   "2": {
+    "reached": true,
+    "nodes": 26,
+    "budget_exhausted": false,
+    "steps": 5,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon"
+    ],
+    "independent": 2,
+    "providers": 2,
+    "elapsed_s": 0.178
+   },
+   "3": {
+    "reached": true,
+    "nodes": 66,
+    "budget_exhausted": false,
+    "steps": 8,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon"
+    ],
+    "independent": 3,
+    "providers": 3,
+    "elapsed_s": 0.043
+   },
+   "4": {
+    "reached": true,
+    "nodes": 115,
+    "budget_exhausted": false,
+    "steps": 11,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon",
+     "revive_gy",
+     "search_deck",
+     "set_trap"
+    ],
+    "independent": 4,
+    "providers": 4,
+    "elapsed_s": 0.09
+   },
+   "6": {
+    "reached": true,
+    "nodes": 488,
+    "budget_exhausted": false,
+    "steps": 14,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon",
+     "revive_gy",
+     "search_deck",
+     "set_trap",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "extra_link_summon"
+    ],
+    "independent": 6,
+    "providers": 6,
+    "elapsed_s": 0.491
+   }
+  },
+  "zhanji_yuuwu_single": {
+   "1": {
+    "reached": true,
+    "nodes": 45,
+    "budget_exhausted": false,
+    "steps": 3,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "normal_summon"
+    ],
+    "independent": 1,
+    "providers": 1,
+    "elapsed_s": 0.015
+   },
+   "2": {
+    "reached": true,
+    "nodes": 73,
+    "budget_exhausted": false,
+    "steps": 6,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "normal_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon"
+    ],
+    "independent": 2,
+    "providers": 2,
+    "elapsed_s": 0.028
+   },
+   "3": {
+    "reached": true,
+    "nodes": 131,
+    "budget_exhausted": false,
+    "steps": 9,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "normal_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon"
+    ],
+    "independent": 3,
+    "providers": 3,
+    "elapsed_s": 0.068
+   },
+   "4": {
+    "reached": true,
+    "nodes": 266,
+    "budget_exhausted": false,
+    "steps": 15,
+    "step_types": [
+     "normal_summon",
+     "search_deck",
+     "set_trap",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "send_deck_or_extra_to_grave",
+     "extra_link_summon",
+     "search_deck",
+     "hand_self_summon",
+     "summon_deck"
+    ],
+    "independent": 5,
+    "providers": 4,
+    "elapsed_s": 0.181
+   },
+   "6": {
+    "reached": false,
+    "nodes": 500,
+    "budget_exhausted": true,
+    "steps": 16,
+    "step_types": [
+     "normal_summon",
+     "search_deck",
+     "set_trap",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "search_deck",
+     "send_deck_or_extra_to_grave",
+     "extra_link_summon",
+     "search_deck",
+     "set_trap",
+     "extra_xyz_summon",
+     "generic_extra_summon",
+     "send_deck_or_extra_to_grave",
+     "revive_gy"
+    ],
+    "independent": 6,
+    "providers": 6,
+    "elapsed_s": 0.476
+   }
+  },
+  "yaosheng_huashi_single": {
+   "1": {
+    "reached": true,
+    "nodes": 37,
+    "budget_exhausted": false,
+    "steps": 4,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon"
+    ],
+    "independent": 3,
+    "providers": 1,
+    "elapsed_s": 0.042
+   },
+   "2": {
+    "reached": true,
+    "nodes": 37,
+    "budget_exhausted": false,
+    "steps": 4,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon"
+    ],
+    "independent": 3,
+    "providers": 1,
+    "elapsed_s": 0.014
+   },
+   "3": {
+    "reached": true,
+    "nodes": 64,
+    "budget_exhausted": false,
+    "steps": 8,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "place_from_deck",
+     "revive_gy",
+     "generic_extra_summon"
+    ],
+    "independent": 5,
+    "providers": 2,
+    "elapsed_s": 0.044
+   },
+   "4": {
+    "reached": true,
+    "nodes": 64,
+    "budget_exhausted": false,
+    "steps": 8,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "place_from_deck",
+     "revive_gy",
+     "generic_extra_summon"
+    ],
+    "independent": 5,
+    "providers": 2,
+    "elapsed_s": 0.042
+   },
+   "6": {
+    "reached": true,
+    "nodes": 94,
+    "budget_exhausted": false,
+    "steps": 8,
+    "step_types": [
+     "hand_self_summon",
+     "search_deck",
+     "hand_self_summon",
+     "place_from_deck",
+     "send_deck_or_extra_to_grave",
+     "search_deck",
+     "normal_summon",
+     "extra_synchro_summon"
+    ],
+    "independent": 6,
+    "providers": 4,
+    "elapsed_s": 0.08
+   }
+  }
+ },
+ "ordering_ablation": {
+  "zhanji_five_card_combo": {
+   "original": {
+    "reached": true,
+    "nodes": 488,
+    "budget_exhausted": false,
+    "steps": 14,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon",
+     "revive_gy",
+     "search_deck",
+     "set_trap",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "extra_link_summon"
+    ],
+    "independent": 6,
+    "providers": 6,
+    "elapsed_s": 0.492
+   },
+   "reversed_children": {
+    "reached": true,
+    "nodes": 179,
+    "budget_exhausted": false,
+    "steps": 16,
+    "step_types": [
+     "normal_summon",
+     "set_trap",
+     "extra_xyz_summon",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "revive_gy",
+     "revive_gy",
+     "generic_extra_summon",
+     "revive_gy",
+     "hand_self_summon",
+     "generic_extra_summon",
+     "hand_self_summon",
+     "search_deck",
+     "extra_link_summon",
+     "search_deck",
+     "set_trap"
+    ],
+    "independent": 6,
+    "providers": 6,
+    "elapsed_s": 0.196
+   }
+  }
+ },
+ "reached_counterexamples": [
+  {
+   "target": 6,
+   "co_usable": 2,
+   "independent_effect_units": 2,
+   "old_reached": true,
+   "new_reached": false
+  },
+  {
+   "target": 6,
+   "co_usable": 0,
+   "independent_effect_units": 0,
+   "old_reached": true,
+   "new_reached": false
+  },
+  {
+   "target": 6,
+   "co_usable": 6,
+   "independent_effect_units": 4,
+   "old_reached": true,
+   "new_reached": false
+  },
+  {
+   "target": 6,
+   "co_usable": 8,
+   "independent_effect_units": 6,
+   "old_reached": true,
+   "new_reached": true
+  }
+ ],
+ "elapsed_s": 4.44,
+ "_run_elapsed_s": 4.44
+}

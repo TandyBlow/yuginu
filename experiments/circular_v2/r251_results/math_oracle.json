@@ -1,0 +1,1202 @@
+{
+ "schema": "r251_math_oracle_v1",
+ "scenario_count": 27,
+ "matches": 27,
+ "results": [
+  {
+   "name": "A_cycle_no_init",
+   "goals": [
+    "B"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [],
+   "solver_reachable_atoms": [],
+   "match": true
+  },
+  {
+   "name": "A_cycle_with_init",
+   "goals": [
+    "B"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "A",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B"
+   ],
+   "match": true
+  },
+  {
+   "name": "B_one_card_two_conditions",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "X",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "X",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "X",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "match": true
+  },
+  {
+   "name": "C_entity_paid_twice",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "X",
+      2
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "X",
+      2
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "X",
+       2
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "match": true
+  },
+  {
+   "name": "D_repeatable_condition",
+   "goals": [
+    "C"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "A",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "C"
+   ],
+   "match": true
+  },
+  {
+   "name": "E_normal_summon_contention",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "NS",
+       2
+      ],
+      [
+       "X",
+       1
+      ],
+      [
+       "Y",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "NS",
+    "X",
+    "Y"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "NS",
+    "X",
+    "Y"
+   ],
+   "match": true
+  },
+  {
+   "name": "F_shared_use_count",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "match": true
+  },
+  {
+   "name": "G_target_in_hand",
+   "goals": [
+    "GT"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "S",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "S",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "S",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "S",
+    "T"
+   ],
+   "solver_reachable_atoms": [
+    "GT",
+    "S",
+    "T"
+   ],
+   "match": true
+  },
+  {
+   "name": "H_lock_order",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "B",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "G",
+    "LOCK"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "G",
+    "LOCK"
+   ],
+   "match": true
+  },
+  {
+   "name": "I_lock_then_use",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "A",
+       1
+      ],
+      [
+       "B",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "G",
+    "LOCK"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "G",
+    "LOCK"
+   ],
+   "match": true
+  },
+  {
+   "name": "J_material_legality",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "M_OK",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "M_OK",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "M_OK",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G",
+    "G_ILLEGAL",
+    "M_BAD",
+    "M_OK"
+   ],
+   "solver_reachable_atoms": [
+    "G",
+    "G_ILLEGAL",
+    "M_BAD",
+    "M_OK"
+   ],
+   "match": true
+  },
+  {
+   "name": "K_link_value_conflict",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ],
+     [
+      "C",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ],
+     [
+      "C",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "A",
+       1
+      ],
+      [
+       "B",
+       1
+      ],
+      [
+       "C",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G",
+    "G2"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "G",
+    "G2"
+   ],
+   "match": true
+  },
+  {
+   "name": "L_synchro_level",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "NON",
+      1
+     ],
+     [
+      "TUNER",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "NON",
+      1
+     ],
+     [
+      "TUNER",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "NON",
+       1
+      ],
+      [
+       "TUNER",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G",
+    "NON",
+    "TUNER"
+   ],
+   "solver_reachable_atoms": [
+    "G",
+    "NON",
+    "TUNER"
+   ],
+   "match": true
+  },
+  {
+   "name": "M_xyz_grant",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "M1",
+      1
+     ],
+     [
+      "M2",
+      1
+     ],
+     [
+      "M3",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "M1",
+      1
+     ],
+     [
+      "M2",
+      1
+     ],
+     [
+      "M3",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "M1",
+       1
+      ],
+      [
+       "M2",
+       1
+      ],
+      [
+       "M3",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G",
+    "M1",
+    "M2",
+    "M3",
+    "MAT",
+    "XYZ"
+   ],
+   "solver_reachable_atoms": [
+    "G",
+    "M1",
+    "M2",
+    "M3",
+    "MAT",
+    "XYZ"
+   ],
+   "match": true
+  },
+  {
+   "name": "N_three_share_two",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "R1",
+      1
+     ],
+     [
+      "R2",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "R1",
+      1
+     ],
+     [
+      "R2",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "R1",
+       1
+      ],
+      [
+       "R2",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "G3",
+    "R1",
+    "R2"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "G3",
+    "R1",
+    "R2"
+   ],
+   "match": true
+  },
+  {
+   "name": "O_joint_sharing",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "S",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "S",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "S",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "S"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "S"
+   ],
+   "match": true
+  },
+  {
+   "name": "P_individually_not_joint",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "X",
+       2
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "match": true
+  },
+  {
+   "name": "Q_fewer_start_more_targets",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "S",
+      1
+     ]
+    ],
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ],
+     [
+      "B",
+      1
+     ]
+    ],
+    [
+     [
+      "S",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "S",
+       1
+      ]
+     ],
+     [
+      "T1",
+      "T2"
+     ]
+    ],
+    [
+     [
+      [
+       "A",
+       1
+      ],
+      [
+       "B",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "G1",
+    "G2",
+    "S"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "G1",
+    "G2",
+    "S"
+   ],
+   "match": true
+  },
+  {
+   "name": "R_random_no_guarantee",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [
+    "S"
+   ],
+   "solver_reachable_atoms": [
+    "S"
+   ],
+   "match": true
+  },
+  {
+   "name": "S_optional_trigger",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [
+    "S"
+   ],
+   "solver_reachable_atoms": [
+    "S"
+   ],
+   "match": true
+  },
+  {
+   "name": "T_cross_turn_trap",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "TRAP",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "TRAP",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "TRAP",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "G",
+    "SET_T",
+    "TRAP"
+   ],
+   "solver_reachable_atoms": [
+    "G",
+    "SET_T",
+    "TRAP"
+   ],
+   "match": true
+  },
+  {
+   "name": "U_branch_choice",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "X"
+   ],
+   "match": true
+  },
+  {
+   "name": "V_resource_cycle",
+   "goals": [
+    "G"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "A",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "A",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "A",
+    "B",
+    "G"
+   ],
+   "solver_reachable_atoms": [
+    "A",
+    "B",
+    "G"
+   ],
+   "match": true
+  },
+  {
+   "name": "W_same_card_joint",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "C",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "C",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "C",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "C",
+    "G1",
+    "G2"
+   ],
+   "solver_reachable_atoms": [
+    "C",
+    "G1",
+    "G2"
+   ],
+   "match": true
+  },
+  {
+   "name": "X_alt_win",
+   "goals": [
+    "WIN"
+   ],
+   "oracle_feasible_min_sets": [
+    [
+     [
+      "C1",
+      1
+     ],
+     [
+      "C2",
+      1
+     ],
+     [
+      "C3",
+      1
+     ],
+     [
+      "C4",
+      1
+     ],
+     [
+      "C5",
+      1
+     ]
+    ]
+   ],
+   "solver_feasible_min_sets": [
+    [
+     [
+      "C1",
+      1
+     ],
+     [
+      "C2",
+      1
+     ],
+     [
+      "C3",
+      1
+     ],
+     [
+      "C4",
+      1
+     ],
+     [
+      "C5",
+      1
+     ]
+    ]
+   ],
+   "solver_all_requirement_sets": [
+    [
+     [
+      [
+       "C1",
+       1
+      ],
+      [
+       "C2",
+       1
+      ],
+      [
+       "C3",
+       1
+      ],
+      [
+       "C4",
+       1
+      ],
+      [
+       "C5",
+       1
+      ]
+     ],
+     []
+    ]
+   ],
+   "oracle_reachable_atoms": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "WIN"
+   ],
+   "solver_reachable_atoms": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "WIN"
+   ],
+   "match": true
+  },
+  {
+   "name": "Y_opp_contradiction",
+   "goals": [
+    "G1",
+    "G2"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [
+    "G1",
+    "OPP_HAND",
+    "OPP_NOHAND"
+   ],
+   "solver_reachable_atoms": [
+    "G1",
+    "G2",
+    "OPP_HAND",
+    "OPP_NOHAND"
+   ],
+   "match": true
+  },
+  {
+   "name": "Z_zero_capabilities",
+   "goals": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G5",
+    "G6"
+   ],
+   "oracle_feasible_min_sets": [],
+   "solver_feasible_min_sets": [],
+   "solver_all_requirement_sets": [],
+   "oracle_reachable_atoms": [],
+   "solver_reachable_atoms": [],
+   "match": true
+  }
+ ],
+ "_run_elapsed_s": 0.01
+}

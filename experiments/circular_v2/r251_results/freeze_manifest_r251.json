@@ -1,0 +1,201 @@
+{
+ "schema": "r251_freeze_manifest_v1",
+ "branch": "experiment/circular-v2-solver",
+ "modules": {
+  "__init__.py": {
+   "sha256": "14e6f459d3c438c87652c84a505c97f0bc7af8a851c32999a3372371c605c6f2",
+   "lines": 1
+  },
+  "action_compile.py": {
+   "sha256": "c9e307b565f9a37b2a397fa7e14841f47e435eb9f54914b3c43083d34b192e67",
+   "lines": 184
+  },
+  "action_fields.py": {
+   "sha256": "b7edd48bdabac5ee6051b98722b29b55545b2656df33330406cb1675ab108735",
+   "lines": 6
+  },
+  "action_provs.py": {
+   "sha256": "0b8c6df71b411eca4928a1ae0fd431bd4a80885c12480d1964460545ef843db1",
+   "lines": 101
+  },
+  "action_reqs.py": {
+   "sha256": "f15dcd296dfe6e0accdac46b3495b5e7c337638306c1c317f8a086c88d5b55a8",
+   "lines": 131
+  },
+  "actions.py": {
+   "sha256": "9cdbb648b3189c14c933094eab21e0173d1fbfb6929843ef92dcabf30f3550f1",
+   "lines": 75
+  },
+  "apply.py": {
+   "sha256": "cca5d6cfd434557df356fb51bb53ad6522c2a73b03a2fa7708c40cf5e279b2d8",
+   "lines": 189
+  },
+  "bindings.py": {
+   "sha256": "7221dfee669a3fea83f5c0301d42d60749542a4167977bd9934631dc6c8a3dbd",
+   "lines": 169
+  },
+  "branch_audit.py": {
+   "sha256": "8242aea53c1a86b35e2febad5533ccaa072b2a93dde44e9912626cf02f62c8c6",
+   "lines": 191
+  },
+  "caps_state.py": {
+   "sha256": "f50bc6884d43d86f80aecab3cd2a3c9fba0a7ea1878578bc66b6ed3906666ea2",
+   "lines": 147
+  },
+  "cards.py": {
+   "sha256": "05413f8ebd768108cc35f2942494fdc40b6aa26660534b05ac562e585641e6d4",
+   "lines": 142
+  },
+  "compile_util.py": {
+   "sha256": "7ee0080887be2e46e70da7966726af1ba4f5bd5e112cb1513c32edb2b17103d0",
+   "lines": 41
+  },
+  "costs.py": {
+   "sha256": "24ed82e2603ee4d655a29bcfddd362158fdc4fe825a64f6c179165e95a456cc9",
+   "lines": 97
+  },
+  "engine_lab.py": {
+   "sha256": "755cb1daca3a4d708c631df7d404d5d67f09aca8a1cc6954a6fcb4b6575fff74",
+   "lines": 121
+  },
+  "exp_audit_r25.py": {
+   "sha256": "5b0d36aa2a54b4fcf2cc20ec836c9b75bdf8ce110966c86cca4f16adc1c62817",
+   "lines": 64
+  },
+  "exp_filter_material.py": {
+   "sha256": "dcdf1d62c2c2f4b41724f8416a8fb42101caf1ee3fc8975bf413124611695980",
+   "lines": 124
+  },
+  "exp_heldout.py": {
+   "sha256": "a7abbc98f2bf27cefc69e08f3071fbb21f923808ed7e6f5da27ed12966f9b7d4",
+   "lines": 77
+  },
+  "exp_perf.py": {
+   "sha256": "3c9a6def4727b790865a2dcd8f93570fcf6240d2e04a3367a96bd33f6535f1ec",
+   "lines": 62
+  },
+  "exp_probability.py": {
+   "sha256": "a014722867f0255e9e32a77f0f01b9e64fda1a55257330b19a8bc20cd21f0a20",
+   "lines": 58
+  },
+  "exp_witch.py": {
+   "sha256": "c1aac30d1290114bfe5c0106ea8922d728c1d28f3a6b68268823d3b137ec59a9",
+   "lines": 76
+  },
+  "exp_yaosheng.py": {
+   "sha256": "87ba97dcc86619e3f9690e1ac66e890331c4e18165e7ac882ce4d23b8403ac8a",
+   "lines": 82
+  },
+  "exp_zhanji.py": {
+   "sha256": "cc987f8f16e80e216cd646cc3112d24c10e45b68c85223f7dc7258d0af1d799c",
+   "lines": 146
+  },
+  "filter_enrich.py": {
+   "sha256": "47a0f1abd89bae34eef204e4961047fdd69e5a94cd1e193f71db309ba3560835",
+   "lines": 145
+  },
+  "filter_invoke.py": {
+   "sha256": "d67d0c03e3170c591ceb3b8d0634de3a4649a633e424bb2cbbaa4a75af04e470",
+   "lines": 137
+  },
+  "filter_parse.py": {
+   "sha256": "16815097bcdb94fa3682bf0b4a0256781c62e62726927de8f2014d318320fb1b",
+   "lines": 106
+  },
+  "filter_scan.py": {
+   "sha256": "d54e8f43c4d967bcd87fb6a043612fa06a0ce302c5dceb7be3048548fb39347a",
+   "lines": 129
+  },
+  "filters.py": {
+   "sha256": "ce31bb4a4568fb0c6bd51b6eaa05a9f4f5b57c42e93d81aa58819129f63c6c08",
+   "lines": 113
+  },
+  "forward.py": {
+   "sha256": "d6588eb6bd20f764a5348649f473d9721d6e1e30f59adfb73a3fc96b509bf66d",
+   "lines": 168
+  },
+  "hypergraph.py": {
+   "sha256": "78334027232911f9c06aff94b484c75a77db68f1f8417e0ebf74c8453ea848bc",
+   "lines": 151
+  },
+  "hypergraph_sets.py": {
+   "sha256": "3f68da1becdf50ed346c487744014ef234a8cfe18399a062da4809bc723a6bb8",
+   "lines": 71
+  },
+  "materials.py": {
+   "sha256": "c2a13f434193e25840b5f5a5bc33fc5f537570ff56e8a46b96c7d917f503a54e",
+   "lines": 199
+  },
+  "negated.py": {
+   "sha256": "e3e1bb2ccdea69a6e2cd882a676a519f071cda6ae6db455ac54d38014574bb52",
+   "lines": 40
+  },
+  "or_groups.py": {
+   "sha256": "ae93ffc14d6818afc689e0a2d3201482070b9068e42426583694f7cb6d21a0cf",
+   "lines": 103
+  },
+  "oracle.py": {
+   "sha256": "c61ec60d5ae2bbb74c18d8c0414d47e6152f5dcd7327f65ada850a405930fb11",
+   "lines": 143
+  },
+  "paths.py": {
+   "sha256": "6f8905c8f43a7105b3cc6db78d4a12e476d613b52d376a4c0dea9f24788a07e0",
+   "lines": 66
+  },
+  "probability.py": {
+   "sha256": "f54bd2a6d1d64a492bbc8dff8e4f3adbf6103e49f7757bb876b7d00648b1b5e6",
+   "lines": 78
+  },
+  "proc_hints.py": {
+   "sha256": "b80f65d3a96cb88e0c0ba07b90285e305cc4582c4b651f65b6e279348766249e",
+   "lines": 33
+  },
+  "procedural.py": {
+   "sha256": "c15418a4cf5a5ad99e82cc5b4de3dd85e8f871cfc4e8802e9acc0c5e39d82c9b",
+   "lines": 147
+  },
+  "procedure_v2.py": {
+   "sha256": "d0b8dc075fce7e54a71aa1075d47b6cafe3edc31ae96f5012b891e49f0329dee",
+   "lines": 114
+  },
+  "procedures.py": {
+   "sha256": "eb2debbe611d2cc46440c9f1f18bc5dc8b9207a19b986371f4acda7a574f7b1a",
+   "lines": 126
+  },
+  "rule_summons.py": {
+   "sha256": "b3bdbbd721b650c75cc72d4334466f48a2a2d11d2d1e7a3efaa9a4ae78c10c4f",
+   "lines": 110
+  },
+  "run_all.py": {
+   "sha256": "f56bf5186ddadcfd95f994260b95aafc932a2b162ccb92fc077d0cfd4ecdb782",
+   "lines": 155
+  },
+  "scenarios.py": {
+   "sha256": "698c93c1996d45a9eff4462ebfbace8f434e891f845eccd1f6a78869a9e4e81f",
+   "lines": 153
+  },
+  "self_cost.py": {
+   "sha256": "de611823d00932a90813b89c72835486bf026d8dd30e0b202330b0e9d502a37f",
+   "lines": 57
+  },
+  "state.py": {
+   "sha256": "14e82351ee2ac430704546b7b348fdf5b48aebe525f40864662ec55666bb4e39",
+   "lines": 169
+  },
+  "status.py": {
+   "sha256": "546ed20a6baf63dc97831a68453d6722dd22d8527171d9b88c448c984d4a2d6e",
+   "lines": 76
+  }
+ },
+ "over_200_line_modules": [],
+ "data": {
+  "r12_index_sha256": "acdd2978839344238d5be42bbcadf2c3041f13ff38674a23255b71b0f526400f",
+  "v2_db_sha256": "1b93e8b3c31a1b2096e1d0ecc53bffeb0fc185db9a14945420743bdb30ce6fdd",
+  "zhanji_deck_sha256": "41b6272d27489d9ea847ef2516b5b5bc8751c709a9adef5711fa50504f63647e",
+  "yaosheng_deck_sha256": "28be84084ea42d892c2f76fbe426a7bf984ff7e00ee2ecfe6e4a22fff4923984"
+ },
+ "engine": {
+  "r17_arena_dll": "experiments/circular_v2/r17/_vendor/ocgcore-arena/build/bin/x64/Release/ocgcore.dll",
+  "driver": "experiments/circular_v2/r6/continuation.py:Driver"
+ }
+}

@@ -1,0 +1,349 @@
+{
+ "schema": "r251_witch_strike_v1",
+ "target": {
+  "card": 36458063,
+  "name": "魔女的一击"
+ },
+ "w1_auto_actions": [
+  {
+   "id": "36458063:e1",
+   "kind": "activate",
+   "mandatory": false,
+   "P": [
+    [
+     "self_zone",
+     null,
+     [
+      "SZONE"
+     ],
+     null
+    ],
+    [
+     "trap_ready",
+     null,
+     null,
+     null
+    ],
+    [
+     "timing",
+     null,
+     null,
+     "activate"
+    ]
+   ],
+   "R": [
+    [
+     "opponent",
+     [
+      "HAND",
+      "ONFIELD"
+     ],
+     1,
+     false
+    ]
+   ],
+   "C": [],
+   "E": [
+    [
+     "move",
+     "destroy",
+     null,
+     [
+      "HAND",
+      "ONFIELD"
+     ]
+    ],
+    [
+     "cap",
+     "discard",
+     [
+      "choice",
+      "send_grave"
+     ],
+     "HAND"
+    ],
+    [
+     "cap",
+     "removal",
+     "destroy",
+     "HAND+ONFIELD"
+    ]
+   ],
+   "L": [],
+   "T": [
+    [
+     "trigger_event",
+     "EVENT_SUMMON_NEGATED",
+     "opponent"
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROYED",
+     "self"
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROY",
+     "self"
+    ]
+   ],
+   "unmodeled": []
+  },
+  {
+   "id": "36458063:e2",
+   "kind": "activate",
+   "mandatory": false,
+   "P": [
+    [
+     "self_zone",
+     null,
+     [
+      "SZONE"
+     ],
+     null
+    ],
+    [
+     "trap_ready",
+     null,
+     null,
+     null
+    ],
+    [
+     "timing",
+     null,
+     null,
+     "activate"
+    ]
+   ],
+   "R": [
+    [
+     "opponent",
+     [
+      "HAND",
+      "ONFIELD"
+     ],
+     1,
+     false
+    ]
+   ],
+   "C": [],
+   "E": [
+    [
+     "move",
+     "destroy",
+     null,
+     [
+      "HAND",
+      "ONFIELD"
+     ]
+    ],
+    [
+     "cap",
+     "discard",
+     [
+      "choice",
+      "send_grave"
+     ],
+     "HAND"
+    ],
+    [
+     "cap",
+     "removal",
+     "destroy",
+     "HAND+ONFIELD"
+    ]
+   ],
+   "L": [],
+   "T": [
+    [
+     "trigger_event",
+     "EVENT_SPSUMMON_NEGATED",
+     "opponent"
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROYED",
+     "self"
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROY",
+     "self"
+    ]
+   ],
+   "unmodeled": []
+  },
+  {
+   "id": "36458063:e3",
+   "kind": "activate",
+   "mandatory": false,
+   "P": [
+    [
+     "self_zone",
+     null,
+     [
+      "SZONE"
+     ],
+     null
+    ],
+    [
+     "trap_ready",
+     null,
+     null,
+     null
+    ],
+    [
+     "timing",
+     null,
+     null,
+     "activate"
+    ]
+   ],
+   "R": [
+    [
+     "opponent",
+     [
+      "HAND",
+      "ONFIELD"
+     ],
+     1,
+     false
+    ]
+   ],
+   "C": [],
+   "E": [
+    [
+     "move",
+     "destroy",
+     null,
+     [
+      "HAND",
+      "ONFIELD"
+     ]
+    ],
+    [
+     "cap",
+     "discard",
+     [
+      "choice",
+      "send_grave"
+     ],
+     "HAND"
+    ],
+    [
+     "cap",
+     "removal",
+     "destroy",
+     "HAND+ONFIELD"
+    ]
+   ],
+   "L": [],
+   "T": [
+    [
+     "trigger_event",
+     "EVENT_CHAIN_NEGATED",
+     "opponent"
+    ],
+    [
+     "custom_event",
+     "EVENT_CHAIN_NEGATED",
+     null
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROYED",
+     "self"
+    ],
+    [
+     "produces_event",
+     "EVENT_DESTROY",
+     "self"
+    ]
+   ],
+   "unmodeled": []
+  }
+ ],
+ "w1_event_providers": {
+  "SUMMON_NEGATED": {
+   "cards": 50,
+   "sample": [
+    1340142,
+    1637760,
+    2572890,
+    3167439,
+    4810828,
+    7811875,
+    7987191,
+    10300821
+   ]
+  },
+  "SPSUMMON_NEGATED": {
+   "cards": 48,
+   "sample": [
+    1340142,
+    1637760,
+    2572890,
+    3167439,
+    4810828,
+    7811875,
+    7987191,
+    10300821
+   ]
+  },
+  "CHAIN_NEGATED": {
+   "cards": 381,
+   "sample": [
+    703897,
+    799183,
+    1174075,
+    1287123,
+    1329620,
+    1508649,
+    1527418,
+    1621413
+   ]
+  },
+  "CHAIN_DISABLED": {
+   "cards": 253,
+   "sample": [
+    132308,
+    269510,
+    368382,
+    613013,
+    983995,
+    1953925,
+    1995985,
+    2311090
+   ]
+  }
+ },
+ "w3_r13_route_posthoc": {
+  "source": "experiments/circular_v2/r13_results (post-hoc only)",
+  "keys": [
+   "config",
+   "card",
+   "card_name",
+   "effects",
+   "status",
+   "summary_zh"
+  ],
+  "generality_keys": [
+   "meta",
+   "summary",
+   "rows"
+  ]
+ },
+ "w5_status": {
+  "activation_trigger_events_extracted": [
+   "EVENT_CHAIN_NEGATED",
+   "EVENT_SPSUMMON_NEGATED",
+   "EVENT_SUMMON_NEGATED"
+  ],
+  "distinguishes_activation_vs_effect_negate": true,
+  "custom_chain_negated_modeled": true,
+  "note": "R13 engine verification levels L0-L6 already recorded in r13_results; R251 did not re-run R13 replay here"
+ },
+ "w6_status": "generic reverse-demand solver on other special-condition cards not completed in R251; tracked as open gap",
+ "elapsed_s": 1.86,
+ "_run_elapsed_s": 1.86
+}

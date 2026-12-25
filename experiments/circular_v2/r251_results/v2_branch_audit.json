@@ -1,0 +1,509 @@
+{
+ "schema": "r251_v2_branch_audit_v1",
+ "source_v2_db": "v2.sqlite3",
+ "cards_total": 13221,
+ "effects_total": 38453,
+ "cards_with_branch": 12465,
+ "effects_with_branch": 20885,
+ "old_branch_ratio": 0.9428,
+ "effect_class_counts": {
+  "parsed": 19766,
+  "legality_irrelevant": 1066,
+  "present_unparsed": 53
+ },
+ "class_ratio_of_branchy_effects": {
+  "parsed": 0.9464,
+  "legality_irrelevant": 0.051,
+  "present_unparsed": 0.0025
+ },
+ "tag_counts": {
+  "resource_affecting": 12486,
+  "legality_irrelevant": 5252,
+  "target_filter_affecting": 12427,
+  "resolution_affecting": 1351
+ },
+ "tag_examples": {
+  "resource_affecting": [
+   {
+    "card": 10474647,
+    "name": "五月豹",
+    "effect": "e1",
+    "calls": [
+     "SpecialSummon"
+    ]
+   },
+   {
+    "card": 10489311,
+    "name": "英雄奖章",
+    "effect": "e1",
+    "calls": [
+     "Draw",
+     "SendtoDeck"
+    ]
+   },
+   {
+    "card": 10493654,
+    "name": "眼神接触-关“艾”",
+    "effect": "e1",
+    "calls": [
+     "Draw",
+     "IsExistingMatchingCard",
+     "SendtoDeck"
+    ]
+   },
+   {
+    "card": 1050186,
+    "name": "星因士 天市右垣七",
+    "effect": "e1",
+    "calls": [
+     "IsExistingMatchingCard",
+     "SendtoGrave"
+    ]
+   }
+  ],
+  "legality_irrelevant": [
+   {
+    "card": 10474647,
+    "name": "五月豹",
+    "effect": "e2",
+    "calls": []
+   },
+   {
+    "card": 10474647,
+    "name": "五月豹",
+    "effect": "e4",
+    "calls": []
+   },
+   {
+    "card": 10485110,
+    "name": "海龙神-尼奥泰达路斯",
+    "effect": "e2",
+    "calls": []
+   },
+   {
+    "card": 10497636,
+    "name": "战吼斗士·迈泰奥拉贡",
+    "effect": "ge1",
+    "calls": []
+   }
+  ],
+  "target_filter_affecting": [
+   {
+    "card": 10485110,
+    "name": "海龙神-尼奥泰达路斯",
+    "effect": "e3",
+    "calls": [
+     "IsExistingMatchingCard"
+    ]
+   },
+   {
+    "card": 10493654,
+    "name": "眼神接触-关“艾”",
+    "effect": "e1",
+    "calls": [
+     "Draw",
+     "IsExistingMatchingCard",
+     "SendtoDeck"
+    ]
+   },
+   {
+    "card": 10497636,
+    "name": "战吼斗士·迈泰奥拉贡",
+    "effect": "e3",
+    "calls": [
+     "IsExistingMatchingCard"
+    ]
+   },
+   {
+    "card": 1050186,
+    "name": "星因士 天市右垣七",
+    "effect": "e1",
+    "calls": [
+     "IsExistingMatchingCard",
+     "SendtoGrave"
+    ]
+   }
+  ],
+  "resolution_affecting": [
+   {
+    "card": 10497636,
+    "name": "战吼斗士·迈泰奥拉贡",
+    "effect": "e2",
+    "calls": [
+     "RegisterEffect"
+    ]
+   },
+   {
+    "card": 10248389,
+    "name": "电子化冰刀手",
+    "effect": "e4",
+    "calls": [
+     "NegateEffect"
+    ]
+   },
+   {
+    "card": 10312660,
+    "name": "未界域的欢待",
+    "effect": "e1",
+    "calls": [
+     "GetMatchingGroup",
+     "RegisterEffect",
+     "SpecialSummon"
+    ]
+   },
+   {
+    "card": 1035143,
+    "name": "暗黑栗子球",
+    "effect": "e1",
+    "calls": [
+     "IsExistingTarget",
+     "RegisterEffect"
+    ]
+   }
+  ]
+ },
+ "present_unparsed_examples": [
+  {
+   "card": 10019086,
+   "name": "铁兽式强袭机动兵装改“牛头伯劳2”",
+   "effect": "e2",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 1082946,
+   "name": "命运之火钟",
+   "effect": "e1",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard"
+   ]
+  },
+  {
+   "card": 12755462,
+   "name": "哥布林埋穴部队",
+   "effect": "e2",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 14729426,
+   "name": "来自惑星的物体A",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 15735108,
+   "name": "魔法卡「灵魂交错」",
+   "effect": "e2",
+   "tags": [
+    "resource_affecting",
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard",
+    "SelectMatchingCard",
+    "Summon"
+   ]
+  },
+  {
+   "card": 16197610,
+   "name": "云魔物-乱气流",
+   "effect": "e3",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetMatchingGroupCount"
+   ]
+  },
+  {
+   "card": 17810268,
+   "name": "云魔物-酸云",
+   "effect": "e3",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetMatchingGroupCount"
+   ]
+  },
+  {
+   "card": 18631392,
+   "name": "玛特",
+   "effect": "e3",
+   "tags": [
+    "resource_affecting"
+   ],
+   "calls": [
+    "SendtoGrave",
+    "SendtoHand"
+   ]
+  },
+  {
+   "card": 18973184,
+   "name": "失烙印",
+   "effect": "e3",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 2204038,
+   "name": "女武神·布伦希尔德",
+   "effect": "e3",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 27993919,
+   "name": "拉之七音服·安琪莉娅",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 31632536,
+   "name": "熔岩双杀手",
+   "effect": "e2",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetMatchingGroupCount"
+   ]
+  },
+  {
+   "card": 31801517,
+   "name": "No.62 银河眼光子龙皇",
+   "effect": "e1",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetMatchingGroup"
+   ]
+  },
+  {
+   "card": 324483,
+   "name": "极炎之剑士",
+   "effect": "e3",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 33300669,
+   "name": "无形噬体·忧郁",
+   "effect": "e4",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard"
+   ]
+  },
+  {
+   "card": 35772782,
+   "name": "No.67 平行骰子天堂锤手",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 36088082,
+   "name": "公牛剑士",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 37910722,
+   "name": "天穹霸龙 龙腾",
+   "effect": "e1",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetFieldGroupCount"
+   ]
+  },
+  {
+   "card": 40555959,
+   "name": "空手假象",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting",
+    "resource_affecting",
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard",
+    "RegisterEffect",
+    "Remove"
+   ]
+  },
+  {
+   "card": 42472002,
+   "name": "圣骑士 康尼厄斯",
+   "effect": "e1@effop",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 42717221,
+   "name": "电子界时钟龙",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 42925441,
+   "name": "光子变身",
+   "effect": "e1",
+   "tags": [
+    "resource_affecting",
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "SelectMatchingCard",
+    "SendtoGrave"
+   ]
+  },
+  {
+   "card": 43318266,
+   "name": "云魔物-卷层云",
+   "effect": "e3",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "GetMatchingGroupCount"
+   ]
+  },
+  {
+   "card": 43502497,
+   "name": "灵摆魔女",
+   "effect": "e1",
+   "tags": [
+    "resource_affecting"
+   ],
+   "calls": [
+    "SendtoExtraP"
+   ]
+  },
+  {
+   "card": 46804536,
+   "name": "燃烧拳击手 轮摆式移位拳王",
+   "effect": "e2",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 47679935,
+   "name": "暴走魔法阵",
+   "effect": "e3",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 53535814,
+   "name": "冰结界的净玻璃",
+   "effect": "e0",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard"
+   ]
+  },
+  {
+   "card": 53535814,
+   "name": "冰结界的净玻璃",
+   "effect": "e1",
+   "tags": [
+    "target_filter_affecting"
+   ],
+   "calls": [
+    "IsExistingMatchingCard"
+   ]
+  },
+  {
+   "card": 54387923,
+   "name": "西之七音服·比蒂娅",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  },
+  {
+   "card": 56638325,
+   "name": "星辉士 夏三角",
+   "effect": "e1",
+   "tags": [
+    "resolution_affecting"
+   ],
+   "calls": [
+    "RegisterEffect"
+   ]
+  }
+ ],
+ "elapsed_s": 14.54,
+ "_run_elapsed_s": 14.61
+}

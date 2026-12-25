@@ -1,0 +1,360 @@
+{
+ "schema": "r251_heldout_v1",
+ "decks": {
+  "icebarrier_40.ydk": {
+   "cards": 30,
+   "actions": 40,
+   "cards_with_actions": 25,
+   "cap_counts": {
+    "lock": 3,
+    "recovery": 13,
+    "removal": 10,
+    "discard": 4,
+    "negate": 2,
+    "protection": 1
+   },
+   "unmodeled_cards": 5,
+   "forward": {
+    "hand": [
+     18319762,
+     18319762,
+     18319762,
+     9396662,
+     9396662
+    ],
+    "states_explored": 5,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {
+     "lock": 1
+    },
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 5,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 4.6
+  },
+  "hero.ydk": {
+   "cards": 37,
+   "actions": 56,
+   "cards_with_actions": 34,
+   "cap_counts": {
+    "recovery": 22,
+    "negate": 1,
+    "lock": 4,
+    "removal": 7,
+    "erase": 1,
+    "burn": 2,
+    "discard": 1
+   },
+   "unmodeled_cards": 6,
+   "forward": {
+    "hand": [
+     18094166,
+     18094166,
+     18094166,
+     22865492,
+     22865492
+    ],
+    "states_explored": 6,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 6,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 8.16
+  },
+  "fiendsmith.ydk": {
+   "cards": 41,
+   "actions": 84,
+   "cards_with_actions": 40,
+   "cap_counts": {
+    "recovery": 33,
+    "negate": 4,
+    "removal": 10,
+    "discard": 3,
+    "burn": 1,
+    "protection": 2,
+    "lock": 1
+   },
+   "unmodeled_cards": 20,
+   "forward": {
+    "hand": [
+     57774843,
+     4928565,
+     60764609,
+     60764609,
+     58996430
+    ],
+    "states_explored": 18,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 18,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 10.51
+  },
+  "labrynth.ydk": {
+   "cards": 28,
+   "actions": 48,
+   "cards_with_actions": 28,
+   "cap_counts": {
+    "recovery": 20,
+    "lock": 5,
+    "discard": 1,
+    "removal": 11,
+    "erase": 1,
+    "negate": 1
+   },
+   "unmodeled_cards": 15,
+   "forward": {
+    "hand": [
+     81497285,
+     81497285,
+     2347656,
+     41165831,
+     73602965
+    ],
+    "states_explored": 2,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 2,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 6.23
+  },
+  "floowandereeze_40.ydk": {
+   "cards": 24,
+   "actions": 39,
+   "cards_with_actions": 24,
+   "cap_counts": {
+    "negate": 5,
+    "lock": 8,
+    "recovery": 16,
+    "protection": 2,
+    "discard": 1,
+    "removal": 1
+   },
+   "unmodeled_cards": 13,
+   "forward": {
+    "hand": [
+     17827173,
+     17827173,
+     17827173,
+     18940725,
+     18940725
+    ],
+    "states_explored": 20,
+    "frontier_remaining": 10,
+    "budget_exhausted": true,
+    "best_profile": {
+     "protection": 1
+    },
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": true,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": true,
+     "search_complete": false,
+     "states_explored": 20,
+     "frontier_remaining": 10,
+     "goal": null
+    }
+   },
+   "elapsed_s": 3.2
+  },
+  "dogmatika.ydk": {
+   "cards": 30,
+   "actions": 47,
+   "cards_with_actions": 28,
+   "cap_counts": {
+    "lock": 5,
+    "recovery": 17,
+    "erase": 4,
+    "negate": 3,
+    "protection": 2,
+    "discard": 2,
+    "removal": 5
+   },
+   "unmodeled_cards": 9,
+   "forward": {
+    "hand": [
+     51522296,
+     51522296,
+     62849088,
+     69680031,
+     69680031
+    ],
+    "states_explored": 1,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": false,
+     "legal_order_found": false,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 1,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 5.67
+  },
+  "vs.ydk": {
+   "cards": 38,
+   "actions": 72,
+   "cards_with_actions": 35,
+   "cap_counts": {
+    "negate": 5,
+    "burn": 3,
+    "recovery": 22,
+    "lock": 4,
+    "removal": 14,
+    "protection": 4,
+    "discard": 3
+   },
+   "unmodeled_cards": 15,
+   "forward": {
+    "hand": [
+     91073013,
+     92895501,
+     92895501,
+     92895501,
+     64612053
+    ],
+    "states_explored": 1,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": false,
+     "legal_order_found": false,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 1,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 10.07
+  },
+  "speedroid.ydk": {
+   "cards": 32,
+   "actions": 51,
+   "cards_with_actions": 32,
+   "cap_counts": {
+    "removal": 5,
+    "recovery": 20,
+    "burn": 3,
+    "lock": 6,
+    "negate": 9,
+    "erase": 1
+   },
+   "unmodeled_cards": 8,
+   "forward": {
+    "hand": [
+     71007216,
+     71007216,
+     71007216,
+     81275020,
+     71175527
+    ],
+    "states_explored": 18,
+    "frontier_remaining": 0,
+    "budget_exhausted": false,
+    "best_profile": {},
+    "status": {
+     "mode": "M3",
+     "mode_def": "no specified card, terminal, or count",
+     "goal_met": null,
+     "capabilities_identified": false,
+     "abstract_plan_found": true,
+     "legal_order_found": true,
+     "engine_verified": false,
+     "response_window_realized": false,
+     "budget_exhausted": false,
+     "search_complete": true,
+     "states_explored": 18,
+     "frontier_remaining": 0,
+     "goal": null
+    }
+   },
+   "elapsed_s": 7.52
+  }
+ },
+ "elapsed_s": 55.97,
+ "note": "decks under experiments/circular_v2/r23/decks were not used in R251 algorithm design; first 5 main-deck cards serve as deterministic smoke hands",
+ "_run_elapsed_s": 55.97
+}

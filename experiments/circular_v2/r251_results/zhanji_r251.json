@@ -1,0 +1,475 @@
+{
+ "schema": "r251_zhanji_v1",
+ "auto": {
+  "cards": 40,
+  "actions": 64,
+  "cards_with_actions": 39,
+  "cap_counts": {
+   "lock": 11,
+   "recovery": 25,
+   "erase": 1,
+   "negate": 7,
+   "removal": 2,
+   "protection": 6,
+   "discard": 1
+  },
+  "unmodeled_cards": 18,
+  "unmodeled": {
+   "3723262": [
+    "req:player_affected"
+   ],
+   "14558127": [
+    "req:chain_check",
+    "req:event_reason"
+   ],
+   "16926971": [
+    "req:event_reason"
+   ],
+   "17946349": [
+    "req:chain_check"
+   ],
+   "20455229": [
+    "req:event_reason"
+   ],
+   "24842059": [
+    "req:chain_check",
+    "req:event_reason"
+   ],
+   "30342076": [
+    "req:event_reason"
+   ],
+   "39138610": [
+    "procedural:need:GetLinkedZone",
+    "procedural:need:GetLinkedGroup",
+    "req:chain_check"
+   ],
+   "46947713": [
+    "procedural:need:GetLinkedZone"
+   ],
+   "59438930": [
+    "req:event_reason"
+   ],
+   "61668670": [
+    "procedural:need:GetLinkedZone"
+   ],
+   "68934651": [
+    "req:chain_check",
+    "req:event_reason"
+   ],
+   "71278040": [
+    "procedural:need:GetLinkedZone",
+    "procedural:need:GetLinkedZone"
+   ],
+   "73642296": [
+    "req:chain_check",
+    "req:event_reason"
+   ],
+   "74652966": [
+    "procedural:LinkSummon"
+   ],
+   "86605184": [
+    "req:event_reason"
+   ],
+   "87804365": [
+    "procedural:SynchroSummon",
+    "procedural:XyzSummon",
+    "procedural:SynchroSummon",
+    "procedural:XyzSummon"
+   ],
+   "92422871": [
+    "v2_approximation",
+    "req:chain_check",
+    "req:event_reason"
+   ]
+  },
+  "action_ids": [
+   "3723262:e1",
+   "3723262:e2",
+   "10045474:e1",
+   "14025912:e1",
+   "14558127:e1",
+   "16360142:e1",
+   "16926971:e1",
+   "16926971:e2",
+   "16926971:e3",
+   "17946349:e1",
+   "17946349:e1@effop",
+   "20455229:e1",
+   "23434538:e1",
+   "24842059:e1",
+   "24842059:e2",
+   "25311006:e1",
+   "27182739:e1",
+   "30118811:e1",
+   "30118811:e2",
+   "30118811:e3",
+   "30342076:e1",
+   "36521307:e1",
+   "36521307:e2",
+   "36521307:e3",
+   "39138610:e1",
+   "39138610:e2",
+   "42141493:e1",
+   "46947713:e3",
+   "52698008:e4",
+   "57160136:e1",
+   "59438930:e1",
+   "59859086:e1",
+   "60303245:e1",
+   "60303245:e2",
+   "61668670:e1",
+   "64211118:e2",
+   "65681983:e1",
+   "68934651:e1",
+   "68934651:e3",
+   "71278040:e1",
+   "71278040:e2",
+   "71278040:e3",
+   "71278040:e2@lvop",
+   "71278040:e3@lvop",
+   "73642296:e1",
+   "74652966:e1",
+   "74652966:e2",
+   "74652966:e3",
+   "79015062:e1",
+   "84192580:e1",
+   "84192580:e2@drop",
+   "85692042:e1",
+   "85692042:e2",
+   "85692042:e3",
+   "85692042:e4",
+   "86605184:e1",
+   "86605184:e2",
+   "87804365:e1",
+   "87804365:e2@activate",
+   "88021907:e1",
+   "89558743:e1",
+   "92422871:e1",
+   "92422871:e2",
+   "94145021:e1"
+  ]
+ },
+ "z1_r25_handwritten_units": {
+  "declared_total_impedance": 6,
+  "declared_discard_units": 1,
+  "units": [
+   {
+    "unit": "92422871 S/T activation (soft)",
+    "card": 92422871,
+    "expected": "other",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "negate",
+      "mode": "activate",
+      "scope": "spell_trap",
+      "hardness": "soft",
+      "subtype": "",
+      "action": "92422871:e2"
+     }
+    ]
+   },
+   {
+    "unit": "39138610 omni activation (hard)",
+    "card": 39138610,
+    "expected": "other",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "lock",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "39138610:e1"
+     },
+     {
+      "cap": "recovery",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "39138610:e1"
+     },
+     {
+      "cap": "negate",
+      "mode": "activate",
+      "scope": "omni",
+      "hardness": "hard",
+      "subtype": "",
+      "action": "39138610:e2"
+     }
+    ]
+   },
+   {
+    "unit": "17946349 granted effect negate (soft)",
+    "card": 17946349,
+    "expected": "negate",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "lock",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "17946349:e1"
+     },
+     {
+      "cap": "recovery",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "17946349:e1"
+     },
+     {
+      "cap": "negate",
+      "mode": "effect",
+      "scope": "omni",
+      "hardness": "soft",
+      "subtype": "",
+      "action": "17946349:e1@effop"
+     }
+    ]
+   },
+   {
+    "unit": "68934651 monster activation (soft)",
+    "card": 68934651,
+    "expected": "other",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "negate",
+      "mode": "activate",
+      "scope": "monster",
+      "hardness": "soft",
+      "subtype": "",
+      "action": "68934651:e3"
+     }
+    ]
+   },
+   {
+    "unit": "88021907 Laplace multi send (1 unit, 3 categories)",
+    "card": 88021907,
+    "expected": "other",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "discard",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "88021907:e1"
+     },
+     {
+      "cap": "removal",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "send_grave",
+      "action": "88021907:e1"
+     }
+    ]
+   },
+   {
+    "unit": "13203964 driver wipe (1 unit, all monsters)",
+    "card": 13203964,
+    "expected": "removal",
+    "auto_matched": false,
+    "auto_caps": []
+   },
+   {
+    "unit": "88021907 random 1 hand card (separate)",
+    "card": 88021907,
+    "expected": "other",
+    "auto_matched": true,
+    "auto_caps": [
+     {
+      "cap": "discard",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "",
+      "action": "88021907:e1"
+     },
+     {
+      "cap": "removal",
+      "mode": "",
+      "scope": "",
+      "hardness": "",
+      "subtype": "send_grave",
+      "action": "88021907:e1"
+     }
+    ]
+   }
+  ],
+  "matched": 6,
+  "total": 7
+ },
+ "forward": {
+  "hand": [
+   36521307,
+   27182739,
+   17946349,
+   87804365,
+   74652966
+  ],
+  "states_explored": 80,
+  "frontier_remaining": 601,
+  "budget_exhausted": true,
+  "best_profile": {
+   "impedance": 1,
+   "negate": 0,
+   "removal": 1,
+   "erase": 0,
+   "grave_banish": 0,
+   "discard": 1,
+   "lock": 0,
+   "protection": 1,
+   "recovery": 0,
+   "direct_win": 0,
+   "burn": 0,
+   "activation_negate": 0,
+   "effect_negate": 0,
+   "omni_negate": 0,
+   "hard_negate": 0,
+   "soft_negate": 0,
+   "field_wipe": 0
+  },
+  "best_mzone": [
+   60303245,
+   88021907,
+   74652966
+  ],
+  "best_steps": [
+   {
+    "action": "36521307:e1",
+    "card": 36521307,
+    "kind": "ignition"
+   },
+   {
+    "action": "rule:normal_summon",
+    "card": 17946349
+   },
+   {
+    "action": "17946349:e1",
+    "card": 17946349,
+    "kind": "trigger_optional"
+   },
+   {
+    "action": "27182739:e1",
+    "card": 27182739,
+    "kind": "ignition"
+   },
+   {
+    "action": "rule:extra_summon:link",
+    "target": 60303245,
+    "materials": [
+     17946349
+    ]
+   },
+   {
+    "action": "rule:extra_summon:xyz",
+    "target": 88021907,
+    "materials": [
+     27182739,
+     16360142,
+     36521307
+    ]
+   },
+   {
+    "action": "74652966:e1",
+    "card": 74652966,
+    "kind": "ignition"
+   },
+   {
+    "action": "74652966:e2",
+    "card": 74652966,
+    "kind": "ignition"
+   }
+  ],
+  "imp_distribution": {
+   "1": 15,
+   "0": 25
+  }
+ },
+ "status": {
+  "mode": "M2",
+  "mode_def": "generic capability goal (e.g. one non-targeting removal)",
+  "goal_met": false,
+  "capabilities_identified": true,
+  "abstract_plan_found": true,
+  "legal_order_found": true,
+  "engine_verified": false,
+  "response_window_realized": false,
+  "budget_exhausted": true,
+  "search_complete": false,
+  "states_explored": 80,
+  "frontier_remaining": 601,
+  "goal": null
+ },
+ "z6_engine_laplace": {
+  "ok": true,
+  "mismatch": null,
+  "next": {
+   "prompt": "SELECT_CARD",
+   "player": 0,
+   "labels": [
+    "select:c36521307@p0:132:0",
+    "select:c27182739@p0:132:0",
+    "select:c17946349@p0:132:0"
+   ]
+  },
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [
+    {
+     "code": 16360142,
+     "seq": 3,
+     "overlays": []
+    },
+    {
+     "code": 88021907,
+     "seq": 0,
+     "overlays": [
+      36521307,
+      27182739,
+      17946349
+     ]
+    }
+   ],
+   "our_szone": [],
+   "our_hand": [
+    87804365,
+    14025912
+   ],
+   "our_grave": [],
+   "our_removed": []
+  },
+  "trace_len": 34,
+  "note": "auto route: circular e1 -> sigma self-summon? (engine run uses circular+sigma+normal diameter+revive+xyz Laplace); final field has Laplace with 3 overlays and trigger offered"
+ },
+ "z7_r25_plan_engine": {
+  "setup_ok": false,
+  "prompt_after_set_trap": "SELECT_IDLECMD",
+  "available_labels": [
+   "spsummon:c60303245:64:5",
+   "spsummon:c30342076:64:7",
+   "spsummon:c24842059:64:8",
+   "activate:c36521307:2:0:d584340912",
+   "activate:c27182739:2:1:d0",
+   "to_ep",
+   "shuffle_hand"
+  ],
+  "r25_step2_normal_summon_legal": true,
+  "r25_step2_set_trap_legal": true,
+  "r25_step3_extra_xyz_legal": false,
+  "r25_trap_activate_legal": false,
+  "first_illegal_step": "step 3: extra_xyz_summon 87804365 -> 88021907 (trap cannot activate: set this turn and no GY Mathmech targets; field only 1 monster)",
+  "fix": "activate trap only after prior-turn set + GY Mathmech target + extra Mathmech Xyz/Synchro material check; verified alternative route reaches Laplace via normal 径武 + revive 减武 + Xyz"
+ },
+ "elapsed_s": 9.1
+}

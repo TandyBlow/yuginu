@@ -1,0 +1,130 @@
+{
+ "schema": "r251_isolation_audit_v1",
+ "generic_files_with_card_literals": {},
+ "acceptance_files": {
+  "engine_lab.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    89631139
+   ],
+   "keywords": [
+    "zhanji",
+    "36521307"
+   ]
+  },
+  "exp_zhanji.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    14025912,
+    17946349,
+    27182739,
+    36521307,
+    74652966,
+    87804365,
+    88021907
+   ],
+   "keywords": [
+    "zhanji",
+    "36521307"
+   ]
+  },
+  "exp_yaosheng.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    9742784,
+    10266279,
+    13597785,
+    14558127,
+    16926971,
+    23434538,
+    25661743,
+    41420027,
+    42141493,
+    50954680,
+    56651978,
+    59438930,
+    79606837
+   ],
+   "keywords": [
+    "zhanji",
+    "yaosheng"
+   ]
+  },
+  "exp_witch.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    36458063
+   ],
+   "keywords": [
+    "witch",
+    "36458063"
+   ]
+  },
+  "exp_filter_material.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    9742784,
+    13597785,
+    16360142,
+    16926971,
+    17946349,
+    27182739,
+    36521307,
+    39138610,
+    50954680,
+    56651978,
+    84192580,
+    88021907,
+    89631139
+   ],
+   "keywords": [
+    "zhanji",
+    "yaosheng",
+    "36521307"
+   ]
+  },
+  "exp_perf.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    17946349,
+    27182739,
+    36521307,
+    74652966,
+    87804365
+   ],
+   "keywords": [
+    "zhanji",
+    "36521307"
+   ]
+  },
+  "exp_audit_r25.py": {
+   "category": "acceptance_only",
+   "card_ids": [
+    13597785,
+    14558127,
+    17946349,
+    23434538,
+    27182739,
+    36521307,
+    42141493,
+    59438930,
+    74652966,
+    87804365
+   ],
+   "keywords": [
+    "zhanji",
+    "yaosheng",
+    "36521307"
+   ]
+  }
+ },
+ "checks": {
+  "generic_imports_r25_handwritten": {},
+  "generic_imports_r13_path": {},
+  "generic_reads_acceptance": {},
+  "fixed_target_list_in_generic": false,
+  "artificial_strength_score_in_generic": false,
+  "hidden_info_in_generic": false
+ },
+ "note": "card ids in generic files are engine rule thresholds/None; acceptance-only files hold test hands and replay scripts and are not imported by generic solver modules"
+}
