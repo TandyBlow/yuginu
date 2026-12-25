@@ -1,0 +1,210 @@
+{
+ "schema": "r253_correctness_v1",
+ "oracle": {
+  "rows": [
+   {
+    "deck": {
+     "126218": 6,
+     "14025912": 1,
+     "16360142": 1,
+     "17946349": 1,
+     "27182739": 1,
+     "36521307": 2
+    },
+    "denominator": 792,
+    "oracle": 792,
+    "prob": 792,
+    "sweep": 792,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 280,
+    "failure_breakdown": {}
+   },
+   {
+    "deck": {
+     "126218": 9,
+     "16360142": 1,
+     "17946349": 1,
+     "27182739": 1,
+     "36521307": 0
+    },
+    "denominator": 792,
+    "oracle": 0,
+    "prob": 0,
+    "sweep": 0,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 0,
+    "failure_breakdown": {
+     "hand_satisfied_deck_missing": 792
+    }
+   },
+   {
+    "deck": {
+     "126218": 7,
+     "16360142": 1,
+     "17946349": 0,
+     "27182739": 2,
+     "36521307": 2
+    },
+    "denominator": 792,
+    "oracle": 792,
+    "prob": 792,
+    "sweep": 792,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 120,
+    "failure_breakdown": {}
+   },
+   {
+    "deck": {
+     "126218": 3,
+     "16360142": 2,
+     "17946349": 2,
+     "27182739": 2,
+     "36521307": 3
+    },
+    "denominator": 792,
+    "oracle": 792,
+    "prob": 792,
+    "sweep": 792,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 671,
+    "failure_breakdown": {}
+   },
+   {
+    "deck": {
+     "126218": 7,
+     "16360142": 1,
+     "17946349": 1,
+     "27182739": 2,
+     "36521307": 1
+    },
+    "denominator": 792,
+    "oracle": 414,
+    "prob": 414,
+    "sweep": 414,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 225,
+    "failure_breakdown": {
+     "hand_satisfied_deck_missing": 378
+    }
+   },
+   {
+    "deck": {
+     "126218": 11,
+     "16360142": 0,
+     "17946349": 0,
+     "27182739": 0,
+     "36521307": 1
+    },
+    "denominator": 792,
+    "oracle": 330,
+    "prob": 330,
+    "sweep": 330,
+    "agree": true,
+    "weight_ok": true,
+    "overlap": 0,
+    "failure_breakdown": {
+     "hand_satisfied_deck_missing": 462
+    }
+   }
+  ],
+  "all_agree": true
+ },
+ "edges": {
+  "extra_none_status": "UNKNOWN_SEMANTICS",
+  "extra_empty_status": "VIOLATED",
+  "normal_ok_status": "SATISFIED",
+  "exhausted_status": "VIOLATED",
+  "exhausted_reasons": [
+   {
+    "kind": "deck_missing",
+    "slots": [
+     "d0"
+    ],
+    "deck_remaining": 7
+   }
+  ],
+  "support_missing_plan": 0,
+  "support_missing_pattern": 91,
+  "support_missing_breakdown": {
+   "hand_satisfied_deck_missing": 91,
+   "hand_pattern_miss": 161
+  },
+  "dup_t5_only_num": 120,
+  "dup_t5_only_den": 792,
+  "overlap_generic_specific": 140,
+  "deck41_denominator": 749398,
+  "deck41_expected": 749398,
+  "deck41_weight_ok": true,
+  "zero_copy_prob": 0.0,
+  "zero_copy_num": 0,
+  "dup_t5_status": "SATISFIED",
+  "dup_sweep_num": 792,
+  "db_n_tactics": 31,
+  "db_unverified": []
+ },
+ "ydk_worker": {
+  "ydk_order_invariant": true,
+  "worker": {
+   "worker_count": 2,
+   "match": true,
+   "seq": [
+    [
+     792,
+     792
+    ],
+    [
+     414,
+     792
+    ],
+    [
+     792,
+     792
+    ],
+    [
+     330,
+     792
+    ]
+   ],
+   "par": [
+    [
+     792,
+     792
+    ],
+    [
+     414,
+     792
+    ],
+    [
+     792,
+     792
+    ],
+    [
+     330,
+     792
+    ]
+   ]
+  }
+ },
+ "grids": {
+  "grid5": {
+   "rows": 16384,
+   "x_configs": 1024,
+   "expected_x": 1024,
+   "ok": true
+  },
+  "grid6": {
+   "rows": 65536,
+   "x_configs": 4096,
+   "expected_x": 4096,
+   "ok": true
+  },
+  "exp_a_csv_rows": 1024,
+  "exp_e_4096_csv_rows": 4096
+ },
+ "all_ok": true
+}

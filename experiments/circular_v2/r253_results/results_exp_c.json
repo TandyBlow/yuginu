@@ -1,0 +1,8728 @@
+{
+ "schema": "r253_exp_c_v1",
+ "db_version": "d887d5278a253b89",
+ "definitions": {
+  "V_i(k,B)": "max numerator with var i = k, total slots <= B",
+  "delta_i(k,B)": "V_i(k,B) - V_i(k-1,B)",
+  "vars": [
+   "x0",
+   "x1",
+   "x2",
+   "x3",
+   "x4",
+   "s_eq",
+   "s_m"
+  ],
+  "interaction_local_mid": "F(+,+)-F(+,-)-F(-,+)+F(-,-) at fixed others mid=(2,2,2,2,2,1,1); slots vary 8..16",
+  "interaction_budget": "max-over-others at fixed corners (i,j) in {(3,3),(3,1),(1,3),(1,1)} with total slots <= B",
+  "denominator": 658008
+ },
+ "var_budget_rows": [
+  {
+   "budget": 5,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 4936,
+   "v_prob": 0.007501428554060133,
+   "best_cfg": [
+    0,
+    1,
+    1,
+    2,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 51659,
+   "delta_prob": 0.07850816403447983
+  },
+  {
+   "budget": 5,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    2,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 5,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 42910,
+   "v_prob": 0.06521197310670995,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 37590,
+   "v_prob": 0.057126965021701864,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 37590,
+   "delta_prob": 0.057126965021701864
+  },
+  {
+   "budget": 5,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 19005,
+   "delta_prob": 0.028882627566838095
+  },
+  {
+   "budget": 5,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 51275,
+   "v_prob": 0.07792458450353187,
+   "best_cfg": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -5320,
+   "delta_prob": -0.008085008085008085
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 38185,
+   "v_prob": 0.05803120934699882,
+   "best_cfg": [
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -18410,
+   "delta_prob": -0.027978383241541137
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 24500,
+   "v_prob": 0.03723358986516881,
+   "best_cfg": [
+    1,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 8435,
+   "v_prob": 0.012818993082150978,
+   "best_cfg": [
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -16065,
+   "delta_prob": -0.024414596783017835
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 38185,
+   "v_prob": 0.05803120934699882,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -18410,
+   "delta_prob": -0.027978383241541137
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 24500,
+   "v_prob": 0.03723358986516881,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 8435,
+   "v_prob": 0.012818993082150978,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -16065,
+   "delta_prob": -0.024414596783017835
+  },
+  {
+   "budget": 5,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 44730,
+   "v_prob": 0.06797789692526535,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    2,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 11865,
+   "delta_prob": 0.01803169566327461
+  },
+  {
+   "budget": 5,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 5,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 3,
+   "delta_num": -56595,
+   "delta_prob": -0.08600959258853996
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 37590,
+   "v_prob": 0.057126965021701864,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -19005,
+   "delta_prob": -0.028882627566838095
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 15540,
+   "v_prob": 0.023616734143049933,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -22050,
+   "delta_prob": -0.03351023087865193
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "best_slots": 3,
+   "delta_num": -15540,
+   "delta_prob": -0.023616734143049933
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 36960,
+   "v_prob": 0.05616952985374038,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "best_slots": 5,
+   "delta_num": -19635,
+   "delta_prob": -0.029840062734799576
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 15540,
+   "v_prob": 0.023616734143049933,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "best_slots": 5,
+   "delta_num": -21420,
+   "delta_prob": -0.032552795710690446
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "best_slots": 3,
+   "delta_num": -15540,
+   "delta_prob": -0.023616734143049933
+  },
+  {
+   "budget": 8,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 21048,
+   "v_prob": 0.03198745304008462,
+   "best_cfg": [
+    0,
+    2,
+    2,
+    2,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 100968,
+   "v_prob": 0.15344494291862712,
+   "best_cfg": [
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 79920,
+   "delta_prob": 0.1214574898785425
+  },
+  {
+   "budget": 8,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 32102,
+   "delta_prob": 0.04878664089190405
+  },
+  {
+   "budget": 8,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 8,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 121636,
+   "delta_prob": 0.18485489538121117
+  },
+  {
+   "budget": 8,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 129764,
+   "v_prob": 0.19720732878627614,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 8128,
+   "delta_prob": 0.012352433405064984
+  },
+  {
+   "budget": 8,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 3306,
+   "delta_prob": 0.005024255024255024
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 117234,
+   "v_prob": 0.17816500711237554,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    0,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -4402,
+   "delta_prob": -0.0066898882688356375
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 99349,
+   "v_prob": 0.1509844865108023,
+   "best_cfg": [
+    2,
+    1,
+    3,
+    0,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -17885,
+   "delta_prob": -0.027180520601573232
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 117234,
+   "v_prob": 0.17816500711237554,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -4402,
+   "delta_prob": -0.0066898882688356375
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 99349,
+   "v_prob": 0.1509844865108023,
+   "best_cfg": [
+    2,
+    1,
+    0,
+    3,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -17885,
+   "delta_prob": -0.027180520601573232
+  },
+  {
+   "budget": 8,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 100440,
+   "v_prob": 0.1526425210635737,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    0,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 117864,
+   "v_prob": 0.17912244228033702,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 17424,
+   "delta_prob": 0.026479921216763323
+  },
+  {
+   "budget": 8,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    2,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 15206,
+   "delta_prob": 0.023109141530194163
+  },
+  {
+   "budget": 8,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 93726,
+   "v_prob": 0.1424389977021556,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    1,
+    2,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -27910,
+   "delta_prob": -0.04241589767905558
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 63805,
+   "v_prob": 0.09696690617743249,
+   "best_cfg": [
+    2,
+    1,
+    0,
+    1,
+    1,
+    3,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -29921,
+   "delta_prob": -0.045472091524723104
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 106286,
+   "v_prob": 0.16152691152691154,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    2,
+    0,
+    1
+   ],
+   "best_slots": 8,
+   "delta_num": -26784,
+   "delta_prob": -0.04070467228361965
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 81092,
+   "v_prob": 0.12323862323862324,
+   "best_cfg": [
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2
+   ],
+   "best_slots": 8,
+   "delta_num": -25194,
+   "delta_prob": -0.038288288288288286
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   "best_slots": 8,
+   "delta_num": -24497,
+   "delta_prob": -0.03722903065008328
+  },
+  {
+   "budget": 10,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 38635,
+   "v_prob": 0.05871509160982845,
+   "best_cfg": [
+    0,
+    2,
+    2,
+    3,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 143191,
+   "v_prob": 0.2176128557707505,
+   "best_cfg": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 104556,
+   "delta_prob": 0.15889776416092205
+  },
+  {
+   "budget": 10,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 163062,
+   "v_prob": 0.2478115767589452,
+   "best_cfg": [
+    2,
+    1,
+    1,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 19871,
+   "delta_prob": 0.030198720988194674
+  },
+  {
+   "budget": 10,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 14415,
+   "delta_prob": 0.021907028485975855
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 177477,
+   "delta_prob": 0.26971860524492103
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 176811,
+   "v_prob": 0.2687064594959332,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -105,
+   "delta_prob": -0.00015957252799358063
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 561,
+   "delta_prob": 0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 171553,
+   "v_prob": 0.2607156751893594,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    0,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -5363,
+   "delta_prob": -0.00815035683456736
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 561,
+   "delta_prob": 0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 171553,
+   "v_prob": 0.2607156751893594,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -5363,
+   "delta_prob": -0.00815035683456736
+  },
+  {
+   "budget": 10,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 131814,
+   "v_prob": 0.2003227924280556,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    0,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 157141,
+   "v_prob": 0.23881320591846908,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 25327,
+   "delta_prob": 0.03849041349041349
+  },
+  {
+   "budget": 10,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 172517,
+   "v_prob": 0.26218070297017665,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 15376,
+   "delta_prob": 0.023367497051707577
+  },
+  {
+   "budget": 10,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 4960,
+   "delta_prob": 0.00753790227474438
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 163056,
+   "v_prob": 0.24780245832877412,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    1,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": 14421,
+   "delta_prob": 0.021916146916146916
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 149112,
+   "v_prob": 0.22661122661122662,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -28365,
+   "delta_prob": -0.043107378633694425
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -27476,
+   "delta_prob": -0.04175633123001544
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 162861,
+   "v_prob": 0.2475061093482146,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    0,
+    1
+   ],
+   "best_slots": 10,
+   "delta_num": -14616,
+   "delta_prob": -0.022212495896706423
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    2
+   ],
+   "best_slots": 10,
+   "delta_num": -29791,
+   "delta_prob": -0.045274525537683435
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 106286,
+   "v_prob": 0.16152691152691154,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   "best_slots": 10,
+   "delta_num": -26784,
+   "delta_prob": -0.04070467228361965
+  },
+  {
+   "budget": 12,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 64152,
+   "v_prob": 0.09749425538899223,
+   "best_cfg": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 180231,
+   "v_prob": 0.27390396469343836,
+   "best_cfg": [
+    1,
+    2,
+    2,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 116079,
+   "delta_prob": 0.17640970930444613
+  },
+  {
+   "budget": 12,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 206855,
+   "v_prob": 0.31436547883916305,
+   "best_cfg": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 26624,
+   "delta_prob": 0.04046151414572467
+  },
+  {
+   "budget": 12,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 20764,
+   "delta_prob": 0.03155584734532103
+  },
+  {
+   "budget": 12,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 227619,
+   "delta_prob": 0.34592132618448407
+  },
+  {
+   "budget": 12,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    2,
+    1,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 12,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 225878,
+   "v_prob": 0.34327546169651435,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    2,
+    1,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 1741,
+   "delta_prob": 0.002645864487969751
+  },
+  {
+   "budget": 12,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 12,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 225878,
+   "v_prob": 0.34327546169651435,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 1741,
+   "delta_prob": 0.002645864487969751
+  },
+  {
+   "budget": 12,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 12,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 159519,
+   "v_prob": 0.24242714374293323,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    0,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 191599,
+   "v_prob": 0.2911803503908767,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    3,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 32080,
+   "delta_prob": 0.04875320664794349
+  },
+  {
+   "budget": 12,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 214569,
+   "v_prob": 0.32608874056242476,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 22970,
+   "delta_prob": 0.034908390171548065
+  },
+  {
+   "budget": 12,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 13050,
+   "delta_prob": 0.019832585622059307
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 169331,
+   "v_prob": 0.2573388165493429,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    2,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": 58288,
+   "delta_prob": 0.08858250963514121
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 203607,
+   "v_prob": 0.30942936863989495,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    2,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -24012,
+   "delta_prob": -0.03649195754458912
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -26130,
+   "delta_prob": -0.039710763394973925
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 227619,
+   "v_prob": 0.34592132618448407,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 205960,
+   "v_prob": 0.313005313005313,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 12,
+   "delta_num": -21659,
+   "delta_prob": -0.032916013179171075
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 182354,
+   "v_prob": 0.2771303692356324,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 12,
+   "delta_num": -23606,
+   "delta_prob": -0.03587494376968061
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 162861,
+   "v_prob": 0.2475061093482146,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 12,
+   "delta_num": -19493,
+   "delta_prob": -0.02962425988741778
+  },
+  {
+   "budget": 15,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 92637,
+   "v_prob": 0.14078400262610788,
+   "best_cfg": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 214738,
+   "v_prob": 0.32634557634557637,
+   "best_cfg": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": 122101,
+   "delta_prob": 0.18556157371946846
+  },
+  {
+   "budget": 15,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 261490,
+   "v_prob": 0.3973963842384895,
+   "best_cfg": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 46752,
+   "delta_prob": 0.07105080789291315
+  },
+  {
+   "budget": 15,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 27505,
+   "delta_prob": 0.04180040364250891
+  },
+  {
+   "budget": 15,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 270862,
+   "v_prob": 0.41163937216568797,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    3,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": 270862,
+   "delta_prob": 0.41163937216568797
+  },
+  {
+   "budget": 15,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 18133,
+   "delta_prob": 0.02755741571531045
+  },
+  {
+   "budget": 15,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 15,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 250601,
+   "v_prob": 0.38084795321637427,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 270862,
+   "v_prob": 0.41163937216568797,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    3,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": 20261,
+   "delta_prob": 0.030791418949313688
+  },
+  {
+   "budget": 15,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 18133,
+   "delta_prob": 0.02755741571531045
+  },
+  {
+   "budget": 15,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 15,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 250601,
+   "v_prob": 0.38084795321637427,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    0,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 270862,
+   "v_prob": 0.41163937216568797,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    1,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": 20261,
+   "delta_prob": 0.030791418949313688
+  },
+  {
+   "budget": 15,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 18133,
+   "delta_prob": 0.02755741571531045
+  },
+  {
+   "budget": 15,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 15,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 175143,
+   "v_prob": 0.266171535908378,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    0,
+    1,
+    2
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 223788,
+   "v_prob": 0.34009920852026115,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": 48645,
+   "delta_prob": 0.07392767261188314
+  },
+  {
+   "budget": 15,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 267015,
+   "v_prob": 0.4057929386876755,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 43227,
+   "delta_prob": 0.06569373016741438
+  },
+  {
+   "budget": 15,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 21980,
+   "delta_prob": 0.03340384919332288
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 189540,
+   "v_prob": 0.2880512091038407,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": 99455,
+   "delta_prob": 0.15114557877715773
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 270205,
+   "v_prob": 0.4106409040619567,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": -18790,
+   "delta_prob": -0.028555883819041714
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 250062,
+   "v_prob": 0.38002881423934054,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": -20143,
+   "delta_prob": -0.030612089822616137
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 288995,
+   "v_prob": 0.4391967878809984,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 272081,
+   "v_prob": 0.4134919332287753,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": -16914,
+   "delta_prob": -0.025704854652223073
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 253967,
+   "v_prob": 0.3859633925423399,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 15,
+   "delta_num": -18114,
+   "delta_prob": -0.027528540686435423
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 233712,
+   "v_prob": 0.3551810920231973,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    3
+   ],
+   "best_slots": 15,
+   "delta_num": -20255,
+   "delta_prob": -0.030782300519142623
+  },
+  {
+   "budget": 18,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 92637,
+   "v_prob": 0.14078400262610788,
+   "best_cfg": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 220247,
+   "v_prob": 0.33471781498097286,
+   "best_cfg": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": 127610,
+   "delta_prob": 0.19393381235486498
+  },
+  {
+   "budget": 18,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 266835,
+   "v_prob": 0.40551938578254365,
+   "best_cfg": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 46588,
+   "delta_prob": 0.0708015708015708
+  },
+  {
+   "budget": 18,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 43091,
+   "delta_prob": 0.06548704575020364
+  },
+  {
+   "budget": 18,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 278949,
+   "v_prob": 0.4239294962979174,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": 278949,
+   "delta_prob": 0.4239294962979174
+  },
+  {
+   "budget": 18,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 295353,
+   "v_prob": 0.4488592843856002,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 16404,
+   "delta_prob": 0.024929788087682824
+  },
+  {
+   "budget": 18,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 14573,
+   "delta_prob": 0.022147147147147148
+  },
+  {
+   "budget": 18,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 262293,
+   "v_prob": 0.39861673414304993,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 278949,
+   "v_prob": 0.4239294962979174,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": 16656,
+   "delta_prob": 0.025312762154867417
+  },
+  {
+   "budget": 18,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 295353,
+   "v_prob": 0.4488592843856002,
+   "best_cfg": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 16404,
+   "delta_prob": 0.024929788087682824
+  },
+  {
+   "budget": 18,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 14573,
+   "delta_prob": 0.022147147147147148
+  },
+  {
+   "budget": 18,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 262293,
+   "v_prob": 0.39861673414304993,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    0,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 278949,
+   "v_prob": 0.4239294962979174,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    1,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": 16656,
+   "delta_prob": 0.025312762154867417
+  },
+  {
+   "budget": 18,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 295353,
+   "v_prob": 0.4488592843856002,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    2,
+    3,
+    2,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 16404,
+   "delta_prob": 0.024929788087682824
+  },
+  {
+   "budget": 18,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 14573,
+   "delta_prob": 0.022147147147147148
+  },
+  {
+   "budget": 18,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 180738,
+   "v_prob": 0.2746744720428931,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    0,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 228944,
+   "v_prob": 0.3479349795139269,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    2,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": 48206,
+   "delta_prob": 0.07326050747103378
+  },
+  {
+   "budget": 18,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 272172,
+   "v_prob": 0.4136302294197031,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 43228,
+   "delta_prob": 0.06569524990577622
+  },
+  {
+   "budget": 18,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 37754,
+   "delta_prob": 0.05737620211304422
+  },
+  {
+   "budget": 18,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 204480,
+   "v_prob": 0.31075610022978445,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 105446,
+   "delta_prob": 0.16025033130296287
+  },
+  {
+   "budget": 18,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   "best_slots": 18,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 18,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 306885,
+   "v_prob": 0.46638490717438086,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 18,
+   "delta_num": -3041,
+   "delta_prob": -0.004621524358366463
+  },
+  {
+   "budget": 18,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 306885,
+   "v_prob": 0.46638490717438086,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 16,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 18,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    1
+   ],
+   "best_slots": 18,
+   "delta_num": 3041,
+   "delta_prob": 0.004621524358366463
+  },
+  {
+   "budget": 18,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 309926,
+   "v_prob": 0.47100643153274735,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 18,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 18,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 293765,
+   "v_prob": 0.4464459398669925,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": -16161,
+   "delta_prob": -0.024560491665754823
+  },
+  {
+   "budget": 20,
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "v_num": 92637,
+   "v_prob": 0.14078400262610788,
+   "best_cfg": [
+    0,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 15,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "v_num": 223224,
+   "v_prob": 0.33924207608418133,
+   "best_cfg": [
+    1,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 130587,
+   "delta_prob": 0.19845807345807345
+  },
+  {
+   "budget": 20,
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "v_num": 272518,
+   "v_prob": 0.414156058892901,
+   "best_cfg": [
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 49294,
+   "delta_prob": 0.07491398280871965
+  },
+  {
+   "budget": 20,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 42710,
+   "delta_prob": 0.06490802543434122
+  },
+  {
+   "budget": 20,
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 0,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "v_num": 283314,
+   "v_prob": 0.4305631542473648,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 283314,
+   "delta_prob": 0.4305631542473648
+  },
+  {
+   "budget": 20,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 302108,
+   "v_prob": 0.45912511701985387,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "budget": 20,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 13120,
+   "delta_prob": 0.01993896730738836
+  },
+  {
+   "budget": 20,
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "v_num": 262293,
+   "v_prob": 0.39861673414304993,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 283314,
+   "v_prob": 0.4305631542473648,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 21021,
+   "delta_prob": 0.03194642010431484
+  },
+  {
+   "budget": 20,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 302108,
+   "v_prob": 0.45912511701985387,
+   "best_cfg": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "budget": 20,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 13120,
+   "delta_prob": 0.01993896730738836
+  },
+  {
+   "budget": 20,
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "v_num": 262293,
+   "v_prob": 0.39861673414304993,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    0,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 283314,
+   "v_prob": 0.4305631542473648,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    1,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 21021,
+   "delta_prob": 0.03194642010431484
+  },
+  {
+   "budget": 20,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 302108,
+   "v_prob": 0.45912511701985387,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "budget": 20,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 13120,
+   "delta_prob": 0.01993896730738836
+  },
+  {
+   "budget": 20,
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "v_num": 180738,
+   "v_prob": 0.2746744720428931,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    0,
+    3,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "v_num": 231720,
+   "v_prob": 0.3521537732064048,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    1,
+    3,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 50982,
+   "delta_prob": 0.07747930116351169
+  },
+  {
+   "budget": 20,
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "v_num": 277638,
+   "v_prob": 0.42193711930554034,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 45918,
+   "delta_prob": 0.06978334609913557
+  },
+  {
+   "budget": 20,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 37590,
+   "delta_prob": 0.057126965021701864
+  },
+  {
+   "budget": 20,
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "v_num": 204480,
+   "v_prob": 0.31075610022978445,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 311250,
+   "v_prob": 0.4730185651238283,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    3
+   ],
+   "best_slots": 19,
+   "delta_num": 106770,
+   "delta_prob": 0.16226246489404383
+  },
+  {
+   "budget": 20,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 3978,
+   "delta_prob": 0.00604551920341394
+  },
+  {
+   "budget": 20,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "best_slots": 20,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "budget": 20,
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "v_num": 306885,
+   "v_prob": 0.46638490717438086,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 16,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "budget": 20,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 311250,
+   "v_prob": 0.4730185651238283,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1
+   ],
+   "best_slots": 19,
+   "delta_num": 4365,
+   "delta_prob": 0.006633657949447423
+  },
+  {
+   "budget": 20,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "best_slots": 20,
+   "delta_num": 3978,
+   "delta_prob": 0.00604551920341394
+  },
+  {
+   "budget": 20,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 315228,
+   "v_prob": 0.47906408432724223,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "best_slots": 20,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  }
+ ],
+ "local_delta_rows": [
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "num": 26814,
+   "p": 0.04075026443447496,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "num": 128566,
+   "p": 0.1953866822287875,
+   "slots": 11,
+   "delta_num": 101752,
+   "delta_prob": 0.15463641779431253
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 44156,
+   "delta_prob": 0.0671055671055671
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "num": 216351,
+   "p": 0.3287969143232301,
+   "slots": 13,
+   "delta_num": 43629,
+   "delta_prob": 0.06630466498887551
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "num": 0,
+   "p": 0.0,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "num": 154299,
+   "p": 0.23449410949410948,
+   "slots": 11,
+   "delta_num": 154299,
+   "delta_prob": 0.23449410949410948
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 18423,
+   "delta_prob": 0.027998139840245104
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "num": 189376,
+   "p": 0.28780197201249835,
+   "slots": 13,
+   "delta_num": 16654,
+   "delta_prob": 0.025309722678143732
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "num": 133984,
+   "p": 0.20362062467325626,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "num": 154299,
+   "p": 0.23449410949410948,
+   "slots": 11,
+   "delta_num": 20315,
+   "delta_prob": 0.030873484820853243
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 18423,
+   "delta_prob": 0.027998139840245104
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "num": 189376,
+   "p": 0.28780197201249835,
+   "slots": 13,
+   "delta_num": 16654,
+   "delta_prob": 0.025309722678143732
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "num": 133984,
+   "p": 0.20362062467325626,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "num": 154299,
+   "p": 0.23449410949410948,
+   "slots": 11,
+   "delta_num": 20315,
+   "delta_prob": 0.030873484820853243
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 18423,
+   "delta_prob": 0.027998139840245104
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "num": 189376,
+   "p": 0.28780197201249835,
+   "slots": 13,
+   "delta_num": 16654,
+   "delta_prob": 0.025309722678143732
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "num": 89374,
+   "p": 0.13582509635141213,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "num": 133032,
+   "p": 0.2021738337527811,
+   "slots": 11,
+   "delta_num": 43658,
+   "delta_prob": 0.06634873740136898
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 39690,
+   "delta_prob": 0.06031841558157348
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "num": 208692,
+   "p": 0.3171572382098698,
+   "slots": 13,
+   "delta_num": 35970,
+   "delta_prob": 0.05466498887551519
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "num": 96400,
+   "p": 0.14650277808172546,
+   "slots": 11,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 76322,
+   "delta_prob": 0.11598947125262915
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "num": 174153,
+   "p": 0.26466699493015283,
+   "slots": 13,
+   "delta_num": 1431,
+   "delta_prob": 0.0021747455957982272
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "num": 175479,
+   "p": 0.26668216799795746,
+   "slots": 14,
+   "delta_num": 1326,
+   "delta_prob": 0.0020151730678046468
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "num": 171182,
+   "p": 0.2601518522571154,
+   "slots": 11,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "num": 172722,
+   "p": 0.2624922493343546,
+   "slots": 12,
+   "delta_num": 1540,
+   "delta_prob": 0.0023403970772391826
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "num": 174153,
+   "p": 0.26466699493015283,
+   "slots": 13,
+   "delta_num": 1431,
+   "delta_prob": 0.0021747455957982272
+  },
+  {
+   "ref": "ref_mid_12",
+   "cfg": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "num": 175479,
+   "p": 0.26668216799795746,
+   "slots": 14,
+   "delta_num": 1326,
+   "delta_prob": 0.0020151730678046468
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "num": 18968,
+   "p": 0.02882639724744988,
+   "slots": 9,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "num": 143191,
+   "p": 0.2176128557707505,
+   "slots": 10,
+   "delta_num": 124223,
+   "delta_prob": 0.18878645852330062
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "num": 185597,
+   "p": 0.28205888074309127,
+   "slots": 11,
+   "delta_num": 42406,
+   "delta_prob": 0.06444602497234077
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 42022,
+   "delta_prob": 0.06386244544139281
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "num": 0,
+   "p": 0.0,
+   "slots": 11,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 227619,
+   "delta_prob": 0.34592132618448407
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "num": 250062,
+   "p": 0.38002881423934054,
+   "slots": 13,
+   "delta_num": 22443,
+   "delta_prob": 0.03410748805485648
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "num": 270205,
+   "p": 0.4106409040619567,
+   "slots": 14,
+   "delta_num": 20143,
+   "delta_prob": 0.030612089822616137
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "num": 176916,
+   "p": 0.2688660320239268,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "num": 203607,
+   "p": 0.30942936863989495,
+   "slots": 11,
+   "delta_num": 26691,
+   "delta_prob": 0.04056333661596819
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 24012,
+   "delta_prob": 0.03649195754458912
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "num": 249221,
+   "p": 0.37875071427703005,
+   "slots": 13,
+   "delta_num": 21602,
+   "delta_prob": 0.032829388092545986
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "num": 176916,
+   "p": 0.2688660320239268,
+   "slots": 10,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "num": 203607,
+   "p": 0.30942936863989495,
+   "slots": 11,
+   "delta_num": 26691,
+   "delta_prob": 0.04056333661596819
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 24012,
+   "delta_prob": 0.03649195754458912
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "num": 249221,
+   "p": 0.37875071427703005,
+   "slots": 13,
+   "delta_num": 21602,
+   "delta_prob": 0.032829388092545986
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "num": 116344,
+   "p": 0.17681243997033472,
+   "slots": 9,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "num": 157141,
+   "p": 0.23881320591846908,
+   "slots": 10,
+   "delta_num": 40797,
+   "delta_prob": 0.06200076594813437
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "num": 194152,
+   "p": 0.29506024242866347,
+   "slots": 11,
+   "delta_num": 37011,
+   "delta_prob": 0.05624703651019441
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 33467,
+   "delta_prob": 0.050861083755820595
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "num": 110380,
+   "p": 0.16774872038029934,
+   "slots": 11,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": 117239,
+   "delta_prob": 0.17817260580418476
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 13,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 14,
+   "delta_num": 0,
+   "delta_prob": 0.0
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "num": 227619,
+   "p": 0.34592132618448407,
+   "slots": 12,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "num": 229807,
+   "p": 0.34924651372019794,
+   "slots": 13,
+   "delta_num": 2188,
+   "delta_prob": 0.0033251875357138516
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "num": 231836,
+   "p": 0.35233006285637863,
+   "slots": 14,
+   "delta_num": 2029,
+   "delta_prob": 0.0030835491361807152
+  },
+  {
+   "ref": "ref_best_le12",
+   "cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "num": 233712,
+   "p": 0.3551810920231973,
+   "slots": 15,
+   "delta_num": 1876,
+   "delta_prob": 0.0028510291668186406
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x0",
+   "k": 0,
+   "feasible": true,
+   "num": 92637,
+   "p": 0.14078400262610788,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x0",
+   "k": 1,
+   "feasible": true,
+   "num": 223224,
+   "p": 0.33924207608418133,
+   "slots": 19,
+   "delta_num": 130587,
+   "delta_prob": 0.19845807345807345
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x0",
+   "k": 2,
+   "feasible": true,
+   "num": 272518,
+   "p": 0.414156058892901,
+   "slots": 20,
+   "delta_num": 49294,
+   "delta_prob": 0.07491398280871965
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 46319,
+   "delta_prob": 0.07039276118223486
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x1",
+   "k": 0,
+   "feasible": true,
+   "num": 0,
+   "p": 0.0,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x1",
+   "k": 1,
+   "feasible": true,
+   "num": 283314,
+   "p": 0.4305631542473648,
+   "slots": 19,
+   "delta_num": 283314,
+   "delta_prob": 0.4305631542473648
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "num": 302108,
+   "p": 0.45912511701985387,
+   "slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 16729,
+   "delta_prob": 0.025423703055282004
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x2",
+   "k": 0,
+   "feasible": true,
+   "num": 262293,
+   "p": 0.39861673414304993,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "num": 283314,
+   "p": 0.4305631542473648,
+   "slots": 19,
+   "delta_num": 21021,
+   "delta_prob": 0.03194642010431484
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "num": 302108,
+   "p": 0.45912511701985387,
+   "slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 16729,
+   "delta_prob": 0.025423703055282004
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x3",
+   "k": 0,
+   "feasible": true,
+   "num": 262293,
+   "p": 0.39861673414304993,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "num": 283314,
+   "p": 0.4305631542473648,
+   "slots": 19,
+   "delta_num": 21021,
+   "delta_prob": 0.03194642010431484
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "num": 302108,
+   "p": 0.45912511701985387,
+   "slots": 20,
+   "delta_num": 18794,
+   "delta_prob": 0.02856196277248909
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 16729,
+   "delta_prob": 0.025423703055282004
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x4",
+   "k": 0,
+   "feasible": true,
+   "num": 180738,
+   "p": 0.2746744720428931,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x4",
+   "k": 1,
+   "feasible": true,
+   "num": 231720,
+   "p": 0.3521537732064048,
+   "slots": 19,
+   "delta_num": 50982,
+   "delta_prob": 0.07747930116351169
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x4",
+   "k": 2,
+   "feasible": true,
+   "num": 277638,
+   "p": 0.42193711930554034,
+   "slots": 20,
+   "delta_num": 45918,
+   "delta_prob": 0.06978334609913557
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 41199,
+   "delta_prob": 0.0626117007695955
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_eq",
+   "k": 0,
+   "feasible": true,
+   "num": 204480,
+   "p": 0.31075610022978445,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "num": 311250,
+   "p": 0.4730185651238283,
+   "slots": 19,
+   "delta_num": 106770,
+   "delta_prob": 0.16226246489404383
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "num": 315228,
+   "p": 0.47906408432724223,
+   "slots": 20,
+   "delta_num": 3978,
+   "delta_prob": 0.00604551920341394
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 3609,
+   "delta_prob": 0.005484735747893643
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_m",
+   "k": 0,
+   "feasible": true,
+   "num": 306885,
+   "p": 0.46638490717438086,
+   "slots": 18,
+   "delta_num": null,
+   "delta_prob": null
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "num": 311250,
+   "p": 0.4730185651238283,
+   "slots": 19,
+   "delta_num": 4365,
+   "delta_prob": 0.006633657949447423
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "num": 315228,
+   "p": 0.47906408432724223,
+   "slots": 20,
+   "delta_num": 3978,
+   "delta_prob": 0.00604551920341394
+  },
+  {
+   "ref": "ref_all3",
+   "cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "num": 318837,
+   "p": 0.4845488200751359,
+   "slots": 21,
+   "delta_num": 3609,
+   "delta_prob": 0.005484735747893643
+  }
+ ],
+ "interactions": [
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "x1"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 234603,
+   "Fpm": 196070,
+   "Fmp": 142957,
+   "Fmm": 112719,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 8295,
+   "I_prob": 0.01260622971149287
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "x2"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 234603,
+   "Fpm": 196070,
+   "Fmp": 142957,
+   "Fmm": 112719,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 8295,
+   "I_prob": 0.01260622971149287
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "x3"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 234603,
+   "Fpm": 196070,
+   "Fmp": 142957,
+   "Fmm": 112719,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 8295,
+   "I_prob": 0.01260622971149287
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "x4"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 252091,
+   "Fpm": 176754,
+   "Fmp": 164224,
+   "Fmm": 89374,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 487,
+   "I_prob": 0.0007401125822178454
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "s_eq"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 218002,
+   "Fpm": 118446,
+   "Fmp": 129728,
+   "Fmm": 72204,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 42032,
+   "I_prob": 0.06387764282501125
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x0",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 218002,
+   "Fpm": 214569,
+   "Fmp": 129728,
+   "Fmm": 127319,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 1024,
+   "I_prob": 0.001556212082527872
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x1",
+    "x2"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 205278,
+   "Fpm": 171761,
+   "Fmp": 171761,
+   "Fmm": 135010,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -3234,
+   "I_prob": -0.004914833862202283
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x1",
+    "x3"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 205278,
+   "Fpm": 171761,
+   "Fmp": 171761,
+   "Fmm": 135010,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -3234,
+   "I_prob": -0.004914833862202283
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x1",
+    "x4"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 227726,
+   "Fpm": 146989,
+   "Fmp": 187572,
+   "Fmm": 117649,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 10814,
+   "I_prob": 0.01643445064497696
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x1",
+    "s_eq"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 120431,
+   "Fmp": 155839,
+   "Fmm": 70091,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -15477,
+   "I_prob": -0.023520990626253784
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x1",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 187945,
+   "Fmp": 155839,
+   "Fmm": 152646,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -436,
+   "I_prob": -0.0006626059257638205
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x2",
+    "x3"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 205278,
+   "Fpm": 171761,
+   "Fmp": 171761,
+   "Fmm": 135010,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -3234,
+   "I_prob": -0.004914833862202283
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x2",
+    "x4"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 227726,
+   "Fpm": 146989,
+   "Fmp": 187572,
+   "Fmm": 117649,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 10814,
+   "I_prob": 0.01643445064497696
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x2",
+    "s_eq"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 102061,
+   "Fmp": 155839,
+   "Fmm": 91175,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 23977,
+   "I_prob": 0.0364387667019246
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x2",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 187945,
+   "Fmp": 155839,
+   "Fmm": 152646,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -436,
+   "I_prob": -0.0006626059257638205
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x3",
+    "x4"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 227726,
+   "Fpm": 146989,
+   "Fmp": 187572,
+   "Fmm": 117649,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 10814,
+   "I_prob": 0.01643445064497696
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x3",
+    "s_eq"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 102061,
+   "Fmp": 155839,
+   "Fmm": 91175,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 23977,
+   "I_prob": 0.0364387667019246
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x3",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 190702,
+   "Fpm": 187945,
+   "Fmp": 155839,
+   "Fmm": 152646,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -436,
+   "I_prob": -0.0006626059257638205
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x4",
+    "s_eq"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 210396,
+   "Fpm": 123101,
+   "Fmp": 134166,
+   "Fmm": 67239,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 20368,
+   "I_prob": 0.030954030954030955
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "x4",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 210396,
+   "Fpm": 206855,
+   "Fmp": 134166,
+   "Fmm": 131814,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": 1189,
+   "I_prob": 0.0018069689122320702
+  },
+  {
+   "mode": "local_mid",
+   "pair": [
+    "s_eq",
+    "s_m"
+   ],
+   "feasible": true,
+   "base": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "Fpp": 176910,
+   "Fpm": 171182,
+   "Fmp": 99536,
+   "Fmm": 93036,
+   "slots": {
+    "pp": 14,
+    "pm": 12,
+    "mp": 12,
+    "mm": 10
+   },
+   "I_num": -772,
+   "I_prob": -0.0011732380153432786
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "x1"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 227619,
+    "mp": 180231,
+    "mm": 178835
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "x2"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 227619,
+    "mp": 180231,
+    "mm": 178835
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 227619,
+    "mp": 180231,
+    "mm": 178835
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227619,
+    "pm": 191599,
+    "mp": 180231,
+    "mm": 121983
+   },
+   "I_num": -22228,
+   "I_prob": -0.033780744307060094
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 177477,
+    "pm": 227619,
+    "mp": 143191,
+    "mm": 180231
+   },
+   "I_num": -13102,
+   "I_prob": -0.019911612016875174
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x0",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 162861,
+    "pm": 205960,
+    "mp": 127964,
+    "mm": 164224
+   },
+   "I_num": -6839,
+   "I_prob": -0.010393490656648552
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x1",
+    "x2"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 210967,
+    "pm": 227184,
+    "mp": 227184,
+    "mm": 227184
+   },
+   "I_num": -16217,
+   "I_prob": -0.024645597014018066
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x1",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 210967,
+    "pm": 227184,
+    "mp": 227184,
+    "mm": 227184
+   },
+   "I_num": -16217,
+   "I_prob": -0.024645597014018066
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x1",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 191599,
+    "mp": 227619,
+    "mm": 190203
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x1",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 176811,
+    "pm": 227184,
+    "mp": 177477,
+    "mm": 227619
+   },
+   "I_num": -231,
+   "I_prob": -0.0003510595615858774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x1",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 162861,
+    "pm": 205057,
+    "mp": 155294,
+    "mm": 205960
+   },
+   "I_num": 8470,
+   "I_prob": 0.012872183924815504
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x2",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 190203,
+    "pm": 227184,
+    "mp": 227184,
+    "mm": 227184
+   },
+   "I_num": -36981,
+   "I_prob": -0.056201444359339096
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x2",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 191599,
+    "mp": 227619,
+    "mm": 190203
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x2",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 171553,
+    "pm": 227184,
+    "mp": 177477,
+    "mm": 227619
+   },
+   "I_num": -5489,
+   "I_prob": -0.008341843868159657
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x2",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 142049,
+    "pm": 205057,
+    "mp": 155294,
+    "mm": 205960
+   },
+   "I_num": -12342,
+   "I_prob": -0.01875661086187402
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x3",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 227184,
+    "pm": 191599,
+    "mp": 227619,
+    "mm": 190203
+   },
+   "I_num": -1831,
+   "I_prob": -0.0027826409405356774
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x3",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 171553,
+    "pm": 227184,
+    "mp": 177477,
+    "mm": 227619
+   },
+   "I_num": -5489,
+   "I_prob": -0.008341843868159657
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x3",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 142049,
+    "pm": 205057,
+    "mp": 155294,
+    "mm": 205960
+   },
+   "I_num": -12342,
+   "I_prob": -0.01875661086187402
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x4",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 177477,
+    "pm": 227619,
+    "mp": 157141,
+    "mm": 191599
+   },
+   "I_num": -15684,
+   "I_prob": -0.023835576467155416
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "x4",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 162861,
+    "pm": 205960,
+    "mp": 143076,
+    "mm": 176754
+   },
+   "I_num": -9421,
+   "I_prob": -0.014317455106928792
+  },
+  {
+   "mode": "budget_12",
+   "pair": [
+    "s_eq",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 109410,
+    "pm": 155294,
+    "mp": 155294,
+    "mm": 205960
+   },
+   "I_num": 4782,
+   "I_prob": 0.007267388846336215
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "x1"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 214738,
+    "mm": 184355
+   },
+   "I_num": -12250,
+   "I_prob": -0.018616794932584405
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "x2"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 214738,
+    "mm": 184355
+   },
+   "I_num": -12250,
+   "I_prob": -0.018616794932584405
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 214738,
+    "mm": 184355
+   },
+   "I_num": -12250,
+   "I_prob": -0.018616794932584405
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 223788,
+    "mp": 214738,
+    "mm": 124585
+   },
+   "I_num": -24946,
+   "I_prob": -0.03791139317455107
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 250062,
+    "pm": 288995,
+    "mp": 197022,
+    "mm": 214738
+   },
+   "I_num": -21217,
+   "I_prob": -0.03224428882323619
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x0",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 233712,
+    "pm": 272081,
+    "mp": 184372,
+    "mm": 214738
+   },
+   "I_num": -8003,
+   "I_prob": -0.01216246610983453
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x1",
+    "x2"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 270862,
+    "mm": 235306
+   },
+   "I_num": -17423,
+   "I_prob": -0.026478401478401477
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x1",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 270862,
+    "mm": 235306
+   },
+   "I_num": -17423,
+   "I_prob": -0.026478401478401477
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x1",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 223788,
+    "mp": 270862,
+    "mm": 195407
+   },
+   "I_num": -10248,
+   "I_prob": -0.01557427873217347
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x1",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 249221,
+    "pm": 288995,
+    "mp": 249221,
+    "mm": 270862
+   },
+   "I_num": -18133,
+   "I_prob": -0.02755741571531045
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x1",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 233277,
+    "pm": 272081,
+    "mp": 233712,
+    "mm": 270862
+   },
+   "I_num": -1654,
+   "I_prob": -0.0025136472504893558
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x2",
+    "x3"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 270862,
+    "mp": 270862,
+    "mm": 235306
+   },
+   "I_num": -17423,
+   "I_prob": -0.026478401478401477
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x2",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 223788,
+    "mp": 270862,
+    "mm": 195407
+   },
+   "I_num": -10248,
+   "I_prob": -0.01557427873217347
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x2",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 249221,
+    "pm": 288995,
+    "mp": 249221,
+    "mm": 270862
+   },
+   "I_num": -18133,
+   "I_prob": -0.02755741571531045
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x2",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 233277,
+    "pm": 272081,
+    "mp": 233712,
+    "mm": 270862
+   },
+   "I_num": -1654,
+   "I_prob": -0.0025136472504893558
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x3",
+    "x4"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 288995,
+    "pm": 223788,
+    "mp": 270862,
+    "mm": 195407
+   },
+   "I_num": -10248,
+   "I_prob": -0.01557427873217347
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x3",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 249221,
+    "pm": 288995,
+    "mp": 249221,
+    "mm": 270862
+   },
+   "I_num": -18133,
+   "I_prob": -0.02755741571531045
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x3",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 233277,
+    "pm": 272081,
+    "mp": 233712,
+    "mm": 270862
+   },
+   "I_num": -1654,
+   "I_prob": -0.0025136472504893558
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x4",
+    "s_eq"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 250062,
+    "pm": 288995,
+    "mp": 207228,
+    "mm": 223788
+   },
+   "I_num": -22373,
+   "I_prob": -0.03400110636952742
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "x4",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 233712,
+    "pm": 272081,
+    "mp": 195503,
+    "mm": 223788
+   },
+   "I_num": -10084,
+   "I_prob": -0.015325041640831115
+  },
+  {
+   "mode": "budget_15",
+   "pair": [
+    "s_eq",
+    "s_m"
+   ],
+   "feasible": true,
+   "corners": {
+    "pp": [
+     3,
+     3
+    ],
+    "pm": [
+     3,
+     1
+    ],
+    "mp": [
+     1,
+     3
+    ],
+    "mm": [
+     1,
+     1
+    ]
+   },
+   "vals": {
+    "pp": 197205,
+    "pm": 233712,
+    "mp": 233712,
+    "mm": 272081
+   },
+   "I_num": 1862,
+   "I_prob": 0.00282975282975283
+  }
+ ],
+ "interaction_count_feasible": 63,
+ "interaction_count_infeasible": 0,
+ "negative_local_deltas": [],
+ "negative_budget_deltas": [
+  {
+   "budget": 5,
+   "var": "x0",
+   "k": 3,
+   "feasible": true,
+   "v_num": 42910,
+   "v_prob": 0.06521197310670995,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 51275,
+   "v_prob": 0.07792458450353187,
+   "best_cfg": [
+    1,
+    3,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -5320,
+   "delta_prob": -0.008085008085008085
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 38185,
+   "v_prob": 0.05803120934699882,
+   "best_cfg": [
+    1,
+    2,
+    1,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -18410,
+   "delta_prob": -0.027978383241541137
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 24500,
+   "v_prob": 0.03723358986516881,
+   "best_cfg": [
+    1,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 8435,
+   "v_prob": 0.012818993082150978,
+   "best_cfg": [
+    1,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -16065,
+   "delta_prob": -0.024414596783017835
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 38185,
+   "v_prob": 0.05803120934699882,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -18410,
+   "delta_prob": -0.027978383241541137
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 24500,
+   "v_prob": 0.03723358986516881,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -13685,
+   "delta_prob": -0.02079761948183001
+  },
+  {
+   "budget": 5,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 8435,
+   "v_prob": 0.012818993082150978,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    3,
+    0,
+    0,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -16065,
+   "delta_prob": -0.024414596783017835
+  },
+  {
+   "budget": 5,
+   "var": "x4",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "best_slots": 3,
+   "delta_num": -56595,
+   "delta_prob": -0.08600959258853996
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 37590,
+   "v_prob": 0.057126965021701864,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -19005,
+   "delta_prob": -0.028882627566838095
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 15540,
+   "v_prob": 0.023616734143049933,
+   "best_cfg": [
+    1,
+    1,
+    0,
+    1,
+    0,
+    2,
+    0
+   ],
+   "best_slots": 5,
+   "delta_num": -22050,
+   "delta_prob": -0.03351023087865193
+  },
+  {
+   "budget": 5,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "best_slots": 3,
+   "delta_num": -15540,
+   "delta_prob": -0.023616734143049933
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 36960,
+   "v_prob": 0.05616952985374038,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    1
+   ],
+   "best_slots": 5,
+   "delta_num": -19635,
+   "delta_prob": -0.029840062734799576
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 15540,
+   "v_prob": 0.023616734143049933,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    2
+   ],
+   "best_slots": 5,
+   "delta_num": -21420,
+   "delta_prob": -0.032552795710690446
+  },
+  {
+   "budget": 5,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 0,
+   "v_prob": 0.0,
+   "best_cfg": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3
+   ],
+   "best_slots": 3,
+   "delta_num": -15540,
+   "delta_prob": -0.023616734143049933
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    0,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 117234,
+   "v_prob": 0.17816500711237554,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    0,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -4402,
+   "delta_prob": -0.0066898882688356375
+  },
+  {
+   "budget": 8,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 99349,
+   "v_prob": 0.1509844865108023,
+   "best_cfg": [
+    2,
+    1,
+    3,
+    0,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -17885,
+   "delta_prob": -0.027180520601573232
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 117234,
+   "v_prob": 0.17816500711237554,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    2,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -4402,
+   "delta_prob": -0.0066898882688356375
+  },
+  {
+   "budget": 8,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 99349,
+   "v_prob": 0.1509844865108023,
+   "best_cfg": [
+    2,
+    1,
+    0,
+    3,
+    1,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -17885,
+   "delta_prob": -0.027180520601573232
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 1,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -11434,
+   "delta_prob": -0.017376688429320008
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 93726,
+   "v_prob": 0.1424389977021556,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    1,
+    2,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -27910,
+   "delta_prob": -0.04241589767905558
+  },
+  {
+   "budget": 8,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 63805,
+   "v_prob": 0.09696690617743249,
+   "best_cfg": [
+    2,
+    1,
+    0,
+    1,
+    1,
+    3,
+    0
+   ],
+   "best_slots": 8,
+   "delta_num": -29921,
+   "delta_prob": -0.045472091524723104
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 106286,
+   "v_prob": 0.16152691152691154,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    2,
+    0,
+    1
+   ],
+   "best_slots": 8,
+   "delta_num": -26784,
+   "delta_prob": -0.04070467228361965
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 81092,
+   "v_prob": 0.12323862323862324,
+   "best_cfg": [
+    2,
+    2,
+    0,
+    0,
+    2,
+    0,
+    2
+   ],
+   "best_slots": 8,
+   "delta_num": -25194,
+   "delta_prob": -0.038288288288288286
+  },
+  {
+   "budget": 8,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 56595,
+   "v_prob": 0.08600959258853996,
+   "best_cfg": [
+    1,
+    2,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   "best_slots": 8,
+   "delta_num": -24497,
+   "delta_prob": -0.03722903065008328
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    2,
+    0,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 176811,
+   "v_prob": 0.2687064594959332,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -105,
+   "delta_prob": -0.00015957252799358063
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    0,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 171553,
+   "v_prob": 0.2607156751893594,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    0,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -5363,
+   "delta_prob": -0.00815035683456736
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 2,
+   "feasible": true,
+   "v_num": 176916,
+   "v_prob": 0.2688660320239268,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    2,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -561,
+   "delta_prob": -0.0008525732209942736
+  },
+  {
+   "budget": 10,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 171553,
+   "v_prob": 0.2607156751893594,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    3,
+    2,
+    1,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -5363,
+   "delta_prob": -0.00815035683456736
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 149112,
+   "v_prob": 0.22661122661122662,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -28365,
+   "delta_prob": -0.043107378633694425
+  },
+  {
+   "budget": 10,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 121636,
+   "v_prob": 0.18485489538121117,
+   "best_cfg": [
+    3,
+    1,
+    0,
+    1,
+    2,
+    3,
+    0
+   ],
+   "best_slots": 10,
+   "delta_num": -27476,
+   "delta_prob": -0.04175633123001544
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 162861,
+   "v_prob": 0.2475061093482146,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    0,
+    1
+   ],
+   "best_slots": 10,
+   "delta_num": -14616,
+   "delta_prob": -0.022212495896706423
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 133070,
+   "v_prob": 0.2022315838105312,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    2
+   ],
+   "best_slots": 10,
+   "delta_num": -29791,
+   "delta_prob": -0.045274525537683435
+  },
+  {
+   "budget": 10,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 106286,
+   "v_prob": 0.16152691152691154,
+   "best_cfg": [
+    2,
+    3,
+    0,
+    0,
+    2,
+    0,
+    3
+   ],
+   "best_slots": 10,
+   "delta_num": -26784,
+   "delta_prob": -0.04070467228361965
+  },
+  {
+   "budget": 12,
+   "var": "x1",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    3,
+    1,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "x2",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    1,
+    3,
+    1,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "x3",
+   "k": 3,
+   "feasible": true,
+   "v_num": 227184,
+   "v_prob": 0.3452602399970821,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    3,
+    3,
+    1,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -435,
+   "delta_prob": -0.0006610861874019768
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 203607,
+   "v_prob": 0.30942936863989495,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    2,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -24012,
+   "delta_prob": -0.03649195754458912
+  },
+  {
+   "budget": 12,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 177477,
+   "v_prob": 0.26971860524492103,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 12,
+   "delta_num": -26130,
+   "delta_prob": -0.039710763394973925
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 205960,
+   "v_prob": 0.313005313005313,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 12,
+   "delta_num": -21659,
+   "delta_prob": -0.032916013179171075
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 182354,
+   "v_prob": 0.2771303692356324,
+   "best_cfg": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 12,
+   "delta_num": -23606,
+   "delta_prob": -0.03587494376968061
+  },
+  {
+   "budget": 12,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 162861,
+   "v_prob": 0.2475061093482146,
+   "best_cfg": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    0,
+    3
+   ],
+   "best_slots": 12,
+   "delta_num": -19493,
+   "delta_prob": -0.02962425988741778
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 2,
+   "feasible": true,
+   "v_num": 270205,
+   "v_prob": 0.4106409040619567,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": -18790,
+   "delta_prob": -0.028555883819041714
+  },
+  {
+   "budget": 15,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 250062,
+   "v_prob": 0.38002881423934054,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 15,
+   "delta_num": -20143,
+   "delta_prob": -0.030612089822616137
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 1,
+   "feasible": true,
+   "v_num": 272081,
+   "v_prob": 0.4134919332287753,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1
+   ],
+   "best_slots": 15,
+   "delta_num": -16914,
+   "delta_prob": -0.025704854652223073
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 2,
+   "feasible": true,
+   "v_num": 253967,
+   "v_prob": 0.3859633925423399,
+   "best_cfg": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    1,
+    2
+   ],
+   "best_slots": 15,
+   "delta_num": -18114,
+   "delta_prob": -0.027528540686435423
+  },
+  {
+   "budget": 15,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 233712,
+   "v_prob": 0.3551810920231973,
+   "best_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    3
+   ],
+   "best_slots": 15,
+   "delta_num": -20255,
+   "delta_prob": -0.030782300519142623
+  },
+  {
+   "budget": 18,
+   "var": "s_eq",
+   "k": 3,
+   "feasible": true,
+   "v_num": 306885,
+   "v_prob": 0.46638490717438086,
+   "best_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "best_slots": 18,
+   "delta_num": -3041,
+   "delta_prob": -0.004621524358366463
+  },
+  {
+   "budget": 18,
+   "var": "s_m",
+   "k": 3,
+   "feasible": true,
+   "v_num": 293765,
+   "v_prob": 0.4464459398669925,
+   "best_cfg": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    1,
+    3
+   ],
+   "best_slots": 18,
+   "delta_num": -16161,
+   "delta_prob": -0.024560491665754823
+  }
+ ]
+}

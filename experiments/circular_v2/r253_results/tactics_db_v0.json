@@ -1,0 +1,1861 @@
+{
+ "schema": "r253_tactics_v1",
+ "goal": {
+  "target": 88021907,
+  "goal_level": "G3",
+  "granted_by": 17946349,
+  "material_card": 17946349
+ },
+ "discovery_deck": {
+  "main": [
+   36521307,
+   36521307,
+   36521307,
+   17946349,
+   17946349,
+   17946349,
+   16360142,
+   16360142,
+   16360142,
+   27182739,
+   27182739,
+   27182739,
+   57160136,
+   57160136,
+   57160136,
+   80965043,
+   80965043,
+   80965043,
+   14025912,
+   14025912,
+   14025912,
+   3723262,
+   3723262,
+   3723262,
+   126218,
+   212652,
+   259314,
+   296499,
+   473469,
+   596051,
+   62279055,
+   126218,
+   212652,
+   259314,
+   296499,
+   473469,
+   596051,
+   62279055,
+   126218,
+   212652
+  ],
+  "extra": [
+   85692042,
+   88021907,
+   16926971,
+   64211118,
+   92422871,
+   60303245,
+   46947713,
+   30342076,
+   24842059,
+   59859086,
+   52698008,
+   61668670,
+   68934651,
+   39138610,
+   13203964
+  ]
+ },
+ "discovery_stats": {
+  "1": {
+   "nodes": 16754,
+   "solutions": 0,
+   "distinct_hands": 0,
+   "budget_exhausted": false,
+   "exhaustive": true,
+   "wall_s": 3.865,
+   "hands": []
+  },
+  "2": {
+   "nodes": 102393,
+   "solutions": 15,
+   "distinct_hands": 6,
+   "budget_exhausted": false,
+   "exhaustive": true,
+   "wall_s": 7.177,
+   "hands": [
+    {
+     "16360142": 1,
+     "36521307": 1
+    },
+    {
+     "17946349": 1,
+     "36521307": 1
+    },
+    {
+     "17946349": 1,
+     "57160136": 1
+    },
+    {
+     "27182739": 1,
+     "36521307": 1
+    },
+    {
+     "27182739": 1,
+     "57160136": 1
+    },
+    {
+     "36521307": 1,
+     "80965043": 1
+    }
+   ]
+  }
+ },
+ "compile_errors": [],
+ "n_solutions": 15,
+ "n_compiled": 9,
+ "n_kept": 4,
+ "n_engine_verified": 4,
+ "supports_detected": {
+  "named": {
+   "14025912": 3
+  },
+  "body_candidates": {}
+ },
+ "universe": [
+  126218,
+  212652,
+  259314,
+  296499,
+  473469,
+  596051,
+  847915,
+  981540,
+  1005587,
+  1082946,
+  1224927,
+  1259814,
+  1344018,
+  1637760,
+  1825445,
+  1918087,
+  2148918,
+  2371506,
+  2572890,
+  3723262,
+  10045474,
+  13203964,
+  14025912,
+  14558127,
+  16360142,
+  16926971,
+  17946349,
+  20455229,
+  23434538,
+  24842059,
+  25311006,
+  27182739,
+  30118811,
+  30342076,
+  36521307,
+  39138610,
+  42141493,
+  46947713,
+  52698008,
+  57160136,
+  59438930,
+  59859086,
+  60303245,
+  61668670,
+  62279055,
+  64211118,
+  65681983,
+  68934651,
+  71278040,
+  73642296,
+  74652966,
+  79015062,
+  80965043,
+  84192580,
+  85692042,
+  86605184,
+  87804365,
+  88021907,
+  89558743,
+  92422871,
+  94145021
+ ],
+ "tactics": [
+  {
+   "goal": {
+    "target": 88021907,
+    "goal_level": "G3",
+    "granted_by": 17946349,
+    "material_card": 17946349
+   },
+   "H": [
+    {
+     "slot": "h0",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 36521307,
+     "source_cid": 36521307
+    },
+    {
+     "slot": "h1",
+     "zone": "HAND",
+     "k": "match",
+     "filters": [
+      {
+       "setcards": [
+        306
+       ]
+      },
+      {
+       "normal_summonable": true
+      },
+      {
+       "level_eq": 4
+      }
+     ],
+     "role": "hand_entity",
+     "source_cid": 16360142
+    }
+   ],
+   "D": [
+    {
+     "slot": "d0",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 17946349,
+     "source_cid": 17946349
+    },
+    {
+     "slot": "d1",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 14025912,
+     "source_cid": 14025912
+    }
+   ],
+   "E": [
+    {
+     "slot": "e0",
+     "zone": "EXTRA",
+     "k": "named",
+     "cid": 88021907,
+     "source_cid": 88021907
+    }
+   ],
+   "S": {},
+   "C": {
+    "normal_summons": 1,
+    "hand_slots": 2,
+    "deck_slots": 2,
+    "extra_slots": 1,
+    "effects": [
+     36521307,
+     36521307,
+     14025912
+    ],
+    "searches": 1,
+    "revives": 1,
+    "costs": 1
+   },
+   "R": {
+    "normal_summons": 1,
+    "locks": [],
+    "grant_material": 17946349,
+    "assumptions": [],
+    "scope": [
+     "same_turn",
+     "empty_initial_field_grave",
+     "empty_opponent_field_during_plan",
+     "turn1_normal_summon_available"
+    ]
+   },
+   "A": {
+    "steps": [
+     {
+      "op": "activate",
+      "card": "@h0",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@d0",
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "normal_summon",
+      "card": "@h1"
+     },
+     {
+      "op": "trigger",
+      "card": "@h0",
+      "effect": "e2",
+      "source_zone": "MZONE",
+      "search": [
+       "@d1"
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d1",
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       "@d0"
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       "@d0",
+       "@h1",
+       "@h0"
+      ]
+     }
+    ],
+    "target": 88021907,
+    "slots": {
+     "h0": {
+      "slot": "h0",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 36521307,
+      "source_cid": 36521307
+     },
+     "h1": {
+      "slot": "h1",
+      "zone": "HAND",
+      "k": "match",
+      "filters": [
+       {
+        "setcards": [
+         306
+        ]
+       },
+       {
+        "normal_summonable": true
+       },
+       {
+        "level_eq": 4
+       }
+      ],
+      "role": "hand_entity",
+      "source_cid": 16360142
+     },
+     "d0": {
+      "slot": "d0",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 17946349,
+      "source_cid": 17946349
+     },
+     "d1": {
+      "slot": "d1",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 14025912,
+      "source_cid": 14025912
+     },
+     "e0": {
+      "slot": "e0",
+      "zone": "EXTRA",
+      "k": "named",
+      "cid": 88021907,
+      "source_cid": 88021907
+     }
+    },
+    "original_steps": [
+     {
+      "op": "activate",
+      "card": 36521307,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 17946349,
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "normal_summon",
+      "card": 16360142
+     },
+     {
+      "op": "trigger",
+      "card": 36521307,
+      "effect": "e2",
+      "source_zone": "MZONE",
+      "search": [
+       14025912
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 14025912,
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       17946349
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       17946349,
+       16360142,
+       36521307
+      ]
+     }
+    ],
+    "original_hand_req": {
+     "36521307": 1,
+     "16360142": 1
+    }
+   },
+   "sources": {
+    "H": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "D": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "E": [
+     "backward_derivation",
+     "generic_xyz_procedure",
+     "real_engine_verification"
+    ],
+    "R": [
+     "raw_lua",
+     "generic_summon_rule"
+    ],
+    "A": [
+     "r252_backward_plan",
+     "forward_entity_simulation",
+     "real_engine_verification"
+    ]
+   },
+   "meta": {
+    "source_plan_hash": "9ec7f8a860ead499189a3b427042065900c2f71697cb8e7fbe88919519e579fe",
+    "source_hand_req": {
+     "36521307": 1,
+     "16360142": 1
+    },
+    "engine_verified": true,
+    "verified_deck": null,
+    "duplicate_plans": 2,
+    "verify": {
+     "ok": true,
+     "stage": "engine",
+     "hand": [
+      36521307,
+      16360142,
+      126218,
+      212652,
+      259314
+     ],
+     "plan_hash": "9ec7f8a860ead499189a3b427042065900c2f71697cb8e7fbe88919519e579fe",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 17946349,
+         "zone": "DECK"
+        }
+       ]
+      },
+      {
+       "op": "normal_summon",
+       "card": 16360142
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "effect": "e2",
+       "source_zone": "MZONE",
+       "search": [
+        14025912
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 14025912,
+       "effect": "e1",
+       "source_zone": null,
+       "targets": [
+        17946349
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "target": 88021907,
+       "materials": [
+        17946349,
+        16360142,
+        36521307
+       ]
+      }
+     ],
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "survived": true,
+     "probe": {
+      "started": true,
+      "offered": true,
+      "used": true,
+      "negated": true,
+      "overlay_selected": null,
+      "active": true,
+      "same_turn": true,
+      "trigger_accepted": true,
+      "ev0": 32,
+      "detach_done": true,
+      "detached": "select:c36521307@p0:132:0",
+      "opp_chain": true,
+      "neg_ev0": 36
+     },
+     "mismatch": null,
+     "grant_link": {
+      "kind": "chain_activate",
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 17946349,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     }
+    }
+   },
+   "id": "05728f6203cce85f"
+  },
+  {
+   "goal": {
+    "target": 88021907,
+    "goal_level": "G3",
+    "granted_by": 17946349,
+    "material_card": 17946349
+   },
+   "H": [
+    {
+     "slot": "h0",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 36521307,
+     "source_cid": 36521307
+    },
+    {
+     "slot": "h1",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 17946349,
+     "source_cid": 17946349
+    }
+   ],
+   "D": [
+    {
+     "slot": "d0",
+     "zone": "DECK",
+     "k": "match",
+     "filters": [
+      {
+       "type_groups": [
+        {
+         "mask": 1,
+         "names": [
+          "TYPE_MONSTER"
+         ],
+         "all": false
+        }
+       ],
+       "race_groups": [],
+       "attr_groups": [],
+       "setcards": [
+        306
+       ],
+       "codes": [],
+       "not_codes": [
+        36521307
+       ],
+       "abilities": [
+        "IsAbleToGraveAsCost"
+       ],
+       "level_min": null,
+       "level_max": null,
+       "level_eq": null,
+       "rank_min": null,
+       "rank_max": null,
+       "rank_eq": null,
+       "link_min": null,
+       "link_max": null,
+       "link_eq": null,
+       "attack_min": null,
+       "attack_max": null,
+       "defense_min": null,
+       "defense_max": null,
+       "tuner": null,
+       "faceup": null,
+       "locations": [],
+       "seq_eq": null,
+       "wrapped": null,
+       "negated": [
+        36521307
+       ],
+       "or_groups": [],
+       "raw": [],
+       "unmodeled": []
+      },
+      {
+       "type_groups": [],
+       "race_groups": [
+        {
+         "names": [
+          "RACE_CYBERSE"
+         ],
+         "bits": 16777216
+        }
+       ],
+       "attr_groups": [],
+       "setcards": [],
+       "codes": [],
+       "not_codes": [],
+       "abilities": [
+        "IsCanBeSpecialSummoned"
+       ],
+       "level_min": null,
+       "level_max": null,
+       "level_eq": 4,
+       "rank_min": null,
+       "rank_max": null,
+       "rank_eq": null,
+       "link_min": null,
+       "link_max": null,
+       "link_eq": null,
+       "attack_min": null,
+       "attack_max": null,
+       "defense_min": null,
+       "defense_max": null,
+       "tuner": null,
+       "faceup": null,
+       "locations": [],
+       "seq_eq": null,
+       "wrapped": null,
+       "negated": [],
+       "or_groups": [],
+       "raw": [],
+       "unmodeled": []
+      },
+      {
+       "level_eq": 4
+      }
+     ],
+     "role": "deck_entity",
+     "source_cid": 16360142
+    }
+   ],
+   "E": [
+    {
+     "slot": "e0",
+     "zone": "EXTRA",
+     "k": "named",
+     "cid": 88021907,
+     "source_cid": 88021907
+    }
+   ],
+   "S": {},
+   "C": {
+    "normal_summons": 1,
+    "hand_slots": 2,
+    "deck_slots": 1,
+    "extra_slots": 1,
+    "effects": [
+     36521307,
+     17946349
+    ],
+    "searches": 0,
+    "revives": 1,
+    "costs": 1
+   },
+   "R": {
+    "normal_summons": 1,
+    "locks": [],
+    "grant_material": 17946349,
+    "assumptions": [
+     "ability_predicates_heuristic"
+    ],
+    "scope": [
+     "same_turn",
+     "empty_initial_field_grave",
+     "empty_opponent_field_during_plan",
+     "turn1_normal_summon_available"
+    ]
+   },
+   "A": {
+    "steps": [
+     {
+      "op": "activate",
+      "card": "@h0",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@d0",
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "normal_summon",
+      "card": "@h1"
+     },
+     {
+      "op": "trigger",
+      "card": "@h1",
+      "effect": "e1",
+      "source_zone": "MZONE",
+      "targets": [
+       "@d0"
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       "@h1",
+       "@d0",
+       "@h0"
+      ]
+     }
+    ],
+    "target": 88021907,
+    "slots": {
+     "h0": {
+      "slot": "h0",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 36521307,
+      "source_cid": 36521307
+     },
+     "h1": {
+      "slot": "h1",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 17946349,
+      "source_cid": 17946349
+     },
+     "d0": {
+      "slot": "d0",
+      "zone": "DECK",
+      "k": "match",
+      "filters": [
+       {
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ],
+        "race_groups": [],
+        "attr_groups": [],
+        "setcards": [
+         306
+        ],
+        "codes": [],
+        "not_codes": [
+         36521307
+        ],
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ],
+        "level_min": null,
+        "level_max": null,
+        "level_eq": null,
+        "rank_min": null,
+        "rank_max": null,
+        "rank_eq": null,
+        "link_min": null,
+        "link_max": null,
+        "link_eq": null,
+        "attack_min": null,
+        "attack_max": null,
+        "defense_min": null,
+        "defense_max": null,
+        "tuner": null,
+        "faceup": null,
+        "locations": [],
+        "seq_eq": null,
+        "wrapped": null,
+        "negated": [
+         36521307
+        ],
+        "or_groups": [],
+        "raw": [],
+        "unmodeled": []
+       },
+       {
+        "type_groups": [],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ],
+        "attr_groups": [],
+        "setcards": [],
+        "codes": [],
+        "not_codes": [],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_min": null,
+        "level_max": null,
+        "level_eq": 4,
+        "rank_min": null,
+        "rank_max": null,
+        "rank_eq": null,
+        "link_min": null,
+        "link_max": null,
+        "link_eq": null,
+        "attack_min": null,
+        "attack_max": null,
+        "defense_min": null,
+        "defense_max": null,
+        "tuner": null,
+        "faceup": null,
+        "locations": [],
+        "seq_eq": null,
+        "wrapped": null,
+        "negated": [],
+        "or_groups": [],
+        "raw": [],
+        "unmodeled": []
+       },
+       {
+        "level_eq": 4
+       }
+      ],
+      "role": "deck_entity",
+      "source_cid": 16360142
+     },
+     "e0": {
+      "slot": "e0",
+      "zone": "EXTRA",
+      "k": "named",
+      "cid": 88021907,
+      "source_cid": 88021907
+     }
+    },
+    "original_steps": [
+     {
+      "op": "activate",
+      "card": 36521307,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 16360142,
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "normal_summon",
+      "card": 17946349
+     },
+     {
+      "op": "trigger",
+      "card": 17946349,
+      "effect": "e1",
+      "source_zone": "MZONE",
+      "targets": [
+       16360142
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       17946349,
+       16360142,
+       36521307
+      ]
+     }
+    ],
+    "original_hand_req": {
+     "36521307": 1,
+     "17946349": 1
+    }
+   },
+   "sources": {
+    "H": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "D": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "E": [
+     "backward_derivation",
+     "generic_xyz_procedure",
+     "real_engine_verification"
+    ],
+    "R": [
+     "raw_lua",
+     "generic_summon_rule"
+    ],
+    "A": [
+     "r252_backward_plan",
+     "forward_entity_simulation",
+     "real_engine_verification"
+    ]
+   },
+   "meta": {
+    "source_plan_hash": "0047b32e8a6a2647c6f407255600acff68185b93a9675ace847250f0b314da89",
+    "source_hand_req": {
+     "36521307": 1,
+     "17946349": 1
+    },
+    "engine_verified": true,
+    "verified_deck": null,
+    "duplicate_plans": 2,
+    "verify": {
+     "ok": true,
+     "stage": "engine",
+     "hand": [
+      36521307,
+      17946349,
+      126218,
+      212652,
+      259314
+     ],
+     "plan_hash": "0047b32e8a6a2647c6f407255600acff68185b93a9675ace847250f0b314da89",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 16360142,
+         "zone": "DECK"
+        }
+       ]
+      },
+      {
+       "op": "normal_summon",
+       "card": 17946349
+      },
+      {
+       "op": "trigger",
+       "card": 17946349,
+       "effect": "e1",
+       "source_zone": "MZONE",
+       "targets": [
+        16360142
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "target": 88021907,
+       "materials": [
+        17946349,
+        16360142,
+        36521307
+       ]
+      }
+     ],
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "survived": true,
+     "probe": {
+      "started": true,
+      "offered": true,
+      "used": true,
+      "negated": true,
+      "overlay_selected": null,
+      "active": true,
+      "same_turn": true,
+      "trigger_accepted": true,
+      "ev0": 26,
+      "detach_done": true,
+      "detached": "select:c36521307@p0:132:0",
+      "opp_chain": true,
+      "neg_ev0": 30
+     },
+     "mismatch": null,
+     "grant_link": {
+      "kind": "chain_activate",
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 17946349,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     }
+    }
+   },
+   "id": "18934949e56550c0"
+  },
+  {
+   "goal": {
+    "target": 88021907,
+    "goal_level": "G3",
+    "granted_by": 17946349,
+    "material_card": 17946349
+   },
+   "H": [
+    {
+     "slot": "h0",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 27182739,
+     "source_cid": 27182739
+    },
+    {
+     "slot": "h1",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 57160136,
+     "source_cid": 57160136
+    }
+   ],
+   "D": [
+    {
+     "slot": "d0",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 36521307,
+     "source_cid": 36521307
+    },
+    {
+     "slot": "d1",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 17946349,
+     "source_cid": 17946349
+    },
+    {
+     "slot": "d2",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 14025912,
+     "source_cid": 14025912
+    }
+   ],
+   "E": [
+    {
+     "slot": "e0",
+     "zone": "EXTRA",
+     "k": "named",
+     "cid": 88021907,
+     "source_cid": 88021907
+    }
+   ],
+   "S": {},
+   "C": {
+    "normal_summons": 0,
+    "hand_slots": 2,
+    "deck_slots": 3,
+    "extra_slots": 1,
+    "effects": [
+     57160136,
+     36521307,
+     27182739,
+     36521307,
+     14025912
+    ],
+    "searches": 2,
+    "revives": 1,
+    "costs": 2
+   },
+   "R": {
+    "normal_summons": 0,
+    "locks": [
+     {
+      "card": 27182739,
+      "scope": "EXTRA",
+      "allowed_races": 16777216,
+      "fn": "splimit",
+      "effect": "e1"
+     }
+    ],
+    "grant_material": 17946349,
+    "assumptions": [],
+    "scope": [
+     "same_turn",
+     "empty_initial_field_grave",
+     "empty_opponent_field_during_plan",
+     "turn1_normal_summon_available"
+    ]
+   },
+   "A": {
+    "steps": [
+     {
+      "op": "activate",
+      "card": "@h1",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@h0",
+        "zone": "HAND"
+       }
+      ],
+      "search": [
+       "@d0"
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d0",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@d1",
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@h0",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "costs": []
+     },
+     {
+      "op": "trigger",
+      "card": "@d0",
+      "effect": "e3",
+      "source_zone": "MZONE",
+      "search": [
+       "@d2"
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d2",
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       "@d1"
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       "@d1",
+       "@h0",
+       "@d0"
+      ]
+     }
+    ],
+    "target": 88021907,
+    "slots": {
+     "h0": {
+      "slot": "h0",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 27182739,
+      "source_cid": 27182739
+     },
+     "h1": {
+      "slot": "h1",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 57160136,
+      "source_cid": 57160136
+     },
+     "d0": {
+      "slot": "d0",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 36521307,
+      "source_cid": 36521307
+     },
+     "d1": {
+      "slot": "d1",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 17946349,
+      "source_cid": 17946349
+     },
+     "d2": {
+      "slot": "d2",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 14025912,
+      "source_cid": 14025912
+     },
+     "e0": {
+      "slot": "e0",
+      "zone": "EXTRA",
+      "k": "named",
+      "cid": 88021907,
+      "source_cid": 88021907
+     }
+    },
+    "original_steps": [
+     {
+      "op": "activate",
+      "card": 57160136,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 27182739,
+        "zone": "HAND"
+       }
+      ],
+      "search": [
+       36521307
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 36521307,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 17946349,
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 27182739,
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "costs": []
+     },
+     {
+      "op": "trigger",
+      "card": 36521307,
+      "effect": "e3",
+      "source_zone": "MZONE",
+      "search": [
+       14025912
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 14025912,
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       17946349
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       17946349,
+       27182739,
+       36521307
+      ]
+     }
+    ],
+    "original_hand_req": {
+     "27182739": 1,
+     "57160136": 1
+    }
+   },
+   "sources": {
+    "H": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "D": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "E": [
+     "backward_derivation",
+     "generic_xyz_procedure",
+     "real_engine_verification"
+    ],
+    "R": [
+     "raw_lua",
+     "generic_summon_rule"
+    ],
+    "A": [
+     "r252_backward_plan",
+     "forward_entity_simulation",
+     "real_engine_verification"
+    ]
+   },
+   "meta": {
+    "source_plan_hash": "b6a6dffa1aac4d0721f969a616f9e866a6e2caff6f928378f900c09f91469073",
+    "source_hand_req": {
+     "27182739": 1,
+     "57160136": 1
+    },
+    "engine_verified": true,
+    "verified_deck": null,
+    "verify": {
+     "ok": true,
+     "stage": "engine",
+     "hand": [
+      27182739,
+      57160136,
+      126218,
+      212652,
+      259314
+     ],
+     "plan_hash": "b6a6dffa1aac4d0721f969a616f9e866a6e2caff6f928378f900c09f91469073",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 57160136,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "zone": "HAND"
+        }
+       ],
+       "search": [
+        36521307
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 36521307,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 17946349,
+         "zone": "DECK"
+        }
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 27182739,
+       "effect": "e1",
+       "source_zone": "GRAVE",
+       "costs": []
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "effect": "e3",
+       "source_zone": "MZONE",
+       "search": [
+        14025912
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 14025912,
+       "effect": "e1",
+       "source_zone": null,
+       "targets": [
+        17946349
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "target": 88021907,
+       "materials": [
+        17946349,
+        27182739,
+        36521307
+       ]
+      }
+     ],
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "survived": true,
+     "probe": {
+      "started": true,
+      "offered": true,
+      "used": true,
+      "negated": true,
+      "overlay_selected": null,
+      "active": true,
+      "same_turn": true,
+      "trigger_accepted": true,
+      "ev0": 42,
+      "detach_done": true,
+      "detached": "select:c36521307@p0:132:0",
+      "opp_chain": true,
+      "neg_ev0": 46
+     },
+     "mismatch": null,
+     "grant_link": {
+      "kind": "chain_activate",
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 17946349,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     }
+    }
+   },
+   "id": "70a5281741d1289b"
+  },
+  {
+   "goal": {
+    "target": 88021907,
+    "goal_level": "G3",
+    "granted_by": 17946349,
+    "material_card": 17946349
+   },
+   "H": [
+    {
+     "slot": "h0",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 17946349,
+     "source_cid": 17946349
+    },
+    {
+     "slot": "h1",
+     "zone": "HAND",
+     "k": "named",
+     "cid": 57160136,
+     "source_cid": 57160136
+    }
+   ],
+   "D": [
+    {
+     "slot": "d0",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 36521307,
+     "source_cid": 36521307
+    },
+    {
+     "slot": "d1",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 27182739,
+     "source_cid": 27182739
+    },
+    {
+     "slot": "d2",
+     "zone": "DECK",
+     "k": "named",
+     "cid": 14025912,
+     "source_cid": 14025912
+    }
+   ],
+   "E": [
+    {
+     "slot": "e0",
+     "zone": "EXTRA",
+     "k": "named",
+     "cid": 88021907,
+     "source_cid": 88021907
+    }
+   ],
+   "S": {},
+   "C": {
+    "normal_summons": 0,
+    "hand_slots": 2,
+    "deck_slots": 3,
+    "extra_slots": 1,
+    "effects": [
+     57160136,
+     36521307,
+     27182739,
+     36521307,
+     14025912
+    ],
+    "searches": 2,
+    "revives": 1,
+    "costs": 2
+   },
+   "R": {
+    "normal_summons": 0,
+    "locks": [
+     {
+      "card": 27182739,
+      "scope": "EXTRA",
+      "allowed_races": 16777216,
+      "fn": "splimit",
+      "effect": "e1"
+     }
+    ],
+    "grant_material": 17946349,
+    "assumptions": [],
+    "scope": [
+     "same_turn",
+     "empty_initial_field_grave",
+     "empty_opponent_field_during_plan",
+     "turn1_normal_summon_available"
+    ]
+   },
+   "A": {
+    "steps": [
+     {
+      "op": "activate",
+      "card": "@h1",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@h0",
+        "zone": "HAND"
+       }
+      ],
+      "search": [
+       "@d0"
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d0",
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": "@d1",
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d1",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "costs": []
+     },
+     {
+      "op": "trigger",
+      "card": "@d0",
+      "effect": "e3",
+      "source_zone": "MZONE",
+      "search": [
+       "@d2"
+      ]
+     },
+     {
+      "op": "activate",
+      "card": "@d2",
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       "@h0"
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       "@h0",
+       "@d1",
+       "@d0"
+      ]
+     }
+    ],
+    "target": 88021907,
+    "slots": {
+     "h0": {
+      "slot": "h0",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 17946349,
+      "source_cid": 17946349
+     },
+     "h1": {
+      "slot": "h1",
+      "zone": "HAND",
+      "k": "named",
+      "cid": 57160136,
+      "source_cid": 57160136
+     },
+     "d0": {
+      "slot": "d0",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 36521307,
+      "source_cid": 36521307
+     },
+     "d1": {
+      "slot": "d1",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 27182739,
+      "source_cid": 27182739
+     },
+     "d2": {
+      "slot": "d2",
+      "zone": "DECK",
+      "k": "named",
+      "cid": 14025912,
+      "source_cid": 14025912
+     },
+     "e0": {
+      "slot": "e0",
+      "zone": "EXTRA",
+      "k": "named",
+      "cid": 88021907,
+      "source_cid": 88021907
+     }
+    },
+    "original_steps": [
+     {
+      "op": "activate",
+      "card": 57160136,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 17946349,
+        "zone": "HAND"
+       }
+      ],
+      "search": [
+       36521307
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 36521307,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 27182739,
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 27182739,
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "costs": []
+     },
+     {
+      "op": "trigger",
+      "card": 36521307,
+      "effect": "e3",
+      "source_zone": "MZONE",
+      "search": [
+       14025912
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 14025912,
+      "effect": "e1",
+      "source_zone": null,
+      "targets": [
+       17946349
+      ]
+     },
+     {
+      "op": "xyz_summon",
+      "target": 88021907,
+      "materials": [
+       17946349,
+       27182739,
+       36521307
+      ]
+     }
+    ],
+    "original_hand_req": {
+     "17946349": 1,
+     "57160136": 1
+    }
+   },
+   "sources": {
+    "H": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "D": [
+     "backward_derivation",
+     "entity_trace",
+     "lua_v2_filter"
+    ],
+    "E": [
+     "backward_derivation",
+     "generic_xyz_procedure",
+     "real_engine_verification"
+    ],
+    "R": [
+     "raw_lua",
+     "generic_summon_rule"
+    ],
+    "A": [
+     "r252_backward_plan",
+     "forward_entity_simulation",
+     "real_engine_verification"
+    ]
+   },
+   "meta": {
+    "source_plan_hash": "bc9f61832f1e62db0587d08991fd37889a19b5433576fb2cf36dda38fb723ce4",
+    "source_hand_req": {
+     "17946349": 1,
+     "57160136": 1
+    },
+    "engine_verified": true,
+    "verified_deck": null,
+    "verify": {
+     "ok": true,
+     "stage": "engine",
+     "hand": [
+      17946349,
+      57160136,
+      126218,
+      212652,
+      259314
+     ],
+     "plan_hash": "bc9f61832f1e62db0587d08991fd37889a19b5433576fb2cf36dda38fb723ce4",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 57160136,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 17946349,
+         "zone": "HAND"
+        }
+       ],
+       "search": [
+        36521307
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 36521307,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "zone": "DECK"
+        }
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 27182739,
+       "effect": "e1",
+       "source_zone": "GRAVE",
+       "costs": []
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "effect": "e3",
+       "source_zone": "MZONE",
+       "search": [
+        14025912
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 14025912,
+       "effect": "e1",
+       "source_zone": null,
+       "targets": [
+        17946349
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "target": 88021907,
+       "materials": [
+        17946349,
+        27182739,
+        36521307
+       ]
+      }
+     ],
+     "g1": true,
+     "g2": true,
+     "g3": true,
+     "survived": true,
+     "probe": {
+      "started": true,
+      "offered": true,
+      "used": true,
+      "negated": true,
+      "overlay_selected": null,
+      "active": true,
+      "same_turn": true,
+      "trigger_accepted": true,
+      "ev0": 42,
+      "detach_done": true,
+      "detached": "select:c36521307@p0:132:0",
+      "opp_chain": true,
+      "neg_ev0": 46
+     },
+     "mismatch": null,
+     "grant_link": {
+      "kind": "chain_activate",
+      "code": 88021907,
+      "controller": 0,
+      "desc_code": 17946349,
+      "info": {
+       "player": 0,
+       "location": 4,
+       "sequence": 0,
+       "position": 1
+      }
+     }
+    }
+   },
+   "id": "1b505d491a5a58e7"
+  }
+ ],
+ "elapsed_s": 11.61,
+ "version": "b3cf37f0bd2d42ad"
+}

@@ -1,0 +1,2035 @@
+{
+ "schema": "r253_engine_eval_v1",
+ "frozen_versions": {
+  "full31": "d887d5278a253b89",
+  "v0": "b3cf37f0bd2d42ad",
+  "iter24": "6fd5363661783caf"
+ },
+ "seeds": {
+  "calibration": {
+   "seed": 25301,
+   "n_per_deck": 100,
+   "summary": {
+    "addon_12": {
+     "n": 100,
+     "model_positive": 28,
+     "model_negative": 72,
+     "model_unknown": 0,
+     "h_pattern_any": 28,
+     "engine_success": 28,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 28,
+      "n": 100,
+      "rate": 0.28,
+      "ci95": [
+       0.2013955916759837,
+       0.37488212361345724
+      ]
+     },
+     "engine_success_rate": {
+      "k": 28,
+      "n": 100,
+      "rate": 0.28,
+      "ci95": [
+       0.2013955916759837,
+       0.37488212361345724
+      ]
+     },
+     "bounds": {
+      "lower": 0.28,
+      "upper": 0.28
+     },
+     "exact": {
+      "num": 228460,
+      "den": 658008
+     },
+     "exact_prob": 0.34719942614679455,
+     "engine_success_given_positive": {
+      "k": 28,
+      "n": 28,
+      "rate": 1.0,
+      "ci95": [
+       0.8793527963418923,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 22,
+      "only_a": 0,
+      "only_b": 6,
+      "neither": 72,
+      "rate_a": 0.22,
+      "rate_b": 0.28,
+      "diff": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 28,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 72,
+      "rate_a": 0.28,
+      "rate_b": 0.28,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 22,
+      "only_a": 0,
+      "only_b": 6,
+      "neither": 72,
+      "rate_a": 0.22,
+      "rate_b": 0.28,
+      "diff": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ]
+     }
+    },
+    "base_original": {
+     "n": 100,
+     "model_positive": 20,
+     "model_negative": 80,
+     "model_unknown": 0,
+     "h_pattern_any": 20,
+     "engine_success": 20,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 20,
+      "n": 100,
+      "rate": 0.2,
+      "ci95": [
+       0.1333659225590988,
+       0.28883096192650237
+      ]
+     },
+     "engine_success_rate": {
+      "k": 20,
+      "n": 100,
+      "rate": 0.2,
+      "ci95": [
+       0.1333659225590988,
+       0.28883096192650237
+      ]
+     },
+     "bounds": {
+      "lower": 0.2,
+      "upper": 0.2
+     },
+     "exact": {
+      "num": 129608,
+      "den": 658008
+     },
+     "exact_prob": 0.19697024960182855,
+     "engine_success_given_positive": {
+      "k": 20,
+      "n": 20,
+      "rate": 1.0,
+      "ci95": [
+       0.8388698745050667,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 16,
+      "only_a": 0,
+      "only_b": 4,
+      "neither": 80,
+      "rate_a": 0.16,
+      "rate_b": 0.2,
+      "diff": 0.04,
+      "ci95": [
+       0.01,
+       0.08
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 20,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 80,
+      "rate_a": 0.2,
+      "rate_b": 0.2,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 16,
+      "only_a": 0,
+      "only_b": 4,
+      "neither": 80,
+      "rate_a": 0.16,
+      "rate_b": 0.2,
+      "diff": 0.04,
+      "ci95": [
+       0.01,
+       0.08
+      ]
+     }
+    },
+    "copy1_7": {
+     "n": 100,
+     "model_positive": 8,
+     "model_negative": 92,
+     "model_unknown": 0,
+     "h_pattern_any": 8,
+     "engine_success": 8,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 8,
+      "n": 100,
+      "rate": 0.08,
+      "ci95": [
+       0.04109296948581091,
+       0.14998266879403072
+      ]
+     },
+     "engine_success_rate": {
+      "k": 8,
+      "n": 100,
+      "rate": 0.08,
+      "ci95": [
+       0.04109296948581091,
+       0.14998266879403072
+      ]
+     },
+     "bounds": {
+      "lower": 0.08,
+      "upper": 0.08
+     },
+     "exact": {
+      "num": 52997,
+      "den": 658008
+     },
+     "exact_prob": 0.0805415739626266,
+     "engine_success_given_positive": {
+      "k": 8,
+      "n": 8,
+      "rate": 1.0,
+      "ci95": [
+       0.6755843804891231,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 5,
+      "only_a": 0,
+      "only_b": 3,
+      "neither": 92,
+      "rate_a": 0.05,
+      "rate_b": 0.08,
+      "diff": 0.03,
+      "ci95": [
+       0.0,
+       0.07
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 8,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 92,
+      "rate_a": 0.08,
+      "rate_b": 0.08,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "high_16": {
+     "n": 100,
+     "model_positive": 40,
+     "model_negative": 60,
+     "model_unknown": 0,
+     "h_pattern_any": 40,
+     "engine_success": 40,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 40,
+      "n": 100,
+      "rate": 0.4,
+      "ci95": [
+       0.3093997461136028,
+       0.4979992153815976
+      ]
+     },
+     "engine_success_rate": {
+      "k": 40,
+      "n": 100,
+      "rate": 0.4,
+      "ci95": [
+       0.3093997461136028,
+       0.4979992153815976
+      ]
+     },
+     "bounds": {
+      "lower": 0.4,
+      "upper": 0.4
+     },
+     "exact": {
+      "num": 306885,
+      "den": 658008
+     },
+     "exact_prob": 0.46638490717438086,
+     "engine_success_given_positive": {
+      "k": 40,
+      "n": 40,
+      "rate": 1.0,
+      "ci95": [
+       0.9123754607496077,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 31,
+      "only_a": 0,
+      "only_b": 9,
+      "neither": 60,
+      "rate_a": 0.31,
+      "rate_b": 0.4,
+      "diff": 0.09,
+      "ci95": [
+       0.04,
+       0.15
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 40,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 60,
+      "rate_a": 0.4,
+      "rate_b": 0.4,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "low_8": {
+     "n": 100,
+     "model_positive": 17,
+     "model_negative": 83,
+     "model_unknown": 0,
+     "h_pattern_any": 18,
+     "engine_success": 17,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 17,
+      "n": 100,
+      "rate": 0.17,
+      "ci95": [
+       0.10893476059773155,
+       0.25548181233642975
+      ]
+     },
+     "engine_success_rate": {
+      "k": 17,
+      "n": 100,
+      "rate": 0.17,
+      "ci95": [
+       0.10893476059773155,
+       0.25548181233642975
+      ]
+     },
+     "bounds": {
+      "lower": 0.17,
+      "upper": 0.17
+     },
+     "exact": {
+      "num": 133070,
+      "den": 658008
+     },
+     "exact_prob": 0.2022315838105312,
+     "engine_success_given_positive": {
+      "k": 17,
+      "n": 17,
+      "rate": 1.0,
+      "ci95": [
+       0.8156763396284354,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 6,
+      "only_a": 0,
+      "only_b": 11,
+      "neither": 83,
+      "rate_a": 0.06,
+      "rate_b": 0.17,
+      "diff": 0.11,
+      "ci95": [
+       0.05,
+       0.17
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 17,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 83,
+      "rate_a": 0.17,
+      "rate_b": 0.17,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "max_21": {
+     "n": 100,
+     "model_positive": 41,
+     "model_negative": 59,
+     "model_unknown": 0,
+     "h_pattern_any": 41,
+     "engine_success": 41,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 41,
+      "n": 100,
+      "rate": 0.41,
+      "ci95": [
+       0.31867157095664655,
+       0.5079874943890338
+      ]
+     },
+     "engine_success_rate": {
+      "k": 41,
+      "n": 100,
+      "rate": 0.41,
+      "ci95": [
+       0.31867157095664655,
+       0.5079874943890338
+      ]
+     },
+     "bounds": {
+      "lower": 0.41,
+      "upper": 0.41
+     },
+     "exact": {
+      "num": 318837,
+      "den": 658008
+     },
+     "exact_prob": 0.4845488200751359,
+     "engine_success_given_positive": {
+      "k": 41,
+      "n": 41,
+      "rate": 1.0,
+      "ci95": [
+       0.9143295511310926,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 34,
+      "only_a": 0,
+      "only_b": 7,
+      "neither": 59,
+      "rate_a": 0.34,
+      "rate_b": 0.41,
+      "diff": 0.07,
+      "ci95": [
+       0.03,
+       0.12
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 41,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 59,
+      "rate_a": 0.41,
+      "rate_b": 0.41,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 34,
+      "only_a": 0,
+      "only_b": 7,
+      "neither": 59,
+      "rate_a": 0.34,
+      "rate_b": 0.41,
+      "diff": 0.07,
+      "ci95": [
+       0.03,
+       0.12
+      ]
+     }
+    },
+    "med_12": {
+     "n": 100,
+     "model_positive": 28,
+     "model_negative": 72,
+     "model_unknown": 0,
+     "h_pattern_any": 28,
+     "engine_success": 28,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 28,
+      "n": 100,
+      "rate": 0.28,
+      "ci95": [
+       0.2013955916759837,
+       0.37488212361345724
+      ]
+     },
+     "engine_success_rate": {
+      "k": 28,
+      "n": 100,
+      "rate": 0.28,
+      "ci95": [
+       0.2013955916759837,
+       0.37488212361345724
+      ]
+     },
+     "bounds": {
+      "lower": 0.28,
+      "upper": 0.28
+     },
+     "exact": {
+      "num": 227619,
+      "den": 658008
+     },
+     "exact_prob": 0.34592132618448407,
+     "engine_success_given_positive": {
+      "k": 28,
+      "n": 28,
+      "rate": 1.0,
+      "ci95": [
+       0.8793527963418923,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 21,
+      "only_a": 0,
+      "only_b": 7,
+      "neither": 72,
+      "rate_a": 0.21,
+      "rate_b": 0.28,
+      "diff": 0.07,
+      "ci95": [
+       0.03,
+       0.12
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 28,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 72,
+      "rate_a": 0.28,
+      "rate_b": 0.28,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 21,
+      "only_a": 0,
+      "only_b": 7,
+      "neither": 72,
+      "rate_a": 0.21,
+      "rate_b": 0.28,
+      "diff": 0.07,
+      "ci95": [
+       0.03,
+       0.12
+      ]
+     }
+    }
+   },
+   "solver_samples": [
+    {
+     "deck": "base_original",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      10045474,
+      10045474,
+      14558127,
+      20455229,
+      73642296
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "base_original",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      3723262,
+      14025912,
+      25311006,
+      74652966,
+      79015062
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "low_8",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      126218,
+      212652,
+      259314,
+      473469,
+      2371506
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "low_8",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      212652,
+      847915,
+      2572890,
+      17946349
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "med_12",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      126218,
+      212652,
+      259314,
+      473469,
+      16360142
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "med_12",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      212652,
+      847915,
+      17946349,
+      27182739
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "high_16",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      126218,
+      212652,
+      259314,
+      473469,
+      17946349
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "high_16",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      212652,
+      1005587,
+      27182739,
+      27182739
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "copy1_7",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      126218,
+      212652,
+      259314,
+      473469,
+      2148918
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "copy1_7",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      212652,
+      847915,
+      2371506,
+      2572890
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "max_21",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      212652,
+      259314,
+      596051,
+      1082946,
+      17946349
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "max_21",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      296499,
+      1637760,
+      27182739,
+      27182739
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "addon_12",
+     "seed": 25301,
+     "hand_idx": 0,
+     "hand": [
+      126218,
+      212652,
+      259314,
+      473469,
+      17946349
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    },
+    {
+     "deck": "addon_12",
+     "seed": 25301,
+     "hand_idx": 1,
+     "hand": [
+      126218,
+      212652,
+      847915,
+      17946349,
+      27182739
+     ],
+     "search": {
+      "found": 0,
+      "ok": false,
+      "tried": 0
+     }
+    }
+   ]
+  },
+  "final_validation": {
+   "seed": 25399,
+   "n_per_deck": 100,
+   "summary": {
+    "addon_12": {
+     "n": 100,
+     "model_positive": 39,
+     "model_negative": 61,
+     "model_unknown": 0,
+     "h_pattern_any": 39,
+     "engine_success": 39,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 39,
+      "n": 100,
+      "rate": 0.39,
+      "ci95": [
+       0.300167219319702,
+       0.48797163832501844
+      ]
+     },
+     "engine_success_rate": {
+      "k": 39,
+      "n": 100,
+      "rate": 0.39,
+      "ci95": [
+       0.300167219319702,
+       0.48797163832501844
+      ]
+     },
+     "bounds": {
+      "lower": 0.39,
+      "upper": 0.39
+     },
+     "exact": {
+      "num": 228460,
+      "den": 658008
+     },
+     "exact_prob": 0.34719942614679455,
+     "engine_success_given_positive": {
+      "k": 39,
+      "n": 39,
+      "rate": 1.0,
+      "ci95": [
+       0.9103301463997611,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 21,
+      "only_a": 0,
+      "only_b": 18,
+      "neither": 61,
+      "rate_a": 0.21,
+      "rate_b": 0.39,
+      "diff": 0.18,
+      "ci95": [
+       0.11,
+       0.26
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 39,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 61,
+      "rate_a": 0.39,
+      "rate_b": 0.39,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 21,
+      "only_a": 0,
+      "only_b": 18,
+      "neither": 61,
+      "rate_a": 0.21,
+      "rate_b": 0.39,
+      "diff": 0.18,
+      "ci95": [
+       0.11,
+       0.26
+      ]
+     }
+    },
+    "base_original": {
+     "n": 100,
+     "model_positive": 17,
+     "model_negative": 83,
+     "model_unknown": 0,
+     "h_pattern_any": 17,
+     "engine_success": 17,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 17,
+      "n": 100,
+      "rate": 0.17,
+      "ci95": [
+       0.10893476059773155,
+       0.25548181233642975
+      ]
+     },
+     "engine_success_rate": {
+      "k": 17,
+      "n": 100,
+      "rate": 0.17,
+      "ci95": [
+       0.10893476059773155,
+       0.25548181233642975
+      ]
+     },
+     "bounds": {
+      "lower": 0.17,
+      "upper": 0.17
+     },
+     "exact": {
+      "num": 129608,
+      "den": 658008
+     },
+     "exact_prob": 0.19697024960182855,
+     "engine_success_given_positive": {
+      "k": 17,
+      "n": 17,
+      "rate": 1.0,
+      "ci95": [
+       0.8156763396284354,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 11,
+      "only_a": 0,
+      "only_b": 6,
+      "neither": 83,
+      "rate_a": 0.11,
+      "rate_b": 0.17,
+      "diff": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 17,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 83,
+      "rate_a": 0.17,
+      "rate_b": 0.17,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 11,
+      "only_a": 0,
+      "only_b": 6,
+      "neither": 83,
+      "rate_a": 0.11,
+      "rate_b": 0.17,
+      "diff": 0.06,
+      "ci95": [
+       0.02,
+       0.11
+      ]
+     }
+    },
+    "copy1_7": {
+     "n": 100,
+     "model_positive": 9,
+     "model_negative": 91,
+     "model_unknown": 0,
+     "h_pattern_any": 9,
+     "engine_success": 9,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 9,
+      "n": 100,
+      "rate": 0.09,
+      "ci95": [
+       0.04807199516388488,
+       0.16226374696643667
+      ]
+     },
+     "engine_success_rate": {
+      "k": 9,
+      "n": 100,
+      "rate": 0.09,
+      "ci95": [
+       0.04807199516388488,
+       0.16226374696643667
+      ]
+     },
+     "bounds": {
+      "lower": 0.09,
+      "upper": 0.09
+     },
+     "exact": {
+      "num": 52997,
+      "den": 658008
+     },
+     "exact_prob": 0.0805415739626266,
+     "engine_success_given_positive": {
+      "k": 9,
+      "n": 9,
+      "rate": 1.0,
+      "ci95": [
+       0.7008472464490407,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 4,
+      "only_a": 0,
+      "only_b": 5,
+      "neither": 91,
+      "rate_a": 0.04,
+      "rate_b": 0.09,
+      "diff": 0.05,
+      "ci95": [
+       0.01,
+       0.1
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 9,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 91,
+      "rate_a": 0.09,
+      "rate_b": 0.09,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "high_16": {
+     "n": 100,
+     "model_positive": 53,
+     "model_negative": 47,
+     "model_unknown": 0,
+     "h_pattern_any": 53,
+     "engine_success": 53,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 53,
+      "n": 100,
+      "rate": 0.53,
+      "ci95": [
+       0.4328868313724773,
+       0.6248934801789626
+      ]
+     },
+     "engine_success_rate": {
+      "k": 53,
+      "n": 100,
+      "rate": 0.53,
+      "ci95": [
+       0.4328868313724773,
+       0.6248934801789626
+      ]
+     },
+     "bounds": {
+      "lower": 0.53,
+      "upper": 0.53
+     },
+     "exact": {
+      "num": 306885,
+      "den": 658008
+     },
+     "exact_prob": 0.46638490717438086,
+     "engine_success_given_positive": {
+      "k": 53,
+      "n": 53,
+      "rate": 1.0,
+      "ci95": [
+       0.9324156955469234,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 39,
+      "only_a": 0,
+      "only_b": 14,
+      "neither": 47,
+      "rate_a": 0.39,
+      "rate_b": 0.53,
+      "diff": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 53,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 47,
+      "rate_a": 0.53,
+      "rate_b": 0.53,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "low_8": {
+     "n": 100,
+     "model_positive": 25,
+     "model_negative": 75,
+     "model_unknown": 0,
+     "h_pattern_any": 26,
+     "engine_success": 25,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 25,
+      "n": 100,
+      "rate": 0.25,
+      "ci95": [
+       0.1754509400372426,
+       0.3430464637007583
+      ]
+     },
+     "engine_success_rate": {
+      "k": 25,
+      "n": 100,
+      "rate": 0.25,
+      "ci95": [
+       0.1754509400372426,
+       0.3430464637007583
+      ]
+     },
+     "bounds": {
+      "lower": 0.25,
+      "upper": 0.25
+     },
+     "exact": {
+      "num": 133070,
+      "den": 658008
+     },
+     "exact_prob": 0.2022315838105312,
+     "engine_success_given_positive": {
+      "k": 25,
+      "n": 25,
+      "rate": 1.0,
+      "ci95": [
+       0.8668035060468213,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 7,
+      "only_a": 0,
+      "only_b": 18,
+      "neither": 75,
+      "rate_a": 0.07,
+      "rate_b": 0.25,
+      "diff": 0.18,
+      "ci95": [
+       0.11,
+       0.26
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 25,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 75,
+      "rate_a": 0.25,
+      "rate_b": 0.25,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "max_21": {
+     "n": 100,
+     "model_positive": 56,
+     "model_negative": 44,
+     "model_unknown": 0,
+     "h_pattern_any": 56,
+     "engine_success": 56,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 56,
+      "n": 100,
+      "rate": 0.56,
+      "ci95": [
+       0.4622792771125631,
+       0.6532813459903167
+      ]
+     },
+     "engine_success_rate": {
+      "k": 56,
+      "n": 100,
+      "rate": 0.56,
+      "ci95": [
+       0.4622792771125631,
+       0.6532813459903167
+      ]
+     },
+     "bounds": {
+      "lower": 0.56,
+      "upper": 0.56
+     },
+     "exact": {
+      "num": 318837,
+      "den": 658008
+     },
+     "exact_prob": 0.4845488200751359,
+     "engine_success_given_positive": {
+      "k": 56,
+      "n": 56,
+      "rate": 1.0,
+      "ci95": [
+       0.9358038555118846,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 40,
+      "only_a": 0,
+      "only_b": 16,
+      "neither": 44,
+      "rate_a": 0.4,
+      "rate_b": 0.56,
+      "diff": 0.16,
+      "ci95": [
+       0.09,
+       0.23
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 56,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 44,
+      "rate_a": 0.56,
+      "rate_b": 0.56,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 40,
+      "only_a": 0,
+      "only_b": 16,
+      "neither": 44,
+      "rate_a": 0.4,
+      "rate_b": 0.56,
+      "diff": 0.16,
+      "ci95": [
+       0.09,
+       0.23
+      ]
+     }
+    },
+    "med_12": {
+     "n": 100,
+     "model_positive": 39,
+     "model_negative": 61,
+     "model_unknown": 0,
+     "h_pattern_any": 39,
+     "engine_success": 39,
+     "engine_fail": 0,
+     "engine_unknown": 0,
+     "replan_ok": 0,
+     "model_positive_rate": {
+      "k": 39,
+      "n": 100,
+      "rate": 0.39,
+      "ci95": [
+       0.300167219319702,
+       0.48797163832501844
+      ]
+     },
+     "engine_success_rate": {
+      "k": 39,
+      "n": 100,
+      "rate": 0.39,
+      "ci95": [
+       0.300167219319702,
+       0.48797163832501844
+      ]
+     },
+     "bounds": {
+      "lower": 0.39,
+      "upper": 0.39
+     },
+     "exact": {
+      "num": 227619,
+      "den": 658008
+     },
+     "exact_prob": 0.34592132618448407,
+     "engine_success_given_positive": {
+      "k": 39,
+      "n": 39,
+      "rate": 1.0,
+      "ci95": [
+       0.9103301463997611,
+       1.0
+      ]
+     },
+     "mismatches": [],
+     "paired_model_full_vs_v0": {
+      "n": 100,
+      "both": 25,
+      "only_a": 0,
+      "only_b": 14,
+      "neither": 61,
+      "rate_a": 0.25,
+      "rate_b": 0.39,
+      "diff": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ]
+     },
+     "paired_model_full_vs_iter": {
+      "n": 100,
+      "both": 39,
+      "only_a": 0,
+      "only_b": 0,
+      "neither": 61,
+      "rate_a": 0.39,
+      "rate_b": 0.39,
+      "diff": 0.0,
+      "ci95": [
+       0.0,
+       0.0
+      ]
+     },
+     "paired_engine_full_vs_v0": {
+      "n": 100,
+      "both": 25,
+      "only_a": 0,
+      "only_b": 14,
+      "neither": 61,
+      "rate_a": 0.25,
+      "rate_b": 0.39,
+      "diff": 0.14,
+      "ci95": [
+       0.08,
+       0.21
+      ]
+     }
+    }
+   },
+   "solver_samples": []
+  }
+ },
+ "categories": {
+  "A_known_success": [
+   {
+    "deck": "base_original",
+    "hand": [
+     36521307,
+     16360142,
+     3723262,
+     10045474,
+     10045474
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "low_8",
+    "hand": [
+     36521307,
+     17946349,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "18934949e56550c0",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "med_12",
+    "hand": [
+     36521307,
+     16360142,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "high_16",
+    "hand": [
+     36521307,
+     16360142,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "copy1_7",
+    "hand": [
+     36521307,
+     16360142,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "max_21",
+    "hand": [
+     36521307,
+     16360142,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "addon_12",
+    "hand": [
+     36521307,
+     16360142,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": "05728f6203cce85f",
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   }
+  ],
+  "C_uncovered": [
+   {
+    "deck": "base_original",
+    "hand": [
+     10045474,
+     10045474,
+     14558127,
+     14558127,
+     14558127
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "low_8",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "med_12",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "high_16",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "copy1_7",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "max_21",
+    "hand": [
+     126218,
+     212652,
+     259314,
+     296499,
+     473469
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "addon_12",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   }
+  ],
+  "E_duplicate": [
+   {
+    "deck": "base_original",
+    "hand": [
+     36521307,
+     36521307,
+     3723262,
+     10045474,
+     14025912
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "613940b3d3a2d3e1",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "low_8",
+    "hand": [
+     36521307,
+     36521307,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "med_12",
+    "hand": [
+     36521307,
+     36521307,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "high_16",
+    "hand": [
+     36521307,
+     36521307,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "copy1_7",
+    "hand": [
+     126218,
+     126218,
+     212652,
+     259314,
+     296499
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "negative",
+    "positive": false,
+    "engine_ok": null,
+    "tactic_id": null,
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "max_21",
+    "hand": [
+     36521307,
+     36521307,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "addon_12",
+    "hand": [
+     36521307,
+     36521307,
+     126218,
+     212652,
+     259314
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   }
+  ],
+  "F_support": [
+   {
+    "deck": "base_original",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     3723262,
+     10045474
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "low_8",
+    "hand": null,
+    "available": false
+   },
+   {
+    "deck": "med_12",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     126218,
+     212652
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "high_16",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     126218,
+     212652
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "copy1_7",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     126218,
+     212652
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "max_21",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     126218,
+     212652
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "05728f6203cce85f",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   },
+   {
+    "deck": "addon_12",
+    "hand": [
+     14025912,
+     36521307,
+     17946349,
+     126218,
+     212652
+    ],
+    "available": true,
+    "ref_tactic": null,
+    "model_status": "positive",
+    "positive": true,
+    "engine_ok": true,
+    "tactic_id": "18934949e56550c0",
+    "mismatch": null,
+    "replan_ok": null,
+    "unknown": 0
+   }
+  ],
+  "B_deck_exhausted": {
+   "cfg": [
+    3,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0
+   ],
+   "hand": [
+    16360142,
+    36521307,
+    17946349,
+    14025912,
+    126218
+   ],
+   "pattern_tactics": 3,
+   "deck_missing_tactics": 3,
+   "examples": [
+    {
+     "tactic_id": "05728f6203cce85f",
+     "reasons": [
+      {
+       "kind": "deck_missing",
+       "slots": [
+        "d0",
+        "d1"
+       ],
+       "deck_remaining": 35
+      }
+     ]
+    },
+    {
+     "tactic_id": "18934949e56550c0",
+     "reasons": [
+      {
+       "kind": "deck_missing",
+       "slots": [
+        "d0"
+       ],
+       "deck_remaining": 35
+      }
+     ]
+    },
+    {
+     "tactic_id": "613940b3d3a2d3e1",
+     "reasons": [
+      {
+       "kind": "deck_missing",
+       "slots": [
+        "d0"
+       ],
+       "deck_remaining": 35
+      }
+     ]
+    }
+   ],
+   "model_status": "deck_missing",
+   "solver_search": {
+    "found": 0,
+    "ok": false,
+    "tried": 0
+   }
+  }
+ },
+ "engine_calls": 436,
+ "pairing_note": "for each seed, 100 index tuples sampled from range(40) without replacement define canonical sorted main-deck positions; the same tuples are applied to every deck so hand index t pairs identical physical slot indices across decks and DB variants",
+ "scope_note": "natural hands are uniform 5-card subsets of each 40-card main deck; engine replay uses the real r252 verify_plan G1/G2/G3/probe on a fresh engine per hand; model-negative hands are not exhaustively proven impossible"
+}

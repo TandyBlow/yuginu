@@ -1,0 +1,3340 @@
+{
+ "schema": "r253_exp_b_v1",
+ "db_version": "d887d5278a253b89",
+ "extra_budget_note": "all tactics need E={88021907}; B_extra>=1 fixed (15 extra slots base deck)",
+ "extra_budget_rule": "B_extra=0 => P=0; B_extra>=1 identical",
+ "budgets": [
+  {
+   "budget": 1,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 0,
+   "extra_slots_needed": 1,
+   "cards": "无",
+   "numerator": 0,
+   "denominator": 658008,
+   "probability": 0.0,
+   "pattern_numerator": 0,
+   "pattern_probability": 0.0,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 658008,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.0,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 0,
+   "n_active_verified": 0,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 0,
+   "probability_delta_vs_prev": 0.0,
+   "tie_count": 8,
+   "tied_configs": [
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 0
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    }
+   ]
+  },
+  {
+   "budget": 1,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 1,
+   "slots": 1,
+   "extra_slots_needed": 1,
+   "cards": "男巫@火灵天星(3723262)x1",
+   "numerator": 0,
+   "denominator": 658008,
+   "probability": 0.0,
+   "pattern_numerator": 0,
+   "pattern_probability": 0.0,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 658008,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.0,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 0,
+   "n_active_verified": 0,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 0,
+   "probability_delta_vs_prev": 0.0,
+   "tie_count": 7,
+   "tied_configs": [
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    }
+   ]
+  },
+  {
+   "budget": 2,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 0,
+   "extra_slots_needed": 1,
+   "cards": "无",
+   "numerator": 0,
+   "denominator": 658008,
+   "probability": 0.0,
+   "pattern_numerator": 0,
+   "pattern_probability": 0.0,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 658008,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.0,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 0,
+   "n_active_verified": 0,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 0,
+   "probability_delta_vs_prev": 0.0,
+   "tie_count": 36,
+   "tied_configs": [
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 0
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 1
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 2,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 2,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      2,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    }
+   ]
+  },
+  {
+   "budget": 2,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 2,
+   "slots": 2,
+   "extra_slots_needed": 1,
+   "cards": "男巫@火灵天星(3723262)x2",
+   "numerator": 0,
+   "denominator": 658008,
+   "probability": 0.0,
+   "pattern_numerator": 0,
+   "pattern_probability": 0.0,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 658008,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.01282051282051282,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 0,
+   "n_active_verified": 0,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 0,
+   "probability_delta_vs_prev": 0.0,
+   "tie_count": 28,
+   "tied_configs": [
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 2,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 2,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      1,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      0,
+      2,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      1,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      0,
+      2,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      0,
+      2,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 1,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      0,
+      1,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    },
+    {
+     "x": [
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 2
+    }
+   ]
+  },
+  {
+   "budget": 3,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 3,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2",
+   "numerator": 15540,
+   "denominator": 658008,
+   "probability": 0.023616734143049933,
+   "pattern_numerator": 16206,
+   "pattern_probability": 0.024628879892037787,
+   "deck_missing_weight": 666,
+   "hand_miss_weight": 641802,
+   "deck_exhaustion_rate": 0.0410958904109589,
+   "duplicate_draw_rate_all": 0.01282051282051282,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 1,
+   "n_active_verified": 1,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 1,
+   "new_tactics": [
+    "18934949e56550c0"
+   ],
+   "numerator_delta_vs_prev": 15540,
+   "probability_delta_vs_prev": 0.023616734143049933,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 3
+    }
+   ]
+  },
+  {
+   "budget": 3,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    0
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 3,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2",
+   "numerator": 15540,
+   "denominator": 658008,
+   "probability": 0.023616734143049933,
+   "pattern_numerator": 16206,
+   "pattern_probability": 0.024628879892037787,
+   "deck_missing_weight": 666,
+   "hand_miss_weight": 641802,
+   "deck_exhaustion_rate": 0.0410958904109589,
+   "duplicate_draw_rate_all": 0.01282051282051282,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 1,
+   "n_active_verified": 1,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 1,
+   "new_tactics": [
+    "18934949e56550c0"
+   ],
+   "numerator_delta_vs_prev": 15540,
+   "probability_delta_vs_prev": 0.023616734143049933,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      0
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 3
+    }
+   ]
+  },
+  {
+   "budget": 4,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 4,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2、电脑网挖矿(57160136)x1",
+   "numerator": 36960,
+   "denominator": 658008,
+   "probability": 0.05616952985374038,
+   "pattern_numerator": 38256,
+   "pattern_probability": 0.05813911077068972,
+   "deck_missing_weight": 1296,
+   "hand_miss_weight": 619752,
+   "deck_exhaustion_rate": 0.033877038895859475,
+   "duplicate_draw_rate_all": 0.01282051282051282,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 2,
+   "new_tactics": [
+    "785e0a836ab9d2a4",
+    "924e5bd34024ddd8"
+   ],
+   "numerator_delta_vs_prev": 21420,
+   "probability_delta_vs_prev": 0.032552795710690446,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 4
+    }
+   ]
+  },
+  {
+   "budget": 4,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    1
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 4,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2、电脑网挖矿(57160136)x1",
+   "numerator": 36960,
+   "denominator": 658008,
+   "probability": 0.05616952985374038,
+   "pattern_numerator": 38256,
+   "pattern_probability": 0.05813911077068972,
+   "deck_missing_weight": 1296,
+   "hand_miss_weight": 619752,
+   "deck_exhaustion_rate": 0.033877038895859475,
+   "duplicate_draw_rate_all": 0.01282051282051282,
+   "duplicate_draw_rate_success": 0.0,
+   "duplicate_covered_weight": 0,
+   "overlap_weight": 0,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 2,
+   "new_tactics": [
+    "785e0a836ab9d2a4",
+    "924e5bd34024ddd8"
+   ],
+   "numerator_delta_vs_prev": 21420,
+   "probability_delta_vs_prev": 0.032552795710690446,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 4
+    }
+   ]
+  },
+  {
+   "budget": 5,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 5,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2、电脑网挖矿(57160136)x2",
+   "numerator": 56595,
+   "denominator": 658008,
+   "probability": 0.08600959258853996,
+   "pattern_numerator": 58486,
+   "pattern_probability": 0.08888341783078625,
+   "deck_missing_weight": 1891,
+   "hand_miss_weight": 599522,
+   "deck_exhaustion_rate": 0.032332524022843076,
+   "duplicate_draw_rate_all": 0.02558631505999927,
+   "duplicate_draw_rate_success": 0.03277674706246135,
+   "duplicate_covered_weight": 1855,
+   "overlap_weight": 0,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 19635,
+   "probability_delta_vs_prev": 0.029840062734799583,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 5
+    },
+    {
+     "x": [
+      2,
+      2,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 5
+    }
+   ]
+  },
+  {
+   "budget": 5,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    1,
+    2,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 5,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x1、斩机 径武(17946349)x2、电脑网挖矿(57160136)x2",
+   "numerator": 56595,
+   "denominator": 658008,
+   "probability": 0.08600959258853996,
+   "pattern_numerator": 58486,
+   "pattern_probability": 0.08888341783078625,
+   "deck_missing_weight": 1891,
+   "hand_miss_weight": 599522,
+   "deck_exhaustion_rate": 0.032332524022843076,
+   "duplicate_draw_rate_all": 0.02558631505999927,
+   "duplicate_draw_rate_success": 0.03277674706246135,
+   "duplicate_covered_weight": 1855,
+   "overlap_weight": 0,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 19635,
+   "probability_delta_vs_prev": 0.029840062734799583,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      1,
+      2,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 5
+    },
+    {
+     "x": [
+      2,
+      2,
+      0,
+      0,
+      1
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 5
+    }
+   ]
+  },
+  {
+   "budget": 6,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 6,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x2、电脑网挖矿(57160136)x2",
+   "numerator": 81092,
+   "denominator": 658008,
+   "probability": 0.12323862323862324,
+   "pattern_numerator": 89528,
+   "pattern_probability": 0.13605913605913605,
+   "deck_missing_weight": 8436,
+   "hand_miss_weight": 568480,
+   "deck_exhaustion_rate": 0.09422750424448217,
+   "duplicate_draw_rate_all": 0.03829740671845935,
+   "duplicate_draw_rate_success": 0.05914270211611503,
+   "duplicate_covered_weight": 4796,
+   "overlap_weight": 4624,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 24497,
+   "probability_delta_vs_prev": 0.037229030650083275,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      2,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 6
+    }
+   ]
+  },
+  {
+   "budget": 6,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    2,
+    2,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 6,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x2、电脑网挖矿(57160136)x2",
+   "numerator": 81092,
+   "denominator": 658008,
+   "probability": 0.12323862323862324,
+   "pattern_numerator": 89528,
+   "pattern_probability": 0.13605913605913605,
+   "deck_missing_weight": 8436,
+   "hand_miss_weight": 568480,
+   "deck_exhaustion_rate": 0.09422750424448217,
+   "duplicate_draw_rate_all": 0.03829740671845935,
+   "duplicate_draw_rate_success": 0.05914270211611503,
+   "duplicate_covered_weight": 4796,
+   "overlap_weight": 4624,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 24497,
+   "probability_delta_vs_prev": 0.037229030650083275,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      2,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 6
+    }
+   ]
+  },
+  {
+   "budget": 7,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    2,
+    3,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 7,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x3、电脑网挖矿(57160136)x2",
+   "numerator": 106286,
+   "denominator": 658008,
+   "probability": 0.16152691152691154,
+   "pattern_numerator": 111880,
+   "pattern_probability": 0.17002832792306477,
+   "deck_missing_weight": 5594,
+   "hand_miss_weight": 546128,
+   "deck_exhaustion_rate": 0.05,
+   "duplicate_draw_rate_all": 0.061701377490851174,
+   "duplicate_draw_rate_success": 0.11905613156953879,
+   "duplicate_covered_weight": 12654,
+   "overlap_weight": 7137,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 25194,
+   "probability_delta_vs_prev": 0.0382882882882883,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      3,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 7
+    }
+   ]
+  },
+  {
+   "budget": 7,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    2,
+    3,
+    0,
+    0,
+    2
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 7,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x3、电脑网挖矿(57160136)x2",
+   "numerator": 106286,
+   "denominator": 658008,
+   "probability": 0.16152691152691154,
+   "pattern_numerator": 111880,
+   "pattern_probability": 0.17002832792306477,
+   "deck_missing_weight": 5594,
+   "hand_miss_weight": 546128,
+   "deck_exhaustion_rate": 0.05,
+   "duplicate_draw_rate_all": 0.061701377490851174,
+   "duplicate_draw_rate_success": 0.11905613156953879,
+   "duplicate_covered_weight": 12654,
+   "overlap_weight": 7137,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 25194,
+   "probability_delta_vs_prev": 0.0382882882882883,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      3,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 7
+    }
+   ]
+  },
+  {
+   "budget": 8,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    2,
+    3,
+    0,
+    0,
+    3
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 8,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x3、电脑网挖矿(57160136)x3",
+   "numerator": 133070,
+   "denominator": 658008,
+   "probability": 0.2022315838105312,
+   "pattern_numerator": 138200,
+   "pattern_probability": 0.21002784160678897,
+   "deck_missing_weight": 5130,
+   "hand_miss_weight": 519808,
+   "deck_exhaustion_rate": 0.03712011577424023,
+   "duplicate_draw_rate_all": 0.08489866384603227,
+   "duplicate_draw_rate_success": 0.15016156909897047,
+   "duplicate_covered_weight": 19982,
+   "overlap_weight": 10401,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 26784,
+   "probability_delta_vs_prev": 0.04070467228361965,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      3,
+      0,
+      0,
+      3
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 8
+    },
+    {
+     "x": [
+      3,
+      3,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 8
+    }
+   ]
+  },
+  {
+   "budget": 8,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    2,
+    3,
+    0,
+    0,
+    3
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 8,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x2、斩机 径武(17946349)x3、电脑网挖矿(57160136)x3",
+   "numerator": 133070,
+   "denominator": 658008,
+   "probability": 0.2022315838105312,
+   "pattern_numerator": 138200,
+   "pattern_probability": 0.21002784160678897,
+   "deck_missing_weight": 5130,
+   "hand_miss_weight": 519808,
+   "deck_exhaustion_rate": 0.03712011577424023,
+   "duplicate_draw_rate_all": 0.08489866384603227,
+   "duplicate_draw_rate_success": 0.15016156909897047,
+   "duplicate_covered_weight": 19982,
+   "overlap_weight": 10401,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 26784,
+   "probability_delta_vs_prev": 0.04070467228361965,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      2,
+      3,
+      0,
+      0,
+      3
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 8
+    },
+    {
+     "x": [
+      3,
+      3,
+      0,
+      0,
+      2
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 8
+    }
+   ]
+  },
+  {
+   "budget": 9,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    0,
+    0,
+    3
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 9,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、电脑网挖矿(57160136)x3",
+   "numerator": 162861,
+   "denominator": 658008,
+   "probability": 0.2475061093482146,
+   "pattern_numerator": 177012,
+   "pattern_probability": 0.26901192690666376,
+   "deck_missing_weight": 14151,
+   "hand_miss_weight": 480996,
+   "deck_exhaustion_rate": 0.07994373262829639,
+   "duplicate_draw_rate_all": 0.10788926578400262,
+   "duplicate_draw_rate_success": 0.1777036859653324,
+   "duplicate_covered_weight": 28941,
+   "overlap_weight": 15165,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 29791,
+   "probability_delta_vs_prev": 0.04527452553768341,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      0,
+      0,
+      3
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 9
+    }
+   ]
+  },
+  {
+   "budget": 9,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    0,
+    0,
+    3
+   ],
+   "s_eq": 0,
+   "s_m": 0,
+   "slots": 9,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、电脑网挖矿(57160136)x3",
+   "numerator": 162861,
+   "denominator": 658008,
+   "probability": 0.2475061093482146,
+   "pattern_numerator": 177012,
+   "pattern_probability": 0.26901192690666376,
+   "deck_missing_weight": 14151,
+   "hand_miss_weight": 480996,
+   "deck_exhaustion_rate": 0.07994373262829639,
+   "duplicate_draw_rate_all": 0.10788926578400262,
+   "duplicate_draw_rate_success": 0.1777036859653324,
+   "duplicate_covered_weight": 28941,
+   "overlap_weight": 15165,
+   "n_active_tactics": 3,
+   "n_active_verified": 3,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 29791,
+   "probability_delta_vs_prev": 0.04527452553768341,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      0,
+      0,
+      3
+     ],
+     "s_eq": 0,
+     "s_m": 0,
+     "slots": 9
+    }
+   ]
+  },
+  {
+   "budget": 10,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    1,
+    1,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 10,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x1、斩机 西格马(27182739)x1、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 177477,
+   "denominator": 658008,
+   "probability": 0.26971860524492103,
+   "pattern_numerator": 177477,
+   "pattern_probability": 0.26971860524492103,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 480531,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.07240033555823029,
+   "duplicate_draw_rate_success": 0.1898274142564952,
+   "duplicate_covered_weight": 33690,
+   "overlap_weight": 97459,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 20,
+   "new_tactics": [
+    "05728f6203cce85f",
+    "122b780ba689735c",
+    "1b505d491a5a58e7",
+    "22fe6830afdd4d24",
+    "24e64acb9e313101",
+    "2f72836960e5e766",
+    "2fb7442874537399",
+    "3847da95a1528f6c",
+    "3f84c097d997a3a7",
+    "415de7db29af97a7",
+    "49f39149c24344ec",
+    "4ad0249d2d70ad76",
+    "5957af2cda677f2d",
+    "613940b3d3a2d3e1",
+    "6499adc2ddfd05e7",
+    "6fbd849a3375e422",
+    "70a5281741d1289b",
+    "ace7298592230260",
+    "e37c2de4bb235d9a",
+    "e9f11857ed0cc041"
+   ],
+   "numerator_delta_vs_prev": 14616,
+   "probability_delta_vs_prev": 0.02221249589670643,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      1,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 10
+    }
+   ]
+  },
+  {
+   "budget": 10,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    1,
+    1,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 10,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x1、斩机 西格马(27182739)x1、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 177477,
+   "denominator": 658008,
+   "probability": 0.26971860524492103,
+   "pattern_numerator": 177477,
+   "pattern_probability": 0.26971860524492103,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 480531,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.07240033555823029,
+   "duplicate_draw_rate_success": 0.1898274142564952,
+   "duplicate_covered_weight": 33690,
+   "overlap_weight": 97459,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 20,
+   "new_tactics": [
+    "05728f6203cce85f",
+    "122b780ba689735c",
+    "1b505d491a5a58e7",
+    "22fe6830afdd4d24",
+    "24e64acb9e313101",
+    "2f72836960e5e766",
+    "2fb7442874537399",
+    "3847da95a1528f6c",
+    "3f84c097d997a3a7",
+    "415de7db29af97a7",
+    "49f39149c24344ec",
+    "4ad0249d2d70ad76",
+    "5957af2cda677f2d",
+    "613940b3d3a2d3e1",
+    "6499adc2ddfd05e7",
+    "6fbd849a3375e422",
+    "70a5281741d1289b",
+    "ace7298592230260",
+    "e37c2de4bb235d9a",
+    "e9f11857ed0cc041"
+   ],
+   "numerator_delta_vs_prev": 14616,
+   "probability_delta_vs_prev": 0.02221249589670643,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      1,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 10
+    }
+   ]
+  },
+  {
+   "budget": 11,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    1,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 11,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x1、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 203607,
+   "denominator": 658008,
+   "probability": 0.30942936863989495,
+   "pattern_numerator": 203607,
+   "pattern_probability": 0.30942936863989495,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 454401,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.08489866384603227,
+   "duplicate_draw_rate_success": 0.18820079859729774,
+   "duplicate_covered_weight": 38319,
+   "overlap_weight": 112646,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 26130,
+   "probability_delta_vs_prev": 0.039710763394973925,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      1,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    },
+    {
+     "x": [
+      3,
+      1,
+      2,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    },
+    {
+     "x": [
+      3,
+      2,
+      1,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    }
+   ]
+  },
+  {
+   "budget": 11,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    1,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 11,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x1、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 203607,
+   "denominator": 658008,
+   "probability": 0.30942936863989495,
+   "pattern_numerator": 203607,
+   "pattern_probability": 0.30942936863989495,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 454401,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.08489866384603227,
+   "duplicate_draw_rate_success": 0.18820079859729774,
+   "duplicate_covered_weight": 38319,
+   "overlap_weight": 112646,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 26130,
+   "probability_delta_vs_prev": 0.039710763394973925,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      1,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    },
+    {
+     "x": [
+      3,
+      1,
+      2,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    },
+    {
+     "x": [
+      3,
+      2,
+      1,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 11
+    }
+   ]
+  },
+  {
+   "budget": 12,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    2,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 12,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x2、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 227619,
+   "denominator": 658008,
+   "probability": 0.34592132618448407,
+   "pattern_numerator": 227619,
+   "pattern_probability": 0.34592132618448407,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 430389,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.09734228155280787,
+   "duplicate_draw_rate_success": 0.1885211691466881,
+   "duplicate_covered_weight": 42911,
+   "overlap_weight": 114225,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 24012,
+   "probability_delta_vs_prev": 0.036491957544589115,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    },
+    {
+     "x": [
+      3,
+      2,
+      1,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    },
+    {
+     "x": [
+      3,
+      2,
+      2,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    }
+   ]
+  },
+  {
+   "budget": 12,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    1,
+    2,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 12,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x1、斩机 减武(16360142)x2、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 227619,
+   "denominator": 658008,
+   "probability": 0.34592132618448407,
+   "pattern_numerator": 227619,
+   "pattern_probability": 0.34592132618448407,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 430389,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.09734228155280787,
+   "duplicate_draw_rate_success": 0.1885211691466881,
+   "duplicate_covered_weight": 42911,
+   "overlap_weight": 114225,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 24012,
+   "probability_delta_vs_prev": 0.036491957544589115,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      1,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    },
+    {
+     "x": [
+      3,
+      2,
+      1,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    },
+    {
+     "x": [
+      3,
+      2,
+      2,
+      1,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 12
+    }
+   ]
+  },
+  {
+   "budget": 13,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    2,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 13,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x2、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 250062,
+   "denominator": 658008,
+   "probability": 0.38002881423934054,
+   "pattern_numerator": 250062,
+   "pattern_probability": 0.38002881423934054,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 407946,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.10973118867855709,
+   "duplicate_draw_rate_success": 0.1901528420951604,
+   "duplicate_covered_weight": 47550,
+   "overlap_weight": 161312,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 22443,
+   "probability_delta_vs_prev": 0.03410748805485647,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 13
+    }
+   ]
+  },
+  {
+   "budget": 13,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    2,
+    2,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 13,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x2、斩机 西格马(27182739)x2、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 250062,
+   "denominator": 658008,
+   "probability": 0.38002881423934054,
+   "pattern_numerator": 250062,
+   "pattern_probability": 0.38002881423934054,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 407946,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.10973118867855709,
+   "duplicate_draw_rate_success": 0.1901528420951604,
+   "duplicate_covered_weight": 47550,
+   "overlap_weight": 161312,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 22443,
+   "probability_delta_vs_prev": 0.03410748805485647,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 13
+    }
+   ]
+  },
+  {
+   "budget": 14,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    2,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 14,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x2、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 270205,
+   "denominator": 658008,
+   "probability": 0.4106409040619567,
+   "pattern_numerator": 270205,
+   "pattern_probability": 0.4106409040619567,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 387803,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.13250902724586935,
+   "duplicate_draw_rate_success": 0.2038045187912881,
+   "duplicate_covered_weight": 55069,
+   "overlap_weight": 173443,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 20143,
+   "probability_delta_vs_prev": 0.03061208982261615,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      2,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    },
+    {
+     "x": [
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    },
+    {
+     "x": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    }
+   ]
+  },
+  {
+   "budget": 14,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    2,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 14,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x2、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 270205,
+   "denominator": 658008,
+   "probability": 0.4106409040619567,
+   "pattern_numerator": 270205,
+   "pattern_probability": 0.4106409040619567,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 387803,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.13250902724586935,
+   "duplicate_draw_rate_success": 0.2038045187912881,
+   "duplicate_covered_weight": 55069,
+   "overlap_weight": 173443,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 20143,
+   "probability_delta_vs_prev": 0.03061208982261615,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      2,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    },
+    {
+     "x": [
+      3,
+      2,
+      3,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    },
+    {
+     "x": [
+      3,
+      3,
+      2,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 14
+    }
+   ]
+  },
+  {
+   "budget": 15,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 15,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 288995,
+   "denominator": 658008,
+   "probability": 0.4391967878809984,
+   "pattern_numerator": 288995,
+   "pattern_probability": 0.4391967878809984,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 369013,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.15508018139597088,
+   "duplicate_draw_rate_success": 0.216996833855257,
+   "duplicate_covered_weight": 62711,
+   "overlap_weight": 175560,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 18790,
+   "probability_delta_vs_prev": 0.028555883819041727,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    },
+    {
+     "x": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    }
+   ]
+  },
+  {
+   "budget": 15,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    2,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 15,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x2、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 288995,
+   "denominator": 658008,
+   "probability": 0.4391967878809984,
+   "pattern_numerator": 288995,
+   "pattern_probability": 0.4391967878809984,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 369013,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.15508018139597088,
+   "duplicate_draw_rate_success": 0.216996833855257,
+   "duplicate_covered_weight": 62711,
+   "overlap_weight": 175560,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 18790,
+   "probability_delta_vs_prev": 0.028555883819041727,
+   "tie_count": 3,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      2,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    },
+    {
+     "x": [
+      3,
+      3,
+      2,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      2,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 15
+    }
+   ]
+  },
+  {
+   "budget": 16,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 16,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 306885,
+   "denominator": 658008,
+   "probability": 0.46638490717438086,
+   "pattern_numerator": 306885,
+   "pattern_probability": 0.46638490717438086,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 351123,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.17744465112886165,
+   "duplicate_draw_rate_success": 0.23010899848477442,
+   "duplicate_covered_weight": 70617,
+   "overlap_weight": 202686,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 17890,
+   "probability_delta_vs_prev": 0.02718811929338244,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 16
+    }
+   ]
+  },
+  {
+   "budget": 16,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 0,
+   "slots": 16,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1",
+   "numerator": 306885,
+   "denominator": 658008,
+   "probability": 0.46638490717438086,
+   "pattern_numerator": 306885,
+   "pattern_probability": 0.46638490717438086,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 351123,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.17744465112886165,
+   "duplicate_draw_rate_success": 0.23010899848477442,
+   "duplicate_covered_weight": 70617,
+   "overlap_weight": 202686,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 17890,
+   "probability_delta_vs_prev": 0.02718811929338244,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 0,
+     "slots": 16
+    }
+   ]
+  },
+  {
+   "budget": 17,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 1,
+   "slots": 17,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1、男巫@火灵天星(3723262)x1",
+   "numerator": 308473,
+   "denominator": 658008,
+   "probability": 0.46879825169298855,
+   "pattern_numerator": 308473,
+   "pattern_probability": 0.46879825169298855,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 349535,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.17744465112886165,
+   "duplicate_draw_rate_success": 0.22915133577330918,
+   "duplicate_covered_weight": 70687,
+   "overlap_weight": 205389,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 1588,
+   "probability_delta_vs_prev": 0.0024133445186076963,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 1,
+     "slots": 17
+    }
+   ]
+  },
+  {
+   "budget": 17,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 1,
+   "slots": 17,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1、男巫@火灵天星(3723262)x1",
+   "numerator": 308473,
+   "denominator": 658008,
+   "probability": 0.46879825169298855,
+   "pattern_numerator": 308473,
+   "pattern_probability": 0.46879825169298855,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 349535,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.17744465112886165,
+   "duplicate_draw_rate_success": 0.22915133577330918,
+   "duplicate_covered_weight": 70687,
+   "overlap_weight": 205389,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 1588,
+   "probability_delta_vs_prev": 0.0024133445186076963,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 1,
+     "slots": 17
+    }
+   ]
+  },
+  {
+   "budget": 18,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 2,
+   "slots": 18,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1、男巫@火灵天星(3723262)x2",
+   "numerator": 309926,
+   "denominator": 658008,
+   "probability": 0.47100643153274735,
+   "pattern_numerator": 309926,
+   "pattern_probability": 0.47100643153274735,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 348082,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.18945970261759734,
+   "duplicate_draw_rate_success": 0.2342655988848951,
+   "duplicate_covered_weight": 72605,
+   "overlap_weight": 207876,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 1453,
+   "probability_delta_vs_prev": 0.002208179839758795,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 2,
+     "slots": 18
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 1,
+     "slots": 18
+    }
+   ]
+  },
+  {
+   "budget": 18,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 1,
+   "s_m": 2,
+   "slots": 18,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x1、男巫@火灵天星(3723262)x2",
+   "numerator": 309926,
+   "denominator": 658008,
+   "probability": 0.47100643153274735,
+   "pattern_numerator": 309926,
+   "pattern_probability": 0.47100643153274735,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 348082,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.18945970261759734,
+   "duplicate_draw_rate_success": 0.2342655988848951,
+   "duplicate_covered_weight": 72605,
+   "overlap_weight": 207876,
+   "n_active_tactics": 23,
+   "n_active_verified": 23,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 1453,
+   "probability_delta_vs_prev": 0.002208179839758795,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 1,
+     "s_m": 2,
+     "slots": 18
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 1,
+     "slots": 18
+    }
+   ]
+  },
+  {
+   "budget": 19,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 2,
+   "s_m": 2,
+   "slots": 19,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x2、男巫@火灵天星(3723262)x2",
+   "numerator": 312703,
+   "denominator": 658008,
+   "probability": 0.4752267449635871,
+   "pattern_numerator": 312703,
+   "pattern_probability": 0.4752267449635871,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 345305,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.20142004352530668,
+   "duplicate_draw_rate_success": 0.2393101441303729,
+   "duplicate_covered_weight": 74833,
+   "overlap_weight": 225832,
+   "n_active_tactics": 24,
+   "n_active_verified": 24,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 1,
+   "new_tactics": [
+    "cb59de1833b1df77"
+   ],
+   "numerator_delta_vs_prev": 2777,
+   "probability_delta_vs_prev": 0.004220313430839728,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 2,
+     "slots": 19
+    }
+   ]
+  },
+  {
+   "budget": 19,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 2,
+   "s_m": 2,
+   "slots": 19,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x2、男巫@火灵天星(3723262)x2",
+   "numerator": 312703,
+   "denominator": 658008,
+   "probability": 0.4752267449635871,
+   "pattern_numerator": 312703,
+   "pattern_probability": 0.4752267449635871,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 345305,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.20142004352530668,
+   "duplicate_draw_rate_success": 0.2393101441303729,
+   "duplicate_covered_weight": 74833,
+   "overlap_weight": 225832,
+   "n_active_tactics": 24,
+   "n_active_verified": 24,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 1,
+   "new_tactics": [
+    "cb59de1833b1df77"
+   ],
+   "numerator_delta_vs_prev": 2777,
+   "probability_delta_vs_prev": 0.004220313430839728,
+   "tie_count": 1,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 2,
+     "slots": 19
+    }
+   ]
+  },
+  {
+   "budget": 20,
+   "mode": "le",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 2,
+   "s_m": 3,
+   "slots": 20,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x2、男巫@火灵天星(3723262)x3",
+   "numerator": 315228,
+   "denominator": 658008,
+   "probability": 0.47906408432724223,
+   "pattern_numerator": 315228,
+   "pattern_probability": 0.47906408432724223,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 342780,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.22336506547032864,
+   "duplicate_draw_rate_success": 0.2501998553427995,
+   "duplicate_covered_weight": 78870,
+   "overlap_weight": 227734,
+   "n_active_tactics": 24,
+   "n_active_verified": 24,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 2525,
+   "probability_delta_vs_prev": 0.0038373393636551567,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 3,
+     "slots": 20
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 3,
+     "s_m": 2,
+     "slots": 20
+    }
+   ]
+  },
+  {
+   "budget": 20,
+   "mode": "eq",
+   "feasible": true,
+   "x": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "s_eq": 2,
+   "s_m": 3,
+   "slots": 20,
+   "extra_slots_needed": 1,
+   "cards": "斩机 圆武(36521307)x3、斩机 径武(17946349)x3、斩机 减武(16360142)x3、斩机 西格马(27182739)x3、电脑网挖矿(57160136)x3、斩机方程式(14025912)x2、男巫@火灵天星(3723262)x3",
+   "numerator": 315228,
+   "denominator": 658008,
+   "probability": 0.47906408432724223,
+   "pattern_numerator": 315228,
+   "pattern_probability": 0.47906408432724223,
+   "deck_missing_weight": 0,
+   "hand_miss_weight": 342780,
+   "deck_exhaustion_rate": 0.0,
+   "duplicate_draw_rate_all": 0.22336506547032864,
+   "duplicate_draw_rate_success": 0.2501998553427995,
+   "duplicate_covered_weight": 78870,
+   "overlap_weight": 227734,
+   "n_active_tactics": 24,
+   "n_active_verified": 24,
+   "unknown_weight": 0,
+   "unknown_rate": 0.0,
+   "new_tactics_count": 0,
+   "new_tactics": [],
+   "numerator_delta_vs_prev": 2525,
+   "probability_delta_vs_prev": 0.0038373393636551567,
+   "tie_count": 2,
+   "tied_configs": [
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 2,
+     "s_m": 3,
+     "slots": 20
+    },
+    {
+     "x": [
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "s_eq": 3,
+     "s_m": 2,
+     "slots": 20
+    }
+   ]
+  }
+ ],
+ "ydk_files": {
+  "budget_le_05": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_05.ydk', 'sha256': '53e06bac766d822f6bfc41c2fe31e2560c069eeb6cf8d8a39eb2413fdb5bb93b'}",
+  "budget_le_08": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_08.ydk', 'sha256': '4a8ea7d6745bf9e3e4cc6efab763b3496b49e7287dc63f365bea2b1e7487d1ac'}",
+  "budget_le_10": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_10.ydk', 'sha256': '4c54ae9e7b2b367879c1aa6f63b906f91f51b38ffa480f466560c131806d3531'}",
+  "budget_le_12": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_12.ydk', 'sha256': '78357cc8717e4a76873b53313f160932fbf8ffd9df439950f39250469ab43780'}",
+  "budget_le_15": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_15.ydk', 'sha256': 'fe11fb86e57818ccd491c8668600ef32c640df035fddd47fad0ea79617e61967'}",
+  "budget_le_20": "{'path': 'D:\\\\others\\\\yuginu\\\\build\\\\circular-v2-solver\\\\experiments\\\\circular_v2\\\\r253_results\\\\budget_le_20.ydk', 'sha256': 'ed250d7caaafda4ef8d6fa8cf34811243fdd729d29b96fb7497d09fcb860e337'}"
+ }
+}

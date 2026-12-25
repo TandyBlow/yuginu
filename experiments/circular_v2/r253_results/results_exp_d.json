@@ -1,0 +1,906 @@
+{
+ "schema": "r253_exp_d_v1",
+ "rounds": [
+  {
+   "round": 1,
+   "version_before": "b3cf37f0bd2d42ad",
+   "version_after": "6fd5363661783caf",
+   "n_before": 4,
+   "n_after": 24,
+   "n_new_verified": 20,
+   "verify": [
+    {
+     "id": "3f84c097d997a3a7",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "613940b3d3a2d3e1",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "ace7298592230260",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "2f72836960e5e766",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "122b780ba689735c",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "924e5bd34024ddd8",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "785e0a836ab9d2a4",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "ab8f4b18b7afca45",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "4c6628a23770fce0",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "1a7988197479f2a1",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "574f226123063593",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "e37c2de4bb235d9a",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "3847da95a1528f6c",
+     "label": "le12",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "49f39149c24344ec",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "2fb7442874537399",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "415de7db29af97a7",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "24e64acb9e313101",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "cb59de1833b1df77",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "6fbd849a3375e422",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    },
+    {
+     "id": "5957af2cda677f2d",
+     "label": "le16",
+     "ok": true,
+     "stage": "engine",
+     "mismatch": null
+    }
+   ],
+   "per_deck": [
+    {
+     "label": "le12",
+     "cfg": [
+      3,
+      3,
+      0,
+      2,
+      3,
+      1,
+      0
+     ],
+     "slots": 12,
+     "old_illegal": {},
+     "wall_s": 18.91,
+     "stats": {
+      "1": {
+       "nodes": 4037,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 5.585
+      },
+      "2": {
+       "nodes": 24542,
+       "solutions": 7,
+       "distinct_hands": 4,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 1.67
+      },
+      "3": {
+       "nodes": 45931,
+       "solutions": 244,
+       "distinct_hands": 73,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 3.957
+      },
+      "4": {
+       "nodes": 49154,
+       "solutions": 510,
+       "distinct_hands": 199,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 7.394
+      }
+     },
+     "n_solutions": 761,
+     "n_compiled": 57,
+     "compile_errors": 0
+    },
+    {
+     "label": "le16",
+     "cfg": [
+      3,
+      3,
+      2,
+      3,
+      3,
+      2,
+      0
+     ],
+     "slots": 16,
+     "old_illegal": {},
+     "wall_s": 35.89,
+     "stats": {
+      "1": {
+       "nodes": 10088,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 2.178
+      },
+      "2": {
+       "nodes": 67342,
+       "solutions": 11,
+       "distinct_hands": 5,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 4.425
+      },
+      "3": {
+       "nodes": 146677,
+       "solutions": 522,
+       "distinct_hands": 102,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 11.527
+      },
+      "4": {
+       "nodes": 161716,
+       "solutions": 1859,
+       "distinct_hands": 322,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 17.216
+      }
+     },
+     "n_solutions": 2392,
+     "n_compiled": 146,
+     "compile_errors": 0
+    }
+   ],
+   "wall_s": 57.71,
+   "best_le12_before": {
+    "cfg": [
+     3,
+     3,
+     0,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 177756,
+    "p": 0.2701426122478754,
+    "slots": 12
+   },
+   "best_le16_before": {
+    "cfg": [
+     3,
+     3,
+     2,
+     3,
+     3,
+     2,
+     0
+    ],
+    "num": 235805,
+    "p": 0.35836190441453597,
+    "slots": 16
+   },
+   "best_le8_after": {
+    "cfg": [
+     2,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "num": 133070,
+    "p": 0.2022315838105312,
+    "slots": 8
+   },
+   "best_le12_after": {
+    "cfg": [
+     3,
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 227619,
+    "p": 0.34592132618448407,
+    "slots": 12
+   },
+   "best_le16_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0
+    ],
+    "num": 306885,
+    "p": 0.46638490717438086,
+    "slots": 16
+   },
+   "best_le20_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3
+    ],
+    "num": 315228,
+    "p": 0.47906408432724223,
+    "slots": 20
+   }
+  },
+  {
+   "round": 2,
+   "version_before": "6fd5363661783caf",
+   "version_after": "6fd5363661783caf",
+   "n_before": 24,
+   "n_after": 24,
+   "n_new_verified": 0,
+   "verify": [],
+   "per_deck": [
+    {
+     "label": "le12",
+     "cfg": [
+      3,
+      1,
+      2,
+      2,
+      3,
+      1,
+      0
+     ],
+     "slots": 12,
+     "old_illegal": {
+      "cb59de1833b1df77": {
+       "legal": false,
+       "status": "VIOLATED",
+       "reasons": [
+        {
+         "kind": "deck_missing",
+         "slots": [
+          "d1"
+         ],
+         "deck_remaining": 35
+        }
+       ],
+       "hand": [
+        36521307,
+        57160136,
+        14025912,
+        126218,
+        126218
+       ]
+      }
+     },
+     "wall_s": 43.74,
+     "stats": {
+      "1": {
+       "nodes": 9678,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 1.178
+      },
+      "2": {
+       "nodes": 62406,
+       "solutions": 11,
+       "distinct_hands": 5,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 5.178
+      },
+      "3": {
+       "nodes": 133367,
+       "solutions": 481,
+       "distinct_hands": 100,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 12.248
+      },
+      "4": {
+       "nodes": 145130,
+       "solutions": 1587,
+       "distinct_hands": 312,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 24.468
+      }
+     },
+     "n_solutions": 2079,
+     "n_compiled": 141,
+     "compile_errors": 0
+    },
+    {
+     "label": "le16",
+     "cfg": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      0
+     ],
+     "slots": 16,
+     "old_illegal": {
+      "cb59de1833b1df77": {
+       "legal": false,
+       "status": "VIOLATED",
+       "reasons": [
+        {
+         "kind": "deck_missing",
+         "slots": [
+          "d1"
+         ],
+         "deck_remaining": 35
+        }
+       ],
+       "hand": [
+        36521307,
+        57160136,
+        14025912,
+        126218,
+        126218
+       ]
+      }
+     },
+     "wall_s": 40.63,
+     "stats": {
+      "1": {
+       "nodes": 9748,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 0.929
+      },
+      "2": {
+       "nodes": 64318,
+       "solutions": 11,
+       "distinct_hands": 5,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 6.174
+      },
+      "3": {
+       "nodes": 140281,
+       "solutions": 508,
+       "distinct_hands": 101,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 11.749
+      },
+      "4": {
+       "nodes": 154735,
+       "solutions": 1810,
+       "distinct_hands": 317,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 21.16
+      }
+     },
+     "n_solutions": 2329,
+     "n_compiled": 141,
+     "compile_errors": 0
+    }
+   ],
+   "wall_s": 84.43,
+   "best_le12_before": {
+    "cfg": [
+     3,
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 227619,
+    "p": 0.34592132618448407,
+    "slots": 12
+   },
+   "best_le16_before": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0
+    ],
+    "num": 306885,
+    "p": 0.46638490717438086,
+    "slots": 16
+   },
+   "best_le8_after": {
+    "cfg": [
+     2,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "num": 133070,
+    "p": 0.2022315838105312,
+    "slots": 8
+   },
+   "best_le12_after": {
+    "cfg": [
+     3,
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 227619,
+    "p": 0.34592132618448407,
+    "slots": 12
+   },
+   "best_le16_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0
+    ],
+    "num": 306885,
+    "p": 0.46638490717438086,
+    "slots": 16
+   },
+   "best_le20_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3
+    ],
+    "num": 315228,
+    "p": 0.47906408432724223,
+    "slots": 20
+   }
+  },
+  {
+   "round": 3,
+   "version_before": "6fd5363661783caf",
+   "version_after": "6fd5363661783caf",
+   "n_before": 24,
+   "n_after": 24,
+   "n_new_verified": 0,
+   "verify": [],
+   "per_deck": [
+    {
+     "label": "le12",
+     "cfg": [
+      3,
+      1,
+      2,
+      2,
+      3,
+      1,
+      0
+     ],
+     "slots": 12,
+     "old_illegal": {
+      "cb59de1833b1df77": {
+       "legal": false,
+       "status": "VIOLATED",
+       "reasons": [
+        {
+         "kind": "deck_missing",
+         "slots": [
+          "d1"
+         ],
+         "deck_remaining": 35
+        }
+       ],
+       "hand": [
+        36521307,
+        57160136,
+        14025912,
+        126218,
+        126218
+       ]
+      }
+     },
+     "wall_s": 37.99,
+     "stats": {
+      "1": {
+       "nodes": 9678,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 0.902
+      },
+      "2": {
+       "nodes": 62406,
+       "solutions": 11,
+       "distinct_hands": 5,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 5.716
+      },
+      "3": {
+       "nodes": 133367,
+       "solutions": 481,
+       "distinct_hands": 100,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 11.337
+      },
+      "4": {
+       "nodes": 145130,
+       "solutions": 1587,
+       "distinct_hands": 312,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 19.497
+      }
+     },
+     "n_solutions": 2079,
+     "n_compiled": 141,
+     "compile_errors": 0
+    },
+    {
+     "label": "le16",
+     "cfg": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      0
+     ],
+     "slots": 16,
+     "old_illegal": {
+      "cb59de1833b1df77": {
+       "legal": false,
+       "status": "VIOLATED",
+       "reasons": [
+        {
+         "kind": "deck_missing",
+         "slots": [
+          "d1"
+         ],
+         "deck_remaining": 35
+        }
+       ],
+       "hand": [
+        36521307,
+        57160136,
+        14025912,
+        126218,
+        126218
+       ]
+      }
+     },
+     "wall_s": 38.79,
+     "stats": {
+      "1": {
+       "nodes": 9748,
+       "solutions": 0,
+       "distinct_hands": 0,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 0.989
+      },
+      "2": {
+       "nodes": 64318,
+       "solutions": 11,
+       "distinct_hands": 5,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 5.25
+      },
+      "3": {
+       "nodes": 140281,
+       "solutions": 508,
+       "distinct_hands": 101,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 10.794
+      },
+      "4": {
+       "nodes": 154735,
+       "solutions": 1810,
+       "distinct_hands": 317,
+       "budget_exhausted": false,
+       "exhaustive": true,
+       "wall_s": 21.052
+      }
+     },
+     "n_solutions": 2329,
+     "n_compiled": 141,
+     "compile_errors": 0
+    }
+   ],
+   "wall_s": 76.85,
+   "best_le12_before": {
+    "cfg": [
+     3,
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 227619,
+    "p": 0.34592132618448407,
+    "slots": 12
+   },
+   "best_le16_before": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0
+    ],
+    "num": 306885,
+    "p": 0.46638490717438086,
+    "slots": 16
+   },
+   "best_le8_after": {
+    "cfg": [
+     2,
+     3,
+     0,
+     0,
+     3,
+     0,
+     0
+    ],
+    "num": 133070,
+    "p": 0.2022315838105312,
+    "slots": 8
+   },
+   "best_le12_after": {
+    "cfg": [
+     3,
+     1,
+     2,
+     2,
+     3,
+     1,
+     0
+    ],
+    "num": 227619,
+    "p": 0.34592132618448407,
+    "slots": 12
+   },
+   "best_le16_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     1,
+     0
+    ],
+    "num": 306885,
+    "p": 0.46638490717438086,
+    "slots": 16
+   },
+   "best_le20_after": {
+    "cfg": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3
+    ],
+    "num": 315228,
+    "p": 0.47906408432724223,
+    "slots": 20
+   }
+  }
+ ],
+ "final_version": "6fd5363661783caf",
+ "final_n_tactics": 24,
+ "overlap_iter_vs_full31": {
+  "a": 24,
+  "b": 31,
+  "shared": 24
+ },
+ "overlap_v0_vs_iter": {
+  "a": 4,
+  "b": 24,
+  "shared": 4
+ },
+ "compare": {
+  "8": {
+   "final_cfg": [
+    2,
+    3,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   "final_slots": 8,
+   "p_iter": 0.2022315838105312,
+   "p_v0_fixed": 0.06797789692526535,
+   "p_full31_independent": 0.2022315838105312
+  },
+  "12": {
+   "final_cfg": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    0
+   ],
+   "final_slots": 12,
+   "p_iter": 0.34592132618448407,
+   "p_v0_fixed": 0.2294713742082163,
+   "p_full31_independent": 0.34592132618448407
+  },
+  "16": {
+   "final_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    0
+   ],
+   "final_slots": 16,
+   "p_iter": 0.46638490717438086,
+   "p_v0_fixed": 0.34856111171900644,
+   "p_full31_independent": 0.46638490717438086
+  },
+  "20": {
+   "final_cfg": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    3
+   ],
+   "final_slots": 20,
+   "p_iter": 0.47906408432724223,
+   "p_v0_fixed": 0.37317935344251135,
+   "p_full31_independent": 0.47906408432724223
+  }
+ },
+ "v0_version": "b3cf37f0bd2d42ad",
+ "full31_version": "d887d5278a253b89"
+}

@@ -1,0 +1,92 @@
+{
+ "schema": "r253_perf_v1",
+ "load_db_s": 0.006,
+ "sweep_init_class5_s": 0.1186,
+ "single_eval_cold_ms": 2.065,
+ "single_eval_warm": {
+  "median_ms": 2.2202,
+  "mean_ms": 2.2498,
+  "n": 200
+ },
+ "one_card_change": {
+  "cfg_a": [
+   3,
+   1,
+   2,
+   2,
+   3,
+   1,
+   0,
+   28
+  ],
+  "cfg_c": [
+   2,
+   1,
+   2,
+   2,
+   3,
+   1,
+   0,
+   29
+  ],
+  "time_ms": 2.0434,
+  "num_a": 227619,
+  "num_c": 185597,
+  "a_ne_c": true
+ },
+ "grid5_wall_s": 18.21,
+ "grid6_wall_s": 139.07,
+ "grid5_rows": 16384,
+ "grid6_rows": 65536,
+ "cache": {
+  "same_object": true,
+  "version_key_new_object": true,
+  "count_change_reeval_ok": true
+ },
+ "hand_condition": {
+  "median_ms": 0.0077,
+  "mean_ms": 0.0077,
+  "n": 500
+ },
+ "grid5_build_repeat": {
+  "wall_s": 29.98,
+  "rows": 16384,
+  "rss_before_mb": 100.16,
+  "rss_after_mb": 114.79,
+  "rss_delta_mb": 14.62
+ },
+ "engine_verify_one_s": 0.228,
+ "engine_verify_one_ok": true,
+ "scaling": [
+  {
+   "classes": 8,
+   "init_s": 0.0669,
+   "eval_ms": 1.7493,
+   "multisets": 792
+  },
+  {
+   "classes": 10,
+   "init_s": 0.1193,
+   "eval_ms": 5.0547,
+   "multisets": 2002
+  },
+  {
+   "classes": 13,
+   "init_s": 0.3139,
+   "eval_ms": 18.6419,
+   "multisets": 6188
+  },
+  {
+   "classes": 18,
+   "init_s": 1.1806,
+   "eval_ms": 58.1005,
+   "multisets": 26334
+  },
+  {
+   "classes": 23,
+   "init_s": 3.6653,
+   "eval_ms": 227.9216,
+   "multisets": 80730
+  }
+ ]
+}
