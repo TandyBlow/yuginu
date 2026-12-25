@@ -1,0 +1,221 @@
+{
+ "schema": "r25_isolation_audit_v1",
+ "generic_modules": [
+  "discover_roles.py",
+  "discover_base.py",
+  "discover_state.py",
+  "discover_eval.py",
+  "discover_score.py",
+  "discover_plan.py",
+  "discover_constraints.py",
+  "cap_cache.py",
+  "layers.py",
+  "impedance.py",
+  "constraints.py",
+  "constraints_util.py",
+  "model.py",
+  "enums.py",
+  "v2_astx.py",
+  "v2_db.py",
+  "v2_discard.py",
+  "v2_extract.py",
+  "v2_misc.py",
+  "v2_negate.py",
+  "v2_raw.py",
+  "v2_raw_more.py",
+  "v2_removal.py",
+  "v2_scan.py",
+  "v2_support.py",
+  "v2_win.py"
+ ],
+ "r24_evaluation_wrappers": [
+  "replay_plan.py",
+  "replay_v2.py",
+  "r24_recompute.py",
+  "r24_eval_util.py"
+ ],
+ "acceptance_only_modules": [
+  "acceptance_cases.py",
+  "discover_accept.py",
+  "perf_bench.py",
+  "perf_r25.py",
+  "semantic_audit.py",
+  "freeze_r25.py",
+  "layers.py",
+  "r24_recompute.py",
+  "zhanji_constraints.py",
+  "zhanji_static.py",
+  "yaosheng_static.py",
+  "visual_r25.py",
+  "visual_r25_test.py"
+ ],
+ "wrapper_note": "R24 correction/replay wrappers read the same frozen R24 hands/plans by design; terminal discovery solver does not import or read them",
+ "findings": [],
+ "passed": true,
+ "imports": {
+  "discover_roles.py": [
+   "sqlite3",
+   "functools",
+   ".",
+   ".",
+   "."
+  ],
+  "discover_base.py": [
+   "collections"
+  ],
+  "discover_state.py": [
+   ".",
+   ".discover_base",
+   ".discover_eval",
+   "."
+  ],
+  "discover_eval.py": [
+   ".",
+   "."
+  ],
+  "discover_score.py": [
+   ".",
+   ".",
+   ".",
+   "."
+  ],
+  "discover_plan.py": [
+   "heapq",
+   "time",
+   ".",
+   ".",
+   "."
+  ],
+  "discover_constraints.py": [
+   ".",
+   ".",
+   "."
+  ],
+  "cap_cache.py": [
+   "json",
+   "sqlite3",
+   "functools",
+   "pathlib",
+   ".",
+   ".",
+   "."
+  ],
+  "layers.py": [
+   "collections",
+   ".",
+   "."
+  ],
+  "impedance.py": [
+   "."
+  ],
+  "constraints.py": [
+   "functools",
+   ".constraints_util"
+  ],
+  "constraints_util.py": [],
+  "model.py": [
+   "dataclasses",
+   "typing"
+  ],
+  "enums.py": [],
+  "v2_astx.py": [
+   "experiments.circular_v2.r12",
+   "sqlite3",
+   "."
+  ],
+  "v2_db.py": [
+   "json",
+   "sqlite3",
+   "zipfile",
+   "pathlib"
+  ],
+  "v2_discard.py": [
+   ".",
+   "."
+  ],
+  "v2_extract.py": [
+   "experiments.circular_v2.r12",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   "."
+  ],
+  "v2_misc.py": [
+   ".",
+   "."
+  ],
+  "v2_negate.py": [
+   ".",
+   "."
+  ],
+  "v2_raw.py": [
+   "re",
+   ".",
+   ".v2_raw_more"
+  ],
+  "v2_raw_more.py": [
+   "re",
+   "."
+  ],
+  "v2_removal.py": [
+   ".",
+   ".",
+   ".v2_discard",
+   ".v2_negate"
+  ],
+  "v2_scan.py": [
+   "time",
+   ".",
+   ".",
+   ".",
+   ".",
+   ".",
+   "zipfile"
+  ],
+  "v2_support.py": [],
+  "v2_win.py": [
+   ".",
+   ".",
+   ".v2_removal"
+  ],
+  "replay_plan.py": [],
+  "replay_v2.py": [
+   "time",
+   "experiments.circular_v2.r231",
+   "experiments.circular_v2.r24",
+   "experiments.circular_v2.r24",
+   "experiments.circular_v2.r24",
+   ".",
+   "."
+  ],
+  "r24_recompute.py": [
+   "time",
+   "experiments.circular_v2.r23",
+   "experiments.circular_v2.r23",
+   "experiments.circular_v2.r231",
+   ".",
+   ".",
+   ".",
+   "experiments.circular_v2.r24",
+   "experiments.circular_v2.r24",
+   "experiments.circular_v2.r24",
+   "experiments.circular_v2.r24"
+  ],
+  "r24_eval_util.py": [
+   "experiments.circular_v2.r24.probability_base"
+  ]
+ },
+ "checks": [
+  "no acceptance card id in generic modules",
+  "no acceptance card name or archetype in generic modules",
+  "no historical route or result file read by generic modules",
+  "no acceptance/test-data import by generic modules",
+  "no randomness/deck-order seed in generic discovery",
+  "no hidden opponent hand leakage (generic uses only public counts)",
+  "acceptance-result reranking only in acceptance/UI layer"
+ ]
+}

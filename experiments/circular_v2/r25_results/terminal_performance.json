@@ -1,0 +1,223 @@
+{
+ "schema": "r25_perf_v1",
+ "budgets": [
+  100,
+  500,
+  2000,
+  10000
+ ],
+ "full_v2_scan": {
+  "cards_scanned": 13227,
+  "elapsed_s": 15.249,
+  "cards_per_s": 867.4
+ },
+ "extraction_sample": {
+  "cards": 200,
+  "elapsed_s": 5.352,
+  "per_card_ms": 26.762,
+  "cards_with_caps": 136
+ },
+ "reverse_demand_100_hands_ms": 1712.14,
+ "natural_100": {
+  "zhanji": {
+   "n": 100,
+   "p_reached": 0.0,
+   "p_terminal_gt0": 0.97,
+   "max_impedance": 6,
+   "mean_impedance": 3.3,
+   "mean_co_usable": 3.79,
+   "budget_exhausted": 96,
+   "duplicates": 1608,
+   "nodes": 9643,
+   "elapsed_s": 6.537,
+   "nodes_per_s": 1475.2,
+   "cache_hits": 224250,
+   "cache_misses": 5
+  },
+  "yaosheng": {
+   "n": 100,
+   "p_reached": 0.94,
+   "p_terminal_gt0": 0.99,
+   "max_impedance": 7,
+   "mean_impedance": 6.35,
+   "mean_co_usable": 7.04,
+   "budget_exhausted": 4,
+   "duplicates": 503,
+   "nodes": 6300,
+   "elapsed_s": 12.001,
+   "nodes_per_s": 525.0,
+   "cache_hits": 101726,
+   "cache_misses": 1
+  }
+ },
+ "budget_curve": {
+  "zhanji": {
+   "100": {
+    "runs": 6,
+    "reached": 0,
+    "new_terminals": 4,
+    "engine_verifications": 15,
+    "duplicates": 93,
+    "rejections_budget": 6,
+    "mean_imp": 3.333,
+    "mean_co_usable": 3.667,
+    "elapsed_s": 0.413,
+    "stability_same_best": 1,
+    "stability_n": 2
+   },
+   "500": {
+    "runs": 6,
+    "reached": 2,
+    "new_terminals": 4,
+    "engine_verifications": 20,
+    "duplicates": 953,
+    "rejections_budget": 4,
+    "mean_imp": 5.5,
+    "mean_co_usable": 5.833,
+    "elapsed_s": 2.776,
+    "stability_same_best": 1,
+    "stability_n": 2
+   },
+   "2000": {
+    "runs": 6,
+    "reached": 2,
+    "new_terminals": 1,
+    "engine_verifications": 21,
+    "duplicates": 4069,
+    "rejections_budget": 4,
+    "mean_imp": 5.5,
+    "mean_co_usable": 5.833,
+    "elapsed_s": 8.631,
+    "stability_same_best": 1,
+    "stability_n": 2
+   },
+   "10000": {
+    "runs": 6,
+    "reached": 2,
+    "new_terminals": 2,
+    "engine_verifications": 24,
+    "duplicates": 23332,
+    "rejections_budget": 4,
+    "mean_imp": 5.833,
+    "mean_co_usable": 6.167,
+    "elapsed_s": 39.706,
+    "stability_same_best": 1,
+    "stability_n": 2
+   }
+  },
+  "yaosheng": {
+   "100": {
+    "runs": 6,
+    "reached": 4,
+    "new_terminals": 4,
+    "engine_verifications": 24,
+    "duplicates": 9,
+    "rejections_budget": 2,
+    "mean_imp": 5.667,
+    "mean_co_usable": 6.333,
+    "elapsed_s": 0.53,
+    "stability_same_best": 2,
+    "stability_n": 2
+   },
+   "500": {
+    "runs": 6,
+    "reached": 4,
+    "new_terminals": 2,
+    "engine_verifications": 28,
+    "duplicates": 125,
+    "rejections_budget": 2,
+    "mean_imp": 6.333,
+    "mean_co_usable": 7.167,
+    "elapsed_s": 1.795,
+    "stability_same_best": 2,
+    "stability_n": 2
+   },
+   "2000": {
+    "runs": 6,
+    "reached": 4,
+    "new_terminals": 0,
+    "engine_verifications": 28,
+    "duplicates": 1042,
+    "rejections_budget": 2,
+    "mean_imp": 6.333,
+    "mean_co_usable": 7.167,
+    "elapsed_s": 5.734,
+    "stability_same_best": 2,
+    "stability_n": 2
+   },
+   "10000": {
+    "runs": 6,
+    "reached": 4,
+    "new_terminals": 0,
+    "engine_verifications": 28,
+    "duplicates": 10012,
+    "rejections_budget": 2,
+    "mean_imp": 6.333,
+    "mean_co_usable": 7.167,
+    "elapsed_s": 26.033,
+    "stability_same_best": 2,
+    "stability_n": 2
+   }
+  }
+ },
+ "competition_vs_plain": {
+  "zhanji": [
+   {
+    "hand": "yuuwu_single",
+    "plain_field_imp": 5,
+    "independent_units": 6,
+    "with_shared_resources_co": 6,
+    "with_timing_temporal": 6,
+    "with_opponent_events": 4,
+    "with_resolution": 4
+   },
+   {
+    "hand": "five_card_combo",
+    "plain_field_imp": 6,
+    "independent_units": 6,
+    "with_shared_resources_co": 6,
+    "with_timing_temporal": 6,
+    "with_opponent_events": 5,
+    "with_resolution": 5
+   }
+  ],
+  "yaosheng": [
+   {
+    "hand": "huashi_single",
+    "plain_field_imp": 4,
+    "independent_units": 6,
+    "with_shared_resources_co": 6,
+    "with_timing_temporal": 6,
+    "with_opponent_events": 5,
+    "with_resolution": 5
+   },
+   {
+    "hand": "jail_yaosheng_joint",
+    "plain_field_imp": 7,
+    "independent_units": 7,
+    "with_shared_resources_co": 7,
+    "with_timing_temporal": 7,
+    "with_opponent_events": 5,
+    "with_resolution": 5
+   }
+  ]
+ },
+ "constraint_solve_ms": 90.77,
+ "zhanji_counterfactual_9_variants_ms": 1358.8,
+ "zhanji_counterfactual_values": {
+  "base": 6,
+  "superfact_negated": 4,
+  "gy_target_banished": 4,
+  "17946349_not_material": 5,
+  "74652966_unavailable": 5,
+  "extra_targets_removed": 5,
+  "material_used_early": 2,
+  "effect_already_used": 5,
+  "zone_occupied": 4
+ },
+ "engine_samples_rerun_s": 0.754,
+ "engine_samples_reported_s": 0.725,
+ "peak_memory_mb": 4.02,
+ "r24_baseline_note": "R24 effective rates from r24_corrected.json; no semantic guidance baseline is mode A",
+ "elapsed_s": 168.889
+}

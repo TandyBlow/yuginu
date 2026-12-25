@@ -35,8 +35,11 @@ def _scope(direct):
     if "NegateEffectMonsterFilter" in filt or "NegateMonsterFilter" in filt:
         return "monster"
     has_m = "TYPE_MONSTER" in cs
-    has_s = "TYPE_SPELL" in cs
-    has_t = "TYPE_TRAP" in cs
+    has_act = "EFFECT_TYPE_ACTIVATE" in cs
+    has_s = "TYPE_SPELL" in cs or has_act
+    has_t = "TYPE_TRAP" in cs or has_act
+    if has_m and (has_s or has_t):
+        return "omni"
     if has_s and has_t:
         return "spell_trap"
     if has_s:

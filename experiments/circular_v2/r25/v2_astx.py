@@ -176,12 +176,12 @@ def target_info(calls):
         if "GetFieldGroup" in str(name) or "GetMatchingGroup" in str(name):
             all_flag = True
     side = "unknown"
-    if "opponent" in sides and "self" not in sides:
+    if "either" in sides:
+        side = "either"
+    elif "opponent" in sides and "self" not in sides:
         side = "opponent"
     elif "self" in sides and "opponent" not in sides:
         side = "self"
-    elif "either" in sides:
-        side = "either"
     scope = "single"
     if all_flag:
         scope = "all"

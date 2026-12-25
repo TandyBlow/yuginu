@@ -161,7 +161,7 @@ def erase_zone(direct):
                 locs.update(x for x in str(args[3]).replace("(", " ")
                             .replace(")", " ").split()
                             if x.startswith("LOCATION_"))
-    filt = S.filter_names(direct)
+    filt = filter_names(direct)
     if not locs:
         if "NegateAnyFilter" in filt:
             return "ONFIELD"

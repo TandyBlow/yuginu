@@ -1,0 +1,436 @@
+{
+ "policy": "original",
+ "plan_total": 1,
+ "matched": [
+  0
+ ],
+ "missing": [],
+ "out_of_order": false,
+ "type_remapped": false,
+ "wrong_type_offered": [
+  {
+   "plan_idx": 0,
+   "label": "mset:c17946349:2:1",
+   "kind": "set_trap"
+  }
+ ],
+ "plan_cids_in_final": [
+  17946349
+ ],
+ "plan_cids_total": 1,
+ "chain_activate": 3,
+ "chain_solved": 3,
+ "chain_negated": 0,
+ "core_errors": [],
+ "chosen": [
+  "chain:0:c65681983:d0:2:4",
+  "place:0/8/0",
+  "announce:c3723262",
+  "no_chain",
+  "chain:0:c23434538:d374952608:2:2",
+  "no_chain",
+  "no_chain",
+  "select:c3723262@p0:1:0",
+  "no_chain",
+  "no_chain",
+  "summon:c17946349:2:1",
+  "place:0/4/0",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "spsummon:c60303245:64:5",
+  "unselect_pick:c17946349@p0:4:0:i0",
+  "place:0/4/5",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "activate:c14025912:2:0:d0",
+  "place:0/8/0",
+  "select:c17946349@p0:16:2",
+  "no_chain",
+  "no_chain",
+  "place:0/4/0",
+  "position:1"
+ ],
+ "kinds": [
+  "fallback",
+  "fallback",
+  "filler",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "match",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "filler",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "filler"
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "chain:0:c65681983:d0:2:4",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "chain:0:c65681983:d0:2:4",
+    "chain:1:c23434538:d374952608:2:2",
+    "no_chain"
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/8/0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": "ANNOUNCE_CARD",
+   "chosen": "announce:c3723262",
+   "kind": "filler",
+   "plan_idx": null,
+   "labels": [
+    "announce:c3723262",
+    "announce:c10045474",
+    "announce:c14025912",
+    "announce:c14558127",
+    "announce:c16360142",
+    "announce:c17946349",
+    "announce:c20455229",
+    "announce:c23434538",
+    "announce:c25311006",
+    "announce:c27182739"
+   ]
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "chain:0:c23434538:d374952608:2:2",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "chain:0:c23434538:d374952608:2:2",
+    "no_chain"
+   ]
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_CARD",
+   "chosen": "select:c3723262@p0:1:0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "select:c3723262@p0:1:0"
+   ]
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "summon:c17946349:2:1",
+   "kind": "match",
+   "plan_idx": 0,
+   "labels": [
+    "summon:c17946349:2:1",
+    "summon:c59438930:2:2",
+    "mset:c17946349:2:1",
+    "mset:c59438930:2:2",
+    "sset:c14025912:2:0",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/4/0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ]
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "spsummon:c60303245:64:5",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "spsummon:c60303245:64:5",
+    "spsummon:c30342076:64:7",
+    "spsummon:c24842059:64:8",
+    "sset:c14025912:2:0",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "chosen": "unselect_pick:c17946349@p0:4:0:i0",
+   "kind": "filler",
+   "plan_idx": null,
+   "labels": [
+    "unselect_pick:c17946349@p0:4:0:i0",
+    "cancel"
+   ]
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/4/5",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/4/5",
+    "place:0/4/6"
+   ]
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "activate:c14025912:2:0:d0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "sset:c14025912:2:0",
+    "activate:c14025912:2:0:d0",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 24,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/8/0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ]
+  },
+  {
+   "i": 25,
+   "prompt": "SELECT_CARD",
+   "chosen": "select:c17946349@p0:16:2",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "select:c17946349@p0:16:2"
+   ]
+  },
+  {
+   "i": 26,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 27,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 28,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/4/0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ]
+  },
+  {
+   "i": 29,
+   "prompt": "SELECT_POSITION",
+   "chosen": "position:1",
+   "kind": "filler",
+   "plan_idx": null,
+   "labels": [
+    "position:1",
+    "position:4"
+   ]
+  }
+ ]
+}

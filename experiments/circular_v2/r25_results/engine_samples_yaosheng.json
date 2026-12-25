@@ -1,0 +1,316 @@
+{
+ "schema": "r25_engine_samples_yaosheng_v1",
+ "source": "R6 controlled reconstructed engine probes (ocgcore)",
+ "elf_base": {
+  "baronne": [
+   {
+    "id": "elf.baronne_spell_negate_once",
+    "checks": {
+     "first_spell_negated": true,
+     "baronne_remains_after_first": true,
+     "baronne_not_reoffered_same_faceup": true
+    },
+    "activations": null,
+    "core_errors": null
+   },
+   {
+    "id": "elf.baronne_spell_negate_once:first",
+    "checks": null,
+    "chain_negated": 1,
+    "chain_disabled": null,
+    "chain_offers": [
+     {
+      "step": 4,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c84815190:d1357043041:4:2",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 6,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 8,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "elf.baronne_spell_negate_once:second",
+    "checks": null,
+    "chain_negated": 0,
+    "chain_disabled": null,
+    "chain_offers": [
+     {
+      "step": 11,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "step": 14,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ]
+   }
+  ],
+  "crystal_wing": [
+   {
+    "id": "elf.crystal_wing_monster_negate",
+    "checks": {
+     "monster_activation_negated": true,
+     "crystal_wing_remains": true
+    },
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 50954680,
+      "controller": 0,
+      "desc_code": 50954680
+     }
+    ],
+    "core_errors": []
+   },
+   {
+    "id": "elf.crystal_wing_spell_control",
+    "checks": {
+     "crystal_not_offered_against_spell": true,
+     "spell_resolved": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "arc_light": [
+   {
+    "id": "elf.arc_light_negate",
+    "checks": {
+     "negated": true,
+     "tributed_to_grave": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 79606837,
+      "controller": 0,
+      "desc_code": 79606837
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "formula_athlete": [
+   {
+    "id": "elf.formula_athlete_negate",
+    "checks": {
+     "negated": true,
+     "remains_on_field": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 33158448,
+      "controller": 0,
+      "desc_code": 33158448
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "june_pride": [
+   {
+    "id": "elf.5559570_center_swap_summon",
+    "checks": {
+     "activated_on_opponent_turn": true,
+     "returned_self_to_extra_not_field": true,
+     "deck_component_12375297": true,
+     "hand_component_59581480": true,
+     "grave_component_13597785": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 5559570,
+      "controller": 0,
+      "desc_code": 5559570
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "rhapsodia_trap": [
+   {
+    "id": "elf.rhapsodia_trap_end_phase",
+    "checks": {
+     "trap_activated": true,
+     "hand_monster_sent_as_cost": true,
+     "grave_elfnote_summoned": true,
+     "opponent_faceup_card_disabled": true
+    },
+    "activations": [
+     {
+      "code": 24092792,
+      "controller": 0
+     }
+    ],
+    "core_errors": []
+   }
+  ]
+ },
+ "elf_lower": {
+  "huashi": [
+   {
+    "id": "elf.huashi_opponent_turn_swap",
+    "checks": {
+     "activated_on_opponent_turn": true,
+     "swapped_to_center": true,
+     "center_monster_moved": true,
+     "opponent_monster_returned": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 13597785,
+      "controller": 0,
+      "desc_code": 13597785
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "boshi": [
+   {
+    "id": "elf.boshi_opponent_turn_swap",
+    "checks": {
+     "activated_on_opponent_turn": true,
+     "swapped_to_center": true,
+     "opponent_hand_reduced": true,
+     "opponent_hand_card_banished_or_removed": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 59581480,
+      "controller": 0,
+      "desc_code": 59581480
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "tsukishi": [
+   {
+    "id": "elf.tsukishi_opponent_turn_swap",
+    "checks": {
+     "activated_on_opponent_turn": true,
+     "swapped_to_center": true,
+     "opponent_szone_empty": true,
+     "spell_returned_to_hand": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 85976588,
+      "controller": 0,
+      "desc_code": 85976588
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "fushi": [
+   {
+    "id": "elf.fushi_hand_quick_center_summon",
+    "checks": {
+     "activated_from_hand": true,
+     "cost_elfnote_sent_to_grave": true,
+     "in_center_zone": true,
+     "additional_elfnote_summoned": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 56651978,
+      "controller": 0,
+      "desc_code": 56651978
+     },
+     {
+      "code": 56651978,
+      "controller": 0,
+      "desc_code": 56651978
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "co_use": [
+   {
+    "id": "elf.co_use_matrix",
+    "checks": {
+     "four_negates_in_same_duel": true,
+     "four_distinct_sources_used": [
+      84815190,
+      50954680,
+      33158448,
+      79606837
+     ],
+     "arc_light_paid_tribute": true,
+     "baronne_crystal_formula_remain": true
+    },
+    "activations": null,
+    "core_errors": null
+   }
+  ]
+ },
+ "elapsed_s": 0.725
+}

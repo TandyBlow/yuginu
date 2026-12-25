@@ -85,6 +85,15 @@ def extract_doc(card_id, doc, meta):
             # generated removal/win/recovery is left to the parent effect
             if S.has_call(d, "NegateActivation", "NegateEffect", "NegateSummon"):
                 pass
+    range_map = {r["effect_id"]: list(r.get("ranges") or ()) for r in recs}
+    for c in caps:
+        key = c.effect_id
+        if key.startswith("granted:"):
+            key = key.split(":", 1)[1]
+        elif key.startswith("generated:"):
+            key = key.split(":", 1)[1]
+        if key in range_map:
+            c.extra["ranges"] = range_map[key]
     # dedupe generated self-locks/protection duplicated by parent effects
     out, seen, seen_pl = [], set(), set()
     for c in caps:

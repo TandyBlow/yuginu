@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>R25 终场能力分析</title>
+<style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;margin:16px;background:#f6f7f9;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:6px 0 3px}
+input,select,textarea,button{font:inherit;padding:5px;box-sizing:border-box}
+textarea{width:100%;height:70px}
+button{cursor:pointer;margin-right:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.muted{color:#666;font-size:13px}
+pre{white-space:pre-wrap;margin:4px 0;font:13px/1.5 ui-monospace,Consolas,monospace}
+ol,ul{margin:4px 0 4px 20px;padding:0}
+li{margin:3px 0}
+</style></head><body>
+<h2>R25 终场能力分析（任意 YDK / 五指手牌）</h2>
+<div class="card">
+  <div class="row">
+    <div><label>内置卡组</label><select id="deckSel"></select></div>
+    <div><label>预算（节点）</label><input id="budgetInput" value="200" style="width:90px"></div>
+    <div><label>手牌（空格/逗号分隔卡号）</label><input id="handInput" value="36521307 27182739 17946349 87804365 74652966" style="width:360px"></div>
+  </div>
+  <label>任意 YDK 文本（填写后优先于内置卡组）</label>
+  <textarea id="ydkText" placeholder="#main ... #extra ... !side"></textarea>
+  <div class="row" style="margin-top:8px">
+    <button id="randomBtn">随机 5 手牌</button>
+    <button id="analyzeBtn">目标无关发现</button>
+    <button id="compareBtn">对比妥协终场 A/B/C</button>
+    <button id="disableBtn">禁用所选卡并重算</button>
+    <select id="disableSel"></select>
+    <span id="status" class="muted">就绪</span>
+  </div>
+</div>
+<div class="grid">
+  <div class="card"><h3>当前终场与计数</h3><div id="board"></div><div id="counts"></div></div>
+  <div class="card"><h3>路线步骤（中文解释）</h3><ol id="steps"></ol></div>
+  <div class="card"><h3>八个问题</h3><ol id="answers"></ol></div>
+  <div class="card"><h3>能力明细（按效果）</h3><ul id="caps"></ul></div>
+  <div class="card"><h3>约束与共享资源</h3><pre id="cons"></pre><div id="assumptions" class="muted"></div></div>
+  <div class="card"><h3>妥协/替代终场（A 前向 / B 反向需求 / C 联合）</h3><div id="modes"></div></div>
+  <div class="card"><h3>引擎逐项证据 / 需求供给卡</h3><div id="engine"></div><div id="providers"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+async function post(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json(); if(!r.ok) throw new Error(j.error||'error'); return j;
+}
+function payload(){
+  return {deck_name:$('deckSel').value,ydk_text:$('ydkText').value.trim(),
+    hand:$('handInput').value,budget:parseInt($('budgetInput').value||'200'),
+    disabled:window._disabled||[]};
+}
+function render(d){
+  window._last=d;
+  $('board').innerHTML=`<b>场上：</b>${d.board.field||'无'}<br><b>后场：</b>${d.board.backrow||'无'}<br><b>墓地：</b>${d.board.grave||'无'}<br><b>手牌：</b>${d.board.hand||'无'}`;
+  $('counts').innerHTML=Object.entries(d.board.counts).map(([k,v])=>`${k}：<b>${v}</b>`).join('；');
+  $('steps').innerHTML=(d.steps||[]).map(x=>`<li>${x}</li>`).join('');
+  $('answers').innerHTML=(d.answers||[]).map(x=>`<li><b>${x.q}</b><br>${x.a}</li>`).join('');
+  $('caps').innerHTML=(d.capabilities||[]).slice(0,60).map(c=>`<li>${c.card_name} [${c.kind}/${c.effect_id}] ${c.negate_mode||c.removal_subtype||''} ${c.negate_scope||''} ${c.hardness||''}</li>`).join('');
+  $('cons').textContent=JSON.stringify(d.constraints||{},null,1);
+  $('assumptions').textContent='未建模/假设：'+((d.assumptions||[]).join('；')||'无');
+  $('modes').innerHTML=d.modes?`<pre>${JSON.stringify(d.modes,null,1)}</pre>`:'';
+  $('engine').innerHTML='引擎逐项：'+((d.engine_pieces||[]).join('、')||'无');
+  $('providers').innerHTML='<br>需求供给卡：'+((d.providers||[]).map(x=>x.name+'('+x.id+')').join('、')||'无');
+  const opts=(d.raw_steps||[]).map(s=>s.target||s.cid).filter(x=>x);
+  const uniq=[...new Set(opts)];
+  $('disableSel').innerHTML=uniq.map(c=>`<option value="${c}">${c}</option>`).join('');
+  $('status').textContent='完成：模式 '+d.mode+'，节点 '+d.budget.nodes+'，预算耗尽='+d.budget.budget_exhausted+((d.disabled&&d.disabled.length)?'，已禁用 '+d.disabled.join(','):'');
+}
+async function run(){
+  $('status').textContent='分析中...';
+  try{ render(await post('/api/analyze',payload())); }
+  catch(e){ $('status').textContent='错误：'+e.message; }
+}
+$('randomBtn').onclick=async()=>{
+  const j=await post('/api/random',{deck_name:$('deckSel').value,ydk_text:$('ydkText').value.trim(),seed:Math.floor(Math.random()*10000)});
+  $('handInput').value=j.hand.join(' ');
+};
+$('analyzeBtn').onclick=()=>{window._disabled=[];run();};
+$('disableBtn').onclick=()=>{
+  const c=$('disableSel').value; if(!c) return;
+  window._disabled=[...new Set([...(window._disabled||[]),parseInt(c)])];
+  payload().disabled=window._disabled;
+  $('status').textContent='禁用重算：'+window._disabled.join(','); run();
+};
+$('compareBtn').onclick=()=>{ $('modes').scrollIntoView({behavior:'smooth'}); };
+(async()=>{
+  const ds=await fetch('/api/decks').then(r=>r.json());
+  $('deckSel').innerHTML=ds.map(x=>`<option value="${x}">${x}</option>`).join('');
+})();
+</script></body></html>

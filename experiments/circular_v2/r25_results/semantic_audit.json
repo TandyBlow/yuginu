@@ -1,0 +1,1474 @@
+{
+ "schema": "r25_semantic_audit_v1",
+ "scan": {
+  "elapsed_s": 15.249,
+  "cards_scanned": 13227,
+  "totals": {
+   "cards_with_caps": 10127,
+   "cards_with_impedance": 3146,
+   "cards_with_negate": 644,
+   "cards_with_removal": 2268,
+   "cards_with_erase": 213,
+   "cards_with_grave_banish": 93,
+   "cards_with_discard": 300,
+   "cards_with_lock": 1744,
+   "cards_with_protection": 1769,
+   "cards_with_recovery": 5547,
+   "cards_with_direct_win": 18,
+   "cards_with_burn": 754
+  },
+  "subclasses": {
+   "removal": {
+    "destroy": 999,
+    "other_leave": 72,
+    "send_grave": 119,
+    "banish": 177,
+    "to_deck": 117,
+    "to_hand": 223
+   },
+   "negate_mode": {
+    "activate": 305,
+    "effect": 181,
+    "summon": 43
+   },
+   "negate_scope": {
+    "spell_trap": 126,
+    "omni": 238,
+    "monster": 130,
+    "spell": 21,
+    "trap": 14
+   },
+   "hardness": {
+    "hard": 345,
+    "soft": 184
+   },
+   "lock": {
+    "xyz_material": 54,
+    "special_summon": 696,
+    "synchro_material": 66,
+    "attack": 228,
+    "activate": 245,
+    "normal_summon": 114,
+    "fusion_material": 37,
+    "link_material": 49,
+    "trigger": 74,
+    "attack_announce": 1
+   },
+   "protection": {
+    "target": 229,
+    "immune_effect": 198,
+    "destroy_replacement": 137,
+    "indestructible_battle": 407,
+    "leave_replacement": 168,
+    "indestructible_effect": 316,
+    "battle_target": 155,
+    "cannot_disable": 4
+   },
+   "recovery": {
+    "revive_gy": 1085,
+    "place_from_deck": 79,
+    "search_deck": 1205,
+    "summon_deck": 653,
+    "draw": 518,
+    "return_to_hand": 504,
+    "recover_lp": 199
+   }
+  },
+  "unrecognized_v2_cards": 3100,
+  "helper_traced_cards": 2559,
+  "helper_traced_ratio": 0.2527,
+  "branch_ambiguity_cards": 9512,
+  "branch_ambiguity_ratio": 0.9393,
+  "raw_fallback_cards": 3,
+  "examples": {
+   "impedance": [
+    {
+     "card_id": 10000000,
+     "name": "欧贝利斯克之巨神兵"
+    },
+    {
+     "card_id": 10000010,
+     "name": "太阳神之翼神龙"
+    },
+    {
+     "card_id": 10000080,
+     "name": "太阳神之翼神龙-球体形"
+    },
+    {
+     "card_id": 10000090,
+     "name": "太阳神之翼神龙-不死鸟"
+    },
+    {
+     "card_id": 10019086,
+     "name": "铁兽式强袭机动兵装改“牛头伯劳2”"
+    },
+    {
+     "card_id": 10026986,
+     "name": "异虫王"
+    },
+    {
+     "card_id": 1003840,
+     "name": "星光立交桥"
+    },
+    {
+     "card_id": 10045474,
+     "name": "无限泡影"
+    },
+    {
+     "card_id": 10060427,
+     "name": "核成城主"
+    },
+    {
+     "card_id": 10065487,
+     "name": "烙印丧失"
+    },
+    {
+     "card_id": 10069180,
+     "name": "魔力终了宣告"
+    },
+    {
+     "card_id": 10071151,
+     "name": "暮光道巫师 丽拉"
+    },
+    {
+     "card_id": 10097168,
+     "name": "虎龙"
+    },
+    {
+     "card_id": 10117149,
+     "name": "文具电子人005"
+    },
+    {
+     "card_id": 10131855,
+     "name": "暗黑界的洗脑"
+    },
+    {
+     "card_id": 102380,
+     "name": "熔岩魔神"
+    },
+    {
+     "card_id": 10248389,
+     "name": "电子化冰刀手"
+    },
+    {
+     "card_id": 10300821,
+     "name": "混沌No.79 燃烧拳击手 将星之帝环拳王"
+    },
+    {
+     "card_id": 10365322,
+     "name": "起爆兽 火神炮龙"
+    },
+    {
+     "card_id": 10383554,
+     "name": "魔玩具·轮锯狮"
+    },
+    {
+     "card_id": 10389794,
+     "name": "死亡甜甜圈"
+    },
+    {
+     "card_id": 10406322,
+     "name": "森罗的守神 森精"
+    },
+    {
+     "card_id": 10443957,
+     "name": "电子龙·无限"
+    },
+    {
+     "card_id": 10515412,
+     "name": "光辉暴风龙"
+    },
+    {
+     "card_id": 10532969,
+     "name": "古代鲨 超巨齿鲨"
+    },
+    {
+     "card_id": 10537981,
+     "name": "回魂"
+    },
+    {
+     "card_id": 10547580,
+     "name": "古代的机械弩士"
+    },
+    {
+     "card_id": 10552026,
+     "name": "刚鬼 邪道食人魔"
+    },
+    {
+     "card_id": 10584050,
+     "name": "护宝炮妖爆破！"
+    },
+    {
+     "card_id": 10604644,
+     "name": "兽带斗神“王者”轩辕十四"
+    },
+    {
+     "card_id": 10612222,
+     "name": "妖仙兽的居太刀风"
+    },
+    {
+     "card_id": 10613952,
+     "name": "神圣骑士王 阿托利斯"
+    },
+    {
+     "card_id": 10651797,
+     "name": "燕返"
+    },
+    {
+     "card_id": 10666000,
+     "name": "No.1 感染蝇王 巴力·西卜"
+    },
+    {
+     "card_id": 10669138,
+     "name": "连神龙"
+    },
+    {
+     "card_id": 10678778,
+     "name": "魔海城 埃该翁"
+    },
+    {
+     "card_id": 10755153,
+     "name": "守护者·希尔"
+    },
+    {
+     "card_id": 10755984,
+     "name": "大薰风天鹰"
+    },
+    {
+     "card_id": 10774240,
+     "name": "肃声之守护者 法理守护者"
+    },
+    {
+     "card_id": 10875327,
+     "name": "地缚神 阿斯利亚·皮斯科"
+    }
+   ],
+   "negate": [
+    {
+     "card_id": 10069180,
+     "name": "魔力终了宣告"
+    },
+    {
+     "card_id": 10248389,
+     "name": "电子化冰刀手"
+    },
+    {
+     "card_id": 10300821,
+     "name": "混沌No.79 燃烧拳击手 将星之帝环拳王"
+    },
+    {
+     "card_id": 10443957,
+     "name": "电子龙·无限"
+    },
+    {
+     "card_id": 10552026,
+     "name": "刚鬼 邪道食人魔"
+    },
+    {
+     "card_id": 10604644,
+     "name": "兽带斗神“王者”轩辕十四"
+    },
+    {
+     "card_id": 10651797,
+     "name": "燕返"
+    },
+    {
+     "card_id": 10774240,
+     "name": "肃声之守护者 法理守护者"
+    },
+    {
+     "card_id": 11067666,
+     "name": "白翼之魔术师"
+    },
+    {
+     "card_id": 11155484,
+     "name": "宝玉的奇迹"
+    },
+    {
+     "card_id": 11441009,
+     "name": "朋克即兴狂热！"
+    },
+    {
+     "card_id": 11593137,
+     "name": "混沌落穴"
+    },
+    {
+     "card_id": 1174075,
+     "name": "龙辉巧-扶筐增二μβ'"
+    },
+    {
+     "card_id": 11819616,
+     "name": "椿姬 提泰妮娅"
+    },
+    {
+     "card_id": 12067160,
+     "name": "美丽的磁律机坏"
+    },
+    {
+     "card_id": 12152769,
+     "name": "强求哥布林"
+    },
+    {
+     "card_id": 12266229,
+     "name": "混沌之幻想魔术师"
+    },
+    {
+     "card_id": 12298909,
+     "name": "物质龙"
+    },
+    {
+     "card_id": 12381100,
+     "name": "究极龙魔导师"
+    },
+    {
+     "card_id": 12408276,
+     "name": "星际仙踪-达克·艾伐芭"
+    },
+    {
+     "card_id": 12503902,
+     "name": "稀有金属化·魔法反射装甲"
+    },
+    {
+     "card_id": 12541409,
+     "name": "永火压制"
+    },
+    {
+     "card_id": 12682213,
+     "name": "铁骑的雷锤"
+    },
+    {
+     "card_id": 12800564,
+     "name": "真龙魔王 卓辉星·拼图"
+    },
+    {
+     "card_id": 1287123,
+     "name": "物质猎鹰"
+    },
+    {
+     "card_id": 13026402,
+     "name": "陷阱处理班 A组"
+    },
+    {
+     "card_id": 13166204,
+     "name": "我我我突击"
+    },
+    {
+     "card_id": 132308,
+     "name": "六花的白姬"
+    },
+    {
+     "card_id": 1329620,
+     "name": "壹世坏清澈的残响"
+    },
+    {
+     "card_id": 1340142,
+     "name": "异响鸣之神奏-星光天魔"
+    },
+    {
+     "card_id": 13482075,
+     "name": "复仇死者·奇美拉"
+    },
+    {
+     "card_id": 13486638,
+     "name": "急袭猛禽-幻影爪"
+    },
+    {
+     "card_id": 13758665,
+     "name": "魔术师的左手"
+    },
+    {
+     "card_id": 14152862,
+     "name": "风纪宫司 祝词"
+    },
+    {
+     "card_id": 14309486,
+     "name": "核成过量体"
+    },
+    {
+     "card_id": 14457896,
+     "name": "寄生虫 帕拉诺伊德"
+    },
+    {
+     "card_id": 14558127,
+     "name": "灰流丽"
+    },
+    {
+     "card_id": 14799437,
+     "name": "狱火机·拿玛"
+    },
+    {
+     "card_id": 14972952,
+     "name": "异响鸣的继承"
+    },
+    {
+     "card_id": 1508649,
+     "name": "幻变骚灵·十六巫赫斯提"
+    }
+   ],
+   "removal": [
+    {
+     "card_id": 10000000,
+     "name": "欧贝利斯克之巨神兵"
+    },
+    {
+     "card_id": 10000010,
+     "name": "太阳神之翼神龙"
+    },
+    {
+     "card_id": 10000080,
+     "name": "太阳神之翼神龙-球体形"
+    },
+    {
+     "card_id": 10000090,
+     "name": "太阳神之翼神龙-不死鸟"
+    },
+    {
+     "card_id": 10019086,
+     "name": "铁兽式强袭机动兵装改“牛头伯劳2”"
+    },
+    {
+     "card_id": 10026986,
+     "name": "异虫王"
+    },
+    {
+     "card_id": 1003840,
+     "name": "星光立交桥"
+    },
+    {
+     "card_id": 10060427,
+     "name": "核成城主"
+    },
+    {
+     "card_id": 10065487,
+     "name": "烙印丧失"
+    },
+    {
+     "card_id": 10071151,
+     "name": "暮光道巫师 丽拉"
+    },
+    {
+     "card_id": 10097168,
+     "name": "虎龙"
+    },
+    {
+     "card_id": 10117149,
+     "name": "文具电子人005"
+    },
+    {
+     "card_id": 10131855,
+     "name": "暗黑界的洗脑"
+    },
+    {
+     "card_id": 102380,
+     "name": "熔岩魔神"
+    },
+    {
+     "card_id": 10365322,
+     "name": "起爆兽 火神炮龙"
+    },
+    {
+     "card_id": 10383554,
+     "name": "魔玩具·轮锯狮"
+    },
+    {
+     "card_id": 10389794,
+     "name": "死亡甜甜圈"
+    },
+    {
+     "card_id": 10406322,
+     "name": "森罗的守神 森精"
+    },
+    {
+     "card_id": 10443957,
+     "name": "电子龙·无限"
+    },
+    {
+     "card_id": 10515412,
+     "name": "光辉暴风龙"
+    },
+    {
+     "card_id": 10532969,
+     "name": "古代鲨 超巨齿鲨"
+    },
+    {
+     "card_id": 10537981,
+     "name": "回魂"
+    },
+    {
+     "card_id": 10547580,
+     "name": "古代的机械弩士"
+    },
+    {
+     "card_id": 10612222,
+     "name": "妖仙兽的居太刀风"
+    },
+    {
+     "card_id": 10613952,
+     "name": "神圣骑士王 阿托利斯"
+    },
+    {
+     "card_id": 10666000,
+     "name": "No.1 感染蝇王 巴力·西卜"
+    },
+    {
+     "card_id": 10669138,
+     "name": "连神龙"
+    },
+    {
+     "card_id": 10678778,
+     "name": "魔海城 埃该翁"
+    },
+    {
+     "card_id": 10755153,
+     "name": "守护者·希尔"
+    },
+    {
+     "card_id": 10755984,
+     "name": "大薰风天鹰"
+    },
+    {
+     "card_id": 10875327,
+     "name": "地缚神 阿斯利亚·皮斯科"
+    },
+    {
+     "card_id": 10938846,
+     "name": "心之桥梁"
+    },
+    {
+     "card_id": 10960419,
+     "name": "时间魔术锤"
+    },
+    {
+     "card_id": 11020863,
+     "name": "同花大顺剑士"
+    },
+    {
+     "card_id": 11035075,
+     "name": "死地误算守护"
+    },
+    {
+     "card_id": 11052544,
+     "name": "剑斩"
+    },
+    {
+     "card_id": 11109820,
+     "name": "超量宇宙"
+    },
+    {
+     "card_id": 11132674,
+     "name": "巨大喷流“冠军”尾宿五"
+    },
+    {
+     "card_id": 11163040,
+     "name": "坏兽的出现记录"
+    },
+    {
+     "card_id": 11221418,
+     "name": "武神隐"
+    }
+   ],
+   "erase": [
+    {
+     "card_id": 10045474,
+     "name": "无限泡影"
+    },
+    {
+     "card_id": 10584050,
+     "name": "护宝炮妖爆破！"
+    },
+    {
+     "card_id": 12219047,
+     "name": "幻影骑士团 诅咒标枪"
+    },
+    {
+     "card_id": 12615446,
+     "name": "电子光虫-散热器蜣螂"
+    },
+    {
+     "card_id": 12632096,
+     "name": "超银河眼光波龙"
+    },
+    {
+     "card_id": 1269512,
+     "name": "重铠装-希望鳍条枪兵"
+    },
+    {
+     "card_id": 13379114,
+     "name": "恶魔的气魄"
+    },
+    {
+     "card_id": 13927359,
+     "name": "急袭猛禽-荣耀光辉"
+    },
+    {
+     "card_id": 14568951,
+     "name": "青龙忍者"
+    },
+    {
+     "card_id": 15240238,
+     "name": "霞鸟 辉剑鸟"
+    },
+    {
+     "card_id": 15665977,
+     "name": "杀手级调整曲·红印鉴唱片师"
+    },
+    {
+     "card_id": 15844566,
+     "name": "力码语者"
+    },
+    {
+     "card_id": 16699558,
+     "name": "蓝眼银龙"
+    },
+    {
+     "card_id": 17679043,
+     "name": "企鹅鱼雷"
+    },
+    {
+     "card_id": 17719582,
+     "name": "神艺学的突转-激荡-"
+    },
+    {
+     "card_id": 18294799,
+     "name": "无限龙 施瓦西龙"
+    },
+    {
+     "card_id": 18963306,
+     "name": "银河眼光波龙"
+    },
+    {
+     "card_id": 19504025,
+     "name": "纠罪巧-重置再巧"
+    },
+    {
+     "card_id": 20049870,
+     "name": "GMX研究员 塞兰特"
+    },
+    {
+     "card_id": 20899496,
+     "name": "天龙雪狱"
+    },
+    {
+     "card_id": 21281085,
+     "name": "魔轰神 利威西卜魔"
+    },
+    {
+     "card_id": 21522601,
+     "name": "魔女术师傅·玻璃女巫"
+    },
+    {
+     "card_id": 21846145,
+     "name": "绑架事件"
+    },
+    {
+     "card_id": 22070401,
+     "name": "凶饿蛊死灭龙"
+    },
+    {
+     "card_id": 22423493,
+     "name": "机壳守护神 路径灵"
+    },
+    {
+     "card_id": 22634473,
+     "name": "对峙的宿命"
+    },
+    {
+     "card_id": 22748199,
+     "name": "神之冰结"
+    },
+    {
+     "card_id": 23204029,
+     "name": "对极英雄 混沌侠"
+    },
+    {
+     "card_id": 24092792,
+     "name": "耀圣之诗～狂奏之狂想曲～"
+    },
+    {
+     "card_id": 24151924,
+     "name": "G石人·无效支石墓"
+    },
+    {
+     "card_id": 24224830,
+     "name": "墓穴的指名者"
+    },
+    {
+     "card_id": 24299458,
+     "name": "禁忌的一滴"
+    },
+    {
+     "card_id": 24440742,
+     "name": "影帽子"
+    },
+    {
+     "card_id": 24514503,
+     "name": "冻结心灵的雪晶怪"
+    },
+    {
+     "card_id": 25166510,
+     "name": "转生炎兽 暴晒野牛"
+    },
+    {
+     "card_id": 25218587,
+     "name": "光道埃癸斯盾"
+    },
+    {
+     "card_id": 2674965,
+     "name": "阿尔戈☆群星-主阵竞技场"
+    },
+    {
+     "card_id": 27170599,
+     "name": "不给糖就搞鬼计"
+    },
+    {
+     "card_id": 28388927,
+     "name": "蜂军-毒针之针刺蜂"
+    },
+    {
+     "card_id": 28531163,
+     "name": "默齿录"
+    }
+   ],
+   "discard": [
+    {
+     "card_id": 10071151,
+     "name": "暮光道巫师 丽拉"
+    },
+    {
+     "card_id": 10209545,
+     "name": "腐朽的武将"
+    },
+    {
+     "card_id": 10804018,
+     "name": "肃声之龙神 萨菲拉"
+    },
+    {
+     "card_id": 10809984,
+     "name": "世纪大盗"
+    },
+    {
+     "card_id": 11020863,
+     "name": "同花大顺剑士"
+    },
+    {
+     "card_id": 11596936,
+     "name": "失控能量"
+    },
+    {
+     "card_id": 12174035,
+     "name": "水压加农炮"
+    },
+    {
+     "card_id": 12197543,
+     "name": "剑之指挥"
+    },
+    {
+     "card_id": 12397569,
+     "name": "神域 巴普-提斯蒂娜"
+    },
+    {
+     "card_id": 12890860,
+     "name": "拒神 同担"
+    },
+    {
+     "card_id": 12930501,
+     "name": "暗黑之魔再生"
+    },
+    {
+     "card_id": 13298352,
+     "name": "胄之忍者-橹丸"
+    },
+    {
+     "card_id": 13626450,
+     "name": "邪气退散"
+    },
+    {
+     "card_id": 13959634,
+     "name": "冰灵神 穆兰格雷斯"
+    },
+    {
+     "card_id": 14756848,
+     "name": "超重武者 盗人-10"
+    },
+    {
+     "card_id": 14934922,
+     "name": "转生炎兽的愤怒"
+    },
+    {
+     "card_id": 15146890,
+     "name": "龙脉之魔术师"
+    },
+    {
+     "card_id": 1561110,
+     "name": "ABC-神龙歼灭者"
+    },
+    {
+     "card_id": 15947754,
+     "name": "沉默狼-卡鲁波狼犬"
+    },
+    {
+     "card_id": 1669772,
+     "name": "魔力净化"
+    },
+    {
+     "card_id": 16898077,
+     "name": "巨人轰炸机·大空袭式"
+    },
+    {
+     "card_id": 16923472,
+     "name": "发条猎人"
+    },
+    {
+     "card_id": 16956455,
+     "name": "贤者 喀戎"
+    },
+    {
+     "card_id": 17151328,
+     "name": "涡卷的海炎"
+    },
+    {
+     "card_id": 17375316,
+     "name": "收押"
+    },
+    {
+     "card_id": 17535764,
+     "name": "蟑螂柱"
+    },
+    {
+     "card_id": 17775525,
+     "name": "超重蒸鬼 铁道王-O"
+    },
+    {
+     "card_id": 1781310,
+     "name": "风林火山"
+    },
+    {
+     "card_id": 17885118,
+     "name": "灵摆刻度秤"
+    },
+    {
+     "card_id": 1804528,
+     "name": "诅咒之棺"
+    },
+    {
+     "card_id": 18138630,
+     "name": "魔玩具厄瓶"
+    },
+    {
+     "card_id": 18165869,
+     "name": "莫忘战士 暗黑之剑"
+    },
+    {
+     "card_id": 18378582,
+     "name": "大天使 杰拉特"
+    },
+    {
+     "card_id": 18386170,
+     "name": "彼岸的巡礼者 但丁"
+    },
+    {
+     "card_id": 18591904,
+     "name": "最终战争"
+    },
+    {
+     "card_id": 18828179,
+     "name": "母脑鱼"
+    },
+    {
+     "card_id": 18940556,
+     "name": "究极传导恐兽"
+    },
+    {
+     "card_id": 19024706,
+     "name": "英雄逆袭"
+    },
+    {
+     "card_id": 19544412,
+     "name": "选手入场宣告"
+    },
+    {
+     "card_id": 1966438,
+     "name": "双极之破械神"
+    }
+   ],
+   "direct_win": [
+    {
+     "card_id": 10000040,
+     "name": "光之创造神 哈拉克提"
+    },
+    {
+     "card_id": 13893596,
+     "name": "究极封印神 艾克佐迪奥斯"
+    },
+    {
+     "card_id": 33396948,
+     "name": "被封印的艾克佐迪亚"
+    },
+    {
+     "card_id": 37984331,
+     "name": "真艾克佐迪亚"
+    },
+    {
+     "card_id": 48995978,
+     "name": "No.88 机关傀儡-命运狮子"
+    },
+    {
+     "card_id": 5008836,
+     "name": "守护神 艾克佐迪亚"
+    },
+    {
+     "card_id": 53334641,
+     "name": "鬼计惰天使"
+    },
+    {
+     "card_id": 56673480,
+     "name": "上千主上的契约"
+    },
+    {
+     "card_id": 57585212,
+     "name": "自爆开关"
+    },
+    {
+     "card_id": 58570206,
+     "name": "多层融合"
+    },
+    {
+     "card_id": 6165656,
+     "name": "混沌No.88 机关傀儡-灾厄狮子"
+    },
+    {
+     "card_id": 69553552,
+     "name": "方程式运动员胜利团队"
+    },
+    {
+     "card_id": 77751766,
+     "name": "火器的祝台"
+    },
+    {
+     "card_id": 77859858,
+     "name": "步向破灭的速攻抽卡"
+    },
+    {
+     "card_id": 8062132,
+     "name": "毒蛇神 维诺米纳迦"
+    },
+    {
+     "card_id": 81171949,
+     "name": "头奖壶7"
+    },
+    {
+     "card_id": 94212438,
+     "name": "通灵盘"
+    },
+    {
+     "card_id": 96637156,
+     "name": "席取-六双丸"
+    }
+   ]
+  }
+ },
+ "protection": {
+  "16643334": {
+   "name": "辉光龙 光子爆龙",
+   "protections": [
+    {
+     "effect_id": "e2",
+     "subtypes": [
+      "indestructible_effect"
+     ],
+     "state": "needs_setup",
+     "duration": "while_on_field",
+     "conditions": [
+      "SUMMON_TYPE_XYZ",
+      "IsSummonType"
+     ]
+    },
+    {
+     "effect_id": "e3",
+     "subtypes": [
+      "target"
+     ],
+     "state": "needs_setup",
+     "duration": "while_on_field",
+     "conditions": [
+      "SUMMON_TYPE_XYZ",
+      "IsSummonType"
+     ]
+    }
+   ],
+   "blocks": {
+    "destroy_effect": true,
+    "target_banish": true,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "11738489": {
+   "name": "电子界到临者@火灵天星",
+   "protections": [
+    {
+     "effect_id": "e2",
+     "subtypes": [
+      "immune_effect"
+     ],
+     "state": "needs_setup",
+     "duration": "while_on_field",
+     "conditions": []
+    }
+   ],
+   "blocks": {
+    "destroy_effect": true,
+    "target_banish": true,
+    "non_target_send": true,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "13203964": {
+   "name": "完美电子多元驱动蛇·神龙",
+   "protections": [
+    {
+     "effect_id": "raw_protection",
+     "subtypes": [
+      "immune_effect",
+      "destroy_replacement"
+     ],
+     "state": "needs_setup",
+     "duration": "",
+     "conditions": []
+    }
+   ],
+   "blocks": {
+    "destroy_effect": true,
+    "target_banish": true,
+    "non_target_send": true,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "84815190": {
+   "name": "鲜花女男爵",
+   "protections": [],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": false,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "50954680": {
+   "name": "水晶翼同调龙",
+   "protections": [],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": false,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "24092792": {
+   "name": "耀圣之诗～狂奏之狂想曲～",
+   "protections": [
+    {
+     "effect_id": "e2",
+     "subtypes": [
+      "battle_target"
+     ],
+     "state": "needs_setup",
+     "duration": "while_on_field",
+     "conditions": [
+      "IsExistingMatchingCard"
+     ]
+    }
+   ],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": false,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "48995978": {
+   "name": "No.88 机关傀儡-命运狮子",
+   "protections": [],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": false,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "6165656": {
+   "name": "混沌No.88 机关傀儡-灾厄狮子",
+   "protections": [
+    {
+     "effect_id": "e2",
+     "subtypes": [
+      "target"
+     ],
+     "state": "needs_setup",
+     "duration": "while_on_field",
+     "conditions": []
+    }
+   ],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": true,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  },
+  "15381421": {
+   "name": "辉光龙 赛弗特龙",
+   "protections": [],
+   "blocks": {
+    "destroy_effect": false,
+    "target_banish": false,
+    "non_target_send": false,
+    "battle_destroy": false,
+    "tribute_cost": false,
+    "own_effect": false
+   },
+   "note": "protection does not imply cannot leave/be handled"
+  }
+ },
+ "locks_discard": {
+  "59581480": {
+   "name": "耀圣之波诗 狄娜",
+   "locks": [],
+   "discard": [
+    {
+     "effect_id": "e3",
+     "target_scope": "random",
+     "target_count": 1,
+     "subtypes": [
+      "random",
+      "temporary_banish"
+     ],
+     "tags": [
+      "random",
+      "temporary_banish"
+     ]
+    }
+   ],
+   "removal": []
+  },
+  "13597785": {
+   "name": "耀圣之花诗 卢西娜",
+   "locks": [],
+   "discard": [],
+   "removal": [
+    {
+     "effect_id": "e3",
+     "removal_subtype": "to_hand",
+     "target_zone": "MZONE",
+     "target_scope": "single"
+    }
+   ]
+  },
+  "85976588": {
+   "name": "耀圣之月诗 福尔图娜",
+   "locks": [],
+   "discard": [],
+   "removal": [
+    {
+     "effect_id": "e3",
+     "removal_subtype": "to_hand",
+     "target_zone": "ONFIELD",
+     "target_scope": "single"
+    }
+   ]
+  },
+  "56651978": {
+   "name": "耀圣之风诗 蕾吉娜",
+   "locks": [],
+   "discard": [],
+   "removal": []
+  },
+  "17946349": {
+   "name": "斩机 径武",
+   "locks": [
+    {
+     "effect_id": "e1",
+     "subtypes": [
+      "trigger"
+     ],
+     "state": "needs_setup",
+     "duration": ""
+    }
+   ],
+   "discard": [],
+   "removal": []
+  }
+ },
+ "win": {
+  "48995978": {
+   "name": "No.88 机关傀儡-命运狮子",
+   "caps": [
+    {
+     "kind": "direct_win",
+     "effect_id": "e2",
+     "resolution": [
+      "win",
+      "WIN_REASON_DESTINY_LEO"
+     ],
+     "conditions": [
+      "GetCounter"
+     ],
+     "state": "needs_setup"
+    }
+   ]
+  },
+  "6165656": {
+   "name": "混沌No.88 机关傀儡-灾厄狮子",
+   "caps": [
+    {
+     "kind": "burn",
+     "effect_id": "e3",
+     "resolution": [
+      "damage"
+     ],
+     "conditions": [
+      "CheckRemoveOverlayCard"
+     ],
+     "state": "activatable_now"
+    },
+    {
+     "kind": "direct_win",
+     "effect_id": "e4",
+     "resolution": [
+      "win",
+      "WIN_REASON_DISASTER_LEO"
+     ],
+     "conditions": [
+      "PHASE_END",
+      "GetCurrentPhase",
+      "GetLP",
+      "GetOverlayCount",
+      "GetTurnPlayer"
+     ],
+     "state": "needs_setup"
+    }
+   ]
+  }
+ },
+ "puppet_cards": [
+  {
+   "id": 3685372,
+   "name": "混沌超量 机关傀儡-机械降临的粉丝狂热",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e3",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    },
+    {
+     "kind": "burn",
+     "effect_id": "e3",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6165656,
+   "name": "混沌No.88 机关傀儡-灾厄狮子",
+   "caps": [
+    {
+     "kind": "burn",
+     "effect_id": "e3",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    },
+    {
+     "kind": "direct_win",
+     "effect_id": "e4",
+     "amount": null,
+     "subtypes": [
+      "special_win"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 20032555,
+   "name": "机关傀儡-炸蛋头",
+   "caps": [
+    {
+     "kind": "burn",
+     "effect_id": "e1",
+     "amount": 800,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 33776843,
+   "name": "混沌No.15 机关傀儡-连环杀手",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    },
+    {
+     "kind": "burn",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 34620088,
+   "name": "机关傀儡-暗影触摸者",
+   "caps": [
+    {
+     "kind": "burn",
+     "effect_id": "e2",
+     "amount": 1000,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 48995978,
+   "name": "No.88 机关傀儡-命运狮子",
+   "caps": [
+    {
+     "kind": "direct_win",
+     "effect_id": "e2",
+     "amount": null,
+     "subtypes": [
+      "special_win"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 69170557,
+   "name": "混沌No.40 机关傀儡-魔界弦乐手",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    },
+    {
+     "kind": "burn",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 75433814,
+   "name": "No.40 机关傀儡-天堂弦乐手",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e2",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    },
+    {
+     "kind": "burn",
+     "effect_id": "e2",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 76543119,
+   "name": "机关傀儡-死之木马",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 88120966,
+   "name": "No.15 机关傀儡-巨人杀手",
+   "caps": [
+    {
+     "kind": "removal",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "destroy"
+     ]
+    },
+    {
+     "kind": "burn",
+     "effect_id": "e1",
+     "amount": null,
+     "subtypes": [
+      "effect"
+     ]
+    }
+   ]
+  }
+ ],
+ "rules": [
+  "one independent impedance behavior = 1 unit",
+  "one effect affecting multiple cards = 1 impedance unit",
+  "discard/locks/protection/recovery never converted to fixed impedance counts",
+  "protection != cannot leave/be handled",
+  "direct win only when engine/script confirms win condition; theoretical burn is not declared a win"
+ ]
+}

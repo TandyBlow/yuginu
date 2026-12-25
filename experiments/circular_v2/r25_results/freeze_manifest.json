@@ -1,0 +1,463 @@
+{
+ "schema": "r25_freeze_manifest_v1",
+ "version": "r25-v1",
+ "branch": "experiment/circular-v2-solver",
+ "head_at_freeze": "61b5dd4e646de7858dba55fcb97ec95b146864a7",
+ "files": {
+  "r25_py": {
+   "__init__.py": {
+    "path": "experiments/circular_v2/r25/__init__.py",
+    "bytes": 77,
+    "mtime": 1798179539,
+    "sha256": "eea739dfc776fa2b2b70979d0c75a75ea8779b9662649004db9a6abec5d2ff4d"
+   },
+   "acceptance_cases.py": {
+    "path": "experiments/circular_v2/r25/acceptance_cases.py",
+    "bytes": 2094,
+    "mtime": 1798180431,
+    "sha256": "e1bbf54631b5f14efca6afeeae80d55bb13653bc2024526cb2590aa02c0ad827"
+   },
+   "cap_cache.py": {
+    "path": "experiments/circular_v2/r25/cap_cache.py",
+    "bytes": 1522,
+    "mtime": 1798180134,
+    "sha256": "17797473a3aeed15827c1943e4dfb3f1dcf91102f0b339312752a087068b1c85"
+   },
+   "constraints.py": {
+    "path": "experiments/circular_v2/r25/constraints.py",
+    "bytes": 6593,
+    "mtime": 1798180384,
+    "sha256": "e165e7645d1c553f3220f57f1f1c19c3db30d866a65951dea67db9b79a1db122"
+   },
+   "constraints_util.py": {
+    "path": "experiments/circular_v2/r25/constraints_util.py",
+    "bytes": 1499,
+    "mtime": 1798179572,
+    "sha256": "5f018566fabc8a1a1b1c0c4e78465677d42897eb08ee0757a10319445b1bc7c8"
+   },
+   "decks_r25.py": {
+    "path": "experiments/circular_v2/r25/decks_r25.py",
+    "bytes": 3109,
+    "mtime": 1798181749,
+    "sha256": "884c5ff963c02f4ceeb87b7891e991055a7c0698b0c41c42b865afdcf2568d12"
+   },
+   "discover_accept.py": {
+    "path": "experiments/circular_v2/r25/discover_accept.py",
+    "bytes": 5845,
+    "mtime": 1798181370,
+    "sha256": "5d838f59612acf277f414c975e03b54e1c0f1e741eaf004bf89a00022dac8170"
+   },
+   "discover_base.py": {
+    "path": "experiments/circular_v2/r25/discover_base.py",
+    "bytes": 2161,
+    "mtime": 1798181405,
+    "sha256": "988757ec062bdbc410612e199048897c0afe9f1180317381b3181e073d42c4a8"
+   },
+   "discover_constraints.py": {
+    "path": "experiments/circular_v2/r25/discover_constraints.py",
+    "bytes": 5216,
+    "mtime": 1798181009,
+    "sha256": "4612df3efe2df96d8018dc5fa94f41e0da19a6c179e98e418b98c63e2591938b"
+   },
+   "discover_eval.py": {
+    "path": "experiments/circular_v2/r25/discover_eval.py",
+    "bytes": 2450,
+    "mtime": 1798181406,
+    "sha256": "838cc1c1f5d01ad7167aeaea8cca64976fd29530a2eef012b9fc181a91244235"
+   },
+   "discover_plan.py": {
+    "path": "experiments/circular_v2/r25/discover_plan.py",
+    "bytes": 4441,
+    "mtime": 1798181406,
+    "sha256": "b78214e4a124a63f4a43edd8f4694c1ecff2e735cc32d6b180370fdab0bbeec2"
+   },
+   "discover_roles.py": {
+    "path": "experiments/circular_v2/r25/discover_roles.py",
+    "bytes": 5020,
+    "mtime": 1798181072,
+    "sha256": "e6eee819dc657f904ad6589fafe19d3335a3743cca3bc8ce8ec1252e06d64bad"
+   },
+   "discover_score.py": {
+    "path": "experiments/circular_v2/r25/discover_score.py",
+    "bytes": 3107,
+    "mtime": 1798181406,
+    "sha256": "66868d99cc00065ca5ae19eda92551ce083bd39f794c025ce1e057ebac77ab40"
+   },
+   "discover_state.py": {
+    "path": "experiments/circular_v2/r25/discover_state.py",
+    "bytes": 7167,
+    "mtime": 1798181405,
+    "sha256": "27f0803d5457e033b04ab0ebcc7e4ab4378440bbdc5eeec8d0f084e3b58af59e"
+   },
+   "engine_samples.py": {
+    "path": "experiments/circular_v2/r25/engine_samples.py",
+    "bytes": 2820,
+    "mtime": 1798180270,
+    "sha256": "f5ec0562a96365c660a6e1bffe5040960713a491a0e72f41bf41decee5eb0b5c"
+   },
+   "enums.py": {
+    "path": "experiments/circular_v2/r25/enums.py",
+    "bytes": 1562,
+    "mtime": 1798179540,
+    "sha256": "b41939b0f03be95918bee5a0d8410bdb1ea8b37b123864de4e0dd4795414ea16"
+   },
+   "explain_r25.py": {
+    "path": "experiments/circular_v2/r25/explain_r25.py",
+    "bytes": 6339,
+    "mtime": 1798181736,
+    "sha256": "387f40129cf1d2d3023e2e657faf6dba5d2b474130dcd45c46d691f0f03bc320"
+   },
+   "freeze_r25.py": {
+    "path": "experiments/circular_v2/r25/freeze_r25.py",
+    "bytes": 8274,
+    "mtime": 1798181970,
+    "sha256": "c8a7979ab4c2f129cdc9bdf4dbeba058a7a9ec52bc7543ab8fd51af923f61869"
+   },
+   "impedance.py": {
+    "path": "experiments/circular_v2/r25/impedance.py",
+    "bytes": 4652,
+    "mtime": 1798179540,
+    "sha256": "6e09b43349ced003f17429dd53ba1f8caf72d507694b7c7d03dabf4a43b8c0e9"
+   },
+   "layers.py": {
+    "path": "experiments/circular_v2/r25/layers.py",
+    "bytes": 6952,
+    "mtime": 1798180109,
+    "sha256": "27f41d6cd7c3278fbacc31920918028e04e7edb717b89b5906be6bc9c414f4cd"
+   },
+   "model.py": {
+    "path": "experiments/circular_v2/r25/model.py",
+    "bytes": 3246,
+    "mtime": 1798179540,
+    "sha256": "3935a53e4e9bc3daec1294200b731e14e13beef08bdb2f4e392ed12cc4bc7564"
+   },
+   "paths.py": {
+    "path": "experiments/circular_v2/r25/paths.py",
+    "bytes": 1162,
+    "mtime": 1798179539,
+    "sha256": "11a5b3ed42f512f288ad4580dcd9e55a5b26c2dde929cda6c814d60c7098abdd"
+   },
+   "perf_bench.py": {
+    "path": "experiments/circular_v2/r25/perf_bench.py",
+    "bytes": 7543,
+    "mtime": 1798181924,
+    "sha256": "6db643970fcc9fa30c6a20c250f635382f73a192199a7ffff671725fe62e26a2"
+   },
+   "perf_r25.py": {
+    "path": "experiments/circular_v2/r25/perf_r25.py",
+    "bytes": 3157,
+    "mtime": 1798181925,
+    "sha256": "c7d7b7d3811b1db8dda1eda58c99b22e37728d84048e1cea4f9b2956376f47a6"
+   },
+   "r24_eval_util.py": {
+    "path": "experiments/circular_v2/r25/r24_eval_util.py",
+    "bytes": 2267,
+    "mtime": 1798180124,
+    "sha256": "74dcbd7e69401fa83fb1119741e16df1883fbe9231892cdb819af0881c5a275c"
+   },
+   "r24_recompute.py": {
+    "path": "experiments/circular_v2/r25/r24_recompute.py",
+    "bytes": 7198,
+    "mtime": 1798180119,
+    "sha256": "139842089d3a403a78b0b357b2c31afb349b66a2297ca87408f51fba682af566"
+   },
+   "replay_plan.py": {
+    "path": "experiments/circular_v2/r25/replay_plan.py",
+    "bytes": 2664,
+    "mtime": 1798180215,
+    "sha256": "8d5e51f81f86c2c886c5d0e89de16ff2af158080ef6bf25cd886d6b7d6f5eeea"
+   },
+   "replay_v2.py": {
+    "path": "experiments/circular_v2/r25/replay_v2.py",
+    "bytes": 9771,
+    "mtime": 1798181439,
+    "sha256": "f680138d19006b6c1088d039110358144cddc10505c2e5b7d4fae379e324be98"
+   },
+   "semantic_audit.py": {
+    "path": "experiments/circular_v2/r25/semantic_audit.py",
+    "bytes": 5485,
+    "mtime": 1798181907,
+    "sha256": "f5dc1f75e524a1fc29f07751972ef885651c13e112f85f76b0a53bc3b738c472"
+   },
+   "v2_astx.py": {
+    "path": "experiments/circular_v2/r25/v2_astx.py",
+    "bytes": 6682,
+    "mtime": 1798180656,
+    "sha256": "24dfc95ef2ea0d84d28144edab037f3df0bda7fb146161b2e9a078ccdaa20d19"
+   },
+   "v2_db.py": {
+    "path": "experiments/circular_v2/r25/v2_db.py",
+    "bytes": 2792,
+    "mtime": 1798179710,
+    "sha256": "2ab1a8c3cce555e397deb0a9ebd09142d733d2c3c4f81dc6e7e2d4a75dd3d2a5"
+   },
+   "v2_discard.py": {
+    "path": "experiments/circular_v2/r25/v2_discard.py",
+    "bytes": 3169,
+    "mtime": 1798179926,
+    "sha256": "534d491f9a24a104b3f946671192379dfcaf94846ac616c9a22ecd9903b48dca"
+   },
+   "v2_extract.py": {
+    "path": "experiments/circular_v2/r25/v2_extract.py",
+    "bytes": 4683,
+    "mtime": 1798180081,
+    "sha256": "90c25333e436097b7792c2e301f50fd16fec42618dacd2b8f98853158f91faf1"
+   },
+   "v2_misc.py": {
+    "path": "experiments/circular_v2/r25/v2_misc.py",
+    "bytes": 4864,
+    "mtime": 1798179853,
+    "sha256": "25f6ba4896aa30e3ee3baaa541be64736dbde102a56a8c8f8d03a51e11c9e0b0"
+   },
+   "v2_negate.py": {
+    "path": "experiments/circular_v2/r25/v2_negate.py",
+    "bytes": 7592,
+    "mtime": 1798180656,
+    "sha256": "9c044284c0395d2f558f15c26d2e1a88723c9984766848a94a8d170de8f03bce"
+   },
+   "v2_raw.py": {
+    "path": "experiments/circular_v2/r25/v2_raw.py",
+    "bytes": 8875,
+    "mtime": 1798180009,
+    "sha256": "06cf93485c1bf920728c562da1591f516bcc93bdc0c45dc7e034972ddedce093"
+   },
+   "v2_raw_more.py": {
+    "path": "experiments/circular_v2/r25/v2_raw_more.py",
+    "bytes": 2533,
+    "mtime": 1798180018,
+    "sha256": "2afd8fced2b5772923854efdf0bdd93ad3b8d6a3bb3a3a021996ea8b96673e33"
+   },
+   "v2_removal.py": {
+    "path": "experiments/circular_v2/r25/v2_removal.py",
+    "bytes": 7812,
+    "mtime": 1798180656,
+    "sha256": "0d9127bd6b66c98d6c35bb4502908763b96dfe1224c06e1eff3ce1f7fd65c08a"
+   },
+   "v2_scan.py": {
+    "path": "experiments/circular_v2/r25/v2_scan.py",
+    "bytes": 7194,
+    "mtime": 1798179961,
+    "sha256": "61ada8cc5cc2437846ab8395b98d04a187411ed4415b6391581d429ea5e8dacf"
+   },
+   "v2_support.py": {
+    "path": "experiments/circular_v2/r25/v2_support.py",
+    "bytes": 5990,
+    "mtime": 1798180141,
+    "sha256": "e1409c951b1287de95c0f5df4885b55580466603ead6c08b3589602c715d5126"
+   },
+   "v2_win.py": {
+    "path": "experiments/circular_v2/r25/v2_win.py",
+    "bytes": 8591,
+    "mtime": 1798181190,
+    "sha256": "23423328ae265fdc02426fcf974afe43e026501aeaadb6c81fe268e9fc2865e6"
+   },
+   "virtual_cases.py": {
+    "path": "experiments/circular_v2/r25/virtual_cases.py",
+    "bytes": 6865,
+    "mtime": 1798179588,
+    "sha256": "e3316c30d6c61eec934e234e35897512af2c7cdd592005366b59f1fbdef87dc3"
+   },
+   "virtual_verify.py": {
+    "path": "experiments/circular_v2/r25/virtual_verify.py",
+    "bytes": 5806,
+    "mtime": 1798180346,
+    "sha256": "6c914d22e1bc730fe0d3623ef80503ea8b6c8559dc01da1e15b5cb354e80624f"
+   },
+   "visual_r25.py": {
+    "path": "experiments/circular_v2/r25/visual_r25.py",
+    "bytes": 6201,
+    "mtime": 1798181749,
+    "sha256": "52b8acf69ddef1dc594cfe4151f61c1d76c8c94f9f7f7a7b78c16a2962aa97bc"
+   },
+   "visual_r25_test.py": {
+    "path": "experiments/circular_v2/r25/visual_r25_test.py",
+    "bytes": 5227,
+    "mtime": 1798181770,
+    "sha256": "04c6388320dc16a121f69d6dcdbf5a37a67a93f05b7648d3b8d2f41690a5a06e"
+   },
+   "yaosheng_static.py": {
+    "path": "experiments/circular_v2/r25/yaosheng_static.py",
+    "bytes": 6851,
+    "mtime": 1798180765,
+    "sha256": "a69dea6a4b8014d1fcd76da841c51fc9d36c24af13a8d51a01d66e585aa42b1c"
+   },
+   "zhanji_constraints.py": {
+    "path": "experiments/circular_v2/r25/zhanji_constraints.py",
+    "bytes": 7658,
+    "mtime": 1798180400,
+    "sha256": "b2c6e2745a8da92a8c1f462acd1a471f552f0b4c5c90f36638e955466425175f"
+   },
+   "zhanji_static.py": {
+    "path": "experiments/circular_v2/r25/zhanji_static.py",
+    "bytes": 6103,
+    "mtime": 1798180496,
+    "sha256": "0aab586263de0a41605e2aad6e1810c5ad56cea665fa0824f5049dd79159dca5"
+   }
+  },
+  "visual_html": {
+   "path": "experiments/circular_v2/r25/visual_r25.html",
+   "bytes": 5587,
+   "mtime": 1798181840,
+   "sha256": "e51db0f479404a3443ca836710c5c16a1203f00a8372881a4bc1f47dfa3fac72"
+  }
+ },
+ "data": {
+  "cards_cdb": {
+   "path": "cards.cdb",
+   "bytes": 10776576,
+   "mtime": 1797863799,
+   "sha256": "38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3"
+  },
+  "v2_db": {
+   "path": "D:\\others\\yuginu\\build\\circular-v2-solver\\script_model\\_out\\v2.sqlite3",
+   "bytes": 273879040
+  },
+  "script_zip": {
+   "path": "D:\\software\\MDPro3\\Data\\script.zip",
+   "bytes": 13692939
+  },
+  "overlay": {
+   "c13203964.lua": {
+    "path": "experiments/circular_v2/r6_data/scripts/c13203964.lua",
+    "bytes": 2922,
+    "mtime": 1797933333,
+    "sha256": "ba029e91bc0b01425eade16b82094c3dee9812e973ebaca5afd701b94a6be1ad"
+   },
+   "c5559570.lua": {
+    "path": "experiments/circular_v2/r6_data/scripts/c5559570.lua",
+    "bytes": 2810,
+    "mtime": 1797933333,
+    "sha256": "ee8db84e42835ea53e6935222fc8d8b099e4e52f14f4152722e2dd8c8f574873"
+   },
+   "c64865.lua": {
+    "path": "experiments/circular_v2/r6_data/scripts/c64865.lua",
+    "bytes": 3125,
+    "mtime": 1797933333,
+    "sha256": "63e17286436b775e41ca618e33debbafd5a519ac74dc2b5eb928d256f1cfa7aa"
+   }
+  }
+ },
+ "decks": {
+  "yaosheng_r25_40_15.ydk": {
+   "path": "experiments/circular_v2/r25_results/decks/yaosheng_r25_40_15.ydk",
+   "bytes": 569,
+   "mtime": 1798180768,
+   "sha256": "28be84084ea42d892c2f76fbe426a7bf984ff7e00ee2ecfe6e4a22fff4923984"
+  },
+  "zhanji_r25_40_15.ydk": {
+   "path": "experiments/circular_v2/r25_results/decks/zhanji_r25_40_15.ydk",
+   "bytes": 571,
+   "mtime": 1798180768,
+   "sha256": "41b6272d27489d9ea847ef2516b5b5bc8751c709a9adef5711fa50504f63647e"
+  }
+ },
+ "results_at_freeze": {
+  "discovery_acceptance.json": {
+   "path": "experiments/circular_v2/r25_results/discovery_acceptance.json",
+   "bytes": 352552,
+   "mtime": 1798181426,
+   "sha256": "89b3f672db7a4ee705046d659819c04285e16a1b919a162059c03242d8d88d1b"
+  },
+  "engine_replay_v2.json": {
+   "path": "experiments/circular_v2/r25_results/engine_replay_v2.json",
+   "bytes": 218153,
+   "mtime": 1798181356,
+   "sha256": "e64463234e84711f35de469c0cf71029c8dbc357f7f576cfa478fe8f77c6fd93"
+  },
+  "engine_samples_yaosheng.json": {
+   "path": "experiments/circular_v2/r25_results/engine_samples_yaosheng.json",
+   "bytes": 6296,
+   "mtime": 1798181703,
+   "sha256": "aac339e9c3f5d7cd098092bd350972e42390efa14ef4c76f661b71d1c1f187c1"
+  },
+  "engine_samples_zhanji.json": {
+   "path": "experiments/circular_v2/r25_results/engine_samples_zhanji.json",
+   "bytes": 5874,
+   "mtime": 1798181703,
+   "sha256": "712d854101aedc32b471af51ed38b32a5e51340a6bb07aabe1aa93317b5b4c9a"
+  },
+  "freeze_manifest.json": {
+   "path": "experiments/circular_v2/r25_results/freeze_manifest.json",
+   "bytes": 16689,
+   "mtime": 1798181967,
+   "sha256": "84dcc40cb326ef41f9a58bd4a4216ae0cbe7ce8e2d9640ee85f4fc9110276a8d"
+  },
+  "isolation_audit.json": {
+   "path": "experiments/circular_v2/r25_results/isolation_audit.json",
+   "bytes": 4176,
+   "mtime": 1798181967,
+   "sha256": "aadcaa7180042cbcd4d4b6e404744dd7cb4a1916b5286b182ae1ffa63cab0372"
+  },
+  "r24_corrected.json": {
+   "path": "experiments/circular_v2/r25_results/r24_corrected.json",
+   "bytes": 474759,
+   "mtime": 1798180156,
+   "sha256": "aab34f92b1c3c50ed8c6974537ec2ee4d22fb16043ad276b2580aa6ed6010d0c"
+  },
+  "semantic_audit.json": {
+   "path": "experiments/circular_v2/r25_results/semantic_audit.json",
+   "bytes": 29331,
+   "mtime": 1798181912,
+   "sha256": "cd3240bd05013eab8b1897e9ce7285b40032282a733e31d930958df7fe22d982"
+  },
+  "terminal_performance.json": {
+   "path": "experiments/circular_v2/r25_results/terminal_performance.json",
+   "bytes": 5075,
+   "mtime": 1798181714,
+   "sha256": "cdea95e7eb50a33425f286ba6a8f9f78be164314cbaea080686d477202b1820c"
+  },
+  "v2_scan_summary.json": {
+   "path": "experiments/circular_v2/r25_results/v2_scan_summary.json",
+   "bytes": 18282,
+   "mtime": 1798180840,
+   "sha256": "c4c380b86afe01502b5fa4d1f0b8ea1a4b0bb089ff6c93f326d23d28982b74df"
+  },
+  "visual_r25_browser_test.json": {
+   "path": "experiments/circular_v2/r25_results/visual_r25_browser_test.json",
+   "bytes": 2257,
+   "mtime": 1798181848,
+   "sha256": "058fd9c42167929011ee4e68a6bb03ed71b4ee9cdc4e65cce9a658c7ddc6f590"
+  },
+  "yaosheng_static.json": {
+   "path": "experiments/circular_v2/r25_results/yaosheng_static.json",
+   "bytes": 72855,
+   "mtime": 1798180768,
+   "sha256": "46a268f5d6ff9d1dcc8a10e5b296e1d1192a5b9d1621c2679f4a24c16e3a5585"
+  },
+  "zhanji_static.json": {
+   "path": "experiments/circular_v2/r25_results/zhanji_static.json",
+   "bytes": 40340,
+   "mtime": 1798180506,
+   "sha256": "7089de03c6b0771e3367b8e2716bcb015e069fadc62e23648f0775fc8c93e92e"
+  }
+ },
+ "config": {
+  "seed": 20261225,
+  "discovery_acceptance_budget": 500,
+  "performance_budgets": [
+   100,
+   500,
+   2000,
+   10000
+  ],
+  "target_units": 6,
+  "generic_ordering": "deterministic sorted by generic score then card id",
+  "hand_sampling": "R24 real_hands_r24.json same hands/seeds",
+  "engine_version": "ocgcore via R6 core/fulfillment; R25 does not modify engine, DB, Lua or original YDK",
+  "v2_version": "script_model/_out/v2.sqlite3 (13224 rows; 262MB)",
+  "expected_capabilities_basis": "acceptance_cases.py only; generic modules do not import it",
+  "frozen_acceptance_scripts": [
+   "zhanji_static.py",
+   "yaosheng_static.py",
+   "discover_accept.py",
+   "zhanji_constraints.py",
+   "semantic_audit.py",
+   "visual_r25_test.py"
+  ]
+ },
+ "post_freeze_changes": [],
+ "isolation": {
+  "passed": true,
+  "findings": []
+ }
+}

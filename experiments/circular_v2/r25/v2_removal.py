@@ -86,6 +86,40 @@ def _zone_label(direct):
     return "+".join(x.replace("LOCATION_", "") for x in order if x in locs)
 
 
+def _opp_locs(direct):
+    out = set()
+    for c in direct.get("calls") or ():
+        name = c.get("name")
+        args = c.get("args") or []
+        side = "unknown"
+        if name in ("SelectTarget", "SelectMatchingCard") and len(args) >= 5:
+            s_l, o_l = args[3], args[4]
+            if "LOCATION_" in str(s_l) and "LOCATION_" in str(o_l):
+                side = "either"
+            elif "LOCATION_" in str(o_l):
+                side = "opponent"
+            elif "1-tp" in str(args[2]):
+                side = "opponent"
+        elif name in ("IsExistingTarget", "IsExistingMatchingCard") \
+                and len(args) >= 4:
+            if "LOCATION_" in str(args[3]):
+                side = "opponent"
+        elif name in ("GetMatchingGroup", "GetMatchingGroupCount") \
+                and len(args) >= 4:
+            if "LOCATION_" in str(args[3]):
+                side = "opponent"
+        elif name in ("GetFieldGroup", "GetFieldGroupCount") and len(args) >= 3:
+            if "LOCATION_" in str(args[2]):
+                side = "opponent"
+        if side == "opponent":
+            out.update(_args_locs(args))
+        elif side == "either":
+            out.update(x for x in _args_locs(args) if x in (
+                "LOCATION_ONFIELD", "LOCATION_MZONE", "LOCATION_SZONE",
+                "LOCATION_GRAVE"))
+    return out
+
+
 def _state(record):
     kind = record.get("kind") or ""
     if kind in ("continuous", "field", "single"):
@@ -106,11 +140,13 @@ def classify_removal(card_id, meta, record, direct):
     rcall = [c for c in opcalls if c.get("name") in _REMOVE]
     if not rcall or not _side_ok(direct):
         return []
+    opp = _opp_locs(direct)
     locs = _zone_label(direct)
-    hand = "HAND" in locs
-    field = any(x in locs for x in ("MZONE", "ONFIELD", "SZONE", "EMZONE"))
-    grave_only = "GRAVE" in locs and not field and not hand \
-        and "DECK" not in locs
+    hand = "HAND" in locs or "LOCATION_HAND" in opp
+    field = any(x in opp for x in ("LOCATION_MZONE", "LOCATION_ONFIELD",
+                                   "LOCATION_SZONE", "LOCATION_EMZONE"))
+    grave_only = "LOCATION_GRAVE" in opp and not field and not hand \
+        and "LOCATION_DECK" not in opp
     subtypes = sorted({_REMOVE[c.get("name")] for c in rcall})
     primary = next((s for s in ("destroy", "banish", "send_grave",
                                 "to_hand", "to_deck", "other_leave")
@@ -124,7 +160,7 @@ def classify_removal(card_id, meta, record, direct):
             caps.append(dc)
     if grave_only and primary == "banish":
         kind = "grave_banish"
-    elif field or (not hand and not grave_only):
+    elif field or "LOCATION_GRAVE" in opp or "LOCATION_DECK" in opp:
         kind = "removal"
     else:
         kind = ""
@@ -138,7 +174,9 @@ def classify_removal(card_id, meta, record, direct):
             conditions=S.conditions_list(record, direct),
             response_events=S.response_events(record),
             timing=S.timing_label(record), costs=S.costs_list(record, direct),
-            resolution=list(subtypes), target_zone=locs or "MZONE",
+            resolution=list(subtypes),
+            target_zone="+".join(sorted(x.replace("LOCATION_", "")
+                                        for x in opp)) or locs or "MZONE",
             target_scope=scope, target_count=count,
             duration=S.duration_label(record, direct),
             uses=S.uses_label(record), removal_subtype=primary,

@@ -1,0 +1,2948 @@
+{
+ "schema": "r25_yaosheng_static_v1",
+ "static": {
+  "cards": {
+   "84815190": {
+    "id": 84815190,
+    "name": "鲜花女男爵",
+    "caps": [
+     {
+      "kind": "removal",
+      "card_id": 84815190,
+      "card_name": "鲜花女男爵",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "destroy"
+      ],
+      "conditions": [
+       "IsExistingTarget",
+       "IsRelateToEffect"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "destroy"
+      ],
+      "target_zone": "ONFIELD",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "destroy",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "84815190:e1:removal",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c84815190.destg,fn/c84815190.desop",
+      "tags": [],
+      "extra": {
+       "target_side": "either",
+       "target_groups": 0,
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "negate",
+      "card_id": 84815190,
+      "card_name": "鲜花女男爵",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_omni",
+       "hardness_hard"
+      ],
+      "conditions": [
+       "IsChainNegatable",
+       "IsDestructable",
+       "IsRelateToEffect",
+       "IsStatus",
+       "aux.Stringid(84815190,3)"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [],
+      "resolution": [
+       "negate_activate",
+       "destroy"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_duel",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "omni",
+      "hardness": "hard",
+      "attached_processing": [
+       "destroy"
+      ],
+      "activation_group": "84815190:e2",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c84815190.discon,fn/c84815190.distg,fn/c84815190.disop",
+      "tags": [],
+      "extra": {
+       "consts": [],
+       "filter": "aux.Stringid(84815190,3)",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 84815190,
+      "card_name": "鲜花女男爵",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "IsControler",
+       "IsExistingTarget",
+       "IsLevelBelow",
+       "IsRelateToEffect"
+      ],
+      "response_events": [
+       "EVENT_PHASE+PHASE_STANDBY"
+      ],
+      "timing": "trigger_optional|EVENT_PHASE+PHASE_STANDBY",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_GRAVE",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "84815190:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/c84815190.sptg,fn/c84815190.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "50954680": {
+    "id": 50954680,
+    "name": "水晶翼同调龙",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 50954680,
+      "card_name": "水晶翼同调龙",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_monster",
+       "hardness_hard"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "TYPE_MONSTER",
+       "IsActiveType",
+       "IsChainNegatable",
+       "IsDestructable",
+       "IsFaceup",
+       "IsRelateToEffect",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [],
+      "resolution": [
+       "negate_activate",
+       "destroy"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "monster",
+      "hardness": "hard",
+      "attached_processing": [
+       "destroy"
+      ],
+      "activation_group": "50954680:e1",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c50954680.condition,fn/c50954680.target,fn/c50954680.operation",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "TYPE_MONSTER",
+        "PHASE_END"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "24092792": {
+    "id": 24092792,
+    "name": "耀圣之诗～狂奏之狂想曲～",
+    "caps": [
+     {
+      "kind": "protection",
+      "card_id": 24092792,
+      "card_name": "耀圣之诗～狂奏之狂想曲～",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "battle_target"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [],
+      "timing": "field",
+      "costs": [],
+      "resolution": [
+       "protect_battle_target"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "24092792:e2:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.atkcon,fn/s.atklimit",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_SELECT_BATTLE_TARGET"
+       ],
+       "target_range": [],
+       "ranges": [
+        "LOCATION_SZONE"
+       ]
+      }
+     },
+     {
+      "kind": "erase",
+      "card_id": 24092792,
+      "card_name": "耀圣之诗～狂奏之狂想曲～",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "TYPE_MONSTER",
+       "TYPE_SYNCHRO",
+       "TYPE_TRAPMONSTER",
+       "IsControler",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "IsSetCard",
+       "IsType",
+       "aux.AND(Card.IsFaceup,Card.IsAllTypes)",
+       "aux.NegateAnyFilter",
+       "aux.Stringid(id,1)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [
+       "send_to_grave",
+       "cost_sendtograve"
+      ],
+      "resolution": [
+       "negate_field_effect",
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "target_zone": "ONFIELD",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "effect",
+      "negate_scope": "opponent_field",
+      "hardness": "lingering",
+      "attached_processing": [],
+      "activation_group": "24092792:e3:erase",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcost,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "extra": {
+       "consts": [
+        "TYPE_SYNCHRO",
+        "PHASE_END",
+        "TYPE_TRAPMONSTER",
+        "TYPE_MONSTER"
+       ],
+       "filter": "Card.IsAllTypes Card.IsFaceup aux.AND(Card.IsFaceup,Card.IsAllTypes) aux.NegateAnyFilter aux.Stringid(id,1)",
+       "ranges": [
+        "LOCATION_SZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 24092792,
+      "card_name": "耀圣之诗～狂奏之狂想曲～",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "TYPE_MONSTER",
+       "TYPE_SYNCHRO",
+       "TYPE_TRAPMONSTER",
+       "IsControler",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "IsSetCard",
+       "IsType",
+       "aux.AND(Card.IsFaceup,Card.IsAllTypes)",
+       "aux.NegateAnyFilter",
+       "aux.Stringid(id,1)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [
+       "send_to_grave",
+       "cost_sendtograve"
+      ],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_GRAVE,LOCATION_HAND,LOCATION_MZONE,LOCATION_ONFIELD",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "24092792:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcost,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_SZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "33158448": {
+    "id": 33158448,
+    "name": "方程式运动员 电光赛道名将",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 33158448,
+      "card_name": "方程式运动员 电光赛道名将",
+      "effect_id": "e5",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_spell_trap",
+       "hardness_hard"
+      ],
+      "conditions": [
+       "TYPE_SPELL",
+       "TYPE_TRAP",
+       "IsActiveType",
+       "IsChainNegatable",
+       "IsDestructable",
+       "IsLevelAbove",
+       "IsLevelBelow",
+       "IsRelateToEffect",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [],
+      "resolution": [
+       "negate_activate",
+       "destroy"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "spell_trap",
+      "hardness": "hard",
+      "attached_processing": [
+       "destroy"
+      ],
+      "activation_group": "33158448:e5",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c33158448.negcon,fn/c33158448.negtg,fn/c33158448.negop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "TYPE_SPELL",
+        "TYPE_TRAP"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "79606837": {
+    "id": 79606837,
+    "name": "虹光之宣告者",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 79606837,
+      "card_name": "虹光之宣告者",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_omni",
+       "hardness_hard"
+      ],
+      "conditions": [
+       "TYPE_MONSTER",
+       "IsActiveType",
+       "IsChainNegatable",
+       "IsDestructable",
+       "IsRelateToEffect",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [
+       "release"
+      ],
+      "resolution": [
+       "negate_activate",
+       "destroy"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "unlimited",
+      "resource_costs": [
+       "release"
+      ],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "omni",
+      "hardness": "hard",
+      "attached_processing": [
+       "destroy"
+      ],
+      "activation_group": "79606837:e2",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c79606837.discon,fn/c79606837.discost,fn/c79606837.distg,fn/c79606837.disop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "TYPE_MONSTER"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 79606837,
+      "card_name": "虹光之宣告者",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_TO_GRAVE"
+      ],
+      "timing": "trigger_optional|EVENT_TO_GRAVE",
+      "costs": [],
+      "resolution": [
+       "search_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "79606837:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c79606837.thtg,fn/c79606837.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "13597785": {
+    "id": 13597785,
+    "name": "耀圣之花诗 卢西娜",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 13597785,
+      "card_name": "耀圣之花诗 卢西娜",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "search_deck"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "search_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "13597785:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "removal",
+      "card_id": 13597785,
+      "card_name": "耀圣之花诗 卢西娜",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "to_hand"
+      ],
+      "conditions": [
+       "GetTurnPlayer",
+       "IsControler",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "to_hand"
+      ],
+      "target_zone": "MZONE",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "to_hand",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "13597785:e3:removal",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.chcon,fn/s.chtg,fn/s.chop",
+      "tags": [],
+      "extra": {
+       "target_side": "unknown",
+       "target_groups": 1,
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "59581480": {
+    "id": 59581480,
+    "name": "耀圣之波诗 狄娜",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 59581480,
+      "card_name": "耀圣之波诗 狄娜",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "place_from_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "place_from_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "59581480:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.ptg,fn/s.pop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "discard",
+      "card_id": 59581480,
+      "card_name": "耀圣之波诗 狄娜",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "random",
+       "temporary_banish"
+      ],
+      "conditions": [
+       "EVENT_PHASE",
+       "PHASE_END",
+       "GetTurnPlayer",
+       "IsControler",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "aux.Stringid(id,2)",
+       "aux.Stringid(id,3)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "opponent_hand_disruption"
+      ],
+      "target_zone": "HAND",
+      "target_scope": "random",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "59581480:e3:discard",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.chcon,fn/s.chtg,fn/s.chop",
+      "tags": [
+       "random",
+       "temporary_banish"
+      ],
+      "extra": {
+       "consts": [
+        "PHASE_END"
+       ],
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "56651978": {
+    "id": 56651978,
+    "name": "耀圣之风诗 蕾吉娜",
+    "caps": [
+     {
+      "kind": "resource",
+      "card_id": 56651978,
+      "card_name": "耀圣之风诗 蕾吉娜",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "hand_self_summon"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard",
+       "IsRelateToChain"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [
+       "send_to_grave",
+       "cost_sendtograve"
+      ],
+      "resolution": [
+       "hand_self_summon"
+      ],
+      "target_zone": "self",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "56651978:e1:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcost,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_HAND"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 56651978,
+      "card_name": "耀圣之风诗 蕾吉娜",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "summon_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_SUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "56651978:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcon2,fn/s.sptg2,fn/s.spop2",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 56651978,
+      "card_name": "耀圣之风诗 蕾吉娜",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "summon_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "56651978:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcon2,fn/s.sptg2,fn/s.spop2",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 56651978,
+      "card_name": "耀圣之风诗 蕾吉娜",
+      "effect_id": "e4",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "return_to_hand"
+      ],
+      "conditions": [
+       "IsRelateToChain"
+      ],
+      "response_events": [
+       "EVENT_BE_MATERIAL"
+      ],
+      "timing": "trigger_optional|EVENT_BE_MATERIAL",
+      "costs": [],
+      "resolution": [
+       "return_to_hand"
+      ],
+      "target_zone": "",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "56651978:e4:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thcon,fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "85976588": {
+    "id": 85976588,
+    "name": "耀圣之月诗 福尔图娜",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 85976588,
+      "card_name": "耀圣之月诗 福尔图娜",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "place_from_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "place_from_deck"
+      ],
+      "target_zone": "LOCATION_DECK,LOCATION_HAND",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "85976588:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.ptg,fn/s.pop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "removal",
+      "card_id": 85976588,
+      "card_name": "耀圣之月诗 福尔图娜",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "to_hand"
+      ],
+      "conditions": [
+       "GetTurnPlayer",
+       "IsControler",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "to_hand"
+      ],
+      "target_zone": "ONFIELD",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "to_hand",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "85976588:e3:removal",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.chcon,fn/s.chtg,fn/s.chop",
+      "tags": [],
+      "extra": {
+       "target_side": "either",
+       "target_groups": 0,
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "5559570": {
+    "id": 5559570,
+    "name": "高傲自豪之耀圣诗-耀圣之诗",
+    "caps": [
+     {
+      "kind": "lock",
+      "card_id": 5559570,
+      "card_name": "高傲自豪之耀圣诗-耀圣之诗",
+      "effect_id": "raw_lock",
+      "source": "raw_lua",
+      "evidence": "V0_raw_lua",
+      "state": "needs_setup",
+      "subtypes": [
+       "attack",
+       "attack_announce"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "",
+      "costs": [],
+      "resolution": [
+       "lock_attack",
+       "lock_attack_announce"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "",
+      "uses": "",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [
+       "raw_regex_fallback"
+      ],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "5559570:raw:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "",
+      "tags": [
+       "lock",
+       "both"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_ATTACK",
+        "EFFECT_CANNOT_ATTACK_ANNOUNCE"
+       ],
+       "target_range": [
+        "LOCATION_MZONE",
+        "LOCATION_MZONE"
+       ],
+       "target_player": "both",
+       "raw": true
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 5559570,
+      "card_name": "高傲自豪之耀圣诗-耀圣之诗",
+      "effect_id": "raw_recovery",
+      "source": "raw_lua",
+      "evidence": "V0_raw_lua",
+      "state": "needs_setup",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "",
+      "uses": "",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [
+       "raw_regex_fallback"
+      ],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "5559570:raw:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "raw",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "raw": true
+      }
+     }
+    ]
+   },
+   "10266279": {
+    "id": 10266279,
+    "name": "狱神影精-朱诺白化精",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 10266279,
+      "card_name": "狱神影精-朱诺白化精",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "draw"
+      ],
+      "conditions": [
+       "IsRelateToChain"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "draw"
+      ],
+      "target_zone": "LOCATION_HAND",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "10266279:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.drcon,fn/s.drtg,fn/s.drop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_PZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 10266279,
+      "card_name": "狱神影精-朱诺白化精",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "summon_deck"
+      ],
+      "conditions": [
+       "SUMMON_TYPE_SYNCHRO",
+       "GetFieldGroupCount",
+       "IsExistingMatchingCard",
+       "IsRelateToChain"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [
+       "banish",
+       "cost_remove"
+      ],
+      "resolution": [
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_DECK,LOCATION_EXTRA",
+      "target_scope": "all",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "10266279:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcost,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 10266279,
+      "card_name": "狱神影精-朱诺白化精",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "return_to_hand"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard",
+       "IsFaceup",
+       "aux.NecroValleyFilter(s.thfilter)"
+      ],
+      "response_events": [
+       "EVENT_TO_DECK"
+      ],
+      "timing": "trigger_optional|EVENT_TO_DECK",
+      "costs": [],
+      "resolution": [
+       "return_to_hand"
+      ],
+      "target_zone": "LOCATION_EXTRA,LOCATION_GRAVE",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "10266279:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thcon,fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "70488851": {
+    "id": 70488851,
+    "name": "混绝狱神 比托利姆",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 70488851,
+      "card_name": "混绝狱神 比托利姆",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "GetLocationCount",
+       "IsExistingMatchingCard",
+       "IsRelateToChain",
+       "aux.NecroValleyFilter(s.spfilter)"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_GRAVE,LOCATION_HAND",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "70488851:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.sptg,fn/s.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_PZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 70488851,
+      "card_name": "混绝狱神 比托利姆",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard",
+       "IsFaceup"
+      ],
+      "response_events": [
+       "EVENT_TO_DECK"
+      ],
+      "timing": "trigger_optional|EVENT_TO_DECK",
+      "costs": [],
+      "resolution": [
+       "search_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "70488851:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thcon,fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "grave_banish",
+      "card_id": 70488851,
+      "card_name": "混绝狱神 比托利姆",
+      "effect_id": "e4",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "banish"
+      ],
+      "conditions": [
+       "aux.NecroValleyFilter(Card.IsAbleToRemove)"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_forced|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "banish"
+      ],
+      "target_zone": "GRAVE",
+      "target_scope": "all",
+      "target_count": "all",
+      "duration": "",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "banish",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "70488851:e4:removal",
+      "counted": true,
+      "multi_card": true,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.rmtg,fn/s.rmop",
+      "tags": [],
+      "extra": {
+       "target_side": "either",
+       "target_groups": 0,
+       "ranges": []
+      }
+     },
+     {
+      "kind": "protection",
+      "card_id": 70488851,
+      "card_name": "混绝狱神 比托利姆",
+      "effect_id": "e5",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "immune_effect"
+      ],
+      "conditions": [
+       "TYPE_MONSTER",
+       "IsActiveType",
+       "IsSetCard"
+      ],
+      "response_events": [],
+      "timing": "single",
+      "costs": [],
+      "resolution": [
+       "protect_immune_effect"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "70488851:e5:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.efilter",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_IMMUNE_EFFECT"
+       ],
+       "target_range": [],
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "25661743": {
+    "id": 25661743,
+    "name": "绝解的狱神门-忒耳弥努斯",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 25661743,
+      "card_name": "绝解的狱神门-忒耳弥努斯",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "IsExistingMatchingCard",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "activate|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "search_deck"
+      ],
+      "target_zone": "LOCATION_DECK,LOCATION_EXTRA",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "25661743:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.target,fn/s.activate",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "resource",
+      "card_id": 25661743,
+      "card_name": "绝解的狱神门-忒耳弥努斯",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "send_deck_or_extra_to_grave"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "IsExistingMatchingCard",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "activate|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "send_deck_or_extra_to_grave"
+      ],
+      "target_zone": "extra",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "25661743:e1:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.target,fn/s.activate",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "12375297": {
+    "id": 12375297,
+    "name": "耀圣诗之狱神精",
+    "caps": [
+     {
+      "kind": "lock",
+      "card_id": 12375297,
+      "card_name": "耀圣诗之狱神精",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "special_summon"
+      ],
+      "conditions": [
+       "TYPE_SYNCHRO",
+       "IsType"
+      ],
+      "response_events": [],
+      "timing": "field",
+      "costs": [],
+      "resolution": [
+       "lock_special_summon"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "12375297:e1:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.splimit",
+      "tags": [
+       "lock",
+       "self"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_SPECIAL_SUMMON"
+       ],
+       "target_range": [],
+       "target_player": "self",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "resource",
+      "card_id": 12375297,
+      "card_name": "耀圣诗之狱神精",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "extra_synchro_summon"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "IsExistingMatchingCard",
+       "IsFaceup",
+       "IsRelateToChain",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "extra_synchro_summon"
+      ],
+      "target_zone": "extra",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "12375297:e2:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.lvcon,fn/s.lvtg,fn/s.lvop",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 12375297,
+      "card_name": "耀圣诗之狱神精",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_BE_MATERIAL"
+      ],
+      "timing": "trigger_optional|EVENT_BE_MATERIAL",
+      "costs": [],
+      "resolution": [
+       "search_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "12375297:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thcon,fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "97556336": {
+    "id": 97556336,
+    "name": "无垢者 米底乌斯",
+    "caps": [
+     {
+      "kind": "recovery",
+      "card_id": 97556336,
+      "card_name": "无垢者 米底乌斯",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck",
+       "summon_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_SUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "search_deck",
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "97556336:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 97556336,
+      "card_name": "无垢者 米底乌斯",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "search_deck",
+       "summon_deck"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "search_deck",
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_DECK",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "97556336:e2:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.thtg,fn/s.thop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "protection",
+      "card_id": 97556336,
+      "card_name": "无垢者 米底乌斯",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "leave_replacement"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard",
+       "IsRelateToChain"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "protect_leave_replacement"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "97556336:e3:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.sptg,fn/s.spop",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_LEAVE_FIELD_REDIRECT"
+       ],
+       "target_range": [],
+       "ranges": [
+        "LOCATION_GRAVE"
+       ]
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 97556336,
+      "card_name": "无垢者 米底乌斯",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "summon_deck"
+      ],
+      "conditions": [
+       "IsExistingMatchingCard",
+       "IsRelateToChain"
+      ],
+      "response_events": [],
+      "timing": "ignition",
+      "costs": [],
+      "resolution": [
+       "summon_deck"
+      ],
+      "target_zone": "LOCATION_HAND,LOCATION_MZONE",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "97556336:e3:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.sptg,fn/s.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_GRAVE"
+       ]
+      }
+     }
+    ]
+   },
+   "5914858": {
+    "id": 5914858,
+    "name": "调狱神 朱诺拉",
+    "caps": [
+     {
+      "kind": "erase",
+      "card_id": 5914858,
+      "card_name": "调狱神 朱诺拉",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "conditions": [
+       "SUMMON_TYPE_SYNCHRO",
+       "TYPE_TRAPMONSTER",
+       "IsExistingMatchingCard",
+       "IsSummonType",
+       "IsType",
+       "aux.NegateAnyFilter"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "negate_field_effect",
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "target_zone": "ONFIELD",
+      "target_scope": "all",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "effect",
+      "negate_scope": "opponent_field",
+      "hardness": "lingering",
+      "attached_processing": [],
+      "activation_group": "5914858:e1:erase",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.discon,fn/s.distg,fn/s.disop",
+      "tags": [
+       "effect_disable",
+       "disable",
+       "trap_monster_disable",
+       "negate_related_chain"
+      ],
+      "extra": {
+       "consts": [
+        "TYPE_TRAPMONSTER"
+       ],
+       "filter": "aux.NegateAnyFilter",
+       "ranges": []
+      }
+     },
+     {
+      "kind": "lock",
+      "card_id": 5914858,
+      "card_name": "调狱神 朱诺拉",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "fusion_material",
+       "link_material",
+       "synchro_material",
+       "xyz_material"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "IsExistingMatchingCard",
+       "aux.Stringid(id,2)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "lock_fusion_material",
+       "lock_link_material",
+       "lock_synchro_material",
+       "lock_xyz_material"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "5914858:e2:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.nstg,fn/s.nsop",
+      "tags": [
+       "lock",
+       "self"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_BE_FUSION_MATERIAL",
+        "EFFECT_CANNOT_BE_LINK_MATERIAL",
+        "EFFECT_CANNOT_BE_SYNCHRO_MATERIAL",
+        "EFFECT_CANNOT_BE_XYZ_MATERIAL"
+       ],
+       "target_range": [],
+       "target_player": "self",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "lock",
+      "card_id": 5914858,
+      "card_name": "调狱神 朱诺拉",
+      "effect_id": "generated:e1@nsop",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "link_material"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "single",
+      "costs": [],
+      "resolution": [
+       "lock_link_material"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "5914858:generated:e1@nsop:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "",
+      "tags": [
+       "lock",
+       "self"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_BE_LINK_MATERIAL"
+       ],
+       "target_range": [],
+       "target_player": "self",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "checks": {
+   "84815190_omni_negate_hard_once_duel": true,
+   "84815190_destroy_removal": true,
+   "50954680_monster_negate_hard": true,
+   "24092792_field_erase": true,
+   "24092792_revive_gy": true,
+   "24092792_battle_target_protection": true,
+   "33158448_spell_trap_negate_hard": true,
+   "79606837_omni_negate_hard": true,
+   "13597785_bounce_opponent_monster": true,
+   "85976588_bounce_onfield_card": true,
+   "59581480_random_temp_banish_1": true,
+   "59581480_not_field_removal": true,
+   "56651978_hand_self_summon": true,
+   "56651978_deck_summon": true,
+   "56651978_return_self_to_hand": true,
+   "70488851_grave_banish_all": true,
+   "70488851_immune_effect": true,
+   "5914858_field_erase": true,
+   "12375297_extra_synchro_summon": true,
+   "5559570_raw_fallback": true,
+   "5559570_attack_lock": true
+  },
+  "all_expected_recognized": true
+ },
+ "decks": {
+  "original": {
+   "path": "experiments/circular_v2/r23/decks/yaosheng.ydk",
+   "main": 40,
+   "extra": 14,
+   "extra_ids": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907
+   ]
+  },
+  "candidate": {
+   "path": "experiments/circular_v2/r6_acceptance/耀圣_candidate.ydk",
+   "main": 40,
+   "extra": 15,
+   "main_diff_vs_original": {
+    "added": [],
+    "removed": []
+   },
+   "extra_diff_vs_original": {
+    "added": [
+     5559570
+    ],
+    "removed": []
+   }
+  },
+  "legal_copy": {
+   "path": "experiments/circular_v2/r25_results/decks/yaosheng_r25_40_15.ydk",
+   "main": 40,
+   "extra": 15,
+   "source": "original main + candidate extra",
+   "extra_ids": [
+    5914858,
+    42302563,
+    73580471,
+    93125329,
+    79606837,
+    33158448,
+    98506199,
+    84815190,
+    87188910,
+    22850702,
+    60465049,
+    78693036,
+    50954680,
+    37675907,
+    5559570
+   ],
+   "note": "candidate main-only card excluded; extra never exceeds 15"
+  }
+ },
+ "deck_checks": {
+  "original_main": 40,
+  "original_extra": 14,
+  "legal_main": 40,
+  "legal_extra": 15,
+  "soritsu_48546368_absent_original": true,
+  "soritsu_48546368_absent_legal": true,
+  "nikko_79606837_in_original": true,
+  "nikko_79606837_in_legal_extra": true,
+  "june_pride_5559570_in_original": false,
+  "june_pride_5559570_in_legal_extra": true,
+  "regina_56651978_in_legal_main": true,
+  "legal_main_equals_original_main": true,
+  "candidate_meta": {
+   "original": {
+    "path": "experiments/circular_v2/r23/decks/yaosheng.ydk",
+    "main": 40,
+    "extra": 14,
+    "extra_ids": [
+     5914858,
+     42302563,
+     73580471,
+     93125329,
+     79606837,
+     33158448,
+     98506199,
+     84815190,
+     87188910,
+     22850702,
+     60465049,
+     78693036,
+     50954680,
+     37675907
+    ]
+   },
+   "candidate": {
+    "path": "experiments/circular_v2/r6_acceptance/耀圣_candidate.ydk",
+    "main": 40,
+    "extra": 15,
+    "main_diff_vs_original": {
+     "added": [],
+     "removed": []
+    },
+    "extra_diff_vs_original": {
+     "added": [
+      5559570
+     ],
+     "removed": []
+    }
+   },
+   "legal_copy": {
+    "path": "experiments/circular_v2/r25_results/decks/yaosheng_r25_40_15.ydk",
+    "main": 40,
+    "extra": 15,
+    "source": "original main + candidate extra",
+    "extra_ids": [
+     5914858,
+     42302563,
+     73580471,
+     93125329,
+     79606837,
+     33158448,
+     98506199,
+     84815190,
+     87188910,
+     22850702,
+     60465049,
+     78693036,
+     50954680,
+     37675907,
+     5559570
+    ],
+    "note": "candidate main-only card excluded; extra never exceeds 15"
+   }
+  }
+ },
+ "engine_samples": {
+  "schema": "r25_engine_samples_yaosheng_v1",
+  "source": "R6 controlled reconstructed engine probes (ocgcore)",
+  "elf_base": {
+   "baronne": [
+    {
+     "id": "elf.baronne_spell_negate_once",
+     "checks": {
+      "first_spell_negated": true,
+      "baronne_remains_after_first": true,
+      "baronne_not_reoffered_same_faceup": true
+     },
+     "activations": null,
+     "core_errors": null
+    },
+    {
+     "id": "elf.baronne_spell_negate_once:first",
+     "checks": null,
+     "chain_negated": 1,
+     "chain_disabled": null,
+     "chain_offers": [
+      {
+       "step": 4,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c84815190:d1357043041:4:2",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 6,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      },
+      {
+       "step": 8,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "elf.baronne_spell_negate_once:second",
+     "checks": null,
+     "chain_negated": 0,
+     "chain_disabled": null,
+     "chain_offers": [
+      {
+       "step": 11,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      },
+      {
+       "step": 14,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "no_chain"
+       ]
+      }
+     ]
+    }
+   ],
+   "crystal_wing": [
+    {
+     "id": "elf.crystal_wing_monster_negate",
+     "checks": {
+      "monster_activation_negated": true,
+      "crystal_wing_remains": true
+     },
+     "activations": [
+      {
+       "code": 23434538,
+       "controller": 1,
+       "desc_code": 23434538
+      },
+      {
+       "code": 50954680,
+       "controller": 0,
+       "desc_code": 50954680
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "id": "elf.crystal_wing_spell_control",
+     "checks": {
+      "crystal_not_offered_against_spell": true,
+      "spell_resolved": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "arc_light": [
+    {
+     "id": "elf.arc_light_negate",
+     "checks": {
+      "negated": true,
+      "tributed_to_grave": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 79606837,
+       "controller": 0,
+       "desc_code": 79606837
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "formula_athlete": [
+    {
+     "id": "elf.formula_athlete_negate",
+     "checks": {
+      "negated": true,
+      "remains_on_field": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 33158448,
+       "controller": 0,
+       "desc_code": 33158448
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "june_pride": [
+    {
+     "id": "elf.5559570_center_swap_summon",
+     "checks": {
+      "activated_on_opponent_turn": true,
+      "returned_self_to_extra_not_field": true,
+      "deck_component_12375297": true,
+      "hand_component_59581480": true,
+      "grave_component_13597785": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 5559570,
+       "controller": 0,
+       "desc_code": 5559570
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "rhapsodia_trap": [
+    {
+     "id": "elf.rhapsodia_trap_end_phase",
+     "checks": {
+      "trap_activated": true,
+      "hand_monster_sent_as_cost": true,
+      "grave_elfnote_summoned": true,
+      "opponent_faceup_card_disabled": true
+     },
+     "activations": [
+      {
+       "code": 24092792,
+       "controller": 0
+      }
+     ],
+     "core_errors": []
+    }
+   ]
+  },
+  "elf_lower": {
+   "huashi": [
+    {
+     "id": "elf.huashi_opponent_turn_swap",
+     "checks": {
+      "activated_on_opponent_turn": true,
+      "swapped_to_center": true,
+      "center_monster_moved": true,
+      "opponent_monster_returned": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 13597785,
+       "controller": 0,
+       "desc_code": 13597785
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "boshi": [
+    {
+     "id": "elf.boshi_opponent_turn_swap",
+     "checks": {
+      "activated_on_opponent_turn": true,
+      "swapped_to_center": true,
+      "opponent_hand_reduced": true,
+      "opponent_hand_card_banished_or_removed": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 59581480,
+       "controller": 0,
+       "desc_code": 59581480
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "tsukishi": [
+    {
+     "id": "elf.tsukishi_opponent_turn_swap",
+     "checks": {
+      "activated_on_opponent_turn": true,
+      "swapped_to_center": true,
+      "opponent_szone_empty": true,
+      "spell_returned_to_hand": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 85976588,
+       "controller": 0,
+       "desc_code": 85976588
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "fushi": [
+    {
+     "id": "elf.fushi_hand_quick_center_summon",
+     "checks": {
+      "activated_from_hand": true,
+      "cost_elfnote_sent_to_grave": true,
+      "in_center_zone": true,
+      "additional_elfnote_summoned": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 56651978,
+       "controller": 0,
+       "desc_code": 56651978
+      },
+      {
+       "code": 56651978,
+       "controller": 0,
+       "desc_code": 56651978
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "co_use": [
+    {
+     "id": "elf.co_use_matrix",
+     "checks": {
+      "four_negates_in_same_duel": true,
+      "four_distinct_sources_used": [
+       84815190,
+       50954680,
+       33158448,
+       79606837
+      ],
+      "arc_light_paid_tribute": true,
+      "baronne_crystal_formula_remain": true
+     },
+     "activations": null,
+     "core_errors": null
+    }
+   ]
+  },
+  "elapsed_s": 0.846
+ },
+ "hypothesis_units": {
+  "base": [
+   "84815190 Baronne omni activation negate (hard)",
+   "50954680 Crystal Wing monster activation negate",
+   "24092792 Rhapsodia field erase + grave revive"
+  ],
+  "common": [
+   "33158448 Formula Athlete S/T negate",
+   "79606837 Arc Light omni negate (NOT Soritsu)"
+  ],
+  "lower": [
+   "13597785 bounce monster",
+   "85976588 bounce on-field card",
+   "59581480 random hand temp banish"
+  ],
+  "note": "player knowledge of 6-impedance Yaosheng routes is acceptance-only; generic search is targetless"
+ }
+}

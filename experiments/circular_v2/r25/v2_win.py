@@ -1,6 +1,7 @@
 """Classify recovery, burn and direct-win capabilities."""
 from . import model as M
 from . import v2_support as S
+from .v2_removal import _opp_locs
 
 
 def _state(record):
@@ -28,21 +29,38 @@ def classify_recovery(card_id, meta, record, direct):
     kinds = []
     tgt = direct.get("target") or {}
     tgt_text = str(tgt)
+    arg_text = " ".join(" ".join(c.get("args") or ()) for c in calls)
     for c in calls:
         name = c.get("name")
-        if name not in _RECOVERY_CALLS:
+        if name not in _RECOVERY_CALLS and name not in ("MoveToField",
+                                                         "SendtoHand"):
             continue
-        k = _RECOVERY_CALLS[name]
-        arg_text = " ".join(" ".join(c.get("args") or ()) for c in calls)
-        if k == "revive_gy" and "GRAVE" not in arg_text \
-                and "GRAVE" not in tgt_text:
-            continue
-        if k == "search_deck" and "DECK" not in arg_text \
-                and "DECK" not in tgt_text:
-            continue
+        k = _RECOVERY_CALLS.get(name, name.lower())
+        if name == "SendtoHand" and tgt.get("side") != "opponent":
+            if _opp_locs(direct):
+                continue
+            if any(x.get("name") in ("RandomSelect", "Remove", "Destroy")
+                   for x in calls):
+                continue
+            if "DECK" in arg_text or "DECK" in tgt_text:
+                k = "search_deck"
+            else:
+                k = "return_to_hand"
+        elif k == "revive_gy":
+            if "GRAVE" in arg_text or "GRAVE" in tgt_text:
+                k = "revive_gy"
+            elif "DECK" in arg_text or "DECK" in tgt_text:
+                k = "summon_deck"
+            else:
+                continue
+        elif k in ("search_deck", "movetofield", "move_tofield",
+                   "place_from_deck"):
+            if "DECK" not in arg_text and "DECK" not in tgt_text:
+                continue
+            k = "place_from_deck" if name == "MoveToField" else "search_deck"
         if k not in kinds:
             kinds.append(k)
-    if not kinds or (tgt.get("side") == "opponent"):
+    if not kinds or tgt.get("side") in ("opponent", "either"):
         return []
     cap = M.Capability(
         kind="recovery", card_id=card_id, card_name=meta.get("name", ""),
@@ -136,6 +154,14 @@ def classify_resource(card_id, meta, record, direct):
         locs = ",".join(tgt.get("locations") or ())
         if tgt.get("side") == "self" and ("DECK" in locs or "EXTRA" in locs):
             kinds.append("send_deck_or_extra_to_grave")
+    ranges = " ".join(record.get("ranges") or ())
+    if any(c.get("name") in ("SpecialSummon", "SpecialSummonStep")
+           for c in opcalls) and "LOCATION_HAND" in ranges:
+        kinds.append("hand_self_summon")
+    rcodes = set(record.get("codes") or ()) | set(
+        record.get("special_codes") or ())
+    if "EFFECT_SPSUMMON_PROC" in rcodes and "LOCATION_HAND" in ranges:
+        kinds.append("hand_self_summon")
     if not kinds:
         return []
     cap = M.Capability(

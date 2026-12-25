@@ -53,14 +53,17 @@ def solve(scenario, mode="temporal"):
                                    and used[ids.index(p)] == 0
                                    for p in ids if p != aid):
                 continue
-            if honor_order and any(used[ids.index(p)] == 0
-                                   for p in a.get("prereq", ())
-                                   if p in actions):
+            if honor_order and any(p not in actions
+                                   or used[ids.index(p)] == 0
+                                   for p in a.get("prereq", ())):
                 continue
             mu = max_uses(a)
             if mu is not None and used[ai] >= mu:
                 continue
             if mu is None and used[ai] >= 20:
+                continue
+            need = norm_res(a.get("requires_resources"))
+            if any(dict(res).get(k, 0) < v for k, v in need):
                 continue
             new_res = sub_res(res, norm_res(a.get("costs")))
             if new_res is None:

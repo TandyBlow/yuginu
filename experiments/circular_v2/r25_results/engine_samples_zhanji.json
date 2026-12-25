@@ -1,0 +1,276 @@
+{
+ "schema": "r25_engine_samples_zhanji_v1",
+ "source": "R6 controlled reconstructed engine probes (ocgcore)",
+ "math": {
+  "spell_trap_negate_via_grave": [
+   {
+    "id": "math.spell_trap_negate_via_grave",
+    "checks": {
+     "opponent_spell_activation_negated": true,
+     "chain_disabled_effect_negate": false,
+     "our_field_kept": true,
+     "92422871_left_grave": true,
+     "92422871_banished": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 92422871,
+      "controller": 0,
+      "desc_code": 92422871
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "accord": [
+   {
+    "id": "math.accord_monster_negate",
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    },
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "core_errors": []
+   },
+   {
+    "id": "math.accord_spell_negate",
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "core_errors": []
+   },
+   {
+    "id": "math.accord_trap_negate",
+    "checks": {
+     "opponent_activation_negated": true,
+     "released_link_in_linked_zone": true,
+     "link_remains_on_field": true
+    },
+    "activations": [
+     {
+      "code": 10045474,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 39138610,
+      "controller": 0,
+      "desc_code": 39138610
+     }
+    ],
+    "core_errors": []
+   },
+   {
+    "id": "math.accord_unlinked_no_cost",
+    "checks": {
+     "no_accord_activation": true,
+     "opponent_spell_resolved": true
+    },
+    "activations": [
+     {
+      "code": 12580477,
+      "controller": 1,
+      "desc_code": 0
+     }
+    ],
+    "core_errors": []
+   },
+   {
+    "id": "math.accord_once_per_turn",
+    "checks": {
+     "first_negated": true,
+     "second_accord_not_offered": true
+    },
+    "activations": null,
+    "core_errors": null
+   }
+  ],
+  "superfact": [
+   {
+    "id": "math.superfact_laplacian_flow",
+    "checks": {
+     "superfact_xyz_summoned_opponent_turn": true,
+     "granted_effect_negate_not_activation_negate": true,
+     "granted_once_per_turn_not_reoffered": true,
+     "xyz_kept": true
+    },
+    "activations": null,
+    "core_errors": null
+   },
+   {
+    "id": "math.superfact_laplacian_flow:summon_chain",
+    "checks": null,
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "chain_offers": [
+     {
+      "step": 14,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c87804365:d0:8:0",
+       "chain:1:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 20,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 31,
+      "prompt": "SELECT_EFFECTYN",
+      "labels": [
+       "yes:c88021907",
+       "no:c88021907"
+      ]
+     },
+     {
+      "step": 37,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 41,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "math.superfact_laplacian_flow:granted_negate",
+    "checks": null,
+    "chain_negated": 0,
+    "chain_disabled": 1,
+    "chain_offers": [
+     {
+      "step": 43,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "chain:1:c88021907:d287141585:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 45,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     },
+     {
+      "step": 47,
+      "prompt": "SELECT_CHAIN",
+      "labels": [
+       "chain:0:c64211118:d1027377888:4:5",
+       "no_chain"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "math.superfact_laplacian_flow:second_use_same_turn",
+    "checks": null,
+    "chain_negated": 0,
+    "chain_disabled": 0,
+    "chain_offers": null
+   }
+  ],
+  "accel_link_13203964": [
+   {
+    "id": "math.accel_link_13203964",
+    "checks": {
+     "74652966_activated_from_grave": true,
+     "13203964_link_summoned": true,
+     "our_field_has_13203964": true,
+     "opponent_monsters_destroyed": true,
+     "74652966_banished_cost": true
+    },
+    "activations": [
+     {
+      "code": 55144522,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "code": 74652966,
+      "controller": 0,
+      "desc_code": 74652966
+     },
+     {
+      "code": 13203964,
+      "controller": 0,
+      "desc_code": 13203964
+     }
+    ],
+    "core_errors": []
+   }
+  ],
+  "darkfluid_counter_negate": [
+   {
+    "id": "math.darkfluid_counter_negate",
+    "checks": {
+     "counter_before_positive": true,
+     "darkfluid_negated_activation": true,
+     "counter_decreased_after_use": true
+    },
+    "activations": [
+     {
+      "code": 23434538,
+      "controller": 1,
+      "desc_code": 23434538
+     },
+     {
+      "code": 68934651,
+      "controller": 0,
+      "desc_code": 68934651
+     }
+    ],
+    "core_errors": []
+   }
+  ]
+ },
+ "elapsed_s": 0.725
+}

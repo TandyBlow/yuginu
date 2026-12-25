@@ -1,0 +1,453 @@
+{
+ "policy": "original",
+ "plan_total": 2,
+ "matched": [],
+ "missing": [
+  {
+   "plan_idx": 0,
+   "type": "activate",
+   "cid": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "correct_label_seen": false,
+   "wrong_type_seen": true
+  },
+  {
+   "plan_idx": 1,
+   "type": "activate",
+   "cid": 59581480,
+   "name": "耀圣之波诗 狄娜",
+   "correct_label_seen": false,
+   "wrong_type_seen": false
+  }
+ ],
+ "out_of_order": false,
+ "type_remapped": false,
+ "wrong_type_offered": [
+  {
+   "plan_idx": 0,
+   "label": "spsummon:c13597785:2:1",
+   "kind": "extra_summon"
+  },
+  {
+   "plan_idx": 0,
+   "label": "spsummon:c13597785:2:1",
+   "kind": "extra_summon"
+  },
+  {
+   "plan_idx": 0,
+   "label": "spsummon:c13597785:2:1",
+   "kind": "extra_summon"
+  }
+ ],
+ "plan_cids_in_final": [
+  13597785,
+  59581480
+ ],
+ "plan_cids_total": 2,
+ "chain_activate": 5,
+ "chain_solved": 4,
+ "chain_negated": 0,
+ "core_errors": [],
+ "chosen": [
+  "chain:0:c23434538:d374952608:2:3",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "activate:c10266279:2:2:d1160",
+  "place:0/8/0",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "no_chain",
+  "activate:c25661743:2:2:d410587888",
+  "place:0/8/1",
+  "no_chain",
+  "no_chain",
+  "select:c12375297@p0:1:0",
+  "yes:d410587890",
+  "select:c97556336@p0:1:0",
+  "no_chain",
+  "no_chain",
+  "spsummon:c59581480:2:0",
+  "position:1",
+  "no_chain",
+  "no_chain",
+  "yes:c10266279",
+  "no_chain",
+  "no_chain",
+  "select:c13597785@p0:2:0",
+  "yes:c10266279",
+  "no_chain"
+ ],
+ "kinds": [
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "filler",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback",
+  "fallback"
+ ],
+ "steps": [
+  {
+   "i": 0,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "chain:0:c23434538:d374952608:2:3",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "chain:0:c23434538:d374952608:2:3",
+    "no_chain"
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "activate:c10266279:2:2:d1160",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "spsummon:c59581480:2:0",
+    "spsummon:c13597785:2:1",
+    "sset:c25661743:2:3",
+    "activate:c10266279:2:2:d1160",
+    "activate:c25661743:2:3:d410587888",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/8/0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/4"
+   ]
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "activate:c25661743:2:2:d410587888",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "spsummon:c59581480:2:0",
+    "spsummon:c13597785:2:1",
+    "sset:c25661743:2:2",
+    "activate:c25661743:2:2:d410587888",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_PLACE",
+   "chosen": "place:0/8/1",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ]
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_CARD",
+   "chosen": "select:c12375297@p0:1:0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "select:c12375297@p0:1:0",
+    "select:c12375297@p0:1:1",
+    "select:c10266279@p0:1:2",
+    "select:c70488851@p0:1:3",
+    "select:c70488851@p0:1:4",
+    "select:c5914858@p0:64:0"
+   ]
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_YESNO",
+   "chosen": "yes:d410587890",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "yes:d410587890",
+    "no:d410587890"
+   ]
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_CARD",
+   "chosen": "select:c97556336@p0:1:0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "select:c97556336@p0:1:0",
+    "select:c97556336@p0:1:1",
+    "select:c70488851@p0:1:2",
+    "select:c70488851@p0:1:3"
+   ]
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_IDLECMD",
+   "chosen": "spsummon:c59581480:2:0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "summon:c97556336:2:2",
+    "spsummon:c59581480:2:0",
+    "spsummon:c13597785:2:1",
+    "mset:c97556336:2:2",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_POSITION",
+   "chosen": "position:1",
+   "kind": "filler",
+   "plan_idx": null,
+   "labels": [
+    "position:1",
+    "position:4"
+   ]
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 24,
+   "prompt": "SELECT_EFFECTYN",
+   "chosen": "yes:c10266279",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "yes:c10266279",
+    "no:c10266279"
+   ]
+  },
+  {
+   "i": 25,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 26,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "i": 27,
+   "prompt": "SELECT_CARD",
+   "chosen": "select:c13597785@p0:2:0",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "select:c13597785@p0:2:0",
+    "select:c97556336@p0:2:1",
+    "select:c12375297@p0:2:2",
+    "select:c14558127@p0:2:3"
+   ]
+  },
+  {
+   "i": 28,
+   "prompt": "SELECT_EFFECTYN",
+   "chosen": "yes:c10266279",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "yes:c10266279",
+    "no:c10266279"
+   ]
+  },
+  {
+   "i": 29,
+   "prompt": "SELECT_CHAIN",
+   "chosen": "no_chain",
+   "kind": "fallback",
+   "plan_idx": null,
+   "labels": [
+    "no_chain"
+   ]
+  }
+ ]
+}

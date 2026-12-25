@@ -1,0 +1,1627 @@
+{
+ "schema": "r25_zhanji_static_v1",
+ "static": {
+  "cards": {
+   "64211118": {
+    "id": 64211118,
+    "name": "防火龙·暗流体-新电磁泄密风",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 64211118,
+      "card_name": "防火龙·暗流体-新电磁泄密风",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "negate_effect",
+       "scope_monster",
+       "hardness_soft"
+      ],
+      "conditions": [
+       "PHASE_BATTLE",
+       "PHASE_BATTLE_START",
+       "TYPE_MONSTER",
+       "GetCurrentPhase",
+       "IsActiveType"
+      ],
+      "response_events": [
+       "EVENT_CHAIN_SOLVING"
+      ],
+      "timing": "continuous|EVENT_CHAIN_SOLVING",
+      "costs": [],
+      "resolution": [
+       "negate_effect"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "effect",
+      "negate_scope": "monster",
+      "hardness": "soft",
+      "attached_processing": [],
+      "activation_group": "64211118:e1",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.disop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "PHASE_BATTLE_START",
+        "PHASE_BATTLE",
+        "TYPE_MONSTER"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     },
+     {
+      "kind": "resource",
+      "card_id": 64211118,
+      "card_name": "防火龙·暗流体-新电磁泄密风",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "send_deck_or_extra_to_grave"
+      ],
+      "conditions": [
+       "PHASE_DAMAGE",
+       "GetCurrentPhase",
+       "IsExistingMatchingCard",
+       "IsFaceup",
+       "IsRelateToEffect"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "send_deck_or_extra_to_grave"
+      ],
+      "target_zone": "extra",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "64211118:e2:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/aux.dscon,fn/s.atktg,fn/s.atkop",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "92422871": {
+    "id": 92422871,
+    "name": "电子界无效亚龙",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 92422871,
+      "card_name": "电子界无效亚龙",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_spell_trap",
+       "hardness_soft"
+      ],
+      "conditions": [
+       "TYPE_SPELL",
+       "TYPE_TRAP",
+       "IsActiveType",
+       "IsChainNegatable",
+       "IsExistingMatchingCard",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [
+       "banish",
+       "cost_remove"
+      ],
+      "resolution": [
+       "negate_activate"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [
+       "banish",
+       "cost_remove"
+      ],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "spell_trap",
+      "hardness": "soft",
+      "attached_processing": [],
+      "activation_group": "92422871:e2",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c92422871.negcon,fn/aux.bfgcost,fn/c92422871.negtg,fn/c92422871.negop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "TYPE_SPELL",
+        "TYPE_TRAP"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE+LOCATION_GRAVE",
+        "LOCATION_MZONE",
+        "LOCATION_GRAVE"
+       ]
+      }
+     }
+    ]
+   },
+   "39138610": {
+    "id": 39138610,
+    "name": "协心代码语者@火灵天星",
+    "caps": [
+     {
+      "kind": "lock",
+      "card_id": 39138610,
+      "card_name": "协心代码语者@火灵天星",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "special_summon"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "SUMMON_TYPE_LINK",
+       "GetLocationCount",
+       "IsExistingMatchingCard",
+       "IsSummonType",
+       "aux.NecroValleyFilter(s.spfilter)"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "lock_special_summon"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "39138610:e1:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcon,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "lock",
+       "self"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_SPECIAL_SUMMON"
+       ],
+       "target_range": [
+        "1",
+        "0"
+       ],
+       "target_player": "self",
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 39138610,
+      "card_name": "协心代码语者@火灵天星",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "SUMMON_TYPE_LINK",
+       "GetLocationCount",
+       "IsExistingMatchingCard",
+       "IsSummonType",
+       "aux.NecroValleyFilter(s.spfilter)"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_GRAVE",
+      "target_scope": "all",
+      "target_count": 1,
+      "duration": "",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "39138610:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.spcon,fn/s.sptg,fn/s.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "negate",
+      "card_id": 39138610,
+      "card_name": "协心代码语者@火灵天星",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_omni",
+       "hardness_hard"
+      ],
+      "conditions": [
+       "IsChainNegatable",
+       "IsRelateToEffect",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [
+       "release"
+      ],
+      "resolution": [
+       "negate_activate",
+       "banish"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [
+       "release"
+      ],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "omni",
+      "hardness": "hard",
+      "attached_processing": [
+       "banish"
+      ],
+      "activation_group": "39138610:e2",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/s.discon,fn/s.discost,fn/aux.nbtg,fn/s.disop",
+      "tags": [],
+      "extra": {
+       "consts": [],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "87804365": {
+    "id": 87804365,
+    "name": "斩机超阶乘",
+    "caps": [
+     {
+      "kind": "protection",
+      "card_id": 87804365,
+      "card_name": "斩机超阶乘",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "leave_replacement"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsPlayerCanSpecialSummonCount",
+       "aux.Stringid(87804365,0)",
+       "aux.Stringid(87804365,1)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "activate|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "protect_leave_replacement"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "87804365:e1:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c87804365.target,fn/c87804365.activate",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_LEAVE_FIELD_REDIRECT"
+       ],
+       "target_range": [],
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 87804365,
+      "card_name": "斩机超阶乘",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsPlayerCanSpecialSummonCount",
+       "aux.Stringid(87804365,0)",
+       "aux.Stringid(87804365,1)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "activate|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_EXTRA,LOCATION_GRAVE",
+      "target_scope": "all",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "87804365:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c87804365.target,fn/c87804365.activate",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "resource",
+      "card_id": 87804365,
+      "card_name": "斩机超阶乘",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "extra_synchro_summon",
+       "extra_xyz_summon"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsPlayerCanSpecialSummonCount",
+       "aux.Stringid(87804365,0)",
+       "aux.Stringid(87804365,1)"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "activate|EVENT_FREE_CHAIN",
+      "costs": [],
+      "resolution": [
+       "extra_synchro_summon",
+       "extra_xyz_summon"
+      ],
+      "target_zone": "extra",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "until_turn_set",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "87804365:e1:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c87804365.target,fn/c87804365.activate",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     }
+    ]
+   },
+   "88021907": {
+    "id": 88021907,
+    "name": "块斩机 算子拉普拉斯",
+    "caps": [
+     {
+      "kind": "discard",
+      "card_id": 88021907,
+      "card_name": "块斩机 算子拉普拉斯",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "random",
+       "send_grave"
+      ],
+      "conditions": [
+       "SUMMON_TYPE_XYZ",
+       "TYPE_SPELL",
+       "TYPE_TRAP",
+       "CheckRemoveOverlayCard",
+       "IsExistingMatchingCard",
+       "IsSummonType",
+       "aux.TRUE"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [
+       "detach"
+      ],
+      "resolution": [
+       "opponent_hand_disruption"
+      ],
+      "target_zone": "HAND",
+      "target_scope": "random",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "88021907:e1:discard",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c88021907.ctcost,fn/c88021907.effcon,fn/c88021907.efftg,fn/c88021907.effop",
+      "tags": [
+       "random"
+      ],
+      "extra": {
+       "consts": [
+        "TYPE_TRAP",
+        "TYPE_SPELL"
+       ],
+       "ranges": []
+      }
+     },
+     {
+      "kind": "removal",
+      "card_id": 88021907,
+      "card_name": "块斩机 算子拉普拉斯",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "send_grave"
+      ],
+      "conditions": [
+       "SUMMON_TYPE_XYZ",
+       "TYPE_SPELL",
+       "TYPE_TRAP",
+       "CheckRemoveOverlayCard",
+       "IsExistingMatchingCard",
+       "IsSummonType",
+       "aux.TRUE"
+      ],
+      "response_events": [
+       "EVENT_SPSUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SPSUMMON_SUCCESS",
+      "costs": [
+       "detach"
+      ],
+      "resolution": [
+       "send_grave"
+      ],
+      "target_zone": "MZONE+ONFIELD+HAND",
+      "target_scope": "multi",
+      "target_count": 3,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "send_grave",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "88021907:e1:removal",
+      "counted": true,
+      "multi_card": true,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c88021907.ctcost,fn/c88021907.effcon,fn/c88021907.efftg,fn/c88021907.effop",
+      "tags": [
+       "also_hand"
+      ],
+      "extra": {
+       "target_side": "opponent",
+       "target_groups": 3,
+       "ranges": []
+      }
+     },
+     {
+      "kind": "protection",
+      "card_id": 88021907,
+      "card_name": "块斩机 算子拉普拉斯",
+      "effect_id": "e2",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "destroy_replacement"
+      ],
+      "conditions": [
+       "CheckRemoveOverlayCard",
+       "IsControler",
+       "IsFaceup",
+       "IsSetCard"
+      ],
+      "response_events": [],
+      "timing": "continuous",
+      "costs": [],
+      "resolution": [
+       "protect_destroy_replacement"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "while_on_field",
+      "uses": "unlimited",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "88021907:e2:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/c88021907.desreptg,fn/c88021907.desrepval,fn/c88021907.desrepop",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_DESTROY_REPLACE"
+       ],
+       "target_range": [],
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "17946349": {
+    "id": 17946349,
+    "name": "斩机 径武",
+    "caps": [
+     {
+      "kind": "lock",
+      "card_id": 17946349,
+      "card_name": "斩机 径武",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "trigger"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsControler",
+       "IsExistingTarget",
+       "IsRelateToEffect",
+       "aux.Stringid(17946349,4)"
+      ],
+      "response_events": [
+       "EVENT_SUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "lock_trigger"
+      ],
+      "target_zone": "player",
+      "target_scope": "player",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "17946349:e1:lock",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/c17946349.sptg,fn/c17946349.spop",
+      "tags": [
+       "lock",
+       "self"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_CANNOT_TRIGGER"
+       ],
+       "target_range": [],
+       "target_player": "self",
+       "ranges": []
+      }
+     },
+     {
+      "kind": "recovery",
+      "card_id": 17946349,
+      "card_name": "斩机 径武",
+      "effect_id": "e1",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "revive_gy"
+      ],
+      "conditions": [
+       "GetLocationCount",
+       "IsControler",
+       "IsExistingTarget",
+       "IsRelateToEffect",
+       "aux.Stringid(17946349,4)"
+      ],
+      "response_events": [
+       "EVENT_SUMMON_SUCCESS"
+      ],
+      "timing": "trigger_optional|EVENT_SUMMON_SUCCESS",
+      "costs": [],
+      "resolution": [
+       "revive_gy"
+      ],
+      "target_zone": "LOCATION_GRAVE",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "17946349:e1:recovery",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": true,
+      "generated_from": "",
+      "raw_handler": "fn/c17946349.sptg,fn/c17946349.spop",
+      "tags": [
+       "recovery"
+      ],
+      "extra": {
+       "ranges": []
+      }
+     },
+     {
+      "kind": "negate",
+      "card_id": 17946349,
+      "card_name": "斩机 径武",
+      "effect_id": "granted:e1@effop",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "needs_setup",
+      "subtypes": [
+       "negate_effect",
+       "scope_omni",
+       "hardness_soft"
+      ],
+      "conditions": [
+       "PHASE_END",
+       "IsChainDisablable",
+       "IsStatus",
+       "aux.Stringid(17946349,3)"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [],
+      "resolution": [
+       "negate_effect"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "effect",
+      "negate_scope": "omni",
+      "hardness": "soft",
+      "attached_processing": [],
+      "activation_group": "17946349:granted:e1@effop",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "e2",
+      "raw_handler": "fn/c17946349.discon,fn/c17946349.distg,fn/c17946349.disop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "PHASE_END"
+       ],
+       "filter": "aux.Stringid(17946349,3)",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   },
+   "74652966": {
+    "id": 74652966,
+    "name": "炽魂代码人",
+    "caps": [
+     {
+      "kind": "resource",
+      "card_id": 74652966,
+      "card_name": "炽魂代码人",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "activatable_now",
+      "subtypes": [
+       "extra_link_summon"
+      ],
+      "conditions": [
+       "PHASE_MAIN1",
+       "PHASE_MAIN2",
+       "GetCurrentPhase",
+       "GetTurnPlayer",
+       "IsExistingMatchingCard"
+      ],
+      "response_events": [
+       "EVENT_FREE_CHAIN"
+      ],
+      "timing": "quick|EVENT_FREE_CHAIN",
+      "costs": [
+       "banish",
+       "cost_remove"
+      ],
+      "resolution": [
+       "extra_link_summon"
+      ],
+      "target_zone": "extra",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "once_per_turn",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "74652966:e3:resource",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c74652966.lkcon,fn/aux.bfgcost,fn/c74652966.lktg,fn/c74652966.lkop",
+      "tags": [
+       "resource"
+      ],
+      "extra": {
+       "ranges": [
+        "LOCATION_GRAVE"
+       ]
+      }
+     }
+    ]
+   },
+   "13203964": {
+    "id": 13203964,
+    "name": "完美电子多元驱动蛇·神龙",
+    "caps": [
+     {
+      "kind": "protection",
+      "card_id": 13203964,
+      "card_name": "完美电子多元驱动蛇·神龙",
+      "effect_id": "raw_protection",
+      "source": "raw_lua",
+      "evidence": "V0_raw_lua",
+      "state": "needs_setup",
+      "subtypes": [
+       "immune_effect",
+       "destroy_replacement"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "",
+      "costs": [],
+      "resolution": [
+       "protect_immune_effect",
+       "protect_destroy_replacement"
+      ],
+      "target_zone": "self",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "",
+      "uses": "",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [
+       "raw_regex_fallback"
+      ],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "13203964:raw:protection",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "",
+      "tags": [
+       "protection"
+      ],
+      "extra": {
+       "codes": [
+        "EFFECT_IMMUNE_EFFECT",
+        "EFFECT_DESTROY_REPLACE"
+       ],
+       "raw": true
+      }
+     },
+     {
+      "kind": "removal",
+      "card_id": 13203964,
+      "card_name": "完美电子多元驱动蛇·神龙",
+      "effect_id": "raw_removal",
+      "source": "raw_lua",
+      "evidence": "V0_raw_lua",
+      "state": "needs_setup",
+      "subtypes": [
+       "destroy"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "",
+      "costs": [],
+      "resolution": [
+       "destroy"
+      ],
+      "target_zone": "MZONE",
+      "target_scope": "all",
+      "target_count": "all",
+      "duration": "",
+      "uses": "",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [
+       "raw_regex_fallback"
+      ],
+      "removal_subtype": "destroy",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "13203964:raw:removal",
+      "counted": true,
+      "multi_card": true,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "raw",
+      "tags": [
+       "raw_removal"
+      ],
+      "extra": {
+       "raw": true
+      }
+     },
+     {
+      "kind": "burn",
+      "card_id": 13203964,
+      "card_name": "完美电子多元驱动蛇·神龙",
+      "effect_id": "raw_burn",
+      "source": "raw_lua",
+      "evidence": "V0_raw_lua",
+      "state": "needs_setup",
+      "subtypes": [
+       "effect"
+      ],
+      "conditions": [],
+      "response_events": [],
+      "timing": "",
+      "costs": [],
+      "resolution": [
+       "damage"
+      ],
+      "target_zone": "player",
+      "target_scope": "self",
+      "target_count": 1,
+      "duration": "",
+      "uses": "",
+      "resource_costs": [],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [
+       "raw_regex_fallback"
+      ],
+      "removal_subtype": "",
+      "negate_mode": "",
+      "negate_scope": "",
+      "hardness": "",
+      "attached_processing": [],
+      "activation_group": "13203964:raw:burn",
+      "counted": true,
+      "multi_card": false,
+      "branchy": false,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "raw",
+      "tags": [
+       "burn"
+      ],
+      "extra": {
+       "raw": true
+      }
+     }
+    ]
+   },
+   "68934651": {
+    "id": 68934651,
+    "name": "防火龙·暗流体",
+    "caps": [
+     {
+      "kind": "negate",
+      "card_id": 68934651,
+      "card_name": "防火龙·暗流体",
+      "effect_id": "e3",
+      "source": "v2_ast",
+      "evidence": "V0_v2_ast",
+      "state": "conditional_on_event",
+      "subtypes": [
+       "negate_activate",
+       "scope_monster",
+       "hardness_soft"
+      ],
+      "conditions": [
+       "TYPE_MONSTER",
+       "IsActiveType",
+       "IsCanRemoveCounter",
+       "IsChainNegatable",
+       "IsRelateToEffect",
+       "IsStatus"
+      ],
+      "response_events": [
+       "EVENT_CHAINING"
+      ],
+      "timing": "quick|EVENT_CHAINING",
+      "costs": [
+       "remove_counter"
+      ],
+      "resolution": [
+       "negate_activate"
+      ],
+      "target_zone": "chain",
+      "target_scope": "single",
+      "target_count": 1,
+      "duration": "",
+      "uses": "counter_limited",
+      "resource_costs": [
+       "remove_counter"
+      ],
+      "dependencies": [],
+      "followups": [],
+      "state_changes": [],
+      "unmodeled": [],
+      "removal_subtype": "",
+      "negate_mode": "activate",
+      "negate_scope": "monster",
+      "hardness": "soft",
+      "attached_processing": [],
+      "activation_group": "68934651:e3",
+      "counted": true,
+      "multi_card": false,
+      "branchy": true,
+      "helper_traced": false,
+      "generated_from": "",
+      "raw_handler": "fn/c68934651.discon,fn/c68934651.discost,fn/c68934651.distg,fn/c68934651.disop",
+      "tags": [],
+      "extra": {
+       "consts": [
+        "TYPE_MONSTER"
+       ],
+       "filter": "",
+       "ranges": [
+        "LOCATION_MZONE"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "checks": {
+   "64211118_battle_monster_effect_negate": true,
+   "64211118_send_deck_or_extra_to_grave": true,
+   "92422871_spell_trap_activation_negate_soft": true,
+   "92422871_banish_self_cost": true,
+   "92422871_grave_range": true,
+   "39138610_omni_activation_negate_hard": true,
+   "39138610_release_cost_once_per_turn": true,
+   "87804365_extra_xyz_and_synchro": true,
+   "88021907_one_effect_multi_send": true,
+   "88021907_discard_random_one": true,
+   "88021907_detach_cost": true,
+   "17946349_granted_effect_negate": true,
+   "17946349_granted_needs_material": true,
+   "74652966_extra_link_summon_gy": true,
+   "74652966_banish_cost": true,
+   "13203964_field_wipe_all_monsters": true,
+   "13203964_immune_and_destroy_replace": true,
+   "13203964_raw_script_fallback": true,
+   "68934651_monster_activation_negate_soft": true,
+   "68934651_counter_limited": true
+  },
+  "all_expected_recognized": true,
+  "source_notes": {
+   "13203964": "not in V2 sqlite/script.zip; overlay raw Lua used, V0_raw_lua",
+   "17946349": "granted effect extracted from generated record e1@effop under e2 EVENT_BE_MATERIAL"
+  }
+ },
+ "decks": {
+  "original": {
+   "path": "experiments/circular_v2/r23/decks/zhanji.ydk",
+   "main": 40,
+   "extra": 14,
+   "extra_ids": [
+    85692042,
+    88021907,
+    16926971,
+    64211118,
+    92422871,
+    60303245,
+    46947713,
+    30342076,
+    24842059,
+    59859086,
+    52698008,
+    61668670,
+    68934651,
+    39138610
+   ]
+  },
+  "candidate": {
+   "path": "experiments/circular_v2/r6_acceptance/原神_candidate.ydk",
+   "main": 41,
+   "extra": 15,
+   "main_diff_vs_original": {
+    "added": [
+     64865
+    ],
+    "removed": []
+   },
+   "extra_diff_vs_original": {
+    "added": [
+     13203964
+    ],
+    "removed": []
+   }
+  },
+  "legal_copy": {
+   "path": "experiments/circular_v2/r25_results/decks/zhanji_r25_40_15.ydk",
+   "main": 40,
+   "extra": 15,
+   "source": "original main + candidate extra",
+   "extra_ids": [
+    85692042,
+    88021907,
+    16926971,
+    64211118,
+    92422871,
+    60303245,
+    46947713,
+    30342076,
+    24842059,
+    59859086,
+    52698008,
+    61668670,
+    68934651,
+    39138610,
+    13203964
+   ],
+   "note": "candidate main-only card excluded; extra never exceeds 15"
+  }
+ },
+ "engine_samples": {
+  "schema": "r25_engine_samples_zhanji_v1",
+  "source": "R6 controlled reconstructed engine probes (ocgcore)",
+  "math": {
+   "spell_trap_negate_via_grave": [
+    {
+     "id": "math.spell_trap_negate_via_grave",
+     "checks": {
+      "opponent_spell_activation_negated": true,
+      "chain_disabled_effect_negate": false,
+      "our_field_kept": true,
+      "92422871_left_grave": true,
+      "92422871_banished": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 92422871,
+       "controller": 0,
+       "desc_code": 92422871
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "accord": [
+    {
+     "id": "math.accord_monster_negate",
+     "checks": {
+      "opponent_activation_negated": true,
+      "released_link_in_linked_zone": true,
+      "link_remains_on_field": true
+     },
+     "activations": [
+      {
+       "code": 23434538,
+       "controller": 1,
+       "desc_code": 23434538
+      },
+      {
+       "code": 39138610,
+       "controller": 0,
+       "desc_code": 39138610
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "id": "math.accord_spell_negate",
+     "checks": {
+      "opponent_activation_negated": true,
+      "released_link_in_linked_zone": true,
+      "link_remains_on_field": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 39138610,
+       "controller": 0,
+       "desc_code": 39138610
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "id": "math.accord_trap_negate",
+     "checks": {
+      "opponent_activation_negated": true,
+      "released_link_in_linked_zone": true,
+      "link_remains_on_field": true
+     },
+     "activations": [
+      {
+       "code": 10045474,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 39138610,
+       "controller": 0,
+       "desc_code": 39138610
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "id": "math.accord_unlinked_no_cost",
+     "checks": {
+      "no_accord_activation": true,
+      "opponent_spell_resolved": true
+     },
+     "activations": [
+      {
+       "code": 12580477,
+       "controller": 1,
+       "desc_code": 0
+      }
+     ],
+     "core_errors": []
+    },
+    {
+     "id": "math.accord_once_per_turn",
+     "checks": {
+      "first_negated": true,
+      "second_accord_not_offered": true
+     },
+     "activations": null,
+     "core_errors": null
+    }
+   ],
+   "superfact": [
+    {
+     "id": "math.superfact_laplacian_flow",
+     "checks": {
+      "superfact_xyz_summoned_opponent_turn": true,
+      "granted_effect_negate_not_activation_negate": true,
+      "granted_once_per_turn_not_reoffered": true,
+      "xyz_kept": true
+     },
+     "activations": null,
+     "core_errors": null
+    },
+    {
+     "id": "math.superfact_laplacian_flow:summon_chain",
+     "checks": null,
+     "chain_negated": 0,
+     "chain_disabled": 0,
+     "chain_offers": [
+      {
+       "step": 14,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c87804365:d0:8:0",
+        "chain:1:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 20,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 31,
+       "prompt": "SELECT_EFFECTYN",
+       "labels": [
+        "yes:c88021907",
+        "no:c88021907"
+       ]
+      },
+      {
+       "step": 37,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 41,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math.superfact_laplacian_flow:granted_negate",
+     "checks": null,
+     "chain_negated": 0,
+     "chain_disabled": 1,
+     "chain_offers": [
+      {
+       "step": 43,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "chain:1:c88021907:d287141585:4:0",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 45,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      },
+      {
+       "step": 47,
+       "prompt": "SELECT_CHAIN",
+       "labels": [
+        "chain:0:c64211118:d1027377888:4:5",
+        "no_chain"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "math.superfact_laplacian_flow:second_use_same_turn",
+     "checks": null,
+     "chain_negated": 0,
+     "chain_disabled": 0,
+     "chain_offers": null
+    }
+   ],
+   "accel_link_13203964": [
+    {
+     "id": "math.accel_link_13203964",
+     "checks": {
+      "74652966_activated_from_grave": true,
+      "13203964_link_summoned": true,
+      "our_field_has_13203964": true,
+      "opponent_monsters_destroyed": true,
+      "74652966_banished_cost": true
+     },
+     "activations": [
+      {
+       "code": 55144522,
+       "controller": 1,
+       "desc_code": 0
+      },
+      {
+       "code": 74652966,
+       "controller": 0,
+       "desc_code": 74652966
+      },
+      {
+       "code": 13203964,
+       "controller": 0,
+       "desc_code": 13203964
+      }
+     ],
+     "core_errors": []
+    }
+   ],
+   "darkfluid_counter_negate": [
+    {
+     "id": "math.darkfluid_counter_negate",
+     "checks": {
+      "counter_before_positive": true,
+      "darkfluid_negated_activation": true,
+      "counter_decreased_after_use": true
+     },
+     "activations": [
+      {
+       "code": 23434538,
+       "controller": 1,
+       "desc_code": 23434538
+      },
+      {
+       "code": 68934651,
+       "controller": 0,
+       "desc_code": 68934651
+      }
+     ],
+     "core_errors": []
+    }
+   ]
+  },
+  "elapsed_s": 0.846
+ },
+ "hypothesis_units": {
+  "negates": [
+   "92422871 S/T activation (soft)",
+   "39138610 omni activation (hard)",
+   "17946349 granted effect negate (soft)",
+   "68934651 monster activation (soft)"
+  ],
+  "removals": [
+   "88021907 Laplace multi send (1 unit, 3 categories)",
+   "13203964 driver wipe (1 unit, all monsters)"
+  ],
+  "discard": [
+   "88021907 random 1 hand card (separate)"
+  ],
+  "total_impedance": 6,
+  "discard_units": 1
+ }
+}
