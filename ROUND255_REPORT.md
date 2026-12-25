@@ -140,7 +140,7 @@ python -m experiments.circular_v2.r255.marginal --deck experiments/circular_v2/r
 ### 测试与回归结果
 
 - 新增测试：`python -m pytest experiments/circular_v2/tests/test_r255_core.py experiments/circular_v2/tests/test_r255_engine.py -q` → **9 passed**（状态谓词 11 类输入、合法 40 卡/复制限制、Foolish/救援组件语义、精确概率、增量替换、来源分类、Foolish 与 Firefighter 真实引擎回放及反事实、失败分类）。
-- 全量回归：`python -m pytest experiments/circular_v2/tests -q` → **377 passed, 0 failed**（264.98s，含新测试 9 条与既有 368 条）。
+- 全量回归：`python -m pytest experiments/circular_v2/tests -q` → **377 passed, 0 failed**（最终复跑 304.93s；此前同代码状态复跑 264.98s；含新测试 9 条与既有 368 条）。
 - `run_all` 完整交付物组装耗时约 32.8 秒（复用已完成的 A/B/C 结果；全新跑三项实验约 C 431s + A 121s + B 47s）。
 - 旧 R25.4 提交结果未触碰；冻结清单覆盖 45 个 `r255/*.py` 文件哈希、种子 255、卡池/卡库/机制池哈希与验证规则，见 `freeze_manifest.json`。
 
