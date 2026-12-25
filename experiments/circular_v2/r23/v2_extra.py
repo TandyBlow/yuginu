@@ -156,7 +156,8 @@ def eval_lock_allowed(lock, ident, zone="mzone", state=None, viewer=0,
     if fn is None:
         return None if not lock.get("serial") else None
     loc_bit = {"extra": 0x40, "hand": 0x02, "deck": 0x01, "grave": 0x10,
-               "removed": 0x20, "mzone": 0x04, "szone": 0x08}[zone]
+               "removed": 0x20, "mzone": 0x04, "emz": 0x04,
+               "szone": 0x08}[zone]
     ctx = E.Ctx(cid or lock["card"], state=state or {}, viewer=viewer)
     env = {"e": {"is_effect": True}, "tp": viewer, "eg": {"is_eg": True,
                                                           "items": []}}

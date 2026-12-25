@@ -553,12 +553,309 @@
   {
    "deck": "zhanji",
    "hand_index": 0,
-   "error": "KeyError('emz')"
+   "hand": [
+    94145021,
+    94145021,
+    17946349,
+    36521307,
+    36521307
+   ],
+   "hand_names": [
+    "小丑与锁鸟",
+    "小丑与锁鸟",
+    "斩机 径武",
+    "斩机 圆武",
+    "斩机 圆武"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 12,
+    "terminal": true,
+    "field_count": 2,
+    "field": [
+     "斩机 圆武",
+     "斩机 径武"
+    ],
+    "remaining_hand": [
+     "小丑与锁鸟",
+     "小丑与锁鸟",
+     "斩机 圆武"
+    ],
+    "usable_hand_count": 3,
+    "effective_paths": 62,
+    "nodes": 78,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 11,
+     "terminal": true,
+     "field_count": 2,
+     "field": [
+      "斩机 径武",
+      "斩机 减武"
+     ],
+     "remaining_hand": [
+      "小丑与锁鸟",
+      "小丑与锁鸟",
+      "斩机 圆武",
+      "斩机 圆武"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 8,
+     "nodes": 9,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 23,
+     "terminal": true,
+     "field_count": 3,
+     "field": [
+      "斩机 圆武",
+      "斩机 径武",
+      "斩机 西格马"
+     ],
+     "remaining_hand": [
+      "小丑与锁鸟",
+      "小丑与锁鸟",
+      "斩机 圆武"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 31,
+     "nodes": 37,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 11,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 11,
+     "terminal": true,
+     "field_count": 2,
+     "field": [
+      "斩机 圆武",
+      "斩机 径武"
+     ],
+     "remaining_hand": [
+      "小丑与锁鸟",
+      "小丑与锁鸟",
+      "斩机 圆武"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 19,
+     "nodes": 21,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "斩机 圆武"
+     ],
+     "remaining_hand": [
+      "小丑与锁鸟",
+      "小丑与锁鸟",
+      "斩机 圆武"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 3,
+     "nodes": 6,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "斩机 圆武",
+      "斩机 径武"
+     ],
+     "delta_cap_vs_none": -10,
+     "continued": true
+    }
+   }
   },
   {
    "deck": "zhanji",
    "hand_index": 1,
-   "error": "KeyError('emz')"
+   "hand": [
+    36521307,
+    27182739,
+    16360142,
+    87804365,
+    14025912
+   ],
+   "hand_names": [
+    "斩机 圆武",
+    "斩机 西格马",
+    "斩机 减武",
+    "斩机超阶乘",
+    "斩机方程式"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 24,
+    "terminal": false,
+    "field_count": 3,
+    "field": [
+     "斩机 西格马",
+     "斩机 减武",
+     "斩机 圆武"
+    ],
+    "remaining_hand": [
+     "斩机超阶乘",
+     "斩机方程式"
+    ],
+    "usable_hand_count": 2,
+    "effective_paths": 85,
+    "nodes": 100,
+    "truncated": {
+     "budget": true,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 12,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "斩机 西格马",
+      "斩机 圆武"
+     ],
+     "remaining_hand": [
+      "斩机 减武",
+      "斩机超阶乘",
+      "斩机方程式"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 28,
+     "nodes": 32,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -12,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 24,
+     "terminal": false,
+     "field_count": 3,
+     "field": [
+      "斩机 西格马",
+      "斩机 减武",
+      "斩机 圆武"
+     ],
+     "remaining_hand": [
+      "斩机超阶乘",
+      "斩机方程式"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 56,
+     "nodes": 70,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 23,
+     "terminal": false,
+     "field_count": 3,
+     "field": [
+      "斩机 西格马",
+      "斩机 减武",
+      "斩机 圆武"
+     ],
+     "remaining_hand": [
+      "斩机超阶乘",
+      "斩机方程式"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 22,
+     "nodes": 22,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "斩机 西格马"
+     ],
+     "remaining_hand": [
+      "斩机 圆武",
+      "斩机超阶乘"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 6,
+     "nodes": 6,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "斩机 西格马",
+      "斩机 减武"
+     ],
+     "delta_cap_vs_none": -20,
+     "continued": true
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 12,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "斩机 西格马",
+      "斩机 圆武"
+     ],
+     "remaining_hand": [
+      "斩机 减武",
+      "斩机超阶乘",
+      "斩机方程式"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 7,
+     "nodes": 7,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -12,
+     "continued": true
+    }
+   }
   },
   {
    "deck": "zhanji",
@@ -943,7 +1240,158 @@
   {
    "deck": "yaosheng",
    "hand_index": 2,
-   "error": "KeyError('emz')"
+   "hand": [
+    12375297,
+    12375297,
+    10266279,
+    64491754,
+    64491754
+   ],
+   "hand_names": [
+    "耀圣诗之狱神精",
+    "耀圣诗之狱神精",
+    "狱神影精-朱诺白化精",
+    "耀圣之诗～回乡之平行体～",
+    "耀圣之诗～回乡之平行体～"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 15,
+    "terminal": false,
+    "field_count": 3,
+    "field": [
+     "耀圣之花诗 卢西娜",
+     "喷气同调士",
+     "耀圣诗之狱神精"
+    ],
+    "remaining_hand": [
+     "狱神影精-朱诺白化精",
+     "耀圣之诗～回乡之平行体～"
+    ],
+    "usable_hand_count": 2,
+    "effective_paths": 84,
+    "nodes": 100,
+    "truncated": {
+     "budget": true,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 1,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "耀圣诗之狱神精",
+      "耀圣诗之狱神精",
+      "狱神影精-朱诺白化精",
+      "耀圣之诗～回乡之平行体～"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 9,
+     "nodes": 12,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -14,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 14,
+     "terminal": false,
+     "field_count": 3,
+     "field": [
+      "耀圣之花诗 卢西娜",
+      "喷气同调士",
+      "耀圣诗之狱神精"
+     ],
+     "remaining_hand": [
+      "狱神影精-朱诺白化精",
+      "耀圣之诗～回乡之平行体～"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 22,
+     "nodes": 28,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 10,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "耀圣之花诗 卢西娜",
+      "耀圣诗之狱神精"
+     ],
+     "remaining_hand": [
+      "耀圣诗之狱神精",
+      "狱神影精-朱诺白化精",
+      "耀圣之诗～回乡之平行体～"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 18,
+     "nodes": 24,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -5,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 3,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "耀圣之花诗 卢西娜",
+      "喷气同调士"
+     ],
+     "delta_cap_vs_none": -15,
+     "continued": false
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 10,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "耀圣之花诗 卢西娜",
+      "耀圣诗之狱神精"
+     ],
+     "remaining_hand": [
+      "狱神影精-朱诺白化精",
+      "耀圣之诗～回乡之平行体～"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 5,
+     "nodes": 5,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -5,
+     "continued": true
+    }
+   }
   },
   {
    "deck": "hero",
@@ -1281,5 +1729,5 @@
   }
  ],
  "note": "analyzer is generic over action/resource state; test cards are only mapped to generic scenarios at report time",
- "elapsed_s": 0.706
+ "elapsed_s": 1.374
 }

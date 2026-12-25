@@ -3,7 +3,7 @@
  "steps": {
   "engine_validation": {
    "ok": true,
-   "s": 2.847,
+   "s": 2.808,
    "stats": {
     "stats": {
      "probes": 17,
@@ -29,7 +29,7 @@
   },
   "virtual_experiments": {
    "ok": true,
-   "s": 0.426,
+   "s": 0.424,
    "stats": {
     "stats": {
      "scenarios": 23,
@@ -42,31 +42,31 @@
   },
   "user_hands": {
    "ok": true,
-   "s": 1.54,
+   "s": 1.526,
    "stats": {}
   },
   "probability": {
    "ok": true,
-   "s": 8.963,
+   "s": 8.862,
    "stats": {}
   },
   "interference": {
    "ok": true,
-   "s": 0.708,
+   "s": 1.376,
    "stats": {
-    "elapsed_s": 0.706
+    "elapsed_s": 1.374
    }
   },
   "real_hands": {
    "ok": true,
-   "s": 13.022,
+   "s": 13.261,
    "stats": {
-    "elapsed_s": 12.992
+    "elapsed_s": 13.229
    }
   },
   "engine_replay": {
    "ok": true,
-   "s": 3.285,
+   "s": 3.407,
    "stats": {
     "stats": {
      "hands": 11,
@@ -82,36 +82,36 @@
   },
   "perf": {
    "ok": true,
-   "s": 8.063,
+   "s": 8.282,
    "stats": {
-    "elapsed_s": 8.06,
+    "elapsed_s": 8.28,
     "estimate_40card": {
      "entity_hands": 658008,
      "multiset_hands": 75830,
-     "per_hand_s": 0.0435,
-     "full_entity_5card_s": 28623.3,
-     "full_multiset_5card_s": 3298.6,
-     "full_multiset_32subsets_s": 32531.1,
+     "per_hand_s": 0.0451,
+     "full_entity_5card_s": 29676.2,
+     "full_multiset_5card_s": 3419.9,
+     "full_multiset_32subsets_s": 30787.0,
      "note": "per-hand = solver+conflicts+usage at depth2/budget60; 32-subset = cold analyze_hand"
     }
    }
   },
   "corrections": {
    "ok": true,
-   "s": 0.671,
+   "s": 0.603,
    "stats": {
-    "elapsed_s": 0.67
+    "elapsed_s": 0.601
    }
   },
   "frozen": {
    "ok": true,
-   "s": 0.102,
+   "s": 0.124,
    "stats": {
-    "spec_sha256": "0f4613afc96134900324881f781ddac1eb61731fc9eefd2b06953528427a69c4",
+    "spec_sha256": "4707410d7bb6e0dd400609ee95f799a851d4bac4fdb14f09087922a490ca32ee",
     "n_scenarios": 23,
     "n_probes": 17
    }
   }
  },
- "elapsed_s": 39.68
+ "elapsed_s": 40.72
 }
