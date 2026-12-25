@@ -25,6 +25,13 @@ def register_a(c):
          [_eff(c["HANDTRAP_HOPT"], "e1", "quick", ["hand"],
                [_term_supply()], [{"kind": "consume_self", "to": "grave"}],
                hopt="g:r24_ht_shared")], level=1, atk=0, defn=0, setcode=0)
+    for key in ("HANDTRAP_2", "HANDTRAP_3"):
+        _reg(c[key], "R24 手坑" + key[-1], ID.TYPE_MONSTER | ID.TYPE_EFFECT,
+             "对方发动效果时，把这张卡从手卡送去墓地才能发动。那个效果无效。",
+             [_eff(c[key], "e1", "quick", ["hand"], [_term_supply()],
+                   [{"kind": "consume_self", "to": "grave"}],
+                   hopt="g:r24_ht_%d" % c[key])], level=1, atk=0, defn=0,
+             setcode=0)
     _m(c["S_NS_SEARCH"], "R24 通召检索", [
         _on_summon(c["S_NS_SEARCH"], [_search(codes=[c["TERM_TRAP"]])],
                    hopt="g:r24_sns_%d" % c["S_NS_SEARCH"])])

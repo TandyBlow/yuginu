@@ -1,0 +1,1285 @@
+{
+ "schema": "r24_interference_v1",
+ "generic_scenarios": [
+  "none",
+  "negate_first_activation",
+  "negate_first_monster_effect",
+  "banish_grave_card",
+  "nibiru_tribute_field",
+  "negate_second_action"
+ ],
+ "test_card_map": {
+  "ash_blossom_14558127": {
+   "generic_scenario": "negate_first_activation",
+   "kind": "negate activation from hand"
+  },
+  "impermanence_10045474": {
+   "generic_scenario": "negate_first_monster_effect",
+   "kind": "negate field monster effects"
+  },
+  "effect_veiler_97268402": {
+   "generic_scenario": "negate_first_monster_effect",
+   "kind": "negate field monster effects"
+  },
+  "dd_crow_23434538": {
+   "generic_scenario": "banish_grave_card",
+   "kind": "banish a grave card"
+  },
+  "nibiru_27267625": {
+   "generic_scenario": "nibiru_tribute_field",
+   "kind": "tribute all field monsters"
+  },
+  "maxx_c": {
+   "generic_scenario": null,
+   "kind": "resource-adding (draw); abstract draw only counts"
+  }
+ },
+ "virtual_hands": [
+  {
+   "hand": "G_A_starter_4_handtraps",
+   "none": {
+    "effective": true,
+    "cap_count": 4,
+    "terminal": false,
+    "field_count": 0,
+    "field": [],
+    "remaining_hand": [
+     "R24 通召检索",
+     "R24 手坑",
+     "R24 同名手坑",
+     "R24 手坑2",
+     "R24 手坑3"
+    ],
+    "usable_hand_count": 5,
+    "effective_paths": 51,
+    "nodes": 100,
+    "truncated": {
+     "budget": true,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 通召检索",
+      "R24 同名手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 18,
+     "nodes": 31,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 通召检索",
+      "R24 同名手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 18,
+     "nodes": 31,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    }
+   }
+  },
+  {
+   "hand": "G_D_starter_2ext_2ht",
+   "none": {
+    "effective": true,
+    "cap_count": 5,
+    "terminal": true,
+    "field_count": 1,
+    "field": [
+     "R24 通召检索"
+    ],
+    "remaining_hand": [
+     "R24 场上自跳补点",
+     "R24 自由自跳",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 50,
+    "nodes": 92,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 场上自跳补点",
+      "R24 自由自跳",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 5,
+     "nodes": 5,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 场上自跳补点",
+      "R24 自由自跳",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 10,
+     "nodes": 11,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 自由自跳"
+     ],
+     "remaining_hand": [
+      "R24 场上自跳补点",
+      "R24 手坑",
+      "R24 手坑2",
+      "R24 终端陷阱"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 9,
+     "nodes": 10,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "R24 通召检索"
+     ],
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 场上自跳补点",
+      "R24 自由自跳",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 5,
+     "nodes": 5,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    }
+   }
+  },
+  {
+   "hand": "G_E_starter_2aux_2ht",
+   "none": {
+    "effective": true,
+    "cap_count": 3,
+    "terminal": false,
+    "field_count": 0,
+    "field": [],
+    "remaining_hand": [
+     "R24 通召检索",
+     "R24 保护辅助",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 38,
+    "nodes": 95,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 通召检索",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 12,
+     "nodes": 26,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 通召检索",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 19,
+     "nodes": 30,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    }
+   }
+  },
+  {
+   "hand": "G9_backup_starter",
+   "none": {
+    "effective": true,
+    "cap_count": 4,
+    "terminal": true,
+    "field_count": 1,
+    "field": [
+     "R24 通召检索"
+    ],
+    "remaining_hand": [
+     "R24 通召检索身板",
+     "R24 手坑",
+     "R24 手坑2",
+     "R24 手坑3"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 33,
+    "nodes": 80,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 通召检索身板",
+      "R24 手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 4,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 通召检索身板",
+      "R24 手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 8,
+     "nodes": 9,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": true,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 通召检索身板",
+      "R24 手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 9,
+     "nodes": 10,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "R24 通召检索"
+     ],
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 通召检索身板",
+      "R24 手坑",
+      "R24 手坑2",
+      "R24 手坑3"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 4,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    }
+   }
+  },
+  {
+   "hand": "G10_aux_protect_starter",
+   "none": {
+    "effective": true,
+    "cap_count": 3,
+    "terminal": true,
+    "field_count": 1,
+    "field": [
+     "R24 通召检索"
+    ],
+    "remaining_hand": [
+     "R24 保护辅助",
+     "R24 保护辅助",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 24,
+    "nodes": 61,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 保护辅助",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 4,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 保护辅助",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 8,
+     "nodes": 9,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": true,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "R24 保护辅助",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 9,
+     "nodes": 10,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "R24 通召检索"
+     ],
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "R24 通召检索"
+     ],
+     "remaining_hand": [
+      "R24 保护辅助",
+      "R24 保护辅助",
+      "R24 手坑",
+      "R24 手坑2"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 4,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    }
+   }
+  }
+ ],
+ "real_hands": [
+  {
+   "deck": "zhanji",
+   "hand_index": 0,
+   "error": "KeyError('emz')"
+  },
+  {
+   "deck": "zhanji",
+   "hand_index": 1,
+   "error": "KeyError('emz')"
+  },
+  {
+   "deck": "zhanji",
+   "hand_index": 2,
+   "hand": [
+    57160136,
+    3723262,
+    20455229,
+    20455229,
+    20455229
+   ],
+   "hand_names": [
+    "电脑网挖矿",
+    "男巫@火灵天星",
+    "防火防守者",
+    "防火防守者",
+    "防火防守者"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 11,
+    "terminal": false,
+    "field_count": 2,
+    "field": [
+     "斩机 西格马",
+     "防火防守者"
+    ],
+    "remaining_hand": [
+     "男巫@火灵天星",
+     "防火防守者"
+    ],
+    "usable_hand_count": 2,
+    "effective_paths": 88,
+    "nodes": 100,
+    "truncated": {
+     "budget": true,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 2,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "防火防守者"
+     ],
+     "remaining_hand": [
+      "防火防守者",
+      "防火防守者"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 3,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": -9,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 11,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "斩机 西格马",
+      "防火防守者"
+     ],
+     "remaining_hand": [
+      "男巫@火灵天星",
+      "防火防守者"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 7,
+     "nodes": 7,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 10,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "斩机 西格马",
+      "男巫@火灵天星"
+     ],
+     "remaining_hand": [
+      "防火防守者",
+      "防火防守者"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 16,
+     "nodes": 18,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 1,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "tributed": [
+      "斩机 西格马",
+      "防火防守者"
+     ],
+     "delta_cap_vs_none": -11,
+     "continued": false
+    },
+    "negate_second_action": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "防火防守者"
+     ],
+     "remaining_hand": [
+      "男巫@火灵天星",
+      "防火防守者",
+      "斩机 西格马"
+     ],
+     "usable_hand_count": 3,
+     "effective_paths": 3,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -8,
+     "continued": true
+    }
+   }
+  },
+  {
+   "deck": "yaosheng",
+   "hand_index": 0,
+   "hand": [
+    13597785,
+    13597785,
+    13597785,
+    59581480,
+    59581480
+   ],
+   "hand_names": [
+    "耀圣之花诗 卢西娜",
+    "耀圣之花诗 卢西娜",
+    "耀圣之花诗 卢西娜",
+    "耀圣之波诗 狄娜",
+    "耀圣之波诗 狄娜"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 5,
+    "terminal": false,
+    "field_count": 0,
+    "field": [],
+    "remaining_hand": [
+     "耀圣之花诗 卢西娜",
+     "耀圣之花诗 卢西娜",
+     "耀圣之花诗 卢西娜",
+     "耀圣之波诗 狄娜",
+     "耀圣之波诗 狄娜"
+    ],
+    "usable_hand_count": 5,
+    "effective_paths": 23,
+    "nodes": 31,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之波诗 狄娜",
+      "耀圣之波诗 狄娜"
+     ],
+     "usable_hand_count": 5,
+     "effective_paths": 6,
+     "nodes": 6,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -2,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "耀圣之波诗 狄娜"
+     ],
+     "remaining_hand": [
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之波诗 狄娜"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 12,
+     "nodes": 12,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之花诗 卢西娜",
+      "耀圣之波诗 狄娜"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 6,
+     "nodes": 6,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "耀圣之波诗 狄娜"
+     ],
+     "delta_cap_vs_none": -2,
+     "continued": true
+    }
+   }
+  },
+  {
+   "deck": "yaosheng",
+   "hand_index": 1,
+   "hand": [
+    59581480,
+    85976588,
+    56651978,
+    56651978,
+    56651978
+   ],
+   "hand_names": [
+    "耀圣之波诗 狄娜",
+    "耀圣之月诗 福尔图娜",
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之风诗 蕾吉娜",
+    "耀圣之风诗 蕾吉娜"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 6,
+    "terminal": true,
+    "field_count": 1,
+    "field": [
+     "耀圣之波诗 狄娜"
+    ],
+    "remaining_hand": [
+     "耀圣之月诗 福尔图娜",
+     "耀圣之风诗 蕾吉娜",
+     "耀圣之风诗 蕾吉娜",
+     "耀圣之风诗 蕾吉娜"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 41,
+    "nodes": 55,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "耀圣之波诗 狄娜",
+      "耀圣之月诗 福尔图娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜"
+     ],
+     "usable_hand_count": 5,
+     "effective_paths": 12,
+     "nodes": 16,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -2,
+     "continued": true
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 5,
+     "terminal": false,
+     "field_count": 1,
+     "field": [
+      "耀圣之波诗 狄娜"
+     ],
+     "remaining_hand": [
+      "耀圣之月诗 福尔图娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 16,
+     "nodes": 17,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": -1,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": true,
+     "cap_count": 4,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [
+      "耀圣之月诗 福尔图娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜",
+      "耀圣之风诗 蕾吉娜"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 8,
+     "nodes": 12,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "tributed": [
+      "耀圣之波诗 狄娜"
+     ],
+     "delta_cap_vs_none": -2,
+     "continued": true
+    }
+   }
+  },
+  {
+   "deck": "yaosheng",
+   "hand_index": 2,
+   "error": "KeyError('emz')"
+  },
+  {
+   "deck": "hero",
+   "hand_index": 0,
+   "hand": [
+    18094166,
+    18094166,
+    18094166,
+    22865492,
+    22865492
+   ],
+   "hand_names": [
+    "幻影英雄 独善人",
+    "幻影英雄 独善人",
+    "幻影英雄 独善人",
+    "幻影英雄 增量人",
+    "幻影英雄 增量人"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 7,
+    "terminal": false,
+    "field_count": 2,
+    "field": [
+     "幻影英雄 独善人",
+     "幻影英雄 增量人"
+    ],
+    "remaining_hand": [
+     "幻影英雄 独善人",
+     "幻影英雄 增量人"
+    ],
+    "usable_hand_count": 2,
+    "effective_paths": 6,
+    "nodes": 10,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 2,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": -7,
+     "continued": false
+    },
+    "negate_first_monster_effect": {
+     "effective": true,
+     "cap_count": 7,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "幻影英雄 独善人",
+      "幻影英雄 增量人"
+     ],
+     "remaining_hand": [
+      "幻影英雄 独善人",
+      "幻影英雄 增量人"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 3,
+     "nodes": 5,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 7,
+     "terminal": false,
+     "field_count": 2,
+     "field": [
+      "幻影英雄 独善人",
+      "幻影英雄 增量人"
+     ],
+     "remaining_hand": [
+      "幻影英雄 独善人",
+      "幻影英雄 增量人"
+     ],
+     "usable_hand_count": 2,
+     "effective_paths": 3,
+     "nodes": 6,
+     "truncated": {
+      "budget": false,
+      "depth": true
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 1,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "tributed": [
+      "幻影英雄 独善人",
+      "幻影英雄 增量人"
+     ],
+     "delta_cap_vs_none": -7,
+     "continued": false
+    }
+   }
+  },
+  {
+   "deck": "hero",
+   "hand_index": 1,
+   "hand": [
+    27780618,
+    27780618,
+    40044918,
+    40044918,
+    9411399
+   ],
+   "hand_names": [
+    "幻影英雄 仿生人",
+    "幻影英雄 仿生人",
+    "元素英雄 天空侠",
+    "元素英雄 天空侠",
+    "命运英雄 魔性人"
+   ],
+   "none": {
+    "effective": true,
+    "cap_count": 3,
+    "terminal": true,
+    "field_count": 1,
+    "field": [
+     "命运英雄 血魔-D"
+    ],
+    "remaining_hand": [
+     "幻影英雄 仿生人",
+     "幻影英雄 仿生人",
+     "元素英雄 天空侠",
+     "命运英雄 魔性人"
+    ],
+    "usable_hand_count": 4,
+    "effective_paths": 6,
+    "nodes": 15,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   "scenarios": {
+    "negate_first_activation": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 1,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": -3,
+     "continued": false
+    },
+    "negate_first_monster_effect": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 3,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": -3,
+     "continued": false
+    },
+    "banish_grave_card": {
+     "effective": true,
+     "cap_count": 3,
+     "terminal": true,
+     "field_count": 1,
+     "field": [
+      "命运英雄 血魔-D"
+     ],
+     "remaining_hand": [
+      "幻影英雄 仿生人",
+      "幻影英雄 仿生人",
+      "元素英雄 天空侠",
+      "命运英雄 魔性人"
+     ],
+     "usable_hand_count": 4,
+     "effective_paths": 1,
+     "nodes": 1,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": 0,
+     "continued": true
+    },
+    "nibiru_tribute_field": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 4,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "tributed": [
+      "元素英雄 天空侠"
+     ],
+     "delta_cap_vs_none": -3,
+     "continued": false
+    },
+    "negate_second_action": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 1,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": -3,
+     "continued": false
+    }
+   }
+  },
+  {
+   "deck": "hero",
+   "hand_index": 2,
+   "hand": [
+    9411399,
+    89943723,
+    16605586,
+    50720316,
+    59392529
+   ],
+   "hand_names": [
+    "命运英雄 魔性人",
+    "元素英雄 新宇侠",
+    "命运英雄 否定人",
+    "元素英雄 影雾女郎",
+    "元素英雄 液态侠"
+   ],
+   "none": {
+    "effective": false,
+    "cap_count": 0,
+    "terminal": false,
+    "field_count": 0,
+    "field": [],
+    "remaining_hand": [],
+    "usable_hand_count": 0,
+    "effective_paths": 0,
+    "nodes": 7,
+    "truncated": {
+     "budget": false,
+     "depth": false
+    }
+   },
+   "scenarios": {
+    "negate_first_monster_effect": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 3,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "delta_cap_vs_none": 0,
+     "continued": false
+    },
+    "nibiru_tribute_field": {
+     "effective": false,
+     "cap_count": 0,
+     "terminal": false,
+     "field_count": 0,
+     "field": [],
+     "remaining_hand": [],
+     "usable_hand_count": 0,
+     "effective_paths": 0,
+     "nodes": 3,
+     "truncated": {
+      "budget": false,
+      "depth": false
+     },
+     "tributed": [
+      "命运英雄 否定人"
+     ],
+     "delta_cap_vs_none": 0,
+     "continued": false
+    }
+   }
+  }
+ ],
+ "note": "analyzer is generic over action/resource state; test cards are only mapped to generic scenarios at report time",
+ "elapsed_s": 0.796
+}

@@ -2,7 +2,8 @@
 ARCH = 0x7801
 C = {
     "BODY": 910002001, "TERM_TRAP": 910002002, "HANDTRAP": 910002003,
-    "HANDTRAP_HOPT": 910002004, "S_NS_SEARCH": 910002010,
+    "HANDTRAP_HOPT": 910002004, "HANDTRAP_2": 910002005,
+    "HANDTRAP_3": 910002006, "S_NS_SEARCH": 910002010,
     "S_NS_SUMMON": 910002011, "S_SS_EMPTY": 910002012,
     "S_SS_FREE": 910002013, "EXT_FIELD": 910002014,
     "EXT_DISCARD": 910002015, "G_DISCARD": 910002016,
@@ -47,6 +48,10 @@ def build():
     d[c["HANDTRAP_HOPT"]] = _m(level=1, atk=0, arch=0, effects={
         "e1": _e(("hand",), [("self_to_grave",)], {"opp_window": True},
                  "g:r24_ht_shared", quick=True)})
+    for key in ("HANDTRAP_2", "HANDTRAP_3"):
+        d[c[key]] = _m(level=1, atk=0, arch=0, effects={
+            "e1": _e(("hand",), [("self_to_grave",)], {"opp_window": True},
+                     "g:r24_ht_%d" % c[key], quick=True)})
     d[c["S_NS_SEARCH"]] = _m(triggers=[
         _t("e1", "summon", [("search", c["TERM_TRAP"])], hopt="g:sns")])
     d[c["S_NS_SEARCH2"]] = _m(triggers=[
@@ -103,12 +108,12 @@ def build():
     d[c["D_RET"]] = {"kind": "spell", "effects": {
         "e1": _e(("hand",), [("return_to_deck", {"codes": [c["D_B"]]}),
                              ("search", c["TERM_TRAP"])])}, "triggers": ()}
-    d[c["E2_A"]] = _m(effects={
+    d[c["E2_A"]] = _m(level=6, atk=800, effects={
         "e1": _e(("hand",), [("self_ss",)],
                  {"hand_codes_min": {"codes": [c["E2_B"]], "min_count": 1,
                                      "exclude_self": True}}, "g:e2a")})
     d[c["E2_B"]] = _m(level=6, atk=800)
-    d[c["E3_A"]] = _m(effects={
+    d[c["E3_A"]] = _m(level=6, atk=800, effects={
         "e1": _e(("hand",), [("self_ss",), ("search", c["TERM_TRAP"])],
                  {"hand_attrs_min": {"attrs": [1, 4], "min_count": 2,
                                      "exclude_self": True}}, "g:e3a")})

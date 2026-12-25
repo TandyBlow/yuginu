@@ -1,0 +1,4365 @@
+{
+ "schema": "r24_virtual_experiments_v1",
+ "depth": 4,
+ "budget": 100,
+ "scenarios": [
+  {
+   "id": "A1",
+   "group": "A",
+   "desc": "two NS-only starters, no extra normal",
+   "hand": [
+    910002010,
+    910002011,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 7,
+   "toy_sigs": 7,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 9,
+   "toy_nodes": 11,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true,
+     "reorder": false
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002011
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 7,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true,
+    "max_field": true
+   },
+   "passed": true
+  },
+  {
+   "id": "A2",
+   "group": "A",
+   "desc": "two NS starters + extra normal spell",
+   "hand": [
+    910002010,
+    910002011,
+    910002018,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 22,
+   "toy_sigs": 22,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 39,
+   "toy_nodes": 45,
+   "solver_truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002018,
+       "name": "R24 追加通召",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002018,
+       "name": "R24 追加通召",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002011,
+       "name": "R24 通召特召",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 3,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002018
+    ],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002001,
+     910002018
+    ],
+    [
+     910002010,
+     910002018
+    ],
+    [
+     910002011,
+     910002018
+    ],
+    [
+     910002001,
+     910002018
+    ],
+    [
+     910002001,
+     910002010,
+     910002018
+    ],
+    [
+     910002001,
+     910002011,
+     910002018
+    ],
+    [
+     910002001,
+     910002010,
+     910002018
+    ],
+    [
+     910002001,
+     910002010,
+     910002018
+    ],
+    [
+     910002001,
+     910002011,
+     910002018
+    ],
+    [
+     910002001,
+     910002011,
+     910002018
+    ],
+    [
+     910002010,
+     910002018
+    ],
+    [
+     910002010,
+     910002018
+    ],
+    [
+     910002010,
+     910002011,
+     910002018
+    ],
+    [
+     910002002,
+     910002010,
+     910002018
+    ],
+    [
+     910002010,
+     910002011,
+     910002018
+    ],
+    [
+     910002011,
+     910002018
+    ],
+    [
+     910002011,
+     910002018
+    ],
+    [
+     910002010,
+     910002011,
+     910002018
+    ],
+    [
+     910002010,
+     910002011,
+     910002018
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002011
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002018
+    ],
+    [],
+    [],
+    [],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [
+     910002018
+    ],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 22,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true,
+    "trace_has": true
+   },
+   "passed": true
+  },
+  {
+   "id": "A3",
+   "group": "A",
+   "desc": "NS starter + free self-summon card",
+   "hand": [
+    910002010,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 11,
+   "toy_sigs": 11,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 17,
+   "toy_nodes": 21,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict"
+   ],
+   "conflicts": [
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002013
+    ],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002013
+    ],
+    [
+     910002001,
+     910002013
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002002,
+     910002010,
+     910002013
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 11,
+   "counterfactual": null,
+   "checks": {
+    "no_conflicts": true,
+    "oracle": true,
+    "max_field": true
+   },
+   "passed": true
+  },
+  {
+   "id": "A4",
+   "group": "A",
+   "desc": "starter callable from hand by another card",
+   "hand": [
+    910002019,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 8,
+   "toy_sigs": 8,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 10,
+   "toy_nodes": 14,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true,
+     "reorder": false
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002019
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ],
+    [
+     910002019
+    ],
+    [
+     910002019
+    ],
+    [
+     910002019
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 8,
+   "counterfactual": null,
+   "checks": {
+    "oracle": true,
+    "max_field": true,
+    "trace_has": true
+   },
+   "passed": true
+  },
+  {
+   "id": "A5",
+   "group": "A",
+   "desc": "two copies of same NS starter",
+   "hand": [
+    910002010,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 5,
+   "toy_sigs": 5,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 6,
+   "toy_nodes": 9,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "deck_search_target_exhaustion",
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "deck_search_target_exhaustion",
+     "resource": {
+      "targets_a": 1,
+      "targets_b": 1
+     },
+     "genuine": true,
+     "reorder": false
+    }
+   ],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 5,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true
+   },
+   "passed": true
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "desc": "starter-extender-in-one needs a field monster first",
+   "hand": [
+    910002023,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 17,
+   "toy_sigs": 17,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 28,
+   "toy_nodes": 36,
+   "solver_truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 3,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002013
+    ],
+    [
+     910002001
+    ],
+    [
+     910002013
+    ],
+    [
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002001,
+     910002013
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002001,
+     910002013,
+     910002023
+    ],
+    [
+     910002002,
+     910002013,
+     910002023
+    ],
+    [
+     910002001,
+     910002013,
+     910002023
+    ],
+    [
+     910002001,
+     910002013,
+     910002023
+    ],
+    [
+     910002001,
+     910002023
+    ],
+    [
+     910002001,
+     910002023
+    ],
+    [
+     910002001,
+     910002023
+    ],
+    [
+     910002001,
+     910002002,
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002013,
+     910002023
+    ],
+    [
+     910002002,
+     910002013,
+     910002023
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 17,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "two_same_level": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       1
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.8,
+     1.05,
+     0.05,
+     0.05,
+     0.05
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 120
+   },
+   "checks": {
+    "oracle": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "desc": "shared HOPT self-summon copies",
+   "hand": [
+    910002020,
+    910002020,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 5,
+   "toy_sigs": 5,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 6,
+   "toy_nodes": 12,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "hopt_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "hopt_contention",
+     "resource": {
+      "hopt_key": "g:r24_shared_ss",
+      "uses": 2,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002020
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002020
+    ],
+    [
+     910002020
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [
+     910002020
+    ]
+   ],
+   "toy_distinct_outcomes": 5,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true
+   },
+   "passed": true
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "desc": "extender discards G_DISCARD (trigger search)",
+   "hand": [
+    910002015,
+    910002016,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 12,
+   "toy_sigs": 12,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 18,
+   "toy_nodes": 30,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 3
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002015,
+       "name": "R24 弃手自跳补点",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 4
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002015,
+       "name": "R24 弃手自跳补点",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 5
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002015,
+       "name": "R24 弃手自跳补点",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002015
+    ],
+    [
+     910002015
+    ],
+    [
+     910002001
+    ],
+    [
+     910002015
+    ],
+    [
+     910002015,
+     910002016
+    ],
+    [
+     910002015
+    ],
+    [
+     910002001,
+     910002015,
+     910002016
+    ],
+    [
+     910002002,
+     910002015,
+     910002016
+    ],
+    [
+     910002001,
+     910002002,
+     910002015,
+     910002016
+    ],
+    [
+     910002001,
+     910002015
+    ],
+    [
+     910002001,
+     910002015
+    ],
+    [
+     910002015,
+     910002016
+    ],
+    [
+     910002001,
+     910002015
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002016
+    ],
+    [
+     910002001
+    ],
+    [],
+    [],
+    [
+     910002016
+    ],
+    [
+     910002016
+    ],
+    [
+     910002016
+    ],
+    [
+     910002016
+    ],
+    [
+     910002016
+    ],
+    [
+     910002016
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002015
+    ],
+    [
+     910002016
+    ]
+   ],
+   "toy_distinct_outcomes": 12,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "two_same_level": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.3,
+     0.55,
+     0.05,
+     0.05,
+     0.05
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 74
+   },
+   "checks": {
+    "oracle": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "desc": "spell discards G_DISCARD + searches",
+   "hand": [
+    910002017,
+    910002016,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 10,
+   "toy_sigs": 10,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 16,
+   "toy_nodes": 32,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 3
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002017,
+       "name": "R24 弃手检索",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 4
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002017,
+       "name": "R24 弃手检索",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 5
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002017,
+       "name": "R24 弃手检索",
+       "eid": "e1",
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002017
+    ],
+    [
+     910002017
+    ],
+    [
+     910002001
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002017
+    ],
+    [
+     910002001,
+     910002016,
+     910002017
+    ],
+    [
+     910002002,
+     910002016,
+     910002017
+    ],
+    [
+     910002001,
+     910002002,
+     910002016,
+     910002017
+    ],
+    [
+     910002001,
+     910002017
+    ],
+    [
+     910002001,
+     910002017
+    ],
+    [
+     910002001,
+     910002017
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002001,
+     910002017
+    ],
+    [],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ],
+    [
+     910002001,
+     910002017
+    ],
+    [
+     910002016,
+     910002017
+    ]
+   ],
+   "toy_distinct_outcomes": 10,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       0,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.8,
+     0.05,
+     0.05,
+     0.05,
+     0.05
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 68
+   },
+   "checks": {
+    "oracle": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "desc": "five different one-card starters",
+   "hand": [
+    910002010,
+    910002011,
+    910002012,
+    910002013,
+    910002072
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 26,
+   "toy_sigs": 26,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 45,
+   "toy_nodes": 45,
+   "solver_truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "empty_field_condition_conflict",
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "empty_field_condition_conflict",
+     "resource": {
+      "condition": "field_empty"
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002011,
+       "name": "R24 通召特召",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002011,
+       "name": "R24 通召特召",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": null,
+       "uid": 4
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 4,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002012
+    ],
+    [
+     910002013
+    ],
+    [
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002012
+    ],
+    [
+     910002013
+    ],
+    [
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002011,
+     910002012
+    ],
+    [
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002012,
+     910002013
+    ],
+    [
+     910002011,
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002012,
+     910002013
+    ],
+    [
+     910002011,
+     910002012,
+     910002013
+    ],
+    [
+     910002011,
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002002,
+     910002010,
+     910002012
+    ],
+    [
+     910002011,
+     910002012
+    ],
+    [
+     910002011,
+     910002012
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002011,
+     910002013
+    ],
+    [
+     910002012,
+     910002013
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002010,
+     910002013
+    ],
+    [
+     910002002,
+     910002010,
+     910002013
+    ],
+    [
+     910002011,
+     910002013
+    ],
+    [
+     910002011,
+     910002013
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ],
+    [
+     910002011
+    ],
+    [
+     910002011
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 26,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true,
+    "terminal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "desc": "deck target in deck: starter summons it",
+   "hand": [
+    910002050,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 4,
+   "toy_sigs": 4,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 5,
+   "toy_nodes": 8,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 2,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002050
+    ],
+    [
+     910002050
+    ],
+    [
+     910002050
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 4,
+   "counterfactual": null,
+   "checks": {
+    "oracle": true,
+    "max_field": true
+   },
+   "passed": true
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "desc": "deck target in hand: no copy left in deck",
+   "hand": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 3,
+   "toy_sigs": 3,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 4,
+   "toy_nodes": 6,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "deck_ss_target_exhaustion"
+   ],
+   "conflicts": [
+    {
+     "type": "deck_ss_target_exhaustion",
+     "resource": {
+      "filter": {
+       "codes": [
+        910002051
+       ]
+      },
+      "deck_candidates": 0
+     },
+     "genuine": true,
+     "reorder": false
+    }
+   ],
+   "max_field": 1,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002050
+    ],
+    [
+     910002050
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 3,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true,
+    "max_field": true
+   },
+   "passed": true
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "desc": "one copy in hand, one copy in deck",
+   "hand": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 4,
+   "toy_sigs": 4,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 5,
+   "toy_nodes": 7,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 2,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002001
+    ],
+    [
+     910002050
+    ],
+    [
+     910002050
+    ],
+    [
+     910002050
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 4,
+   "counterfactual": null,
+   "checks": {
+    "no_conflicts": true,
+    "oracle": true,
+    "max_field": true
+   },
+   "passed": true
+  },
+  {
+   "id": "D4",
+   "group": "D",
+   "desc": "deck target usable version alone",
+   "hand": [
+    910002052,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 6,
+   "toy_sigs": 6,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 8,
+   "toy_nodes": 17,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002052
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002052
+    ],
+    [
+     910002002,
+     910002052
+    ],
+    [
+     910002001,
+     910002002,
+     910002052
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002052
+    ],
+    [],
+    [
+     910002052
+    ],
+    [
+     910002052
+    ],
+    [
+     910002052
+    ]
+   ],
+   "toy_distinct_outcomes": 6,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 88
+   },
+   "checks": {
+    "oracle": true,
+    "terminal": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "D5",
+   "group": "D",
+   "desc": "return hand target to deck then search",
+   "hand": [
+    910002053,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 6,
+   "toy_sigs": 6,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 8,
+   "toy_nodes": 14,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002053
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002053
+    ],
+    [
+     910002002,
+     910002053
+    ],
+    [
+     910002001,
+     910002002,
+     910002053
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002053
+    ],
+    [],
+    [
+     910002053
+    ],
+    [
+     910002053
+    ],
+    [
+     910002053
+    ]
+   ],
+   "toy_distinct_outcomes": 6,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0,
+       1
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0,
+       1
+      ]
+     ],
+     "effective": [
+      [
+       0,
+       1
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.5,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 48
+   },
+   "checks": {
+    "oracle": true,
+    "terminal": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "E1",
+   "group": "E",
+   "desc": "two-card combo, no one-card starter",
+   "hand": [
+    910002060,
+    910002061,
+    910002051,
+    910002051,
+    910002051
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 4,
+   "toy_sigs": 4,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 4,
+   "toy_nodes": 6,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 1,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002060
+    ],
+    [
+     910002051,
+     910002060
+    ],
+    [
+     910002060,
+     910002061
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [
+     910002060
+    ],
+    [
+     910002060
+    ]
+   ],
+   "toy_distinct_outcomes": 4,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0,
+       1
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1
+      ]
+     ],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [],
+     "normal_slot_and_field": [
+      [
+       0,
+       1
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0,
+       1
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0,
+       1
+      ]
+     ],
+     "continues_after_cost": [],
+     "effective": [
+      [
+       0,
+       1
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.5,
+     0.5,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 28
+   },
+   "checks": {
+    "oracle": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "E2",
+   "group": "E",
+   "desc": "three-card combo (two attribute hand cards)",
+   "hand": [
+    910002062,
+    910002063,
+    910002064,
+    910002051,
+    910002051
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 9,
+   "toy_sigs": 9,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 12,
+   "toy_nodes": 14,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002062
+    ],
+    [
+     910002051,
+     910002062
+    ],
+    [
+     910002062,
+     910002063
+    ],
+    [
+     910002062,
+     910002064
+    ],
+    [
+     910002002,
+     910002062
+    ],
+    [
+     910002002,
+     910002051,
+     910002062
+    ],
+    [
+     910002002,
+     910002062,
+     910002063
+    ],
+    [
+     910002002,
+     910002062,
+     910002064
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [
+     910002062
+    ],
+    [
+     910002062
+    ],
+    [
+     910002062
+    ],
+    [],
+    [
+     910002062
+    ],
+    [
+     910002062
+    ],
+    [
+     910002062
+    ]
+   ],
+   "toy_distinct_outcomes": 9,
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0,
+       1,
+       2
+      ],
+      [
+       0,
+       1,
+       3
+      ],
+      [
+       0,
+       2,
+       3
+      ],
+      [
+       0,
+       1,
+       4
+      ],
+      [
+       0,
+       2,
+       4
+      ],
+      [
+       0,
+       3,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.2,
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "negative_deltas": 0,
+    "cache_hits": 28
+   },
+   "checks": {
+    "oracle": true,
+    "minimal": true
+   },
+   "passed": true
+  },
+  {
+   "id": "F1",
+   "group": "F",
+   "desc": "empty-field summon vs normal summon order",
+   "hand": [
+    910002012,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 11,
+   "toy_sigs": 11,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 13,
+   "toy_nodes": 17,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "empty_field_condition_conflict"
+   ],
+   "conflicts": [
+    {
+     "type": "empty_field_condition_conflict",
+     "resource": {
+      "condition": "field_empty"
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 1
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 1
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 3
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 1
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 4
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 1
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002001,
+       "name": "R24 身板",
+       "eid": null,
+       "uid": 5
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002012
+    ],
+    [
+     910002001
+    ],
+    [
+     910002010
+    ],
+    [
+     910002012
+    ],
+    [
+     910002001,
+     910002012
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002010,
+     910002012
+    ],
+    [
+     910002002,
+     910002010,
+     910002012
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 11,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true
+   },
+   "passed": true
+  },
+  {
+   "id": "F2",
+   "group": "F",
+   "desc": "extra-deck lock before/after extra summon",
+   "hand": [
+    910002030,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 20,
+   "toy_sigs": 20,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 30,
+   "toy_nodes": 45,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "extra_deck_restriction_conflict"
+   ],
+   "conflicts": [
+    {
+     "type": "extra_deck_restriction_conflict",
+     "resource": {
+      "lock": "cannot_special_summon"
+     },
+     "genuine": true,
+     "reorder": true
+    }
+   ],
+   "max_field": 2,
+   "terminal_reachable": true,
+   "extra_summon_reachable": true,
+   "trace_cid_sets": [
+    [],
+    [
+     910002013
+    ],
+    [
+     910002030
+    ],
+    [
+     910002001
+    ],
+    [
+     910002013
+    ],
+    [
+     910002013,
+     910002040
+    ],
+    [
+     910002013,
+     910002030
+    ],
+    [
+     910002001,
+     910002013
+    ],
+    [
+     910002013,
+     910002030,
+     910002040
+    ],
+    [
+     910002001,
+     910002013,
+     910002040
+    ],
+    [
+     910002001,
+     910002013,
+     910002030,
+     910002040
+    ],
+    [
+     910002001,
+     910002013,
+     910002030
+    ],
+    [
+     910002001,
+     910002013,
+     910002040
+    ],
+    [
+     910002001,
+     910002013,
+     910002030,
+     910002040
+    ],
+    [
+     910002001,
+     910002030
+    ],
+    [
+     910002013,
+     910002030
+    ],
+    [
+     910002001,
+     910002040
+    ],
+    [
+     910002001,
+     910002030,
+     910002040
+    ],
+    [
+     910002013,
+     910002040
+    ],
+    [
+     910002013,
+     910002030,
+     910002040
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [],
+    [
+     910002030
+    ],
+    [],
+    [],
+    [
+     910002013
+    ],
+    [
+     910002030
+    ],
+    [],
+    [
+     910002013,
+     910002030
+    ],
+    [
+     910002013
+    ],
+    [
+     910002013,
+     910002030
+    ],
+    [
+     910002030
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002030
+    ],
+    [
+     910002030
+    ],
+    [
+     910002030
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002030
+    ],
+    [
+     910002013
+    ],
+    [
+     910002013,
+     910002030
+    ]
+   ],
+   "toy_distinct_outcomes": 20,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true,
+    "extra_summon": true
+   },
+   "passed": true
+  },
+  {
+   "id": "G7",
+   "group": "G",
+   "desc": "four same-name handtraps (shared HOPT)",
+   "hand": [
+    910002010,
+    910002004,
+    910002004,
+    910002004,
+    910002004
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 10,
+   "toy_sigs": 10,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 16,
+   "toy_nodes": 35,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [
+    "activation_order_conflict",
+    "hopt_contention",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "hopt_contention",
+     "resource": {
+      "hopt_key": "g:r24_ht_shared",
+      "uses": 4,
+      "capacity": 1
+     },
+     "genuine": true,
+     "reorder": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false,
+     "reorder": true
+    }
+   ],
+   "max_field": 1,
+   "terminal_reachable": true,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002004
+    ],
+    [
+     910002004
+    ],
+    [
+     910002010
+    ],
+    [
+     910002004
+    ],
+    [
+     910002004,
+     910002010
+    ],
+    [
+     910002004,
+     910002010
+    ],
+    [
+     910002004,
+     910002010
+    ],
+    [
+     910002002,
+     910002004,
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002010
+    ],
+    [
+     910002002,
+     910002010
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002004
+    ],
+    [],
+    [],
+    [
+     910002004
+    ],
+    [
+     910002004
+    ],
+    [
+     910002004
+    ],
+    [
+     910002004
+    ],
+    [
+     910002004
+    ],
+    [],
+    [],
+    []
+   ],
+   "toy_distinct_outcomes": 10,
+   "counterfactual": null,
+   "checks": {
+    "conflicts": true,
+    "oracle": true
+   },
+   "passed": true
+  },
+  {
+   "id": "H1",
+   "group": "H",
+   "desc": "deterministic search",
+   "hand": [
+    910002072,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 7,
+   "toy_sigs": 7,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 8,
+   "toy_nodes": 17,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 2,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002072
+    ],
+    [
+     910002001
+    ],
+    [
+     910002012,
+     910002072
+    ],
+    [
+     910002001,
+     910002072
+    ],
+    [
+     910002012,
+     910002072
+    ],
+    [
+     910002001,
+     910002012,
+     910002072
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002072
+    ],
+    [],
+    [
+     910002072
+    ],
+    [
+     910002072
+    ],
+    [
+     910002072
+    ],
+    [
+     910002072
+    ]
+   ],
+   "toy_distinct_outcomes": 7,
+   "counterfactual": null,
+   "checks": {
+    "oracle": true,
+    "trace_has": true
+   },
+   "passed": true
+  },
+  {
+   "id": "H2",
+   "group": "H",
+   "desc": "deterministic mill",
+   "hand": [
+    910002074,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": true,
+   "oracle_match": true,
+   "solver_sigs": 4,
+   "toy_sigs": 4,
+   "solver_only_sigs": [],
+   "toy_only_sigs": [],
+   "solver_nodes": 5,
+   "toy_nodes": 11,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 1,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002074
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002074
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002016,
+     910002074
+    ],
+    [],
+    [
+     910002016,
+     910002074
+    ]
+   ],
+   "toy_distinct_outcomes": 4,
+   "counterfactual": null,
+   "checks": {
+    "oracle": true,
+    "grave_contains": true
+   },
+   "passed": true
+  },
+  {
+   "id": "H3",
+   "group": "H",
+   "desc": "random draw 1",
+   "hand": [
+    910002070,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "oracle": false,
+   "oracle_match": false,
+   "solver_sigs": 4,
+   "toy_sigs": 18,
+   "solver_only_sigs": [
+    "((), (910002001, 910002001, 910002001, 910002001), (910002070,), (), 0, True, (), False, False)",
+    "((910002001,), (910002001, 910002001, 910002001), (910002070,), (), 1, False, (), False, False)"
+   ],
+   "toy_only_sigs": [
+    "((), (910002001, 910002001, 910002001, 910002001), (910002070,), (910002002,), 0, True, (), True, False)",
+    "((), (910002001, 910002001, 910002001, 910002001, 910002002), (910002070,), (), 0, True, (), False, False)",
+    "((910002001,), (910002001, 910002001, 910002001, 910002013), (910002070,), (), 1, False, (), False, False)"
+   ],
+   "solver_nodes": 5,
+   "toy_nodes": 50,
+   "solver_truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "toy_truncated": false,
+   "conflict_types": [],
+   "conflicts": [],
+   "max_field": 1,
+   "terminal_reachable": false,
+   "extra_summon_reachable": false,
+   "trace_cid_sets": [
+    [],
+    [
+     910002070
+    ],
+    [
+     910002001
+    ],
+    [
+     910002001,
+     910002070
+    ]
+   ],
+   "grave_sets": [
+    [],
+    [
+     910002070
+    ],
+    [],
+    [
+     910002070
+    ]
+   ],
+   "toy_distinct_outcomes": 18,
+   "counterfactual": null,
+   "checks": {
+    "toy_outcomes": true
+   },
+   "passed": true
+  }
+ ],
+ "stats": {
+  "scenarios": 23,
+  "oracle_checked": 22,
+  "oracle_matched": 22,
+  "assertions_passed": 23,
+  "assertions_failed": 0
+ },
+ "all_passed": true,
+ "elapsed_s": 0.486
+}

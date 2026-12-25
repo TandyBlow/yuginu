@@ -46,6 +46,12 @@ def dominates(a, b):
         bad.append("cap_count")
     if a["normal_slots"] < b["normal_slots"]:
         bad.append("normal_slots")
+    if a.get("pending", 0) < b.get("pending", 0):
+        bad.append("pending")
+    if not _superset(a.get("szone", []), b.get("szone", [])):
+        bad.append("szone_not_superset")
+    if not _superset(a.get("removed", []), b.get("removed", [])):
+        bad.append("removed_not_superset")
     if bad:
         return False, bad
     strict = (a["interaction_count"] > b["interaction_count"]

@@ -12,6 +12,8 @@ _WRAPPED = False
 
 
 def _augment(state, acts):
+    if state.pending:
+        return acts
     if _normal_slots(state) <= 0 or len(state.mzone) >= 5:
         return acts
     if any(a.get("type") in ("normal_summon", "tribute_summon")

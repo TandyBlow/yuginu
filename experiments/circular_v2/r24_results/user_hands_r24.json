@@ -1,0 +1,5613 @@
+{
+ "schema": "r24_user_hands_v1",
+ "hands": [
+  {
+   "name": "G_A_starter_4_handtraps",
+   "group": "A",
+   "hand": [
+    910002010,
+    910002003,
+    910002004,
+    910002005,
+    910002006
+   ],
+   "opp_window": true,
+   "nodes": 153,
+   "truncated": {
+    "budget": true,
+    "depth": true
+   },
+   "outcomes": 85,
+   "max_field": 1,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 4,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 0,
+    "cap_count": 4,
+    "field_count": 0,
+    "remaining_hand": [
+     "R24 通召检索",
+     "R24 手坑",
+     "R24 同名手坑",
+     "R24 手坑2",
+     "R24 手坑3"
+    ],
+    "retained_handtraps": 4,
+    "usable_hand_count": 5,
+    "normal_slots": 1,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "budget_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002006,
+       "name": "R24 手坑3",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "followup"
+     ],
+     "used_in_records": 3,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002006,
+     "name": "R24 手坑3",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002003,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002004,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002005,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002006,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G_B_starter_4_extenders",
+   "group": "B",
+   "hand": [
+    910002010,
+    910002014,
+    910002014,
+    910002014,
+    910002014
+   ],
+   "opp_window": false,
+   "nodes": 11,
+   "truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "outcomes": 10,
+   "max_field": 2,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 0,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 5,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 场上自跳补点",
+     "R24 场上自跳补点",
+     "R24 场上自跳补点",
+     "R24 场上自跳补点"
+    ],
+    "retained_handtraps": 0,
+    "usable_hand_count": 4,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "complete",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [],
+   "conflicts": [],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "provides_activation_condition",
+      "backup_starter"
+     ],
+     "used_in_records": 6,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002014,
+     "name": "R24 场上自跳补点",
+     "uses": [
+      "provides_field",
+      "provides_activation_condition",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002014,
+     "name": "R24 场上自跳补点",
+     "uses": [
+      "provides_field",
+      "followup"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002014,
+     "name": "R24 场上自跳补点",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002014,
+     "name": "R24 场上自跳补点",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "two_same_level": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 2,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002014,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002014,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002014,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002014,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G_C_5_diff_starters",
+   "group": "C",
+   "hand": [
+    910002010,
+    910002011,
+    910002012,
+    910002013,
+    910002072
+   ],
+   "opp_window": false,
+   "nodes": 45,
+   "truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "outcomes": 35,
+   "max_field": 4,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 0,
+   "usable_hand_max": 4,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 3,
+    "field_count": 3,
+    "remaining_hand": [
+     "R24 通召检索",
+     "R24 自由自跳",
+     "R24 确定检索"
+    ],
+    "retained_handtraps": 0,
+    "usable_hand_count": 1,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "depth_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "empty_field_condition_conflict",
+    "extra_normal_contention",
+    "normal_summon_contention"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true
+    },
+    {
+     "type": "empty_field_condition_conflict",
+     "resource": {
+      "condition": "field_empty"
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002011,
+       "name": "R24 通召特召",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002011,
+       "name": "R24 通召特召",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": null,
+       "uid": 4
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002012,
+       "name": "R24 空场自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 4
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002011,
+     "name": "R24 通召特召",
+     "uses": [
+      "provides_field",
+      "provides_grave_resource",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 3,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002012,
+     "name": "R24 空场自跳",
+     "uses": [
+      "independent_starter"
+     ],
+     "used_in_records": 6,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002013,
+     "name": "R24 自由自跳",
+     "uses": [
+      "provides_field",
+      "followup"
+     ],
+     "used_in_records": 3,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002072,
+     "name": "R24 确定检索",
+     "uses": [
+      "no_legal_use_found"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "two_same_level": [
+      [
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.3333,
+     0.8333,
+     0.3333,
+     1.0,
+     0.5
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 3,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002011,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 1,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002012,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 2,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002013,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 3,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002072,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 2,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 3
+   }
+  },
+  {
+   "name": "G_D_starter_2ext_2ht",
+   "group": "D",
+   "hand": [
+    910002010,
+    910002014,
+    910002013,
+    910002003,
+    910002005
+   ],
+   "opp_window": true,
+   "nodes": 150,
+   "truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "outcomes": 78,
+   "max_field": 3,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 2,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 5,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 场上自跳补点",
+     "R24 自由自跳",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "retained_handtraps": 2,
+    "usable_hand_count": 4,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "depth_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002013,
+       "name": "R24 自由自跳",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "provides_activation_condition",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 6,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002014,
+     "name": "R24 场上自跳补点",
+     "uses": [
+      "provides_field",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002013,
+     "name": "R24 自由自跳",
+     "uses": [
+      "independent_starter",
+      "provides_activation_condition",
+      "followup"
+     ],
+     "used_in_records": 4,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "two_same_level": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       2
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.9667,
+     0.4667,
+     0.9667,
+     0.8,
+     0.8
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 2,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002014,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 2,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 3,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002013,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 1,
+       "two_same_level": 2,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002003,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002005,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G_E_starter_2aux_2ht",
+   "group": "E",
+   "hand": [
+    910002010,
+    910002031,
+    910002018,
+    910002003,
+    910002005
+   ],
+   "opp_window": true,
+   "nodes": 152,
+   "truncated": {
+    "budget": true,
+    "depth": true
+   },
+   "outcomes": 84,
+   "max_field": 2,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 2,
+   "usable_hand_max": 5,
+   "normal_slots_max": 2,
+   "best_outcome": {
+    "depth": 4,
+    "cap_count": 4,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 保护辅助",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "retained_handtraps": 2,
+    "usable_hand_count": 3,
+    "normal_slots": 1,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "budget_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002031,
+       "name": "R24 保护辅助",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002018,
+       "name": "R24 追加通召",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "followup"
+     ],
+     "used_in_records": 6,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002031,
+     "name": "R24 保护辅助",
+     "uses": [
+      "provides_support",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 4,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002018,
+     "name": "R24 追加通召",
+     "uses": [
+      "independent_starter",
+      "provides_extra_normal",
+      "followup"
+     ],
+     "used_in_records": 7,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": true
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": true
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [
+      [
+       2,
+       3,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [
+      [
+       0,
+       2
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.5833,
+     0.0,
+     0.25,
+     1.0833,
+     1.0833
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002031,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 0,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 2,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002018,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 0,
+       "field_value": 0,
+       "two_same_level": 1,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 3,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 2,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002003,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 1,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002005,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 1,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 1,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G6_A_no_handtrap_window",
+   "group": "G6_A",
+   "hand": [
+    910002010,
+    910002003,
+    910002004,
+    910002005,
+    910002006
+   ],
+   "opp_window": false,
+   "nodes": 9,
+   "truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "outcomes": 9,
+   "max_field": 1,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 4,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 1,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 手坑",
+     "R24 同名手坑",
+     "R24 手坑2",
+     "R24 手坑3"
+    ],
+    "retained_handtraps": 4,
+    "usable_hand_count": 0,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "complete",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [],
+   "conflicts": [],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "backup_starter"
+     ],
+     "used_in_records": 3,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "provides_field"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "provides_field"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "provides_field"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002006,
+     "name": "R24 手坑3",
+     "uses": [
+      "provides_field"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002003,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 0,
+       "continues_after_cost": 0,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002004,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 0,
+       "continues_after_cost": 0,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002005,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 0,
+       "continues_after_cost": 0,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002006,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 0,
+       "continues_after_cost": 0,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G7_4_same_name_ht",
+   "group": "A_var",
+   "hand": [
+    910002010,
+    910002004,
+    910002004,
+    910002004,
+    910002004
+   ],
+   "opp_window": true,
+   "nodes": 16,
+   "truncated": {
+    "budget": false,
+    "depth": false
+   },
+   "outcomes": 12,
+   "max_field": 1,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 4,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 5,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 同名手坑",
+     "R24 同名手坑",
+     "R24 同名手坑",
+     "R24 同名手坑"
+    ],
+    "retained_handtraps": 4,
+    "usable_hand_count": 4,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "complete",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "hopt_contention",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "hopt_contention",
+     "resource": {
+      "hopt_key": "g:r24_ht_shared",
+      "uses": 4,
+      "capacity": 1
+     },
+     "genuine": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002004,
+       "name": "R24 同名手坑",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "provides_field",
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 3,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002004,
+     "name": "R24 同名手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002004,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002004,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002004,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002004,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 3,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G8_extenders_terminal",
+   "group": "B_var",
+   "hand": [
+    910002010,
+    910002023,
+    910002023,
+    910002023,
+    910002023
+   ],
+   "opp_window": false,
+   "nodes": 17,
+   "truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "outcomes": 17,
+   "max_field": 2,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 0,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 5,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 自跳补点附带干扰",
+     "R24 自跳补点附带干扰",
+     "R24 自跳补点附带干扰",
+     "R24 自跳补点附带干扰"
+    ],
+    "retained_handtraps": 0,
+    "usable_hand_count": 4,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "depth_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [],
+   "conflicts": [],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "provides_activation_condition",
+      "backup_starter"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002023,
+     "name": "R24 自跳补点附带干扰",
+     "uses": [
+      "provides_field",
+      "provides_activation_condition",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002023,
+     "name": "R24 自跳补点附带干扰",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "followup"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002023,
+     "name": "R24 自跳补点附带干扰",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002023,
+     "name": "R24 自跳补点附带干扰",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "two_same_level": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       2
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       0,
+       3
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       0,
+       4
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 2,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002023,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 3,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002023,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 3,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002023,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 3,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002023,
+      "alone_delta": 0,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 4,
+       "two_same_level": 4,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 3,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 3,
+       "continues_after_cost": 3,
+       "effective": 3,
+       "cap_ge1": 3
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  },
+  {
+   "name": "G9_backup_starter",
+   "group": "D_var",
+   "hand": [
+    910002010,
+    910002021,
+    910002003,
+    910002005,
+    910002006
+   ],
+   "opp_window": true,
+   "nodes": 124,
+   "truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "outcomes": 68,
+   "max_field": 1,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 3,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 4,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 通召检索身板",
+     "R24 手坑",
+     "R24 手坑2",
+     "R24 手坑3"
+    ],
+    "retained_handtraps": 3,
+    "usable_hand_count": 3,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "depth_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "extra_normal_contention",
+    "normal_summon_contention",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "normal_summon_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0,
+      "capacity": 1
+     },
+     "genuine": true
+    },
+    {
+     "type": "extra_normal_contention",
+     "resource": {
+      "normal_slots": 1,
+      "extra_normal": 0
+     },
+     "genuine": true
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002006,
+       "name": "R24 手坑3",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002021,
+       "name": "R24 通召检索身板",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002021,
+       "name": "R24 通召检索身板",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002006,
+       "name": "R24 手坑3",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002021,
+       "name": "R24 通召检索身板",
+       "eid": null,
+       "uid": 2
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "backup_starter"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002021,
+     "name": "R24 通召检索身板",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "backup_starter"
+     ],
+     "used_in_records": 2,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "protects_other_resources",
+      "provides_terminal",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002006,
+     "name": "R24 手坑3",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       2,
+       3
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     0.8,
+     -0.2,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002021,
+      "alone_delta": 0,
+      "full_marginal": -1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 3,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002003,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 2,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002005,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 2,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002006,
+      "alone_delta": 1,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 2,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 1
+   }
+  },
+  {
+   "name": "G10_aux_protect_starter",
+   "group": "E_var",
+   "hand": [
+    910002010,
+    910002031,
+    910002031,
+    910002003,
+    910002005
+   ],
+   "opp_window": true,
+   "nodes": 101,
+   "truncated": {
+    "budget": false,
+    "depth": true
+   },
+   "outcomes": 55,
+   "max_field": 1,
+   "terminal_reachable": true,
+   "retained_handtrap_max": 2,
+   "usable_hand_max": 5,
+   "normal_slots_max": 1,
+   "best_outcome": {
+    "depth": 3,
+    "cap_count": 3,
+    "field_count": 1,
+    "remaining_hand": [
+     "R24 保护辅助",
+     "R24 保护辅助",
+     "R24 手坑",
+     "R24 手坑2"
+    ],
+    "retained_handtraps": 2,
+    "usable_hand_count": 4,
+    "normal_slots": 0,
+    "locks": [],
+    "status": {
+     "dimensions": {
+      "abstract": "positive",
+      "engine_level": "none",
+      "engine_negative": false,
+      "search": "depth_exhausted",
+      "semantic": "ok",
+      "disputed": false,
+      "engine_error": false,
+      "verified_positive": false,
+      "proof_negative": false
+     },
+     "statuses": [
+      "budget_exhausted",
+      "abstract_positive"
+     ]
+    }
+   },
+   "conflict_types": [
+    "activation_order_conflict",
+    "same_card_as_cost_and_retained_resource"
+   ],
+   "conflicts": [
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 5
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 1
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 2
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 3
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "same_card_as_cost_and_retained_resource",
+     "resource": {
+      "uid": 4
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002031,
+       "name": "R24 保护辅助",
+       "eid": "e1",
+       "uid": 2
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002031,
+       "name": "R24 保护辅助",
+       "eid": "e1",
+       "uid": 3
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002003,
+       "name": "R24 手坑",
+       "eid": "e1",
+       "uid": 4
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    },
+    {
+     "type": "activation_order_conflict",
+     "resource": {
+      "must_precede": {
+       "type": "activate",
+       "cid": 910002005,
+       "name": "R24 手坑2",
+       "eid": "e1",
+       "uid": 5
+      },
+      "blocked": {
+       "type": "normal_summon",
+       "cid": 910002010,
+       "name": "R24 通召检索",
+       "eid": null,
+       "uid": 1
+      }
+     },
+     "genuine": false
+    }
+   ],
+   "usage": {
+    "1": {
+     "uid": 1,
+     "cid": 910002010,
+     "name": "R24 通召检索",
+     "uses": [
+      "provides_field",
+      "provides_search",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 5,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "2": {
+     "uid": 2,
+     "cid": 910002031,
+     "name": "R24 保护辅助",
+     "uses": [
+      "provides_support",
+      "backup_starter",
+      "followup"
+     ],
+     "used_in_records": 4,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "3": {
+     "uid": 3,
+     "cid": 910002031,
+     "name": "R24 保护辅助",
+     "uses": [
+      "provides_support",
+      "followup"
+     ],
+     "used_in_records": 1,
+     "used": true,
+     "budget_limited_unknown": false
+    },
+    "4": {
+     "uid": 4,
+     "cid": 910002003,
+     "name": "R24 手坑",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    },
+    "5": {
+     "uid": 5,
+     "cid": 910002005,
+     "name": "R24 手坑2",
+     "uses": [
+      "followup",
+      "unused_but_useful",
+      "blocked_by_conflict"
+     ],
+     "used_in_records": 0,
+     "used": false,
+     "budget_limited_unknown": false
+    }
+   },
+   "counterfactual": {
+    "minimal_winning": {
+     "cap_count": [],
+     "started": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "field_value": [],
+     "two_same_level": [],
+     "extra_summon_possible": [],
+     "terminal_interaction": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "normal_slot_and_field": [],
+     "has_usable_hand": [
+      [
+       0
+      ],
+      [
+       1
+      ],
+      [
+       2
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "retained_interaction_ge2": [
+      [
+       3,
+       4
+      ]
+     ],
+     "grind_resource": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "continues_after_cost": [
+      [
+       0
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       2,
+       3
+      ],
+      [
+       1,
+       4
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       4
+      ]
+     ],
+     "effective": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ],
+     "cap_ge1": [
+      [
+       0
+      ],
+      [
+       3
+      ],
+      [
+       4
+      ]
+     ]
+    },
+    "shapley_cap": [
+     1.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "card_summary": [
+     {
+      "i": 0,
+      "cid": 910002010,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 1,
+       "continues_after_cost": 1,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 1,
+      "cid": 910002031,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 0,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 2,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 2,
+      "cid": 910002031,
+      "alone_delta": 0,
+      "full_marginal": 0,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 0,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 0,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 0,
+       "grind_resource": 0,
+       "continues_after_cost": 2,
+       "effective": 0,
+       "cap_ge1": 0
+      }
+     },
+     {
+      "i": 3,
+      "cid": 910002003,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     },
+     {
+      "i": 4,
+      "cid": 910002005,
+      "alone_delta": 1,
+      "full_marginal": 1,
+      "in_minimal_winning": {
+       "cap_count": 0,
+       "started": 1,
+       "field_value": 0,
+       "two_same_level": 0,
+       "extra_summon_possible": 0,
+       "terminal_interaction": 1,
+       "normal_slot_and_field": 0,
+       "has_usable_hand": 1,
+       "retained_interaction_ge2": 1,
+       "grind_resource": 1,
+       "continues_after_cost": 3,
+       "effective": 1,
+       "cap_ge1": 1
+      }
+     }
+    ],
+    "negative_deltas": 0
+   }
+  }
+ ],
+ "by_group": {
+  "A": [
+   {
+    "name": "G_A_starter_4_handtraps",
+    "retained_handtrap_max": 4,
+    "max_field": 1,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "name": "G_B_starter_4_extenders",
+    "retained_handtrap_max": 0,
+    "max_field": 2,
+    "usable_hand_max": 5,
+    "conflict_types": []
+   }
+  ],
+  "C": [
+   {
+    "name": "G_C_5_diff_starters",
+    "retained_handtrap_max": 0,
+    "max_field": 4,
+    "usable_hand_max": 4,
+    "conflict_types": [
+     "activation_order_conflict",
+     "empty_field_condition_conflict",
+     "extra_normal_contention",
+     "normal_summon_contention"
+    ]
+   }
+  ],
+  "D": [
+   {
+    "name": "G_D_starter_2ext_2ht",
+    "retained_handtrap_max": 2,
+    "max_field": 3,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ],
+  "E": [
+   {
+    "name": "G_E_starter_2aux_2ht",
+    "retained_handtrap_max": 2,
+    "max_field": 2,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ],
+  "G6_A": [
+   {
+    "name": "G6_A_no_handtrap_window",
+    "retained_handtrap_max": 4,
+    "max_field": 1,
+    "usable_hand_max": 5,
+    "conflict_types": []
+   }
+  ],
+  "A_var": [
+   {
+    "name": "G7_4_same_name_ht",
+    "retained_handtrap_max": 4,
+    "max_field": 1,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "hopt_contention",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ],
+  "B_var": [
+   {
+    "name": "G8_extenders_terminal",
+    "retained_handtrap_max": 0,
+    "max_field": 2,
+    "usable_hand_max": 5,
+    "conflict_types": []
+   }
+  ],
+  "D_var": [
+   {
+    "name": "G9_backup_starter",
+    "retained_handtrap_max": 3,
+    "max_field": 1,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "extra_normal_contention",
+     "normal_summon_contention",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ],
+  "E_var": [
+   {
+    "name": "G10_aux_protect_starter",
+    "retained_handtrap_max": 2,
+    "max_field": 1,
+    "usable_hand_max": 5,
+    "conflict_types": [
+     "activation_order_conflict",
+     "same_card_as_cost_and_retained_resource"
+    ]
+   }
+  ]
+ },
+ "note": "virtual-card proxy hands for the user's A/B/C/D/E construction theory; no composite score",
+ "elapsed_s": 1.519
+}

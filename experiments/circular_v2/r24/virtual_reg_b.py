@@ -48,7 +48,7 @@ def register_b(c):
     _m(c["E2_A"], "R24 二卡组合A", [
         _eff(c["E2_A"], "e1", "ignition", ["hand"], _self_supply(),
              [_have_arch_hand(codes=[c["E2_B"]])],
-             hopt="g:r24_e2a_%d" % c["E2_A"])])
+             hopt="g:r24_e2a_%d" % c["E2_A"])], level=6, atk=800)
     _m(c["E2_B"], "R24 二卡组合B", [], level=6, atk=800, defn=600)
     _m(c["E3_A"], "R24 三卡组合A", [
         _eff(c["E3_A"], "e1", "ignition", ["hand"],
@@ -57,7 +57,7 @@ def register_b(c):
                "filter": _filter(attr_groups=[{"bits": 5, "names": [
                    "ATTRIBUTE_EARTH", "ATTRIBUTE_FIRE"]}]),
                "min_count": 2, "consume": False, "exclude_self": True}],
-             hopt="g:r24_e3a_%d" % c["E3_A"])])
+             hopt="g:r24_e3a_%d" % c["E3_A"])], level=6, atk=800)
     _m(c["E3_B"], "R24 三卡组合B", [], level=6, atk=800, defn=600, attr=1)
     _m(c["E3_C"], "R24 三卡组合C", [], level=6, atk=800, defn=600, attr=4)
     _spell(c["RAND_DRAW1"], "R24 随机抽1", [
