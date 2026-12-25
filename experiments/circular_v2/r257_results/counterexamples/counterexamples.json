@@ -1,0 +1,303 @@
+{
+ "E1_action_order_differs": {
+  "claim": "same zone multiset can differ in future behaviour (chain/restrictions/public info); bisimulation keeps them apart",
+  "evidence": {
+   "engine_activation_vs_effect_negation": "d6_activation_negated_spell (魔女 triggers) vs d6_effect_negated_no_witch (魔女 not offered)",
+   "toy_same_obs_different_actions": {
+    "observed_best": 0.5,
+    "prophet_best": 1.0,
+    "obs_key_shared": true,
+    "prophet_exploits_hidden": true
+   }
+  }
+ },
+ "E2_repeated_path": {
+  "claim": "a repeated state on a path is a loop, not a new outcome",
+  "noop_self_loop": {
+   "outcomes": [
+    "lose"
+   ],
+   "win_prob": 0.0,
+   "guaranteed_win_prob": 0.0,
+   "sure_win": false
+  },
+  "noop_A_vs_LOSE_bisimilar": false
+ },
+ "E3_productive_loops": {
+  "claim": "legal loops that accumulate resources must not be merged with no-gain loops",
+  "gain_G0_win_prob": {
+   "outcomes": [
+    "lose",
+    "win"
+   ],
+   "win_prob": 1.0,
+   "guaranteed_win_prob": 1.0,
+   "sure_win": true
+  },
+  "gain_G1_win_prob": {
+   "outcomes": [
+    "lose",
+    "win"
+   ],
+   "win_prob": 1.0,
+   "guaranteed_win_prob": 1.0,
+   "sure_win": true
+  },
+  "G0_vs_G1_bisimilar": false
+ },
+ "E4_repetition_accumulation": {
+  "claim": "repeated copies/actions change marginal value",
+  "duplicates": {
+   "single_starter_N5_h2": [
+    {
+     "copies": 0,
+     "win_prob": 0.0
+    },
+    {
+     "copies": 1,
+     "win_prob": 0.4,
+     "marginal": 0.4
+    },
+    {
+     "copies": 2,
+     "win_prob": 0.7,
+     "marginal": 0.3
+    },
+    {
+     "copies": 3,
+     "win_prob": 0.9,
+     "marginal": 0.2
+    }
+   ],
+   "synergy_N6_h2": [
+    {
+     "nA": 1,
+     "nB": 1,
+     "win_prob": 0.066667,
+     "marginal_add_A": 0.066667
+    },
+    {
+     "nA": 1,
+     "nB": 2,
+     "win_prob": 0.133333,
+     "marginal_add_A": 0.133333
+    },
+    {
+     "nA": 1,
+     "nB": 3,
+     "win_prob": 0.2,
+     "marginal_add_A": 0.2
+    }
+   ],
+   "synergy_marginal_grows_with_nB": true
+  }
+ },
+ "E5_sure_win_vs_not": {
+  "claim": "sure win (min over opponent strategies == 1) differs from positive win probability under a fixed opponent",
+  "regime_flip": {
+   "combo": {
+    "s": [
+     1.0
+    ],
+    "t": [
+     0.0
+    ],
+    "u": [
+     1.0
+    ],
+    "compare_s_t": {
+     "s_dominates_t": true,
+     "s_strict": true,
+     "t_dominates_s": false,
+     "incomparable": false,
+     "profile_s": [
+      1.0
+     ],
+     "profile_t": [
+      0.0
+     ]
+    },
+    "compare_u_s": {
+     "s_dominates_t": true,
+     "s_strict": false,
+     "t_dominates_s": true,
+     "incomparable": false,
+     "profile_s": [
+      1.0
+     ],
+     "profile_t": [
+      1.0
+     ]
+    }
+   },
+   "beatdown": {
+    "s": [
+     0.0
+    ],
+    "t": [
+     1.0
+    ],
+    "u": [
+     1.0
+    ],
+    "compare_s_t": {
+     "s_dominates_t": false,
+     "s_strict": false,
+     "t_dominates_s": true,
+     "incomparable": false,
+     "profile_s": [
+      0.0
+     ],
+     "profile_t": [
+      1.0
+     ]
+    },
+    "compare_u_s": {
+     "s_dominates_t": true,
+     "s_strict": true,
+     "t_dominates_s": false,
+     "incomparable": false,
+     "profile_s": [
+      1.0
+     ],
+     "profile_t": [
+      0.0
+     ]
+    }
+   },
+   "hybrid": {
+    "s": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "t": [
+     1.0,
+     0.0,
+     1.0
+    ],
+    "u": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "compare_s_t": {
+     "s_dominates_t": false,
+     "s_strict": false,
+     "t_dominates_s": false,
+     "incomparable": true,
+     "profile_s": [
+      0.0,
+      1.0,
+      1.0
+     ],
+     "profile_t": [
+      1.0,
+      0.0,
+      1.0
+     ]
+    },
+    "compare_u_s": {
+     "s_dominates_t": true,
+     "s_strict": true,
+     "t_dominates_s": false,
+     "incomparable": false,
+     "profile_s": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "profile_t": [
+      0.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "model_flip": {
+    "combo_s_gt_t": true,
+    "beatdown_t_gt_s": true,
+    "hybrid_incomparable": true,
+    "hybrid_interval_s": {
+     "min": 0.0,
+     "max": 1.0,
+     "n_opponent_strategies": 3
+    },
+    "hybrid_interval_t": {
+     "min": 0.0,
+     "max": 1.0,
+     "n_opponent_strategies": 3
+    }
+   }
+  },
+  "burn_opponent": {
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": true,
+    "incomparable": false,
+    "profile_s": [
+     0.0,
+     1.0
+    ],
+    "profile_t": [
+     1.0,
+     1.0
+    ]
+   },
+   "interval_s": {
+    "min": 0.0,
+    "max": 1.0,
+    "n_opponent_strategies": 2
+   },
+   "interval_t": {
+    "min": 1.0,
+    "max": 1.0,
+    "n_opponent_strategies": 2
+   }
+  }
+ },
+ "E6_information_insufficient": {
+  "claim": "indistinguishable observations cap what a policy can do",
+  "hidden_info": {
+   "observed_best": 0.5,
+   "prophet_best": 1.0,
+   "obs_key_shared": true,
+   "prophet_exploits_hidden": true
+  },
+  "hybrid_interval_s": {
+   "min": 0.0,
+   "max": 1.0,
+   "n_opponent_strategies": 3
+  },
+  "hybrid_interval_t": {
+   "min": 0.0,
+   "max": 1.0,
+   "n_opponent_strategies": 3
+  }
+ },
+ "E7_rename_preserving_rules": {
+  "base": 1.0,
+  "rename_rule_and_state": 1.0,
+  "rename_state_only": 0.0,
+  "invariant_iff_rule_refs_updated": true,
+  "note": "E7: renaming must update every rule reference; a rename that leaves rule ids stale changes the game"
+ },
+ "E8_unknown_cannot_be_used": {
+  "claim": "an observed-information policy cannot condition on hidden state; prophet value strictly exceeds observed best",
+  "observed_best": 0.5,
+  "prophet_best": 1.0,
+  "gap": 0.5
+ },
+ "E9_no_single_scalar_fit": {
+  "claim": "flipping two opponent situations reverses s vs t, and hybrid makes them incomparable; a single scalar fit to all opponent models is refuted (not existence of any universal function outside tested models)",
+  "combo_s_gt_t": true,
+  "beatdown_t_gt_s": true,
+  "hybrid_incomparable": true,
+  "r2_flip_between_decks": true
+ },
+ "B8_available_resources_undefined": {
+  "claim": "available resource count is not a direct state quantity",
+  "evidence": "state.available_resource_count raises NotDefinedError; same physical card count 5 gives 5 sset-only actions vs 15 card actions (d1_dead5 vs d1_starter5)"
+ }
+}

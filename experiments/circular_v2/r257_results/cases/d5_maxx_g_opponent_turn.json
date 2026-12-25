@@ -1,0 +1,503 @@
+{
+ "name": "d5_maxx_g_opponent_turn",
+ "title": "D5 增殖的G chained to 圆武",
+ "question": "activate G during opponent turn -> draw on their special summon",
+ "inputs": {
+  "hand": [
+   23434538,
+   13090893,
+   13090893,
+   13090893,
+   13090893
+  ],
+  "opp_hand": [
+   36521307,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "pass": true
+   },
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 1,
+    "prefix": "activate:c36521307"
+   },
+   {
+    "name": "SELECT_CARD",
+    "player": 1,
+    "prefix": "select:c16360142"
+   },
+   {
+    "name": "SELECT_CHAIN",
+    "player": 0,
+    "prefix": "chain:0:c23434538"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   39,
+   32
+  ],
+  "turn": 1,
+  "phase": 1,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     23434538,
+     13090893,
+     13090893,
+     13090893,
+     13090893
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     36521307,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   38,
+   31
+  ],
+  "turn": 2,
+  "phase": 4,
+  "turn_player": 1,
+  "zones": {
+   "0": {
+    "hand": [
+     13090893,
+     13090893,
+     13090893,
+     13090893,
+     36521307
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [
+     23434538
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [
+     {
+      "code": 36521307,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": [
+    {
+     "sequence": 0,
+     "atk": 1500,
+     "defense": 1500,
+     "position": 1
+    }
+   ]
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   0
+  ],
+  "zone_count_delta": {
+   "0": {
+    "grave": 1
+   },
+   "1": {
+    "hand": -1,
+    "mzone": 1,
+    "grave": 1
+   }
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "pass": true
+  },
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 1,
+   "prefix": "activate:c36521307"
+  },
+  {
+   "name": "SELECT_CARD",
+   "player": 1,
+   "prefix": "select:c16360142"
+  },
+  {
+   "name": "SELECT_CHAIN",
+   "player": 0,
+   "prefix": "chain:0:c23434538"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": null,
+   "labels": [
+    "summon:c23434538:2:0",
+    "summon:c13090893:2:1",
+    "summon:c13090893:2:2",
+    "summon:c13090893:2:3",
+    "summon:c13090893:2:4",
+    "mset:c23434538:2:0",
+    "mset:c13090893:2:1",
+    "mset:c13090893:2:2",
+    "mset:c13090893:2:3",
+    "mset:c13090893:2:4",
+    "activate:c23434538:2:0:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "activate:c36521307:2:0:d584340912",
+   "note": null,
+   "labels": [
+    "summon:c36521307:2:0",
+    "mset:c36521307:2:0",
+    "activate:c36521307:2:0:d584340912",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CARD",
+   "player": 1,
+   "chosen": "select:c16360142@p1:1:0",
+   "note": null,
+   "labels": [
+    "select:c16360142@p1:1:0"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "chain:0:c23434538:d374952608:2:0",
+   "note": null,
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 1,
+   "chosen": "place:1/4/0",
+   "note": "auto",
+   "labels": [
+    "place:1/4/0",
+    "place:1/4/1",
+    "place:1/4/2",
+    "place:1/4/3",
+    "place:1/4/4"
+   ]
+  },
+  {
+   "prompt": "SELECT_POSITION",
+   "player": 1,
+   "chosen": "position:1",
+   "note": "auto",
+   "labels": [
+    "position:1",
+    "position:4"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "chain_activate",
+   "code": 36521307,
+   "controller": 1,
+   "desc_code": 36521307
+  },
+  {
+   "kind": "move",
+   "code": 16360142,
+   "from": {
+    "player": 1,
+    "location": 1,
+    "sequence": 15,
+    "position": 8
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 128
+  },
+  {
+   "kind": "chain_activate",
+   "code": 23434538,
+   "controller": 0,
+   "desc_code": 23434538
+  },
+  {
+   "kind": "move",
+   "code": 23434538,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 128
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "move",
+   "code": 36521307,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   },
+   "reason": 2048
+  },
+  {
+   "kind": "spsummoning",
+   "code": 36521307
+  },
+  {
+   "kind": "spsummoned"
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "draw",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 2,
+  "chain_end": 1,
+  "draw": 1,
+  "new_phase": 6,
+  "new_turn": 1,
+  "resolve": 2,
+  "send_grave": 2,
+  "special_summon": 1,
+  "special_summon_attempt": 1,
+  "summon": 1
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: G resolves, opponent 圆武 special summons, player 0 draws 1",
+ "checks": {
+  "g_activated": true,
+  "draw_by_player_0": true,
+  "opp_spsummoned": true,
+  "g_in_grave": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "negation_event",
+  "resource_generation",
+  "opponent_turn_interaction"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

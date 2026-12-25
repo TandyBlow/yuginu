@@ -1,0 +1,385 @@
+{
+ "decks": {
+  "program_A": {
+   "r256_vec": {
+    "target": 0.3198061421745632,
+    "startup": 0.4268610715979137,
+    "handtrap": 0.6393113761534814,
+    "routes": 4.27023683602631,
+    "caps": 2.721960827223985,
+    "extra_used": 3.1156353722143195,
+    "robust": 0.06898548345916768,
+    "bricks": 0.0
+   },
+   "r257_physical": {
+    "main_cards": 40,
+    "extra_cards": 10,
+    "physical_total": 50,
+    "distinct_main": 18,
+    "distinct_extra": 10,
+    "d5_tested_copies": {
+     "67750322": 2,
+     "87988305": 3,
+     "88240999": 1,
+     "84192580": 1
+    },
+    "d5_tested_copies_total": 7
+   },
+   "handtrap_check": {
+    "r256_reported": 0.6393113761534814,
+    "sem_flagged_copies": 7,
+    "sem_flagged_hypergeo": 0.639311,
+    "d5_tested_hypergeo": 0.639311,
+    "matches_reported": true
+   },
+   "engine_reachability_sample": {
+    "n_hands": 200,
+    "static_coverage": 0.45,
+    "engine_ok": 90,
+    "engine_fail": 0,
+    "uncovered": 110,
+    "note": "R25.6 sampled 200 hands; engine_ok = line executed on ocgcore -> R0 reachable successor exists; uncovered hands are unknown, not proven empty"
+   }
+  },
+  "program_B": {
+   "r256_vec": {
+    "target": 0.27686745449903344,
+    "startup": 0.5769093992778204,
+    "handtrap": 0.8195234708392602,
+    "routes": 4.368890651785389,
+    "caps": 2.7116159681949155,
+    "extra_used": 3.070654156180472,
+    "robust": 0.15422912791333843,
+    "bricks": 0.0
+   },
+   "r257_physical": {
+    "main_cards": 40,
+    "extra_cards": 10,
+    "physical_total": 50,
+    "distinct_main": 17,
+    "distinct_extra": 10,
+    "d5_tested_copies": {
+     "67750322": 3,
+     "87988305": 2,
+     "88240999": 3,
+     "84192580": 3
+    },
+    "d5_tested_copies_total": 11
+   },
+   "handtrap_check": {
+    "r256_reported": 0.8195234708392602,
+    "sem_flagged_copies": 11,
+    "sem_flagged_hypergeo": 0.819523,
+    "d5_tested_hypergeo": 0.819523,
+    "matches_reported": true
+   },
+   "engine_reachability_sample": {
+    "n_hands": 200,
+    "static_coverage": 0.575,
+    "engine_ok": 115,
+    "engine_fail": 0,
+    "uncovered": 85,
+    "note": "R25.6 sampled 200 hands; engine_ok = line executed on ocgcore -> R0 reachable successor exists; uncovered hands are unknown, not proven empty"
+   }
+  },
+  "program_C": {
+   "r256_vec": {
+    "target": 0.3198061421745632,
+    "startup": 0.5769093992778204,
+    "handtrap": 0.5771236823868403,
+    "routes": 4.480640053008474,
+    "caps": 2.877051646788489,
+    "extra_used": 3.1135928438560017,
+    "robust": 0.15422912791333843,
+    "bricks": 0.0
+   },
+   "r257_physical": {
+    "main_cards": 40,
+    "extra_cards": 10,
+    "physical_total": 50,
+    "distinct_main": 17,
+    "distinct_extra": 10,
+    "d5_tested_copies": {
+     "67750322": 1,
+     "87988305": 2,
+     "88240999": 1,
+     "84192580": 2
+    },
+    "d5_tested_copies_total": 6
+   },
+   "handtrap_check": {
+    "r256_reported": 0.5771236823868403,
+    "sem_flagged_copies": 6,
+    "sem_flagged_hypergeo": 0.577124,
+    "d5_tested_hypergeo": 0.577124,
+    "matches_reported": true
+   },
+   "engine_reachability_sample": {
+    "n_hands": 200,
+    "static_coverage": 0.575,
+    "engine_ok": 115,
+    "engine_fail": 0,
+    "uncovered": 85,
+    "note": "R25.6 sampled 200 hands; engine_ok = line executed on ocgcore -> R0 reachable successor exists; uncovered hands are unknown, not proven empty"
+   }
+  },
+  "human_zhanji": {
+   "r256_vec": {
+    "target": 0.11822196690617744,
+    "startup": 0.359295023768708,
+    "handtrap": 0.8506401137980085,
+    "routes": 1.0279282318756002,
+    "caps": 1.7860481939429307,
+    "extra_used": 0.38745273613694664,
+    "robust": 0.06626819126819126,
+    "bricks": 0.33755060728744934
+   },
+   "r257_physical": {
+    "main_cards": 40,
+    "extra_cards": 15,
+    "physical_total": 55,
+    "distinct_main": 25,
+    "distinct_extra": 15,
+    "d5_tested_copies": {
+     "14558127": 3,
+     "23434538": 1,
+     "10045474": 2,
+     "73642296": 1,
+     "94145021": 2,
+     "84192580": 1
+    },
+    "d5_tested_copies_total": 10
+   },
+   "handtrap_check": {
+    "r256_reported": 0.8506401137980085,
+    "sem_flagged_copies": 12,
+    "sem_flagged_hypergeo": 0.85064,
+    "d5_tested_hypergeo": 0.783428,
+    "matches_reported": true
+   },
+   "engine_reachability_sample": {
+    "n_hands": 200,
+    "static_coverage": 0.42,
+    "engine_ok": 84,
+    "engine_fail": 0,
+    "uncovered": 116,
+    "note": "R25.6 sampled 200 hands; engine_ok = line executed on ocgcore -> R0 reachable successor exists; uncovered hands are unknown, not proven empty"
+   },
+   "imperm_handtrap_gap": {
+    "reported": 0.8506,
+    "if_imperm_counted": 0.9,
+    "outside_pool_main": [
+     [
+      10045474,
+      2,
+      "无限泡影"
+     ],
+     [
+      25311006,
+      1,
+      "三战之才"
+     ],
+     [
+      30118811,
+      3,
+      "备份员@火灵天星"
+     ],
+     [
+      42141493,
+      2,
+      "欢聚友伴·茸茸长尾山雀"
+     ],
+     [
+      59438930,
+      2,
+      "幽鬼兔"
+     ],
+     [
+      65681983,
+      1,
+      "抹杀之指名者"
+     ],
+     [
+      86605184,
+      1,
+      "防火守护者"
+     ],
+     [
+      89558743,
+      2,
+      "小世界现象"
+     ]
+    ],
+    "brick_flagged_cards": [
+     [
+      10045474,
+      2,
+      "无限泡影",
+      true,
+      true,
+      false
+     ],
+     [
+      25311006,
+      1,
+      "三战之才",
+      true,
+      true,
+      false
+     ]
+    ]
+   }
+  },
+  "r253_control": {
+   "r256_vec": {
+    "target": 0.2432736380104801,
+    "startup": 0.5436271291534449,
+    "handtrap": 0.0,
+    "routes": 1.8201678399046821,
+    "caps": 2.482709936657305,
+    "extra_used": 0.5231501744659639,
+    "robust": 0.15422912791333843,
+    "bricks": 0.8195234708392602
+   },
+   "r257_physical": {
+    "main_cards": 40,
+    "extra_cards": 15,
+    "physical_total": 55,
+    "distinct_main": 26,
+    "distinct_extra": 15,
+    "d5_tested_copies": {},
+    "d5_tested_copies_total": 0
+   },
+   "handtrap_check": {
+    "r256_reported": 0.0,
+    "sem_flagged_copies": 0,
+    "sem_flagged_hypergeo": 0.0,
+    "d5_tested_hypergeo": 0.0,
+    "matches_reported": true
+   },
+   "engine_reachability_sample": {
+    "n_hands": 200,
+    "static_coverage": 0.52,
+    "engine_ok": 104,
+    "engine_fail": 0,
+    "uncovered": 96,
+    "note": "R25.6 sampled 200 hands; engine_ok = line executed on ocgcore -> R0 reachable successor exists; uncovered hands are unknown, not proven empty"
+   }
+  }
+ },
+ "agreements": {
+  "A_B_C_handtrap_is_hypergeometric_over_sem_flag": true,
+  "human_handtrap_undercounts_imperm": true,
+  "copy_count_non_additivity": [
+   {
+    "copies": 0,
+    "vec": {
+     "target": 0.097978,
+     "startup": 0.426861,
+     "handtrap": 0.783428,
+     "robust": 0.068985,
+     "routes": 3.552244,
+     "caps": 1.768442,
+     "extra_used": 2.893807,
+     "dup": 0.35602,
+     "bricks": 0.0
+    }
+   },
+   {
+    "copies": 1,
+    "vec": {
+     "target": 0.296267,
+     "startup": 0.426861,
+     "handtrap": 0.74178,
+     "robust": 0.068985,
+     "routes": 4.205666,
+     "caps": 2.621924,
+     "extra_used": 3.092096,
+     "dup": 0.335333,
+     "bricks": 0.0
+    },
+    "delta_from_prev": {
+     "target": 0.198289,
+     "startup": 0.0,
+     "handtrap": -0.041648,
+     "routes": 0.653422
+    }
+   },
+   {
+    "copies": 2,
+    "vec": {
+     "target": 0.31809,
+     "startup": 0.426861,
+     "handtrap": 0.693961,
+     "robust": 0.068985,
+     "routes": 4.266254,
+     "caps": 2.714733,
+     "extra_used": 3.11392,
+     "dup": 0.335333,
+     "bricks": 0.0
+    },
+    "delta_from_prev": {
+     "target": 0.021823,
+     "startup": 0.0,
+     "handtrap": -0.047819,
+     "routes": 0.060588
+    }
+   },
+   {
+    "copies": 3,
+    "vec": {
+     "target": 0.319806,
+     "startup": 0.426861,
+     "handtrap": 0.639311,
+     "robust": 0.068985,
+     "routes": 4.270237,
+     "caps": 2.721961,
+     "extra_used": 3.115635,
+     "dup": 0.35602,
+     "bricks": 0.0
+    },
+    "delta_from_prev": {
+     "target": 0.001716,
+     "startup": 0.0,
+     "handtrap": -0.05465,
+     "routes": 0.003983
+    }
+   }
+  ]
+ },
+ "r257_only_evidence": {
+  "negation_kinds": {
+   "r256": "CardSem.negate flag only (one boolean); handtrap counterfactual swap 怨念x3+影灵衣 -> 灰流丽x3+G gives identical ranked vector",
+   "r257": "activation vs summon vs effect negation separated by engine events; 魔女的一击 fires on summon/activation negation only (d6_effect_negated_no_witch)",
+   "audit_ref": "audit_r256.json:handtraps.counterfactual_replace_87988305_88240999_by_14558127_23434538"
+  },
+  "battle_and_lp": {
+   "r256": "no ATK/DEF/LP/battle transition; card_sem has no attack fields; card value = static capability flags",
+   "r257": "3 Blue-Eyes: 15 card actions on field+LP8000 empty -> win; 0 Blue-Eyes actions from hand (no tributes) or grave; 6000 damage vs 3000 DEF blocker -> win iff LP<=6000 (d2_field_empty_lp8000, d2_field_def_lp8000, d2_field_def_lp5500, d2_hand, d2_grave)",
+   "r257_lp_trade": "Heatsoul LP 8000/1500/1000: pay 1000 -> draw; LP<=2000 -> banish+summon; LP=1000 -> pay to 0 loses (d3_heatsoul_*)"
+  },
+  "duplicate_marginals": {
+   "r256": "target marginal copies 0..3 = [.197978, .021823, .001716] under lexicographic AXES with replacement card; handtrap drops -0.041647 at 2->3",
+   "r257_toy": "solo duplicate game marginals 0.4,0.3,0.2 (diminishing); synergy game marginal of A grows with copies of B (.0667->.1333->.2) => value is not additive in card copies",
+   "audit_ref": "audit_r256.json:part_b.copy_counts"
+  },
+  "zone_and_state": {
+   "r256": "card_sem flags (normal_summonable, has_actions, self_special) are card-level and opponent-state free",
+   "r257": "same 3 cards differ by zone (hand/field/grave) and opponent LP; same 5-card count gives 5 sset-only vs 15 card actions (d1_dead5 vs d1_starter5)"
+  },
+  "bricks_artifact": {
+   "r256": "prob_any_brick=0 for A and 0.3376 for human from per-card flag; prob_no_tactic=0.573 for A",
+   "r257": "legal action set is measured per state; brick flag is not a state reachability fact"
+  },
+  "route_duplicates": {
+   "r256": "expected_routes 4.270 vs distinct endpoint signatures 3.641 (ratio 1.173); same endpoint witness counted multiple times",
+   "audit_ref": "audit_r256.json:part_b.route_duplicates"
+  }
+ },
+ "still_unknown_in_r257": [
+  "full-pool evaluation of arbitrary decks (only toy games + sampled engine cases this round)",
+  "opponent strategy distribution / equilibrium selection in R2-R3",
+  "R0 value for hands not covered by verified lines",
+  "continuous state space / unbounded loops (finite games only)"
+ ]
+}

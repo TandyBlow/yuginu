@@ -1,0 +1,367 @@
+{
+ "name": "d5_nekroz_decisive_armor",
+ "title": "D5 决战兵器之影灵衣 ATK boost",
+ "question": "discard self from hand -> target gains +1000 ATK until end of turn",
+ "inputs": {
+  "hand": [
+   88240999,
+   13090893,
+   13090893,
+   13090893,
+   13090893
+  ],
+  "opp_hand": [
+   89631139,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [
+   {
+    "code": 88240999,
+    "position": 1,
+    "sequence": 0
+   }
+  ],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "prefix": "activate:c88240999:2:0:d1411855984"
+   },
+   {
+    "name": "SELECT_CARD",
+    "player": 0,
+    "prefix": "select:"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   39,
+   30
+  ],
+  "turn": 1,
+  "phase": 1,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     88240999,
+     13090893,
+     13090893,
+     13090893,
+     13090893
+    ],
+    "mzone": [
+     {
+      "code": 88240999,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 3300,
+     "defense": 2300,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   39,
+   30
+  ],
+  "turn": 1,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     13090893,
+     13090893,
+     13090893,
+     13090893
+    ],
+    "mzone": [
+     {
+      "code": 88240999,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [
+     88240999
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 4300,
+     "defense": 3300,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   0
+  ],
+  "zone_count_delta": {
+   "0": {
+    "hand": -1,
+    "grave": 1
+   },
+   "1": {}
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "prefix": "activate:c88240999:2:0:d1411855984"
+  },
+  {
+   "name": "SELECT_CARD",
+   "player": 0,
+   "prefix": "select:"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c88240999:d1411855984:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c88240999:d1411855984:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "activate:c88240999:2:0:d1411855984",
+   "note": null,
+   "labels": [
+    "summon:c13090893:2:1",
+    "summon:c13090893:2:2",
+    "summon:c13090893:2:3",
+    "summon:c13090893:2:4",
+    "reposition:c88240999:4:0",
+    "mset:c13090893:2:1",
+    "mset:c13090893:2:2",
+    "mset:c13090893:2:3",
+    "mset:c13090893:2:4",
+    "activate:c88240999:2:0:d1411855984",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CARD",
+   "player": 0,
+   "chosen": "select:c88240999@p0:4:0",
+   "note": null,
+   "labels": [
+    "select:c88240999@p0:4:0"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c13090893:2:2",
+    "summon:c13090893:2:3",
+    "reposition:c88240999:4:0",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c13090893:2:2",
+    "mset:c13090893:2:3",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "chain_activate",
+   "code": 88240999,
+   "controller": 0,
+   "desc_code": 88240999
+  },
+  {
+   "kind": "move",
+   "code": 88240999,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 16512
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 1,
+  "chain_end": 1,
+  "new_phase": 2,
+  "resolve": 1,
+  "send_grave": 1
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: atk 3300->4300 same turn; hand-1 grave+1",
+ "checks": {
+  "atk_4300": true,
+  "hand_minus_1": true,
+  "grave_plus_1": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "state_delta_observed",
+  "stat_change"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

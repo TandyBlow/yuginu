@@ -1,0 +1,362 @@
+{
+ "regime_flip": {
+  "combo": {
+   "s": [
+    1.0
+   ],
+   "t": [
+    0.0
+   ],
+   "u": [
+    1.0
+   ],
+   "compare_s_t": {
+    "s_dominates_t": true,
+    "s_strict": true,
+    "t_dominates_s": false,
+    "incomparable": false,
+    "profile_s": [
+     1.0
+    ],
+    "profile_t": [
+     0.0
+    ]
+   },
+   "compare_u_s": {
+    "s_dominates_t": true,
+    "s_strict": false,
+    "t_dominates_s": true,
+    "incomparable": false,
+    "profile_s": [
+     1.0
+    ],
+    "profile_t": [
+     1.0
+    ]
+   }
+  },
+  "beatdown": {
+   "s": [
+    0.0
+   ],
+   "t": [
+    1.0
+   ],
+   "u": [
+    1.0
+   ],
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": true,
+    "incomparable": false,
+    "profile_s": [
+     0.0
+    ],
+    "profile_t": [
+     1.0
+    ]
+   },
+   "compare_u_s": {
+    "s_dominates_t": true,
+    "s_strict": true,
+    "t_dominates_s": false,
+    "incomparable": false,
+    "profile_s": [
+     1.0
+    ],
+    "profile_t": [
+     0.0
+    ]
+   }
+  },
+  "hybrid": {
+   "s": [
+    0.0,
+    1.0,
+    1.0
+   ],
+   "t": [
+    1.0,
+    0.0,
+    1.0
+   ],
+   "u": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": false,
+    "incomparable": true,
+    "profile_s": [
+     0.0,
+     1.0,
+     1.0
+    ],
+    "profile_t": [
+     1.0,
+     0.0,
+     1.0
+    ]
+   },
+   "compare_u_s": {
+    "s_dominates_t": true,
+    "s_strict": true,
+    "t_dominates_s": false,
+    "incomparable": false,
+    "profile_s": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "profile_t": [
+     0.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "model_flip": {
+   "combo_s_gt_t": true,
+   "beatdown_t_gt_s": true,
+   "hybrid_incomparable": true,
+   "hybrid_interval_s": {
+    "min": 0.0,
+    "max": 1.0,
+    "n_opponent_strategies": 3
+   },
+   "hybrid_interval_t": {
+    "min": 0.0,
+    "max": 1.0,
+    "n_opponent_strategies": 3
+   }
+  }
+ },
+ "r2_fixed_deck": {
+  "combo_heavy": {
+   "deck": [
+    "combo",
+    "combo",
+    "attack"
+   ],
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": false,
+    "incomparable": true,
+    "profile_s": [
+     0.666667,
+     0.666667,
+     1.0,
+     1.0
+    ],
+    "profile_t": [
+     0.333333,
+     1.0,
+     0.333333,
+     1.0
+    ]
+   },
+   "interval_s": {
+    "min": 0.6666666666666666,
+    "max": 1.0,
+    "n_opponent_strategies": 4
+   },
+   "interval_t": {
+    "min": 0.3333333333333333,
+    "max": 1.0,
+    "n_opponent_strategies": 4
+   },
+   "maximin_s": 0.6666666666666666,
+   "maximin_t": 0.3333333333333333
+  },
+  "attack_heavy": {
+   "deck": [
+    "combo",
+    "attack",
+    "attack"
+   ],
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": false,
+    "incomparable": true,
+    "profile_s": [
+     0.333333,
+     0.333333,
+     1.0,
+     1.0
+    ],
+    "profile_t": [
+     0.666667,
+     1.0,
+     0.666667,
+     1.0
+    ]
+   },
+   "interval_s": {
+    "min": 0.3333333333333333,
+    "max": 1.0,
+    "n_opponent_strategies": 4
+   },
+   "interval_t": {
+    "min": 0.6666666666666666,
+    "max": 1.0,
+    "n_opponent_strategies": 4
+   },
+   "maximin_s": 0.3333333333333333,
+   "maximin_t": 0.6666666666666666
+  },
+  "flip_between_decks": true
+ },
+ "lp_card": {
+  "solo_passive": {
+   "s": {
+    "outcomes": [
+     "lose",
+     "win"
+    ],
+    "win_prob": 1.0,
+    "guaranteed_win_prob": 1.0,
+    "sure_win": true
+   },
+   "t": {
+    "outcomes": [
+     "lose",
+     "win"
+    ],
+    "win_prob": 1.0,
+    "guaranteed_win_prob": 1.0,
+    "sure_win": true
+   },
+   "lp2_F": {
+    "outcomes": [
+     "lose",
+     "win"
+    ],
+    "win_prob": 1.0,
+    "guaranteed_win_prob": 1.0,
+    "sure_win": true
+   },
+   "lp4_F": {
+    "outcomes": [
+     "lose",
+     "win"
+    ],
+    "win_prob": 1.0,
+    "guaranteed_win_prob": 1.0,
+    "sure_win": true
+   }
+  },
+  "burn_opponent": {
+   "compare_s_t": {
+    "s_dominates_t": false,
+    "s_strict": false,
+    "t_dominates_s": true,
+    "incomparable": false,
+    "profile_s": [
+     0.0,
+     1.0
+    ],
+    "profile_t": [
+     1.0,
+     1.0
+    ]
+   },
+   "interval_s": {
+    "min": 0.0,
+    "max": 1.0,
+    "n_opponent_strategies": 2
+   },
+   "interval_t": {
+    "min": 1.0,
+    "max": 1.0,
+    "n_opponent_strategies": 2
+   }
+  }
+ },
+ "duplicates": {
+  "single_starter_N5_h2": [
+   {
+    "copies": 0,
+    "win_prob": 0.0
+   },
+   {
+    "copies": 1,
+    "win_prob": 0.4,
+    "marginal": 0.4
+   },
+   {
+    "copies": 2,
+    "win_prob": 0.7,
+    "marginal": 0.3
+   },
+   {
+    "copies": 3,
+    "win_prob": 0.9,
+    "marginal": 0.2
+   }
+  ],
+  "synergy_N6_h2": [
+   {
+    "nA": 1,
+    "nB": 1,
+    "win_prob": 0.066667,
+    "marginal_add_A": 0.066667
+   },
+   {
+    "nA": 1,
+    "nB": 2,
+    "win_prob": 0.133333,
+    "marginal_add_A": 0.133333
+   },
+   {
+    "nA": 1,
+    "nB": 3,
+    "win_prob": 0.2,
+    "marginal_add_A": 0.2
+   }
+  ],
+  "synergy_marginal_grows_with_nB": true
+ },
+ "loops_equiv": {
+  "noop": {
+   "outcomes": [
+    "lose"
+   ],
+   "win_prob": 0.0,
+   "guaranteed_win_prob": 0.0,
+   "sure_win": false
+  },
+  "gain0": {
+   "outcomes": [
+    "lose",
+    "win"
+   ],
+   "win_prob": 1.0,
+   "guaranteed_win_prob": 1.0,
+   "sure_win": true
+  },
+  "gain1": {
+   "outcomes": [
+    "lose",
+    "win"
+   ],
+   "win_prob": 1.0,
+   "guaranteed_win_prob": 1.0,
+   "sure_win": true
+  },
+  "gain_G0_vs_G1_bisimilar": false,
+  "noop_A_vs_LOSE_bisimilar": false,
+  "note": "productive repeat G0->G1 is not merged; no-op self-loop has no win"
+ },
+ "hidden_info": {
+  "observed_best": 0.5,
+  "prophet_best": 1.0,
+  "obs_key_shared": true,
+  "prophet_exploits_hidden": true
+ }
+}

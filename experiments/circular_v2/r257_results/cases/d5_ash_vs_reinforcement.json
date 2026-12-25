@@ -1,0 +1,447 @@
+{
+ "name": "d5_ash_vs_reinforcement",
+ "title": "D5 灰流丽 vs opponent 增援",
+ "question": "discard from hand negates the effect activation of 增援",
+ "inputs": {
+  "hand": [
+   14558127,
+   13090893,
+   13090893,
+   13090893,
+   13090893
+  ],
+  "opp_hand": [
+   32807846,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "pass": true
+   },
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 1,
+    "prefix": "activate:c32807846"
+   },
+   {
+    "name": "SELECT_PLACE",
+    "player": 1,
+    "prefix": "place:"
+   },
+   {
+    "name": "SELECT_CHAIN",
+    "player": 0,
+    "prefix": "chain:0:c14558127"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   39,
+   32
+  ],
+  "turn": 1,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     14558127,
+     13090893,
+     13090893,
+     13090893,
+     13090893
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     32807846,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   39,
+   32
+  ],
+  "turn": 3,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     13090893,
+     13090893,
+     13090893,
+     13090893
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [
+     14558127
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [
+     32807846
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   0
+  ],
+  "zone_count_delta": {
+   "0": {
+    "hand": -1,
+    "grave": 1
+   },
+   "1": {
+    "hand": -1,
+    "grave": 1
+   }
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "pass": true
+  },
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 1,
+   "prefix": "activate:c32807846"
+  },
+  {
+   "name": "SELECT_PLACE",
+   "player": 1,
+   "prefix": "place:"
+  },
+  {
+   "name": "SELECT_CHAIN",
+   "player": 0,
+   "prefix": "chain:0:c14558127"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": null,
+   "labels": [
+    "summon:c14558127:2:0",
+    "summon:c13090893:2:1",
+    "summon:c13090893:2:2",
+    "summon:c13090893:2:3",
+    "summon:c13090893:2:4",
+    "mset:c14558127:2:0",
+    "mset:c13090893:2:1",
+    "mset:c13090893:2:2",
+    "mset:c13090893:2:3",
+    "mset:c13090893:2:4",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "activate:c32807846:2:0:d0",
+   "note": null,
+   "labels": [
+    "sset:c32807846:2:0",
+    "activate:c32807846:2:0:d0",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 1,
+   "chosen": "place:1/8/0",
+   "note": null,
+   "labels": [
+    "place:1/8/0",
+    "place:1/8/1",
+    "place:1/8/2",
+    "place:1/8/3",
+    "place:1/8/4"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "chain:0:c14558127:d0:2:0",
+   "note": null,
+   "labels": [
+    "chain:0:c14558127:d0:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c13090893:2:2",
+    "summon:c13090893:2:3",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c13090893:2:2",
+    "mset:c13090893:2:3",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "move",
+   "code": 32807846,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 8,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 0
+  },
+  {
+   "kind": "chain_activate",
+   "code": 32807846,
+   "controller": 1,
+   "desc_code": 0
+  },
+  {
+   "kind": "chain_activate",
+   "code": 14558127,
+   "controller": 0,
+   "desc_code": 0
+  },
+  {
+   "kind": "move",
+   "code": 14558127,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 16512
+  },
+  {
+   "kind": "chain_disabled"
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "move",
+   "code": 32807846,
+   "from": {
+    "player": 1,
+    "location": 8,
+    "sequence": 0,
+    "position": 5
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 1024
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 2,
+  "chain_end": 1,
+  "negate_effect": 1,
+  "new_phase": 8,
+  "new_turn": 2,
+  "resolve": 2,
+  "send_grave": 2,
+  "summon": 1
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": true,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: chain_disabled, no Warrior added, 灰流丽 to GY",
+ "checks": {
+  "effect_negated": true,
+  "not_activation_negated": true,
+  "chain_disabled_event": true,
+  "search_blocked": true,
+  "opp_hand_4": true,
+  "ash_in_grave": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "negation_event",
+  "opponent_turn_interaction"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

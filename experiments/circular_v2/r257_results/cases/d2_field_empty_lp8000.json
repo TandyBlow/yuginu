@@ -1,0 +1,3072 @@
+{
+ "name": "d2_field_empty_lp8000",
+ "title": "D2 3 Blue-Eyes field vs empty LP 8000",
+ "question": "direct attacks: ATK vs opponent LP",
+ "inputs": {
+  "hand": [
+   13090893,
+   13090893,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_hand": [],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [
+   {
+    "code": 89631139,
+    "position": 1,
+    "sequence": 0
+   },
+   {
+    "code": 89631139,
+    "position": 1,
+    "sequence": 1
+   },
+   {
+    "code": 89631139,
+    "position": 1,
+    "sequence": 2
+   }
+  ],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": 8000,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "prefix": "to_bp"
+   },
+   {
+    "name": "SELECT_BATTLECMD",
+    "player": 0,
+    "prefix": "attack:c89631139:0"
+   },
+   {
+    "name": "SELECT_BATTLECMD",
+    "player": 0,
+    "prefix": "attack:c89631139:1"
+   },
+   {
+    "name": "SELECT_BATTLECMD",
+    "player": 0,
+    "prefix": "attack:c89631139:2"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   33,
+   40
+  ],
+  "turn": 1,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     13090893,
+     13090893,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    },
+    {
+     "sequence": 1,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    },
+    {
+     "sequence": 2,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   -1000
+  ],
+  "deck_counts": [
+   33,
+   40
+  ],
+  "turn": 36,
+  "phase": 4,
+  "turn_player": 1,
+  "zones": {
+   "0": {
+    "hand": [
+     13090893,
+     13090893,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 89631139,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    },
+    {
+     "sequence": 1,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    },
+    {
+     "sequence": 2,
+     "atk": 3000,
+     "defense": 2500,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   -9000
+  ],
+  "zone_count_delta": {
+   "0": {},
+   "1": {}
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "prefix": "to_bp"
+  },
+  {
+   "name": "SELECT_BATTLECMD",
+   "player": 0,
+   "prefix": "attack:c89631139:0"
+  },
+  {
+   "name": "SELECT_BATTLECMD",
+   "player": 0,
+   "prefix": "attack:c89631139:1"
+  },
+  {
+   "name": "SELECT_BATTLECMD",
+   "player": 0,
+   "prefix": "attack:c89631139:2"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_bp",
+   "note": null,
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_BATTLECMD",
+   "player": 0,
+   "chosen": "attack:c89631139:0",
+   "note": null,
+   "labels": [
+    "attack:c89631139:0",
+    "attack:c89631139:1",
+    "attack:c89631139:2",
+    "to_m2",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_BATTLECMD",
+   "player": 0,
+   "chosen": "attack:c89631139:1",
+   "note": null,
+   "labels": [
+    "attack:c89631139:1",
+    "attack:c89631139:2",
+    "to_m2",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_BATTLECMD",
+   "player": 0,
+   "chosen": "attack:c89631139:2",
+   "note": null,
+   "labels": [
+    "attack:c89631139:2",
+    "to_m2",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_BATTLECMD",
+   "player": 0,
+   "chosen": "to_m2",
+   "note": "auto",
+   "labels": [
+    "to_m2",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c13090893:2:0",
+    "summon:c13090893:2:1",
+    "summon:c89631139:2:2",
+    "summon:c89631139:2:3",
+    "summon:c89631139:2:4",
+    "reposition:c89631139:4:0",
+    "reposition:c89631139:4:1",
+    "reposition:c89631139:4:2",
+    "mset:c13090893:2:0",
+    "mset:c13090893:2:1",
+    "mset:c89631139:2:2",
+    "mset:c89631139:2:3",
+    "mset:c89631139:2:4",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "attack"
+  },
+  {
+   "kind": "battle"
+  },
+  {
+   "kind": "damage",
+   "player": 1,
+   "amount": 3000
+  },
+  {
+   "kind": "attack"
+  },
+  {
+   "kind": "battle"
+  },
+  {
+   "kind": "damage",
+   "player": 1,
+   "amount": 3000
+  },
+  {
+   "kind": "attack"
+  },
+  {
+   "kind": "battle"
+  },
+  {
+   "kind": "damage",
+   "player": 1,
+   "amount": 3000
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  },
+  {
+   "kind": "win",
+   "player": 0,
+   "reason": 1
+  }
+ ],
+ "event_counts": {
+  "attack_declared": 3,
+  "battle": 3,
+  "damage": 3,
+  "new_phase": 142,
+  "new_turn": 35,
+  "win": 273
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: 3 direct = 9000 >= 8000 -> win; direct attacks only if field empty",
+ "checks": {
+  "damage_9000": true,
+  "win_player_0": true,
+  "opp_lp_le_zero": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "combat_win_condition"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

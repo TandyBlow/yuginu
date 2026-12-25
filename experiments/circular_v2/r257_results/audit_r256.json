@@ -1,0 +1,812 @@
+{
+ "chain": {
+  "evaluate": {
+   "file": "experiments/circular_v2/r256/evaluate.py",
+   "line": 9
+  },
+  "is_startup": {
+   "file": "experiments/circular_v2/r256/eval_slots.py",
+   "line": 11
+  },
+  "build_classes": {
+   "file": "experiments/circular_v2/r256/eval_slots.py",
+   "line": 27
+  },
+  "active_tactics": {
+   "file": "experiments/circular_v2/r256/eval_slots.py",
+   "line": 15
+  },
+  "alloc": {
+   "file": "experiments/circular_v2/r256/eval_slots.py",
+   "line": 84
+  },
+  "card_sem": {
+   "file": "experiments/circular_v2/r256/eval_sem.py",
+   "line": 12
+  },
+  "analytic": {
+   "file": "experiments/circular_v2/r256/eval_sem.py",
+   "line": 83
+  },
+  "metric_vec": {
+   "file": "experiments/circular_v2/r256/search.py",
+   "line": 10
+  },
+  "Search._score": {
+   "file": "experiments/circular_v2/r256/search.py",
+   "line": 92
+  },
+  "Search._neighbors": {
+   "file": "experiments/circular_v2/r256/search.py",
+   "line": 95
+  },
+  "Search.climb": {
+   "file": "experiments/circular_v2/r256/search.py",
+   "line": 134
+  },
+  "priority_pool": {
+   "file": "experiments/circular_v2/r256/deckspace.py",
+   "line": 46
+  },
+  "make_seed": {
+   "file": "experiments/circular_v2/r256/deckspace.py",
+   "line": 62
+  },
+  "category": {
+   "file": "experiments/circular_v2/r256/tactics.py",
+   "line": 24
+  },
+  "explain_deck": {
+   "file": "experiments/circular_v2/r256/explain.py",
+   "line": 11
+  },
+  "pipeline.build": {
+   "file": "experiments/circular_v2/r256/pipeline.py",
+   "line": 37
+  },
+  "STARTUP_TAGS": [
+   "search",
+   "xyz_summon",
+   "revive",
+   "summon_deck",
+   "destroy",
+   "draw",
+   "set_szone",
+   "negate",
+   "removal",
+   "granted_negate"
+  ]
+ },
+ "handtraps": {
+  "cards": {
+   "14558127": {
+    "name": "灰流丽",
+    "pos": 21,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "23434538": {
+    "name": "增殖的G",
+    "pos": 22,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "67750322": {
+    "name": "骷髅大王",
+    "pos": 9,
+    "part": 9,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "84192580": {
+    "name": "欢聚友伴·抖抖海月水母",
+    "pos": 10,
+    "part": 9,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": false,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "87988305": {
+    "name": "怨念之邪恶灵",
+    "pos": 19,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": true,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [
+     "TO_GRAVE"
+    ],
+    "move_ops": [
+     "revive",
+     "to_hand"
+    ]
+   },
+   "88240999": {
+    "name": "决战兵器之影灵衣",
+    "pos": 20,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": true,
+    "negate": false,
+    "removal": true,
+    "trigger_events": [],
+    "move_ops": [
+     "destroy"
+    ]
+   },
+   "73642296": {
+    "name": "屋敷童",
+    "pos": 23,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "94145021": {
+    "name": "小丑与锁鸟",
+    "pos": 24,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   },
+   "97268402": {
+    "name": "效果遮蒙者",
+    "pos": 25,
+    "part": 1,
+    "hand_trap": true,
+    "has_actions": false,
+    "negate": true,
+    "removal": false,
+    "trigger_events": [],
+    "move_ops": []
+   }
+  },
+  "A_handtrap_counts": {
+   "67750322": 2,
+   "84192580": 1,
+   "87988305": 3,
+   "88240999": 1
+  },
+  "A_seed_handtrap_counts": {
+   "67750322": 1,
+   "84192580": 1,
+   "66102515": 3,
+   "87988305": 3,
+   "88240999": 3,
+   "14558127": 1,
+   "23434538": 1,
+   "73642296": 1,
+   "94145021": 1,
+   "97268402": 0
+  },
+  "first10_recipients_non_capped": [
+   [
+    80965043,
+    "斩机 加武",
+    4
+   ],
+   [
+    53577438,
+    "斩机 纳布拉",
+    5
+   ],
+   [
+    89743495,
+    "斩机 除武",
+    6
+   ],
+   [
+    67750322,
+    "骷髅大王",
+    9
+   ],
+   [
+    84192580,
+    "欢聚友伴·抖抖海月水母",
+    10
+   ],
+   [
+    13173832,
+    "转生炎兽 狼獾",
+    12
+   ],
+   [
+    16188701,
+    "调试瓢虫女郎",
+    13
+   ],
+   [
+    16684346,
+    "代理马",
+    14
+   ],
+   [
+    20455229,
+    "防火防守者",
+    15
+   ],
+   [
+    57160136,
+    "电脑网挖矿",
+    17
+   ]
+  ],
+  "top_k": 10,
+  "counterfactual_replace_87988305_88240999_by_14558127_23434538": {
+   "base_vec": {
+    "target": 0.319806,
+    "startup": 0.426861,
+    "handtrap": 0.639311,
+    "robust": 0.068985,
+    "routes": 4.270237,
+    "caps": 2.721961,
+    "extra_used": 3.115635,
+    "dup": 0.35602,
+    "bricks": 0.0
+   },
+   "alt_vec": {
+    "target": 0.319806,
+    "startup": 0.426861,
+    "handtrap": 0.639311,
+    "robust": 0.068985,
+    "routes": 4.270237,
+    "caps": 2.721961,
+    "extra_used": 3.115635,
+    "dup": 0.35602,
+    "bricks": 0.0
+   },
+   "ranked_keys_equal": true,
+   "diff_keys": [
+    "/D/cards",
+    "/D/event_type_union",
+    "/E/compromise/prob_has_any_action",
+    "/analytic/compromise/prob_has_any_action",
+    "/analytic/handtraps/cards",
+    "/analytic/handtraps/event_type_union"
+   ]
+  }
+ },
+ "single_search_startup": {
+  "startup_tags": [
+   "search",
+   "xyz_summon",
+   "revive",
+   "summon_deck",
+   "destroy",
+   "draw",
+   "set_szone",
+   "negate",
+   "removal",
+   "granted_negate"
+  ],
+  "pseudo_one_tactics": [
+   {
+    "id": "r256-81e6632f58ec",
+    "tags": [
+     "search"
+    ],
+    "steps": [
+     {
+      "op": "activate",
+      "card": 57160136,
+      "effect": "e1",
+      "costs": [
+       {
+        "cid": 3723262,
+        "zone": "HAND"
+       }
+      ],
+      "search": [
+       3723262
+      ]
+     }
+    ],
+    "E": []
+   }
+  ],
+  "A_startup": 0.426861,
+  "A_startup_category": {
+   "pseudo_one": 0.12494528941897363,
+   "two_card": 0.3372314622314622
+  },
+  "A_startup_without_search_tag": 0.337231,
+  "A_startup_without_pseudo_tactic": 0.337231,
+  "search_only_contribution": 0.08963,
+  "A_prob_any_tactic": 0.427021,
+  "A_prob_no_tactic": 0.572979
+ },
+ "bricks": {
+  "brick_rule": "hand_trap=False and has_actions=False and normal_summonable=False and self_special=False",
+  "A_brick_cards": [],
+  "A_unidentified_cards": [
+   [
+    52354896,
+    3,
+    "斩机 乘武",
+    false,
+    true,
+    true
+   ]
+  ],
+  "A_prob_any_brick": 0.0,
+  "A_prob_no_tactic": 0.572979,
+  "A_prob_no_full_but_compromise": 0.572979,
+  "A_prob_has_usable_card": 1.0,
+  "A_prob_has_any_action": 0.999991,
+  "note": "brick is a per-card semantic flag, not a hand-level reachability fact; handtrap cards are never brick even with no opponent event"
+ },
+ "part_b": {
+  "copy_counts": {
+   "groups": {
+    "target": 8
+   },
+   "equation": {
+    "cid": 14025912,
+    "name": "斩机方程式",
+    "rows": [
+     {
+      "copies": 0,
+      "vec": {
+       "target": 0.097978,
+       "startup": 0.426861,
+       "handtrap": 0.783428,
+       "robust": 0.068985,
+       "routes": 3.552244,
+       "caps": 1.768442,
+       "extra_used": 2.893807,
+       "dup": 0.35602,
+       "bricks": 0.0
+      }
+     },
+     {
+      "copies": 1,
+      "vec": {
+       "target": 0.296267,
+       "startup": 0.426861,
+       "handtrap": 0.74178,
+       "robust": 0.068985,
+       "routes": 4.205666,
+       "caps": 2.621924,
+       "extra_used": 3.092096,
+       "dup": 0.335333,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.198289,
+       "startup": 0.0,
+       "handtrap": -0.041648,
+       "routes": 0.653422
+      }
+     },
+     {
+      "copies": 2,
+      "vec": {
+       "target": 0.31809,
+       "startup": 0.426861,
+       "handtrap": 0.693961,
+       "robust": 0.068985,
+       "routes": 4.266254,
+       "caps": 2.714733,
+       "extra_used": 3.11392,
+       "dup": 0.335333,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.021823,
+       "startup": 0.0,
+       "handtrap": -0.047819,
+       "routes": 0.060588
+      }
+     },
+     {
+      "copies": 3,
+      "vec": {
+       "target": 0.319806,
+       "startup": 0.426861,
+       "handtrap": 0.639311,
+       "robust": 0.068985,
+       "routes": 4.270237,
+       "caps": 2.721961,
+       "extra_used": 3.115635,
+       "dup": 0.35602,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.001716,
+       "startup": 0.0,
+       "handtrap": -0.05465,
+       "routes": 0.003983
+      }
+     }
+    ]
+   },
+   "joubu": {
+    "cid": 52354896,
+    "name": "斩机 乘武",
+    "rows": [
+     {
+      "copies": 0,
+      "vec": {
+       "target": 0.304141,
+       "startup": 0.426063,
+       "handtrap": 0.783428,
+       "robust": 0.068985,
+       "routes": 4.245088,
+       "caps": 2.659272,
+       "extra_used": 3.090487,
+       "dup": 0.35602,
+       "bricks": 0.0
+      }
+     },
+     {
+      "copies": 1,
+      "vec": {
+       "target": 0.3102,
+       "startup": 0.426446,
+       "handtrap": 0.74178,
+       "robust": 0.068985,
+       "routes": 4.255524,
+       "caps": 2.683736,
+       "extra_used": 3.100923,
+       "dup": 0.335333,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.006059,
+       "startup": 0.000383,
+       "handtrap": -0.041648,
+       "routes": 0.010436
+      }
+     },
+     {
+      "copies": 2,
+      "vec": {
+       "target": 0.315393,
+       "startup": 0.426701,
+       "handtrap": 0.693961,
+       "robust": 0.068985,
+       "routes": 4.263781,
+       "caps": 2.704494,
+       "extra_used": 3.10918,
+       "dup": 0.335333,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.005193,
+       "startup": 0.000255,
+       "handtrap": -0.047819,
+       "routes": 0.008257
+      }
+     },
+     {
+      "copies": 3,
+      "vec": {
+       "target": 0.319806,
+       "startup": 0.426861,
+       "handtrap": 0.639311,
+       "robust": 0.068985,
+       "routes": 4.270237,
+       "caps": 2.721961,
+       "extra_used": 3.115635,
+       "dup": 0.35602,
+       "bricks": 0.0
+      },
+      "delta_from_prev": {
+       "target": 0.004413,
+       "startup": 0.00016,
+       "handtrap": -0.05465,
+       "routes": 0.006456
+      }
+     }
+    ]
+   },
+   "joubu_slot_matches": {
+    "05728f6203cce85f": [
+     "H:match"
+    ],
+    "f6ed642ec9af8173": [
+     "D:match"
+    ],
+    "18934949e56550c0": [
+     "D:match"
+    ],
+    "f0a66fdad962f945": [
+     "H:match",
+     "D:match"
+    ],
+    "c7c0639bf6e20348": [
+     "H:match",
+     "D:match"
+    ],
+    "64cd365b110a6869": [
+     "D:match"
+    ],
+    "265acb64a083b1e1": [
+     "H:match",
+     "D:match"
+    ],
+    "4e44284cd718c833": [
+     "H:match",
+     "D:match"
+    ],
+    "b8cbf10fd7e5a45d": [
+     "H:match",
+     "D:match"
+    ],
+    "05f54110b2774651": [
+     "H:match",
+     "D:match"
+    ],
+    "24c7a01a367dd516": [
+     "D:match"
+    ],
+    "a25bb733672cd88d": [
+     "H:match",
+     "D:match"
+    ],
+    "e925e64756af9de7": [
+     "H:match",
+     "D:match"
+    ],
+    "r256-81e6632f58ec": [
+     "H:match"
+    ],
+    "r256-c1cccfceb561": [
+     "D:match"
+    ]
+   },
+   "equation_named_D_tactics": [
+    "05728f6203cce85f",
+    "f0fdd791539507bb",
+    "f6ed642ec9af8173",
+    "5567386a7a727011",
+    "23ffbe32c0c7360e",
+    "4a345ead0911c220"
+   ]
+  },
+  "route_duplicates": {
+   "expected_routes": 4.270237,
+   "expected_distinct_endpoint_signatures": 3.640634,
+   "ratio": 1.1729,
+   "prob_hands_with_same_endpoint_repeat": 0.279831,
+   "tactics_per_endpoint": {
+    "(88021907, 'G3', 17946349, 17946349, (88021907,))": [
+     "05728f6203cce85f",
+     "f0fdd791539507bb",
+     "f6ed642ec9af8173",
+     "18934949e56550c0",
+     "5567386a7a727011",
+     "a4fb35497b4cb462",
+     "23ffbe32c0c7360e",
+     "4a345ead0911c220"
+    ],
+    "(None, None, None, None, ())": [
+     "r256-81e6632f58ec",
+     "r256-c1cccfceb561"
+    ]
+   },
+   "example_hand": [
+    36521307,
+    16360142,
+    17946349,
+    3723262,
+    13090893
+   ],
+   "example_hits": [
+    "05728f6203cce85f",
+    "f0fdd791539507bb",
+    "f6ed642ec9af8173",
+    "18934949e56550c0",
+    "a4fb35497b4cb462",
+    "f0a66fdad962f945",
+    "c7c0639bf6e20348",
+    "64cd365b110a6869",
+    "265acb64a083b1e1",
+    "4e44284cd718c833",
+    "b8cbf10fd7e5a45d",
+    "05f54110b2774651",
+    "24c7a01a367dd516",
+    "a25bb733672cd88d",
+    "e925e64756af9de7",
+    "r256-c1cccfceb561"
+   ],
+   "example_distinct_endpoints": 12,
+   "note": "endpoint signature = (goal target, level, granted_by, material, E); R25.6 never computes successor states, so count is witness count"
+  },
+  "coverage_bias": {
+   "human_main_copies_in_pool": 26,
+   "human_main_outside_pool": [
+    [
+     10045474,
+     2,
+     "无限泡影"
+    ],
+    [
+     25311006,
+     1,
+     "三战之才"
+    ],
+    [
+     30118811,
+     3,
+     "备份员@火灵天星"
+    ],
+    [
+     42141493,
+     2,
+     "欢聚友伴·茸茸长尾山雀"
+    ],
+    [
+     59438930,
+     2,
+     "幽鬼兔"
+    ],
+    [
+     65681983,
+     1,
+     "抹杀之指名者"
+    ],
+    [
+     86605184,
+     1,
+     "防火守护者"
+    ],
+    [
+     89558743,
+     2,
+     "小世界现象"
+    ]
+   ],
+   "human_extra_copies_in_pool": 4,
+   "tactics_named_support_in_human": 19,
+   "tactics_with_E_in_human_extra": 12,
+   "tactics_total": 20,
+   "reported_handtrap_prob": 0.8506,
+   "handtrap_prob_if_impermanence_counted": 0.9,
+   "brick_and_unidentified_cards": [
+    [
+     10045474,
+     2,
+     "无限泡影",
+     true,
+     true,
+     false
+    ],
+    [
+     25311006,
+     1,
+     "三战之才",
+     true,
+     true,
+     false
+    ]
+   ],
+   "reported_bricks": 0.3376,
+   "note": "无限泡影 (10045474) is in the human deck, outside the small pool, and its semantic flag is hand_trap=False/brick=True"
+  },
+  "lexicographic": {
+   "axes_target": [
+    "target",
+    "startup",
+    "handtrap",
+    "robust",
+    "routes",
+    "caps",
+    "extra_used"
+   ],
+   "base": {
+    "target": 0.319806,
+    "startup": 0.426861,
+    "handtrap": 0.639311,
+    "robust": 0.068985,
+    "routes": 4.270237,
+    "caps": 2.721961,
+    "extra_used": 3.115635,
+    "dup": 0.35602,
+    "bricks": 0.0
+   },
+   "equation_2_vs_3": {
+    "vec_2": {
+     "target": 0.31809,
+     "startup": 0.426861,
+     "handtrap": 0.693961,
+     "robust": 0.068985,
+     "routes": 4.266254,
+     "caps": 2.714733,
+     "extra_used": 3.11392,
+     "dup": 0.335333,
+     "bricks": 0.0
+    },
+    "vec_3": {
+     "target": 0.319806,
+     "startup": 0.426861,
+     "handtrap": 0.639311,
+     "robust": 0.068985,
+     "routes": 4.270237,
+     "caps": 2.721961,
+     "extra_used": 3.115635,
+     "dup": 0.35602,
+     "bricks": 0.0
+    },
+    "delta": {
+     "target": 0.001716,
+     "handtrap": -0.05465,
+     "routes": 0.003983,
+     "startup": 0.0
+    }
+   },
+   "joubu_2_vs_3": {
+    "vec_2": {
+     "target": 0.315393,
+     "startup": 0.426701,
+     "handtrap": 0.693961,
+     "robust": 0.068985,
+     "routes": 4.263781,
+     "caps": 2.704494,
+     "extra_used": 3.10918,
+     "dup": 0.335333,
+     "bricks": 0.0
+    },
+    "vec_3": {
+     "target": 0.319806,
+     "startup": 0.426861,
+     "handtrap": 0.639311,
+     "robust": 0.068985,
+     "routes": 4.270237,
+     "caps": 2.721961,
+     "extra_used": 3.115635,
+     "dup": 0.35602,
+     "bricks": 0.0
+    },
+    "delta": {
+     "target": 0.004413,
+     "handtrap": -0.05465,
+     "routes": 0.006456,
+     "startup": 0.00016
+    }
+   },
+   "pareto_extreme_trade": {
+    "best_target_vec": {
+     "target": 0.3154,
+     "startup": 0.4267,
+     "handtrap": 0.7418,
+     "routes": 4.2638,
+     "caps": 2.7045
+    },
+    "best_handtrap_vec": {
+     "target": 0.2891,
+     "startup": 0.4238,
+     "handtrap": 0.8773,
+     "routes": 4.1729,
+     "caps": 2.5948
+    }
+   },
+   "note": "target is first key in AXES['target']; climb accepts any lexicographic strict improvement, so tiny target gains trade against handtrap/robust/routes without compensation"
+  }
+ }
+}

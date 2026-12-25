@@ -1,0 +1,452 @@
+{
+ "name": "d3_heatsoul_lp1500_extrasummon",
+ "title": "D3 Heatsoul lp1500_extrasummon",
+ "question": "pay 1000 LP -> draw 1; LP<=2000 after pay -> banish + Link<=3 Cyberse",
+ "inputs": {
+  "hand": [
+   89631139,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_hand": [],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [
+   {
+    "code": 61245672,
+    "position": 1,
+    "sequence": 0
+   }
+  ],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": 1500,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "prefix": "activate:c61245672:4:0"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   1500,
+   8000
+  ],
+  "deck_counts": [
+   31,
+   40
+  ],
+  "turn": 1,
+  "phase": 1,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [
+     {
+      "code": 61245672,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [
+     14812471,
+     88021907,
+     85692042,
+     14812471,
+     88021907,
+     85692042
+    ],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 2300,
+     "defense": 0,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   500,
+   8000
+  ],
+  "deck_counts": [
+   30,
+   40
+  ],
+  "turn": 4,
+  "phase": 4,
+  "turn_player": 1,
+  "zones": {
+   "0": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     20455229
+    ],
+    "mzone": [
+     {
+      "code": 14812471,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [
+     61245672
+    ],
+    "extra": [
+     14812471,
+     88021907,
+     85692042,
+     88021907,
+     85692042
+    ],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 5,
+     "atk": 500,
+     "defense": 0,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   -1000,
+   0
+  ],
+  "zone_count_delta": {
+   "0": {
+    "hand": 1,
+    "banished": 1,
+    "extra": -1
+   },
+   "1": {}
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "prefix": "activate:c61245672:4:0"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c61245672:d979930752:4:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "chain:0:c61245672:d979930752:4:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "activate:c61245672:4:0:d979930752",
+   "note": null,
+   "labels": [
+    "activate:c61245672:4:0:d979930752",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_YESNO",
+   "player": 0,
+   "chosen": "yes:d979930753",
+   "note": "auto",
+   "labels": [
+    "yes:d979930753",
+    "no:d979930753"
+   ]
+  },
+  {
+   "prompt": "SELECT_CARD",
+   "player": 0,
+   "chosen": "select:c14812471@p0:64:3",
+   "note": "auto",
+   "labels": [
+    "select:c14812471@p0:64:3",
+    "select:c14812471@p0:64:0"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 0,
+   "chosen": "place:0/4/5",
+   "note": "auto",
+   "labels": [
+    "place:0/4/5",
+    "place:0/4/6"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c20455229:2:5",
+    "mset:c20455229:2:5",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "summon:c20455229:2:5",
+    "mset:c20455229:2:5",
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "chain_activate",
+   "code": 61245672,
+   "controller": 0,
+   "desc_code": 61245672
+  },
+  {
+   "kind": "pay_lp",
+   "player": 0,
+   "amount": 1000
+  },
+  {
+   "kind": "draw",
+   "player": 0,
+   "count": 1
+  },
+  {
+   "kind": "move",
+   "code": 61245672,
+   "from": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   },
+   "to": {
+    "player": 0,
+    "location": 32,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 64
+  },
+  {
+   "kind": "move",
+   "code": 14812471,
+   "from": {
+    "player": 0,
+    "location": 64,
+    "sequence": 3,
+    "position": 8
+   },
+   "to": {
+    "player": 0,
+    "location": 4,
+    "sequence": 5,
+    "position": 1
+   },
+   "reason": 2048
+  },
+  {
+   "kind": "spsummoning",
+   "code": 14812471
+  },
+  {
+   "kind": "spsummoned"
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 1,
+  "banish": 1,
+  "chain_end": 1,
+  "draw": 1,
+  "new_phase": 14,
+  "new_turn": 3,
+  "pay_lp": 1,
+  "resolve": 1,
+  "special_summon": 1,
+  "special_summon_attempt": 1,
+  "summon": 1
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: LP 8000 draw only; LP 1500 extra summon; LP 1000 pays to 0 and loses immediately",
+ "checks": {
+  "pay_lp_1000": true,
+  "draw_1": true,
+  "final_lp": true,
+  "extra_summoned": true,
+  "self_loss": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "resource_conversion",
+  "lp_win_condition"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

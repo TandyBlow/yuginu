@@ -200,4 +200,4 @@ PYTHONIOENCODING=utf-8 python -m pytest experiments/circular_v2/tests -q \
   > experiments/circular_v2/r257_results/test_log.txt
 ```
 
-测试结果（`r257_results/test_log.txt`）：**409 passed, 0 failed, 0 skipped（耗时 199.07s）**；其中本轮新增 `test_r257_*.py` 24 个测试单独运行 24 passed。未执行/跳过：无（0 skipped）。R25.6 冻结目录 `experiments/circular_v2/r256/` 与 `r256_results/` 在本次运行中保持未修改；工作区原有的 `r12_results/`、`r231_results/` 脏文件未被触碰。
+测试结果（`r257_results/test_log.txt`）：**409 passed, 0 failed, 0 skipped（耗时 211.58s）**；其中本轮新增 `test_r257_*.py` 24 个测试单独运行 24 passed。未执行/跳过：无（0 skipped）。R25.6 冻结目录 `experiments/circular_v2/r256/` 与 `r256_results/` 在本次运行中保持未修改；工作区原有的 `r12_results/`、`r231_results/` 脏文件未被触碰。

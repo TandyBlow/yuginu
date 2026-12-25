@@ -1,0 +1,619 @@
+{
+ "name": "d6_summon_negated",
+ "title": "D6 魔女的一击 after summon negation (神之宣告)",
+ "question": "summon negated by 神之宣告; is 魔女 offered and what does it destroy?",
+ "inputs": {
+  "hand": [
+   38339996,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_hand": [
+   89631139,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_mzone": [],
+  "opp_szone": [
+   {
+    "code": 41420027,
+    "position": 8,
+    "sequence": 0
+   }
+  ],
+  "mzone": [],
+  "szone": [
+   {
+    "code": 36458063,
+    "position": 8,
+    "sequence": 0
+   }
+  ],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "prefix": "summon:c38339996"
+   },
+   {
+    "name": "SELECT_PLACE",
+    "player": 0,
+    "prefix": "place:"
+   },
+   {
+    "name": "SELECT_CHAIN",
+    "player": 1,
+    "prefix": "chain:0:c41420027"
+   },
+   {
+    "name": "SELECT_CHAIN",
+    "player": 0,
+    "prefix": "chain:0:c36458063"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   34,
+   30
+  ],
+  "turn": 1,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     38339996,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [
+     {
+      "code": 36458063,
+      "position": 8,
+      "overlays": []
+     }
+    ],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [
+     {
+      "code": 41420027,
+      "position": 8,
+      "overlays": []
+     }
+    ],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   4000
+  ],
+  "deck_counts": [
+   34,
+   30
+  ],
+  "turn": 3,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [
+     38339996,
+     36458063
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     41420027
+    ],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   -4000
+  ],
+  "zone_count_delta": {
+   "0": {
+    "hand": -1,
+    "szone": -1,
+    "grave": 2
+   },
+   "1": {
+    "hand": -5,
+    "szone": -1,
+    "grave": 6
+   }
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "prefix": "summon:c38339996"
+  },
+  {
+   "name": "SELECT_PLACE",
+   "player": 0,
+   "prefix": "place:"
+  },
+  {
+   "name": "SELECT_CHAIN",
+   "player": 1,
+   "prefix": "chain:0:c41420027"
+  },
+  {
+   "name": "SELECT_CHAIN",
+   "player": 0,
+   "prefix": "chain:0:c36458063"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "summon:c38339996:2:0",
+   "note": null,
+   "labels": [
+    "summon:c38339996:2:0",
+    "mset:c38339996:2:0",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 0,
+   "chosen": "place:0/4/0",
+   "note": null,
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "chain:0:c41420027:d0:8:0",
+   "note": null,
+   "labels": [
+    "chain:0:c41420027:d0:8:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "chain:0:c36458063:d0:8:0",
+   "note": null,
+   "labels": [
+    "chain:0:c36458063:d0:8:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 1,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_bp",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "move",
+   "code": 38339996,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   },
+   "reason": 0
+  },
+  {
+   "kind": "summoning",
+   "code": 38339996
+  },
+  {
+   "kind": "pos_change",
+   "code": 41420027
+  },
+  {
+   "kind": "chain_activate",
+   "code": 41420027,
+   "controller": 1,
+   "desc_code": 0
+  },
+  {
+   "kind": "pay_lp",
+   "player": 1,
+   "amount": 4000
+  },
+  {
+   "kind": "move",
+   "code": 38339996,
+   "from": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   },
+   "to": {
+    "player": 0,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "move",
+   "code": 41420027,
+   "from": {
+    "player": 1,
+    "location": 8,
+    "sequence": 0,
+    "position": 5
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 0,
+    "position": 5
+   },
+   "reason": 1024
+  },
+  {
+   "kind": "chain_end"
+  },
+  {
+   "kind": "pos_change",
+   "code": 36458063
+  },
+  {
+   "kind": "chain_activate",
+   "code": 36458063,
+   "controller": 0,
+   "desc_code": 0
+  },
+  {
+   "kind": "move",
+   "code": 89631139,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 1,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "move",
+   "code": 89631139,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 2,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "move",
+   "code": 89631139,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 3,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "move",
+   "code": 89631139,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 4,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "move",
+   "code": 89631139,
+   "from": {
+    "player": 1,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 1,
+    "location": 16,
+    "sequence": 5,
+    "position": 5
+   },
+   "reason": 65
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "move",
+   "code": 36458063,
+   "from": {
+    "player": 0,
+    "location": 8,
+    "sequence": 0,
+    "position": 5
+   },
+   "to": {
+    "player": 0,
+    "location": 16,
+    "sequence": 1,
+    "position": 5
+   },
+   "reason": 1024
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 2,
+  "chain_end": 2,
+  "destroy": 6,
+  "new_phase": 8,
+  "new_turn": 2,
+  "pay_lp": 1,
+  "position_change": 2,
+  "resolve": 2,
+  "send_grave": 2,
+  "summon": 1,
+  "summon_attempt": 1
+ },
+ "negations": {
+  "summon_negated": true,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": [
+   38339996
+  ]
+ },
+ "math_prediction": "prediction: no chain_negated event; summoning without summoned; witch triggers on summon negation",
+ "checks": {
+  "summon_negated": true,
+  "activation_negated": true,
+  "effect_negated": true,
+  "chain_negated_event": true,
+  "chain_disabled_event": true,
+  "witch_offered": true,
+  "witch_activated": true,
+  "opp_lp_4000": true,
+  "opp_hand_destroyed": true,
+  "monster_sent_grave": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "negation_event",
+  "trigger_condition"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}

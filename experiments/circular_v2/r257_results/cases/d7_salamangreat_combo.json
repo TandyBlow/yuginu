@@ -1,0 +1,512 @@
+{
+ "name": "d7_salamangreat_combo",
+ "title": "D7 Salamangreat two-card combo",
+ "question": "summon 小妖 -> add 狼獾; 孔雀 self-specials when another Sala is summoned",
+ "inputs": {
+  "hand": [
+   11962031,
+   89662401,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_hand": [
+   89631139,
+   89631139,
+   89631139,
+   89631139,
+   89631139
+  ],
+  "opp_mzone": [],
+  "opp_szone": [],
+  "mzone": [],
+  "szone": [],
+  "grave": [],
+  "opp_grave": [],
+  "lp": null,
+  "opp_lp": null,
+  "script": [
+   {
+    "name": "SELECT_IDLECMD",
+    "player": 0,
+    "prefix": "summon:c11962031"
+   },
+   {
+    "name": "SELECT_PLACE",
+    "player": 0,
+    "prefix": "place:"
+   },
+   {
+    "name": "SELECT_EFFECTYN",
+    "player": 0,
+    "prefix": "yes:c11962031"
+   },
+   {
+    "name": "SELECT_CHAIN",
+    "player": 0,
+    "prefix": "chain:0:c89662401"
+   },
+   {
+    "name": "SELECT_CARD",
+    "player": 0,
+    "prefix": "select:c13173832"
+   }
+  ]
+ },
+ "initial_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   35,
+   30
+  ],
+  "turn": 1,
+  "phase": 4,
+  "turn_player": 0,
+  "zones": {
+   "0": {
+    "hand": [
+     11962031,
+     89662401,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [
+     9608555
+    ],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [],
+   "1": []
+  },
+  "chain": []
+ },
+ "final_state": {
+  "lp": [
+   8000,
+   8000
+  ],
+  "deck_counts": [
+   34,
+   30
+  ],
+  "turn": 2,
+  "phase": 4,
+  "turn_player": 1,
+  "zones": {
+   "0": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     13173832
+    ],
+    "mzone": [
+     {
+      "code": 11962031,
+      "position": 1,
+      "overlays": []
+     },
+     {
+      "code": 89662401,
+      "position": 1,
+      "overlays": []
+     }
+    ],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [
+     9608555
+    ],
+    "extra_faceup": []
+   },
+   "1": {
+    "hand": [
+     89631139,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "banished": [],
+    "extra": [],
+    "extra_faceup": []
+   }
+  },
+  "atkdef": {
+   "0": [
+    {
+     "sequence": 0,
+     "atk": 800,
+     "defense": 800,
+     "position": 1
+    },
+    {
+     "sequence": 1,
+     "atk": 1800,
+     "defense": 200,
+     "position": 1
+    }
+   ],
+   "1": []
+  },
+  "chain": []
+ },
+ "state_delta": {
+  "lp": [
+   0,
+   0
+  ],
+  "zone_count_delta": {
+   "0": {
+    "hand": -1,
+    "mzone": 2
+   },
+   "1": {}
+  }
+ },
+ "script": [
+  {
+   "name": "SELECT_IDLECMD",
+   "player": 0,
+   "prefix": "summon:c11962031"
+  },
+  {
+   "name": "SELECT_PLACE",
+   "player": 0,
+   "prefix": "place:"
+  },
+  {
+   "name": "SELECT_EFFECTYN",
+   "player": 0,
+   "prefix": "yes:c11962031"
+  },
+  {
+   "name": "SELECT_CHAIN",
+   "player": 0,
+   "prefix": "chain:0:c89662401"
+  },
+  {
+   "name": "SELECT_CARD",
+   "player": 0,
+   "prefix": "select:c13173832"
+  }
+ ],
+ "trace": [
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "summon:c11962031:2:0",
+   "note": null,
+   "labels": [
+    "summon:c11962031:2:0",
+    "summon:c89662401:2:1",
+    "mset:c11962031:2:0",
+    "mset:c89662401:2:1",
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 0,
+   "chosen": "place:0/4/0",
+   "note": null,
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_EFFECTYN",
+   "player": 0,
+   "chosen": "yes:c11962031",
+   "note": null,
+   "labels": [
+    "yes:c11962031",
+    "no:c11962031"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "chain:0:c89662401:d1434598416:2:0",
+   "note": null,
+   "labels": [
+    "chain:0:c89662401:d1434598416:2:0",
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_PLACE",
+   "player": 0,
+   "chosen": "place:0/4/1",
+   "note": "auto",
+   "labels": [
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ]
+  },
+  {
+   "prompt": "SELECT_POSITION",
+   "player": 0,
+   "chosen": "position:1",
+   "note": "auto",
+   "labels": [
+    "position:1",
+    "position:4"
+   ]
+  },
+  {
+   "prompt": "SELECT_CARD",
+   "player": 0,
+   "chosen": "select:c13173832@p0:1:0",
+   "note": null,
+   "labels": [
+    "select:c13173832@p0:1:0"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 0,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  },
+  {
+   "prompt": "SELECT_IDLECMD",
+   "player": 0,
+   "chosen": "to_ep",
+   "note": "auto",
+   "labels": [
+    "to_ep",
+    "shuffle_hand"
+   ]
+  },
+  {
+   "prompt": "SELECT_CHAIN",
+   "player": 1,
+   "chosen": "no_chain",
+   "note": "auto",
+   "labels": [
+    "no_chain"
+   ]
+  }
+ ],
+ "events_brief": [
+  {
+   "kind": "move",
+   "code": 11962031,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   },
+   "reason": 0
+  },
+  {
+   "kind": "summoning",
+   "code": 11962031
+  },
+  {
+   "kind": "summoned"
+  },
+  {
+   "kind": "chain_activate",
+   "code": 11962031,
+   "controller": 0,
+   "desc_code": 11962031
+  },
+  {
+   "kind": "chain_activate",
+   "code": 89662401,
+   "controller": 0,
+   "desc_code": 89662401
+  },
+  {
+   "kind": "move",
+   "code": 89662401,
+   "from": {
+    "player": 0,
+    "location": 2,
+    "sequence": 0,
+    "position": 10
+   },
+   "to": {
+    "player": 0,
+    "location": 4,
+    "sequence": 1,
+    "position": 1
+   },
+   "reason": 2048
+  },
+  {
+   "kind": "spsummoning",
+   "code": 89662401
+  },
+  {
+   "kind": "spsummoned"
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "move",
+   "code": 13173832,
+   "from": {
+    "player": 0,
+    "location": 1,
+    "sequence": 34,
+    "position": 8
+   },
+   "to": {
+    "player": 0,
+    "location": 2,
+    "sequence": 3,
+    "position": 10
+   },
+   "reason": 64
+  },
+  {
+   "kind": "chain_solved"
+  },
+  {
+   "kind": "chain_end"
+  }
+ ],
+ "event_counts": {
+  "activate": 2,
+  "chain_end": 1,
+  "new_phase": 4,
+  "new_turn": 1,
+  "resolve": 2,
+  "return_hand": 1,
+  "special_summon": 1,
+  "special_summon_attempt": 1,
+  "summon": 3,
+  "summon_attempt": 1
+ },
+ "negations": {
+  "summon_negated": false,
+  "special_summon_negated": false,
+  "activation_negated": false,
+  "effect_negated": false,
+  "negator_codes": [],
+  "negated_codes": []
+ },
+ "math_prediction": "prediction: 2 bodies; 狼獾 to hand; level 2 + level 4 cannot Xyz 烈焰龙 (rank 4 needs two level 4)",
+ "checks": {
+  "starter_summoned": true,
+  "peacock_spsummoned": true,
+  "gazelle_chain": true,
+  "wolverine_added_to_hand": true,
+  "two_bodies_field": true,
+  "no_xyz_at_resolution_idle": true
+ },
+ "engine_verification": true,
+ "unexpressible_parts": [],
+ "classification": [
+  "combo_state_delta",
+  "level_constraint"
+ ],
+ "ok": true,
+ "error": null,
+ "unused_script": [],
+ "core_errors": []
+}
