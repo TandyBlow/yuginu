@@ -1,0 +1,1134 @@
+{
+ "schema": "r24_frozen_acceptance_v1",
+ "scope": {
+  "abstract": "5-card hand joint solver over virtual cards + real decks (depth/budget bounded, V0 evidence)",
+  "engine": "read-only ocgcore probes for single-card/line verification; replays of abstract-positive hands",
+  "not_targeted": [
+   "win rate",
+   "full 40-card deck building",
+   "battle AI",
+   "MCTS/NN/GA",
+   "old scorer weights"
+  ],
+  "acceptance_isolation": "frozen inputs/expectations are not read by the solver or conflict/counterfactual analyses"
+ },
+ "seeds": {
+  "real_hands": 20261225,
+  "probability_draws": 7,
+  "probability_sampler_check": 7,
+  "interference_seed": 7
+ },
+ "virtual_cards": {
+  "BODY": 910002001,
+  "TERM_TRAP": 910002002,
+  "HANDTRAP": 910002003,
+  "HANDTRAP_HOPT": 910002004,
+  "HANDTRAP_2": 910002005,
+  "HANDTRAP_3": 910002006,
+  "S_NS_SEARCH": 910002010,
+  "S_NS_SUMMON": 910002011,
+  "S_SS_EMPTY": 910002012,
+  "S_SS_FREE": 910002013,
+  "EXT_FIELD": 910002014,
+  "EXT_DISCARD": 910002015,
+  "G_DISCARD": 910002016,
+  "D_DISCARD": 910002017,
+  "EXTRA_NORMAL": 910002018,
+  "CALLER": 910002019,
+  "SHARED_SS": 910002020,
+  "S_NS_SEARCH2": 910002021,
+  "EXT_FIELD_TERM": 910002023,
+  "LOCKER": 910002030,
+  "SUPPORT_PROTECT": 910002031,
+  "LINK1": 910002040,
+  "D_A": 910002050,
+  "D_B": 910002051,
+  "D_B_USE": 910002052,
+  "D_RET": 910002053,
+  "E2_A": 910002060,
+  "E2_B": 910002061,
+  "E3_A": 910002062,
+  "E3_B": 910002063,
+  "E3_C": 910002064,
+  "RAND_DRAW1": 910002070,
+  "RAND_DRAW2": 910002071,
+  "DET_SEARCH": 910002072,
+  "RAND_MILL": 910002073,
+  "DET_MILL": 910002074
+ },
+ "virtual_scenarios": [
+  {
+   "id": "A1",
+   "group": "A",
+   "desc": "two NS-only starters, no extra normal",
+   "hand": [
+    910002010,
+    910002011,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002010,
+    910002011,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "normal_summon_contention"
+    ],
+    "max_field_at_least": 1
+   },
+   "cf": false
+  },
+  {
+   "id": "A2",
+   "group": "A",
+   "desc": "two NS starters + extra normal spell",
+   "hand": [
+    910002010,
+    910002011,
+    910002018,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002010,
+    910002011,
+    910002018,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "normal_summon_contention"
+    ],
+    "trace_has": [
+     910002010,
+     910002011
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "A3",
+   "group": "A",
+   "desc": "NS starter + free self-summon card",
+   "hand": [
+    910002010,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002010,
+    910002013,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "no_conflicts": [
+     "normal_summon_contention"
+    ],
+    "max_field_at_least": 2
+   },
+   "cf": false
+  },
+  {
+   "id": "A4",
+   "group": "A",
+   "desc": "starter callable from hand by another card",
+   "hand": [
+    910002019,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002019,
+    910002010,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "max_field_at_least": 2,
+    "trace_has": [
+     910002019
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "A5",
+   "group": "A",
+   "desc": "two copies of same NS starter",
+   "hand": [
+    910002010,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002010,
+    910002010,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "normal_summon_contention"
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "B1",
+   "group": "B",
+   "desc": "starter-extender-in-one needs a field monster first",
+   "hand": [
+    910002023,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002023,
+    910002013,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "minimal_contains": {
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "B2",
+   "group": "B",
+   "desc": "shared HOPT self-summon copies",
+   "hand": [
+    910002020,
+    910002020,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002020,
+    910002020,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "hopt_contention"
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "B3",
+   "group": "B",
+   "desc": "extender discards G_DISCARD (trigger search)",
+   "hand": [
+    910002015,
+    910002016,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002015,
+    910002016,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "minimal_contains": {
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "B4",
+   "group": "B",
+   "desc": "spell discards G_DISCARD + searches",
+   "hand": [
+    910002017,
+    910002016,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002017,
+    910002016,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "minimal_contains": {
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "C1",
+   "group": "C",
+   "desc": "five different one-card starters",
+   "hand": [
+    910002010,
+    910002011,
+    910002012,
+    910002013,
+    910002072
+   ],
+   "deck_main": [
+    910002010,
+    910002011,
+    910002012,
+    910002013,
+    910002072,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "normal_summon_contention"
+    ],
+    "terminal_reachable": true
+   },
+   "cf": false
+  },
+  {
+   "id": "D1",
+   "group": "D",
+   "desc": "deck target in deck: starter summons it",
+   "hand": [
+    910002050,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "max_field_at_least": 2
+   },
+   "cf": false
+  },
+  {
+   "id": "D2",
+   "group": "D",
+   "desc": "deck target in hand: no copy left in deck",
+   "hand": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "deck_ss_target_exhaustion"
+    ],
+    "max_field_at_least": 1
+   },
+   "cf": false
+  },
+  {
+   "id": "D3",
+   "group": "D",
+   "desc": "one copy in hand, one copy in deck",
+   "hand": [
+    910002050,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002050,
+    910002051,
+    910002051,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "no_conflicts": [
+     "deck_ss_target_exhaustion"
+    ],
+    "max_field_at_least": 2
+   },
+   "cf": false
+  },
+  {
+   "id": "D4",
+   "group": "D",
+   "desc": "deck target usable version alone",
+   "hand": [
+    910002052,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002052,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "terminal_reachable": true,
+    "minimal_contains": {
+     "terminal_interaction": [
+      [
+       0
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "D5",
+   "group": "D",
+   "desc": "return hand target to deck then search",
+   "hand": [
+    910002053,
+    910002051,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002053,
+    910002051,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "terminal_reachable": true,
+    "minimal_contains": {
+     "terminal_interaction": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "E1",
+   "group": "E",
+   "desc": "two-card combo, no one-card starter",
+   "hand": [
+    910002060,
+    910002061,
+    910002051,
+    910002051,
+    910002051
+   ],
+   "deck_main": [
+    910002060,
+    910002061,
+    910002051,
+    910002051,
+    910002051,
+    910002051,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "minimal_contains": {
+     "started": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "E2",
+   "group": "E",
+   "desc": "three-card combo (two attribute hand cards)",
+   "hand": [
+    910002062,
+    910002063,
+    910002064,
+    910002051,
+    910002051
+   ],
+   "deck_main": [
+    910002062,
+    910002063,
+    910002064,
+    910002051,
+    910002051,
+    910002002,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "minimal_contains": {
+     "started": [
+      [
+       0,
+       1,
+       2
+      ]
+     ]
+    }
+   },
+   "cf": true
+  },
+  {
+   "id": "F1",
+   "group": "F",
+   "desc": "empty-field summon vs normal summon order",
+   "hand": [
+    910002012,
+    910002010,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002012,
+    910002010,
+    910002002,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "empty_field_condition_conflict"
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "F2",
+   "group": "F",
+   "desc": "extra-deck lock before/after extra summon",
+   "hand": [
+    910002030,
+    910002013,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002030,
+    910002013,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [
+    910002040
+   ],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "extra_deck_restriction_conflict"
+    ],
+    "extra_summon_reachable": true
+   },
+   "cf": false
+  },
+  {
+   "id": "G7",
+   "group": "G",
+   "desc": "four same-name handtraps (shared HOPT)",
+   "hand": [
+    910002010,
+    910002004,
+    910002004,
+    910002004,
+    910002004
+   ],
+   "deck_main": [
+    910002010,
+    910002004,
+    910002004,
+    910002004,
+    910002004,
+    910002002,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": true,
+   "oracle": true,
+   "expect": {
+    "conflicts": [
+     "hopt_contention"
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "H1",
+   "group": "H",
+   "desc": "deterministic search",
+   "hand": [
+    910002072,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002072,
+    910002012,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "trace_has": [
+     910002072,
+     910002012
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "H2",
+   "group": "H",
+   "desc": "deterministic mill",
+   "hand": [
+    910002074,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002074,
+    910002016,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": true,
+   "expect": {
+    "grave_contains": [
+     910002016
+    ]
+   },
+   "cf": false
+  },
+  {
+   "id": "H3",
+   "group": "H",
+   "desc": "random draw 1",
+   "hand": [
+    910002070,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "deck_main": [
+    910002070,
+    910002013,
+    910002002,
+    910002003,
+    910002072,
+    910002001,
+    910002001,
+    910002001,
+    910002001,
+    910002001
+   ],
+   "extra": [],
+   "opp_window": false,
+   "oracle": false,
+   "expect": {
+    "toy_outcomes_ge": 2
+   },
+   "cf": false
+  }
+ ],
+ "user_hand_specs": {
+  "G_A_starter_4_handtraps": {
+   "hand": [
+    910002010,
+    910002003,
+    910002004,
+    910002005,
+    910002006
+   ],
+   "opp_window": true
+  },
+  "G_B_starter_4_extenders": {
+   "hand": [
+    910002010,
+    910002014,
+    910002014,
+    910002014,
+    910002014
+   ],
+   "opp_window": false
+  },
+  "G_C_5_diff_starters": {
+   "hand": [
+    910002010,
+    910002011,
+    910002012,
+    910002013,
+    910002072
+   ],
+   "opp_window": false
+  },
+  "G_D_starter_2ext_2ht": {
+   "hand": [
+    910002010,
+    910002014,
+    910002013,
+    910002003,
+    910002005
+   ],
+   "opp_window": true
+  },
+  "G_E_starter_2aux_2ht": {
+   "hand": [
+    910002010,
+    910002031,
+    910002018,
+    910002003,
+    910002005
+   ],
+   "opp_window": true
+  },
+  "G6_A_no_handtrap_window": {
+   "hand": [
+    910002010,
+    910002003,
+    910002004,
+    910002005,
+    910002006
+   ],
+   "opp_window": false
+  },
+  "G7_4_same_name_ht": {
+   "hand": [
+    910002010,
+    910002004,
+    910002004,
+    910002004,
+    910002004
+   ],
+   "opp_window": true
+  },
+  "G8_extenders_terminal": {
+   "hand": [
+    910002010,
+    910002023,
+    910002023,
+    910002023,
+    910002023
+   ],
+   "opp_window": false
+  },
+  "G9_backup_starter": {
+   "hand": [
+    910002010,
+    910002021,
+    910002003,
+    910002005,
+    910002006
+   ],
+   "opp_window": true
+  },
+  "G10_aux_protect_starter": {
+   "hand": [
+    910002010,
+    910002031,
+    910002031,
+    910002003,
+    910002005
+   ],
+   "opp_window": true
+  }
+ },
+ "real_decks": {
+  "focus": [
+   "zhanji",
+   "yaosheng"
+  ],
+  "other": [
+   "hero",
+   "icebarrier_built",
+   "fiendsmith",
+   "labrynth",
+   "floowandereeze_built",
+   "dogmatika",
+   "vs"
+  ],
+  "natural_samples": {
+   "zhanji": 100,
+   "yaosheng": 100,
+   "other_each": 20
+  },
+  "seed": 20261225,
+  "specified_categories": [
+   "deterministic_starter",
+   "multiple_starters",
+   "duplicate_starters",
+   "multiple_ns_starters",
+   "pseudo_one_card_diff_cost",
+   "deck_targets_in_hand",
+   "multiple_handtraps",
+   "no_starter_but_combo"
+  ],
+  "counterfactual_categories": [
+   "deterministic_starter",
+   "multiple_starters",
+   "duplicate_starters",
+   "no_starter_but_combo"
+  ]
+ },
+ "engine_probes": [
+  {
+   "label": "speedroid",
+   "card": 81275020,
+   "target_level": 5,
+   "expect_label": "spsummon:c81275020"
+  },
+  {
+   "label": "zhanji",
+   "card": 36521307,
+   "target_level": 5,
+   "expect_label": "activate:c36521307"
+  },
+  {
+   "label": "ice_setter",
+   "card": 18319762,
+   "target_level": 5,
+   "expect_label": "activate:c18319762"
+  },
+  {
+   "label": "ice_mirror",
+   "card": 9396662,
+   "target_level": 4,
+   "expect_label": "spsummon:c60303245"
+  },
+  {
+   "label": "draw2",
+   "card": 55144522,
+   "target_level": 4,
+   "expect_label": "activate:c55144522"
+  },
+  {
+   "label": "reinforce",
+   "card": 32807846,
+   "target_level": 5,
+   "expect_label": "activate:c32807846"
+  },
+  {
+   "label": "burial",
+   "card": 81439173,
+   "target_level": 4,
+   "expect_label": "activate:c81439173"
+  },
+  {
+   "label": "reborn",
+   "card": 83764718,
+   "target_level": 4,
+   "expect_label": "activate:c83764718"
+  },
+  {
+   "label": "bonfire",
+   "card": 85106525,
+   "target_level": 5,
+   "expect_label": "activate:c85106525"
+  },
+  {
+   "label": "coffin",
+   "card": 2463794,
+   "target_level": 5,
+   "expect_label": "activate:c2463794"
+  },
+  {
+   "label": "fiendsmith",
+   "card": 35552985,
+   "target_level": 5,
+   "expect_label": "activate:c35552985"
+  },
+  {
+   "label": "clock_trap",
+   "card": 2511,
+   "target_level": 5,
+   "expect_label": "chain:0:c2511"
+  },
+  {
+   "label": "robin",
+   "card": 18940725,
+   "target_level": 5,
+   "expect_label": "summon:c18940725"
+  },
+  {
+   "label": "nadir",
+   "card": 1984618,
+   "target_level": 5,
+   "expect_label": "activate:c1984618"
+  },
+  {
+   "label": "ash",
+   "card": 14558127,
+   "target_level": 4,
+   "expect_label": "chain:0:c14558127"
+  },
+  {
+   "label": "impermanence",
+   "card": 10045474,
+   "target_level": 4,
+   "expect_label": "chain:0:c10045474"
+  },
+  {
+   "label": "heavy",
+   "card": 92895501,
+   "target_level": 5,
+   "expect_label": "activate:c92895501"
+  }
+ ],
+ "engine_negative_controls": [
+  {
+   "label": "heavy_no_valid_target",
+   "card": 92895501,
+   "expect": null
+  },
+  {
+   "label": "bonfire_no_pyro_target",
+   "card": 85106525,
+   "expect": null
+  },
+  {
+   "label": "coffin_in_hand",
+   "card": 2463794,
+   "expect": null
+  }
+ ],
+ "known_legal_lines": [
+  {
+   "deck": "zhanji",
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "line": "activate 圆武 -> send 西格玛 -> 圆武 on field -> revive 西格玛 -> search 超阶乘",
+   "engine_level": "V5",
+   "evidence": "engine_validation_r24.json / replays"
+  },
+  {
+   "deck": "yaosheng",
+   "card": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "line": "activate/spsummon 卢西娜 -> search -> field effect",
+   "engine_level": "V5",
+   "evidence": "engine_validation_r24.json / replays"
+  },
+  {
+   "deck": "zhanji",
+   "card": 17946349,
+   "name": "斩机 径武",
+   "line": "normal_summon 径武",
+   "engine_level": "V5",
+   "evidence": "replays/zhanji_deterministic_starter.json"
+  }
+ ],
+ "forbidden_lines": [],
+ "assertion_basis": {
+  "virtual": "independent exhaustive toy oracle (toy.py) signature match",
+  "real": "engine_validation_r24 probes (17) + negative controls (3) + real ocgcore replay (engine_replay_r24)",
+  "pruning": "prune_validate.py counterexample search"
+ },
+ "frozen_at": "2026-12-25T02:01:42Z"
+}

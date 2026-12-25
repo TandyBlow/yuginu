@@ -1,0 +1,117 @@
+{
+ "schema": "r24_summary_v1",
+ "steps": {
+  "engine_validation": {
+   "ok": true,
+   "s": 2.847,
+   "stats": {
+    "stats": {
+     "probes": 17,
+     "level_distribution": {
+      "V5": 11,
+      "V4": 6
+     },
+     "targets_met": 17,
+     "negative_controls": 3,
+     "negative_controls_passed": 3,
+     "r231_verified": 10,
+     "r231_unverified": 4
+    }
+   }
+  },
+  "prune_validate": {
+   "ok": true,
+   "s": 0.051,
+   "stats": {
+    "passed": true,
+    "pairs_dominated": 10
+   }
+  },
+  "virtual_experiments": {
+   "ok": true,
+   "s": 0.426,
+   "stats": {
+    "stats": {
+     "scenarios": 23,
+     "oracle_checked": 22,
+     "oracle_matched": 22,
+     "assertions_passed": 23,
+     "assertions_failed": 0
+    }
+   }
+  },
+  "user_hands": {
+   "ok": true,
+   "s": 1.54,
+   "stats": {}
+  },
+  "probability": {
+   "ok": true,
+   "s": 8.963,
+   "stats": {}
+  },
+  "interference": {
+   "ok": true,
+   "s": 0.708,
+   "stats": {
+    "elapsed_s": 0.706
+   }
+  },
+  "real_hands": {
+   "ok": true,
+   "s": 13.022,
+   "stats": {
+    "elapsed_s": 12.992
+   }
+  },
+  "engine_replay": {
+   "ok": true,
+   "s": 3.285,
+   "stats": {
+    "stats": {
+     "hands": 11,
+     "with_abstract_plan": 11,
+     "all_plan_actions_executed": 7,
+     "plan_actions_total": 23,
+     "plan_actions_matched": 18,
+     "plan_actions_missing": 5,
+     "type_mismatches": 0,
+     "replay_errors": 0
+    }
+   }
+  },
+  "perf": {
+   "ok": true,
+   "s": 8.063,
+   "stats": {
+    "elapsed_s": 8.06,
+    "estimate_40card": {
+     "entity_hands": 658008,
+     "multiset_hands": 75830,
+     "per_hand_s": 0.0435,
+     "full_entity_5card_s": 28623.3,
+     "full_multiset_5card_s": 3298.6,
+     "full_multiset_32subsets_s": 32531.1,
+     "note": "per-hand = solver+conflicts+usage at depth2/budget60; 32-subset = cold analyze_hand"
+    }
+   }
+  },
+  "corrections": {
+   "ok": true,
+   "s": 0.671,
+   "stats": {
+    "elapsed_s": 0.67
+   }
+  },
+  "frozen": {
+   "ok": true,
+   "s": 0.102,
+   "stats": {
+    "spec_sha256": "0f4613afc96134900324881f781ddac1eb61731fc9eefd2b06953528427a69c4",
+    "n_scenarios": 23,
+    "n_probes": 17
+   }
+  }
+ },
+ "elapsed_s": 39.68
+}

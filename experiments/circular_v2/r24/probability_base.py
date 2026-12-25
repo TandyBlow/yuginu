@@ -95,7 +95,7 @@ def sample_hands(main, n, seed=20241224):
     return [rng.sample(pool, 5) for _ in range(n)]
 
 
-def sampler_check(main, roles, n=400, seed=20241224):
+def sampler_check(main, roles, n=400, seed=7):
     S = set(roles["starter"])
     HT = set(roles["handtrap"])
     hands = sample_hands(main, n, seed)

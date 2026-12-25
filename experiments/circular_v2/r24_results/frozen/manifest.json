@@ -1,0 +1,123 @@
+{
+ "schema": "r24_frozen_acceptance_v1_manifest",
+ "spec": {
+  "path": "experiments\\circular_v2\\r24_results\\frozen\\acceptance_spec.json",
+  "sha256": "0f4613afc96134900324881f781ddac1eb61731fc9eefd2b06953528427a69c4"
+ },
+ "sources": [
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_base.py",
+   "sha256": "f27a07a241b2c63f312a63391709431099738134ec089bec1f685cbc6ed530ef"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_reg_a.py",
+   "sha256": "890420eedf8ca0a46bcbba16d794a0d9964381d7e22cf7e815985d5190d3b3e9"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_reg_b.py",
+   "sha256": "aea6b6efabb258125c212a3f86973c1d228d16296e018671b091ff04804f29e1"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_cards.py",
+   "sha256": "4a14e82d385f80e94110d52e57e29097a88c67727d753a5923607e417335cbeb"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_scenarios.py",
+   "sha256": "38be27c34773dca3aac668bc5d4bec8d472b4445f04317b553f3196567180698"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\toy_cards.py",
+   "sha256": "97916004d60130c19d656e1c6ca07b156238190c1ebbac61f09132efc7fff9bb"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\toy_state.py",
+   "sha256": "56ee9c56d34e477df51028035a0fbbf5a159c204d92832135e4da68242562b61"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\toy_ops.py",
+   "sha256": "2b3e79c0e34479670bf9faf9c6b0d94b2f4801abeed6fe7c44692cd9510e42df"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\toy_apply.py",
+   "sha256": "936392c550b7e892c789a87e58220b2f96230a3a70448704716692e7e0f07269"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\toy.py",
+   "sha256": "d7908644feae228348ab9da3dc8e5554911f6c3cbdcd8a199880be1902dbd8d5"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probe_data.py",
+   "sha256": "8ade6659c9c2936a94c20d857d3ca3ee05cd3a41aeb834c87f31c6fcfab3fdcc"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probe_a.py",
+   "sha256": "29cdab6774e0149bc411eb5bcdb6bbc05af166b19a74b656278599576fc1f9fe"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probe_b.py",
+   "sha256": "afb702532b20dfcece92da91441a7511cae2ee4411cfc8ff8a82bc9b8dee4809"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probe_neg.py",
+   "sha256": "a891c52e822ed88c5d3bbf4ac8c59194fa266afe052ccdbe0a6d71b3b04f905c"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\real_hands.py",
+   "sha256": "abc5455f6ee464c49ed8b542f319b873375da500355491fb98779a827d3455c5"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\real_hands_util.py",
+   "sha256": "8a81f56539fc620df4c12bb3c0b33d8b1c8751cbf2a806d71aaf43e4fbacc6e4"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probability.py",
+   "sha256": "b3bcb820a9545cf0d972091f6ac4195803ca36c35737e2e4e47fe21b0490d31a"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\probability_base.py",
+   "sha256": "8cfaa3875142eeecd948fab72bc8267a6dee8a3752d912aa5abc1a83920d517b"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\interference.py",
+   "sha256": "61f84f1f6fe089b0ee711a82ff65ff9c6767dbbdafbe33f0e1c9884edec92811"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24\\virtual_experiments.py",
+   "sha256": "f2b23940a61d0d5db311f3a75f253e82930214b2289621cbbe337c5f841c2865"
+  }
+ ],
+ "results_frozen": [
+  {
+   "path": "experiments\\circular_v2\\r24_results\\engine_validation_r24.json",
+   "sha256": "88b1c9d12d672b93492e908c4431b8b6f5189dc346407e01368fba09614a9360"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\virtual_experiments_r24.json",
+   "sha256": "ae17edabc71dcb3b68647167cabb9fafb667f7d4cf672b3db4db41e9b2e963d0"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\user_hands_r24.json",
+   "sha256": "df917c14a420c6d43c6937fdbde618a01a417c2c1377445e564c49acdb7ea248"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\real_hands_r24.json",
+   "sha256": "0ccdc314a19f9fce395c73814367b681669c23ec61721e1a81e7649c33f03c18"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\hand_probability_r24.json",
+   "sha256": "afb98772f1a39136e35e3e09de7641ee673c310f80f0014773874385520a312c"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\interference_r24.json",
+   "sha256": "77d2be6b83719ba564dbe1f0ad25d01ee9ef0179fe05ae14c2b9a7de25a9cff1"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\r231_corrections.json",
+   "sha256": "26e298d8d812d5a10c465e8a41e83d480a0211488b1f9e3649adf1f28aef47bb"
+  },
+  {
+   "path": "experiments\\circular_v2\\r24_results\\frozen_r231_manifest.json",
+   "sha256": "abf798b93daab4c03ad2f293b0996a086d37d4eb36f455cd04d6cb47d7ab5251"
+  }
+ ]
+}
