@@ -39,7 +39,12 @@ def match(cid_meta, f):
         if lane:
             lanes.append(lane)
     for s in f.get("setcards") or ():
-        if (int(s) & 0xFFFF) not in lanes:
+        s = int(s)
+        if s < 0x1000:
+            if not any((lane & 0xFFFF) == s or (lane & 0xFFF) == s
+                       for lane in lanes):
+                return False
+        elif s not in lanes:
             return False
     cid = int(cid_meta.get("code") or cid_meta.get("id") or 0)
     for c in f.get("codes") or ():
