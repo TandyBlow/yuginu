@@ -1,0 +1,425 @@
+{
+ "schema": "r24_perf_v1",
+ "single_card": {
+  "rows": [
+   {
+    "cid": 36521307,
+    "ms": 30.57,
+    "nodes": 7,
+    "effective": true,
+    "cap_count": 3
+   },
+   {
+    "cid": 27182739,
+    "ms": 6.32,
+    "nodes": 8,
+    "effective": true,
+    "cap_count": 3
+   },
+   {
+    "cid": 17946349,
+    "ms": 2.8,
+    "nodes": 3,
+    "effective": true,
+    "cap_count": 3
+   },
+   {
+    "cid": 14558127,
+    "ms": 1.72,
+    "nodes": 3,
+    "effective": true,
+    "cap_count": 1
+   },
+   {
+    "cid": 23434538,
+    "ms": 2.18,
+    "nodes": 3,
+    "effective": true,
+    "cap_count": 1
+   },
+   {
+    "cid": 14025912,
+    "ms": 1.07,
+    "nodes": 1,
+    "effective": false,
+    "cap_count": 0
+   }
+  ],
+  "mean_ms": 7.44
+ },
+ "five_card": {
+  "rows": [
+   {
+    "ms": 16.9,
+    "nodes": 10,
+    "nps": 592.7,
+    "effective": true,
+    "cap_count": 2,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 80.6,
+    "nodes": 39,
+    "nps": 483.6,
+    "effective": true,
+    "cap_count": 11,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 9.6,
+    "nodes": 9,
+    "nps": 941.5,
+    "effective": true,
+    "cap_count": 2,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 32.8,
+    "nodes": 23,
+    "nps": 700.8,
+    "effective": true,
+    "cap_count": 4,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 103.6,
+    "nodes": 46,
+    "nps": 443.8,
+    "effective": true,
+    "cap_count": 10,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 10.8,
+    "nodes": 12,
+    "nps": 1110.6,
+    "effective": true,
+    "cap_count": 2,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 42.5,
+    "nodes": 19,
+    "nps": 447.2,
+    "effective": true,
+    "cap_count": 10,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 56.9,
+    "nodes": 26,
+    "nps": 456.8,
+    "effective": true,
+    "cap_count": 8,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 41.6,
+    "nodes": 26,
+    "nps": 624.9,
+    "effective": true,
+    "cap_count": 7,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   },
+   {
+    "ms": 54.7,
+    "nodes": 20,
+    "nps": 365.6,
+    "effective": true,
+    "cap_count": 6,
+    "truncated": {
+     "budget": false,
+     "depth": true
+    }
+   }
+  ],
+  "mean_ms": 45.0,
+  "mean_nodes": 23.0,
+  "mean_nps": 616.8
+ },
+ "subsets_32": {
+  "cold_cache_s": 0.307,
+  "cold_nodes": 304,
+  "cold_cache_hits": 0,
+  "warm_same_solver_s": 0.265,
+  "warm_hits": 288,
+  "warm_cache_size": 288,
+  "no_cache_s": 0.575,
+  "no_cache_hits": 0,
+  "all_32_computed": true
+ },
+ "local_counterfactual": {
+  "full_cap": 6,
+  "full_effective": true,
+  "remove_one_ms": [
+   20.39,
+   17.54,
+   8.73,
+   16.47,
+   14.02
+  ],
+  "mean_ms": 15.43
+ },
+ "candidate_gen_and_transition": {
+  "initial_actions": 5,
+  "gen_init_us": 139.3,
+  "gen_mid_us": 176.1,
+  "mid_actions_mean": 3.4,
+  "mid_actions_max": 6,
+  "step_ms": 0.04,
+  "successors": 1,
+  "n_mid_states": 5
+ },
+ "memory": {
+  "five_card_peak_mb": 0.24,
+  "five_card_retained_mb": 0.2,
+  "subsets_peak_mb": 1.14,
+  "subsets_retained_mb": 0.06
+ },
+ "cache_fresh_vs_shared": {
+  "fresh_s": 0.307,
+  "fresh_nodes": 230,
+  "shared_s": 0.304,
+  "shared_nodes": 230,
+  "cache_hits": 0,
+  "cache_entries": 197,
+  "hit_rate": 0.0
+ },
+ "budget_depth_compare": {
+  "d2b60": {
+   "mean_ms": 30.7,
+   "mean_nodes": 23.0,
+   "effective": 10,
+   "mean_cap": 6.2,
+   "budget_exhausted": 0,
+   "depth_exhausted": 10
+  },
+  "d3b150": {
+   "mean_ms": 84.5,
+   "mean_nodes": 64.6,
+   "effective": 10,
+   "mean_cap": 8.3,
+   "budget_exhausted": 1,
+   "depth_exhausted": 9
+  }
+ },
+ "dfs_vs_bfs": {
+  "dfs": {
+   "mean_ms": 34.0,
+   "mean_nodes": 25.4,
+   "effective": 5,
+   "mean_cap": 5.8,
+   "rows": [
+    {
+     "ms": 7.347899954766035,
+     "nodes": 10,
+     "effective": true,
+     "cap_count": 2
+    },
+    {
+     "ms": 54.62819989770651,
+     "nodes": 39,
+     "effective": true,
+     "cap_count": 11
+    },
+    {
+     "ms": 5.8385999873280525,
+     "nodes": 9,
+     "effective": true,
+     "cap_count": 2
+    },
+    {
+     "ms": 23.213999811559916,
+     "nodes": 23,
+     "effective": true,
+     "cap_count": 4
+    },
+    {
+     "ms": 79.13020020350814,
+     "nodes": 46,
+     "effective": true,
+     "cap_count": 10
+    }
+   ]
+  },
+  "bfs": {
+   "mean_ms": 34.2,
+   "mean_nodes": 25.4,
+   "effective": 5,
+   "mean_cap": 5.8,
+   "rows": [
+    {
+     "ms": 7.36130028963089,
+     "nodes": 10,
+     "effective": true,
+     "cap_count": 2
+    },
+    {
+     "ms": 55.8831999078393,
+     "nodes": 39,
+     "effective": true,
+     "cap_count": 11
+    },
+    {
+     "ms": 5.24919992312789,
+     "nodes": 9,
+     "effective": true,
+     "cap_count": 2
+    },
+    {
+     "ms": 24.313299916684628,
+     "nodes": 23,
+     "effective": true,
+     "cap_count": 4
+    },
+    {
+     "ms": 78.37009988725185,
+     "nodes": 46,
+     "effective": true,
+     "cap_count": 10
+    }
+   ]
+  },
+  "same_sig_sets": 5,
+  "n_hands": 5
+ },
+ "determinism": {
+  "analyze_hand_hashes_equal": true,
+  "solver_sig_equal": true,
+  "hash": "768ffd4e4f9823ac"
+ },
+ "order_sensitivity": {
+  "hand_shuffles": 10,
+  "hand_shuffle_sig_equal": 2,
+  "hand_shuffle_features_equal": 10,
+  "reversed_main_equal": true,
+  "reversed_extra_equal": true,
+  "note": "canon_sig embeds pending inst_uid, so shuffles can change sig strings while semantic features stay equal"
+ },
+ "worker_consistency": {
+  "mode": "process",
+  "n_hands": 4,
+  "results_equal": true,
+  "features": [
+   {
+    "effective": true,
+    "cap_count": 2,
+    "nodes": 10
+   },
+   {
+    "effective": true,
+    "cap_count": 11,
+    "nodes": 39
+   },
+   {
+    "effective": true,
+    "cap_count": 2,
+    "nodes": 9
+   },
+   {
+    "effective": true,
+    "cap_count": 4,
+    "nodes": 23
+   }
+  ]
+ },
+ "engine": {
+  "engine_validation_all_probes_s": 2.897,
+  "engine_validation_probes": 17,
+  "single_probe_s": 0.159,
+  "probe_steps": 30,
+  "raw_ocgcore_create_prompt_s": 0.178,
+  "r17_arena": {
+   "available": true,
+   "create_prompt_s": 0.143,
+   "prompt": true
+  }
+ },
+ "small_env_exhaustive": {
+  "virtual": {
+   "scenarios": 23,
+   "oracle_checked": 22,
+   "oracle_matched": 22,
+   "assertions_passed": 23,
+   "assertions_failed": 0
+  },
+  "prune": {
+   "passed": true,
+   "pairs_dominated": 10,
+   "counterexamples": [],
+   "scenarios": [
+    {
+     "scenario": "ns_or_ss_empty",
+     "states": 21,
+     "sampled": 21,
+     "nodes": 28,
+     "truncated": false,
+     "dropped_states": 3,
+     "kept_states": 18,
+     "frontier": 18
+    },
+    {
+     "scenario": "d_a_d_b",
+     "states": 5,
+     "sampled": 5,
+     "nodes": 8,
+     "truncated": false,
+     "dropped_states": 1,
+     "kept_states": 4,
+     "frontier": 4
+    },
+    {
+     "scenario": "ext_field",
+     "states": 26,
+     "sampled": 26,
+     "nodes": 46,
+     "truncated": false,
+     "dropped_states": 6,
+     "kept_states": 20,
+     "frontier": 20
+    }
+   ]
+  }
+ },
+ "unimplemented": {
+  "requirement_cache": "not implemented; subsets reuse Solver expand cache only",
+  "corpus_cache_r17": "R17 arena only used as timing reference"
+ },
+ "elapsed_s": 8.12,
+ "estimate_40card": {
+  "entity_hands": 658008,
+  "multiset_hands": 75830,
+  "per_hand_s": 0.045,
+  "full_entity_5card_s": 29610.4,
+  "full_multiset_5card_s": 3412.3,
+  "full_multiset_32subsets_s": 23279.8,
+  "note": "per-hand = solver+conflicts+usage at depth2/budget60; 32-subset = cold analyze_hand"
+ }
+}
