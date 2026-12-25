@@ -1,0 +1,1575 @@
+{
+ "schema": "r254_boundary_results_v1",
+ "freeze_sha_ok": true,
+ "freeze_sha": "167793a522c9d0a8a0394e35aba6a73c35fe6f1361480593e6088ede7edcd3bc",
+ "cases": {
+  "A": {
+   "observed": "search_entry_chain_found",
+   "axes": [
+    {
+     "id": "ax_1f83eef3a10c",
+     "kind": "search_entry_chain",
+     "cards": [
+      10266279,
+      12375297,
+      13597785,
+      56651978,
+      59581480,
+      85976588
+     ],
+     "outputs": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "extender",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "search",
+       "set_quick",
+       "special_summon",
+       "utility"
+      ],
+      "conditional": [
+       "recycle",
+       "removal"
+      ]
+     }
+    }
+   ],
+   "note": "searcher 13597785 -> self-special 56651978; target also has synchro/system outputs"
+  },
+  "B": {
+   "observed": "no_axis_in_plain_deck",
+   "profile_flags": {
+    "is_extra": false,
+    "normal_summonable": true,
+    "self_special": false,
+    "searcher": false,
+    "deck_summoner": false,
+    "negate": true,
+    "removal": false,
+    "hand_rip": false,
+    "hand_trap": true,
+    "has_reveal_need": false
+   },
+   "material_candidates": 0,
+   "note": "FIRE hand trap is host-dependent attribute provider; not independent axis without FIRE consumer"
+  },
+  "C": {
+   "observed_axes": [],
+   "generic_material_candidates": [
+    {
+     "target": 88021907,
+     "cards": [
+      572850,
+      44308317,
+      55623480,
+      88021907
+     ]
+    }
+   ],
+   "status": "no_tactical_axis_generic_materials_separated"
+  },
+  "D": {
+   "observed": "relations_found_composite_not_merged",
+   "mill_relation": [
+    {
+     "provider": 25661743,
+     "consumer": 12375297,
+     "type": "send_to_grave",
+     "variable": "",
+     "resource": "12375297",
+     "from_zone": "deck",
+     "to_zone": "grave",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": true,
+     "legal": true,
+     "via_effect": "e1",
+     "provenance": "r23_semantics",
+     "engine_status": "model"
+    }
+   ],
+   "grave_search_axes": [
+    {
+     "id": "ax_7793ed14e0f0",
+     "kind": "search_entry_chain",
+     "cards": [
+      10266279,
+      12375297,
+      13597785,
+      56651978,
+      59581480,
+      64491754,
+      85976588
+     ],
+     "outputs": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "extender",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "search",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "recycle",
+       "removal"
+      ]
+     }
+    }
+   ],
+   "note": "25661743 mills 狱神; 12375297 grave trigger searches 耀圣; two-step mill->search axis not merged"
+  },
+  "E": {
+   "observed_axes": [],
+   "material_candidates": 1,
+   "status": "no_output_axis_from_link_chain"
+  },
+  "G": {
+   "observed": "two_target_subaxes_found",
+   "solver_targets": [
+    85692042,
+    88021907
+   ],
+   "components": {
+    "85692042": {
+     "axis_id": "ax_e015e0f32b59",
+     "kind": "solver_xyz_tactic",
+     "essential": [
+      27182739,
+      85692042
+     ],
+     "substitutable": [
+      16360142,
+      36521307,
+      57160136
+     ],
+     "optional": [
+      14025912
+     ]
+    },
+    "88021907": {
+     "axis_id": "ax_fec9d4b0f18a",
+     "kind": "solver_xyz_tactic",
+     "essential": [
+      88021907
+     ],
+     "substitutable": [
+      16360142,
+      27182739,
+      36521307,
+      57160136
+     ],
+     "optional": [
+      14025912
+     ]
+    }
+   },
+   "cards_overlap": [
+    14025912,
+    16360142,
+    27182739,
+    36521307,
+    57160136
+   ],
+   "note": "per-target solver subaxes found; 15-card big-axis aggregation by series not automatic"
+  },
+  "H": {
+   "observed": "same_series_no_relation_pair",
+   "pair": [
+    28642461,
+    53792930
+   ],
+   "names": [
+    "K9-66a号 霜妖",
+    "K9-EX强制解除"
+   ],
+   "note": "no axis generated for pair; series clustering baseline would group them (baseline A false pos)"
+  },
+  "I": {
+   "observed": "directional_dependency_found",
+   "relations": [
+    {
+     "type": "recycle",
+     "provider": 85976588,
+     "consumer": 25661743
+    }
+   ],
+   "setcodes": [
+    [
+     472
+    ],
+    [
+     462
+    ]
+   ]
+  },
+  "Q": {
+   "observed": "static_lock_conflict_relations",
+   "n": 11,
+   "examples": [
+    {
+     "provider": 47960073,
+     "consumer": 2061963,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    },
+    {
+     "provider": 47960073,
+     "consumer": 28168628,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    },
+    {
+     "provider": 47960073,
+     "consumer": 29301450,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    }
+   ]
+  },
+  "R": {
+   "observed": "static_lock_only_order_not_modeled",
+   "note": "compat marks lock_conflicts; order reordering engine scenario pending"
+  },
+  "S": {
+   "observed": "not_modeled",
+   "note": "no infinite-loop/value detector; S not detected"
+  },
+  "T": {
+   "observed": "engine_verified_nonconsuming_reveal",
+   "engine_case": {
+    "id": "vs_reveal_then_handtrap",
+    "ok": true,
+    "checks": {
+     "reveal_activated": true,
+     "handtrap_still_usable_after_reveal": true,
+     "fighter_summoned": true,
+     "ff_in_grave": true
+    },
+    "unused_script": [],
+    "zones": {
+     "0": {
+      "hand": [
+       29280200,
+       89631139,
+       89631139,
+       89631139
+      ],
+      "mzone": [
+       64612053,
+       29302858
+      ],
+      "szone": [],
+      "grave": [
+       38339996
+      ],
+      "extra": [
+       90448279,
+       93039339,
+       90303227,
+       61374414,
+       49456901,
+       54919528,
+       40673853,
+       27420823,
+       34876719,
+       2061963,
+       77894049,
+       29301450,
+       65741786,
+       28168628,
+       28168628
+      ],
+      "removed": []
+     },
+     "1": {
+      "hand": [
+       32807846,
+       40044918,
+       89631139,
+       89631139,
+       89631139
+      ],
+      "mzone": [
+       85087012
+      ],
+      "szone": [],
+      "grave": [
+       89631139,
+       40044918,
+       89631139
+      ],
+      "extra": [],
+      "removed": []
+     }
+    },
+    "events": [
+     {
+      "kind": "chain_activate",
+      "code": 29302858,
+      "controller": 0,
+      "desc_code": 29302858
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "chain_activate",
+      "code": 85087012,
+      "controller": 1,
+      "desc_code": 85087012
+     },
+     {
+      "kind": "move",
+      "code": 89631139,
+      "reason": 128
+     },
+     {
+      "kind": "move",
+      "code": 40044918,
+      "reason": 128
+     },
+     {
+      "kind": "move",
+      "code": 89631139,
+      "reason": 128
+     },
+     {
+      "kind": "chain_activate",
+      "code": 38339996,
+      "controller": 0,
+      "desc_code": 38339996
+     },
+     {
+      "kind": "move",
+      "code": 38339996,
+      "reason": 130
+     },
+     {
+      "kind": "move",
+      "code": 64612053,
+      "reason": 2048
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "chain_solved"
+     }
+    ],
+    "trace": [
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "chain:0:c29302858:d468845729:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "chain:0:c29302858:d468845729:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "chosen": "activate:c29302858:4:0:d468845729",
+      "note": "luochan_e3",
+      "labels": [
+       "summon:c38339996:2:0",
+       "summon:c29280200:2:1",
+       "spsummon:c28168628:64:13",
+       "spsummon:c28168628:64:14",
+       "reposition:c29302858:4:0",
+       "mset:c38339996:2:0",
+       "mset:c29280200:2:1",
+       "activate:c29302858:4:0:d468845729",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CARD",
+      "player": 0,
+      "chosen": "select:c38339996@p0:2:0",
+      "note": "reveal_fire",
+      "labels": [
+       "select:c38339996@p0:2:0"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "chosen": "to_ep",
+      "note": null,
+      "labels": [
+       "summon:c38339996:2:0",
+       "summon:c29280200:2:1",
+       "spsummon:c28168628:64:13",
+       "spsummon:c28168628:64:14",
+       "reposition:c29302858:4:0",
+       "mset:c38339996:2:0",
+       "mset:c29280200:2:1",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "chain:0:c29302858:d468845729:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "chain:0:c29302858:d468845729:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "chosen": "activate:c85087012:4:0:d1361392192",
+      "note": null,
+      "labels": [
+       "summon:c40044918:2:1",
+       "reposition:c85087012:4:0",
+       "mset:c40044918:2:1",
+       "sset:c32807846:2:0",
+       "activate:c32807846:2:0:d0",
+       "activate:c85087012:4:0:d1361392192",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "ANNOUNCE_NUMBER",
+      "player": 1,
+      "chosen": "number_option:0:3",
+      "note": null,
+      "labels": [
+       "number_option:0:3",
+       "number_option:1:2",
+       "number_option:2:1"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "chain:0:c38339996:d613439937:2:0",
+      "note": null,
+      "labels": [
+       "chain:0:c38339996:d613439937:2:0",
+       "chain:1:c29302858:d468845729:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CARD",
+      "player": 0,
+      "chosen": "select:c64612053@p0:1:0",
+      "note": null,
+      "labels": [
+       "select:c64612053@p0:1:0"
+      ]
+     },
+     {
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "chosen": "place:0/4/1",
+      "note": null,
+      "labels": [
+       "place:0/4/1",
+       "place:0/4/2",
+       "place:0/4/3",
+       "place:0/4/4"
+      ]
+     },
+     {
+      "prompt": "SELECT_POSITION",
+      "player": 0,
+      "chosen": "position:1",
+      "note": null,
+      "labels": [
+       "position:1",
+       "position:4"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "chosen": "to_ep",
+      "note": "auto",
+      "labels": [
+       "summon:c40044918:2:1",
+       "reposition:c85087012:4:0",
+       "mset:c40044918:2:1",
+       "sset:c32807846:2:0",
+       "activate:c32807846:2:0:d0",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "chosen": "to_ep",
+      "note": "auto",
+      "labels": [
+       "summon:c29280200:2:0",
+       "summon:c89631139:2:1",
+       "summon:c89631139:2:2",
+       "summon:c89631139:2:3",
+       "spsummon:c29301450:64:11",
+       "spsummon:c65741787:64:12",
+       "spsummon:c28168628:64:13",
+       "spsummon:c28168628:64:14",
+       "reposition:c29302858:4:0",
+       "reposition:c64612053:4:1",
+       "mset:c29280200:2:0",
+       "mset:c89631139:2:1",
+       "mset:c89631139:2:2",
+       "mset:c89631139:2:3",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "chosen": "to_ep",
+      "note": "auto",
+      "labels": [
+       "summon:c40044918:2:1",
+       "reposition:c85087012:4:0",
+       "mset:c40044918:2:1",
+       "sset:c32807846:2:0",
+       "activate:c32807846:2:0:d0",
+       "activate:c85087012:4:0:d1361392192",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "hand_sent": [
+     38339996,
+     29280200,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_hand_sent": [
+     32807846,
+     40044918,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_mzone_sent": [
+     {
+      "code": 85087012,
+      "position": 1,
+      "sequence": 0
+     }
+    ],
+    "error": null
+   }
+  },
+  "J": {
+   "observed": "generic_staple_classified",
+   "pool_n_candidates": 3909,
+   "classification_counts": {
+    "specific_cross_series_candidate": 1065,
+    "generic_staple_not_new_axis": 1571,
+    "identity_or_cost_dependency_not_combo": 1273
+   },
+   "note": "generic search staples flagged provider_generic_no_setcode / generic_staple_not_new_axis"
+  },
+  "K": {
+   "observed": "no_axis_in_plain_deck",
+   "attrs": [
+    "FIRE",
+    "EARTH",
+    "DARK"
+   ],
+   "profile_hand_trap": [
+    true,
+    true,
+    true
+   ]
+  },
+  "L": {
+   "observed": "shared_material_options",
+   "targets_with_36521307": [
+    {
+     "target": 16926971,
+     "n_combos": 12
+    },
+    {
+     "target": 85692042,
+     "n_combos": 12
+    },
+    {
+     "target": 88021907,
+     "n_combos": 12
+    },
+    {
+     "target": 85692042,
+     "n_combos": null
+    },
+    {
+     "target": 88021907,
+     "n_combos": null
+    }
+   ],
+   "note": "same material feeds multiple extra options; shared resource rather than separate axes"
+  },
+  "M": {
+   "observed": "no_relation_same_output_no_joint_gain",
+   "joint_contribution": {
+    "a": 14558128,
+    "b": 67750322,
+    "F_empty": 0,
+    "F_a": 0,
+    "F_b": 0,
+    "F_ab": 0,
+    "I": 0,
+    "a_tags": [],
+    "b_tags": [],
+    "ab_tags": {
+     "14558128": [],
+     "67750322": []
+    }
+   },
+   "profile_outputs": [
+    {
+     "realized": [],
+     "conditional": [
+      "negate"
+     ]
+    },
+    {
+     "realized": [],
+     "conditional": [
+      "negate"
+     ]
+    }
+   ]
+  },
+  "N": {
+   "observed": "positive_joint_contribution_and_engine_chain",
+   "joint_contribution": {
+    "a": 38339996,
+    "b": 64612053,
+    "F_empty": 86,
+    "F_a": 88,
+    "F_b": 89,
+    "F_ab": 94,
+    "I": 3,
+    "a_tags": [
+     "lock",
+     "utility"
+    ],
+    "b_tags": [
+     "extender",
+     "field_body",
+     "special_summon"
+    ],
+    "ab_tags": {
+     "38339996": [
+      "deck_summon",
+      "field_body",
+      "lock",
+      "special_summon",
+      "utility"
+     ],
+     "64612053": [
+      "extender",
+      "field_body",
+      "special_summon"
+     ]
+    }
+   },
+   "engine": {
+    "id": "ff_chain_summon_draw",
+    "ok": true,
+    "checks": {
+     "ff_handtrap_chained": true,
+     "fighter_summoned_from_deck": true,
+     "ff_released_to_grave": true,
+     "fighter_draw_trigger": true,
+     "draw_cards": 2,
+     "final_hand_count": 5,
+     "discard_in_grave": true
+    },
+    "unused_script": [],
+    "zones": {
+     "0": {
+      "hand": [
+       89631139,
+       89631139,
+       89631139,
+       29280200,
+       35550352
+      ],
+      "mzone": [
+       64612053
+      ],
+      "szone": [],
+      "grave": [
+       38339996,
+       89631139
+      ],
+      "extra": [
+       90448279,
+       93039339,
+       90303227,
+       61374414,
+       49456901,
+       54919528,
+       40673853,
+       27420823,
+       34876719,
+       2061963,
+       77894049,
+       29301450,
+       65741786,
+       28168628,
+       28168628
+      ],
+      "removed": []
+     },
+     "1": {
+      "hand": [
+       40044918,
+       40044918,
+       89631139,
+       89631139,
+       89631139
+      ],
+      "mzone": [
+       85087012
+      ],
+      "szone": [],
+      "grave": [
+       89631139,
+       40044918,
+       89631139,
+       32807846
+      ],
+      "extra": [],
+      "removed": []
+     }
+    },
+    "events": [
+     {
+      "kind": "chain_activate",
+      "code": 85087012,
+      "controller": 1,
+      "desc_code": 85087012
+     },
+     {
+      "kind": "move",
+      "code": 89631139,
+      "reason": 128
+     },
+     {
+      "kind": "move",
+      "code": 40044918,
+      "reason": 128
+     },
+     {
+      "kind": "move",
+      "code": 89631139,
+      "reason": 128
+     },
+     {
+      "kind": "chain_activate",
+      "code": 38339996,
+      "controller": 0,
+      "desc_code": 38339996
+     },
+     {
+      "kind": "move",
+      "code": 38339996,
+      "reason": 130
+     },
+     {
+      "kind": "move",
+      "code": 64612053,
+      "reason": 2048
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "move",
+      "code": 32807846,
+      "reason": 0
+     },
+     {
+      "kind": "chain_activate",
+      "code": 32807846,
+      "controller": 1,
+      "desc_code": 0
+     },
+     {
+      "kind": "move",
+      "code": 40044918,
+      "reason": 64
+     },
+     {
+      "kind": "chain_solved"
+     },
+     {
+      "kind": "move",
+      "code": 32807846,
+      "reason": 1024
+     },
+     {
+      "kind": "chain_activate",
+      "code": 64612053,
+      "controller": 0,
+      "desc_code": 64612053
+     },
+     {
+      "kind": "draw",
+      "player": 0,
+      "count": 2,
+      "codes": [
+       35550352,
+       29280200
+      ]
+     },
+     {
+      "kind": "move",
+      "code": 89631139,
+      "reason": 16448
+     },
+     {
+      "kind": "chain_solved"
+     }
+    ],
+    "trace": [
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "chosen": "to_ep",
+      "note": null,
+      "labels": [
+       "summon:c38339996:2:0",
+       "mset:c38339996:2:0",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "chosen": "activate:c85087012:4:0:d1361392192",
+      "note": null,
+      "labels": [
+       "summon:c40044918:2:1",
+       "reposition:c85087012:4:0",
+       "mset:c40044918:2:1",
+       "sset:c32807846:2:0",
+       "activate:c32807846:2:0:d0",
+       "activate:c85087012:4:0:d1361392192",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "ANNOUNCE_NUMBER",
+      "player": 1,
+      "chosen": "number_option:0:3",
+      "note": null,
+      "labels": [
+       "number_option:0:3",
+       "number_option:1:2",
+       "number_option:2:1"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "chain:0:c38339996:d613439937:2:0",
+      "note": null,
+      "labels": [
+       "chain:0:c38339996:d613439937:2:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CARD",
+      "player": 0,
+      "chosen": "select:c64612053@p0:1:0",
+      "note": null,
+      "labels": [
+       "select:c64612053@p0:1:0"
+      ]
+     },
+     {
+      "prompt": "SELECT_PLACE",
+      "player": 0,
+      "chosen": "place:0/4/0",
+      "note": null,
+      "labels": [
+       "place:0/4/0",
+       "place:0/4/1",
+       "place:0/4/2",
+       "place:0/4/3",
+       "place:0/4/4"
+      ]
+     },
+     {
+      "prompt": "SELECT_POSITION",
+      "player": 0,
+      "chosen": "position:1",
+      "note": null,
+      "labels": [
+       "position:1",
+       "position:4"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_IDLECMD",
+      "player": 1,
+      "chosen": "activate:c32807846:2:0:d0",
+      "note": null,
+      "labels": [
+       "summon:c40044918:2:1",
+       "reposition:c85087012:4:0",
+       "mset:c40044918:2:1",
+       "sset:c32807846:2:0",
+       "activate:c32807846:2:0:d0",
+       "to_bp",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     {
+      "prompt": "SELECT_PLACE",
+      "player": 1,
+      "chosen": "place:1/8/0",
+      "note": "auto",
+      "labels": [
+       "place:1/8/0",
+       "place:1/8/1",
+       "place:1/8/2",
+       "place:1/8/3",
+       "place:1/8/4"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CARD",
+      "player": 1,
+      "chosen": "select:c40044918@p1:1:0",
+      "note": "auto",
+      "labels": [
+       "select:c40044918@p1:1:0",
+       "select:c40044918@p1:1:1",
+       "select:c40044918@p1:1:2"
+      ]
+     },
+     {
+      "prompt": "SELECT_EFFECTYN",
+      "player": 0,
+      "chosen": "yes:c64612053",
+      "note": null,
+      "labels": [
+       "yes:c64612053",
+       "no:c64612053"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 0,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CARD",
+      "player": 0,
+      "chosen": "select:c89631139@p0:2:0",
+      "note": null,
+      "labels": [
+       "select:c89631139@p0:2:0",
+       "select:c29280200@p0:2:1",
+       "select:c89631139@p0:2:2",
+       "select:c89631139@p0:2:3",
+       "select:c89631139@p0:2:4",
+       "select:c35550352@p0:2:5"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "player": 1,
+      "chosen": "no_chain",
+      "note": "auto",
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "hand_sent": [
+     38339996,
+     89631139,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_hand_sent": [
+     32807846,
+     40044918,
+     89631139,
+     89631139,
+     89631139
+    ],
+    "opp_mzone_sent": [
+     {
+      "code": 85087012,
+      "position": 1,
+      "sequence": 0
+     }
+    ],
+    "error": null
+   }
+  },
+  "O": {
+   "observed": "two_target_subaxes_found",
+   "solver_targets": [
+    85692042,
+    88021907
+   ],
+   "components": {
+    "85692042": {
+     "axis_id": "ax_e015e0f32b59",
+     "kind": "solver_xyz_tactic",
+     "essential": [
+      27182739,
+      85692042
+     ],
+     "substitutable": [
+      16360142,
+      36521307,
+      57160136
+     ],
+     "optional": [
+      14025912
+     ]
+    },
+    "88021907": {
+     "axis_id": "ax_fec9d4b0f18a",
+     "kind": "solver_xyz_tactic",
+     "essential": [
+      88021907
+     ],
+     "substitutable": [
+      16360142,
+      27182739,
+      36521307,
+      57160136
+     ],
+     "optional": [
+      14025912
+     ]
+    }
+   },
+   "cards_overlap": [
+    14025912,
+    16360142,
+    27182739,
+    36521307,
+    57160136
+   ],
+   "note": "per-target solver subaxes found; 15-card big-axis aggregation by series not automatic"
+  },
+  "P": {
+   "observed": "shared_key_card_across_axes",
+   "n_axes_with_29302858": 7,
+   "kinds": [
+    "attribute_reveal_network",
+    "conditional_chain",
+    "extra_material_hyperedge",
+    "search_entry_chain"
+   ]
+  },
+  "U": {
+   "observed": "context_provider_count_supported",
+   "note": "provider counts per attribute are computed; no unique-provider instance in vs (all attrs >1)"
+  },
+  "V": {
+   "observed": "interference_only_no_card_advantage",
+   "outputs": {
+    "realized": [],
+    "conditional": [
+     "negate"
+    ]
+   }
+  },
+  "W": {
+   "observed": "potential_draw_not_realized_followup",
+   "outputs": {
+    "realized": [
+     "extender",
+     "field_body",
+     "special_summon"
+    ],
+    "conditional": [
+     "draw",
+     "utility"
+    ]
+   }
+  },
+  "X": {
+   "observed_axes": [],
+   "material_candidates": 1,
+   "status": "no_output_axis_from_link_chain"
+  },
+  "Y": {
+   "observed": "static_lock_conflict_relations",
+   "n": 11,
+   "examples": [
+    {
+     "provider": 47960073,
+     "consumer": 2061963,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    },
+    {
+     "provider": 47960073,
+     "consumer": 28168628,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    },
+    {
+     "provider": 47960073,
+     "consumer": 29301450,
+     "type": "lock_conflict",
+     "variable": "lock",
+     "resource": "extra_summon",
+     "from_zone": "field",
+     "to_zone": "extra",
+     "count": 1,
+     "consumed": false,
+     "reusable": false,
+     "depends_on": [],
+     "order_required": false,
+     "substitutable": false,
+     "legal": false,
+     "via_effect": "e1",
+     "provenance": "raw_lua",
+     "engine_status": "model"
+    }
+   ]
+  },
+  "Z": {
+   "observed": "candidate_chain_only_no_engine_verified",
+   "examples": [
+    {
+     "pool": "50",
+     "cards": [
+      1005587,
+      28642461,
+      82738277
+     ],
+     "names": [
+      "炼狱的落穴",
+      "K9-66a号 霜妖",
+      "兰卡之虫惑魔"
+     ],
+     "relations": [
+      {
+       "provider": 28642461,
+       "consumer": 82738277,
+       "type": "special_summon_hand",
+       "via": "e2"
+      },
+      {
+       "provider": 82738277,
+       "consumer": 1005587,
+       "type": "place_field",
+       "via": "e3"
+      }
+     ],
+     "outputs": {
+      "realized": [],
+      "conditional": [
+       "negate",
+       "removal",
+       "utility"
+      ]
+     },
+     "flags": []
+    },
+    {
+     "pool": "100",
+     "cards": [
+      1498449,
+      28642461,
+      69932023
+     ],
+     "names": [
+      "星辰炮手 宝瓶魔",
+      "K9-66a号 霜妖",
+      "星辰的裂角"
+     ],
+     "relations": [
+      {
+       "provider": 28642461,
+       "consumer": 1498449,
+       "type": "special_summon_hand",
+       "via": "e2"
+      },
+      {
+       "provider": 1498449,
+       "consumer": 69932023,
+       "type": "place_field",
+       "via": "e2"
+      }
+     ],
+     "outputs": {
+      "realized": [
+       "draw",
+       "removal"
+      ],
+      "conditional": []
+     },
+     "flags": []
+    },
+    {
+     "pool": "200",
+     "cards": [
+      572850,
+      691925,
+      37552929
+     ],
+     "names": [
+      "珠泪哀歌族·塞壬人鱼",
+      "太阳交换",
+      "千年月少女"
+     ],
+     "relations": [
+      {
+       "provider": 572850,
+       "consumer": 37552929,
+       "type": "send_to_grave",
+       "via": "e1"
+      },
+      {
+       "provider": 37552929,
+       "consumer": 691925,
+       "type": "place_field",
+       "via": "e1"
+      }
+     ],
+     "outputs": {
+      "realized": [
+       "draw"
+      ],
+      "conditional": []
+     },
+     "flags": []
+    }
+   ],
+   "engine_verified_candidates": {
+    "50": [],
+    "100": [],
+    "200": []
+   }
+  },
+  "F": {
+   "observed": "not_identified_as_single_composite_axis",
+   "note": "sub-rule checks can find reveal/attribute and extra material components, but current analyzer does not merge 4-card cross-series synergy into one composite axis; real instance not constructed"
+  }
+ },
+ "summary": {
+  "total": 26,
+  "matched_expected_count": 22,
+  "not_by_hardcoding": "no case ids/names read by analyzer modules"
+ }
+}

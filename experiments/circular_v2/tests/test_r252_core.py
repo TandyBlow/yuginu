@@ -60,7 +60,8 @@ def test_l5_inferred_hands_and_five_card_completion():
                 budget=150000, max_solutions=200)
     hands = {tuple(sorted((s.get("hand_req") or {}).items()))
              for s in k2["solutions"]}
-    assert len(hands) == 5 and len(k2["solutions"]) == 11
+    # R25.4: same-name distinct entities are legal Xyz materials -> 6 hands/12 solutions.
+    assert len(hands) == 6 and len(k2["solutions"]) == 12
     assert not k2["stats"]["budget_exhausted"]
     saved = json.loads((P.OUT / "results_l5.json").read_text(encoding="utf-8"))
     c = saved["k5_completion"]

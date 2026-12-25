@@ -38,10 +38,31 @@ def name(cid):
     return meta(cid).get("name") or str(cid)
 
 
+def alias_base_cid(cid):
+    from experiments.circular_v2.r23 import identity as ID
+    seen, cur = set(), int(cid)
+    while cur not in seen:
+        seen.add(cur)
+        try:
+            al = int(ID.identity(cur).get("alias") or 0)
+        except Exception:
+            al = 0
+        if not al:
+            break
+        cur = al
+    return cur
+
+
 @lru_cache(maxsize=20000)
 def index_card(cid):
+    cid = int(cid)
     row = index().execute("select json,status from card where card_id=?",
-                          (int(cid),)).fetchone()
+                          (cid,)).fetchone()
+    if not row:
+        base = alias_base_cid(cid)
+        if base != cid:
+            row = index().execute("select json,status from card where card_id=?",
+                                  (base,)).fetchone()
     if not row:
         return None
     try:
@@ -124,7 +145,12 @@ def _raw_store():
 
 def raw_lua(cid):
     try:
-        return _raw_store().get(int(cid))
+        txt = _raw_store().get(int(cid))
+        if txt is None:
+            base = alias_base_cid(cid)
+            if base != int(cid):
+                txt = _raw_store().get(base)
+        return txt
     except Exception:
         return None
 

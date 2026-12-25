@@ -1,0 +1,3967 @@
+{
+ "deck": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r23\\decks\\yaosheng.ydk",
+ "main_size": 40,
+ "extra_size": 14,
+ "graph_stats": {
+  "cards": 33,
+  "main_unique": 19,
+  "extra_unique": 14,
+  "relations": 160,
+  "hyperedges": 14,
+  "locks": 3,
+  "extra_legal": 10,
+  "shared_targets": 11,
+  "by_type": {
+   "target_demand": 42,
+   "special_summon_hand": 19,
+   "recycle": 6,
+   "search": 19,
+   "special_summon_grave": 6,
+   "pay_cost": 41,
+   "send_to_grave": 3,
+   "place_field": 2,
+   "special_summon_deck": 6,
+   "special_summon_extra": 16
+  }
+ },
+ "axes": [
+  {
+   "id": "ax_f256051fe4bf",
+   "cards": [
+    10266279,
+    12375297,
+    13597785,
+    24092792,
+    56651978,
+    59581480,
+    85976588
+   ],
+   "tactics": [
+    "tac_292e0e2f857f"
+   ],
+   "external_inputs": [
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 10266279,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra",
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 24092792,
+     "eid": "e2",
+     "kind": "require",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 24092792,
+     "eid": "e3",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 24092792,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target_select"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e1",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "deck_summon",
+     "draw",
+     "extender",
+     "field_body",
+     "grave_setup",
+     "negate",
+     "recycle",
+     "removal",
+     "search",
+     "set_quick",
+     "special_summon",
+     "utility"
+    ],
+    "conditional": [
+     "field_body",
+     "negate",
+     "recycle",
+     "removal",
+     "special_summon",
+     "utility"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "24092792": "enabler",
+    "10266279": "payoff",
+    "12375297": "payoff",
+    "13597785": "payoff",
+    "56651978": "payoff",
+    "59581480": "payoff",
+    "85976588": "payoff"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "conditional_chain",
+    "relation_type": "special_summon_grave",
+    "enabler": 24092792,
+    "targets": [
+     10266279,
+     12375297,
+     13597785,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "via_effect": "e3",
+    "relations": [
+     {
+      "provider": 24092792,
+      "consumer": 10266279,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "10266279",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 24092792,
+      "consumer": 12375297,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "12375297",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 24092792,
+      "consumer": 13597785,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "13597785",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 24092792,
+      "consumer": 56651978,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "56651978",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 24092792,
+      "consumer": 59581480,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "59581480",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 24092792,
+      "consumer": 85976588,
+      "type": "special_summon_grave",
+      "variable": "",
+      "resource": "85976588",
+      "from_zone": "grave",
+      "to_zone": "mzone",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     }
+    ],
+    "enabler_conditions": [
+     "quick"
+    ],
+    "enabler_realized_outputs": [
+     "negate"
+    ],
+    "payoff_outputs": {
+     "10266279": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "12375297": {
+      "realized": [
+       "search",
+       "utility"
+      ],
+      "conditional": []
+     },
+     "13597785": {
+      "realized": [
+       "extender",
+       "field_body",
+       "search",
+       "special_summon"
+      ],
+      "conditional": [
+       "removal"
+      ]
+     },
+     "56651978": {
+      "realized": [
+       "extender",
+       "field_body",
+       "recycle",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "59581480": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "removal"
+      ]
+     },
+     "85976588": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "recycle"
+      ]
+     }
+    },
+    "external_trigger_required": false
+   }
+  },
+  {
+   "id": "ax_7793ed14e0f0",
+   "cards": [
+    10266279,
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    64491754,
+    85976588
+   ],
+   "tactics": [
+    "tac_aa1fc0bdc64b"
+   ],
+   "external_inputs": [
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 10266279,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra",
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e1",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 64491754,
+     "eid": "e3",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "hand",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 64491754,
+     "eid": "e3",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "send_to_grave"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "deck_summon",
+     "draw",
+     "extender",
+     "field_body",
+     "grave_setup",
+     "recycle",
+     "removal",
+     "search",
+     "set_quick",
+     "special_summon"
+    ],
+    "conditional": [
+     "recycle",
+     "removal"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 64491754,
+     "lock": {
+      "card": 64491754,
+      "effect": "e1@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 62,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "searcher",
+    "10266279": "search_target_starter",
+    "13597785": "search_target_starter",
+    "56651978": "search_target_starter",
+    "59581480": "search_target_starter",
+    "64491754": "search_target_starter",
+    "85976588": "search_target_starter"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "search_entry_chain",
+    "searcher": 12375297,
+    "targets": [
+     10266279,
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "via_effect": "e3",
+    "relations": [
+     {
+      "provider": 12375297,
+      "consumer": 10266279,
+      "type": "search",
+      "variable": "",
+      "resource": "10266279",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 12375297,
+      "consumer": 13597785,
+      "type": "search",
+      "variable": "",
+      "resource": "13597785",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 12375297,
+      "consumer": 56651978,
+      "type": "search",
+      "variable": "",
+      "resource": "56651978",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 12375297,
+      "consumer": 59581480,
+      "type": "search",
+      "variable": "",
+      "resource": "59581480",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 12375297,
+      "consumer": 64491754,
+      "type": "search",
+      "variable": "",
+      "resource": "64491754",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 12375297,
+      "consumer": 85976588,
+      "type": "search",
+      "variable": "",
+      "resource": "85976588",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     }
+    ],
+    "searcher_outputs": {
+     "realized": [
+      "search",
+      "utility"
+     ],
+     "conditional": []
+    },
+    "target_outputs": {
+     "10266279": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "13597785": {
+      "realized": [
+       "extender",
+       "field_body",
+       "search",
+       "special_summon"
+      ],
+      "conditional": [
+       "removal"
+      ]
+     },
+     "56651978": {
+      "realized": [
+       "extender",
+       "field_body",
+       "recycle",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "59581480": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "removal"
+      ]
+     },
+     "64491754": {
+      "realized": [
+       "deck_summon",
+       "field_body",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "85976588": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "recycle"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ax_1f83eef3a10c",
+   "cards": [
+    10266279,
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    85976588
+   ],
+   "tactics": [
+    "tac_ede269e5aa57"
+   ],
+   "external_inputs": [
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 10266279,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra",
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 13597785,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e1",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 56651978,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 59581480,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e1",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 85976588,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "deck_summon",
+     "draw",
+     "extender",
+     "field_body",
+     "grave_setup",
+     "recycle",
+     "removal",
+     "search",
+     "set_quick",
+     "special_summon",
+     "utility"
+    ],
+    "conditional": [
+     "recycle",
+     "removal"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "13597785": "searcher",
+    "10266279": "search_target_starter",
+    "12375297": "search_target_starter",
+    "56651978": "search_target_starter",
+    "59581480": "search_target_starter",
+    "85976588": "search_target_starter"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "search_entry_chain",
+    "searcher": 13597785,
+    "targets": [
+     10266279,
+     12375297,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "via_effect": "e2",
+    "relations": [
+     {
+      "provider": 13597785,
+      "consumer": 10266279,
+      "type": "search",
+      "variable": "",
+      "resource": "10266279",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e2",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 13597785,
+      "consumer": 12375297,
+      "type": "search",
+      "variable": "",
+      "resource": "12375297",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e2",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 13597785,
+      "consumer": 56651978,
+      "type": "search",
+      "variable": "",
+      "resource": "56651978",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e2",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 13597785,
+      "consumer": 59581480,
+      "type": "search",
+      "variable": "",
+      "resource": "59581480",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e2",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 13597785,
+      "consumer": 85976588,
+      "type": "search",
+      "variable": "",
+      "resource": "85976588",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e2",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     }
+    ],
+    "searcher_outputs": {
+     "realized": [
+      "extender",
+      "field_body",
+      "search",
+      "special_summon"
+     ],
+     "conditional": [
+      "removal"
+     ]
+    },
+    "target_outputs": {
+     "10266279": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "12375297": {
+      "realized": [
+       "search",
+       "utility"
+      ],
+      "conditional": []
+     },
+     "56651978": {
+      "realized": [
+       "extender",
+       "field_body",
+       "recycle",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "59581480": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "removal"
+      ]
+     },
+     "85976588": {
+      "realized": [
+       "extender",
+       "field_body",
+       "set_quick",
+       "special_summon"
+      ],
+      "conditional": [
+       "recycle"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ax_a0c9661eabe5",
+   "cards": [
+    25661743,
+    70488851,
+    97556336
+   ],
+   "tactics": [
+    "tac_e96c3a1b6b93"
+   ],
+   "external_inputs": [
+    {
+     "cid": 25661743,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "grave",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target_select"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e2",
+     "kind": "require",
+     "owner": "self",
+     "zones": [
+      "grave",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 70488851,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e4",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 97556336,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 97556336,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 97556336,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "hand",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "deck_summon",
+     "extender",
+     "field_body",
+     "recycle",
+     "removal",
+     "search",
+     "special_summon"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 25661743,
+     "lock": {
+      "card": 25661743,
+      "effect": "e3@activate",
+      "kind": "cannot_attack",
+      "code": "EFFECT_CANNOT_ATTACK_ANNOUNCE",
+      "fn_name": "s.atktg",
+      "turn": true,
+      "serial": true,
+      "span": 52,
+      "target_range": [
+       [
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "25661743": "searcher",
+    "70488851": "search_target_starter",
+    "97556336": "search_target_starter"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "search_entry_chain",
+    "searcher": 25661743,
+    "targets": [
+     70488851,
+     97556336
+    ],
+    "via_effect": "e1",
+    "relations": [
+     {
+      "provider": 25661743,
+      "consumer": 70488851,
+      "type": "search",
+      "variable": "",
+      "resource": "70488851",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e1",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 25661743,
+      "consumer": 97556336,
+      "type": "search",
+      "variable": "",
+      "resource": "97556336",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e1",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     }
+    ],
+    "searcher_outputs": {
+     "realized": [
+      "grave_setup",
+      "negate",
+      "search"
+     ],
+     "conditional": [
+      "negate",
+      "removal"
+     ]
+    },
+    "target_outputs": {
+     "70488851": {
+      "realized": [
+       "extender",
+       "field_body",
+       "removal",
+       "search",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "97556336": {
+      "realized": [
+       "deck_summon",
+       "extender",
+       "field_body",
+       "recycle",
+       "search",
+       "special_summon"
+      ],
+      "conditional": []
+     }
+    }
+   }
+  },
+  {
+   "id": "ax_d2943eb2a1fa",
+   "cards": [
+    10266279,
+    12375297,
+    25661743,
+    70488851
+   ],
+   "tactics": [
+    "tac_c2f8ce2194d0"
+   ],
+   "external_inputs": [
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 10266279,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 10266279,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "extra",
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 12375297,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 12375297,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 25661743,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck",
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "grave",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target_select"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e2",
+     "kind": "require",
+     "owner": "self",
+     "zones": [
+      "grave",
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 70488851,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 70488851,
+     "eid": "e4",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "deck_summon",
+     "draw",
+     "field_body",
+     "grave_setup",
+     "negate",
+     "recycle",
+     "removal",
+     "search",
+     "special_summon",
+     "utility"
+    ],
+    "conditional": [
+     "negate",
+     "removal"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 25661743,
+     "lock": {
+      "card": 25661743,
+      "effect": "e3@activate",
+      "kind": "cannot_attack",
+      "code": "EFFECT_CANNOT_ATTACK_ANNOUNCE",
+      "fn_name": "s.atktg",
+      "turn": true,
+      "serial": true,
+      "span": 52,
+      "target_range": [
+       [
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "70488851": "searcher",
+    "10266279": "search_target_starter",
+    "12375297": "search_target_starter",
+    "25661743": "search_target_starter"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "search_entry_chain",
+    "searcher": 70488851,
+    "targets": [
+     10266279,
+     12375297,
+     25661743
+    ],
+    "via_effect": "e3",
+    "relations": [
+     {
+      "provider": 70488851,
+      "consumer": 10266279,
+      "type": "search",
+      "variable": "",
+      "resource": "10266279",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 70488851,
+      "consumer": 12375297,
+      "type": "search",
+      "variable": "",
+      "resource": "12375297",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     },
+     {
+      "provider": 70488851,
+      "consumer": 25661743,
+      "type": "search",
+      "variable": "",
+      "resource": "25661743",
+      "from_zone": "deck",
+      "to_zone": "hand",
+      "count": 1,
+      "consumed": false,
+      "reusable": false,
+      "depends_on": [],
+      "order_required": false,
+      "substitutable": true,
+      "legal": true,
+      "via_effect": "e3",
+      "provenance": "r23_semantics",
+      "engine_status": "model"
+     }
+    ],
+    "searcher_outputs": {
+     "realized": [
+      "extender",
+      "field_body",
+      "removal",
+      "search",
+      "special_summon"
+     ],
+     "conditional": []
+    },
+    "target_outputs": {
+     "10266279": {
+      "realized": [
+       "deck_summon",
+       "draw",
+       "field_body",
+       "grave_setup",
+       "recycle",
+       "removal",
+       "special_summon"
+      ],
+      "conditional": []
+     },
+     "12375297": {
+      "realized": [
+       "search",
+       "utility"
+      ],
+      "conditional": []
+     },
+     "25661743": {
+      "realized": [
+       "grave_setup",
+       "negate",
+       "search"
+      ],
+      "conditional": [
+       "negate",
+       "removal"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "ax_9ff797459603",
+   "cards": [
+    12375297,
+    13597785,
+    42302563,
+    56651978,
+    59581480,
+    64491754,
+    85976588
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 42302563,
+     "eid": "e2",
+     "kind": "slot",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "free_mzone"
+    },
+    {
+     "cid": 42302563,
+     "eid": "e2",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "grave",
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "field_body",
+     "special_summon",
+     "utility"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 42302563,
+     "lock": {
+      "card": 42302563,
+      "effect": "e2@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 70,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 64491754,
+     "lock": {
+      "card": 64491754,
+      "effect": "e1@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 62,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "material",
+    "13597785": "material",
+    "56651978": "material",
+    "59581480": "material",
+    "64491754": "material",
+    "85976588": "material",
+    "42302563": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "extra_material_hyperedge",
+    "target": 42302563,
+    "target_name": "狱花之大耀圣 鹤望兰",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  }
+ ],
+ "material_candidates": [
+  {
+   "id": "ax_6ae69391b450",
+   "cards": [
+    12375297,
+    13597785,
+    33158448,
+    56651978,
+    59581480,
+    64491754,
+    85976588
+   ],
+   "tactics": [],
+   "external_inputs": [],
+   "outputs": {
+    "realized": [
+     "negate"
+    ],
+    "conditional": [
+     "negate",
+     "removal"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 64491754,
+     "lock": {
+      "card": 64491754,
+      "effect": "e1@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 62,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "material",
+    "13597785": "material",
+    "56651978": "material",
+    "59581480": "material",
+    "64491754": "material",
+    "85976588": "material",
+    "33158448": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 33158448,
+    "target_name": "方程式运动员 电光赛道名将",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_93210527bf77",
+   "cards": [
+    12375297,
+    37675907,
+    42141493,
+    97268402,
+    97556336
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 37675907,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 37675907,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "send_to_grave"
+    },
+    {
+     "cid": 37675907,
+     "eid": "e3",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "extra"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [],
+    "conditional": [
+     "utility"
+    ]
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 37675907,
+     "lock": {
+      "card": 37675907,
+      "effect": "e1@regop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "c37675907.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 41,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 42141493,
+     "lock": {
+      "card": 42141493,
+      "effect": "e3@drcost",
+      "kind": "cannot_activate",
+      "code": "EFFECT_CANNOT_ACTIVATE",
+      "fn_name": null,
+      "turn": true,
+      "serial": false,
+      "span": 24,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "material",
+    "42141493": "material",
+    "97268402": "material",
+    "97556336": "material",
+    "37675907": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 37675907,
+    "target_name": "加速同调士",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [],
+    "substitutable_materials": [
+     12375297,
+     42141493,
+     97268402,
+     97556336
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_3349e7e8dd5e",
+   "cards": [
+    10266279,
+    12375297,
+    13597785,
+    42141493,
+    60465049,
+    97556336
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 60465049,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 60465049,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "removal"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 42141493,
+     "lock": {
+      "card": 42141493,
+      "effect": "e3@drcost",
+      "kind": "cannot_activate",
+      "code": "EFFECT_CANNOT_ACTIVATE",
+      "fn_name": null,
+      "turn": true,
+      "serial": false,
+      "span": 24,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "10266279": "material",
+    "12375297": "material",
+    "13597785": "material",
+    "42141493": "material",
+    "97556336": "material",
+    "60465049": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 60465049,
+    "target_name": "念力终结处刑者",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     10266279,
+     13597785,
+     42141493,
+     97556336
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_d2ead85d4745",
+   "cards": [
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    64491754,
+    73580471,
+    85976588
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 73580471,
+     "eid": "e1",
+     "kind": "target",
+     "owner": "any",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 73580471,
+     "eid": "e2",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 73580471,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "removal",
+     "utility"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 64491754,
+     "lock": {
+      "card": 64491754,
+      "effect": "e1@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 62,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "material",
+    "13597785": "material",
+    "56651978": "material",
+    "59581480": "material",
+    "64491754": "material",
+    "85976588": "material",
+    "73580471": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 73580471,
+    "target_name": "黑蔷薇龙",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_0c9600cf8c90",
+   "cards": [
+    10266279,
+    12375297,
+    13597785,
+    42141493,
+    78693036,
+    97556336
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 78693036,
+     "eid": "e3",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 78693036,
+     "eid": "e3",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "recycle",
+     "removal"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 42141493,
+     "lock": {
+      "card": 42141493,
+      "effect": "e3@drcost",
+      "kind": "cannot_activate",
+      "code": "EFFECT_CANNOT_ACTIVATE",
+      "fn_name": null,
+      "turn": true,
+      "serial": false,
+      "span": 24,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "10266279": "material",
+    "12375297": "material",
+    "13597785": "material",
+    "42141493": "material",
+    "97556336": "material",
+    "78693036": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 78693036,
+    "target_name": "咒雷神 折罗",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     10266279,
+     13597785,
+     42141493,
+     97556336
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_ff6d29a231c5",
+   "cards": [
+    14558127,
+    59438930,
+    79606837,
+    94145021
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 79606837,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "deck"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "negate"
+    ],
+    "conditional": [
+     "negate",
+     "removal",
+     "search"
+    ]
+   },
+   "locks": [],
+   "roles": {
+    "14558127": "material",
+    "59438930": "material",
+    "94145021": "material",
+    "79606837": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 79606837,
+    "target_name": "虹光之宣告者",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 8,
+    "essential_materials": [
+     94145021
+    ],
+    "substitutable_materials": [
+     14558127,
+     59438930
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_c413869826d0",
+   "cards": [
+    13597785,
+    14558127,
+    59438930,
+    84815190,
+    94145021
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 84815190,
+     "eid": "e1",
+     "kind": "target",
+     "owner": "any",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 84815190,
+     "eid": "e3",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "grave"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "negate",
+     "removal"
+    ],
+    "conditional": [
+     "extra_summon",
+     "field_body",
+     "negate",
+     "recycle",
+     "removal",
+     "special_summon"
+    ]
+   },
+   "locks": [],
+   "roles": {
+    "13597785": "material",
+    "14558127": "material",
+    "59438930": "material",
+    "94145021": "material",
+    "84815190": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 84815190,
+    "target_name": "鲜花女男爵",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 8,
+    "essential_materials": [
+     13597785,
+     94145021
+    ],
+    "substitutable_materials": [
+     14558127,
+     59438930
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_3d05d14190e2",
+   "cards": [
+    9742784,
+    12375297,
+    13597785,
+    23434538,
+    59438930,
+    70088809,
+    87188910,
+    97268402
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 87188910,
+     "eid": "e4",
+     "kind": "pay_cost",
+     "owner": "self",
+     "zones": [
+      "hand"
+     ],
+     "attrs": [],
+     "min_count": 2,
+     "condition": ""
+    },
+    {
+     "cid": 87188910,
+     "eid": "e4",
+     "kind": "target",
+     "owner": "any",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "draw",
+     "removal"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 70088809,
+     "lock": {
+      "card": 70088809,
+      "effect": "e1@spop",
+      "kind": "cannot_activate",
+      "code": "EFFECT_CANNOT_ACTIVATE",
+      "fn_name": null,
+      "turn": true,
+      "serial": false,
+      "span": 88,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "9742784": "material",
+    "12375297": "material",
+    "13597785": "material",
+    "23434538": "material",
+    "59438930": "material",
+    "70088809": "material",
+    "97268402": "material",
+    "87188910": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 87188910,
+    "target_name": "饥鳄龙 古鱼龙",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [],
+    "substitutable_materials": [
+     9742784,
+     12375297,
+     13597785,
+     23434538,
+     59438930,
+     70088809,
+     97268402
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  },
+  {
+   "id": "ax_34cf56fb4e0a",
+   "cards": [
+    12375297,
+    13597785,
+    56651978,
+    59581480,
+    64491754,
+    85976588,
+    98506199
+   ],
+   "tactics": [],
+   "external_inputs": [
+    {
+     "cid": 98506199,
+     "eid": "e1",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    },
+    {
+     "cid": 98506199,
+     "eid": "e1",
+     "kind": "require_target",
+     "owner": "self",
+     "zones": [
+      "mzone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": "target"
+    },
+    {
+     "cid": 98506199,
+     "eid": "e2",
+     "kind": "target",
+     "owner": "opp",
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "attrs": [],
+     "min_count": 1,
+     "condition": ""
+    }
+   ],
+   "outputs": {
+    "realized": [
+     "removal"
+    ],
+    "conditional": []
+   },
+   "locks": [
+    {
+     "card": 12375297,
+     "lock": {
+      "card": 12375297,
+      "effect": "e1",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": false,
+      "serial": true,
+      "span": 6,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "card": 64491754,
+     "lock": {
+      "card": 64491754,
+      "effect": "e1@spop",
+      "kind": "cannot_special_summon",
+      "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+      "fn_name": "s.splimit",
+      "turn": true,
+      "serial": true,
+      "span": 62,
+      "target_range": [
+       [
+        1,
+        0
+       ]
+      ]
+     }
+    }
+   ],
+   "roles": {
+    "12375297": "material",
+    "13597785": "material",
+    "56651978": "material",
+    "59581480": "material",
+    "64491754": "material",
+    "85976588": "material",
+    "98506199": "extra_target"
+   },
+   "subaxes": [],
+   "conflicts": [],
+   "meta": {
+    "kind": "generic_material_hyperedge",
+    "target": 98506199,
+    "target_name": "风飞马@火灵天星",
+    "procedure": "synchro",
+    "count": null,
+    "level": null,
+    "n_combinations": 12,
+    "essential_materials": [
+     12375297
+    ],
+    "substitutable_materials": [
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "requirement": {
+     "filter": {
+      "type_groups": [],
+      "race_groups": [],
+      "attr_groups": [],
+      "setcards": [],
+      "codes": [],
+      "not_codes": [],
+      "abilities": [],
+      "level_min": null,
+      "level_max": null,
+      "level_eq": null,
+      "rank_min": null,
+      "rank_max": null,
+      "rank_eq": null,
+      "link_min": null,
+      "link_max": null,
+      "link_eq": null,
+      "attack_min": null,
+      "attack_max": null,
+      "defense_min": null,
+      "defense_max": null,
+      "tuner": null,
+      "faceup": null,
+      "locations": [],
+      "seq_eq": null,
+      "wrapped": null,
+      "negated": [],
+      "or_groups": [],
+      "raw": [],
+      "unmodeled": []
+     },
+     "count": null,
+     "level": null
+    }
+   }
+  }
+ ],
+ "axis_stats": {
+  "total_axes": 6,
+  "kept": 6,
+  "truncated": 0,
+  "by_kind": {
+   "conditional_chain": 1,
+   "search_entry_chain": 4,
+   "extra_material_hyperedge": 1
+  },
+  "n_generic_material_candidates": 9,
+  "cards_in_deck": 33
+ },
+ "timing_sec": {
+  "graph": 10.97,
+  "axes": 0.0
+ },
+ "interconversion": {
+  "series_sets": {
+   "yaosheng": [
+    13597785,
+    24092792,
+    42302563,
+    56651978,
+    59581480,
+    64491754,
+    85976588
+   ],
+   "yushen": [
+    5914858,
+    25661743,
+    70488851
+   ],
+   "bridge": [
+    10266279,
+    12375297
+   ]
+  },
+  "bridge_names": [
+   "狱神影精-朱诺白化精",
+   "耀圣诗之狱神精"
+  ],
+  "directed_cross_relation_counts": {
+   "yao->yu:target_demand": 7,
+   "yu->yao:pay_cost": 2,
+   "yao->yu:recycle": 1
+  },
+  "cross_relations": [
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 13597785,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之花诗 卢西娜"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 24092792,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之诗～狂奏之狂想曲～"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 42302563,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "狱花之大耀圣 鹤望兰"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 56651978,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之风诗 蕾吉娜"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 59581480,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之波诗 狄娜"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 64491754,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之诗～回乡之平行体～"
+   },
+   {
+    "type": "target_demand",
+    "direction": "yao->yu",
+    "provider": 85976588,
+    "consumer": 5914858,
+    "via": "e2",
+    "consumer_name": "调狱神 朱诺拉",
+    "provider_name": "耀圣之月诗 福尔图娜"
+   },
+   {
+    "type": "pay_cost",
+    "direction": "yu->yao",
+    "provider": 70488851,
+    "consumer": 24092792,
+    "via": "e3",
+    "consumer_name": "耀圣之诗～狂奏之狂想曲～",
+    "provider_name": "混绝狱神 比托利姆"
+   },
+   {
+    "type": "pay_cost",
+    "direction": "yu->yao",
+    "provider": 70488851,
+    "consumer": 64491754,
+    "via": "e3",
+    "consumer_name": "耀圣之诗～回乡之平行体～",
+    "provider_name": "混绝狱神 比托利姆"
+   },
+   {
+    "type": "recycle",
+    "direction": "yao->yu",
+    "provider": 85976588,
+    "consumer": 25661743,
+    "via": "e3",
+    "consumer_name": "绝解的狱神门-忒耳弥努斯",
+    "provider_name": "耀圣之月诗 福尔图娜"
+   }
+  ],
+  "n_cross_relations": 10,
+  "shared_targets_across_systems": {
+   "5914858": [
+    13597785,
+    24092792,
+    42302563,
+    56651978,
+    59581480,
+    64491754,
+    85976588
+   ],
+   "24092792": [
+    70488851
+   ],
+   "64491754": [
+    70488851
+   ],
+   "25661743": [
+    85976588
+   ]
+  },
+  "subaxes": [
+   {
+    "axis_id": "ax_f256051fe4bf",
+    "kind": "conditional_chain",
+    "cards": [
+     10266279,
+     12375297,
+     13597785,
+     24092792,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "in_yao": [
+     13597785,
+     24092792,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "in_yu": [],
+    "bridge": [
+     10266279,
+     12375297
+    ]
+   },
+   {
+    "axis_id": "ax_7793ed14e0f0",
+    "kind": "search_entry_chain",
+    "cards": [
+     10266279,
+     12375297,
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "in_yao": [
+     13597785,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "in_yu": [],
+    "bridge": [
+     10266279,
+     12375297
+    ]
+   },
+   {
+    "axis_id": "ax_1f83eef3a10c",
+    "kind": "search_entry_chain",
+    "cards": [
+     10266279,
+     12375297,
+     13597785,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "in_yao": [
+     13597785,
+     56651978,
+     59581480,
+     85976588
+    ],
+    "in_yu": [],
+    "bridge": [
+     10266279,
+     12375297
+    ]
+   },
+   {
+    "axis_id": "ax_a0c9661eabe5",
+    "kind": "search_entry_chain",
+    "cards": [
+     25661743,
+     70488851,
+     97556336
+    ],
+    "in_yao": [],
+    "in_yu": [
+     25661743,
+     70488851
+    ],
+    "bridge": []
+   },
+   {
+    "axis_id": "ax_d2943eb2a1fa",
+    "kind": "search_entry_chain",
+    "cards": [
+     10266279,
+     12375297,
+     25661743,
+     70488851
+    ],
+    "in_yao": [],
+    "in_yu": [
+     25661743,
+     70488851
+    ],
+    "bridge": [
+     10266279,
+     12375297
+    ]
+   },
+   {
+    "axis_id": "ax_9ff797459603",
+    "kind": "extra_material_hyperedge",
+    "cards": [
+     12375297,
+     13597785,
+     42302563,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "in_yao": [
+     13597785,
+     42302563,
+     56651978,
+     59581480,
+     64491754,
+     85976588
+    ],
+    "in_yu": [],
+    "bridge": [
+     12375297
+    ]
+   }
+  ],
+  "one_way_vs_two_way": {
+   "yao_to_yu": 8,
+   "yu_to_yao": 2
+  },
+  "entry_actions": [
+   {
+    "provider": 13597785,
+    "card": "耀圣之花诗 卢西娜",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 24092792,
+    "card": "耀圣之诗～狂奏之狂想曲～",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 42302563,
+    "card": "狱花之大耀圣 鹤望兰",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 56651978,
+    "card": "耀圣之风诗 蕾吉娜",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 59581480,
+    "card": "耀圣之波诗 狄娜",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 64491754,
+    "card": "耀圣之诗～回乡之平行体～",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 85976588,
+    "card": "耀圣之月诗 福尔图娜",
+    "type": "target_demand",
+    "consumer": 5914858,
+    "target": "调狱神 朱诺拉"
+   },
+   {
+    "provider": 85976588,
+    "card": "耀圣之月诗 福尔图娜",
+    "type": "recycle",
+    "consumer": 25661743,
+    "target": "绝解的狱神门-忒耳弥努斯"
+   }
+  ],
+  "note": "direction counts from generic resource graph relations; no hand-written interconversion rule"
+ }
+}

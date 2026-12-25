@@ -1,0 +1,454 @@
+{
+ "schema": "r254_r253_corrections_v1",
+ "apply_xyz_duplicate_cid": {
+  "files": [
+   "experiments/circular_v2/r252/executor.py"
+  ],
+  "change": "removed blanket duplicate-cid rejection; entities are matched by distinct eid in MZONE; legal check passes material list to MT.check; single entity cannot satisfy two material slots.",
+  "tests": {
+   "distinct_entities_same_name_3_copies": "accepted (ns not None)",
+   "single_entity_reused_3_times": "rejected material_absent",
+   "pytest": "test_r254_core.py::test_xyz_same_name_distinct_entities_and_reuse"
+  },
+  "status": "fixed"
+ },
+ "copy_ratio_text_contradiction": {
+  "claim": "径武 stays 1 from B=10 to B=18",
+  "mismatched_budgets": [
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "correct_summary": "径武=1 at B=10..12; =2 at B=13..15; =3 at B=16..20",
+  "budget_rows": [
+   {
+    "budget": 5,
+    "x": [
+     1,
+     2,
+     0,
+     0,
+     2
+    ],
+    "tie_count": 2,
+    "tied_configs": [
+     {
+      "x": [
+       1,
+       2,
+       0,
+       0,
+       2
+      ],
+      "s_eq": 0,
+      "s_m": 0,
+      "slots": 5
+     },
+     {
+      "x": [
+       2,
+       2,
+       0,
+       0,
+       1
+      ],
+      "s_eq": 0,
+      "s_m": 0,
+      "slots": 5
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.08600959258853996,
+    "independent_eval_probability": 0.08600959258853996
+   },
+   {
+    "budget": 8,
+    "x": [
+     2,
+     3,
+     0,
+     0,
+     3
+    ],
+    "tie_count": 2,
+    "tied_configs": [
+     {
+      "x": [
+       2,
+       3,
+       0,
+       0,
+       3
+      ],
+      "s_eq": 0,
+      "s_m": 0,
+      "slots": 8
+     },
+     {
+      "x": [
+       3,
+       3,
+       0,
+       0,
+       2
+      ],
+      "s_eq": 0,
+      "s_m": 0,
+      "slots": 8
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.2022315838105312,
+    "independent_eval_probability": 0.2022315838105312
+   },
+   {
+    "budget": 10,
+    "x": [
+     3,
+     1,
+     1,
+     1,
+     3
+    ],
+    "tie_count": 1,
+    "tied_configs": [
+     {
+      "x": [
+       3,
+       1,
+       1,
+       1,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 10
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.26971860524492103,
+    "independent_eval_probability": 0.26971860524492103
+   },
+   {
+    "budget": 12,
+    "x": [
+     3,
+     1,
+     2,
+     2,
+     3
+    ],
+    "tie_count": 3,
+    "tied_configs": [
+     {
+      "x": [
+       3,
+       1,
+       2,
+       2,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 12
+     },
+     {
+      "x": [
+       3,
+       2,
+       1,
+       2,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 12
+     },
+     {
+      "x": [
+       3,
+       2,
+       2,
+       1,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 12
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.34592132618448407,
+    "independent_eval_probability": 0.34592132618448407
+   },
+   {
+    "budget": 15,
+    "x": [
+     3,
+     2,
+     3,
+     3,
+     3
+    ],
+    "tie_count": 3,
+    "tied_configs": [
+     {
+      "x": [
+       3,
+       2,
+       3,
+       3,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 15
+     },
+     {
+      "x": [
+       3,
+       3,
+       2,
+       3,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 15
+     },
+     {
+      "x": [
+       3,
+       3,
+       3,
+       2,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 15
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.4391967878809984,
+    "independent_eval_probability": 0.4391967878809984
+   },
+   {
+    "budget": 16,
+    "x": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "tie_count": 1,
+    "tied_configs": [
+     {
+      "x": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "s_eq": 1,
+      "s_m": 0,
+      "slots": 16
+     }
+    ],
+    "ydk_matches_x": false,
+    "prob_match_r253": false,
+    "probability_r253": 0.46638490717438086,
+    "independent_eval_probability": null
+   },
+   {
+    "budget": 20,
+    "x": [
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "tie_count": 2,
+    "tied_configs": [
+     {
+      "x": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "s_eq": 2,
+      "s_m": 3,
+      "slots": 20
+     },
+     {
+      "x": [
+       3,
+       3,
+       3,
+       3,
+       3
+      ],
+      "s_eq": 3,
+      "s_m": 2,
+      "slots": 20
+     }
+    ],
+    "ydk_matches_x": true,
+    "prob_match_r253": true,
+    "probability_r253": 0.47906408432724223,
+    "independent_eval_probability": 0.47906408432724223
+   }
+  ],
+  "note": "B=16 has no budget_le_16.ydk; independent_eval is null and YDK consistency cannot be checked for that row."
+ },
+ "coverage_difference": {
+  "solver_scope": "R25.2 backward.solve supports Xyz goals only; link/synchro/fusion goals return error not_xyz_procedure",
+  "zhanji_mode_b": [
+   {
+    "target": 88021907,
+    "name": "块斩机 算子拉普拉斯",
+    "n_compiled": 6,
+    "statuses": [
+     "model_infeasible:VIOLATED",
+     "model_infeasible:VIOLATED",
+     "model_infeasible:VIOLATED",
+     "engine_verified",
+     "engine_verified",
+     "model_infeasible:SATISFIED_WITH_ASSUMPTIONS"
+    ]
+   },
+   {
+    "target": 85692042,
+    "name": "块斩机 算子达朗贝尔",
+    "n_compiled": 6,
+    "statuses": [
+     "engine_verified",
+     "model_infeasible:VIOLATED",
+     "engine_verified",
+     "engine_verified",
+     "model_infeasible:VIOLATED",
+     "model_infeasible:SATISFIED_WITH_ASSUMPTIONS"
+    ]
+   }
+  ],
+  "engine_verification_gaps": [
+   "vs K9-17号 饭纲 e2 Lua condition GetCustomActivityCount(id,1-tp,ACTIVITY_CHAIN)>0 and IsMainPhase() is not modeled by R252 empty-opponent assumptions -> plan_step_not_offered",
+   "some solver plans fail witness/model checks (model_infeasible:VIOLATED) before engine replay; verified 5 of 12 compiled tactics on zhanji targets"
+  ],
+  "fixes": [
+   "alias fallback for alt-art ids in r23 semantics and r251 cards raw/identity",
+   "_rx_hint moved/defined in r23 effect_parse_parse preventing parse_error for 灰流丽/屋敷童/骷髅大王",
+   "generic extra-deck lock parser replaces Cyberse-only assumption"
+  ],
+  "status": "documented_partial",
+  "updated_existing_test": "test_r252_core.py::test_l5_inferred_hands_and_five_card_completion updated 5 hands/11 solutions -> 6/12 after same-name distinct-entity legality fix"
+ },
+ "extra_deck_type_locks": {
+  "parser": "experiments/circular_v2/r253/locks.py",
+  "cases": {
+   "16360142": {
+    "name": "斩机 减武",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 16777216,
+      "allowed_types": 0,
+      "allowed_setcards": [],
+      "scope": "EXTRA",
+      "effect": "e2"
+     }
+    ]
+   },
+   "27182739": {
+    "name": "斩机 西格马",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 16777216,
+      "allowed_types": 0,
+      "allowed_setcards": [],
+      "scope": "EXTRA",
+      "effect": "e2"
+     }
+    ]
+   },
+   "47960073": {
+    "name": "K9-04号 咒",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 0,
+      "allowed_types": 0,
+      "allowed_setcards": [
+       459
+      ],
+      "scope": "EXTRA",
+      "effect": "e1"
+     }
+    ]
+   },
+   "64491754": {
+    "name": "耀圣之诗～回乡之平行体～",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 0,
+      "allowed_types": 8192,
+      "allowed_setcards": [],
+      "scope": "EXTRA",
+      "effect": "e1"
+     }
+    ]
+   },
+   "42302563": {
+    "name": "狱花之大耀圣 鹤望兰",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 0,
+      "allowed_types": 8192,
+      "allowed_setcards": [],
+      "scope": "EXTRA",
+      "effect": "e2"
+     }
+    ]
+   },
+   "12375297": {
+    "name": "耀圣诗之狱神精",
+    "n": 1,
+    "locks": [
+     {
+      "allowed_races": 0,
+      "allowed_types": 8192,
+      "allowed_setcards": [],
+      "scope": "EXTRA",
+      "effect": "e1"
+     }
+    ]
+   },
+   "13685271": {
+    "name": "同姓同名同盟条约",
+    "n": 0,
+    "locks": []
+   }
+  }
+ },
+ "historical_frozen_results": {
+  "r253_results_modified": false,
+  "r12_r231_uncommitted_pre_existing_preserved": true,
+  "note": "no historical frozen result overwritten"
+ }
+}

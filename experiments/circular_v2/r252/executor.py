@@ -47,8 +47,6 @@ def _add_grants(ns, target_eid, material_eids):
 def apply_xyz(world, step):
     target = int(step["target"])
     mats = [int(x) for x in step.get("materials") or ()]
-    if len(mats) != len(set(mats)):
-        return None, "duplicate_material"
     tent = _entity(world, target, ["EXTRA"])
     if tent is None:
         return None, "target_not_in_extra"

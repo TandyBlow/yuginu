@@ -14,16 +14,7 @@ from .effect_parse_data import (_CONN, _EVENT_CHAIN, _LOCK, _MEM, _RXN_WORDS,
                                 _idx_conn, _index_card, _lock_parent,
                                 _mentions_other, _static_condition_demands,
                                 _subject_self, _text_trigger_filter)
-from .effect_parse_parse import parse_effect
-
-
-def _rx_hint(desc):
-    d = desc or ""
-    for w in ("对方把", "对方发动", "受到攻击", "被战斗", "伤害计算", "对方回合",
-              "连锁"):
-        if w in d:
-            return w
-    return "反应窗口"
+from .effect_parse_parse import _rx_hint, parse_effect
 
 
 def _sup_sig(eff):
@@ -63,6 +54,11 @@ def _card_semantics_cached(cid):
     src_cid = vbase or cid
     ident = ID.identity(cid)
     card = _index_card(src_cid)
+    alias = ident.get("alias") if isinstance(ident, dict) else None
+    if card is None and alias and int(alias) != int(src_cid):
+        card = _index_card(int(alias))
+        if card is not None:
+            src_cid = int(alias)
     effects = []
     if card:
         raws = card.get("effects") or []

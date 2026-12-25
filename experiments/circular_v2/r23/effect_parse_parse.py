@@ -16,6 +16,15 @@ from .effect_parse_data import (_CONN, _EVENT_CHAIN, _LOCK, _MEM,
                                 _text_trigger_filter)
 
 
+def _rx_hint(desc):
+    d = desc or ""
+    for w in ("对方把", "对方发动", "受到攻击", "被战斗", "伤害计算", "对方回合",
+              "连锁"):
+        if w in d:
+            return w
+    return "反应窗口"
+
+
 def parse_effect(ident, eff, cid, all_effects=None):
     eid = eff.get("effect_id") or "?"
     kind = eff.get("kind") or "other"

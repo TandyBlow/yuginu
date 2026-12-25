@@ -1,0 +1,128 @@
+{
+ "schema": "r254_perf_v1",
+ "profile_cache": {
+  "hits": 3574,
+  "misses": 302,
+  "maxsize": 4096,
+  "currsize": 302
+ },
+ "decks": {
+  "vs": {
+   "graph": 14.83,
+   "axes": 0.0
+  },
+  "yaosheng": {
+   "graph": 10.97,
+   "axes": 0.0
+  },
+  "zhanji": {
+   "graph": 11.36,
+   "axes": 0.0
+  }
+ },
+ "engine_sec": 2.31,
+ "zhanji_solver_sec": 1.87,
+ "pool_results": {
+  "50": {
+   "pool_size": 50,
+   "timing": {
+    "graph": 19.57,
+    "profiles": 0.0,
+    "total": 19.66
+   },
+   "n_candidates": 529,
+   "graph_stats": {
+    "cards": 50,
+    "main_unique": 42,
+    "extra_unique": 8,
+    "relations": 421,
+    "hyperedges": 8,
+    "locks": 3,
+    "extra_legal": 1,
+    "shared_targets": 38,
+    "by_type": {
+     "special_summon_deck": 7,
+     "target_demand": 182,
+     "search": 3,
+     "pay_cost": 6,
+     "special_summon_hand": 108,
+     "demand_identity": 5,
+     "special_summon_grave": 41,
+     "place_field": 12,
+     "send_to_grave": 35,
+     "lock_conflict": 22
+    }
+   }
+  },
+  "100": {
+   "pool_size": 100,
+   "timing": {
+    "graph": 20.92,
+    "profiles": 0.0,
+    "total": 21.0
+   },
+   "n_candidates": 1056,
+   "graph_stats": {
+    "cards": 100,
+    "main_unique": 76,
+    "extra_unique": 24,
+    "relations": 1142,
+    "hyperedges": 27,
+    "locks": 6,
+    "extra_legal": 11,
+    "shared_targets": 66,
+    "by_type": {
+     "pay_cost": 11,
+     "place_field": 22,
+     "send_to_grave": 135,
+     "special_summon_deck": 11,
+     "target_demand": 464,
+     "search": 5,
+     "special_summon_hand": 206,
+     "demand_identity": 10,
+     "special_summon_grave": 90,
+     "special_summon_removed": 30,
+     "recycle": 1,
+     "reveal_condition": 20,
+     "lock_conflict": 137
+    }
+   }
+  },
+  "200": {
+   "pool_size": 200,
+   "timing": {
+    "graph": 36.08,
+    "profiles": 0.0,
+    "total": 36.18
+   },
+   "n_candidates": 3909,
+   "graph_stats": {
+    "cards": 200,
+    "main_unique": 139,
+    "extra_unique": 61,
+    "relations": 4816,
+    "hyperedges": 64,
+    "locks": 11,
+    "extra_legal": 35,
+    "shared_targets": 199,
+    "by_type": {
+     "send_to_grave": 672,
+     "special_summon_hand": 575,
+     "pay_cost": 117,
+     "demand_identity": 243,
+     "place_field": 171,
+     "special_summon_deck": 35,
+     "target_demand": 1924,
+     "search": 29,
+     "special_summon_extra": 3,
+     "special_summon_grave": 321,
+     "recycle": 5,
+     "special_summon_removed": 60,
+     "reveal_condition": 32,
+     "lock_conflict": 629
+    }
+   }
+  }
+ },
+ "notes": "cache_info after all runs in this process; cross-process cache is cold"
+}

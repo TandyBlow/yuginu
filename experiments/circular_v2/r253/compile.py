@@ -126,8 +126,10 @@ def compile_solution(solution, goal):
               "revives": sum(1 for s in steps_norm if s.get("targets")),
               "costs": sum(len(s.get("costs") or ()) for s in steps_norm)},
         "R": {"normal_summons": normal_n,
-              "locks": [{k: lk[k] for k in ("card", "scope", "allowed_races",
-                                             "fn", "effect")} for lk in locks],
+              "locks": [{k: lk.get(k) for k in
+                         ("card", "scope", "allowed_races", "allowed_types",
+                          "allowed_setcards", "fn", "effect",
+                          "raw")} for lk in locks],
               "grant_material": grant, "assumptions": assumptions,
               "scope": ["same_turn", "empty_initial_field_grave",
                         "empty_opponent_field_during_plan",

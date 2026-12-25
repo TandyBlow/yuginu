@@ -1,0 +1,5185 @@
+{
+ "cases": {
+  "ff_chain_summon_draw": {
+   "id": "ff_chain_summon_draw",
+   "ok": true,
+   "checks": {
+    "ff_handtrap_chained": true,
+    "fighter_summoned_from_deck": true,
+    "ff_released_to_grave": true,
+    "fighter_draw_trigger": true,
+    "draw_cards": 2,
+    "final_hand_count": 5,
+    "discard_in_grave": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      29280200,
+      35550352
+     ],
+     "mzone": [
+      64612053
+     ],
+     "szone": [],
+     "grave": [
+      38339996,
+      89631139
+     ],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      40044918,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139,
+      32807846
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_activate",
+     "code": 38339996,
+     "controller": 0,
+     "desc_code": 38339996
+    },
+    {
+     "kind": "move",
+     "code": 38339996,
+     "reason": 130
+    },
+    {
+     "kind": "move",
+     "code": 64612053,
+     "reason": 2048
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "move",
+     "code": 32807846,
+     "reason": 0
+    },
+    {
+     "kind": "chain_activate",
+     "code": 32807846,
+     "controller": 1,
+     "desc_code": 0
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 64
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "move",
+     "code": 32807846,
+     "reason": 1024
+    },
+    {
+     "kind": "chain_activate",
+     "code": 64612053,
+     "controller": 0,
+     "desc_code": 64612053
+    },
+    {
+     "kind": "draw",
+     "player": 0,
+     "count": 2,
+     "codes": [
+      35550352,
+      29280200
+     ]
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 16448
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c38339996:d613439937:2:0",
+     "note": null,
+     "labels": [
+      "chain:0:c38339996:d613439937:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c64612053@p0:1:0",
+     "note": null,
+     "labels": [
+      "select:c64612053@p0:1:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "note": null,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "note": null,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c32807846:2:0:d0",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 1,
+     "chosen": "place:1/8/0",
+     "note": "auto",
+     "labels": [
+      "place:1/8/0",
+      "place:1/8/1",
+      "place:1/8/2",
+      "place:1/8/3",
+      "place:1/8/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 1,
+     "chosen": "select:c40044918@p1:1:0",
+     "note": "auto",
+     "labels": [
+      "select:c40044918@p1:1:0",
+      "select:c40044918@p1:1:1",
+      "select:c40044918@p1:1:2"
+     ]
+    },
+    {
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c64612053",
+     "note": null,
+     "labels": [
+      "yes:c64612053",
+      "no:c64612053"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c89631139@p0:2:0",
+     "note": null,
+     "labels": [
+      "select:c89631139@p0:2:0",
+      "select:c29280200@p0:2:1",
+      "select:c89631139@p0:2:2",
+      "select:c89631139@p0:2:3",
+      "select:c89631139@p0:2:4",
+      "select:c35550352@p0:2:5"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "ff_no_deck_target": {
+   "id": "ff_no_deck_target",
+   "ok": true,
+   "checks": {
+    "handtrap_offered": false,
+    "fighter_in_hand": true,
+    "fighter_on_field": false,
+    "ff_still_in_hand": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      64612053,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    64612053,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "ff_normal_summon_trigger": {
+   "id": "ff_normal_summon_trigger",
+   "ok": true,
+   "checks": {
+    "normal_summon_ff": true,
+    "fighter_self_special_from_hand": true,
+    "fighter_triggered": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      38339996,
+      64612053
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "move",
+     "code": 38339996,
+     "reason": 0
+    },
+    {
+     "kind": "chain_activate",
+     "code": 64612053,
+     "controller": 0,
+     "desc_code": 64612053
+    },
+    {
+     "kind": "move",
+     "code": 64612053,
+     "reason": 2048
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c38339996:2:0",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "note": "auto",
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c64612053:d1033792848:2:0",
+     "note": null,
+     "labels": [
+      "chain:0:c64612053:d1033792848:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "note": null,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "note": null,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    64612053,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [],
+   "error": null
+  },
+  "ff_f4_target_in_hand": {
+   "id": "ff_f4_target_in_hand",
+   "ok": true,
+   "checks": {
+    "handtrap_offered": false,
+    "fighter_in_hand": true
+   },
+   "unused_script": [
+    {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "prefix": "chain:0:c38339996"
+    },
+    {
+     "name": "SELECT_CARD",
+     "prefix": "select:c64612053"
+    },
+    {
+     "name": "SELECT_PLACE",
+     "prefix": "place:0/"
+    },
+    {
+     "name": "SELECT_POSITION",
+     "prefix": "position:1"
+    }
+   ],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      64612053,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    64612053,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "ff_f4_target_in_grave": {
+   "id": "ff_f4_target_in_grave",
+   "ok": true,
+   "checks": {
+    "handtrap_offered": false,
+    "fighter_in_grave": true
+   },
+   "unused_script": [
+    {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "prefix": "chain:0:c38339996"
+    },
+    {
+     "name": "SELECT_CARD",
+     "prefix": "select:c64612053"
+    },
+    {
+     "name": "SELECT_PLACE",
+     "prefix": "place:0/"
+    },
+    {
+     "name": "SELECT_POSITION",
+     "prefix": "position:1"
+    }
+   ],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [
+      64612053
+     ],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "ff_f4_target_on_field": {
+   "id": "ff_f4_target_on_field",
+   "ok": true,
+   "checks": {
+    "handtrap_offered": false,
+    "fighter_on_field": true
+   },
+   "unused_script": [
+    {
+     "name": "SELECT_CHAIN",
+     "player": 0,
+     "prefix": "chain:0:c38339996"
+    },
+    {
+     "name": "SELECT_CARD",
+     "prefix": "select:c64612053"
+    },
+    {
+     "name": "SELECT_PLACE",
+     "prefix": "place:0/"
+    },
+    {
+     "name": "SELECT_POSITION",
+     "prefix": "position:1"
+    }
+   ],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      64612053
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c38339996:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "ff_f4_two_copies_one_in_hand": {
+   "id": "ff_f4_two_copies_one_in_hand",
+   "ok": true,
+   "checks": {
+    "handtrap_offered": true,
+    "fighter_summoned": true,
+    "ff_released": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      64612053,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      64612053
+     ],
+     "szone": [],
+     "grave": [
+      38339996
+     ],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_activate",
+     "code": 38339996,
+     "controller": 0,
+     "desc_code": 38339996
+    },
+    {
+     "kind": "move",
+     "code": 38339996,
+     "reason": 130
+    },
+    {
+     "kind": "move",
+     "code": 64612053,
+     "reason": 2048
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "mset:c38339996:2:0",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c38339996:d613439937:2:0",
+     "note": null,
+     "labels": [
+      "chain:0:c38339996:d613439937:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c64612053@p0:1:0",
+     "note": null,
+     "labels": [
+      "select:c64612053@p0:1:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "note": null,
+     "labels": [
+      "place:0/4/0",
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "note": null,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c64612053:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c64612053:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c64612053:2:0",
+      "reposition:c64612053:4:0",
+      "mset:c64612053:2:0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    64612053,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "vs_reveal_then_handtrap": {
+   "id": "vs_reveal_then_handtrap",
+   "ok": true,
+   "checks": {
+    "reveal_activated": true,
+    "handtrap_still_usable_after_reveal": true,
+    "fighter_summoned": true,
+    "ff_in_grave": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      64612053,
+      29302858
+     ],
+     "szone": [],
+     "grave": [
+      38339996
+     ],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 29302858,
+     "controller": 0,
+     "desc_code": 29302858
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_activate",
+     "code": 38339996,
+     "controller": 0,
+     "desc_code": 38339996
+    },
+    {
+     "kind": "move",
+     "code": 38339996,
+     "reason": 130
+    },
+    {
+     "kind": "move",
+     "code": 64612053,
+     "reason": 2048
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c29302858:4:0:d468845729",
+     "note": "luochan_e3",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c38339996@p0:2:0",
+     "note": "reveal_fire",
+     "labels": [
+      "select:c38339996@p0:2:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c38339996:d613439937:2:0",
+     "note": null,
+     "labels": [
+      "chain:0:c38339996:d613439937:2:0",
+      "chain:1:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c64612053@p0:1:0",
+     "note": null,
+     "labels": [
+      "select:c64612053@p0:1:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "note": null,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "note": null,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "vs_attr_lost_after_handtrap": {
+   "id": "vs_attr_lost_after_handtrap",
+   "ok": true,
+   "checks": {
+    "our_turn2_idle_prompts": 7,
+    "luochan_fire_reveal_offered": false,
+    "ff_used": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      64612053,
+      29302858
+     ],
+     "szone": [],
+     "grave": [
+      38339996
+     ],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_activate",
+     "code": 38339996,
+     "controller": 0,
+     "desc_code": 38339996
+    },
+    {
+     "kind": "move",
+     "code": 38339996,
+     "reason": 130
+    },
+    {
+     "kind": "move",
+     "code": 64612053,
+     "reason": 2048
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c38339996:d613439937:2:0",
+     "note": null,
+     "labels": [
+      "chain:0:c38339996:d613439937:2:0",
+      "chain:1:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c64612053@p0:1:0",
+     "note": null,
+     "labels": [
+      "select:c64612053@p0:1:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "note": null,
+     "labels": [
+      "place:0/4/1",
+      "place:0/4/2",
+      "place:0/4/3",
+      "place:0/4/4"
+     ]
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "note": null,
+     "labels": [
+      "position:1",
+      "position:4"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c29280200:2:0",
+      "summon:c89631139:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c64612053:4:1",
+      "mset:c29280200:2:0",
+      "mset:c89631139:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "vs_reveal_available_baseline": {
+   "id": "vs_reveal_available_baseline",
+   "ok": true,
+   "checks": {
+    "our_turn2_idle_prompts": 3,
+    "luochan_fire_reveal_offered": true,
+    "ff_used": false
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      29302858
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      32807846,
+      40044918,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      85087012
+     ],
+     "szone": [],
+     "grave": [
+      89631139,
+      40044918,
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 85087012,
+     "controller": 1,
+     "desc_code": 85087012
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 40044918,
+     "reason": 128
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 128
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "activate:c85087012:4:0:d1361392192",
+     "note": null,
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "ANNOUNCE_NUMBER",
+     "player": 1,
+     "chosen": "number_option:0:3",
+     "note": null,
+     "labels": [
+      "number_option:0:3",
+      "number_option:1:2",
+      "number_option:2:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": null,
+     "labels": [
+      "chain:0:c38339996:d613439937:2:0",
+      "chain:1:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c40044918:2:1",
+      "reposition:c85087012:4:0",
+      "mset:c40044918:2:1",
+      "sset:c32807846:2:0",
+      "activate:c32807846:2:0:d0",
+      "activate:c85087012:4:0:d1361392192",
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    32807846,
+    40044918,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 85087012,
+     "position": 1,
+     "sequence": 0
+    }
+   ],
+   "error": null
+  },
+  "vs_same_card_two_reveals": {
+   "id": "vs_same_card_two_reveals",
+   "ok": true,
+   "checks": {
+    "luochan_reveal": true,
+    "jiaolong_reveal": true,
+    "same_card_picked_twice": true,
+    "ff_still_in_hand": true,
+    "hand_count": 5
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      29302858,
+      9091064
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 29302858,
+     "controller": 0,
+     "desc_code": 29302858
+    },
+    {
+     "kind": "chain_solved"
+    },
+    {
+     "kind": "chain_activate",
+     "code": 9091064,
+     "controller": 0,
+     "desc_code": 9091064
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c29302858:4:0:d468845729",
+     "note": "luochan_e3",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "summon:c89631139:2:4",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c9091064:4:1",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "mset:c89631139:2:4",
+      "activate:c29302858:4:0:d468845729",
+      "activate:c9091064:4:1:d145457025",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c38339996@p0:2:0",
+     "note": "reveal_fire",
+     "labels": [
+      "select:c38339996@p0:2:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c9091064:4:1:d145457025",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "summon:c89631139:2:2",
+      "summon:c89631139:2:3",
+      "summon:c89631139:2:4",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c9091064:4:1",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "mset:c89631139:2:2",
+      "mset:c89631139:2:3",
+      "mset:c89631139:2:4",
+      "activate:c9091064:4:1:d145457025",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c38339996@p0:2:0",
+     "note": null,
+     "labels": [
+      "select:c38339996@p0:2:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c29302858@p0:4:0",
+     "note": "auto",
+     "labels": [
+      "select:c29302858@p0:4:0",
+      "select:c9091064@p0:4:1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c89631139:2:0",
+      "summon:c89631139:2:1",
+      "summon:c29280200:2:2",
+      "summon:c89631139:2:3",
+      "summon:c38339996:2:4",
+      "spsummon:c29301450:64:11",
+      "spsummon:c65741787:64:12",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "reposition:c9091064:4:1",
+      "mset:c89631139:2:0",
+      "mset:c89631139:2:1",
+      "mset:c29280200:2:2",
+      "mset:c89631139:2:3",
+      "mset:c38339996:2:4",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c9091064:d145457025:4:1",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [],
+   "error": null
+  },
+  "vs_multi_attr_reveal_e4": {
+   "id": "vs_multi_attr_reveal_e4",
+   "ok": true,
+   "checks": {
+    "e4_activated": true,
+    "opp_monster_destroyed": true,
+    "hand_count_unchanged": true,
+    "ff_still_in_hand": true,
+    "love_still_in_hand": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      38339996,
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      29302858
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [
+      89631139
+     ],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 29302858,
+     "controller": 0,
+     "desc_code": 29302858
+    },
+    {
+     "kind": "move",
+     "code": 89631139,
+     "reason": 65
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c29302858:d468845730:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "chain:1:c29302858:d468845730:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c29302858:4:0:d468845730",
+     "note": null,
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "activate:c29302858:4:0:d468845730",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "player": 0,
+     "chosen": "unselect_pick:c38339996@p0:2:0:i0",
+     "note": null,
+     "labels": [
+      "unselect_pick:c38339996@p0:2:0:i0",
+      "unselect_pick:c29280200@p0:2:1:i1"
+     ]
+    },
+    {
+     "prompt": "SELECT_UNSELECT_CARD",
+     "player": 0,
+     "chosen": "unselect_pick:c29280200@p0:2:1:i0",
+     "note": null,
+     "labels": [
+      "unselect_pick:c29280200@p0:2:1:i0",
+      "unselect_pick:c38339996@p0:2:0:i1"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c38339996:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c38339996:2:0",
+      "mset:c29280200:2:1",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    38339996,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [
+    {
+     "code": 89631139,
+     "position": 1,
+     "sequence": 4
+    }
+   ],
+   "error": null
+  },
+  "vs_swap_fire_handtrap_huiliu": {
+   "id": "vs_swap_fire_handtrap_huiliu",
+   "ok": true,
+   "checks": {
+    "luochan_reveal_activated": true,
+    "huiliu_offered_as_fire": true,
+    "huiliu_still_in_hand": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      14558127,
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      29302858
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 29302858,
+     "controller": 0,
+     "desc_code": 29302858
+    },
+    {
+     "kind": "chain_solved"
+    }
+   ],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c29302858:4:0:d468845729",
+     "note": null,
+     "labels": [
+      "summon:c14558128:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c14558128:2:0",
+      "mset:c29280200:2:1",
+      "activate:c29302858:4:0:d468845729",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c14558128@p0:2:0",
+     "note": null,
+     "labels": [
+      "select:c14558128@p0:2:0"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "summon:c14558128:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c14558128:2:0",
+      "mset:c29280200:2:1",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c29302858:d468845729:4:0",
+      "no_chain"
+     ]
+    }
+   ],
+   "hand_sent": [
+    14558128,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [],
+   "error": null
+  },
+  "vs_swap_earth_handtrap_g": {
+   "id": "vs_swap_earth_handtrap_g",
+   "ok": true,
+   "checks": {
+    "luochan_reveal_offered": false,
+    "idle_prompt_seen": true
+   },
+   "unused_script": [],
+   "zones": {
+    "0": {
+     "hand": [
+      23434538,
+      29280200,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [
+      29302858
+     ],
+     "szone": [],
+     "grave": [],
+     "extra": [
+      90448279,
+      93039339,
+      90303227,
+      61374414,
+      49456901,
+      54919528,
+      40673853,
+      27420823,
+      34876719,
+      2061963,
+      77894049,
+      29301450,
+      65741786,
+      28168628,
+      28168628
+     ],
+     "removed": []
+    },
+    "1": {
+     "hand": [
+      89631139,
+      89631139,
+      89631139,
+      89631139,
+      89631139
+     ],
+     "mzone": [],
+     "szone": [],
+     "grave": [],
+     "extra": [],
+     "removed": []
+    }
+   },
+   "events": [],
+   "trace": [
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c23434538:d374952608:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c23434538:d374952608:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "note": null,
+     "labels": [
+      "summon:c23434538:2:0",
+      "summon:c29280200:2:1",
+      "spsummon:c28168628:64:13",
+      "spsummon:c28168628:64:14",
+      "reposition:c29302858:4:0",
+      "mset:c23434538:2:0",
+      "mset:c29280200:2:1",
+      "activate:c23434538:2:0:d374952608",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c23434538:d374952608:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c23434538:d374952608:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "note": "auto",
+     "labels": [
+      "chain:0:c23434538:d374952608:2:0",
+      "no_chain"
+     ]
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "note": "auto",
+     "labels": [
+      "to_bp",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    }
+   ],
+   "hand_sent": [
+    23434538,
+    29280200,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_hand_sent": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opp_mzone_sent": [],
+   "error": null
+  }
+ },
+ "sec": 2.31,
+ "n": 14,
+ "n_ok": 14
+}

@@ -1,0 +1,764 @@
+{
+ "schema": "r254_multiprob_v1",
+ "f5_ff_vectors": {
+  "cards": {
+   "ff": 38339996,
+   "fighter": 64612053,
+   "filler": 89631139
+  },
+  "deck_size": 40,
+  "hand_size": 5,
+  "base_cards": 34,
+  "base_dropped_for_16_vectors": [
+   24224831,
+   60883493
+  ],
+  "vectors": [
+   {
+    "x_ff": 0,
+    "x_fighter": 0,
+    "deck_ff": 0,
+    "deck_fighter": 0,
+    "deck_filler": 4,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.0,
+    "P_fighter_in_hand": 0.0,
+    "P_deck_target_present": 0.0,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.0,
+    "P_handtrap_realization_given_held": null,
+    "P_fighter_all_copies_in_hand": 0.0,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.0,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 6
+   },
+   {
+    "x_ff": 0,
+    "x_fighter": 1,
+    "deck_ff": 0,
+    "deck_fighter": 1,
+    "deck_filler": 3,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.0,
+    "P_fighter_in_hand": 0.125,
+    "P_deck_target_present": 0.875,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.0,
+    "P_handtrap_realization_given_held": null,
+    "P_fighter_all_copies_in_hand": 0.125,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.125,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 5
+   },
+   {
+    "x_ff": 0,
+    "x_fighter": 2,
+    "deck_ff": 0,
+    "deck_fighter": 2,
+    "deck_filler": 2,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.0,
+    "P_fighter_in_hand": 0.23717948717948717,
+    "P_deck_target_present": 0.9871794871794872,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.0,
+    "P_handtrap_realization_given_held": null,
+    "P_fighter_all_copies_in_hand": 0.01282051282051282,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.23717948717948717,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 4
+   },
+   {
+    "x_ff": 0,
+    "x_fighter": 3,
+    "deck_ff": 0,
+    "deck_fighter": 3,
+    "deck_filler": 1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.0,
+    "P_fighter_in_hand": 0.3375506072874494,
+    "P_deck_target_present": 0.9989878542510121,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.0,
+    "P_handtrap_realization_given_held": null,
+    "P_fighter_all_copies_in_hand": 0.0010121457489878543,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.3375506072874494,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 3
+   },
+   {
+    "x_ff": 1,
+    "x_fighter": 0,
+    "deck_ff": 1,
+    "deck_fighter": 0,
+    "deck_filler": 3,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.125,
+    "P_fighter_in_hand": 0.0,
+    "P_deck_target_present": 0.0,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.125,
+    "P_handtrap_realization_given_held": 0.0,
+    "P_fighter_all_copies_in_hand": 0.0,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.125,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 5
+   },
+   {
+    "x_ff": 1,
+    "x_fighter": 1,
+    "deck_ff": 1,
+    "deck_fighter": 1,
+    "deck_filler": 2,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.125,
+    "P_fighter_in_hand": 0.125,
+    "P_deck_target_present": 0.875,
+    "P_handtrap_legal": 0.11217948717948718,
+    "P_handtrap_held_but_no_deck_target": 0.01282051282051282,
+    "P_handtrap_realization_given_held": 0.8974358974358975,
+    "P_fighter_all_copies_in_hand": 0.125,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.01282051282051282,
+    "P_field_value_possible": 0.125,
+    "P_fire_resource_in_hand": 0.23717948717948717,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.11217948717948718,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.01282051282051282,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.125,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.03125,
+      "0.5": 0.0625,
+      "0.75": 0.09375,
+      "1.0": 0.125
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 4
+   },
+   {
+    "x_ff": 1,
+    "x_fighter": 2,
+    "deck_ff": 1,
+    "deck_fighter": 2,
+    "deck_filler": 1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.125,
+    "P_fighter_in_hand": 0.23717948717948717,
+    "P_deck_target_present": 0.9871794871794872,
+    "P_handtrap_legal": 0.12398785425101215,
+    "P_handtrap_held_but_no_deck_target": 0.0010121457489878543,
+    "P_handtrap_realization_given_held": 0.9919028340080972,
+    "P_fighter_all_copies_in_hand": 0.01282051282051282,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.024628879892037787,
+    "P_field_value_possible": 0.125,
+    "P_fire_resource_in_hand": 0.3375506072874494,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.12398785425101215,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.024628879892037787,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.125,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.03125,
+      "0.5": 0.0625,
+      "0.75": 0.09375,
+      "1.0": 0.125
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 3
+   },
+   {
+    "x_ff": 1,
+    "x_fighter": 3,
+    "deck_ff": 1,
+    "deck_fighter": 3,
+    "deck_filler": 0,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.125,
+    "P_fighter_in_hand": 0.3375506072874494,
+    "P_deck_target_present": 0.9989878542510121,
+    "P_handtrap_legal": 0.12494528941897363,
+    "P_handtrap_held_but_no_deck_target": 5.47105810263705e-05,
+    "P_handtrap_realization_given_held": 0.9995623153517891,
+    "P_fighter_all_copies_in_hand": 0.0010121457489878543,
+    "P_duplicate_handtrap": 0.0,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.03547981179560127,
+    "P_field_value_possible": 0.125,
+    "P_fire_resource_in_hand": 0.4270707954918481,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.12494528941897363,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.03547981179560127,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.125,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.03125,
+      "0.5": 0.0625,
+      "0.75": 0.09375,
+      "1.0": 0.125
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 2
+   },
+   {
+    "x_ff": 2,
+    "x_fighter": 0,
+    "deck_ff": 2,
+    "deck_fighter": 0,
+    "deck_filler": 2,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.23717948717948717,
+    "P_fighter_in_hand": 0.0,
+    "P_deck_target_present": 0.0,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.23717948717948717,
+    "P_handtrap_realization_given_held": 0.0,
+    "P_fighter_all_copies_in_hand": 0.0,
+    "P_duplicate_handtrap": 0.01282051282051282,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.23717948717948717,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 4
+   },
+   {
+    "x_ff": 2,
+    "x_fighter": 1,
+    "deck_ff": 2,
+    "deck_fighter": 1,
+    "deck_filler": 1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.23717948717948717,
+    "P_fighter_in_hand": 0.125,
+    "P_deck_target_present": 0.875,
+    "P_handtrap_legal": 0.2125506072874494,
+    "P_handtrap_held_but_no_deck_target": 0.024628879892037787,
+    "P_handtrap_realization_given_held": 0.8961593172119487,
+    "P_fighter_all_copies_in_hand": 0.125,
+    "P_duplicate_handtrap": 0.01282051282051282,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.024628879892037787,
+    "P_field_value_possible": 0.23717948717948717,
+    "P_fire_resource_in_hand": 0.3375506072874494,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.2125506072874494,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.024628879892037787,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.23717948717948717,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.05929487179487179,
+      "0.5": 0.11858974358974358,
+      "0.75": 0.17788461538461536,
+      "1.0": 0.23717948717948717
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 3
+   },
+   {
+    "x_ff": 2,
+    "x_fighter": 2,
+    "deck_ff": 2,
+    "deck_fighter": 2,
+    "deck_filler": 0,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.23717948717948717,
+    "P_fighter_in_hand": 0.23717948717948717,
+    "P_deck_target_present": 0.9871794871794872,
+    "P_handtrap_legal": 0.23520990626253785,
+    "P_handtrap_held_but_no_deck_target": 0.001969580916949338,
+    "P_handtrap_realization_given_held": 0.9916958209988082,
+    "P_fighter_all_copies_in_hand": 0.01282051282051282,
+    "P_duplicate_handtrap": 0.01282051282051282,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.04728817886712623,
+    "P_field_value_possible": 0.23717948717948717,
+    "P_fire_resource_in_hand": 0.4270707954918481,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.23520990626253785,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.04728817886712623,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.23717948717948717,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.05929487179487179,
+      "0.5": 0.11858974358974358,
+      "0.75": 0.17788461538461536,
+      "1.0": 0.23717948717948717
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 2
+   },
+   {
+    "x_ff": 2,
+    "x_fighter": 3,
+    "deck_ff": 2,
+    "deck_fighter": 3,
+    "deck_filler": -1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.23717948717948717,
+    "P_fighter_in_hand": 0.3375506072874494,
+    "P_deck_target_present": 0.9989878542510121,
+    "P_handtrap_legal": 0.2370715857557963,
+    "P_handtrap_held_but_no_deck_target": 0.00010790142369089737,
+    "P_handtrap_realization_given_held": 0.9995450642676816,
+    "P_fighter_all_copies_in_hand": 0.0010121457489878543,
+    "P_duplicate_handtrap": 0.01282051282051282,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.06808579834895624,
+    "P_field_value_possible": 0.23717948717948717,
+    "P_fire_resource_in_hand": 0.5066442961179803,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.2370715857557963,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.06808579834895624,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.23717948717948717,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.05929487179487179,
+      "0.5": 0.11858974358974358,
+      "0.75": 0.17788461538461536,
+      "1.0": 0.23717948717948717
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 1
+   },
+   {
+    "x_ff": 3,
+    "x_fighter": 0,
+    "deck_ff": 3,
+    "deck_fighter": 0,
+    "deck_filler": 1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.3375506072874494,
+    "P_fighter_in_hand": 0.0,
+    "P_deck_target_present": 0.0,
+    "P_handtrap_legal": 0.0,
+    "P_handtrap_held_but_no_deck_target": 0.3375506072874494,
+    "P_handtrap_realization_given_held": 0.0,
+    "P_fighter_all_copies_in_hand": 0.0,
+    "P_duplicate_handtrap": 0.03643724696356275,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0,
+    "P_field_value_possible": 0.0,
+    "P_fire_resource_in_hand": 0.3375506072874494,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.0,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.0,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.0,
+      "0.5": 0.0,
+      "0.75": 0.0,
+      "1.0": 0.0
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 3
+   },
+   {
+    "x_ff": 3,
+    "x_fighter": 1,
+    "deck_ff": 3,
+    "deck_fighter": 1,
+    "deck_filler": 0,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.3375506072874494,
+    "P_fighter_in_hand": 0.125,
+    "P_deck_target_present": 0.875,
+    "P_handtrap_legal": 0.3020707954918481,
+    "P_handtrap_held_but_no_deck_target": 0.03547981179560127,
+    "P_handtrap_realization_given_held": 0.894890392641517,
+    "P_fighter_all_copies_in_hand": 0.125,
+    "P_duplicate_handtrap": 0.03643724696356275,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.03547981179560127,
+    "P_field_value_possible": 0.3375506072874494,
+    "P_fire_resource_in_hand": 0.4270707954918481,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.3020707954918481,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.03547981179560127,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.3375506072874494,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.08438765182186235,
+      "0.5": 0.1687753036437247,
+      "0.75": 0.25316295546558704,
+      "1.0": 0.3375506072874494
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 2
+   },
+   {
+    "x_ff": 3,
+    "x_fighter": 2,
+    "deck_ff": 3,
+    "deck_fighter": 2,
+    "deck_filler": -1,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.3375506072874494,
+    "P_fighter_in_hand": 0.23717948717948717,
+    "P_deck_target_present": 0.9871794871794872,
+    "P_handtrap_legal": 0.3346767820452031,
+    "P_handtrap_held_but_no_deck_target": 0.002873825242246295,
+    "P_handtrap_realization_given_held": 0.9914862388625507,
+    "P_fighter_all_copies_in_hand": 0.01282051282051282,
+    "P_duplicate_handtrap": 0.03643724696356275,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.06808579834895624,
+    "P_field_value_possible": 0.3375506072874494,
+    "P_fire_resource_in_hand": 0.5066442961179803,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.3346767820452031,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.06808579834895624,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.3375506072874494,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.08438765182186235,
+      "0.5": 0.1687753036437247,
+      "0.75": 0.25316295546558704,
+      "1.0": 0.3375506072874494
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 1
+   },
+   {
+    "x_ff": 3,
+    "x_fighter": 3,
+    "deck_ff": 3,
+    "deck_fighter": 3,
+    "deck_filler": -2,
+    "denominator": 658008,
+    "P_ff_in_hand": 0.3375506072874494,
+    "P_fighter_in_hand": 0.3375506072874494,
+    "P_deck_target_present": 0.9989878542510121,
+    "P_handtrap_legal": 0.3373910347594558,
+    "P_handtrap_held_but_no_deck_target": 0.00015957252799358063,
+    "P_handtrap_realization_given_held": 0.9995272633953294,
+    "P_fighter_all_copies_in_hand": 0.0010121457489878543,
+    "P_duplicate_handtrap": 0.03643724696356275,
+    "P_self_line_ff_normal_plus_fighter_hand": 0.0979775321880585,
+    "P_field_value_possible": 0.3375506072874494,
+    "P_fire_resource_in_hand": 0.5771236823868403,
+    "hold_vs_realize": {
+     "handtrap_line_hold": 0.3373910347594558,
+     "handtrap_line_realize_requires_opp_monster_effect": true,
+     "self_line_hold": 0.0979775321880585,
+     "self_line_realize_requires_normal_summon": true
+    },
+    "draw_condition": {
+     "requires_fighter_on_field": true,
+     "requires_opponent_add_to_hand_except_draw": true,
+     "P_fighter_on_field_possible": 0.3375506072874494,
+     "P_draw_given_p_ext": {
+      "0.0": 0.0,
+      "0.25": 0.08438765182186235,
+      "0.5": 0.1687753036437247,
+      "0.75": 0.25316295546558704,
+      "1.0": 0.3375506072874494
+     },
+     "note": "p_ext = opponent add-to-hand event rate; unknown left unknown; engine verifies conditional draw=2/discard=1."
+    },
+    "base_cards": 34,
+    "filler_copies": 0
+   }
+  ]
+ },
+ "budget_le_12_pairs": {
+  "05728f6203cce85f|18934949e56550c0": {
+   "deck_size": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "n_classes": 5,
+   "n_multisets": 55,
+   "P_A": 0.12600910627226417,
+   "P_B": 0.03547981179560127,
+   "P_A_or_B": 0.16148891806786544,
+   "P_A_and_B_selectable": 0.0,
+   "P_A_and_B_joint": 0.0,
+   "weights": {
+    "A": 82915,
+    "B": 23346,
+    "or": 106261,
+    "both_selectable": 0,
+    "both_joint": 0
+   },
+   "note": "selectable = both individually feasible (may share cards); joint = disjoint allocation of hand and deck slots."
+  },
+  "05728f6203cce85f|70a5281741d1289b": {
+   "deck_size": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "n_classes": 7,
+   "n_multisets": 235,
+   "P_A": 0.12600910627226417,
+   "P_B": 0.057215109846688796,
+   "P_A_or_B": 0.16920918894603104,
+   "P_A_and_B_selectable": 0.01401502717292191,
+   "P_A_and_B_joint": 0.0,
+   "weights": {
+    "A": 82915,
+    "B": 37648,
+    "or": 111341,
+    "both_selectable": 9222,
+    "both_joint": 0
+   },
+   "note": "selectable = both individually feasible (may share cards); joint = disjoint allocation of hand and deck slots."
+  },
+  "05728f6203cce85f|1b505d491a5a58e7": {
+   "deck_size": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "n_classes": 7,
+   "n_multisets": 235,
+   "P_A": 0.12600910627226417,
+   "P_B": 0.03244641402536139,
+   "P_A_or_B": 0.15845552029762555,
+   "P_A_and_B_selectable": 0.0,
+   "P_A_and_B_joint": 0.0,
+   "weights": {
+    "A": 82915,
+    "B": 21350,
+    "or": 104265,
+    "both_selectable": 0,
+    "both_joint": 0
+   },
+   "note": "selectable = both individually feasible (may share cards); joint = disjoint allocation of hand and deck slots."
+  },
+  "18934949e56550c0|70a5281741d1289b": {
+   "deck_size": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "n_classes": 7,
+   "n_multisets": 235,
+   "P_A": 0.03547981179560127,
+   "P_B": 0.057215109846688796,
+   "P_A_or_B": 0.09269492164229007,
+   "P_A_and_B_selectable": 0.0,
+   "P_A_and_B_joint": 0.0,
+   "weights": {
+    "A": 23346,
+    "B": 37648,
+    "or": 60994,
+    "both_selectable": 0,
+    "both_joint": 0
+   },
+   "note": "selectable = both individually feasible (may share cards); joint = disjoint allocation of hand and deck slots."
+  },
+  "70a5281741d1289b|1b505d491a5a58e7": {
+   "deck_size": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "n_classes": 6,
+   "n_multisets": 115,
+   "P_A": 0.057215109846688796,
+   "P_B": 0.03244641402536139,
+   "P_A_or_B": 0.08966152387205019,
+   "P_A_and_B_selectable": 0.0,
+   "P_A_and_B_joint": 0.0,
+   "weights": {
+    "A": 37648,
+    "B": 21350,
+    "or": 58998,
+    "both_selectable": 0,
+    "both_joint": 0
+   },
+   "note": "selectable = both individually feasible (may share cards); joint = disjoint allocation of hand and deck slots."
+  }
+ },
+ "tactics_db_version": "d887d5278a253b89",
+ "n_tactics": 31,
+ "note": "pair_probabilities exact over 5-card multisets; selectable vs joint same-route distinguished"
+}

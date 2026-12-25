@@ -1,0 +1,252 @@
+{
+ "schema": "r254_acceptance_cases_v1",
+ "frozen_note": "定义与预期标签先写入本文件并记录哈希；评估结果在 boundary_results.json 另行写入。H–Z 为反例/边界例。",
+ "cases": [
+  {
+   "id": "A",
+   "group": "A-G",
+   "summary": "一张怪兽检索另一张能自行特殊召唤的怪兽；需确认实际收益",
+   "expected": "accept_if_payoff",
+   "cids": [
+    13597785,
+    56651978
+   ],
+   "scenario": "real_yaosheng_deck"
+  },
+  {
+   "id": "B",
+   "group": "A-G",
+   "summary": "三张相同炎属性手坑，无配套；属泛用手坑/属性资源，不是独立轴",
+   "expected": "reject_axis",
+   "cids": [
+    14558128,
+    14558128,
+    14558128
+   ],
+   "scenario": "virtual_40_without_fire_consumers"
+  },
+  {
+   "id": "C",
+   "group": "A-G",
+   "summary": "三张不同系列4星自跳怪兽 + 泛用4阶超量；属泛用4星补点，不是独立轴",
+   "expected": "reject_axis",
+   "cids": [
+    44308317,
+    55623480,
+    572850,
+    88021907
+   ],
+   "scenario": "virtual_deck"
+  },
+  {
+   "id": "D",
+   "group": "A-G",
+   "summary": "魔法/陷阱从卡组堆特定怪兽，墓地后检索另一系列动点；属小轴",
+   "expected": "accept_small_axis",
+   "cids": [
+    25661743,
+    12375297
+   ],
+   "scenario": "real_yaosheng_relations"
+  },
+  {
+   "id": "E",
+   "group": "A-G",
+   "summary": "额外卡组三张连续连接召唤怪兽、主卡无配合；无实际收益不算轴，有明确收益可算",
+   "expected": "conditional",
+   "cids": [
+    29301450,
+    65741787,
+    28168628
+   ],
+   "scenario": "virtual_extra_only_no_gain"
+  },
+  {
+   "id": "F",
+   "group": "A-G",
+   "summary": "四张完全不同系列卡，无字段关联，通过属性/等级/效果完成固定有收益展开；应算轴",
+   "expected": "accept_requires_composite_4card",
+   "cids": [
+    36521307,
+    44308317,
+    55623480,
+    29302858
+   ],
+   "scenario": "virtual_scenario_disputed_real_instance_not_found"
+  },
+  {
+   "id": "G",
+   "group": "A-G",
+   "summary": "15卡本家系统含两个相对独立三卡小组件；当前卡组是大轴，拆出入其他卡组可成小轴",
+   "expected": "accept_with_extractable_subaxes",
+   "cids": [
+    85692042,
+    88021907
+   ],
+   "scenario": "real_zhanji_solver"
+  },
+  {
+   "id": "H",
+   "group": "H-Z",
+   "summary": "同一系列三张卡但彼此无调用关系；不是轴",
+   "expected": "reject_axis",
+   "scenario": "graph_no_relation_pair"
+  },
+  {
+   "id": "I",
+   "group": "H-Z",
+   "summary": "两张不同系列卡之间存在明确一对一资源依赖；可构成小轴关系",
+   "expected": "accept_directed_dependency",
+   "cids": [
+    85976588,
+    25661743
+   ],
+   "scenario": "graph_relation"
+  },
+  {
+   "id": "J",
+   "group": "H-Z",
+   "summary": "通用检索魔法可检索数百张怪兽；不是新轴",
+   "expected": "reject_generic_staple",
+   "scenario": "pool_generic_staple"
+  },
+  {
+   "id": "K",
+   "group": "H-Z",
+   "summary": "三张泛用手坑具有共同属性；不等于轴",
+   "expected": "reject_axis",
+   "cids": [
+    14558128,
+    73642296,
+    67750322
+   ],
+   "scenario": "virtual_3_handtraps"
+  },
+  {
+   "id": "L",
+   "group": "H-Z",
+   "summary": "一张怪兽可通过多种额外怪兽转换为新能力；属共享素材选项",
+   "expected": "shared_resource_options",
+   "cids": [
+    36521307
+   ],
+   "scenario": "graph_extra_options"
+  },
+  {
+   "id": "M",
+   "group": "H-Z",
+   "summary": "两张各自单独给出相同输出，组合无额外收益；不是轴",
+   "expected": "reject_no_joint_gain",
+   "cids": [
+    14558128,
+    67750322
+   ],
+   "scenario": "virtual_pair"
+  },
+  {
+   "id": "N",
+   "group": "H-Z",
+   "summary": "两张单独都无效，组合后展开；存在正联合贡献",
+   "expected": "accept_joint_gain",
+   "cids": [
+    38339996,
+    64612053
+   ],
+   "scenario": "real_ff_engine_and_counterfactual"
+  },
+  {
+   "id": "O",
+   "group": "H-Z",
+   "summary": "大轴包含多个独立小组件；允许嵌套/可拆子轴",
+   "expected": "accept_nested_subaxes",
+   "scenario": "zhanji_solver_axes"
+  },
+  {
+   "id": "P",
+   "group": "H-Z",
+   "summary": "两轴共享关键检索/消费者；同一卡可参与多个轴",
+   "expected": "accept_shared_card",
+   "scenario": "vs_axes_overlap"
+  },
+  {
+   "id": "Q",
+   "group": "H-Z",
+   "summary": "两轴有无法调和的自肃/类型锁冲突",
+   "expected": "accept_lock_conflict",
+   "scenario": "vs_lock_relations"
+  },
+  {
+   "id": "R",
+   "group": "H-Z",
+   "summary": "有自肃但通过换序可以共存；需顺序信息",
+   "expected": "disputed_order_dependent",
+   "scenario": "static_lock_only"
+  },
+  {
+   "id": "S",
+   "group": "H-Z",
+   "summary": "无限资源循环但无外部价值；不能仅凭操作次数算收益",
+   "expected": "reject_no_external_value",
+   "scenario": "not_modeled"
+  },
+  {
+   "id": "T",
+   "group": "H-Z",
+   "summary": "仅展示/确认条件而不消耗；仍是合法条件资源",
+   "expected": "accept_nonconsuming_reveal",
+   "cids": [
+    29302858,
+    14558128
+   ],
+   "scenario": "engine_vs_reveal"
+  },
+  {
+   "id": "U",
+   "group": "H-Z",
+   "summary": "泛用补点在特定上下文中不可替代",
+   "expected": "conditional_context_uniqueness",
+   "scenario": "host_attr_provider"
+  },
+  {
+   "id": "V",
+   "group": "H-Z",
+   "summary": "有干扰但无正卡差；记录为干扰输出而非正收益",
+   "expected": "boundary_interference_only",
+   "cids": [
+    14558128
+   ],
+   "scenario": "profile_outputs"
+  },
+  {
+   "id": "W",
+   "group": "H-Z",
+   "summary": "大量卡差但当前无可用后续；区分潜在与已兑现",
+   "expected": "boundary_potential_only",
+   "cids": [
+    64612053
+   ],
+   "scenario": "profile_outputs"
+  },
+  {
+   "id": "X",
+   "group": "H-Z",
+   "summary": "仅占据额外卡组、无专门主卡配合；不自动算轴",
+   "expected": "reject_axis",
+   "scenario": "same_as_E"
+  },
+  {
+   "id": "Y",
+   "group": "H-Z",
+   "summary": "轴内卡抽到/发动会禁用其他战术（自肃）",
+   "expected": "accept_interference_lock",
+   "scenario": "vs_lock_relations"
+  },
+  {
+   "id": "Z",
+   "group": "H-Z",
+   "summary": "多张不同系列卡间接链到明确输出；需候选并验证",
+   "expected": "candidate_requires_engine",
+   "scenario": "pool_chain_candidate"
+  }
+ ]
+}
