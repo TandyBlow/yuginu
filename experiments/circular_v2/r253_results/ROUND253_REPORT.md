@@ -544,7 +544,8 @@ CLI verification on the B=12 deck: active 23 tactics / 23 verified. Budget YDKs:
 `budget_le_05/08/10/12/15/20.ydk`; chosen `<=B` configs in `results_exp_b.json`.
 
 Tests: `python -m pytest experiments/circular_v2/tests -q` (existing R25.2 suite + new
-`test_r253_core.py`). Results recorded in commit message / test run below.
+`test_r253_core.py`). Final run: `356 passed in 211.14s` (existing R25.2 tests + 11 new
+R25.3 tests); CLI `--verify` on the B=12 deck: active 23 tactics / 23 verified.
 
 ---
 
