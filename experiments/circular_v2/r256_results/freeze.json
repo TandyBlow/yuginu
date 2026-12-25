@@ -1,0 +1,72 @@
+{
+ "schema": "r256_freeze_v1",
+ "created_utc": "2026-12-25T19:31:48.183564+00:00",
+ "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "code_files": {
+  "__init__.py": "b91c88803feeea3ad37aadef581303bdb2ece04d390ff020e0211697626a6490",
+  "analysis_extra.py": "87b8044ff90c7037abf9dfa970d686a23a3e03656d5d130541f3678e75a18954",
+  "audit.py": "6d21dec2c2eb77eda34380d3f9f93d744fdb89efccbb997f854e42d4c683fc72",
+  "baseline.py": "5cc0fbc7a3cf446b76db23d97fc698bdff343469bbfce2da471bfdde72c8025b",
+  "beam.py": "489baace5cbf98fe12fa737af5f822f6644465e5d911eb1d8f2e83234586e44f",
+  "build.py": "d02125b9f6d7f81a8c649cbaed333182338be563db48608f2ff9c382704c7459",
+  "constraints.py": "d20c9bddb344545f6789e4eccf57cb7e4bb1f53e3d6a56108f820c00683179ef",
+  "deckspace.py": "7b410614167d6f54fc528a79ac30681c6fa7bc735ed680a47f0a2eadd8fa41d2",
+  "degrade.py": "4db923bed37959c3646054f309b723ace32439b2f19d06bf7ec03cffe1478a5f",
+  "discover_main.py": "349d44f784b62ecb5ea2432dab9dee6a8dc2e5dc786d7a76055c4043ef6ca1d0",
+  "discover_xyz.py": "5e774e157421e898e9d752b8773d3175cfc949307f7195039fa7592d196529b9",
+  "eval_sem.py": "75e4991b5b61bf3608658549490fca660a150b773cab44c2e3f2379a67a190cf",
+  "eval_slots.py": "478f60f79695c16669970f2eeab0cdb99965b833fa5b96d18f25d3206960c3f7",
+  "evaluate.py": "cabe7dc249cf386951e3249715e33de7d3a7cd73be2569eda0d684d8232d26ae",
+  "exp_common.py": "837fac184014cbef92ab8015b50a1f2d2664b39f0c697cbce27202c610e753b0",
+  "exp_methods.py": "5d50d4f1a45078ed0a1d1a2f0127f4dc5bef651c1291bff71407bce9bcd1d165",
+  "exp_runner.py": "8cead45227554610ea249f114108d9dddbdfe9affb5d02584e6064ed65c67e41",
+  "explain.py": "a30ee833b9543a9604e3b6b00e328a1978d06c6a08d90b935d9e63fb1e718543",
+  "explain_text.py": "44073dac03416c3faddde32d2f08d17fa7c4ec46ed9516f4b887d5630d6c79f2",
+  "freeze.py": "96fafc8a97085b7ab455d79783f4a6a52cd52d6a88544da68716a4fb354112bf",
+  "iterate.py": "05471e70ee40e36fc26c4b7e05b8785016e29f67430c1a82894f5674ab9dd010",
+  "output.py": "d2a02835c9859b44ea15be5a1d57374245d1d5c0fe754ef473294602adb603fc",
+  "paths.py": "e8717109e07bce61f9a5d2750ba8d77d79db42f1ab830ee1d191b8f2250b87b7",
+  "perf_extra.py": "8e71b4a33a060fc03cfb03d90e38cd68652075265249a165cfee1485ecbb6932",
+  "pipeline.py": "36c12782b9f49e837df5eda889ffcef3d74998aa17f5b46252080cbe6c178fc2",
+  "plan_apply_fix.py": "677ae3511edec708af1bc6d9ef283eeee62af355ff239d72adb349612a99338d",
+  "planner_actions_fix.py": "3e0f9a7eb49e42d7ed6d82938b171cfb20167a5181f30d3713288a29d01ad5dd",
+  "planner_fix.py": "8a58e1c936da6e848f7b231f8d53826d4f566ade07615d2246699f6abe89bcf2",
+  "pools.py": "a53167c662ea8b119f3a38e4801af1aae11c1beab4d9795fb39491835588ad17",
+  "pools_extra.py": "d7ab46bd2420e310f2a355a82e77483ed86b9be86dcd06234d8219042c27d785",
+  "pools_parts.py": "15b74eed54a68c1b1058e7ddfdb121a6378edd27a7f782480e44bd3a483c8df5",
+  "replay.py": "595b62e0887d830d17885f6829a56505620edbfe74d91e4003e92e45f54d01c9",
+  "run_all.py": "d53cfcbd2c8318adfd13731c6d912885c32486a75e8245663fed84fc8d971190",
+  "search.py": "8c1bccf288a70ec488920d7f7e29a6ed2412022f99e892530c085d367ada411c",
+  "tactics.py": "8ba2bd08e2004aba0dfeaf24055eff15c2351c4f8407d2701ae84f16babb7943",
+  "tactics_db.py": "99f94e8bb36b47cde8fc3b770b2087aed16884023f288c37802b382279cf6de1",
+  "tactics_slots.py": "593891c2712e89a688357dfbc3ad4496a620f2255c719b6cce9e3b820222fa63",
+  "target_natural.py": "4284fac307ba3cbdb514d1be8ba5703798397bc8f42ee81c700702750686de04",
+  "theme.py": "b0aaea3c3c5f16f6dd91d8c66b1bdd85494672f1fedc75c159cb7e57a43ef2ed",
+  "validate.py": "697fb7a64ebb4de21d3e3a6f7312d0bfb8838881bfa71eb5019eb5c5b457ba84",
+  "validate_helpers.py": "bfbb834ee1c2d3bfcfa9c7023e7dd539c80d29a218f467f3b5293647a3fee6a3",
+  "validation_run.py": "40c2c81b369ea923af116c56df2fba6b3fb391d484a70528442a84f0b9cc874c",
+  "verify.py": "9e36ec7458673f082fb793c4dbe4641ba5d71f068d4caa386223fddb9d9e8959"
+ },
+ "pool_files": {
+  "independent.json": "8bfcc033c699e3ed4ec7afdebdcd7deb92f45b33eeed286159cbc95d9e9e078c",
+  "medium.json": "989924014fac267b3ac741558d4b6004546163f91cb9a84c6e3cfe8255fcdb5e",
+  "small.json": "5258406c38fca2eb7990f98724f7622554f6bb4b353de77e5e6dd7f0866c8c2b",
+  "witch_attempt.json": "5812892385b4574139ad5653335bd52b0bd1dc20bff989f4a14a1d5df36c3d6f"
+ },
+ "tactic_db_files": {
+  "independent.json": "db87fd516bf43fd6586f9085707a55a70204dc61be602e40ce691ba3a5e6f2cb",
+  "medium.json": "467e13794d202c8a335636fac8fad921b375dc53478d93e26e9d6fd90b9a2840",
+  "small.json": "c5a805a5521aed522dfe65c395ab5bde4bd321268975ea9e1365088b2c9fa4e3"
+ },
+ "card_db": "D:\\others\\yuginu\\build\\circular-v2-solver\\cards.cdb",
+ "lflist": "D:\\software\\MDPro3\\Data\\lflist.conf",
+ "extra": {
+  "stages": [
+   "perf"
+  ],
+  "prefix": "exp",
+  "n_hands": 200,
+  "max_evals": 140
+ }
+}

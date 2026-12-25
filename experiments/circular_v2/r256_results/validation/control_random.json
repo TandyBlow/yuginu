@@ -1,0 +1,3073 @@
+{
+ "schema": "r256_validation_v1",
+ "name": "control_random",
+ "n_hands": 200,
+ "seed": 4206,
+ "wall_s": 2.83,
+ "cost_probe_first5_s": 0.004,
+ "avg_hand_ms": 14.02,
+ "hand_order_note": "each hand sampled independently from main deck",
+ "static": {
+  "prob_any_tactic": 0.12494528941897363,
+  "prob_any_startup": 0.08884998358682569,
+  "denominator": 658008
+ },
+ "sampled": {
+  "n": 200,
+  "n_static_covered": 19,
+  "n_engine_ok": 19,
+  "n_engine_fail": 0,
+  "n_uncovered": 181,
+  "static_coverage_rate": 0.095,
+  "plan_success_given_covered": 1.0,
+  "overall_engine_confirmed_rate": 0.095
+ },
+ "status_legend": {
+  "static_opening_condition": "slot feasibility without engine",
+  "parameterized_plan_success": "witness plan executed with engine",
+  "real_engine_confirmed": "replay ok and checks passed",
+  "search_found_false_negative": "uncovered by DB, planner+engine ok",
+  "proven_unsolvable": "not claimed"
+ },
+ "false_negatives": [],
+ "false_negative_count": 0,
+ "representative_hands": {
+  "two_card_combo": {
+   "i": 18,
+   "hand": [
+    26509612,
+    36521307,
+    59332125,
+    67750322,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "engine_ok": true,
+   "final_zones": {
+    "hand": [
+     26509612,
+     59332125,
+     67750322,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "activate:c36521307:2:1:d584340912",
+     "note": "start_activate",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c16360142@p0:1:2",
+     "note": "pending_card",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "label": "place:0/4/0",
+     "note": "place",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "label": "position:1",
+     "note": "position",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "to_ep",
+     "note": "idle_pass",
+     "step": 1
+    }
+   ]
+  },
+  "multi_starters": {
+   "i": 18,
+   "hand": [
+    26509612,
+    36521307,
+    59332125,
+    67750322,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "engine_ok": true,
+   "final_zones": {
+    "hand": [
+     26509612,
+     59332125,
+     67750322,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "activate:c36521307:2:1:d584340912",
+     "note": "start_activate",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c16360142@p0:1:2",
+     "note": "pending_card",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "label": "place:0/4/0",
+     "note": "place",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "label": "position:1",
+     "note": "position",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "to_ep",
+     "note": "idle_pass",
+     "step": 1
+    }
+   ]
+  },
+  "duplicate_names": {
+   "i": 40,
+   "hand": [
+    16684346,
+    16684346,
+    24521325,
+    36521307,
+    54374642
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "engine_ok": true,
+   "final_zones": {
+    "hand": [
+     16684346,
+     16684346,
+     24521325,
+     54374642
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "trace": [
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "activate:c36521307:2:3:d584340912",
+     "note": "start_activate",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "label": "select:c16360142@p0:1:2",
+     "note": "pending_card",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "label": "place:0/4/0",
+     "note": "place",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "label": "position:1",
+     "note": "position",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 1
+    },
+    {
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "label": "no_chain",
+     "note": "chain_pass",
+     "step": 0
+    },
+    {
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "label": "to_ep",
+     "note": "idle_pass",
+     "step": 1
+    }
+   ]
+  },
+  "no_obvious_starter": {
+   "i": 0,
+   "hand": [
+    22047978,
+    50554729,
+    79161790,
+    86784733,
+    87985506
+   ],
+   "cats": [
+    "no_obvious_starter"
+   ],
+   "tactic_id": null,
+   "steps": null,
+   "engine_ok": false,
+   "note": "no verified tactic feasible; fallback planner search: none found",
+   "fallback_found": false
+  }
+ },
+ "outcomes_sample": [
+  {
+   "i": 18,
+   "hand": [
+    26509612,
+    36521307,
+    59332125,
+    67750322,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     26509612,
+     59332125,
+     67750322,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 35,
+   "hand": [
+    22047978,
+    36521307,
+    42461852,
+    43839002,
+    87985506
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     22047978,
+     42461852,
+     43839002,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 40,
+   "hand": [
+    16684346,
+    16684346,
+    24521325,
+    36521307,
+    54374642
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16684346,
+     16684346,
+     24521325,
+     54374642
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 42,
+   "hand": [
+    22047978,
+    36521307,
+    43839002,
+    59332125,
+    67750322
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     22047978,
+     43839002,
+     59332125,
+     67750322
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 67,
+   "hand": [
+    20455229,
+    36521307,
+    43839002,
+    58861941,
+    86607583
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     20455229,
+     43839002,
+     58861941,
+     86607583
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 77,
+   "hand": [
+    24521325,
+    36521307,
+    42461852,
+    59332125,
+    67750322
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     24521325,
+     42461852,
+     59332125,
+     67750322
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 94,
+   "hand": [
+    36521307,
+    54374642,
+    59332125,
+    89743495,
+    91269402
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     54374642,
+     59332125,
+     89743495,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 103,
+   "hand": [
+    11613567,
+    36521307,
+    43839002,
+    65100616,
+    86607583
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     43839002,
+     65100616,
+     86607583
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 107,
+   "hand": [
+    6552971,
+    36521307,
+    42461852,
+    79161790,
+    91269402
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     6552971,
+     42461852,
+     79161790,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 134,
+   "hand": [
+    6552971,
+    16360142,
+    36521307,
+    54374642,
+    87985506
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     6552971,
+     16360142,
+     54374642,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 144,
+   "hand": [
+    11613567,
+    14558127,
+    22047978,
+    36521307,
+    86784733
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     14558127,
+     22047978,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 146,
+   "hand": [
+    16360142,
+    36521307,
+    86784733,
+    89743495,
+    91269402
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     86784733,
+     89743495,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 147,
+   "hand": [
+    16360142,
+    36521307,
+    43839002,
+    66290900,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     43839002,
+     66290900,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 148,
+   "hand": [
+    36521307,
+    43839002,
+    65100616,
+    86607583,
+    92562411
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     43839002,
+     65100616,
+     86607583,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 156,
+   "hand": [
+    36521307,
+    54374642,
+    66290900,
+    67750322,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     54374642,
+     66290900,
+     67750322,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 165,
+   "hand": [
+    36521307,
+    43839002,
+    54374642,
+    58861941,
+    87985506
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     43839002,
+     54374642,
+     58861941,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 184,
+   "hand": [
+    16360142,
+    36521307,
+    86607583,
+    86784733,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     86607583,
+     86784733,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 191,
+   "hand": [
+    11613567,
+    16360142,
+    36521307,
+    91269402,
+    95448372
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     16360142,
+     91269402,
+     95448372
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 199,
+   "hand": [
+    16684346,
+    36521307,
+    54374642,
+    54374642,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16684346,
+     54374642,
+     54374642,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  }
+ ],
+ "outcomes_all": [
+  {
+   "i": 18,
+   "hand": [
+    26509612,
+    36521307,
+    59332125,
+    67750322,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     26509612,
+     59332125,
+     67750322,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 35,
+   "hand": [
+    22047978,
+    36521307,
+    42461852,
+    43839002,
+    87985506
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     22047978,
+     42461852,
+     43839002,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 40,
+   "hand": [
+    16684346,
+    16684346,
+    24521325,
+    36521307,
+    54374642
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16684346,
+     16684346,
+     24521325,
+     54374642
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 42,
+   "hand": [
+    22047978,
+    36521307,
+    43839002,
+    59332125,
+    67750322
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     22047978,
+     43839002,
+     59332125,
+     67750322
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 67,
+   "hand": [
+    20455229,
+    36521307,
+    43839002,
+    58861941,
+    86607583
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     20455229,
+     43839002,
+     58861941,
+     86607583
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 77,
+   "hand": [
+    24521325,
+    36521307,
+    42461852,
+    59332125,
+    67750322
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     24521325,
+     42461852,
+     59332125,
+     67750322
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 94,
+   "hand": [
+    36521307,
+    54374642,
+    59332125,
+    89743495,
+    91269402
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     54374642,
+     59332125,
+     89743495,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 103,
+   "hand": [
+    11613567,
+    36521307,
+    43839002,
+    65100616,
+    86607583
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     43839002,
+     65100616,
+     86607583
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 107,
+   "hand": [
+    6552971,
+    36521307,
+    42461852,
+    79161790,
+    91269402
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     6552971,
+     42461852,
+     79161790,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 134,
+   "hand": [
+    6552971,
+    16360142,
+    36521307,
+    54374642,
+    87985506
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     6552971,
+     16360142,
+     54374642,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 144,
+   "hand": [
+    11613567,
+    14558127,
+    22047978,
+    36521307,
+    86784733
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     14558127,
+     22047978,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 146,
+   "hand": [
+    16360142,
+    36521307,
+    86784733,
+    89743495,
+    91269402
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     86784733,
+     89743495,
+     91269402
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 147,
+   "hand": [
+    16360142,
+    36521307,
+    43839002,
+    66290900,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     43839002,
+     66290900,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 148,
+   "hand": [
+    36521307,
+    43839002,
+    65100616,
+    86607583,
+    92562411
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     43839002,
+     65100616,
+     86607583,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 156,
+   "hand": [
+    36521307,
+    54374642,
+    66290900,
+    67750322,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     54374642,
+     66290900,
+     67750322,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 165,
+   "hand": [
+    36521307,
+    43839002,
+    54374642,
+    58861941,
+    87985506
+   ],
+   "cats": [],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 1,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     43839002,
+     54374642,
+     58861941,
+     87985506
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 184,
+   "hand": [
+    16360142,
+    36521307,
+    86607583,
+    86784733,
+    86784733
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16360142,
+     86607583,
+     86784733,
+     86784733
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 191,
+   "hand": [
+    11613567,
+    16360142,
+    36521307,
+    91269402,
+    95448372
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 89743495,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     11613567,
+     16360142,
+     91269402,
+     95448372
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     89743495
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  },
+  {
+   "i": 199,
+   "hand": [
+    16684346,
+    36521307,
+    54374642,
+    54374642,
+    92562411
+   ],
+   "cats": [
+    "two_card_combo",
+    "multi_starters",
+    "duplicate_names"
+   ],
+   "tactic_id": "r256-c1cccfceb561",
+   "source": "r255",
+   "category": "one_card",
+   "tags": [
+    "self_summon",
+    "special_summon"
+   ],
+   "n_feasible": 4,
+   "engine_ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "costs": [
+      {
+       "cid": 16360142,
+       "zone": "DECK"
+      }
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [
+     16684346,
+     54374642,
+     54374642,
+     92562411
+    ],
+    "mzone": [
+     36521307
+    ],
+    "szone": [],
+    "grave": [
+     16360142
+    ],
+    "removed": [],
+    "extra": [
+     11738489,
+     11738489,
+     11738489,
+     21065189,
+     32289031,
+     32995276,
+     49121795,
+     60303245,
+     61399402,
+     64211118,
+     64211118,
+     76067258,
+     76067258,
+     80796456,
+     80796456
+    ]
+   },
+   "mismatch": null
+  }
+ ]
+}

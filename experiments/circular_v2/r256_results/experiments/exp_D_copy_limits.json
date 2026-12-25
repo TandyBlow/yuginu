@@ -1,0 +1,733 @@
+{
+ "cap3": {
+  "ok": true,
+  "name": "exp_D_cap3",
+  "outputs": {
+   "ydk": "experiments\\circular_v2\\r256_results\\decks\\exp_D_cap3.ydk",
+   "run": "experiments\\circular_v2\\r256_results\\runs\\exp_D_cap3.json",
+   "decklist": "experiments\\circular_v2\\r256_results\\reports\\decklist_exp_D_cap3.txt",
+   "rationale": "experiments\\circular_v2\\r256_results\\reports\\rationale_exp_D_cap3.md"
+  },
+  "main_counts": {
+   "3723262": 3,
+   "13090893": 3,
+   "13173832": 1,
+   "14025912": 3,
+   "16360142": 3,
+   "17946349": 3,
+   "27182739": 3,
+   "36521307": 3,
+   "52354896": 3,
+   "53577438": 2,
+   "57160136": 3,
+   "67750322": 1,
+   "80965043": 2,
+   "84192580": 2,
+   "87988305": 2,
+   "88240999": 1,
+   "89743495": 2
+  },
+  "extra_counts": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "88021907": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "groups": {},
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.0,
+   "startup": 0.5769093992778204,
+   "any": 0.5769777875041033,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.3369761461866725,
+   "joint": 0.23951836451836453,
+   "handtrap": 0.5771236823868403,
+   "handtrap2": 0.15424736477368062,
+   "robust": 0.15422912791333843,
+   "routes": 4.480640053008474,
+   "multi_route": 0.33748221906116643,
+   "caps": 2.877051646788489,
+   "extra_used": 3.1135928438560017,
+   "dup": 0.3671718276981435,
+   "no_tactic": 0.42302221249589667,
+   "bricks": 0.0
+  },
+  "A": {
+   "prob_any_tactic": 0.5769777875041033,
+   "any_num": 379656,
+   "prob_any_startup": 0.5769093992778204,
+   "startup_num": 379611,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.3369761461866725,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.23951836451836453,
+   "joint_no_single_num": 157605,
+   "prob_no_tactic": 0.42302221249589667,
+   "prob_hand_sat_deck_missing": 0.000145894882736988
+  },
+  "C": {
+   "duplicates": {
+    "prob_any_duplicate_name": 0.3671718276981435,
+    "distinct_name_hands": 416406,
+    "expected_duplicate_pairs": 0.41025641025641035
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 3,
+    "prob_any_unidentified": 0.33755060728744934
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     3723262,
+     14025912,
+     17946349,
+     27182739
+    ],
+    "copies": 12,
+    "prob": 0.8506401137980085
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     3723262,
+     13090893,
+     13173832,
+     16360142,
+     17946349,
+     36521307
+    ],
+    "ns_starter_copies": 16,
+    "prob_multiple_distinct_ns_starters": 0.6287887077360761,
+    "ns_multi_num": 413748
+   }
+  },
+  "D": {
+   "total_copies": 6,
+   "distinct_names": 4,
+   "prob_at_least_one": 0.5771236823868403,
+   "prob_at_least_two": 0.15424736477368062,
+   "prob_two_distinct_names": 0.1360591360591361,
+   "expected_copies": 0.75,
+   "at_least_one_num": 379752,
+   "two_distinct_num": 89528,
+   "prob_usable_ht": 0.5771236823868403
+  },
+  "E": {
+   "prob_two_routes": 0.33748221906116643,
+   "prob_robust_single_loss": 0.15422912791333843,
+   "prob_no_full_but_compromise": 0.4230222124958967,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.999990881569829
+   },
+   "backup_ratio": 0.5849137113597572
+  },
+  "F": {
+   "prob_extra_used": 0.3369761461866725,
+   "expected_distinct_extra_used": 3.1135928438560017,
+   "remaining_extra_avg": 6.886407156143998,
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.3369761461866725,
+    "revive": 0.3198061421745632,
+    "search": 0.5685797133165554,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.3369761461866725
+   }
+  },
+  "n_evaluated": 67,
+  "elapsed_s": 33.89,
+  "unexplained_main_cids": [],
+  "unexplained_extra_cids": [],
+  "copy_limit": 3,
+  "banlist": false,
+  "compare": {
+   "startup": 0.5769093992778204,
+   "any_tactic": 0.5769777875041033,
+   "n_active_tactics": 20,
+   "opening_duplicate_rate": 0.3671718276981435,
+   "expected_duplicate_pairs": 0.41025641025641035,
+   "normal_summon_tactics": 15,
+   "multi_ns_starter_prob": 0.6287887077360761,
+   "routes": 4.480640053008474,
+   "multi_route_prob": 0.33748221906116643,
+   "handtrap_prob": 0.5771236823868403,
+   "compromise_no_full": 0.4230222124958967,
+   "usable_card_ratio": 0.23077743735638473,
+   "extra_reachability": 3.1135928438560017,
+   "distinct_main": 17,
+   "runtime_s": 33.89,
+   "n_evaluated": 67
+  }
+ },
+ "cap2": {
+  "ok": true,
+  "name": "exp_D_cap2",
+  "outputs": {
+   "ydk": "experiments\\circular_v2\\r256_results\\decks\\exp_D_cap2.ydk",
+   "run": "experiments\\circular_v2\\r256_results\\runs\\exp_D_cap2.json",
+   "decklist": "experiments\\circular_v2\\r256_results\\reports\\decklist_exp_D_cap2.txt",
+   "rationale": "experiments\\circular_v2\\r256_results\\reports\\rationale_exp_D_cap2.md"
+  },
+  "main_counts": {
+   "3723262": 2,
+   "13090893": 2,
+   "13173832": 1,
+   "14025912": 2,
+   "16188701": 1,
+   "16360142": 2,
+   "16684346": 2,
+   "17946349": 2,
+   "20455229": 2,
+   "27182739": 2,
+   "36521307": 2,
+   "52354896": 2,
+   "53577438": 1,
+   "57160136": 2,
+   "66102515": 2,
+   "67750322": 2,
+   "80965043": 2,
+   "84192580": 2,
+   "87988305": 2,
+   "88240999": 1,
+   "89743495": 2,
+   "94145021": 1,
+   "97268402": 1
+  },
+  "extra_counts": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "88021907": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "groups": {},
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.0,
+   "startup": 0.4249310038783723,
+   "any": 0.4253139779455569,
+   "one_card": 0.0,
+   "pseudo_one": 0.23520990626253785,
+   "two_card": 0.23617645986067037,
+   "joint": 0.18972109761583444,
+   "handtrap": 0.8195234708392602,
+   "handtrap2": 0.42247510668563304,
+   "robust": 0.0687286476760161,
+   "routes": 2.9466784598363547,
+   "multi_route": 0.2367965131123026,
+   "caps": 1.9370889107731213,
+   "extra_used": 2.1344421344421343,
+   "dup": 0.2105080789291316,
+   "no_tactic": 0.5746860220544431,
+   "bricks": 0.0
+  },
+  "A": {
+   "prob_any_tactic": 0.4253139779455569,
+   "any_num": 279860,
+   "prob_any_startup": 0.4249310038783723,
+   "startup_num": 279608,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.23520990626253785,
+   "prob_two_card": 0.23617645986067037,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.18972109761583444,
+   "joint_no_single_num": 124838,
+   "prob_no_tactic": 0.5746860220544431,
+   "prob_hand_sat_deck_missing": 0.0017568175462912305
+  },
+  "C": {
+   "duplicates": {
+    "prob_any_duplicate_name": 0.2105080789291316,
+    "distinct_name_hands": 519492,
+    "expected_duplicate_pairs": 0.217948717948718
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 2,
+    "prob_any_unidentified": 0.23717948717948723
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     3723262,
+     14025912,
+     17946349,
+     27182739
+    ],
+    "copies": 8,
+    "prob": 0.6939611676453782
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     3723262,
+     13090893,
+     13173832,
+     16360142,
+     17946349,
+     36521307
+    ],
+    "ns_starter_copies": 11,
+    "prob_multiple_distinct_ns_starters": 0.39470948681474993,
+    "ns_multi_num": 259722
+   }
+  },
+  "D": {
+   "total_copies": 11,
+   "distinct_names": 7,
+   "prob_at_least_one": 0.8195234708392602,
+   "prob_at_least_two": 0.42247510668563304,
+   "prob_two_distinct_names": 0.40026261078892655,
+   "expected_copies": 1.375,
+   "at_least_one_num": 539253,
+   "two_distinct_num": 263376,
+   "prob_usable_ht": 0.8195234708392602
+  },
+  "E": {
+   "prob_two_routes": 0.2367965131123026,
+   "prob_robust_single_loss": 0.0687286476760161,
+   "prob_no_full_but_compromise": 0.5746860220544431,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.9999148946517368
+   },
+   "backup_ratio": 0.5567569499035232
+  },
+  "F": {
+   "prob_extra_used": 0.23617645986067037,
+   "expected_distinct_extra_used": 2.1344421344421343,
+   "remaining_extra_avg": 7.865557865557866,
+   "capability_prob": {
+    "granted_negate": 0.1977422766896451,
+    "negate": 0.1977422766896451,
+    "normal_summon": 0.23617645986067037,
+    "revive": 0.1977422766896451,
+    "search": 0.39715018662387086,
+    "self_summon": 0.23717948717948717,
+    "special_summon": 0.23717948717948717,
+    "xyz_summon": 0.23617645986067037
+   }
+  },
+  "n_evaluated": 67,
+  "elapsed_s": 37.37,
+  "unexplained_main_cids": [],
+  "unexplained_extra_cids": [],
+  "copy_limit": 2,
+  "banlist": false,
+  "compare": {
+   "startup": 0.4249310038783723,
+   "any_tactic": 0.4253139779455569,
+   "n_active_tactics": 20,
+   "opening_duplicate_rate": 0.2105080789291316,
+   "expected_duplicate_pairs": 0.217948717948718,
+   "normal_summon_tactics": 15,
+   "multi_ns_starter_prob": 0.39470948681474993,
+   "routes": 2.9466784598363547,
+   "multi_route_prob": 0.2367965131123026,
+   "handtrap_prob": 0.8195234708392602,
+   "compromise_no_full": 0.5746860220544431,
+   "usable_card_ratio": 0.17004899636478582,
+   "extra_reachability": 2.1344421344421343,
+   "distinct_main": 23,
+   "runtime_s": 37.37,
+   "n_evaluated": 67
+  }
+ },
+ "cap1": {
+  "ok": true,
+  "name": "exp_D_cap1",
+  "outputs": {
+   "ydk": "experiments\\circular_v2\\r256_results\\decks\\exp_D_cap1.ydk",
+   "run": "experiments\\circular_v2\\r256_results\\runs\\exp_D_cap1.json",
+   "decklist": "experiments\\circular_v2\\r256_results\\reports\\decklist_exp_D_cap1.txt",
+   "rationale": "experiments\\circular_v2\\r256_results\\reports\\rationale_exp_D_cap1.md"
+  },
+  "main_counts": {
+   "3723262": 1,
+   "6552971": 1,
+   "9742784": 1,
+   "11024707": 1,
+   "13090893": 1,
+   "13173832": 1,
+   "14025912": 1,
+   "14393464": 1,
+   "14558127": 1,
+   "16188701": 1,
+   "16360142": 1,
+   "16404809": 1,
+   "16684346": 1,
+   "17946349": 1,
+   "20455229": 1,
+   "21843307": 1,
+   "22047978": 1,
+   "23434538": 1,
+   "24521325": 1,
+   "25700114": 1,
+   "27182739": 1,
+   "36521307": 1,
+   "38267552": 1,
+   "41410651": 1,
+   "42461852": 1,
+   "43839002": 1,
+   "50554729": 1,
+   "52354896": 1,
+   "53577438": 1,
+   "57160136": 1,
+   "66102515": 1,
+   "67750322": 1,
+   "73642296": 1,
+   "80965043": 1,
+   "84192580": 1,
+   "87988305": 1,
+   "88240999": 1,
+   "89743495": 1,
+   "94145021": 1,
+   "97268402": 1
+  },
+  "extra_counts": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "88021907": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "groups": {},
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.0,
+   "startup": 0.21191383691383692,
+   "any": 0.2253711201079622,
+   "one_card": 0.0,
+   "pseudo_one": 0.11217948717948718,
+   "two_card": 0.10885126016704964,
+   "joint": 0.09973434973434973,
+   "handtrap": 0.7834281650071124,
+   "handtrap2": 0.36694386694386694,
+   "robust": 0.011808367071524967,
+   "routes": 1.2551731893837157,
+   "multi_route": 0.1115427168058747,
+   "caps": 0.8350643153274733,
+   "extra_used": 0.9490036595299753,
+   "dup": 0.0,
+   "no_tactic": 0.7746288798920378,
+   "bricks": 0.0
+  },
+  "A": {
+   "prob_any_tactic": 0.2253711201079622,
+   "any_num": 148296,
+   "prob_any_startup": 0.21191383691383692,
+   "startup_num": 139441,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.11217948717948718,
+   "prob_two_card": 0.10885126016704964,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.09973434973434973,
+   "joint_no_single_num": 65626,
+   "prob_no_tactic": 0.7746288798920378,
+   "prob_hand_sat_deck_missing": 0.011808367071524967
+  },
+  "C": {
+   "duplicates": {
+    "prob_any_duplicate_name": 0.0,
+    "distinct_name_hands": 658008,
+    "expected_duplicate_pairs": 0.0
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 1,
+    "prob_any_unidentified": 0.125
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     3723262,
+     14025912,
+     17946349,
+     27182739
+    ],
+    "copies": 4,
+    "prob": 0.4270707954918481
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     3723262,
+     13090893,
+     13173832,
+     16360142,
+     17946349,
+     36521307
+    ],
+    "ns_starter_copies": 6,
+    "prob_multiple_distinct_ns_starters": 0.15424736477368062,
+    "ns_multi_num": 101496
+   }
+  },
+  "D": {
+   "total_copies": 10,
+   "distinct_names": 10,
+   "prob_at_least_one": 0.7834281650071124,
+   "prob_at_least_two": 0.36694386694386694,
+   "prob_two_distinct_names": 0.36694386694386694,
+   "expected_copies": 1.25,
+   "at_least_one_num": 515502,
+   "two_distinct_num": 241452,
+   "prob_usable_ht": 0.7834281650071124
+  },
+  "E": {
+   "prob_two_routes": 0.1115427168058747,
+   "prob_robust_single_loss": 0.011808367071524967,
+   "prob_no_full_but_compromise": 0.7746288798920378,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.9999148946517368
+   },
+   "backup_ratio": 0.4949290607973243
+  },
+  "F": {
+   "prob_extra_used": 0.10885126016704964,
+   "expected_distinct_extra_used": 0.9490036595299753,
+   "remaining_extra_avg": 9.050996340470025,
+   "capability_prob": {
+    "granted_negate": 0.06537306537306538,
+    "negate": 0.06537306537306538,
+    "normal_summon": 0.10885126016704964,
+    "revive": 0.06537306537306538,
+    "search": 0.1712425988741778,
+    "self_summon": 0.125,
+    "special_summon": 0.125,
+    "xyz_summon": 0.10885126016704964
+   }
+  },
+  "n_evaluated": 17,
+  "elapsed_s": 21.83,
+  "unexplained_main_cids": [],
+  "unexplained_extra_cids": [],
+  "copy_limit": 1,
+  "banlist": false,
+  "compare": {
+   "startup": 0.21191383691383692,
+   "any_tactic": 0.2253711201079622,
+   "n_active_tactics": 20,
+   "opening_duplicate_rate": 0.0,
+   "expected_duplicate_pairs": 0.0,
+   "normal_summon_tactics": 15,
+   "multi_ns_starter_prob": 0.15424736477368062,
+   "routes": 1.2551731893837157,
+   "multi_route_prob": 0.1115427168058747,
+   "handtrap_prob": 0.7834281650071124,
+   "compromise_no_full": 0.7746288798920378,
+   "usable_card_ratio": 0.08745699140435984,
+   "extra_reachability": 0.9490036595299753,
+   "distinct_main": 40,
+   "runtime_s": 21.83,
+   "n_evaluated": 17
+  }
+ },
+ "banlist2026_1": {
+  "ok": true,
+  "name": "exp_D_banlist2026_1",
+  "outputs": {
+   "ydk": "experiments\\circular_v2\\r256_results\\decks\\exp_D_banlist2026_1.ydk",
+   "run": "experiments\\circular_v2\\r256_results\\runs\\exp_D_banlist2026_1.json",
+   "decklist": "experiments\\circular_v2\\r256_results\\reports\\decklist_exp_D_banlist2026_1.txt",
+   "rationale": "experiments\\circular_v2\\r256_results\\reports\\rationale_exp_D_banlist2026_1.md"
+  },
+  "main_counts": {
+   "3723262": 3,
+   "13090893": 3,
+   "13173832": 1,
+   "14025912": 3,
+   "14558127": 1,
+   "16360142": 3,
+   "17946349": 3,
+   "20455229": 1,
+   "27182739": 3,
+   "36521307": 1,
+   "52354896": 3,
+   "53577438": 3,
+   "57160136": 3,
+   "66102515": 1,
+   "67750322": 2,
+   "80965043": 1,
+   "84192580": 2,
+   "87988305": 2,
+   "97268402": 1
+  },
+  "extra_counts": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "88021907": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "groups": {},
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.0,
+   "startup": 0.42680940049361105,
+   "any": 0.42691578217894005,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.1244984863405916,
+   "joint": 0.08941836573415521,
+   "handtrap": 0.7417797352007878,
+   "handtrap2": 0.31141262720210083,
+   "robust": 0.06898092424408214,
+   "routes": 1.8309914165177323,
+   "multi_route": 0.12489361831467094,
+   "caps": 1.253089628089628,
+   "extra_used": 1.1429906627275048,
+   "dup": 0.34481343691870003,
+   "no_tactic": 0.57308421782106,
+   "bricks": 0.0
+  },
+  "A": {
+   "prob_any_tactic": 0.42691578217894005,
+   "any_num": 280914,
+   "prob_any_startup": 0.42680940049361105,
+   "startup_num": 280844,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.1244984863405916,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.08941836573415521,
+   "joint_no_single_num": 58838,
+   "prob_no_tactic": 0.57308421782106,
+   "prob_hand_sat_deck_missing": 0.00015501331290804975
+  },
+  "C": {
+   "duplicates": {
+    "prob_any_duplicate_name": 0.34481343691870003,
+    "distinct_name_hands": 431118,
+    "expected_duplicate_pairs": 0.38461538461538464
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 3,
+    "prob_any_unidentified": 0.33755060728744934
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     3723262,
+     14025912,
+     17946349,
+     27182739
+    ],
+    "copies": 12,
+    "prob": 0.8506401137980085
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     3723262,
+     13090893,
+     13173832,
+     16360142,
+     17946349,
+     36521307
+    ],
+    "ns_starter_copies": 14,
+    "prob_multiple_distinct_ns_starters": 0.5325588746641379,
+    "ns_multi_num": 350428
+   }
+  },
+  "D": {
+   "total_copies": 9,
+   "distinct_names": 6,
+   "prob_at_least_one": 0.7417797352007878,
+   "prob_at_least_two": 0.31141262720210083,
+   "prob_two_distinct_names": 0.29091895539263957,
+   "expected_copies": 1.125,
+   "at_least_one_num": 488097,
+   "two_distinct_num": 191427,
+   "prob_usable_ht": 0.7417797352007878
+  },
+  "E": {
+   "prob_two_routes": 0.12489361831467094,
+   "prob_robust_single_loss": 0.06898092424408214,
+   "prob_no_full_but_compromise": 0.5730842178210599,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.9998085129664077
+   },
+   "backup_ratio": 0.2925486091828816
+  },
+  "F": {
+   "prob_extra_used": 0.1244984863405916,
+   "expected_distinct_extra_used": 1.1429906627275048,
+   "remaining_extra_avg": 8.857009337272496,
+   "capability_prob": {
+    "granted_negate": 0.11152296020717073,
+    "negate": 0.11152296020717073,
+    "normal_summon": 0.1244984863405916,
+    "revive": 0.11152296020717073,
+    "search": 0.4195237747869327,
+    "self_summon": 0.125,
+    "special_summon": 0.125,
+    "xyz_summon": 0.1244984863405916
+   }
+  },
+  "n_evaluated": 73,
+  "elapsed_s": 32.12,
+  "unexplained_main_cids": [],
+  "unexplained_extra_cids": [],
+  "copy_limit": 3,
+  "banlist": true,
+  "compare": {
+   "startup": 0.42680940049361105,
+   "any_tactic": 0.42691578217894005,
+   "n_active_tactics": 20,
+   "opening_duplicate_rate": 0.34481343691870003,
+   "expected_duplicate_pairs": 0.38461538461538464,
+   "normal_summon_tactics": 15,
+   "multi_ns_starter_prob": 0.5325588746641379,
+   "routes": 1.8309914165177323,
+   "multi_route_prob": 0.12489361831467094,
+   "handtrap_prob": 0.7417797352007878,
+   "compromise_no_full": 0.5730842178210599,
+   "usable_card_ratio": 0.1707450365345102,
+   "extra_reachability": 1.1429906627275048,
+   "distinct_main": 19,
+   "runtime_s": 32.12,
+   "n_evaluated": 73
+  }
+ }
+}

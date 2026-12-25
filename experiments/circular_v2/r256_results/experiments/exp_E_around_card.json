@@ -1,0 +1,237 @@
+{
+ "witch_semantics": {
+  "cid": 36458063,
+  "sem": {
+   "trigger_events": [],
+   "hand_trap": false,
+   "normal_summonable": false,
+   "is_extra": false,
+   "self_special": false,
+   "searcher": false,
+   "deck_summoner": false,
+   "negate": true,
+   "removal": true,
+   "hand_rip": false,
+   "has_actions": true,
+   "move_ops": [
+    "destroy"
+   ],
+   "n_actions": 3,
+   "brick": false,
+   "unidentified": false,
+   "compromise": true
+  },
+  "actions": [
+   {
+    "eid": "e1",
+    "kind": "activate",
+    "tkind": "event",
+    "conditions": [
+     "external_trigger",
+     "opp_monster_effect_on_field"
+    ],
+    "external": "opp_monster_effect_on_field",
+    "text": "①：对方把怪兽的召唤·特殊召唤无效的场合或者对方把魔法·陷阱·怪兽的效果的发动无效的场合才能发动。对方的手卡·场上的卡全部破坏。"
+   },
+   {
+    "eid": "e2",
+    "kind": "activate",
+    "tkind": "event",
+    "conditions": [
+     "external_trigger",
+     "opp_monster_effect_on_field"
+    ],
+    "external": "opp_monster_effect_on_field",
+    "text": "①：对方把怪兽的召唤·特殊召唤无效的场合或者对方把魔法·陷阱·怪兽的效果的发动无效的场合才能发动。对方的手卡·场上的卡全部破坏。"
+   },
+   {
+    "eid": "e3",
+    "kind": "activate",
+    "tkind": "event",
+    "conditions": [
+     "external_trigger",
+     "opp_monster_effect_on_field"
+    ],
+    "external": "opp_monster_effect_on_field",
+    "text": "①：对方把怪兽的召唤·特殊召唤无效的场合或者对方把魔法·陷阱·怪兽的效果的发动无效的场合才能发动。对方的手卡·场上的卡全部破坏。"
+   }
+  ],
+  "note": "requires opponent negating a summon/effect; r255 semantics has external_trigger/opp_monster_effect_on_field only"
+ },
+ "witch_discovery": {
+  "n_plans_checked": 0,
+  "n_candidates": 0,
+  "verified": [],
+  "failed": [],
+  "start_log": [
+   {
+    "start": 36458063,
+    "plans": 0,
+    "expanded": 1
+   }
+  ]
+ },
+ "witch_supported": false,
+ "control": {
+  "ok": true,
+  "name": "exp_E_control_equation",
+  "outputs": {
+   "ydk": "experiments\\circular_v2\\r256_results\\decks\\exp_E_control_equation.ydk",
+   "run": "experiments\\circular_v2\\r256_results\\runs\\exp_E_control_equation.json",
+   "decklist": "experiments\\circular_v2\\r256_results\\reports\\decklist_exp_E_control_equation.txt",
+   "rationale": "experiments\\circular_v2\\r256_results\\reports\\rationale_exp_E_control_equation.md"
+  },
+  "main_counts": {
+   "3723262": 3,
+   "13090893": 3,
+   "13173832": 1,
+   "14025912": 3,
+   "16360142": 3,
+   "17946349": 3,
+   "27182739": 3,
+   "36521307": 3,
+   "52354896": 3,
+   "53577438": 2,
+   "57160136": 3,
+   "67750322": 1,
+   "80965043": 2,
+   "84192580": 2,
+   "87988305": 2,
+   "88240999": 1,
+   "89743495": 2
+  },
+  "extra_counts": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "88021907": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "groups": {
+   "card": 7
+  },
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.5685797133165554,
+   "startup": 0.5769093992778204,
+   "any": 0.5769777875041033,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.3369761461866725,
+   "joint": 0.23951836451836453,
+   "handtrap": 0.5771236823868403,
+   "handtrap2": 0.15424736477368062,
+   "robust": 0.15422912791333843,
+   "routes": 4.480640053008474,
+   "multi_route": 0.33748221906116643,
+   "caps": 2.877051646788489,
+   "extra_used": 3.1135928438560017,
+   "dup": 0.3671718276981435,
+   "no_tactic": 0.42302221249589667,
+   "bricks": 0.0
+  },
+  "A": {
+   "prob_any_tactic": 0.5769777875041033,
+   "any_num": 379656,
+   "prob_any_startup": 0.5769093992778204,
+   "startup_num": 379611,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.3369761461866725,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.23951836451836453,
+   "joint_no_single_num": 157605,
+   "prob_no_tactic": 0.42302221249589667,
+   "prob_hand_sat_deck_missing": 0.000145894882736988
+  },
+  "C": {
+   "duplicates": {
+    "prob_any_duplicate_name": 0.3671718276981435,
+    "distinct_name_hands": 416406,
+    "expected_duplicate_pairs": 0.41025641025641035
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 3,
+    "prob_any_unidentified": 0.33755060728744934
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     3723262,
+     14025912,
+     17946349,
+     27182739
+    ],
+    "copies": 12,
+    "prob": 0.8506401137980085
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     3723262,
+     13090893,
+     13173832,
+     16360142,
+     17946349,
+     36521307
+    ],
+    "ns_starter_copies": 16,
+    "prob_multiple_distinct_ns_starters": 0.6287887077360761,
+    "ns_multi_num": 413748
+   }
+  },
+  "D": {
+   "total_copies": 6,
+   "distinct_names": 4,
+   "prob_at_least_one": 0.5771236823868403,
+   "prob_at_least_two": 0.15424736477368062,
+   "prob_two_distinct_names": 0.1360591360591361,
+   "expected_copies": 0.75,
+   "at_least_one_num": 379752,
+   "two_distinct_num": 89528,
+   "prob_usable_ht": 0.5771236823868403
+  },
+  "E": {
+   "prob_two_routes": 0.33748221906116643,
+   "prob_robust_single_loss": 0.15422912791333843,
+   "prob_no_full_but_compromise": 0.4230222124958967,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.999990881569829
+   },
+   "backup_ratio": 0.5849137113597572
+  },
+  "F": {
+   "prob_extra_used": 0.3369761461866725,
+   "expected_distinct_extra_used": 3.1135928438560017,
+   "remaining_extra_avg": 6.886407156143998,
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.3369761461866725,
+    "revive": 0.3198061421745632,
+    "search": 0.5685797133165554,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.3369761461866725
+   }
+  },
+  "n_evaluated": 110,
+  "elapsed_s": 46.27,
+  "unexplained_main_cids": [],
+  "unexplained_extra_cids": []
+ },
+ "control_card": {
+  "cid": 14025912,
+  "name": "斩机方程式",
+  "why": "solver-covered; activation needs Mathmech in grave (special condition), low standalone value"
+ }
+}

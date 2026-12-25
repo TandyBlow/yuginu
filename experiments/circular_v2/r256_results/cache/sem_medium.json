@@ -1,0 +1,3698 @@
+{
+ "209710": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "draw"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "2295440": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "3723262": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "5376159": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "5997110": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "release",
+   "search",
+   "summon_self"
+  ],
+  "n_actions": 4,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "6137095": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_hand"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "6552971": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "7925734": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "draw",
+   "send_to_grave",
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "7986397": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "8567955": {
+  "trigger_events": [
+   "REMOVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_from_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "9056100": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 0,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "9251497": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "search",
+   "send_to_grave",
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "10705656": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_from_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "11801343": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck",
+   "to_hand"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "12117532": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": true
+ },
+ "12435193": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 0,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "13173832": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "TO_HAND"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "14025912": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "14146794": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "14393464": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "14505685": {
+  "trigger_events": [
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "14558127": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "16020923": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "16188701": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "16360142": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "16404809": {
+  "trigger_events": [
+   "PHASE+PHASE_END"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "to_hand"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "16684346": {
+  "trigger_events": [
+   "PHASE+PHASE_END"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "17000165": {
+  "trigger_events": [
+   "CHAINING"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "special_summon_other"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "17209452": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "17266660": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "17946349": {
+  "trigger_events": [
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "19096726": {
+  "trigger_events": [
+   "REMOVE"
+  ],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "20426907": {
+  "trigger_events": [
+   "FLIP_SUMMON_SUCCESS",
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 4,
+  "brick": true,
+  "unidentified": true,
+  "compromise": true
+ },
+ "20455229": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "20994205": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "21057444": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "21830679": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "22047978": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "22134079": {
+  "trigger_events": [
+   "FLIP",
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "23434538": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "25273572": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS",
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "summon_deck"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "25311006": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "25700114": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "26077387": {
+  "trigger_events": [
+   "LEAVE_FIELD"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "27182739": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "28174796": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "30114823": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "send_to_grave"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "30118811": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "send_to_grave",
+   "summon_self"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "30500113": {
+  "trigger_events": [
+   "DESTROYED"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "31042659": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "31786838": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "search",
+   "send_to_grave"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "32176662": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "34010534": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "34029630": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "35050257": {
+  "trigger_events": [
+   "BATTLE_DESTROYED",
+   "BE_BATTLE_TARGET"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "35561352": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "36326160": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "36521307": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "summon_self"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "36694815": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "36890111": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "38267552": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "38339996": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "38491199": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "38552107": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "39732186": {
+  "trigger_events": [
+   "BATTLE_DESTROYED",
+   "BATTLE_START"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "41410651": {
+  "trigger_events": [
+   "PRE_DAMAGE_CALCULATE",
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_hand"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "42082363": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "42429678": {
+  "trigger_events": [
+   "BE_MATERIAL",
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "special_summon_other"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "42461852": {
+  "trigger_events": [
+   "DAMAGE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "43530283": {
+  "trigger_events": [
+   "FLIP_SUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "43583400": {
+  "trigger_events": [
+   "LEAVE_FIELD"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "draw"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "43685562": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": true
+ },
+ "43839002": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "44161893": {
+  "trigger_events": [
+   "LEAVE_FIELD"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "44459942": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other",
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "44956694": {
+  "trigger_events": [
+   "DESTROYED",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "45725480": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "draw"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "49094491": {
+  "trigger_events": [
+   "BE_MATERIAL",
+   "DESTROYED"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "50366775": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 5,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "50554729": {
+  "trigger_events": [
+   "DESTROYED",
+   "RELEASE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "51351302": {
+  "trigger_events": [
+   "PHASE+PHASE_STANDBY",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "51531505": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "51869363": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 0,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "52354896": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "53309998": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "53490455": {
+  "trigger_events": [
+   "BATTLE_DESTROYED",
+   "BE_BATTLE_TARGET"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "53577438": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "54338958": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "54374642": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "55226153": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "56240989": {
+  "trigger_events": [
+   "PHASE+PHASE_BATTLE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "56510115": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "draw",
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "57160136": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "57357130": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "draw",
+   "revive",
+   "summon_self",
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "59332125": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "59438930": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "59778096": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "send_to_grave"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "60018643": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "60990740": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "set_szone"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "62886670": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "63223260": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "63528891": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "65037172": {
+  "trigger_events": [
+   "BE_MATERIAL"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "revive",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "65801012": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "send_to_grave",
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "66102515": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "67225377": {
+  "trigger_events": [
+   "TO_HAND"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "67750322": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "68819554": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "search"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "69087397": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "69402394": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "discard_effect",
+   "draw",
+   "send_to_grave"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "70238111": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "71172240": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "71278040": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck",
+   "summon_self"
+  ],
+  "n_actions": 5,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "72291412": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "revive"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "73642296": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "73664385": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "73810864": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "74137509": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "74210057": {
+  "trigger_events": [
+   "BE_BATTLE_TARGET"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "74652966": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "79015062": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "summon_from_hand",
+   "to_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "80965043": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "81945676": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "82243738": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "82685480": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "82768499": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "84192580": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "86346363": {
+  "trigger_events": [
+   "FLIP"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "86607583": {
+  "trigger_events": [
+   "PHASE+PHASE_END"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "86784733": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "86993168": {
+  "trigger_events": [
+   "PHASE+PHASE_END",
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "87804365": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": true,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "87988305": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "88240999": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "89743495": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "90861137": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "summon_from_hand",
+   "to_hand"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "91269402": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "91953000": {
+  "trigger_events": [
+   "BE_MATERIAL",
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "send_to_grave"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "92327802": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "92562411": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "94145021": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "94620082": {
+  "trigger_events": [
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "search",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "94622638": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 0,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "95448372": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "95637655": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": true,
+  "compromise": true
+ },
+ "95718355": {
+  "trigger_events": [
+   "PHASE+PHASE_END",
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "to_hand"
+  ],
+  "n_actions": 4,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "96576187": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "96676583": {
+  "trigger_events": [
+   "REMOVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish",
+   "draw",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "97268402": {
+  "trigger_events": [],
+  "hand_trap": true,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "99885917": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS",
+   "SUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": true,
+  "is_extra": false,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_from_hand",
+   "to_hand"
+  ],
+  "n_actions": 3,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "5821478": {
+  "trigger_events": [
+   "BATTLED",
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "9608555": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "special_summon_other"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "11738489": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "special_summon_other"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "12450071": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave",
+   "special_summon_other",
+   "summon_from_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "20343502": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "21065189": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "22653490": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "to_deck"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "32289031": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "summon_from_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "32995276": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "draw",
+   "to_deck"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "44376395": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search",
+   "to_hand"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "45462149": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_from_hand"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "47349116": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "49121795": {
+  "trigger_events": [
+   "TO_GRAVE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "search"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "58720904": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "60303245": {
+  "trigger_events": [
+   "BATTLE_DESTROYED"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "61399402": {
+  "trigger_events": [
+   "BATTLE_DAMAGE"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy",
+   "revive"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "64211118": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": true,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "76067258": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "80796456": {
+  "trigger_events": [
+   "DAMAGE_STEP_END"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "banish"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "85692042": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": true,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "search"
+  ],
+  "n_actions": 4,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "85909450": {
+  "trigger_events": [
+   "PHASE+PHASE_END"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": false,
+  "move_ops": [],
+  "n_actions": 1,
+  "brick": true,
+  "unidentified": true,
+  "compromise": false
+ },
+ "88021907": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "send_to_grave"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": false
+ },
+ "93777634": {
+  "trigger_events": [
+   "SPSUMMON_SUCCESS"
+  ],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": true,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": false,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "revive",
+   "summon_self"
+  ],
+  "n_actions": 2,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ },
+ "95169481": {
+  "trigger_events": [],
+  "hand_trap": false,
+  "normal_summonable": false,
+  "is_extra": true,
+  "self_special": false,
+  "searcher": false,
+  "deck_summoner": false,
+  "negate": false,
+  "removal": true,
+  "hand_rip": false,
+  "has_actions": true,
+  "move_ops": [
+   "destroy"
+  ],
+  "n_actions": 1,
+  "brick": false,
+  "unidentified": false,
+  "compromise": true
+ }
+}

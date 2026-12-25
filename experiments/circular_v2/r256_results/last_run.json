@@ -1,0 +1,48 @@
+{
+ "perf": {
+  "pool_load_s": 0.0,
+  "sem_cache_load_s": 0.0,
+  "single_deck_eval_s": 0.3006,
+  "one_deck_search_eval_s": 0.9022,
+  "peak_memory_mb": 52.0,
+  "pool_candidates": 72,
+  "extra_candidates": 24,
+  "tactics_available_small": 20,
+  "tactic_db_totals": {
+   "small": {
+    "n_tactics": 20,
+    "n_verified": 20,
+    "elapsed_s": 32.46,
+    "target_solutions": 23,
+    "target_verified": 8,
+    "generic_targets": 16,
+    "generic_verified": 10,
+    "main_verified": 2
+   },
+   "medium": {
+    "n_tactics": 21,
+    "n_verified": 21,
+    "elapsed_s": 9.3,
+    "target_solutions": 23,
+    "target_verified": 8,
+    "generic_targets": 16,
+    "generic_verified": 0,
+    "main_verified": 2
+   },
+   "independent": {
+    "n_tactics": 23,
+    "n_verified": 23,
+    "elapsed_s": 7.81,
+    "target_solutions": 23,
+    "target_verified": 8,
+    "generic_targets": 16,
+    "generic_verified": 8,
+    "main_verified": 7
+   }
+  }
+ },
+ "timings": {
+  "perf": 2.51
+ },
+ "total_s": 2.51
+}

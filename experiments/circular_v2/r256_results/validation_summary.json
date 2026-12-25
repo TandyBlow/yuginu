@@ -1,0 +1,143 @@
+{
+ "schema": "r256_validation_summary_v1",
+ "pool": "small",
+ "n_hands_per_deck": 200,
+ "decks": {
+  "program_A": {
+   "n_hands": 200,
+   "static_coverage": 0.45,
+   "engine_ok": 90,
+   "engine_fail": 0,
+   "uncovered": 110,
+   "false_negatives": 0,
+   "wall_s": 25.75,
+   "cost_probe_first5_s": 0.335,
+   "avg_hand_ms": 127.39,
+   "representative_categories": [
+    "backup_after_loss",
+    "duplicate_names",
+    "many_handtraps",
+    "multi_starters",
+    "no_obvious_starter",
+    "pseudo_one_start",
+    "search_target_in_hand",
+    "two_card_combo"
+   ]
+  },
+  "program_B": {
+   "n_hands": 200,
+   "static_coverage": 0.575,
+   "engine_ok": 115,
+   "engine_fail": 0,
+   "uncovered": 85,
+   "false_negatives": 0,
+   "wall_s": 14.65,
+   "cost_probe_first5_s": 0.341,
+   "avg_hand_ms": 71.9,
+   "representative_categories": [
+    "backup_after_loss",
+    "duplicate_names",
+    "many_handtraps",
+    "multi_starters",
+    "no_obvious_starter",
+    "pseudo_one_start",
+    "search_target_in_hand",
+    "two_card_combo"
+   ]
+  },
+  "program_C": {
+   "n_hands": 200,
+   "static_coverage": 0.575,
+   "engine_ok": 115,
+   "engine_fail": 0,
+   "uncovered": 85,
+   "false_negatives": 0,
+   "wall_s": 14.78,
+   "cost_probe_first5_s": 0.341,
+   "avg_hand_ms": 72.26,
+   "representative_categories": [
+    "backup_after_loss",
+    "duplicate_names",
+    "many_handtraps",
+    "multi_starters",
+    "no_obvious_starter",
+    "pseudo_one_start",
+    "search_target_in_hand",
+    "two_card_combo"
+   ]
+  },
+  "human_zhanji": {
+   "n_hands": 200,
+   "static_coverage": 0.42,
+   "engine_ok": 84,
+   "engine_fail": 0,
+   "uncovered": 116,
+   "false_negatives": 0,
+   "wall_s": 12.1,
+   "cost_probe_first5_s": 0.37,
+   "avg_hand_ms": 59.64,
+   "representative_categories": [
+    "backup_after_loss",
+    "duplicate_names",
+    "many_handtraps",
+    "multi_starters",
+    "no_obvious_starter",
+    "pseudo_one_start",
+    "search_target_in_hand",
+    "two_card_combo"
+   ]
+  },
+  "r253_control": {
+   "n_hands": 200,
+   "static_coverage": 0.52,
+   "engine_ok": 104,
+   "engine_fail": 0,
+   "uncovered": 96,
+   "false_negatives": 0,
+   "wall_s": 14.44,
+   "cost_probe_first5_s": 0.599,
+   "avg_hand_ms": 72.01,
+   "representative_categories": [
+    "backup_after_loss",
+    "duplicate_names",
+    "multi_starters",
+    "no_obvious_starter",
+    "pseudo_one_start",
+    "search_target_in_hand",
+    "two_card_combo"
+   ]
+  },
+  "control_brick": {
+   "n_hands": 200,
+   "static_coverage": 0.0,
+   "engine_ok": 0,
+   "engine_fail": 0,
+   "uncovered": 200,
+   "false_negatives": 0,
+   "wall_s": 0.32,
+   "cost_probe_first5_s": 0.0,
+   "avg_hand_ms": 1.56,
+   "representative_categories": [
+    "no_obvious_starter"
+   ]
+  },
+  "control_random": {
+   "n_hands": 200,
+   "static_coverage": 0.095,
+   "engine_ok": 19,
+   "engine_fail": 0,
+   "uncovered": 181,
+   "false_negatives": 0,
+   "wall_s": 2.83,
+   "cost_probe_first5_s": 0.004,
+   "avg_hand_ms": 14.02,
+   "representative_categories": [
+    "duplicate_names",
+    "multi_starters",
+    "no_obvious_starter",
+    "two_card_combo"
+   ]
+  }
+ },
+ "elapsed_s": null
+}

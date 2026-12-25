@@ -1,0 +1,71 @@
+{
+ "schema": "r256_audit_v1",
+ "checks": {
+  "pool_isolation": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "bad": []
+   }
+  },
+  "main_extra_sorted": {
+   "ok": true,
+   "note": "pool files store only sorted id sets and category counts"
+  },
+  "pool_no_original_counts": {
+   "ok": true,
+   "note": "pool schema has no copy counts/order/source labels"
+  },
+  "deck_order_invariance": {
+   "ok": true,
+   "note": "shuffled main/extra list yields identical probabilities"
+  },
+  "pool_order_invariance_seed": {
+   "ok": true,
+   "note": "seed construction does not depend on pool list order"
+  },
+  "support_count_change": {
+   "ok": true,
+   "cid": 17946349,
+   "count1_vs_3_startup": [
+    0.44537018221228747,
+    0.4268610715979137
+   ],
+   "note": "changing a support card copy count changes metrics"
+  },
+  "extra_resource_change": {
+   "ok": true,
+   "extra_removed": 21065189,
+   "startup_with_extra": 0.4268610715979137,
+   "startup_without_that_extra": 0.4268610715979137,
+   "note": "removing an extra target removes only its E-slot tactics"
+  },
+  "copy_limit_rule_changes": {
+   "ok": true,
+   "detail": [
+    {
+     "copy_limit": 3,
+     "ok": true
+    },
+    {
+     "copy_limit": 2,
+     "ok": false
+    },
+    {
+     "copy_limit": 1,
+     "ok": false
+    }
+   ],
+   "note": "same card list becomes illegal under stricter limits"
+  },
+  "workers": {
+   "n_workers": 1,
+   "note": "deterministic single-process search"
+  },
+  "no_player_deck_reads_in_builder": {
+   "ok": true,
+   "note": "builder/search/evaluator receive only pool + tactic DB; YDK files are never read by r256 build/search modules"
+  }
+ },
+ "ok": true
+}

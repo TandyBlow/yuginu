@@ -1,0 +1,1059 @@
+{
+ "theme_codes": [
+  306
+ ],
+ "n_target_tactics": 9,
+ "n_theme_tactics": 19,
+ "A": {
+  "vec": {
+   "target": 0.3198061421745632,
+   "theme": 0.3375506072874494,
+   "card": 0.0,
+   "startup": 0.4268610715979137,
+   "any": 0.4270206441259073,
+   "one_card": 0.0,
+   "pseudo_one": 0.12494528941897363,
+   "two_card": 0.3372314622314622,
+   "joint": 0.30191578217894005,
+   "handtrap": 0.6393113761534814,
+   "handtrap2": 0.20399751978699343,
+   "robust": 0.06898548345916768,
+   "routes": 4.27023683602631,
+   "multi_route": 0.3373910347594558,
+   "caps": 2.721960827223985,
+   "extra_used": 3.1156353722143195,
+   "dup": 0.35601998759893494,
+   "no_tactic": 0.5729793558740928,
+   "bricks": 0.0
+  },
+  "groups": {
+   "target": 0.3198061421745632,
+   "theme": 0.3375506072874494
+  },
+  "theme_main_copies": 24,
+  "distinct_main": 18,
+  "extra_size": 10,
+  "top_capability_sets": [
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.31979246452930665
+   },
+   {
+    "caps": [
+     "search"
+    ],
+    "prob": 0.08947003683845789
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.013869132290184922
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.0035561877667140826
+   },
+   {
+    "caps": [
+     "search",
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 0.00015957252799358063
+   },
+   {
+    "caps": [
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 0.00015957252799358063
+   },
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 1.3677645256592625e-05
+   }
+  ],
+  "route_histogram": {
+   "1": 0.08962960936645147,
+   "2": 0.00015957252799358063,
+   "9": 0.013869132290184922,
+   "10": 0.3233623299412773
+  },
+  "A": {
+   "prob_any_tactic": 0.4270206441259073,
+   "any_num": 280983,
+   "prob_any_startup": 0.4268610715979137,
+   "startup_num": 280878,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.12494528941897363,
+   "prob_two_card": 0.3372314622314622,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.30191578217894005,
+   "joint_no_single_num": 198663,
+   "prob_no_tactic": 0.5729793558740928,
+   "prob_hand_sat_deck_missing": 5.0151365940839623e-05,
+   "any_category": {
+    "pseudo_one": 0.12494528941897363,
+    "one_card": 0.3375506072874494,
+    "two_card": 0.3372314622314622
+   },
+   "startup_category": {
+    "pseudo_one": 0.12494528941897363,
+    "two_card": 0.3372314622314622
+   }
+  },
+  "E": {
+   "prob_two_routes": 0.3373910347594558,
+   "prob_robust_single_loss": 0.06898548345916768,
+   "prob_no_full_but_compromise": 0.5729793558740928,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.999990881569829
+   },
+   "backup_ratio": 0.7901047394326347
+  },
+  "F": {
+   "prob_extra_used": 0.3372314622314622,
+   "expected_distinct_extra_used": 3.1156353722143195,
+   "remaining_extra_avg": 6.884364627785681,
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.3372314622314622,
+    "revive": 0.3198061421745632,
+    "search": 0.4129782616624722,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.3372314622314622
+   }
+  },
+  "D": {
+   "total_copies": 7,
+   "distinct_names": 4,
+   "cards": [
+    {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "count": 2
+    },
+    {
+     "cid": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 1
+    },
+    {
+     "cid": 87988305,
+     "name": "怨念之邪恶灵",
+     "count": 3
+    },
+    {
+     "cid": 88240999,
+     "name": "决战兵器之影灵衣",
+     "count": 1
+    }
+   ],
+   "prob_at_least_one": 0.6393113761534814,
+   "prob_at_least_two": 0.20399751978699343,
+   "prob_two_distinct_names": 0.17002832792306477,
+   "expected_copies": 0.875,
+   "at_least_one_num": 420672,
+   "two_distinct_num": 111880,
+   "event_type_union": [
+    "TO_GRAVE"
+   ],
+   "prob_usable_ht": 0.6393113761534814
+  },
+  "C_duplicates": {
+   "prob_any_duplicate_name": 0.35601998759893494,
+   "distinct_name_hands": 423744,
+   "expected_duplicate_pairs": 0.3974358974358975
+  },
+  "C_normal_summon": {
+   "ns_starter_cids": [
+    3723262,
+    13090893,
+    13173832,
+    16360142,
+    17946349,
+    36521307
+   ],
+   "ns_starter_copies": 16,
+   "prob_multiple_distinct_ns_starters": 0.6287887077360761,
+   "ns_multi_num": 413748
+  },
+  "C_usable": 0.853881715723821,
+  "explanation_stats": {
+   "n_rows": 28,
+   "zero_removal_delta_cids": [],
+   "zero_addition_delta_cids": [
+    88240999,
+    9608555,
+    21065189,
+    32289031,
+    58720904,
+    61399402,
+    80796456,
+    85692042,
+    88021907,
+    93777634,
+    95169481
+   ],
+   "cost_only_cids": [
+    87988305,
+    88240999
+   ],
+   "no_roles_cids": []
+  }
+ },
+ "B": {
+  "vec": {
+   "target": 0.27686745449903344,
+   "theme": 0.3375506072874494,
+   "card": 0.0,
+   "startup": 0.5769093992778204,
+   "any": 0.5769777875041033,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.3369761461866725,
+   "joint": 0.23951836451836453,
+   "handtrap": 0.8195234708392602,
+   "handtrap2": 0.42247510668563304,
+   "robust": 0.15422912791333843,
+   "routes": 4.368890651785389,
+   "multi_route": 0.33748221906116643,
+   "caps": 2.7116159681949155,
+   "extra_used": 3.070654156180472,
+   "dup": 0.3764999817631397,
+   "no_tactic": 0.42302221249589667,
+   "bricks": 0.0
+  },
+  "groups": {
+   "target": 0.27686745449903344,
+   "theme": 0.3375506072874494
+  },
+  "theme_main_copies": 18,
+  "distinct_main": 17,
+  "extra_size": 10,
+  "top_capability_sets": [
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.2700742240215924
+   },
+   {
+    "caps": [
+     "search"
+    ],
+    "prob": 0.2394271802166539
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.03815607105080789
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.021952620636831163
+   },
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.006793230477441003
+   },
+   {
+    "caps": [
+     "search",
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 0.0005060728744939271
+   },
+   {
+    "caps": [
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 6.838822628296312e-05
+   }
+  ],
+  "route_histogram": {
+   "1": 0.23949556844293687,
+   "2": 0.0005060728744939271,
+   "9": 0.03815607105080789,
+   "10": 0.2988200751358646
+  },
+  "A": {
+   "prob_any_tactic": 0.5769777875041033,
+   "any_num": 379656,
+   "prob_any_startup": 0.5769093992778204,
+   "startup_num": 379611,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.3369761461866725,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.23951836451836453,
+   "joint_no_single_num": 157605,
+   "prob_no_tactic": 0.42302221249589667,
+   "prob_hand_sat_deck_missing": 0.000145894882736988,
+   "any_category": {
+    "pseudo_one": 0.3373910347594558,
+    "one_card": 0.3375506072874494,
+    "two_card": 0.3369761461866725
+   },
+   "startup_category": {
+    "pseudo_one": 0.3373910347594558,
+    "two_card": 0.3369761461866725
+   }
+  },
+  "E": {
+   "prob_two_routes": 0.33748221906116643,
+   "prob_robust_single_loss": 0.15422912791333843,
+   "prob_no_full_but_compromise": 0.4230222124958967,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.9998085129664077
+   },
+   "backup_ratio": 0.5849137113597572
+  },
+  "F": {
+   "prob_extra_used": 0.3369761461866725,
+   "expected_distinct_extra_used": 3.070654156180472,
+   "remaining_extra_avg": 6.929345843819528,
+   "capability_prob": {
+    "granted_negate": 0.27686745449903344,
+    "negate": 0.27686745449903344,
+    "normal_summon": 0.3369761461866725,
+    "revive": 0.27686745449903344,
+    "search": 0.5319600977495714,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.3369761461866725
+   }
+  },
+  "D": {
+   "total_copies": 11,
+   "distinct_names": 4,
+   "cards": [
+    {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "count": 3
+    },
+    {
+     "cid": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 3
+    },
+    {
+     "cid": 87988305,
+     "name": "怨念之邪恶灵",
+     "count": 2
+    },
+    {
+     "cid": 88240999,
+     "name": "决战兵器之影灵衣",
+     "count": 3
+    }
+   ],
+   "prob_at_least_one": 0.8195234708392602,
+   "prob_at_least_two": 0.42247510668563304,
+   "prob_two_distinct_names": 0.36509282561914136,
+   "expected_copies": 1.375,
+   "at_least_one_num": 539253,
+   "two_distinct_num": 240234,
+   "event_type_union": [
+    "TO_GRAVE"
+   ],
+   "prob_usable_ht": 0.8195234708392602
+  },
+  "C_duplicates": {
+   "prob_any_duplicate_name": 0.3764999817631397,
+   "distinct_name_hands": 410268,
+   "expected_duplicate_pairs": 0.42307692307692313
+  },
+  "C_normal_summon": {
+   "ns_starter_cids": [
+    3723262,
+    13090893,
+    13173832,
+    16360142,
+    17946349,
+    36521307
+   ],
+   "ns_starter_copies": 16,
+   "prob_multiple_distinct_ns_starters": 0.6287887077360761,
+   "ns_multi_num": 413748
+  },
+  "C_usable": 1.1538871867819236,
+  "explanation_stats": {
+   "n_rows": 27,
+   "zero_removal_delta_cids": [],
+   "zero_addition_delta_cids": [
+    87988305,
+    9608555,
+    21065189,
+    32289031,
+    58720904,
+    61399402,
+    80796456,
+    85692042,
+    88021907,
+    93777634,
+    95169481
+   ],
+   "cost_only_cids": [
+    87988305,
+    88240999
+   ],
+   "no_roles_cids": []
+  }
+ },
+ "C": {
+  "vec": {
+   "target": 0.3198061421745632,
+   "theme": 0.3375506072874494,
+   "card": 0.0,
+   "startup": 0.5769093992778204,
+   "any": 0.5769777875041033,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.3369761461866725,
+   "joint": 0.23951836451836453,
+   "handtrap": 0.5771236823868403,
+   "handtrap2": 0.15424736477368062,
+   "robust": 0.15422912791333843,
+   "routes": 4.480640053008474,
+   "multi_route": 0.33748221906116643,
+   "caps": 2.877051646788489,
+   "extra_used": 3.1135928438560017,
+   "dup": 0.3671718276981435,
+   "no_tactic": 0.42302221249589667,
+   "bricks": 0.0
+  },
+  "groups": {
+   "target": 0.3198061421745632,
+   "theme": 0.3375506072874494
+  },
+  "theme_main_copies": 24,
+  "distinct_main": 17,
+  "extra_size": 10,
+  "top_capability_sets": [
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.31979246452930665
+   },
+   {
+    "caps": [
+     "search"
+    ],
+    "prob": 0.2394271802166539
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "search",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.00885399569610096
+   },
+   {
+    "caps": [
+     "normal_summon",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 0.008316008316008316
+   },
+   {
+    "caps": [
+     "search",
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 0.0005060728744939271
+   },
+   {
+    "caps": [
+     "self_summon",
+     "special_summon"
+    ],
+    "prob": 6.838822628296312e-05
+   },
+   {
+    "caps": [
+     "granted_negate",
+     "negate",
+     "normal_summon",
+     "revive",
+     "self_summon",
+     "special_summon",
+     "xyz_summon"
+    ],
+    "prob": 1.3677645256592625e-05
+   }
+  ],
+  "route_histogram": {
+   "1": 0.23949556844293687,
+   "2": 0.0005060728744939271,
+   "9": 0.008316008316008316,
+   "10": 0.32866013787066417
+  },
+  "A": {
+   "prob_any_tactic": 0.5769777875041033,
+   "any_num": 379656,
+   "prob_any_startup": 0.5769093992778204,
+   "startup_num": 379611,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.3369761461866725,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.23951836451836453,
+   "joint_no_single_num": 157605,
+   "prob_no_tactic": 0.42302221249589667,
+   "prob_hand_sat_deck_missing": 0.000145894882736988,
+   "any_category": {
+    "pseudo_one": 0.3373910347594558,
+    "one_card": 0.3375506072874494,
+    "two_card": 0.3369761461866725
+   },
+   "startup_category": {
+    "pseudo_one": 0.3373910347594558,
+    "two_card": 0.3369761461866725
+   }
+  },
+  "E": {
+   "prob_two_routes": 0.33748221906116643,
+   "prob_robust_single_loss": 0.15422912791333843,
+   "prob_no_full_but_compromise": 0.4230222124958967,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.999990881569829
+   },
+   "backup_ratio": 0.5849137113597572
+  },
+  "F": {
+   "prob_extra_used": 0.3369761461866725,
+   "expected_distinct_extra_used": 3.1135928438560017,
+   "remaining_extra_avg": 6.886407156143998,
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.3369761461866725,
+    "revive": 0.3198061421745632,
+    "search": 0.5685797133165554,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.3369761461866725
+   }
+  },
+  "D": {
+   "total_copies": 6,
+   "distinct_names": 4,
+   "cards": [
+    {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "count": 1
+    },
+    {
+     "cid": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 2
+    },
+    {
+     "cid": 87988305,
+     "name": "怨念之邪恶灵",
+     "count": 2
+    },
+    {
+     "cid": 88240999,
+     "name": "决战兵器之影灵衣",
+     "count": 1
+    }
+   ],
+   "prob_at_least_one": 0.5771236823868403,
+   "prob_at_least_two": 0.15424736477368062,
+   "prob_two_distinct_names": 0.1360591360591361,
+   "expected_copies": 0.75,
+   "at_least_one_num": 379752,
+   "two_distinct_num": 89528,
+   "event_type_union": [
+    "TO_GRAVE"
+   ],
+   "prob_usable_ht": 0.5771236823868403
+  },
+  "C_duplicates": {
+   "prob_any_duplicate_name": 0.3671718276981435,
+   "distinct_name_hands": 416406,
+   "expected_duplicate_pairs": 0.41025641025641035
+  },
+  "C_normal_summon": {
+   "ns_starter_cids": [
+    3723262,
+    13090893,
+    13173832,
+    16360142,
+    17946349,
+    36521307
+   ],
+   "ns_starter_copies": 16,
+   "prob_multiple_distinct_ns_starters": 0.6287887077360761,
+   "ns_multi_num": 413748
+  },
+  "C_usable": 1.1538871867819236,
+  "explanation_stats": {
+   "n_rows": 27,
+   "zero_removal_delta_cids": [],
+   "zero_addition_delta_cids": [
+    87988305,
+    88240999,
+    9608555,
+    21065189,
+    32289031,
+    58720904,
+    61399402,
+    80796456,
+    85692042,
+    88021907,
+    93777634,
+    95169481
+   ],
+   "cost_only_cids": [
+    87988305,
+    88240999
+   ],
+   "no_roles_cids": []
+  }
+ },
+ "B_theme_removed": {
+  "vec": {
+   "target": 0.0,
+   "theme": 0.0,
+   "card": 0.0,
+   "startup": 0.3373910347594558,
+   "any": 0.3373910347594558,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.0,
+   "joint": 0.0,
+   "handtrap": 0.9690748440748441,
+   "handtrap2": 0.7962577962577962,
+   "robust": 0.03643268774847722,
+   "routes": 0.3373910347594558,
+   "multi_route": 0.0,
+   "caps": 0.3373910347594558,
+   "extra_used": 0.0,
+   "dup": 0.4366998577524893,
+   "no_tactic": 0.6626089652405442,
+   "bricks": 0.0
+  },
+  "groups": {
+   "target": 0.0,
+   "theme": 0.0
+  },
+  "main": {
+   "3723262": 3,
+   "13090893": 3,
+   "13173832": 3,
+   "20455229": 3,
+   "57160136": 3,
+   "67750322": 3,
+   "84192580": 3,
+   "87988305": 3,
+   "88240999": 3,
+   "16188701": 3,
+   "16684346": 3,
+   "66102515": 3,
+   "14558127": 3,
+   "23434538": 1
+  },
+  "extra": {
+   "9608555": 1,
+   "21065189": 1,
+   "32289031": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "theme_prob_full": 0.3375506072874494,
+  "theme_prob_removed": 0.0,
+  "target_prob_full": 0.27686745449903344,
+  "target_prob_removed": 0.0
+ },
+ "human_zhanji": {
+  "vec": {
+   "target": 0.11822196690617744,
+   "theme": 0.3373910347594558,
+   "card": 0.0,
+   "startup": 0.359295023768708,
+   "any": 0.41696909460067355,
+   "one_card": 0.0,
+   "pseudo_one": 0.11217948717948718,
+   "two_card": 0.2692307692307692,
+   "joint": 0.2471155365892208,
+   "handtrap": 0.8506401137980085,
+   "handtrap2": 0.4772403982930299,
+   "robust": 0.06626819126819126,
+   "routes": 1.0279282318756002,
+   "multi_route": 0.27971696392749024,
+   "caps": 1.7860481939429307,
+   "extra_used": 0.38745273613694664,
+   "dup": 0.2369728027622764,
+   "no_tactic": 0.5830309053993264,
+   "bricks": 0.33755060728744934
+  },
+  "groups": {
+   "target": 0.11822196690617744,
+   "theme": 0.3373910347594558
+  },
+  "main": {
+   "94145021": 2,
+   "17946349": 1,
+   "36521307": 3,
+   "27182739": 1,
+   "16360142": 1,
+   "87804365": 1,
+   "14025912": 1,
+   "57160136": 1,
+   "3723262": 1,
+   "20455229": 3,
+   "86605184": 1,
+   "30118811": 3,
+   "79015062": 1,
+   "23434538": 1,
+   "59438930": 2,
+   "14558127": 3,
+   "73642296": 1,
+   "74652966": 1,
+   "84192580": 1,
+   "42141493": 2,
+   "25311006": 1,
+   "89558743": 2,
+   "10045474": 2,
+   "65681983": 1,
+   "71278040": 3
+  },
+  "extra": {
+   "85692042": 1,
+   "88021907": 1,
+   "16926971": 1,
+   "64211118": 1,
+   "92422871": 1,
+   "60303245": 1,
+   "46947713": 1,
+   "30342076": 1,
+   "24842059": 1,
+   "59859086": 1,
+   "52698008": 1,
+   "61668670": 1,
+   "68934651": 1,
+   "39138610": 1,
+   "13203964": 1
+  },
+  "distinct_main": 25,
+  "theme_main_copies": 8,
+  "A": {
+   "prob_any_tactic": 0.41696909460067355,
+   "any_num": 274369,
+   "prob_any_startup": 0.359295023768708,
+   "startup_num": 236419,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.11217948717948718,
+   "prob_two_card": 0.2692307692307692,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.2471155365892208,
+   "joint_no_single_num": 162604,
+   "prob_no_tactic": 0.5830309053993264,
+   "prob_hand_sat_deck_missing": 0.010101700891174575,
+   "any_category": {
+    "pseudo_one": 0.11217948717948718,
+    "one_card": 0.3373910347594558,
+    "two_card": 0.2692307692307692
+   },
+   "startup_category": {
+    "pseudo_one": 0.11217948717948718,
+    "two_card": 0.2692307692307692
+   }
+  },
+  "D": {
+   "total_copies": 12,
+   "distinct_names": 7,
+   "cards": [
+    {
+     "cid": 14558127,
+     "name": "灰流丽",
+     "count": 3
+    },
+    {
+     "cid": 23434538,
+     "name": "增殖的G",
+     "count": 1
+    },
+    {
+     "cid": 42141493,
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "count": 2
+    },
+    {
+     "cid": 59438930,
+     "name": "幽鬼兔",
+     "count": 2
+    },
+    {
+     "cid": 73642296,
+     "name": "屋敷童",
+     "count": 1
+    },
+    {
+     "cid": 84192580,
+     "name": "欢聚友伴·抖抖海月水母",
+     "count": 1
+    },
+    {
+     "cid": 94145021,
+     "name": "小丑与锁鸟",
+     "count": 2
+    }
+   ],
+   "prob_at_least_one": 0.8506401137980085,
+   "prob_at_least_two": 0.4772403982930299,
+   "prob_two_distinct_names": 0.44679395995185467,
+   "expected_copies": 1.5,
+   "at_least_one_num": 559728,
+   "two_distinct_num": 293994,
+   "event_type_union": [],
+   "prob_usable_ht": 0.8506401137980085
+  },
+  "E": {
+   "prob_two_routes": 0.27971696392749024,
+   "prob_robust_single_loss": 0.06626819126819126,
+   "prob_no_full_but_compromise": 0.5830309053993264,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 0.9980440967283073
+   },
+   "backup_ratio": 0.6708338041105226
+  },
+  "F": {
+   "prob_extra_used": 0.2692307692307692,
+   "expected_distinct_extra_used": 0.38745273613694664,
+   "remaining_extra_avg": 14.612547263863053,
+   "capability_prob": {
+    "granted_negate": 0.11822196690617744,
+    "negate": 0.11822196690617744,
+    "normal_summon": 0.2692307692307692,
+    "revive": 0.11822196690617744,
+    "search": 0.2181386852439484,
+    "self_summon": 0.3373910347594558,
+    "special_summon": 0.3373910347594558,
+    "xyz_summon": 0.2692307692307692
+   }
+  }
+ },
+ "r253_control": {
+  "vec": {
+   "target": 0.2432736380104801,
+   "theme": 0.3375506072874494,
+   "card": 0.0,
+   "startup": 0.5436271291534449,
+   "any": 0.5769777875041033,
+   "one_card": 0.0,
+   "pseudo_one": 0.3373910347594558,
+   "two_card": 0.2798765364554838,
+   "joint": 0.20623609439398913,
+   "handtrap": 0.0,
+   "handtrap2": 0.0,
+   "robust": 0.15422912791333843,
+   "routes": 1.8201678399046821,
+   "multi_route": 0.30419994893679103,
+   "caps": 2.482709936657305,
+   "extra_used": 0.5231501744659639,
+   "dup": 0.23516431411168248,
+   "no_tactic": 0.42302221249589667,
+   "bricks": 0.8195234708392602
+  },
+  "groups": {
+   "target": 0.2432736380104801,
+   "theme": 0.3375506072874494
+  },
+  "main": {
+   "36521307": 3,
+   "17946349": 3,
+   "16360142": 3,
+   "27182739": 3,
+   "57160136": 3,
+   "14025912": 2,
+   "3723262": 3,
+   "126218": 2,
+   "212652": 1,
+   "259314": 1,
+   "296499": 1,
+   "473469": 1,
+   "596051": 1,
+   "847915": 1,
+   "981540": 1,
+   "1005587": 1,
+   "1082946": 1,
+   "1224927": 1,
+   "1259814": 1,
+   "1344018": 1,
+   "1637760": 1,
+   "1825445": 1,
+   "1918087": 1,
+   "2148918": 1,
+   "2371506": 1,
+   "2572890": 1
+  },
+  "extra": {
+   "85692042": 1,
+   "88021907": 1,
+   "16926971": 1,
+   "64211118": 1,
+   "92422871": 1,
+   "60303245": 1,
+   "46947713": 1,
+   "30342076": 1,
+   "24842059": 1,
+   "59859086": 1,
+   "52698008": 1,
+   "61668670": 1,
+   "68934651": 1,
+   "39138610": 1,
+   "13203964": 1
+  },
+  "distinct_main": 26,
+  "theme_main_copies": 14,
+  "A": {
+   "prob_any_tactic": 0.5769777875041033,
+   "any_num": 379656,
+   "prob_any_startup": 0.5436271291534449,
+   "startup_num": 357711,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.2798765364554838,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.20623609439398913,
+   "joint_no_single_num": 135705,
+   "prob_no_tactic": 0.42302221249589667,
+   "prob_hand_sat_deck_missing": 0.000145894882736988,
+   "any_category": {
+    "pseudo_one": 0.3373910347594558,
+    "one_card": 0.3375506072874494,
+    "two_card": 0.2798765364554838
+   },
+   "startup_category": {
+    "pseudo_one": 0.3373910347594558,
+    "two_card": 0.2798765364554838
+   }
+  },
+  "D": {
+   "total_copies": 0,
+   "distinct_names": 0,
+   "cards": [],
+   "prob_at_least_one": 0.0,
+   "prob_at_least_two": 0.0,
+   "prob_two_distinct_names": 0.0,
+   "expected_copies": 0.0,
+   "at_least_one_num": 0,
+   "two_distinct_num": 0,
+   "event_type_union": [],
+   "prob_usable_ht": 0.0
+  },
+  "E": {
+   "prob_two_routes": 0.30419994893679103,
+   "prob_robust_single_loss": 0.15422912791333843,
+   "prob_no_full_but_compromise": 0.42181857971331654,
+   "compromise": {
+    "prob_has_usable_card": 0.9987963672174198,
+    "prob_has_any_action": 0.9992978808768282
+   },
+   "backup_ratio": 0.5272299133952841
+  },
+  "F": {
+   "prob_extra_used": 0.2798765364554838,
+   "expected_distinct_extra_used": 0.5231501744659639,
+   "remaining_extra_avg": 14.476849825534035,
+   "capability_prob": {
+    "granted_negate": 0.2432736380104801,
+    "negate": 0.2432736380104801,
+    "normal_summon": 0.2798765364554838,
+    "revive": 0.2432736380104801,
+    "search": 0.5180347351399983,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.2798765364554838
+   }
+  }
+ }
+}

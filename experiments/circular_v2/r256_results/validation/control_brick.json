@@ -1,0 +1,56 @@
+{
+ "schema": "r256_validation_v1",
+ "name": "control_brick",
+ "n_hands": 200,
+ "seed": 4205,
+ "wall_s": 0.32,
+ "cost_probe_first5_s": 0.0,
+ "avg_hand_ms": 1.56,
+ "hand_order_note": "each hand sampled independently from main deck",
+ "static": {
+  "prob_any_tactic": 0.0,
+  "prob_any_startup": 0.0,
+  "denominator": 658008
+ },
+ "sampled": {
+  "n": 200,
+  "n_static_covered": 0,
+  "n_engine_ok": 0,
+  "n_engine_fail": 0,
+  "n_uncovered": 200,
+  "static_coverage_rate": 0.0,
+  "plan_success_given_covered": 0,
+  "overall_engine_confirmed_rate": 0.0
+ },
+ "status_legend": {
+  "static_opening_condition": "slot feasibility without engine",
+  "parameterized_plan_success": "witness plan executed with engine",
+  "real_engine_confirmed": "replay ok and checks passed",
+  "search_found_false_negative": "uncovered by DB, planner+engine ok",
+  "proven_unsolvable": "not claimed"
+ },
+ "false_negatives": [],
+ "false_negative_count": 0,
+ "representative_hands": {
+  "no_obvious_starter": {
+   "i": 0,
+   "hand": [
+    3723262,
+    9742784,
+    11024707,
+    14393464,
+    26509612
+   ],
+   "cats": [
+    "no_obvious_starter"
+   ],
+   "tactic_id": null,
+   "steps": null,
+   "engine_ok": false,
+   "note": "no verified tactic feasible; fallback planner search: none found",
+   "fallback_found": false
+  }
+ },
+ "outcomes_sample": [],
+ "outcomes_all": []
+}

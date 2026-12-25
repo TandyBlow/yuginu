@@ -1,0 +1,4862 @@
+{
+ "ok": true,
+ "schema": "r256_run_v1",
+ "name": "exp_C_free_independent",
+ "args": {
+  "pool": "independent",
+  "mode": "free",
+  "target": null,
+  "granted_by": null,
+  "theme": null,
+  "around_card": null,
+  "copy_limit": 3,
+  "use_banlist": false,
+  "main_size": 40,
+  "extra_limit": 15,
+  "seed": 256,
+  "max_evals": 90,
+  "verify": false
+ },
+ "pool_name": "independent",
+ "rules": {
+  "main_size": 40,
+  "extra_max": 15,
+  "copy_limit": 3,
+  "banlist_meta": null,
+  "required_main": {},
+  "forbidden": [],
+  "label": "uniform_3"
+ },
+ "n_banlist_entries": 0,
+ "tactics_available": 23,
+ "groups": {},
+ "theme_codes": [],
+ "main_counts": {
+  "209710": 3,
+  "14025912": 3,
+  "16360142": 3,
+  "17946349": 3,
+  "27182739": 3,
+  "36521307": 3,
+  "38491199": 2,
+  "52354896": 3,
+  "57160136": 3,
+  "66102515": 1,
+  "68819554": 2,
+  "80965043": 3,
+  "87988305": 2,
+  "89743495": 3,
+  "91810826": 3
+ },
+ "extra_counts": {
+  "9608555": 1,
+  "21065189": 1,
+  "58720904": 1,
+  "61399402": 1,
+  "80796456": 1,
+  "85692042": 1,
+  "88021907": 1,
+  "93777634": 1,
+  "95169481": 1
+ },
+ "metrics": {
+  "schema": "r256_eval_v1",
+  "main_size": 40,
+  "extra_size": 9,
+  "distinct_main": 15,
+  "distinct_extra": 9,
+  "denominator": 658008,
+  "n_tactics": 23,
+  "n_active_tactics": 23,
+  "n_startup_tactics": 18,
+  "n_classes": 12,
+  "n_hands_enumerated": 4182,
+  "A": {
+   "prob_any_tactic": 0.7413283729073202,
+   "any_num": 487800,
+   "prob_any_startup": 0.7379819090345406,
+   "startup_num": 485598,
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.3373910347594558,
+   "prob_two_card": 0.5672484225115804,
+   "prob_three_card": 0.0,
+   "prob_multi_card": 0.0,
+   "prob_joint_no_single": 0.4005908742750848,
+   "joint_no_single_num": 263592,
+   "prob_no_tactic": 0.25867162709267977,
+   "prob_hand_sat_deck_missing": 0.00013221723748039539,
+   "any_category": {
+    "two_card": 0.5672484225115804,
+    "pseudo_one": 0.3373910347594558,
+    "one_card": 0.3375506072874494
+   },
+   "startup_category": {
+    "two_card": 0.5672484225115804,
+    "pseudo_one": 0.3373910347594558
+   }
+  },
+  "B": {
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.7379819090345406,
+    "revive": 0.3198061421745632,
+    "search": 0.5685797133165554,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.5672484225115804
+   },
+   "capability_weight": {
+    "granted_negate": 210435,
+    "negate": 210435,
+    "normal_summon": 485598,
+    "revive": 210435,
+    "search": 374130,
+    "self_summon": 222111,
+    "special_summon": 222111,
+    "xyz_summon": 373254
+   },
+   "expected_distinct_capabilities": 3.508329685961265,
+   "expected_routes": 4.981909034540614,
+   "prob_multi_route": 0.7413283729073202,
+   "route_histogram": {
+    "2": 0.16905569537148485,
+    "3": 0.014470948681474997,
+    "4": 0.056652806652806656,
+    "5": 0.04478516978516978,
+    "6": 0.049526753474121894,
+    "7": 0.03945544735018419,
+    "8": 0.18447040157566474,
+    "9": 0.009738483422693948,
+    "10": 0.17317266659371922
+   },
+   "top_capability_sets": [
+    {
+     "caps": [
+      "granted_negate",
+      "negate",
+      "normal_summon",
+      "revive",
+      "search",
+      "self_summon",
+      "special_summon",
+      "xyz_summon"
+     ],
+     "prob": 0.31979246452930665
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "search"
+     ],
+     "prob": 0.16570923149870517
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "xyz_summon"
+     ],
+     "prob": 0.16435058540321698
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "search",
+      "xyz_summon"
+     ],
+     "prob": 0.07371794871794872
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "self_summon",
+      "special_summon",
+      "xyz_summon"
+     ],
+     "prob": 0.0050379326695116165
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "search",
+      "self_summon",
+      "special_summon"
+     ],
+     "prob": 0.005024255024255024
+    },
+    {
+     "caps": [
+      "normal_summon",
+      "search",
+      "self_summon",
+      "special_summon",
+      "xyz_summon"
+     ],
+     "prob": 0.004335813546339862
+    },
+    {
+     "caps": [
+      "self_summon",
+      "special_summon"
+     ],
+     "prob": 0.0033464638727796624
+    }
+   ]
+  },
+  "C": {
+   "expected_tactic_cards_used": 1.4793102819418609,
+   "expected_unused_cards": 3.520689718058139,
+   "prob_no_tactic": 0.25867162709267977,
+   "prob_no_full_but_compromise": 0.2586716270926797,
+   "prob_no_full_and_brick": 0.0,
+   "normal_summon_tactics": 16,
+   "normal_summon_fraction": 0.6956521739130435,
+   "duplicates": {
+    "prob_any_duplicate_name": 0.40771236823868406,
+    "distinct_name_hands": 389730,
+    "expected_duplicate_pairs": 0.46153846153846156
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 3,
+    "prob_any_unidentified": 0.33755060728744934
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     209710,
+     14025912,
+     17946349,
+     27182739,
+     62886670
+    ],
+    "copies": 12,
+    "prob": 0.8506401137980085
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     209710,
+     16360142,
+     17946349,
+     36521307,
+     91810826
+    ],
+    "ns_starter_copies": 15,
+    "prob_multiple_distinct_ns_starters": 0.5761753656490498,
+    "ns_multi_num": 379128
+   },
+   "unexplained_cards": [
+    {
+     "cid": 52354896,
+     "count": 3,
+     "name": "斩机 乘武",
+     "move_ops": [],
+     "brick": false
+    },
+    {
+     "cid": 89743495,
+     "count": 3,
+     "name": "斩机 除武",
+     "move_ops": [
+      "revive"
+     ],
+     "brick": false
+    }
+   ]
+  },
+  "D": {
+   "total_copies": 7,
+   "distinct_names": 4,
+   "cards": [
+    {
+     "cid": 38491199,
+     "name": "废品栗子球",
+     "count": 2
+    },
+    {
+     "cid": 66102515,
+     "name": "连接栗栗@火灵天星",
+     "count": 1
+    },
+    {
+     "cid": 68819554,
+     "name": "娱乐法师 伤害杂耍人",
+     "count": 2
+    },
+    {
+     "cid": 87988305,
+     "name": "怨念之邪恶灵",
+     "count": 2
+    }
+   ],
+   "prob_at_least_one": 0.6393113761534814,
+   "prob_at_least_two": 0.20399751978699343,
+   "prob_two_distinct_names": 0.17912244228033702,
+   "expected_copies": 0.875,
+   "at_least_one_num": 420672,
+   "two_distinct_num": 117864,
+   "event_type_union": [
+    "TO_GRAVE"
+   ],
+   "prob_usable_ht": 0.6393113761534814
+  },
+  "E": {
+   "prob_two_routes": 0.7413283729073202,
+   "prob_robust_single_loss": 0.30959350038297406,
+   "prob_no_full_but_compromise": 0.2586716270926797,
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 1.0
+   },
+   "backup_ratio": 1.0
+  },
+  "F": {
+   "prob_extra_used": 0.5672484225115804,
+   "expected_distinct_extra_used": 3.008174672648357,
+   "remaining_extra_avg": 5.991825327351643,
+   "capability_prob": {
+    "granted_negate": 0.3198061421745632,
+    "negate": 0.3198061421745632,
+    "normal_summon": 0.7379819090345406,
+    "revive": 0.3198061421745632,
+    "search": 0.5685797133165554,
+    "self_summon": 0.3375506072874494,
+    "special_summon": 0.3375506072874494,
+    "xyz_summon": 0.5672484225115804
+   }
+  },
+  "per_tactic": [
+   {
+    "id": "05728f6203cce85f",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.31963289200131306,
+    "prob_unique": 0.0,
+    "covered_weight": 210321
+   },
+   {
+    "id": "f0fdd791539507bb",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.09795017689754532,
+    "prob_unique": 0.0,
+    "covered_weight": 64452
+   },
+   {
+    "id": "f6ed642ec9af8173",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.09796385454280192,
+    "prob_unique": 0.0,
+    "covered_weight": 64461
+   },
+   {
+    "id": "18934949e56550c0",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 1,
+    "prob_covered": 0.0979775321880585,
+    "prob_unique": 0.0,
+    "covered_weight": 64470
+   },
+   {
+    "id": "5567386a7a727011",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.09795017689754532,
+    "prob_unique": 0.0,
+    "covered_weight": 64452
+   },
+   {
+    "id": "a4fb35497b4cb462",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 1,
+    "prob_covered": 0.09796385454280192,
+    "prob_unique": 0.0,
+    "covered_weight": 64461
+   },
+   {
+    "id": "23ffbe32c0c7360e",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.03642812853339169,
+    "prob_unique": 0.0,
+    "covered_weight": 23970
+   },
+   {
+    "id": "4a345ead0911c220",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "search",
+     "revive",
+     "xyz_summon",
+     "granted_negate",
+     "negate"
+    ],
+    "h_len": 2,
+    "d_len": 2,
+    "prob_covered": 0.09795017689754532,
+    "prob_unique": 0.0,
+    "covered_weight": 64452
+   },
+   {
+    "id": "2d3baadc228d7bd1",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "a870ff18f0c99447",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "b1b756fd149b0bc2",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "9c0607bb39bd7277",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "d37555bcf1b8989d",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "8ec8692f9ce5d5be",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "05f46a77a72a426e",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "21cdc181fe4ad2e4",
+    "category": "two_card",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "xyz_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.3360460663092242,
+    "prob_unique": 0.0,
+    "covered_weight": 221121
+   },
+   {
+    "id": "r256-1a981a389382",
+    "category": "pseudo_one",
+    "startup": true,
+    "tags": [
+     "search"
+    ],
+    "h_len": 2,
+    "d_len": 1,
+    "prob_covered": 0.3373910347594558,
+    "prob_unique": 0.0,
+    "covered_weight": 222006
+   },
+   {
+    "id": "r256-60fe8811c189",
+    "category": "pseudo_one",
+    "startup": true,
+    "tags": [
+     "normal_summon",
+     "search"
+    ],
+    "h_len": 2,
+    "d_len": 1,
+    "prob_covered": 0.3373910347594558,
+    "prob_unique": 0.0,
+    "covered_weight": 222006
+   },
+   {
+    "id": "r256-c1cccfceb561",
+    "category": "one_card",
+    "startup": false,
+    "tags": [
+     "self_summon",
+     "special_summon"
+    ],
+    "h_len": 1,
+    "d_len": 1,
+    "prob_covered": 0.3375506072874494,
+    "prob_unique": 0.0,
+    "covered_weight": 222111
+   },
+   {
+    "id": "r256-5f2de1c61fe4",
+    "category": "one_card",
+    "startup": false,
+    "tags": [
+     "self_summon",
+     "special_summon"
+    ],
+    "h_len": 1,
+    "d_len": 1,
+    "prob_covered": 0.3373910347594558,
+    "prob_unique": 0.0,
+    "covered_weight": 222006
+   },
+   {
+    "id": "r256-94c3a15269d4",
+    "category": "pseudo_one",
+    "startup": false,
+    "tags": [
+     "self_summon",
+     "special_summon"
+    ],
+    "h_len": 2,
+    "d_len": 0,
+    "prob_covered": 0.0,
+    "prob_unique": 0.0,
+    "covered_weight": 0
+   },
+   {
+    "id": "r256-7d549b22b072",
+    "category": "one_card",
+    "startup": false,
+    "tags": [
+     "normal_summon",
+     "grave_setup"
+    ],
+    "h_len": 1,
+    "d_len": 1,
+    "prob_covered": 0.0,
+    "prob_unique": 0.0,
+    "covered_weight": 0
+   },
+   {
+    "id": "r256-bd2dd35fc4cc",
+    "category": "one_card",
+    "startup": false,
+    "tags": [
+     "normal_summon",
+     "grave_setup"
+    ],
+    "h_len": 1,
+    "d_len": 1,
+    "prob_covered": 0.0,
+    "prob_unique": 0.0,
+    "covered_weight": 0
+   }
+  ],
+  "per_extra": [
+   {
+    "cid": 9608555,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 21065189,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 58720904,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 61399402,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 80796456,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 85692042,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 88021907,
+    "count": 1,
+    "tactic_count": 8,
+    "prob_reachable": 0.3198061421745632
+   },
+   {
+    "cid": 93777634,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   },
+   {
+    "cid": 95169481,
+    "count": 1,
+    "tactic_count": 1,
+    "prob_reachable": 0.3360460663092242
+   }
+  ],
+  "groups": {},
+  "analytic": {
+   "total_main": 40,
+   "hand_size": 5,
+   "denominator": 658008,
+   "handtraps": {
+    "total_copies": 7,
+    "distinct_names": 4,
+    "cards": [
+     {
+      "cid": 38491199,
+      "name": "废品栗子球",
+      "count": 2
+     },
+     {
+      "cid": 66102515,
+      "name": "连接栗栗@火灵天星",
+      "count": 1
+     },
+     {
+      "cid": 68819554,
+      "name": "娱乐法师 伤害杂耍人",
+      "count": 2
+     },
+     {
+      "cid": 87988305,
+      "name": "怨念之邪恶灵",
+      "count": 2
+     }
+    ],
+    "prob_at_least_one": 0.6393113761534814,
+    "prob_at_least_two": 0.20399751978699343,
+    "prob_two_distinct_names": 0.17912244228033702,
+    "expected_copies": 0.875,
+    "at_least_one_num": 420672,
+    "two_distinct_num": 117864,
+    "event_type_union": [
+     "TO_GRAVE"
+    ],
+    "prob_usable_ht": 0.6393113761534814
+   },
+   "duplicates": {
+    "prob_any_duplicate_name": 0.40771236823868406,
+    "distinct_name_hands": 389730,
+    "expected_duplicate_pairs": 0.46153846153846156
+   },
+   "bricks": {
+    "brick_copies": 0,
+    "prob_any_brick": 0.0,
+    "expected_bricks": 0.0,
+    "unidentified_copies": 3,
+    "prob_any_unidentified": 0.33755060728744934
+   },
+   "normal_summon": {
+    "ns_starter_cids": [
+     209710,
+     16360142,
+     17946349,
+     36521307,
+     91810826
+    ],
+    "ns_starter_copies": 15,
+    "prob_multiple_distinct_ns_starters": 0.5761753656490498,
+    "ns_multi_num": 379128
+   },
+   "deck_target_in_hand": {
+    "named_deck_cids": [
+     209710,
+     14025912,
+     17946349,
+     27182739,
+     62886670
+    ],
+    "copies": 12,
+    "prob": 0.8506401137980085
+   },
+   "compromise": {
+    "prob_has_usable_card": 1.0,
+    "prob_has_any_action": 1.0
+   },
+   "unexplained_cards": [
+    {
+     "cid": 52354896,
+     "count": 3,
+     "name": "斩机 乘武",
+     "move_ops": [],
+     "brick": false
+    },
+    {
+     "cid": 89743495,
+     "count": 3,
+     "name": "斩机 除武",
+     "move_ops": [
+      "revive"
+     ],
+     "brick": false
+    }
+   ]
+  }
+ },
+ "pareto": [
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 1,
+    "27182739": 2,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 3,
+    "38491199": 3,
+    "59438930": 3,
+    "66102515": 3,
+    "81945676": 2,
+    "87988305": 2,
+    "88240999": 1
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6426076886603203,
+    "any": 0.6830205711784659,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5017461793777583,
+    "joint": 0.40553610290452397,
+    "handtrap": 0.9488623238623238,
+    "handtrap2": 0.7200885095621938,
+    "robust": 0.2381414815625342,
+    "routes": 4.480769230769231,
+    "multi_route": 0.6830205711784659,
+    "caps": 2.990291911344543,
+    "extra_used": 2.8032014808330596,
+    "dup": 0.3875454401770191,
+    "no_tactic": 0.31697942882153407,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 1,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 3,
+    "66102515": 3,
+    "81945676": 2,
+    "87988305": 2,
+    "88240999": 2
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6496243206769523,
+    "any": 0.6830205711784659,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5109694714957873,
+    "joint": 0.41255273492115596,
+    "handtrap": 0.9354050406681985,
+    "handtrap2": 0.6770252033409928,
+    "robust": 0.2381414815625342,
+    "routes": 4.527148606095975,
+    "multi_route": 0.6830205711784659,
+    "caps": 3.057006905691116,
+    "extra_used": 2.816532625743152,
+    "dup": 0.3782689572163256,
+    "no_tactic": 0.31697942882153407,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 2,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 3,
+    "66102515": 3,
+    "81945676": 1,
+    "87988305": 2,
+    "88240999": 2
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.65823667797352,
+    "any": 0.6855737316263633,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5227596017069701,
+    "joint": 0.4211650922177238,
+    "handtrap": 0.9192563008352482,
+    "handtrap2": 0.6308859466754204,
+    "robust": 0.24142411642411643,
+    "routes": 4.601357430304799,
+    "multi_route": 0.6855737316263633,
+    "caps": 3.1221808853387802,
+    "extra_used": 2.8581445818287925,
+    "dup": 0.3782689572163256,
+    "no_tactic": 0.31442626837363674,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 2,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 3,
+    "38491199": 1,
+    "59438930": 2,
+    "66102515": 3,
+    "81945676": 1,
+    "87988305": 2,
+    "88240999": 2,
+    "89743495": 1
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6671636211109895,
+    "any": 0.689307728781413,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5354296604296604,
+    "joint": 0.43009203535519325,
+    "handtrap": 0.9000316105579264,
+    "handtrap2": 0.5819503714240557,
+    "robust": 0.24678575336470074,
+    "routes": 4.6570664794349,
+    "multi_route": 0.689307728781413,
+    "caps": 3.183292604345236,
+    "extra_used": 2.913853630958894,
+    "dup": 0.3671718276981435,
+    "no_tactic": 0.310692271218587,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 2,
+    "66102515": 2,
+    "81945676": 1,
+    "87988305": 2,
+    "88240999": 2,
+    "89743495": 1
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6715769413137834,
+    "any": 0.689307728781413,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.541488857278331,
+    "joint": 0.43450535555798714,
+    "handtrap": 0.8773115220483642,
+    "handtrap2": 0.530583214793741,
+    "robust": 0.24678575336470074,
+    "routes": 4.696172386961861,
+    "multi_route": 0.689307728781413,
+    "caps": 3.2284516297674193,
+    "extra_used": 2.923076923076923,
+    "dup": 0.35779504200556833,
+    "no_tactic": 0.310692271218587,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 3,
+    "38491199": 1,
+    "59438930": 2,
+    "66102515": 2,
+    "81945676": 1,
+    "87988305": 2,
+    "88240999": 1,
+    "89743495": 2
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6775996644417697,
+    "any": 0.6916146916146916,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5504158004158004,
+    "joint": 0.44052807868597343,
+    "handtrap": 0.8506401137980085,
+    "handtrap2": 0.4772403982930299,
+    "robust": 0.2507249151985994,
+    "routes": 4.734114174903649,
+    "multi_route": 0.6916146916146916,
+    "caps": 3.2736699249857146,
+    "extra_used": 2.961018711018711,
+    "dup": 0.3671718276981435,
+    "no_tactic": 0.3083853083853084,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 2,
+    "66102515": 2,
+    "81945676": 1,
+    "87988305": 2,
+    "89743495": 2,
+    "52354896": 1
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6806953714848452,
+    "any": 0.6916146916146916,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5548291206185944,
+    "joint": 0.44362378572904887,
+    "handtrap": 0.8195234708392602,
+    "handtrap2": 0.42247510668563304,
+    "robust": 0.2507249151985994,
+    "routes": 4.741130806920281,
+    "multi_route": 0.6916146916146916,
+    "caps": 3.3074217942638997,
+    "extra_used": 2.968035343035343,
+    "dup": 0.35779504200556833,
+    "no_tactic": 0.3083853083853084,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 2,
+    "66102515": 2,
+    "87988305": 2,
+    "88240999": 1,
+    "89743495": 2,
+    "53577438": 1
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6806953714848452,
+    "any": 0.6916146916146916,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5548291206185944,
+    "joint": 0.44362378572904887,
+    "handtrap": 0.8195234708392602,
+    "handtrap2": 0.42247510668563304,
+    "robust": 0.2507249151985994,
+    "routes": 4.741130806920281,
+    "multi_route": 0.6916146916146916,
+    "caps": 3.3074217942638997,
+    "extra_used": 2.968035343035343,
+    "dup": 0.35779504200556833,
+    "no_tactic": 0.3083853083853084,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "59438930": 1,
+    "66102515": 2,
+    "81945676": 1,
+    "87988305": 2,
+    "89743495": 2,
+    "52354896": 2
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6839962432067695,
+    "any": 0.6923669621038042,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5598488164277639,
+    "joint": 0.44692465745097326,
+    "handtrap": 0.7834281650071124,
+    "handtrap2": 0.36694386694386694,
+    "robust": 0.2522294561768246,
+    "routes": 4.757621487884646,
+    "multi_route": 0.6923669621038042,
+    "caps": 3.338333272543799,
+    "extra_used": 2.9845260239997082,
+    "dup": 0.35779504200556833,
+    "no_tactic": 0.3076330378961958,
+    "bricks": 0.0
+   }
+  },
+  {
+   "main": {
+    "36521307": 3,
+    "16360142": 3,
+    "17946349": 3,
+    "14025912": 3,
+    "80965043": 3,
+    "27182739": 3,
+    "91810826": 3,
+    "57160136": 2,
+    "209710": 3,
+    "68819554": 2,
+    "38491199": 2,
+    "66102515": 2,
+    "81945676": 1,
+    "87988305": 2,
+    "89743495": 3,
+    "52354896": 2
+   },
+   "extra": {
+    "88021907": 1,
+    "93777634": 1,
+    "95169481": 1,
+    "9608555": 1,
+    "85692042": 1,
+    "61399402": 1,
+    "21065189": 1,
+    "58720904": 1,
+    "80796456": 1
+   },
+   "vec": {
+    "target": 0.0,
+    "theme": 0.0,
+    "card": 0.0,
+    "startup": 0.6866132326658643,
+    "any": 0.692914067914068,
+    "one_card": 0.0,
+    "pseudo_one": 0.2370715857557963,
+    "two_card": 0.5639475507896561,
+    "joint": 0.449541646910068,
+    "handtrap": 0.7417797352007878,
+    "handtrap2": 0.31141262720210083,
+    "robust": 0.2534604442499179,
+    "routes": 4.770838652417599,
+    "multi_route": 0.692914067914068,
+    "caps": 3.3643435946067526,
+    "extra_used": 2.997743188532662,
+    "dup": 0.3782689572163256,
+    "no_tactic": 0.30708593208593205,
+    "bricks": 0.0
+   }
+  }
+ ],
+ "n_evaluated": 67,
+ "n_lookups": 68,
+ "n_invalid_candidates": 0,
+ "n_capped_by_budget": 0,
+ "cache_hit_rate": 0.0147,
+ "explanation": {
+  "main": [
+   {
+    "cid": 209710,
+    "name": "滑动触控王冠人",
+    "count": 3,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 2 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（12条路线可行）",
+    "zh": "滑动触控王冠人（ID 209710）×3：泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 2 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05f46a77a72a426e,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（12条路线可行）"
+   },
+   {
+    "cid": 14025912,
+    "name": "斩机方程式",
+    "count": 3,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 6 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f0fdd791539507bb",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "5567386a7a727011",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "23ffbe32c0c7360e",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.03642812853339169,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "4a345ead0911c220",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（8条路线可行）",
+    "zh": "斩机方程式（ID 14025912）×3：泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 6 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,23ffbe32c0c7360e,4a345ead0911c220,5567386a7a727011,f0fdd791539507bb,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（8条路线可行）"
+   },
+   {
+    "cid": 16360142,
+    "name": "斩机 减武",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f0fdd791539507bb",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（15条路线可行）",
+    "zh": "斩机 减武（ID 16360142）×3：启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f0fdd791539507bb,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189,r256-c1cccfceb561。启动点=是，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（15条路线可行）"
+   },
+   {
+    "cid": 17946349,
+    "name": "斩机 径武",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 3 条已验证启动路线）；卡组资源/目标（参与 8 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05728f6203cce85f",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f0fdd791539507bb",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "5567386a7a727011",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a4fb35497b4cb462",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "23ffbe32c0c7360e",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.03642812853339169,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "4a345ead0911c220",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（22条路线可行）",
+    "zh": "斩机 径武（ID 17946349）×3：启动组件（作为有名称的起手牌参与 3 条已验证启动路线）；卡组资源/目标（参与 8 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,23ffbe32c0c7360e,2d3baadc228d7bd1,4a345ead0911c220,5567386a7a727011,8ec8692f9ce5d5be,9c0607bb39bd7277,a4fb35497b4cb462,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f0fdd791539507bb,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189,r256-c1cccfceb561。启动点=是，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（22条路线可行）"
+   },
+   {
+    "cid": 27182739,
+    "name": "斩机 西格马",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 5 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "5567386a7a727011",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a4fb35497b4cb462",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-5f2de1c61fe4",
+      "zone": "D",
+      "k": "named",
+      "role": "deck_required",
+      "startup": false,
+      "prob": 0.3373910347594558,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（17条路线可行）",
+    "zh": "斩机 西格马（ID 27182739）×3：启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 5 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,2d3baadc228d7bd1,5567386a7a727011,8ec8692f9ce5d5be,9c0607bb39bd7277,a4fb35497b4cb462,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f6ed642ec9af8173,r256-1a981a389382,r256-5f2de1c61fe4,r256-60fe8811c189,r256-c1cccfceb561。启动点=是，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（17条路线可行）"
+   },
+   {
+    "cid": 36521307,
+    "name": "斩机 圆武",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 9 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f0fdd791539507bb",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "5567386a7a727011",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a4fb35497b4cb462",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "23ffbe32c0c7360e",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.03642812853339169,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "23ffbe32c0c7360e",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.03642812853339169,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "4a345ead0911c220",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-5f2de1c61fe4",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": false,
+      "prob": 0.3373910347594558,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（22条路线可行）",
+    "zh": "斩机 圆武（ID 36521307）×3：启动组件（作为有名称的起手牌参与 9 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,23ffbe32c0c7360e,2d3baadc228d7bd1,4a345ead0911c220,5567386a7a727011,8ec8692f9ce5d5be,9c0607bb39bd7277,a4fb35497b4cb462,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f0fdd791539507bb,f6ed642ec9af8173,r256-1a981a389382,r256-5f2de1c61fe4,r256-60fe8811c189,r256-c1cccfceb561。启动点=是，卡组目标=否，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（22条路线可行）"
+   },
+   {
+    "cid": 38491199,
+    "name": "废品栗子球",
+    "count": 2,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）",
+    "roles": [
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 967928,
+      "name": "惩罚游戏！"
+     },
+     {
+      "cid": 73899015,
+      "name": "蛇毒响尾蛇"
+     },
+     {
+      "cid": 85646474,
+      "name": "守墓的使徒"
+     },
+     {
+      "cid": 6552971,
+      "name": "不期而遇-妨“艾”-"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（2条路线可行）",
+    "zh": "废品栗子球（ID 38491199）×2：泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）。参与战术：r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=否，本家关联=否。替代：惩罚游戏！,蛇毒响尾蛇,守墓的使徒,不期而遇-妨“艾”-。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（2条路线可行）"
+   },
+   {
+    "cid": 52354896,
+    "name": "斩机 乘武",
+    "count": 3,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 89743495,
+      "name": "斩机 除武"
+     },
+     {
+      "cid": 53577438,
+      "name": "斩机 纳布拉"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（14条路线可行）",
+    "zh": "斩机 乘武（ID 52354896）×3：泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189,r256-c1cccfceb561。启动点=否，卡组目标=是，本家关联=否。替代：斩机 除武,斩机 纳布拉。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（14条路线可行）"
+   },
+   {
+    "cid": 57160136,
+    "name": "电脑网挖矿",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 2 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（4条路线可行）",
+    "zh": "电脑网挖矿（ID 57160136）×3：启动组件（作为有名称的起手牌参与 2 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付。参与战术：r256-1a981a389382,r256-60fe8811c189。启动点=是，卡组目标=否，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（4条路线可行）"
+   },
+   {
+    "cid": 66102515,
+    "name": "连接栗栗@火灵天星",
+    "count": 1,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）",
+    "roles": [
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 967928,
+      "name": "惩罚游戏！"
+     },
+     {
+      "cid": 73899015,
+      "name": "蛇毒响尾蛇"
+     },
+     {
+      "cid": 85646474,
+      "name": "守墓的使徒"
+     },
+     {
+      "cid": 6552971,
+      "name": "不期而遇-妨“艾”-"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡仅投入1张",
+    "evidence_level": "T5真实引擎验证（2条路线可行）",
+    "zh": "连接栗栗@火灵天星（ID 66102515）×1：泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）。参与战术：r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=否，本家关联=否。替代：惩罚游戏！,蛇毒响尾蛇,守墓的使徒,不期而遇-妨“艾”-。移除1张：未计算；加入1张：不可加入/未计算。同名卡仅投入1张。证据：T5真实引擎验证（2条路线可行）"
+   },
+   {
+    "cid": 68819554,
+    "name": "娱乐法师 伤害杂耍人",
+    "count": 2,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）",
+    "roles": [
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 44956694,
+      "name": "ROM云雌羊"
+     },
+     {
+      "cid": 16188701,
+      "name": "调试瓢虫女郎"
+     },
+     {
+      "cid": 20455229,
+      "name": "防火防守者"
+     },
+     {
+      "cid": 13173832,
+      "name": "转生炎兽 狼獾"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（10条路线可行）",
+    "zh": "娱乐法师 伤害杂耍人（ID 68819554）×2：泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）。参与战术：05f46a77a72a426e,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=否，本家关联=否。替代：ROM云雌羊,调试瓢虫女郎,防火防守者,转生炎兽 狼獾。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（10条路线可行）"
+   },
+   {
+    "cid": 80965043,
+    "name": "斩机 加武",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "4a345ead0911c220",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.09795017689754532,
+      "category": "two_card",
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（15条路线可行）",
+    "zh": "斩机 加武（ID 80965043）×3：启动组件（作为有名称的起手牌参与 1 条已验证启动路线）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,2d3baadc228d7bd1,4a345ead0911c220,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189,r256-c1cccfceb561。启动点=是，卡组目标=是，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（15条路线可行）"
+   },
+   {
+    "cid": 87988305,
+    "name": "怨念之邪恶灵",
+    "count": 2,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）",
+    "roles": [
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 967928,
+      "name": "惩罚游戏！"
+     },
+     {
+      "cid": 73899015,
+      "name": "蛇毒响尾蛇"
+     },
+     {
+      "cid": 85646474,
+      "name": "守墓的使徒"
+     },
+     {
+      "cid": 6552971,
+      "name": "不期而遇-妨“艾”-"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（2条路线可行）",
+    "zh": "怨念之邪恶灵（ID 87988305）×2：泛用启动素材（可由满足筛选条件的任意卡承担）；可作为通用代价（丢弃/送墓）支付；手牌干扰（按对方动作发动，不计入先手展开）。参与战术：r256-1a981a389382,r256-60fe8811c189。启动点=否，卡组目标=否，本家关联=否。替代：惩罚游戏！,蛇毒响尾蛇,守墓的使徒,不期而遇-妨“艾”-。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入2张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（2条路线可行）"
+   },
+   {
+    "cid": 89743495,
+    "name": "斩机 除武",
+    "count": 3,
+    "purpose": "泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.31963289200131306,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.09796385454280192,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "D",
+      "k": "match",
+      "role": "deck_entity",
+      "startup": true,
+      "prob": 0.0979775321880585,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-c1cccfceb561",
+      "zone": "D",
+      "k": "match",
+      "role": "generic_deck_cost",
+      "startup": false,
+      "prob": 0.3375506072874494,
+      "category": "one_card",
+      "tags": [
+       "self_summon",
+       "special_summon"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 52354896,
+      "name": "斩机 乘武"
+     },
+     {
+      "cid": 53577438,
+      "name": "斩机 纳布拉"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（14条路线可行）",
+    "zh": "斩机 除武（ID 89743495）×3：泛用启动素材（可由满足筛选条件的任意卡承担）；卡组资源/目标（参与 3 条路线的卡组需求）；可作为通用代价（丢弃/送墓）支付。参与战术：05728f6203cce85f,05f46a77a72a426e,18934949e56550c0,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,f6ed642ec9af8173,r256-1a981a389382,r256-60fe8811c189,r256-c1cccfceb561。启动点=否，卡组目标=是，本家关联=否。替代：斩机 乘武,斩机 纳布拉。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（14条路线可行）"
+   },
+   {
+    "cid": 91810826,
+    "name": "天杯龙 中龙",
+    "count": 3,
+    "purpose": "启动组件（作为有名称的起手牌参与 8 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付",
+    "roles": [
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "named",
+      "role": "opening",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "H",
+      "k": "match",
+      "role": "hand_entity",
+      "startup": true,
+      "prob": 0.3360460663092242,
+      "category": "two_card",
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-1a981a389382",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "search"
+      ],
+      "level": "T5"
+     },
+     {
+      "id": "r256-60fe8811c189",
+      "zone": "H",
+      "k": "match",
+      "role": "generic_cost",
+      "startup": true,
+      "prob": 0.3373910347594558,
+      "category": "pseudo_one",
+      "tags": [
+       "normal_summon",
+       "search"
+      ],
+      "level": "T5"
+     }
+    ],
+    "starter": true,
+    "deck_target": false,
+    "identity_synergy": false,
+    "alternatives": [],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发",
+    "evidence_level": "T5真实引擎验证（18条路线可行）",
+    "zh": "天杯龙 中龙（ID 91810826）×3：启动组件（作为有名称的起手牌参与 8 条已验证启动路线）；可作为通用代价（丢弃/送墓）支付。参与战术：05f46a77a72a426e,21cdc181fe4ad2e4,2d3baadc228d7bd1,8ec8692f9ce5d5be,9c0607bb39bd7277,a870ff18f0c99447,b1b756fd149b0bc2,d37555bcf1b8989d,r256-1a981a389382,r256-60fe8811c189。启动点=是，卡组目标=否，本家关联=否。替代：无。移除1张：未计算；加入1张：不可加入/未计算。同名卡投入3张；多张同名卡会占用多个卡位，效果一回合一次时同名追加不能重复触发。证据：T5真实引擎验证（18条路线可行）"
+   }
+  ],
+  "extra": [
+   {
+    "cid": 9608555,
+    "name": "转生炎兽 烈焰龙",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "2d3baadc228d7bd1",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "转生炎兽 烈焰龙（ID 9608555）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：2d3baadc228d7bd1。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 21065189,
+    "name": "防火超限龙",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "a870ff18f0c99447",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "防火超限龙（ID 21065189）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：a870ff18f0c99447。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 58720904,
+    "name": "挂起事务鲸",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "b1b756fd149b0bc2",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "挂起事务鲸（ID 58720904）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：b1b756fd149b0bc2。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 61399402,
+    "name": "光龙王@火灵天星",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "9c0607bb39bd7277",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "光龙王@火灵天星（ID 61399402）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：9c0607bb39bd7277。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 80796456,
+    "name": "No.70 大罪蛛",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "d37555bcf1b8989d",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "No.70 大罪蛛（ID 80796456）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：d37555bcf1b8989d。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 85692042,
+    "name": "块斩机 算子达朗贝尔",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "8ec8692f9ce5d5be",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "块斩机 算子达朗贝尔（ID 85692042）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：8ec8692f9ce5d5be。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 88021907,
+    "name": "块斩机 算子拉普拉斯",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 8 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "05728f6203cce85f",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.31963289200131306,
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "f0fdd791539507bb",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.09795017689754532,
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "f6ed642ec9af8173",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.09796385454280192,
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "18934949e56550c0",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.0979775321880585,
+      "tags": [
+       "normal_summon",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "5567386a7a727011",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.09795017689754532,
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "a4fb35497b4cb462",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.09796385454280192,
+      "tags": [
+       "normal_summon",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "23ffbe32c0c7360e",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.03642812853339169,
+      "tags": [
+       "normal_summon",
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     },
+     {
+      "id": "4a345ead0911c220",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.09795017689754532,
+      "tags": [
+       "search",
+       "revive",
+       "xyz_summon",
+       "granted_negate",
+       "negate"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被8条战术需要，最高可达概率0.320）",
+    "zh": "块斩机 算子拉普拉斯（ID 88021907）×1：额外卡组终端/中转：参与 8 条已验证额外召唤路线。参与战术：05728f6203cce85f,18934949e56550c0,23ffbe32c0c7360e,4a345ead0911c220,5567386a7a727011,a4fb35497b4cb462,f0fdd791539507bb,f6ed642ec9af8173。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被8条战术需要，最高可达概率0.320）"
+   },
+   {
+    "cid": 93777634,
+    "name": "No.39 希望皇 霍普·升腾",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "05f46a77a72a426e",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "No.39 希望皇 霍普·升腾（ID 93777634）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：05f46a77a72a426e。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   },
+   {
+    "cid": 95169481,
+    "name": "恐牙狼 钻石恐狼",
+    "count": 1,
+    "purpose": "额外卡组终端/中转：参与 1 条已验证额外召唤路线",
+    "roles": [
+     {
+      "id": "21cdc181fe4ad2e4",
+      "zone": "E",
+      "k": "named",
+      "prob": 0.3360460663092242,
+      "tags": [
+       "normal_summon",
+       "xyz_summon"
+      ],
+      "category": "two_card",
+      "level": "T5"
+     }
+    ],
+    "starter": false,
+    "deck_target": true,
+    "identity_synergy": false,
+    "alternatives": [
+     {
+      "cid": 49121795,
+      "name": "重装甲列车 铁狼"
+     },
+     {
+      "cid": 45462149,
+      "name": "码语者·翻转"
+     },
+     {
+      "cid": 32289031,
+      "name": "星骑士 星圣·夏三角"
+     },
+     {
+      "cid": 60303245,
+      "name": "转生炎兽 独角兔"
+     }
+    ],
+    "removal_counterfactual": null,
+    "addition_counterfactual": null,
+    "same_name_note": "同名额外怪兽仅投入1张",
+    "evidence_level": "T5真实引擎验证（被1条战术需要，最高可达概率0.336）",
+    "zh": "恐牙狼 钻石恐狼（ID 95169481）×1：额外卡组终端/中转：参与 1 条已验证额外召唤路线。参与战术：21cdc181fe4ad2e4。本家关联=否。替代：重装甲列车 铁狼,码语者·翻转,星骑士 星圣·夏三角,转生炎兽 独角兔。移除1张：未计算；加入1张：不可加入/未计算。同名额外怪兽仅投入1张。证据：T5真实引擎验证（被1条战术需要，最高可达概率0.336）"
+   }
+  ],
+  "n_main_unexplained": 0,
+  "n_extra_unexplained": 0
+ },
+ "unexplained_main_cids": [],
+ "unexplained_extra_cids": [],
+ "elapsed_s": 20.07
+}

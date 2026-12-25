@@ -1,0 +1,4917 @@
+{
+ "schema": "r256_target_natural_v1",
+ "run": "exp_A_target_laplace",
+ "target": 88021907,
+ "n_target_tactics": 9,
+ "n_hands": 200,
+ "seed": 4200,
+ "n_target_feasible": 70,
+ "n_replayed": 70,
+ "n_engine_ok": 70,
+ "n_engine_fail": 0,
+ "target_feasible_rate": 0.35,
+ "engine_ok_given_feasible": 1.0,
+ "first_ok": {
+  "i": 2,
+  "hand": [
+   14025912,
+   17946349,
+   36521307,
+   36521307,
+   80965043
+  ],
+  "tactic_id": "05728f6203cce85f",
+  "source": "r253",
+  "ok": true,
+  "steps": [
+   {
+    "op": "activate",
+    "card": 36521307,
+    "effect": "e1",
+    "source_zone": "HAND",
+    "costs": [
+     {
+      "cid": 17946349,
+      "zone": "DECK"
+     }
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "card": 17946349
+   },
+   {
+    "op": "trigger",
+    "card": 36521307,
+    "effect": "e2",
+    "source_zone": "MZONE",
+    "search": [
+     14025912
+    ]
+   },
+   {
+    "op": "activate",
+    "card": 14025912,
+    "effect": "e1",
+    "source_zone": null,
+    "targets": [
+     17946349
+    ]
+   },
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     17946349,
+     17946349,
+     36521307
+    ]
+   }
+  ],
+  "final_zones": {
+   "hand": [],
+   "mzone": [],
+   "szone": [],
+   "grave": [],
+   "removed": [],
+   "extra": []
+  },
+  "g3_granted_negate": true,
+  "error": null,
+  "mismatch": null
+ },
+ "first_fail": null,
+ "outcomes": [
+  {
+   "i": 2,
+   "hand": [
+    14025912,
+    17946349,
+    36521307,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 4,
+   "hand": [
+    27182739,
+    36521307,
+    57160136,
+    87988305,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 5,
+   "hand": [
+    16188701,
+    16360142,
+    27182739,
+    36521307,
+    57160136
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 6,
+   "hand": [
+    16360142,
+    17946349,
+    36521307,
+    52354896,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 7,
+   "hand": [
+    13090893,
+    16360142,
+    17946349,
+    27182739,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 19,
+   "hand": [
+    13090893,
+    13173832,
+    27182739,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 24,
+   "hand": [
+    14025912,
+    17946349,
+    36521307,
+    67750322,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 29,
+   "hand": [
+    16360142,
+    17946349,
+    36521307,
+    53577438,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 31,
+   "hand": [
+    17946349,
+    27182739,
+    36521307,
+    53577438,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 32,
+   "hand": [
+    3723262,
+    14025912,
+    36521307,
+    52354896,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 36,
+   "hand": [
+    3723262,
+    13090893,
+    27182739,
+    36521307,
+    57160136
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 38,
+   "hand": [
+    13173832,
+    36521307,
+    57160136,
+    80965043,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 80965043
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      80965043,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 41,
+   "hand": [
+    13090893,
+    13173832,
+    14025912,
+    16360142,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 42,
+   "hand": [
+    13090893,
+    36521307,
+    80965043,
+    87988305,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 80965043
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      80965043,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 47,
+   "hand": [
+    13090893,
+    16360142,
+    27182739,
+    36521307,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 50,
+   "hand": [
+    14025912,
+    16360142,
+    36521307,
+    52354896,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 52,
+   "hand": [
+    36521307,
+    36521307,
+    67750322,
+    80965043,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 36521307
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      36521307,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 53,
+   "hand": [
+    13090893,
+    13173832,
+    17946349,
+    17946349,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 54,
+   "hand": [
+    3723262,
+    3723262,
+    27182739,
+    36521307,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 57,
+   "hand": [
+    3723262,
+    3723262,
+    16360142,
+    27182739,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 58,
+   "hand": [
+    3723262,
+    14025912,
+    36521307,
+    52354896,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 62,
+   "hand": [
+    17946349,
+    27182739,
+    36521307,
+    36521307,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 64,
+   "hand": [
+    3723262,
+    36521307,
+    52354896,
+    80965043,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 72,
+   "hand": [
+    16360142,
+    17946349,
+    27182739,
+    36521307,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 81,
+   "hand": [
+    36521307,
+    52354896,
+    53577438,
+    88240999,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 84,
+   "hand": [
+    3723262,
+    14025912,
+    27182739,
+    36521307,
+    57160136
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 86,
+   "hand": [
+    14025912,
+    17946349,
+    27182739,
+    36521307,
+    52354896
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 89,
+   "hand": [
+    14025912,
+    17946349,
+    27182739,
+    36521307,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 90,
+   "hand": [
+    3723262,
+    13090893,
+    16188701,
+    36521307,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 89743495
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      89743495,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 91,
+   "hand": [
+    14025912,
+    17946349,
+    17946349,
+    36521307,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 93,
+   "hand": [
+    14025912,
+    16360142,
+    36521307,
+    52354896,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 95,
+   "hand": [
+    3723262,
+    27182739,
+    36521307,
+    52354896,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 97,
+   "hand": [
+    16360142,
+    17946349,
+    17946349,
+    36521307,
+    52354896
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 98,
+   "hand": [
+    14025912,
+    36521307,
+    36521307,
+    87988305,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 36521307
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      36521307,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 101,
+   "hand": [
+    13090893,
+    13173832,
+    17946349,
+    36521307,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 104,
+   "hand": [
+    13090893,
+    16360142,
+    36521307,
+    87988305,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 106,
+   "hand": [
+    17946349,
+    36521307,
+    80965043,
+    84192580,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 108,
+   "hand": [
+    13090893,
+    14025912,
+    36521307,
+    53577438,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 53577438
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      53577438,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 109,
+   "hand": [
+    3723262,
+    17946349,
+    36521307,
+    52354896,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 110,
+   "hand": [
+    3723262,
+    17946349,
+    36521307,
+    52354896,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 113,
+   "hand": [
+    3723262,
+    13090893,
+    16360142,
+    36521307,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 115,
+   "hand": [
+    16188701,
+    17946349,
+    27182739,
+    36521307,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 116,
+   "hand": [
+    3723262,
+    13173832,
+    14025912,
+    36521307,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 53577438
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      53577438,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 125,
+   "hand": [
+    3723262,
+    16360142,
+    36521307,
+    36521307,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 126,
+   "hand": [
+    16360142,
+    36521307,
+    53577438,
+    80965043,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 128,
+   "hand": [
+    13090893,
+    14025912,
+    16360142,
+    16360142,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 133,
+   "hand": [
+    16188701,
+    36521307,
+    53577438,
+    57160136,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 53577438
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      53577438,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 134,
+   "hand": [
+    13090893,
+    27182739,
+    36521307,
+    87988305,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 139,
+   "hand": [
+    17946349,
+    27182739,
+    36521307,
+    53577438,
+    84192580
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 140,
+   "hand": [
+    13090893,
+    16360142,
+    36521307,
+    67750322,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 143,
+   "hand": [
+    3723262,
+    16360142,
+    17946349,
+    36521307,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 144,
+   "hand": [
+    17946349,
+    36521307,
+    52354896,
+    53577438,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 145,
+   "hand": [
+    3723262,
+    13173832,
+    16360142,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 148,
+   "hand": [
+    13090893,
+    16360142,
+    17946349,
+    27182739,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 149,
+   "hand": [
+    13090893,
+    27182739,
+    36521307,
+    52354896,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 151,
+   "hand": [
+    14025912,
+    16360142,
+    36521307,
+    52354896,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 153,
+   "hand": [
+    13090893,
+    13090893,
+    13173832,
+    17946349,
+    36521307
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 157,
+   "hand": [
+    3723262,
+    17946349,
+    36521307,
+    84192580,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 166,
+   "hand": [
+    14025912,
+    27182739,
+    36521307,
+    57160136,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 168,
+   "hand": [
+    3723262,
+    17946349,
+    27182739,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 180,
+   "hand": [
+    14025912,
+    27182739,
+    36521307,
+    80965043,
+    87988305
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 27182739
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      27182739,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 184,
+   "hand": [
+    3723262,
+    13090893,
+    16360142,
+    36521307,
+    53577438
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 186,
+   "hand": [
+    3723262,
+    17946349,
+    36521307,
+    87988305,
+    88240999
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 187,
+   "hand": [
+    14025912,
+    14025912,
+    16188701,
+    36521307,
+    52354896
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 188,
+   "hand": [
+    36521307,
+    52354896,
+    80965043,
+    88240999,
+    89743495
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 52354896
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      52354896,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 190,
+   "hand": [
+    16188701,
+    17946349,
+    36521307,
+    53577438,
+    84192580
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 193,
+   "hand": [
+    3723262,
+    17946349,
+    36521307,
+    36521307,
+    67750322
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 196,
+   "hand": [
+    17946349,
+    27182739,
+    36521307,
+    52354896,
+    52354896
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 197,
+   "hand": [
+    3723262,
+    13173832,
+    17946349,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 17946349
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      17946349,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  },
+  {
+   "i": 199,
+   "hand": [
+    13173832,
+    14025912,
+    16360142,
+    36521307,
+    80965043
+   ],
+   "tactic_id": "05728f6203cce85f",
+   "source": "r253",
+   "ok": true,
+   "steps": [
+    {
+     "op": "activate",
+     "card": 36521307,
+     "effect": "e1",
+     "source_zone": "HAND",
+     "costs": [
+      {
+       "cid": 17946349,
+       "zone": "DECK"
+      }
+     ]
+    },
+    {
+     "op": "normal_summon",
+     "card": 16360142
+    },
+    {
+     "op": "trigger",
+     "card": 36521307,
+     "effect": "e2",
+     "source_zone": "MZONE",
+     "search": [
+      14025912
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 14025912,
+     "effect": "e1",
+     "source_zone": null,
+     "targets": [
+      17946349
+     ]
+    },
+    {
+     "op": "xyz_summon",
+     "target": 88021907,
+     "materials": [
+      17946349,
+      16360142,
+      36521307
+     ]
+    }
+   ],
+   "final_zones": {
+    "hand": [],
+    "mzone": [],
+    "szone": [],
+    "grave": [],
+    "removed": [],
+    "extra": []
+   },
+   "g3_granted_negate": true,
+   "error": null,
+   "mismatch": null
+  }
+ ],
+ "wall_s": 8.6
+}
