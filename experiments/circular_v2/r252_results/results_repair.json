@@ -1,0 +1,56 @@
+{
+ "schema": "r252_repair_v1",
+ "candidates": 3,
+ "engine_rejected": 1,
+ "rejected_names": [
+  "unmodeled_30118811_e1"
+ ],
+ "rejection_reasons": [
+  "plan_step_not_offered"
+ ],
+ "new_constraint": "requirement filters with unmodeled predicates other than GetSequence are not assumed satisfiable; candidate schemas are rejected unless the predicate is modeled",
+ "constraint_scope": "generic (all cards/schemas), no card blacklist",
+ "repaired_candidates": 1,
+ "before_agreement_rate": 0.6667,
+ "after_agreement_rate": 1.0,
+ "rows": [
+  {
+   "name": "unmodeled_30118811_e1",
+   "unmodeled": [
+    "IsSummonLocation"
+   ],
+   "engine_ok": false,
+   "engine_mismatch": "plan_step_not_offered",
+   "before_abstract_ok": true,
+   "before_error": null,
+   "after_abstract_ok": false,
+   "after_error": "requirement_failed",
+   "before_agrees": false,
+   "after_agrees": true
+  },
+  {
+   "name": "valid_36521307",
+   "unmodeled": [],
+   "engine_ok": true,
+   "engine_mismatch": null,
+   "before_abstract_ok": true,
+   "before_error": null,
+   "after_abstract_ok": true,
+   "after_error": null,
+   "before_agrees": true,
+   "after_agrees": true
+  },
+  {
+   "name": "valid_27182739",
+   "unmodeled": [],
+   "engine_ok": true,
+   "engine_mismatch": null,
+   "before_abstract_ok": true,
+   "before_error": null,
+   "after_abstract_ok": true,
+   "after_error": null,
+   "before_agrees": true,
+   "after_agrees": true
+  }
+ ]
+}

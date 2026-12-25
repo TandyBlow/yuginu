@@ -1,0 +1,401 @@
+{
+ "schema": "r252_negatives_v1",
+ "positive_same_turn": {
+  "ok": true,
+  "g1": true,
+  "g2": true,
+  "g3": true,
+  "target_survived": true,
+  "probe": {
+   "started": true,
+   "offered": true,
+   "used": true,
+   "negated": true,
+   "overlay_selected": null,
+   "active": true,
+   "same_turn": true,
+   "trigger_accepted": true,
+   "ev0": 26,
+   "detach_done": true,
+   "detached": "select:c36521307@p0:132:0",
+   "opp_chain": true,
+   "neg_ev0": 30
+  },
+  "grant_link": {
+   "kind": "chain_activate",
+   "code": 88021907,
+   "controller": 0,
+   "desc_code": 17946349,
+   "info": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   }
+  },
+  "steps": [
+   {
+    "op": "activate",
+    "card": 36521307,
+    "effect": "e1",
+    "source_zone": "HAND",
+    "costs": [
+     {
+      "cid": 16360142,
+      "zone": "DECK"
+     }
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "card": 17946349
+   },
+   {
+    "op": "trigger",
+    "card": 17946349,
+    "effect": "e1",
+    "source_zone": "MZONE",
+    "targets": [
+     16360142
+    ]
+   },
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     17946349,
+     16360142,
+     36521307
+    ]
+   }
+  ],
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [
+    {
+     "code": 88021907,
+     "seq": 0,
+     "overlays": [
+      17946349,
+      16360142
+     ]
+    }
+   ],
+   "our_szone": [],
+   "our_hand": [],
+   "our_grave": [
+    36521307
+   ],
+   "our_removed": [],
+   "opp_field": []
+  },
+  "mismatch": null
+ },
+ "detach_diamond_then_use": {
+  "ok": true,
+  "g1": true,
+  "g2": true,
+  "g3": true,
+  "target_survived": true,
+  "probe": {
+   "started": true,
+   "offered": true,
+   "used": true,
+   "negated": true,
+   "overlay_selected": null,
+   "active": true,
+   "same_turn": true,
+   "trigger_accepted": true,
+   "ev0": 26,
+   "detach_done": true,
+   "detached": "select:c17946349@p0:132:0",
+   "opp_chain": true,
+   "neg_ev0": 30
+  },
+  "grant_link": {
+   "kind": "chain_activate",
+   "code": 88021907,
+   "controller": 0,
+   "desc_code": 17946349,
+   "info": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   }
+  },
+  "steps": [
+   {
+    "op": "activate",
+    "card": 36521307,
+    "effect": "e1",
+    "source_zone": "HAND",
+    "costs": [
+     {
+      "cid": 16360142,
+      "zone": "DECK"
+     }
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "card": 17946349
+   },
+   {
+    "op": "trigger",
+    "card": 17946349,
+    "effect": "e1",
+    "source_zone": "MZONE",
+    "targets": [
+     16360142
+    ]
+   },
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     17946349,
+     16360142,
+     36521307
+    ]
+   }
+  ],
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [
+    {
+     "code": 88021907,
+     "seq": 0,
+     "overlays": [
+      36521307,
+      16360142
+     ]
+    }
+   ],
+   "our_szone": [],
+   "our_hand": [],
+   "our_grave": [
+    17946349
+   ],
+   "our_removed": [],
+   "opp_field": []
+  },
+  "mismatch": null
+ },
+ "no_diamond_material": {
+  "ok": true,
+  "g1": true,
+  "g2": true,
+  "g3": false,
+  "target_survived": false,
+  "probe": {
+   "started": true,
+   "offered": false,
+   "used": false,
+   "negated": false,
+   "overlay_selected": null,
+   "active": true,
+   "same_turn": true,
+   "trigger_accepted": true,
+   "ev0": 10,
+   "detach_done": true,
+   "detached": "select:c36521307@p0:132:0",
+   "opp_chain": true
+  },
+  "grant_link": null,
+  "steps": [
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     16360142,
+     27182739,
+     36521307
+    ]
+   }
+  ],
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [],
+   "our_szone": [],
+   "our_hand": [],
+   "our_grave": [
+    88021907,
+    36521307,
+    27182739,
+    16360142
+   ],
+   "our_removed": [],
+   "opp_field": []
+  },
+  "mismatch": null
+ },
+ "diamond_on_field_not_material": {
+  "ok": true,
+  "g1": true,
+  "g2": true,
+  "g3": false,
+  "target_survived": false,
+  "probe": {
+   "started": true,
+   "offered": false,
+   "used": false,
+   "negated": false,
+   "overlay_selected": null,
+   "active": true,
+   "same_turn": true,
+   "trigger_accepted": true,
+   "ev0": 10,
+   "detach_done": true,
+   "detached": "select:c36521307@p0:132:0",
+   "opp_chain": true
+  },
+  "grant_link": null,
+  "steps": [
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     16360142,
+     27182739,
+     36521307
+    ]
+   }
+  ],
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [
+    {
+     "code": 17946349,
+     "seq": 3,
+     "overlays": []
+    }
+   ],
+   "our_szone": [],
+   "our_hand": [],
+   "our_grave": [
+    88021907,
+    36521307,
+    27182739,
+    16360142
+   ],
+   "our_removed": [],
+   "opp_field": []
+  },
+  "mismatch": null
+ },
+ "diamond_revive_then_grant": {
+  "ok": true,
+  "g1": true,
+  "g2": true,
+  "g3": true,
+  "target_survived": true,
+  "probe": {
+   "started": true,
+   "offered": true,
+   "used": true,
+   "negated": true,
+   "overlay_selected": null,
+   "active": true,
+   "same_turn": true,
+   "trigger_accepted": true,
+   "ev0": 26,
+   "detach_done": true,
+   "detached": "select:c36521307@p0:132:0",
+   "opp_chain": true,
+   "neg_ev0": 30
+  },
+  "grant_link": {
+   "kind": "chain_activate",
+   "code": 88021907,
+   "controller": 0,
+   "desc_code": 17946349,
+   "info": {
+    "player": 0,
+    "location": 4,
+    "sequence": 0,
+    "position": 1
+   }
+  },
+  "steps": [
+   {
+    "op": "activate",
+    "card": 36521307,
+    "effect": "e1",
+    "source_zone": "HAND",
+    "costs": [
+     {
+      "cid": 16360142,
+      "zone": "DECK"
+     }
+    ]
+   },
+   {
+    "op": "normal_summon",
+    "card": 17946349
+   },
+   {
+    "op": "trigger",
+    "card": 17946349,
+    "effect": "e1",
+    "source_zone": "MZONE",
+    "targets": [
+     16360142
+    ]
+   },
+   {
+    "op": "xyz_summon",
+    "target": 88021907,
+    "materials": [
+     17946349,
+     16360142,
+     36521307
+    ]
+   }
+  ],
+  "final": {
+   "turn": 1,
+   "phase": 4,
+   "our_field": [
+    {
+     "code": 88021907,
+     "seq": 0,
+     "overlays": [
+      17946349,
+      16360142
+     ]
+    }
+   ],
+   "our_szone": [],
+   "our_hand": [
+    27182739,
+    87804365,
+    14025912
+   ],
+   "our_grave": [
+    36521307
+   ],
+   "our_removed": [],
+   "opp_field": []
+  },
+  "mismatch": null
+ },
+ "end_turn_expired_probe": {
+  "started": true,
+  "offered": false,
+  "used": false,
+  "negated": false,
+  "overlay_selected": null,
+  "active": false,
+  "card_activated": true,
+  "ev0": 31
+ },
+ "same_turn_use_count": {
+  "status": "not_engine_tested",
+  "evidence": "raw Lua e1:SetCountLimit(1) on granted quick effect"
+ }
+}

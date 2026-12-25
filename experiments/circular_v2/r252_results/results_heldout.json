@@ -1,0 +1,696 @@
+{
+ "schema": "r252_heldout_v1",
+ "target": 84013237,
+ "procedure": {
+  "kind": "xyz",
+  "level": 4,
+  "count": 2
+ },
+ "deck_main_count": 40,
+ "deck_extra_count": 15,
+ "target_in_extra": true,
+ "frozen_algorithm": true,
+ "cases": {
+  "field_two_materials": {
+   "ok": true,
+   "stats": {
+    "material_candidates": 9,
+    "material_sets": 39,
+    "material_sets_truncated": false,
+    "nodes": 478,
+    "budget": 30000,
+    "order_nodes": 2,
+    "order_truncated": 0,
+    "solutions": 1,
+    "nodes_by_depth": {
+     "1": 50,
+     "2": 107,
+     "3": 90,
+     "4": 207,
+     "5": 24
+    },
+    "provider_candidates": 439,
+    "expansions": 472,
+    "leaves": 1,
+    "memo_hits": 5,
+    "memo_states": 472,
+    "order_wall_s": 0.0,
+    "first_solution_node": 3,
+    "budget_exhausted": false,
+    "elapsed_s": 5.333,
+    "search_wall_s": 5.333
+   },
+   "selected": {
+    "plan_hash_pre_engine": "1f8c4b3edd8a05f58db8f7ee189aa7d5718bad552b96904bd5336eff7b3819da",
+    "steps": [
+     {
+      "op": "xyz_summon",
+      "target": 84013237,
+      "materials": [
+       27182739,
+       36521307
+      ]
+     }
+    ],
+    "hand_req": {},
+    "engine_ok": true,
+    "mismatch": null,
+    "g1_legal_xyz": true,
+    "g2_xyz_materials": true,
+    "overlays": [
+     36521307,
+     27182739
+    ],
+    "final": {
+     "turn": 1,
+     "phase": 4,
+     "our_field": [
+      {
+       "code": 84013237,
+       "seq": 0,
+       "overlays": [
+        36521307,
+        27182739
+       ]
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [],
+     "our_grave": [],
+     "our_removed": [],
+     "opp_field": []
+    }
+   },
+   "attempts": 1,
+   "rejected": []
+  },
+  "field_one_missing_material": {
+   "ok": true,
+   "stats": {
+    "material_candidates": 9,
+    "material_sets": 39,
+    "material_sets_truncated": false,
+    "nodes": 992,
+    "budget": 30000,
+    "order_nodes": 6,
+    "order_truncated": 0,
+    "solutions": 2,
+    "nodes_by_depth": {
+     "1": 45,
+     "2": 135,
+     "3": 220,
+     "4": 375,
+     "5": 149,
+     "6": 68
+    },
+    "provider_candidates": 953,
+    "expansions": 976,
+    "leaves": 2,
+    "memo_hits": 14,
+    "memo_states": 976,
+    "order_wall_s": 0.0,
+    "first_solution_node": 4,
+    "budget_exhausted": false,
+    "elapsed_s": 0.069,
+    "search_wall_s": 0.069
+   },
+   "selected": {
+    "plan_hash_pre_engine": "f4fad276401a0c7b4db2c72535f693ed5766cbf95c45b8a18396e1500493e9d8",
+    "steps": [
+     {
+      "op": "normal_summon",
+      "card": 27182739
+     },
+     {
+      "op": "xyz_summon",
+      "target": 84013237,
+      "materials": [
+       27182739,
+       36521307
+      ]
+     }
+    ],
+    "hand_req": {
+     "27182739": 1
+    },
+    "engine_ok": true,
+    "mismatch": null,
+    "g1_legal_xyz": true,
+    "g2_xyz_materials": true,
+    "overlays": [
+     27182739,
+     36521307
+    ],
+    "final": {
+     "turn": 1,
+     "phase": 4,
+     "our_field": [
+      {
+       "code": 84013237,
+       "seq": 0,
+       "overlays": [
+        27182739,
+        36521307
+       ]
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [],
+     "our_grave": [],
+     "our_removed": [],
+     "opp_field": []
+    }
+   },
+   "attempts": 2,
+   "rejected": [
+    {
+     "plan_hash_pre_engine": "8d1f16843fc373a5f6b7ac243b6211dfbe6f56000682e3372cfce59eab0ae35f",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 27182739,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": []
+      },
+      {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        27182739,
+        36521307
+       ]
+      }
+     ],
+     "hand_req": {
+      "27182739": 1
+     },
+     "engine_ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "step": {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        27182739,
+        36521307
+       ]
+      },
+      "prompt": "SELECT_IDLECMD",
+      "available": [
+       "spsummon:c30342076:64:6",
+       "spsummon:c24842059:64:7",
+       "spsummon:c59859086:64:8",
+       "spsummon:c52698008:64:9",
+       "spsummon:c61668670:64:10",
+       "reposition:c36521307:4:0",
+       "to_ep"
+      ]
+     },
+     "g1_legal_xyz": false,
+     "g2_xyz_materials": false,
+     "overlays": null,
+     "final": {
+      "turn": 1,
+      "phase": 4,
+      "our_field": [
+       {
+        "code": 27182739,
+        "seq": 1,
+        "overlays": []
+       },
+       {
+        "code": 36521307,
+        "seq": 0,
+        "overlays": []
+       }
+      ],
+      "our_szone": [],
+      "our_hand": [],
+      "our_grave": [],
+      "our_removed": [],
+      "opp_field": []
+     }
+    }
+   ]
+  },
+  "full_five_card_hand": {
+   "ok": true,
+   "stats": {
+    "material_candidates": 9,
+    "material_sets": 39,
+    "material_sets_truncated": false,
+    "nodes": 1781,
+    "budget": 30000,
+    "order_nodes": 38,
+    "order_truncated": 0,
+    "solutions": 7,
+    "nodes_by_depth": {
+     "1": 39,
+     "2": 173,
+     "3": 633,
+     "4": 616,
+     "5": 320
+    },
+    "provider_candidates": 1742,
+    "expansions": 1742,
+    "leaves": 10,
+    "memo_hits": 29,
+    "memo_states": 1742,
+    "order_wall_s": 0.001,
+    "first_solution_node": 7,
+    "budget_exhausted": false,
+    "elapsed_s": 0.137,
+    "search_wall_s": 0.136
+   },
+   "selected": {
+    "plan_hash_pre_engine": "71326294e00a553f77740ffad38ece61be65202e4d20c3f84eff4bb321114cce",
+    "steps": [
+     {
+      "op": "activate",
+      "card": 36521307,
+      "effect": "e1",
+      "source_zone": "HAND",
+      "costs": [
+       {
+        "cid": 16360142,
+        "zone": "DECK"
+       }
+      ]
+     },
+     {
+      "op": "normal_summon",
+      "card": 17946349
+     },
+     {
+      "op": "xyz_summon",
+      "target": 84013237,
+      "materials": [
+       17946349,
+       36521307
+      ]
+     }
+    ],
+    "hand_req": {
+     "36521307": 1,
+     "17946349": 1
+    },
+    "engine_ok": true,
+    "mismatch": null,
+    "g1_legal_xyz": true,
+    "g2_xyz_materials": true,
+    "overlays": [
+     36521307,
+     17946349
+    ],
+    "final": {
+     "turn": 1,
+     "phase": 4,
+     "our_field": [
+      {
+       "code": 84013237,
+       "seq": 0,
+       "overlays": [
+        36521307,
+        17946349
+       ]
+      }
+     ],
+     "our_szone": [],
+     "our_hand": [
+      27182739,
+      87804365,
+      14025912
+     ],
+     "our_grave": [
+      16360142
+     ],
+     "our_removed": [],
+     "opp_field": []
+    }
+   },
+   "attempts": 3,
+   "rejected": [
+    {
+     "plan_hash_pre_engine": "5052f8eae1a98a1923c4d6e9c95db2d10b71a5caf8c0c0a7efcb13400861e5de",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 16360142,
+         "zone": "DECK"
+        }
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 27182739,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": []
+      },
+      {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        27182739,
+        36521307
+       ]
+      }
+     ],
+     "hand_req": {
+      "36521307": 1,
+      "27182739": 1
+     },
+     "engine_ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "step": {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        27182739,
+        36521307
+       ]
+      },
+      "prompt": "SELECT_IDLECMD",
+      "available": [
+       "summon:c17946349:2:0",
+       "spsummon:c30342076:64:6",
+       "spsummon:c24842059:64:7",
+       "spsummon:c59859086:64:8",
+       "spsummon:c52698008:64:9",
+       "spsummon:c61668670:64:10",
+       "mset:c17946349:2:0",
+       "sset:c87804365:2:1",
+       "sset:c14025912:2:2",
+       "activate:c14025912:2:2:d0",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "g1_legal_xyz": false,
+     "g2_xyz_materials": false,
+     "overlays": null,
+     "final": {
+      "turn": 1,
+      "phase": 4,
+      "our_field": [
+       {
+        "code": 36521307,
+        "seq": 0,
+        "overlays": []
+       },
+       {
+        "code": 27182739,
+        "seq": 1,
+        "overlays": []
+       }
+      ],
+      "our_szone": [],
+      "our_hand": [
+       17946349,
+       87804365,
+       14025912
+      ],
+      "our_grave": [
+       16360142
+      ],
+      "our_removed": [],
+      "opp_field": []
+     }
+    },
+    {
+     "plan_hash_pre_engine": "61b4c733d79175a877060489f93fa358061f3dd4418fdb66172bbda231944545",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 27182739,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": []
+      },
+      {
+       "op": "normal_summon",
+       "card": 17946349
+      },
+      {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        17946349,
+        27182739
+       ]
+      }
+     ],
+     "hand_req": {
+      "27182739": 1,
+      "17946349": 1
+     },
+     "engine_ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "step": {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        17946349,
+        27182739
+       ]
+      },
+      "prompt": "SELECT_IDLECMD",
+      "available": [
+       "spsummon:c60303245:64:4",
+       "spsummon:c30342076:64:6",
+       "spsummon:c24842059:64:7",
+       "spsummon:c59859086:64:8",
+       "spsummon:c52698008:64:9",
+       "spsummon:c61668670:64:10",
+       "sset:c87804365:2:1",
+       "sset:c14025912:2:2",
+       "activate:c36521307:2:0:d584340912",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "g1_legal_xyz": false,
+     "g2_xyz_materials": false,
+     "overlays": null,
+     "final": {
+      "turn": 1,
+      "phase": 4,
+      "our_field": [
+       {
+        "code": 27182739,
+        "seq": 0,
+        "overlays": []
+       },
+       {
+        "code": 17946349,
+        "seq": 1,
+        "overlays": []
+       }
+      ],
+      "our_szone": [],
+      "our_hand": [
+       36521307,
+       87804365,
+       14025912
+      ],
+      "our_grave": [],
+      "our_removed": [],
+      "opp_field": []
+     }
+    }
+   ]
+  },
+  "full_deck_infer_hand": {
+   "ok": true,
+   "stats": {
+    "material_candidates": 9,
+    "material_sets": 39,
+    "material_sets_truncated": false,
+    "nodes": 16896,
+    "budget": 60000,
+    "order_nodes": 519,
+    "order_truncated": 0,
+    "solutions": 50,
+    "nodes_by_depth": {
+     "1": 39,
+     "2": 32,
+     "3": 804,
+     "4": 2839,
+     "5": 4258,
+     "6": 5863,
+     "7": 3061
+    },
+    "provider_candidates": 16951,
+    "expansions": 16347,
+    "leaves": 161,
+    "memo_hits": 388,
+    "memo_states": 16347,
+    "order_wall_s": 0.098,
+    "first_solution_node": 84,
+    "budget_exhausted": false,
+    "elapsed_s": 1.334,
+    "search_wall_s": 1.236
+   },
+   "distinct_hand_count": 27,
+   "sample_hands": [
+    {
+     "3723262": 1,
+     "57160136": 1
+    },
+    {
+     "10045474": 1,
+     "57160136": 1
+    },
+    {
+     "14025912": 1,
+     "36521307": 1
+    },
+    {
+     "14025912": 1,
+     "57160136": 1
+    },
+    {
+     "14558127": 1,
+     "57160136": 1
+    },
+    {
+     "16360142": 1,
+     "27182739": 1
+    },
+    {
+     "16360142": 1,
+     "36521307": 1
+    },
+    {
+     "16360142": 1,
+     "57160136": 1
+    },
+    {
+     "17946349": 1,
+     "36521307": 1
+    },
+    {
+     "17946349": 1,
+     "57160136": 1
+    }
+   ],
+   "verified_hand": {
+    "ok": true,
+    "stats": {
+     "material_candidates": 9,
+     "material_sets": 39,
+     "material_sets_truncated": false,
+     "nodes": 3524,
+     "budget": 30000,
+     "order_nodes": 19,
+     "order_truncated": 0,
+     "solutions": 2,
+     "nodes_by_depth": {
+      "1": 39,
+      "2": 137,
+      "3": 283,
+      "4": 617,
+      "5": 703,
+      "6": 1414,
+      "7": 331
+     },
+     "provider_candidates": 3485,
+     "expansions": 3477,
+     "leaves": 5,
+     "memo_hits": 42,
+     "memo_states": 3477,
+     "order_wall_s": 0.005,
+     "first_solution_node": 582,
+     "budget_exhausted": false,
+     "elapsed_s": 0.262,
+     "search_wall_s": 0.257
+    },
+    "selected": {
+     "plan_hash_pre_engine": "83bab562a8d3b4f4d57a7a4227e003344a98aa574189b5764b640d9fdf8840fa",
+     "steps": [
+      {
+       "op": "activate",
+       "card": 57160136,
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 3723262,
+         "zone": "HAND"
+        }
+       ],
+       "search": [
+        17946349
+       ]
+      },
+      {
+       "op": "normal_summon",
+       "card": 17946349
+      },
+      {
+       "op": "trigger",
+       "card": 17946349,
+       "effect": "e1",
+       "source_zone": "MZONE",
+       "targets": [
+        3723262
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "target": 84013237,
+       "materials": [
+        3723262,
+        17946349
+       ]
+      }
+     ],
+     "hand_req": {
+      "3723262": 1,
+      "57160136": 1
+     },
+     "engine_ok": true,
+     "mismatch": null,
+     "g1_legal_xyz": true,
+     "g2_xyz_materials": true,
+     "overlays": [
+      3723262,
+      17946349
+     ],
+     "final": {
+      "turn": 1,
+      "phase": 4,
+      "our_field": [
+       {
+        "code": 84013237,
+        "seq": 0,
+        "overlays": [
+         3723262,
+         17946349
+        ]
+       }
+      ],
+      "our_szone": [],
+      "our_hand": [],
+      "our_grave": [
+       57160136
+      ],
+      "our_removed": [],
+      "opp_field": []
+     }
+    },
+    "attempts": 1,
+    "rejected": []
+   }
+  }
+ },
+ "missing_general_mechanism": "Solver does not propagate the Cyberse-only Extra Deck Special Summon lock generated by some self-special effects into abstract World/plan selection. Engine replanning rejects those plans; a legal plan exists and is selected after engine filtering."
+}

@@ -1,0 +1,102 @@
+{
+ "schema": "r252_freeze_audit_v1",
+ "solver_modules": [
+  "backward.py",
+  "backward_setup.py",
+  "providers.py",
+  "provider_state.py",
+  "provider_effects.py",
+  "executor.py",
+  "executor_effect.py",
+  "world.py",
+  "order.py",
+  "schema.py",
+  "grant_rule.py",
+  "goals.py",
+  "prompt_match.py"
+ ],
+ "files": [
+  {
+   "file": "backward.py",
+   "sha256": "94ca4a401b931fef0b8f9539d0973088c46d7b6cc44b4fb3d42df80256b1ed87",
+   "lines": 158,
+   "hits": []
+  },
+  {
+   "file": "backward_setup.py",
+   "sha256": "df2b7077c3cb5b4fe996cc59248f3f4c44e19c685ca57f0b5029095ded14ecb3",
+   "lines": 154,
+   "hits": []
+  },
+  {
+   "file": "providers.py",
+   "sha256": "81ddaecc36517ee72bc350a53993cc10991ed6bf8abc07777e61b6293000b688",
+   "lines": 96,
+   "hits": []
+  },
+  {
+   "file": "provider_state.py",
+   "sha256": "59fe1cf1c5980084432bba22592d4955777217d391b8e48d2d5991c3c32c5544",
+   "lines": 121,
+   "hits": []
+  },
+  {
+   "file": "provider_effects.py",
+   "sha256": "fd0ea3383f0c7688980706b4e2a3f74a0d8a029ddc764d75da284d8fd5f14521",
+   "lines": 199,
+   "hits": []
+  },
+  {
+   "file": "executor.py",
+   "sha256": "dfb0ea07b04d789cc65c9832e35a7d20485bfb5246d47472e7f512a5342bc096",
+   "lines": 126,
+   "hits": []
+  },
+  {
+   "file": "executor_effect.py",
+   "sha256": "1ff429e67b17057779af1470e97afd28d2734ddfee01da9245d2d0843dacd9d1",
+   "lines": 181,
+   "hits": []
+  },
+  {
+   "file": "world.py",
+   "sha256": "46a3e8d7d089bdc4ae0ce5aa1997c78235bf80ed913f951d489d030485c6e75f",
+   "lines": 170,
+   "hits": []
+  },
+  {
+   "file": "order.py",
+   "sha256": "6b38188941a425c58339e648bc46eea4a3af71fde74a932d9a0218279685b68d",
+   "lines": 62,
+   "hits": []
+  },
+  {
+   "file": "schema.py",
+   "sha256": "a964f423a0fbbdccd21ccb9106365f073ddd93263d3b2ebb6d233b3314f861e4",
+   "lines": 141,
+   "hits": []
+  },
+  {
+   "file": "grant_rule.py",
+   "sha256": "ead2851120308cd5e051a959eb6c767d6ddc104dab04729c77f78aaf0cad51d0",
+   "lines": 22,
+   "hits": []
+  },
+  {
+   "file": "goals.py",
+   "sha256": "7a30c94f02afcb0af1c8e06e39e7af328864b73985f2dec3c9d4af80224d6953",
+   "lines": 42,
+   "hits": []
+  },
+  {
+   "file": "prompt_match.py",
+   "sha256": "edd8224ebc7f4c46f2a7f8ff0f563ecfcd8101c8b437a79be3dd22cd46a20aef",
+   "lines": 114,
+   "hits": []
+  }
+ ],
+ "hits": [],
+ "isolated": true,
+ "checker_inputs": "card identity/metadata/Lua and parsed procedures only",
+ "freeze_manifest_sha256": "94bbde60d94442a2ccfaaa264fa09bac0af7624bed9a4119bd2b23ea42f0795e"
+}
