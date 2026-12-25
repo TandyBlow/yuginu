@@ -1,0 +1,48 @@
+{
+ "steps": [
+  {
+   "step": "load",
+   "deck_options": 22,
+   "main_rows": 25,
+   "deck_info": "已加载：zhanji（主卡组 40 张，额外 14 张）"
+  },
+  {
+   "step": "random5",
+   "hand": [
+    "斩机超阶乘",
+    "抹杀之指名者",
+    "斩机 圆武",
+    "备份员@火灵天星",
+    "斩机 减武"
+   ]
+  },
+  {
+   "step": "analyze",
+   "zh_head": "手牌：斩机超阶乘、抹杀之指名者、斩机 圆武、备份员@火灵天星、斩机 减武\n\n最佳可执行方案：\n  1. 发动效果斩机 圆武 的 e1（手牌→主怪兽区；卡组-1×斩机 西格马；自肃:cannot_attack；HOPT:g:36521307）",
+   "steps_rows": 3,
+   "conf_rows": 6
+  },
+  {
+   "step": "select_slot",
+   "sel_ok": true
+  },
+  {
+   "step": "replace",
+   "zh_head": "对比 原手牌 → 替换第1张后：能力数 6 → 6，干扰 False → False，场面怪兽 2 → 2；可执行=True → True\n\n手牌：斩机 圆武、斩机方程式、灰流丽、斩机 圆武、斩机 圆武\n\n重复实体：斩机 圆武×3\n最佳可执行方案：\n  1. 发动效果斩机 圆武 的 e1（手牌→主怪兽区；卡组-1×斩机",
+   "hand": [
+    "斩机 圆武",
+    "斩机方程式",
+    "灰流丽",
+    "斩机 圆武",
+    "斩机 圆武"
+   ]
+  },
+  {
+   "step": "disable",
+   "zh_head": "对比 原状态 → 禁用 斩机 圆武 1：能力数 6 → 2，干扰 False → False，场面怪兽 2 → 1；可执行=True → True\n\n原状态：{\"effective\":true,\"cap_count\":6,\"terminal\":false,\"field_count\":2,\"field_names\":[\"斩机 圆武\",\"斩机 减武\"],\"remaining_names\":[\"灰流丽\""
+  }
+ ],
+ "console_errors": [],
+ "screenshot": "experiments/circular_v2/r24_results/visual_r24_screenshot.png",
+ "passed": true
+}

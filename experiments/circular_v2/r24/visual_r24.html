@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>R24 五卡起手资源分析</title>
+<style>
+body{font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;margin:0;background:#f5f6f8;color:#1c2430}
+header{background:#20304a;color:#fff;padding:8px 14px;font-weight:600}
+.wrap{display:grid;grid-template-columns:360px 1fr;gap:10px;padding:10px}
+.card{background:#fff;border:1px solid #d9dee6;border-radius:6px;padding:8px;margin-bottom:8px}
+h3{margin:0 0 6px;font-size:13px;color:#3a4a60}
+select,textarea,input,button{font:inherit}
+textarea{width:100%;box-sizing:border-box}
+button{cursor:pointer;padding:2px 8px;border:1px solid #9fb0c7;background:#eef3fa;border-radius:4px}
+button.pri{background:#2f6fd0;color:#fff;border-color:#2f6fd0}
+.deck{max-height:190px;overflow:auto;font-size:12px}
+.deck div{padding:1px 4px;cursor:pointer;border-radius:3px}
+.deck div:hover{background:#e3edfb}
+.deck .ex{color:#7a4bbf}
+.hand{display:flex;gap:6px;flex-wrap:wrap}
+.slot{border:1px solid #b8c4d4;border-radius:5px;padding:4px 6px;min-width:96px;cursor:pointer;background:#fbfdff;font-size:12px}
+.slot.sel{border-color:#2f6fd0;background:#e3edfb}
+.slot small{display:block;color:#667}
+pre{white-space:pre-wrap;margin:0;font:13px/1.55 "Microsoft YaHei",monospace}
+.conf{border-left:3px solid #d9822b;padding:2px 6px;margin:3px 0;background:#fff8ef;font-size:12px}
+.ev{border-left:3px solid #3aa06a;padding:2px 6px;margin:3px 0;background:#f1faf5;font-size:12px}
+.err{color:#b22}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
+</style>
+</head>
+<body>
+<header>R24 五卡起手资源分析（本地，无 LLM 生成路线）</header>
+<div class="wrap">
+<div>
+  <div class="card">
+    <h3>卡组</h3>
+    <div class="row">
+      <select id="deckSel"></select>
+      <button onclick="loadDeck()">加载</button>
+    </div>
+    <div class="row">
+      <textarea id="ydk" rows="3" placeholder="或粘贴 YDK 文本（#main ... #extra ... !side）"></textarea>
+      <button onclick="loadYdk()">加载粘贴的 YDK</button>
+    </div>
+    <div id="deckInfo" style="font-size:12px;color:#556"></div>
+    <div class="deck" id="mainList"></div>
+    <div class="deck" id="extraList"></div>
+    <div class="row"><span style="font-size:12px">点击卡名加入手牌（最多5张）</span></div>
+  </div>
+  <div class="card">
+    <h3>起手 5 张（手动 / 随机）</h3>
+    <div class="hand" id="hand"></div>
+    <div class="row">
+      <input id="seed" type="number" value="1" style="width:80px">
+      <button onclick="drawRandom()">随机抽 5</button>
+      <button onclick="clearHand()">清空</button>
+      <label><input type="checkbox" id="oppWin"> 对手回合窗口</label>
+    </div>
+    <div class="row">
+      <button class="pri" onclick="doAnalyze()">分析这手牌</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>替换 / 禁用</h3>
+    <div class="row">
+      <span style="font-size:12px">点击选中手牌槽后：</span>
+      <select id="replSel"></select>
+      <button onclick="doReplace()">替换选中卡</button>
+    </div>
+    <div class="row">
+      <span style="font-size:12px">禁用选中卡某效果 eid：</span>
+      <select id="eidSel"></select>
+      <button onclick="doDisable()">禁用效果对比</button>
+    </div>
+  </div>
+</div>
+<div>
+  <div class="card"><h3>中文结论</h3><pre id="zh">加载卡组并选择 5 张手牌后点击“分析这手牌”。</pre></div>
+  <div class="card"><h3>逐步骤资源变化</h3><div id="steps" style="font-size:12px"></div></div>
+  <div class="card"><h3>资源冲突</h3><div id="conf" style="font-size:12px"></div></div>
+  <div class="card"><h3>每张初始卡用途</h3><div id="usage" style="font-size:12px"></div></div>
+  <div class="card"><h3>其他结果</h3><div id="misc" style="font-size:12px"></div></div>
+</div>
+</div>
+<script>
+let DECK=null, HAND=[], SEL=-1, CARDS=[], LAST=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+async function api(path, body){
+  const r=await fetch(path, body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!r.ok) throw new Error(j.error||('HTTP '+r.status));
+  return j;
+}
+async function boot(){
+  const ds=await api('/api/decks');
+  $('deckSel').innerHTML=Object.entries(ds).map(([k,v])=>`<option value="${k}">${esc(v)} (${esc(k)})</option>`).join('');
+  $('deckSel').value='zhanji';
+  await loadDeck();
+  const r=await api('/api/random',{deck:'zhanji',seed:1});
+  HAND=r.hand; renderHand();
+}
+async function loadDeck(){ await loadInfo({deck:$('deckSel').value}); }
+async function loadYdk(){ await loadInfo({ydk_text:$('ydk').value}); }
+async function loadInfo(body){
+  try{
+    const info=await api('/api/deck_info', body);
+    DECK=body; CARDS=info.cards;
+    $('deckInfo').textContent=`已加载：${info.name}（主卡组 ${info.cards.filter(c=>c.zones.includes('main')).reduce((a,c)=>a+c.count,0)} 张，额外 ${info.cards.filter(c=>c.zones.includes('extra')).reduce((a,c)=>a+c.count,0)} 张）`;
+    $('mainList').innerHTML=info.cards.filter(c=>c.zones.includes('main')).map(c=>`<div onclick="addCard(${c.cid})">${esc(c.name)} ×${c.count}</div>`).join('');
+    $('extraList').innerHTML=info.cards.filter(c=>c.zones.includes('extra')).map(c=>`<div class="ex" onclick="addCard(${c.cid})">${esc(c.name)} ×${c.count}</div>`).join('');
+    $('replSel').innerHTML=info.cards.map(c=>`<option value="${c.cid}">${esc(c.name)}${c.zones.includes('extra')?' [额外]':''}</option>`).join('');
+    renderHand();
+  }catch(e){ $('deckInfo').innerHTML=`<span class="err">${esc(e.message)}</span>`; }
+}
+function addCard(cid){ if(HAND.length>=5) return; HAND.push(cid); renderHand(); }
+function clearHand(){ HAND=[]; SEL=-1; renderHand(); }
+async function drawRandom(){
+  try{
+    const r=await api('/api/random',{...DECK,seed:Number($('seed').value)});
+    HAND=r.hand; SEL=-1; renderHand();
+  }catch(e){ $('zh').innerHTML=`<span class="err">${esc(e.message)}</span>`; }
+}
+function nameOf(cid){ const c=CARDS.find(x=>x.cid===cid); return c?c.name:String(cid); }
+function renderHand(){
+  const box=$('hand');
+  box.innerHTML=HAND.map((c,i)=>`<div class="slot${i===SEL?' sel':''}" onclick="pick(${i})"><b>${esc(nameOf(c))}</b><small>cid ${c}</small></div>`).join('')||'<span style="font-size:12px;color:#778">（空）</span>';
+  $('eidSel').innerHTML=(SEL>=0?[1,2,3].map(e=>`<option value="${e}">eid ${e}</option>`).join(''):'<option value="">先选卡</option>');
+  if(SEL>=0) $('replSel').value=String(HAND[SEL]);
+}
+function pick(i){ SEL=(SEL===i?-1:i); renderHand(); }
+async function doAnalyze(){
+  if(HAND.length!==5){ $('zh').textContent='需要恰好 5 张手牌。'; return; }
+  $('zh').textContent='分析中…';
+  try{
+    const r=await api('/api/analyze',{...DECK,hand:HAND,opp_window:$('oppWin').checked});
+    LAST=r; renderResult(r);
+  }catch(e){ $('zh').innerHTML=`<span class="err">${esc(e.message)}</span>`; }
+}
+function renderResult(r){
+  $('zh').textContent=r.zh||'';
+  $('steps').innerHTML=(r.best_steps||[]).map(s=>`<div>${esc(s)}</div>`).join('')||'无';
+  $('conf').innerHTML=(r.conflicts||[]).map(c=>`<div class="conf">${esc(c.type)}｜争夺资源：${esc(c.contested_resource)}｜可重排规避：${c.avoidable_by_reorder}｜替代动作：${c.alternative_action}｜真实不兼容：${c.genuine_incompatibility}</div>`).join('')||'未发现';
+  $('usage').innerHTML=(r.usage||[]).map(u=>`<div>${esc(u.name)}：${esc((u.uses||[]).join('、'))}${u.used?'':'（未使用）'}${u.budget_limited_unknown?'（预算受限未知）':''}</div>`).join('')||'无';
+  const ev=(r.engine_evidence||[]).map(e=>`<div class="ev">引擎证据 ${esc(e.label)}：${esc(e.level)} 级，V5 命中=${esc(JSON.stringify(e.v5_hits))}，分歧=${esc(e.divergence)}</div>`).join('');
+  const unk=(r.unknown||[]).map(x=>`<div>未知：${esc(x)}</div>`).join('');
+  const init=(r.initial_actions||[]).map(a=>`<div>初始合法动作：${esc(a.type)} ${esc(a.name)} ${esc(a.eid||'')}</div>`).join('');
+  const outs=(r.outcomes_top||[]).map(o=>`<div>结果：深度${o.depth} 能力${o.cap_count} 场面[${esc(o.field.join('、'))}] 余手[${esc(o.remaining_hand.join('、'))}] 余手坑${o.retained_handtraps} 状态${esc(o.status)}</div>`).join('');
+  $('misc').innerHTML=`<div><b>${esc(r.outcome_summary)}</b></div>`+ev+unk+init+'<hr>'+outs;
+}
+async function doReplace(){
+  if(SEL<0||HAND.length!==5){ $('zh').textContent='先选中一张手牌。'; return; }
+  $('zh').textContent='替换分析中…';
+  try{
+    const r=await api('/api/replace',{...DECK,hand:HAND,index:SEL,new_cid:Number($('replSel').value)});
+    HAND=r.new_hand; renderHand();
+    if(r.analysis) renderResult(r.analysis); else $('zh').textContent=r.zh;
+    $('zh').textContent=r.zh+'\n\n'+$('zh').textContent;
+  }catch(e){ $('zh').innerHTML=`<span class="err">${esc(e.message)}</span>`; }
+}
+async function doDisable(){
+  if(SEL<0||HAND.length!==5){ $('zh').textContent='先选中一张手牌。'; return; }
+  $('zh').textContent='禁用效果对比中…';
+  try{
+    const r=await api('/api/disable',{...DECK,hand:HAND,cid:HAND[SEL],eid:Number($('eidSel').value)});
+    $('zh').textContent=r.zh+'\n\n原状态：'+JSON.stringify(r.before)+'\n禁用后：'+JSON.stringify(r.after);
+    $('misc').innerHTML=`<div class="ev">禁用效果对比：能力数 ${r.before.cap_count} → ${r.after.cap_count}，干扰 ${r.before.terminal} → ${r.after.terminal}，场面 ${r.before.field_count} → ${r.after.field_count}，可执行 ${r.before.effective} → ${r.after.effective}</div>`;
+  }catch(e){ $('zh').innerHTML=`<span class="err">${esc(e.message)}</span>`; }
+}
+boot();
+</script>
+</body>
+</html>

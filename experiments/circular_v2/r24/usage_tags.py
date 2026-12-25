@@ -76,7 +76,7 @@ def _record_uses(rec, uids):
                     out[src].add("protects_other_resources")
                 if eff.get("locks"):
                     out[src].add("restricts")
-        for u in (act.get("materials") or ()) + (act.get("tributes") or ()):
+        for u in list(act.get("materials") or ()) + list(act.get("tributes") or ()):
             if u in out:
                 out[u].add("provides_material")
         for m in (st.get("diff") or {}).get("moved") or ():
