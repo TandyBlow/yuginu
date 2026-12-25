@@ -1,0 +1,5711 @@
+{
+ "schema": "r255_mode_a_known_replay_v1",
+ "note": "known positive replay only; not counted in B/C/D",
+ "results": [
+  {
+   "name": "foolish_shaddoll",
+   "verified": 4,
+   "tactics": [
+    {
+     "plan": {
+      "start": [
+       81439173
+      ],
+      "cards": [
+       81439173,
+       4939890,
+       30328508
+      ],
+      "steps": [
+       {
+        "op": "activate",
+        "card": 81439173,
+        "effect": "e1",
+        "search": [
+         4939890
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 4939890,
+        "effect": "e2",
+        "search": [
+         30328508
+        ]
+       }
+      ],
+      "outcomes": [
+       {
+        "card": 81439173,
+        "eid": "e1",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 4939890,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       },
+       {
+        "card": 4939890,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "search",
+          "target": 30328508,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "search"
+        ],
+        "external": []
+       }
+      ],
+      "payoffs": [
+       "grave_setup",
+       "search"
+      ],
+      "deps": [
+       {
+        "from": 81439173,
+        "to": 4939890,
+        "via": "source_used"
+       },
+       {
+        "from": 81439173,
+        "to": 4939890,
+        "via": "trigger_TO_GRAVE"
+       }
+      ],
+      "external": [],
+      "support": [],
+      "support_log": [],
+      "hand_init": [
+       81439173
+      ],
+      "normal_used": false,
+      "depth": 2,
+      "prov": {
+       "4939890": [
+        81439173
+       ],
+       "30328508": [
+        4939890
+       ]
+      },
+      "zones": {
+       "hand": {
+        "30328508": 1
+       },
+       "deck": {
+        "81439173": 2,
+        "30328508": 2,
+        "4939890": 2
+       },
+       "grave": {
+        "4939890": 1,
+        "81439173": 1
+       },
+       "field": {},
+       "szone": {},
+       "extra": {},
+       "removed": {}
+      },
+      "n_steps": 2
+     },
+     "tactic": {
+      "schema": "r255_tactic_v1",
+      "id": "r255-3fd05d4073",
+      "cards": [
+       4939890,
+       30328508,
+       81439173
+      ],
+      "H": [
+       {
+        "slot": "hand",
+        "cid": 81439173,
+        "zone": "HAND",
+        "role": "opening"
+       }
+      ],
+      "D": [
+       {
+        "slot": "deck",
+        "cid": 30328508,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 4939890,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 81439173,
+        "count": 1,
+        "role": "required_or_target"
+       }
+      ],
+      "E": [],
+      "A": {
+       "steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          4939890
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 4939890,
+         "effect": "e2",
+         "search": [
+          30328508
+         ]
+        }
+       ]
+      },
+      "O": {
+       "outputs": [
+        {
+         "eid": "e1",
+         "source": 81439173,
+         "op": "send_to_grave",
+         "target": 4939890,
+         "from": "DECK",
+         "label": "送去墓地"
+        },
+        {
+         "eid": "e2",
+         "source": 4939890,
+         "op": "search",
+         "target": 30328508,
+         "from": "DECK",
+         "label": "卡组检索加入手卡"
+        }
+       ]
+      },
+      "L": {
+       "locks": [
+        {
+         "key": "4939890",
+         "cid": 4939890,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        }
+       ],
+       "limits": []
+      },
+      "X": [],
+      "components": [
+       {
+        "cid": 81439173,
+        "role": "start",
+        "zone": "HAND",
+        "when": [
+         1
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ]
+       },
+       {
+        "cid": 4939890,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         1,
+         2
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ]
+       },
+       {
+        "cid": 30328508,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         2
+        ],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "move_search"
+        ]
+       }
+      ],
+      "level": "T5",
+      "status": "engine_verified",
+      "engine": {
+       "ok": true,
+       "executed": true,
+       "unclosed_steps": 0,
+       "unclosed_opp": 0,
+       "mismatch": null,
+       "error": null,
+       "core_errors": [],
+       "checks": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": true
+       },
+       "checks_all": true,
+       "trace": [
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c81439173:2:0:d0",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/8/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c4939890@p0:1:9",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c4939890",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c30328508@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "to_ep",
+         "note": "idle_pass"
+        }
+       ],
+       "events": [
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 0
+        },
+        {
+         "kind": "chain_activate",
+         "code": 81439173,
+         "controller": 0,
+         "desc_code": 0
+        },
+        {
+         "kind": "move",
+         "code": 4939890,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 1024
+        },
+        {
+         "kind": "chain_activate",
+         "code": 4939890,
+         "controller": 0,
+         "desc_code": 4939890
+        },
+        {
+         "kind": "move",
+         "code": 30328508,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        }
+       ],
+       "zones": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          30328508
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          4939890
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "final": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          30328508
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          4939890
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "hand_sent": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "deck_snapshot": {
+        "main": [
+         549481,
+         549481,
+         549481,
+         756652,
+         756652,
+         756652,
+         1784619,
+         1784619,
+         1784619,
+         2118022,
+         2118022,
+         2118022,
+         2830619,
+         2830619,
+         2830619,
+         2863439,
+         2863439,
+         2863439,
+         2957055,
+         2957055,
+         2957055,
+         3134241,
+         3134241,
+         3134241,
+         3285552,
+         3285552,
+         3285552,
+         3606209,
+         3606209,
+         3606209,
+         3985011,
+         3985011,
+         3985011,
+         4939890,
+         5388481,
+         5388481,
+         5388481,
+         6367785,
+         30328508,
+         81439173
+        ],
+        "extra": []
+       },
+       "hand_initial": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "hand_required": [
+        81439173
+       ],
+       "fillers": [
+        {
+         "cid": 549481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 756652,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 1784619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2118022,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2830619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2863439,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2957055,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3134241,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3285552,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3606209,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3985011,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 5388481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 6367785,
+         "count": 1,
+         "role": "neutral_filler"
+        }
+       ],
+       "engine_steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          4939890
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 4939890,
+         "effect": "e2",
+         "search": [
+          30328508
+         ]
+        }
+       ]
+      },
+      "counterfactual": null,
+      "meta": {
+       "plan": {
+        "start": [
+         81439173
+        ],
+        "cards": [
+         81439173,
+         4939890,
+         30328508
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 81439173,
+          "effect": "e1",
+          "search": [
+           4939890
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 4939890,
+          "effect": "e2",
+          "search": [
+           30328508
+          ]
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 81439173,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 4939890,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 4939890,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "search",
+            "target": 30328508,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "search"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "grave_setup",
+         "search"
+        ],
+        "deps": [
+         {
+          "from": 81439173,
+          "to": 4939890,
+          "via": "source_used"
+         },
+         {
+          "from": 81439173,
+          "to": 4939890,
+          "via": "trigger_TO_GRAVE"
+         }
+        ],
+        "external": [],
+        "support": [],
+        "support_log": [],
+        "hand_init": [
+         81439173
+        ],
+        "normal_used": false,
+        "depth": 2,
+        "prov": {
+         "4939890": [
+          81439173
+         ],
+         "30328508": [
+          4939890
+         ]
+        },
+        "zones": {
+         "hand": {
+          "30328508": 1
+         },
+         "deck": {
+          "81439173": 2,
+          "30328508": 2,
+          "4939890": 2
+         },
+         "grave": {
+          "4939890": 1,
+          "81439173": 1
+         },
+         "field": {},
+         "szone": {},
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 2
+       },
+       "roles": {
+        "81439173": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ],
+        "4939890": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ],
+        "30328508": [
+         "deck_selected",
+         "move_search"
+        ]
+       },
+       "required_main": {
+        "81439173": 1,
+        "4939890": 1,
+        "30328508": 1
+       },
+       "required_extra": {},
+       "deck_size": 40,
+       "failures": [],
+       "host_incremental": null,
+       "support_log": [],
+       "checks": [
+        {
+         "id": "c1",
+         "kind": "chain_activated",
+         "cid": 81439173
+        },
+        {
+         "id": "c2",
+         "kind": "chain_activated",
+         "cid": 4939890
+        },
+        {
+         "id": "c3",
+         "kind": "in_grave",
+         "cid": 4939890
+        },
+        {
+         "id": "c4",
+         "kind": "not_in_initial_hand",
+         "cid": 4939890
+        },
+        {
+         "id": "c5",
+         "kind": "in_hand",
+         "cid": 30328508
+        },
+        {
+         "id": "c6",
+         "kind": "not_in_initial_hand",
+         "cid": 30328508
+        }
+       ]
+      }
+     },
+     "level": "T6",
+     "counterfactual": {
+      "removal": {
+       "status": "tested",
+       "tests": [
+        {
+         "cid": 4939890,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "plan_steps_unfinished",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": true,
+          "c5": false,
+          "c6": true
+         }
+        },
+        {
+         "cid": 30328508,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": true,
+         "failure": "expected_payoff_missing:c2,c5",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": true,
+          "c4": true,
+          "c5": false,
+          "c6": true
+         }
+        }
+       ],
+       "confirmed": true,
+       "components_removed_failing": [
+        4939890,
+        30328508
+       ],
+       "components_removed_still_passing": []
+      },
+      "substitutions": [
+       {
+        "alt": 14558127,
+        "works": false,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": false,
+         "c3": true,
+         "c4": true,
+         "c5": false,
+         "c6": true
+        }
+       },
+       {
+        "alt": 92079625,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       }
+      ],
+      "confirmed": true,
+      "substitute_works": [
+       {
+        "alt": 92079625,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "plan": {
+      "start": [
+       81439173
+      ],
+      "cards": [
+       81439173,
+       30328508,
+       4939890
+      ],
+      "steps": [
+       {
+        "op": "activate",
+        "card": 81439173,
+        "effect": "e1",
+        "search": [
+         30328508
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 30328508,
+        "effect": "e2",
+        "search": [
+         4939890
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 4939890,
+        "effect": "e2",
+        "search": [
+         30328508
+        ]
+       }
+      ],
+      "outcomes": [
+       {
+        "card": 81439173,
+        "eid": "e1",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 30328508,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       },
+       {
+        "card": 30328508,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 4939890,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       },
+       {
+        "card": 4939890,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "search",
+          "target": 30328508,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "search"
+        ],
+        "external": []
+       }
+      ],
+      "payoffs": [
+       "grave_setup",
+       "search"
+      ],
+      "deps": [
+       {
+        "from": 81439173,
+        "to": 30328508,
+        "via": "source_used"
+       },
+       {
+        "from": 81439173,
+        "to": 30328508,
+        "via": "trigger_TO_GRAVE"
+       },
+       {
+        "from": 30328508,
+        "to": 4939890,
+        "via": "source_used"
+       },
+       {
+        "from": 30328508,
+        "to": 4939890,
+        "via": "trigger_TO_GRAVE"
+       },
+       {
+        "from": 81439173,
+        "to": 4939890,
+        "via": "search"
+       }
+      ],
+      "external": [],
+      "support": [],
+      "support_log": [],
+      "hand_init": [
+       81439173
+      ],
+      "normal_used": false,
+      "depth": 3,
+      "prov": {
+       "30328508": [
+        4939890,
+        81439173
+       ],
+       "4939890": [
+        30328508
+       ]
+      },
+      "zones": {
+       "hand": {
+        "30328508": 1
+       },
+       "deck": {
+        "81439173": 2,
+        "30328508": 1,
+        "4939890": 2
+       },
+       "grave": {
+        "30328508": 1,
+        "81439173": 1,
+        "4939890": 1
+       },
+       "field": {},
+       "szone": {},
+       "extra": {},
+       "removed": {}
+      },
+      "n_steps": 3
+     },
+     "tactic": {
+      "schema": "r255_tactic_v1",
+      "id": "r255-22fbe8404d",
+      "cards": [
+       4939890,
+       30328508,
+       81439173
+      ],
+      "H": [
+       {
+        "slot": "hand",
+        "cid": 81439173,
+        "zone": "HAND",
+        "role": "opening"
+       }
+      ],
+      "D": [
+       {
+        "slot": "deck",
+        "cid": 30328508,
+        "count": 2,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 4939890,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 81439173,
+        "count": 1,
+        "role": "required_or_target"
+       }
+      ],
+      "E": [],
+      "A": {
+       "steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          30328508
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 30328508,
+         "effect": "e2",
+         "search": [
+          4939890
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 4939890,
+         "effect": "e2",
+         "search": [
+          30328508
+         ]
+        }
+       ]
+      },
+      "O": {
+       "outputs": [
+        {
+         "eid": "e1",
+         "source": 81439173,
+         "op": "send_to_grave",
+         "target": 30328508,
+         "from": "DECK",
+         "label": "送去墓地"
+        },
+        {
+         "eid": "e2",
+         "source": 30328508,
+         "op": "send_to_grave",
+         "target": 4939890,
+         "from": "DECK",
+         "label": "送去墓地"
+        },
+        {
+         "eid": "e2",
+         "source": 4939890,
+         "op": "search",
+         "target": 30328508,
+         "from": "DECK",
+         "label": "卡组检索加入手卡"
+        }
+       ]
+      },
+      "L": {
+       "locks": [
+        {
+         "key": "30328508",
+         "cid": 30328508,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        },
+        {
+         "key": "4939890",
+         "cid": 4939890,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        }
+       ],
+       "limits": []
+      },
+      "X": [],
+      "components": [
+       {
+        "cid": 81439173,
+        "role": "start",
+        "zone": "HAND",
+        "when": [
+         1
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ]
+       },
+       {
+        "cid": 30328508,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         1,
+         2,
+         3
+        ],
+        "consumed": false,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave",
+         "move_search"
+        ]
+       },
+       {
+        "cid": 4939890,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         2,
+         3
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ]
+       }
+      ],
+      "level": "T5",
+      "status": "engine_verified",
+      "engine": {
+       "ok": true,
+       "executed": true,
+       "unclosed_steps": 0,
+       "unclosed_opp": 0,
+       "mismatch": null,
+       "error": null,
+       "core_errors": [],
+       "checks": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": true,
+        "c7": true,
+        "c8": true,
+        "c9": true
+       },
+       "checks_all": true,
+       "trace": [
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c81439173:2:0:d0",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/8/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c30328508@p0:1:12",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c30328508",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c4939890@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c4939890",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c30328508@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "to_ep",
+         "note": "idle_pass"
+        }
+       ],
+       "events": [
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 0
+        },
+        {
+         "kind": "chain_activate",
+         "code": 81439173,
+         "controller": 0,
+         "desc_code": 0
+        },
+        {
+         "kind": "move",
+         "code": 30328508,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 1024
+        },
+        {
+         "kind": "chain_activate",
+         "code": 30328508,
+         "controller": 0,
+         "desc_code": 30328508
+        },
+        {
+         "kind": "move",
+         "code": 4939890,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "chain_activate",
+         "code": 4939890,
+         "controller": 0,
+         "desc_code": 4939890
+        },
+        {
+         "kind": "move",
+         "code": 30328508,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        }
+       ],
+       "zones": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          30328508
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          4939890,
+          30328508
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "final": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          30328508
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          4939890,
+          30328508
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "hand_sent": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "deck_snapshot": {
+        "main": [
+         549481,
+         549481,
+         549481,
+         756652,
+         756652,
+         756652,
+         1784619,
+         1784619,
+         1784619,
+         2118022,
+         2118022,
+         2118022,
+         2830619,
+         2830619,
+         2830619,
+         2863439,
+         2863439,
+         2863439,
+         2957055,
+         2957055,
+         2957055,
+         3134241,
+         3134241,
+         3134241,
+         3285552,
+         3285552,
+         3285552,
+         3606209,
+         3606209,
+         3606209,
+         3985011,
+         3985011,
+         3985011,
+         4939890,
+         5388481,
+         5388481,
+         5388481,
+         30328508,
+         30328508,
+         81439173
+        ],
+        "extra": []
+       },
+       "hand_initial": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "hand_required": [
+        81439173
+       ],
+       "fillers": [
+        {
+         "cid": 549481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 756652,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 1784619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2118022,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2830619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2863439,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2957055,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3134241,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3285552,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3606209,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3985011,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 5388481,
+         "count": 3,
+         "role": "neutral_filler"
+        }
+       ],
+       "engine_steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          30328508
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 30328508,
+         "effect": "e2",
+         "search": [
+          4939890
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 4939890,
+         "effect": "e2",
+         "search": [
+          30328508
+         ]
+        }
+       ]
+      },
+      "counterfactual": null,
+      "meta": {
+       "plan": {
+        "start": [
+         81439173
+        ],
+        "cards": [
+         81439173,
+         30328508,
+         4939890
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 81439173,
+          "effect": "e1",
+          "search": [
+           30328508
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 30328508,
+          "effect": "e2",
+          "search": [
+           4939890
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 4939890,
+          "effect": "e2",
+          "search": [
+           30328508
+          ]
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 81439173,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 30328508,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 30328508,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 4939890,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 4939890,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "search",
+            "target": 30328508,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "search"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "grave_setup",
+         "search"
+        ],
+        "deps": [
+         {
+          "from": 81439173,
+          "to": 30328508,
+          "via": "source_used"
+         },
+         {
+          "from": 81439173,
+          "to": 30328508,
+          "via": "trigger_TO_GRAVE"
+         },
+         {
+          "from": 30328508,
+          "to": 4939890,
+          "via": "source_used"
+         },
+         {
+          "from": 30328508,
+          "to": 4939890,
+          "via": "trigger_TO_GRAVE"
+         },
+         {
+          "from": 81439173,
+          "to": 4939890,
+          "via": "search"
+         }
+        ],
+        "external": [],
+        "support": [],
+        "support_log": [],
+        "hand_init": [
+         81439173
+        ],
+        "normal_used": false,
+        "depth": 3,
+        "prov": {
+         "30328508": [
+          4939890,
+          81439173
+         ],
+         "4939890": [
+          30328508
+         ]
+        },
+        "zones": {
+         "hand": {
+          "30328508": 1
+         },
+         "deck": {
+          "81439173": 2,
+          "30328508": 1,
+          "4939890": 2
+         },
+         "grave": {
+          "30328508": 1,
+          "81439173": 1,
+          "4939890": 1
+         },
+         "field": {},
+         "szone": {},
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 3
+       },
+       "roles": {
+        "81439173": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ],
+        "30328508": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave",
+         "move_search"
+        ],
+        "4939890": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ]
+       },
+       "required_main": {
+        "81439173": 1,
+        "30328508": 2,
+        "4939890": 1
+       },
+       "required_extra": {},
+       "deck_size": 40,
+       "failures": [],
+       "host_incremental": null,
+       "support_log": [],
+       "checks": [
+        {
+         "id": "c1",
+         "kind": "chain_activated",
+         "cid": 81439173
+        },
+        {
+         "id": "c2",
+         "kind": "chain_activated",
+         "cid": 30328508
+        },
+        {
+         "id": "c3",
+         "kind": "chain_activated",
+         "cid": 4939890
+        },
+        {
+         "id": "c4",
+         "kind": "in_grave",
+         "cid": 30328508
+        },
+        {
+         "id": "c5",
+         "kind": "not_in_initial_hand",
+         "cid": 30328508
+        },
+        {
+         "id": "c6",
+         "kind": "in_grave",
+         "cid": 4939890
+        },
+        {
+         "id": "c7",
+         "kind": "not_in_initial_hand",
+         "cid": 4939890
+        },
+        {
+         "id": "c8",
+         "kind": "in_hand",
+         "cid": 30328508
+        },
+        {
+         "id": "c9",
+         "kind": "not_in_initial_hand",
+         "cid": 30328508
+        }
+       ]
+      }
+     },
+     "level": "T6",
+     "counterfactual": {
+      "removal": {
+       "status": "tested",
+       "tests": [
+        {
+         "cid": 30328508,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "plan_steps_unfinished",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": false,
+          "c5": true,
+          "c6": false,
+          "c7": true,
+          "c8": false,
+          "c9": true
+         }
+        },
+        {
+         "cid": 4939890,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": true,
+         "failure": "expected_payoff_missing:c2,c3,c6,c8",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": true,
+          "c5": true,
+          "c6": false,
+          "c7": true,
+          "c8": false,
+          "c9": true
+         }
+        }
+       ],
+       "confirmed": true,
+       "components_removed_failing": [
+        30328508,
+        4939890
+       ],
+       "components_removed_still_passing": []
+      },
+      "substitutions": [
+       {
+        "alt": 14558127,
+        "works": false,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": false,
+         "c3": false,
+         "c4": true,
+         "c5": true,
+         "c6": false,
+         "c7": true,
+         "c8": false,
+         "c9": true
+        }
+       },
+       {
+        "alt": 92079625,
+        "works": false,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": false,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": false,
+         "c9": true
+        }
+       }
+      ],
+      "confirmed": true,
+      "substitute_works": []
+     }
+    },
+    {
+     "plan": {
+      "start": [
+       81439173
+      ],
+      "cards": [
+       81439173,
+       30328508,
+       3717252
+      ],
+      "steps": [
+       {
+        "op": "activate",
+        "card": 81439173,
+        "effect": "e1",
+        "search": [
+         30328508
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 30328508,
+        "effect": "e2",
+        "search": [
+         3717252
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 3717252,
+        "effect": "e2"
+       }
+      ],
+      "outcomes": [
+       {
+        "card": 81439173,
+        "eid": "e1",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 30328508,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       },
+       {
+        "card": 30328508,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 3717252,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       },
+       {
+        "card": 3717252,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "draw",
+          "count": 1
+         }
+        ],
+        "payoffs": [
+         "draw"
+        ],
+        "external": []
+       }
+      ],
+      "payoffs": [
+       "grave_setup",
+       "draw"
+      ],
+      "deps": [
+       {
+        "from": 81439173,
+        "to": 30328508,
+        "via": "source_used"
+       },
+       {
+        "from": 81439173,
+        "to": 30328508,
+        "via": "trigger_TO_GRAVE"
+       },
+       {
+        "from": 30328508,
+        "to": 3717252,
+        "via": "source_used"
+       },
+       {
+        "from": 30328508,
+        "to": 3717252,
+        "via": "trigger_TO_GRAVE"
+       }
+      ],
+      "external": [],
+      "support": [
+       {
+        "cid": 3717252,
+        "count": 1
+       }
+      ],
+      "support_log": [
+       {
+        "cid": 3717252,
+        "filter": {
+         "auto": true
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       }
+      ],
+      "hand_init": [
+       81439173
+      ],
+      "normal_used": false,
+      "depth": 3,
+      "prov": {
+       "30328508": [
+        81439173
+       ],
+       "3717252": [
+        30328508
+       ]
+      },
+      "zones": {
+       "hand": {},
+       "deck": {
+        "81439173": 2,
+        "30328508": 2,
+        "4939890": 3
+       },
+       "grave": {
+        "30328508": 1,
+        "81439173": 1,
+        "3717252": 1
+       },
+       "field": {},
+       "szone": {},
+       "extra": {},
+       "removed": {}
+      },
+      "n_steps": 3
+     },
+     "tactic": {
+      "schema": "r255_tactic_v1",
+      "id": "r255-61674f23b8",
+      "cards": [
+       3717252,
+       30328508,
+       81439173
+      ],
+      "H": [
+       {
+        "slot": "hand",
+        "cid": 81439173,
+        "zone": "HAND",
+        "role": "opening"
+       }
+      ],
+      "D": [
+       {
+        "slot": "deck",
+        "cid": 30328508,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 3717252,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 81439173,
+        "count": 1,
+        "role": "required_or_target"
+       }
+      ],
+      "E": [],
+      "A": {
+       "steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          30328508
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 30328508,
+         "effect": "e2",
+         "search": [
+          3717252
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 3717252,
+         "effect": "e2"
+        }
+       ]
+      },
+      "O": {
+       "outputs": [
+        {
+         "eid": "e1",
+         "source": 81439173,
+         "op": "send_to_grave",
+         "target": 30328508,
+         "from": "DECK",
+         "label": "送去墓地"
+        },
+        {
+         "eid": "e2",
+         "source": 30328508,
+         "op": "send_to_grave",
+         "target": 3717252,
+         "from": "DECK",
+         "label": "送去墓地"
+        },
+        {
+         "eid": "e2",
+         "source": 3717252,
+         "op": "draw",
+         "target": null,
+         "from": null,
+         "label": "抽卡"
+        }
+       ]
+      },
+      "L": {
+       "locks": [
+        {
+         "key": "30328508",
+         "cid": 30328508,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        },
+        {
+         "key": "3717252",
+         "cid": 3717252,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        }
+       ],
+       "limits": []
+      },
+      "X": [],
+      "components": [
+       {
+        "cid": 81439173,
+        "role": "start",
+        "zone": "HAND",
+        "when": [
+         1
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ]
+       },
+       {
+        "cid": 30328508,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         1,
+         2
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ]
+       },
+       {
+        "cid": 3717252,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         2,
+         3
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave",
+         "auto_completed_support"
+        ]
+       }
+      ],
+      "level": "T5",
+      "status": "engine_verified",
+      "engine": {
+       "ok": true,
+       "executed": true,
+       "unclosed_steps": 0,
+       "unclosed_opp": 0,
+       "mismatch": null,
+       "error": null,
+       "core_errors": [],
+       "checks": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": true,
+        "c7": true
+       },
+       "checks_all": true,
+       "trace": [
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c81439173:2:0:d0",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/8/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c30328508@p0:1:12",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c30328508",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c3717252@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c3717252",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "to_ep",
+         "note": "idle_pass"
+        }
+       ],
+       "events": [
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 0
+        },
+        {
+         "kind": "chain_activate",
+         "code": 81439173,
+         "controller": 0,
+         "desc_code": 0
+        },
+        {
+         "kind": "move",
+         "code": 30328508,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "move",
+         "code": 81439173,
+         "reason": 1024
+        },
+        {
+         "kind": "chain_activate",
+         "code": 30328508,
+         "controller": 0,
+         "desc_code": 30328508
+        },
+        {
+         "kind": "move",
+         "code": 3717252,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "chain_activate",
+         "code": 3717252,
+         "controller": 0,
+         "desc_code": 3717252
+        },
+        {
+         "kind": "draw",
+         "player": 0,
+         "count": 1
+        },
+        {
+         "kind": "chain_solved"
+        }
+       ],
+       "zones": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          6367785
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          3717252,
+          30328508
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "final": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          756652,
+          6367785
+         ],
+         "mzone": [],
+         "szone": [],
+         "grave": [
+          81439173,
+          3717252,
+          30328508
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "hand_sent": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "deck_snapshot": {
+        "main": [
+         549481,
+         549481,
+         549481,
+         756652,
+         756652,
+         756652,
+         1784619,
+         1784619,
+         1784619,
+         2118022,
+         2118022,
+         2118022,
+         2830619,
+         2830619,
+         2830619,
+         2863439,
+         2863439,
+         2863439,
+         2957055,
+         2957055,
+         2957055,
+         3134241,
+         3134241,
+         3134241,
+         3285552,
+         3285552,
+         3285552,
+         3606209,
+         3606209,
+         3606209,
+         3717252,
+         3985011,
+         3985011,
+         3985011,
+         5388481,
+         5388481,
+         5388481,
+         6367785,
+         30328508,
+         81439173
+        ],
+        "extra": []
+       },
+       "hand_initial": [
+        81439173,
+        549481,
+        549481,
+        549481,
+        756652
+       ],
+       "hand_required": [
+        81439173
+       ],
+       "fillers": [
+        {
+         "cid": 549481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 756652,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 1784619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2118022,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2830619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2863439,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2957055,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3134241,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3285552,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3606209,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3985011,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 5388481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 6367785,
+         "count": 1,
+         "role": "neutral_filler"
+        }
+       ],
+       "engine_steps": [
+        {
+         "op": "activate",
+         "card": 81439173,
+         "effect": "e1",
+         "search": [
+          30328508
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 30328508,
+         "effect": "e2",
+         "search": [
+          3717252
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 3717252,
+         "effect": "e2"
+        }
+       ]
+      },
+      "counterfactual": null,
+      "meta": {
+       "plan": {
+        "start": [
+         81439173
+        ],
+        "cards": [
+         81439173,
+         30328508,
+         3717252
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 81439173,
+          "effect": "e1",
+          "search": [
+           30328508
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 30328508,
+          "effect": "e2",
+          "search": [
+           3717252
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 3717252,
+          "effect": "e2"
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 81439173,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 30328508,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 30328508,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 3717252,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 3717252,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "draw",
+            "count": 1
+           }
+          ],
+          "payoffs": [
+           "draw"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "grave_setup",
+         "draw"
+        ],
+        "deps": [
+         {
+          "from": 81439173,
+          "to": 30328508,
+          "via": "source_used"
+         },
+         {
+          "from": 81439173,
+          "to": 30328508,
+          "via": "trigger_TO_GRAVE"
+         },
+         {
+          "from": 30328508,
+          "to": 3717252,
+          "via": "source_used"
+         },
+         {
+          "from": 30328508,
+          "to": 3717252,
+          "via": "trigger_TO_GRAVE"
+         }
+        ],
+        "external": [],
+        "support": [
+         {
+          "cid": 3717252,
+          "count": 1
+         }
+        ],
+        "support_log": [
+         {
+          "cid": 3717252,
+          "filter": {
+           "auto": true
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         }
+        ],
+        "hand_init": [
+         81439173
+        ],
+        "normal_used": false,
+        "depth": 3,
+        "prov": {
+         "30328508": [
+          81439173
+         ],
+         "3717252": [
+          30328508
+         ]
+        },
+        "zones": {
+         "hand": {},
+         "deck": {
+          "81439173": 2,
+          "30328508": 2,
+          "4939890": 3
+         },
+         "grave": {
+          "30328508": 1,
+          "81439173": 1,
+          "3717252": 1
+         },
+         "field": {},
+         "szone": {},
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 3
+       },
+       "roles": {
+        "81439173": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ],
+        "30328508": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave"
+        ],
+        "3717252": [
+         "deck_selected",
+         "trigger_effect",
+         "move_send_to_grave",
+         "auto_completed_support"
+        ]
+       },
+       "required_main": {
+        "81439173": 1,
+        "30328508": 1,
+        "3717252": 1
+       },
+       "required_extra": {},
+       "deck_size": 40,
+       "failures": [],
+       "host_incremental": null,
+       "support_log": [
+        {
+         "cid": 3717252,
+         "filter": {
+          "auto": true
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        }
+       ],
+       "checks": [
+        {
+         "id": "c1",
+         "kind": "chain_activated",
+         "cid": 81439173
+        },
+        {
+         "id": "c2",
+         "kind": "chain_activated",
+         "cid": 30328508
+        },
+        {
+         "id": "c3",
+         "kind": "chain_activated",
+         "cid": 3717252
+        },
+        {
+         "id": "c4",
+         "kind": "in_grave",
+         "cid": 30328508
+        },
+        {
+         "id": "c5",
+         "kind": "not_in_initial_hand",
+         "cid": 30328508
+        },
+        {
+         "id": "c6",
+         "kind": "in_grave",
+         "cid": 3717252
+        },
+        {
+         "id": "c7",
+         "kind": "not_in_initial_hand",
+         "cid": 3717252
+        }
+       ]
+      }
+     },
+     "level": "T6",
+     "counterfactual": {
+      "removal": {
+       "status": "tested",
+       "tests": [
+        {
+         "cid": 30328508,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "plan_steps_unfinished",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": false,
+          "c5": true,
+          "c6": false,
+          "c7": true
+         }
+        },
+        {
+         "cid": 3717252,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": true,
+         "failure": "expected_payoff_missing:c2,c3,c6",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": true,
+          "c5": true,
+          "c6": false,
+          "c7": true
+         }
+        }
+       ],
+       "confirmed": true,
+       "components_removed_failing": [
+        30328508,
+        3717252
+       ],
+       "components_removed_still_passing": []
+      },
+      "substitutions": [
+       {
+        "alt": 14558127,
+        "works": false,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": false,
+         "c3": false,
+         "c4": true,
+         "c5": true,
+         "c6": false,
+         "c7": true
+        }
+       },
+       {
+        "alt": 92079625,
+        "works": false,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": false,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true
+        }
+       }
+      ],
+      "confirmed": true,
+      "substitute_works": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "one_for_one_shadow_mist",
+   "verified": 2,
+   "tactics": [
+    {
+     "plan": {
+      "start": [
+       2295440
+      ],
+      "cards": [
+       2295440,
+       50720316,
+       70703416,
+       9411399,
+       9396662,
+       18094166
+      ],
+      "steps": [
+       {
+        "op": "activate",
+        "card": 2295440,
+        "effect": "e1",
+        "costs": [
+         {
+          "cid": 50720316,
+          "zone": "HAND"
+         }
+        ],
+        "search": [
+         70703416
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 50720316,
+        "effect": "e2",
+        "search": [
+         9411399
+        ]
+       },
+       {
+        "op": "activate",
+        "card": 70703416,
+        "effect": "e3",
+        "search": [
+         9396662
+        ]
+       }
+      ],
+      "outcomes": [
+       {
+        "card": 2295440,
+        "eid": "e1",
+        "moves": [
+         {
+          "op": "summon_deck",
+          "target": 70703416,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "deck_summon"
+        ],
+        "external": []
+       },
+       {
+        "card": 50720316,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "search",
+          "target": 9411399,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "search"
+        ],
+        "external": []
+       },
+       {
+        "card": 70703416,
+        "eid": "e3",
+        "moves": [
+         {
+          "op": "send_to_grave",
+          "target": 9396662,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "grave_setup"
+        ],
+        "external": []
+       }
+      ],
+      "payoffs": [
+       "deck_summon",
+       "search",
+       "grave_setup"
+      ],
+      "deps": [
+       {
+        "from": 2295440,
+        "to": 50720316,
+        "via": "trigger_TO_GRAVE"
+       },
+       {
+        "from": 2295440,
+        "to": 70703416,
+        "via": "source_used"
+       }
+      ],
+      "external": [],
+      "support": [
+       {
+        "cid": 9396662,
+        "count": 1
+       },
+       {
+        "cid": 9411399,
+        "count": 1
+       },
+       {
+        "cid": 18094166,
+        "count": 1
+       },
+       {
+        "cid": 70703416,
+        "count": 1
+       }
+      ],
+      "support_log": [
+       {
+        "cid": 70703416,
+        "filter": {
+         "auto": true
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       },
+       {
+        "cid": 18094166,
+        "filter": {
+         "type_groups": [
+          {
+           "mask": 1,
+           "names": [
+            "TYPE_MONSTER"
+           ],
+           "all": false
+          }
+         ],
+         "race_groups": [],
+         "attr_groups": [],
+         "setcards": [
+          8
+         ],
+         "codes": [],
+         "not_codes": [
+          50720316
+         ],
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "level_min": null,
+         "level_max": null,
+         "level_eq": null,
+         "rank_min": null,
+         "rank_max": null,
+         "rank_eq": null,
+         "link_min": null,
+         "link_max": null,
+         "link_eq": null,
+         "attack_min": null,
+         "attack_max": null,
+         "defense_min": null,
+         "defense_max": null,
+         "tuner": null,
+         "faceup": null,
+         "locations": [],
+         "seq_eq": null,
+         "wrapped": null,
+         "negated": [
+          50720316
+         ],
+         "or_groups": [],
+         "raw": [],
+         "unmodeled": []
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       },
+       {
+        "cid": 9411399,
+        "filter": {
+         "auto": true
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       },
+       {
+        "cid": 9396662,
+        "filter": {
+         "type_groups": [],
+         "race_groups": [],
+         "attr_groups": [],
+         "setcards": [
+          47
+         ],
+         "codes": [],
+         "not_codes": [],
+         "abilities": [
+          "IsAbleToGrave"
+         ],
+         "level_min": null,
+         "level_max": 3,
+         "level_eq": null,
+         "rank_min": null,
+         "rank_max": null,
+         "rank_eq": null,
+         "link_min": null,
+         "link_max": null,
+         "link_eq": null,
+         "attack_min": null,
+         "attack_max": null,
+         "defense_min": null,
+         "defense_max": null,
+         "tuner": null,
+         "faceup": null,
+         "locations": [],
+         "seq_eq": null,
+         "wrapped": null,
+         "negated": [],
+         "or_groups": [],
+         "raw": [],
+         "unmodeled": []
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       }
+      ],
+      "hand_init": [
+       2295440,
+       50720316
+      ],
+      "normal_used": false,
+      "depth": 3,
+      "prov": {
+       "70703416": [
+        2295440
+       ],
+       "9411399": [
+        50720316
+       ],
+       "9396662": [
+        70703416
+       ]
+      },
+      "zones": {
+       "hand": {
+        "9411399": 1
+       },
+       "deck": {
+        "2295440": 2,
+        "50720316": 2,
+        "18094166": 1
+       },
+       "grave": {
+        "50720316": 1,
+        "2295440": 1,
+        "9396662": 1
+       },
+       "field": {
+        "70703416": 1
+       },
+       "szone": {},
+       "extra": {},
+       "removed": {}
+      },
+      "n_steps": 3
+     },
+     "tactic": {
+      "schema": "r255_tactic_v1",
+      "id": "r255-644d9a533e",
+      "cards": [
+       2295440,
+       9396662,
+       9411399,
+       18094166,
+       50720316,
+       70703416
+      ],
+      "H": [
+       {
+        "slot": "hand",
+        "cid": 2295440,
+        "zone": "HAND",
+        "role": "opening"
+       },
+       {
+        "slot": "hand",
+        "cid": 50720316,
+        "zone": "HAND",
+        "role": "opening"
+       }
+      ],
+      "D": [
+       {
+        "slot": "deck",
+        "cid": 2295440,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 50720316,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 70703416,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 9396662,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 9411399,
+        "count": 1,
+        "role": "required_or_target"
+       }
+      ],
+      "E": [],
+      "A": {
+       "steps": [
+        {
+         "op": "activate",
+         "card": 2295440,
+         "effect": "e1",
+         "costs": [
+          {
+           "cid": 50720316,
+           "zone": "HAND"
+          }
+         ],
+         "search": [
+          70703416
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 50720316,
+         "effect": "e2",
+         "search": [
+          9411399
+         ]
+        },
+        {
+         "op": "activate",
+         "card": 70703416,
+         "effect": "e3",
+         "search": [
+          9396662
+         ]
+        }
+       ]
+      },
+      "O": {
+       "outputs": [
+        {
+         "eid": "e1",
+         "source": 2295440,
+         "op": "summon_deck",
+         "target": 70703416,
+         "from": "DECK",
+         "label": "卡组特殊召唤"
+        },
+        {
+         "eid": "e2",
+         "source": 50720316,
+         "op": "search",
+         "target": 9411399,
+         "from": "DECK",
+         "label": "卡组检索加入手卡"
+        },
+        {
+         "eid": "e3",
+         "source": 70703416,
+         "op": "send_to_grave",
+         "target": 9396662,
+         "from": "DECK",
+         "label": "送去墓地"
+        }
+       ]
+      },
+      "L": {
+       "locks": [
+        {
+         "key": "50720316",
+         "cid": 50720316,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        },
+        {
+         "key": "70703416",
+         "cid": 70703416,
+         "eid": "e3",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        }
+       ],
+       "limits": []
+      },
+      "X": [],
+      "components": [
+       {
+        "cid": 2295440,
+        "role": "start",
+        "zone": "HAND",
+        "when": [
+         1
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ]
+       },
+       {
+        "cid": 50720316,
+        "role": "cost",
+        "zone": "HAND",
+        "when": [
+         2
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "opening_hand",
+         "cost",
+         "trigger_effect"
+        ]
+       },
+       {
+        "cid": 70703416,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         1,
+         3
+        ],
+        "consumed": false,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "activate_effect",
+         "move_summon_deck",
+         "auto_completed_support"
+        ]
+       },
+       {
+        "cid": 9411399,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         2
+        ],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "move_search",
+         "auto_completed_support"
+        ]
+       },
+       {
+        "cid": 9396662,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         3
+        ],
+        "consumed": true,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "move_send_to_grave",
+         "auto_completed_support"
+        ]
+       },
+       {
+        "cid": 18094166,
+        "role": "auto_completed_support",
+        "zone": "DECK",
+        "when": [],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "auto_completed_support"
+        ]
+       }
+      ],
+      "level": "T5",
+      "status": "engine_verified",
+      "engine": {
+       "ok": true,
+       "executed": true,
+       "unclosed_steps": 0,
+       "unclosed_opp": 0,
+       "mismatch": null,
+       "error": null,
+       "core_errors": [],
+       "checks": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": true,
+        "c7": true,
+        "c8": true,
+        "c9": true
+       },
+       "checks_all": true,
+       "trace": [
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c2295440:2:0:d0",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/8/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c50720316@p0:2:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c70703416@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/4/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_POSITION",
+         "label": "position:1",
+         "note": "position"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c50720316",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c9411399@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c70703416:4:0:d1131254656",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c9396662@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "to_ep",
+         "note": "idle_pass"
+        }
+       ],
+       "events": [
+        {
+         "kind": "move",
+         "code": 2295440,
+         "reason": 0
+        },
+        {
+         "kind": "chain_activate",
+         "code": 2295440,
+         "controller": 0,
+         "desc_code": 0
+        },
+        {
+         "kind": "move",
+         "code": 50720316,
+         "reason": 128
+        },
+        {
+         "kind": "move",
+         "code": 70703416,
+         "reason": 2048
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "move",
+         "code": 2295440,
+         "reason": 1024
+        },
+        {
+         "kind": "chain_activate",
+         "code": 50720316,
+         "controller": 0,
+         "desc_code": 50720316
+        },
+        {
+         "kind": "move",
+         "code": 9411399,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "chain_activate",
+         "code": 70703416,
+         "controller": 0,
+         "desc_code": 70703416
+        },
+        {
+         "kind": "move",
+         "code": 9396662,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        }
+       ],
+       "zones": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          9411399
+         ],
+         "mzone": [
+          70703416
+         ],
+         "szone": [],
+         "grave": [
+          2295440,
+          50720316,
+          9396662
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "final": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          9411399
+         ],
+         "mzone": [
+          70703416
+         ],
+         "szone": [],
+         "grave": [
+          2295440,
+          50720316,
+          9396662
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "hand_sent": [
+        2295440,
+        50720316,
+        549481,
+        549481,
+        549481
+       ],
+       "deck_snapshot": {
+        "main": [
+         549481,
+         549481,
+         549481,
+         756652,
+         756652,
+         756652,
+         1784619,
+         1784619,
+         1784619,
+         2118022,
+         2118022,
+         2118022,
+         2295440,
+         2830619,
+         2830619,
+         2830619,
+         2863439,
+         2863439,
+         2863439,
+         2957055,
+         2957055,
+         2957055,
+         3134241,
+         3134241,
+         3134241,
+         3285552,
+         3285552,
+         3285552,
+         3606209,
+         3606209,
+         3606209,
+         3985011,
+         3985011,
+         3985011,
+         5388481,
+         5388481,
+         9396662,
+         9411399,
+         50720316,
+         70703416
+        ],
+        "extra": []
+       },
+       "hand_initial": [
+        2295440,
+        50720316,
+        549481,
+        549481,
+        549481
+       ],
+       "hand_required": [
+        2295440,
+        50720316
+       ],
+       "fillers": [
+        {
+         "cid": 549481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 756652,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 1784619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2118022,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2830619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2863439,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2957055,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3134241,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3285552,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3606209,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3985011,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 5388481,
+         "count": 2,
+         "role": "neutral_filler"
+        }
+       ],
+       "engine_steps": [
+        {
+         "op": "activate",
+         "card": 2295440,
+         "effect": "e1",
+         "costs": [
+          {
+           "cid": 50720316,
+           "zone": "HAND"
+          }
+         ],
+         "search": [
+          70703416
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 50720316,
+         "effect": "e2",
+         "search": [
+          9411399
+         ]
+        },
+        {
+         "op": "activate",
+         "card": 70703416,
+         "effect": "e3",
+         "search": [
+          9396662
+         ]
+        }
+       ]
+      },
+      "counterfactual": null,
+      "meta": {
+       "plan": {
+        "start": [
+         2295440
+        ],
+        "cards": [
+         2295440,
+         50720316,
+         70703416,
+         9411399,
+         9396662,
+         18094166
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 2295440,
+          "effect": "e1",
+          "costs": [
+           {
+            "cid": 50720316,
+            "zone": "HAND"
+           }
+          ],
+          "search": [
+           70703416
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 50720316,
+          "effect": "e2",
+          "search": [
+           9411399
+          ]
+         },
+         {
+          "op": "activate",
+          "card": 70703416,
+          "effect": "e3",
+          "search": [
+           9396662
+          ]
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 2295440,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "summon_deck",
+            "target": 70703416,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "deck_summon"
+          ],
+          "external": []
+         },
+         {
+          "card": 50720316,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "search",
+            "target": 9411399,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "search"
+          ],
+          "external": []
+         },
+         {
+          "card": 70703416,
+          "eid": "e3",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 9396662,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "deck_summon",
+         "search",
+         "grave_setup"
+        ],
+        "deps": [
+         {
+          "from": 2295440,
+          "to": 50720316,
+          "via": "trigger_TO_GRAVE"
+         },
+         {
+          "from": 2295440,
+          "to": 70703416,
+          "via": "source_used"
+         }
+        ],
+        "external": [],
+        "support": [
+         {
+          "cid": 9396662,
+          "count": 1
+         },
+         {
+          "cid": 9411399,
+          "count": 1
+         },
+         {
+          "cid": 18094166,
+          "count": 1
+         },
+         {
+          "cid": 70703416,
+          "count": 1
+         }
+        ],
+        "support_log": [
+         {
+          "cid": 70703416,
+          "filter": {
+           "auto": true
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         },
+         {
+          "cid": 18094166,
+          "filter": {
+           "type_groups": [
+            {
+             "mask": 1,
+             "names": [
+              "TYPE_MONSTER"
+             ],
+             "all": false
+            }
+           ],
+           "race_groups": [],
+           "attr_groups": [],
+           "setcards": [
+            8
+           ],
+           "codes": [],
+           "not_codes": [
+            50720316
+           ],
+           "abilities": [
+            "IsAbleToHand"
+           ],
+           "level_min": null,
+           "level_max": null,
+           "level_eq": null,
+           "rank_min": null,
+           "rank_max": null,
+           "rank_eq": null,
+           "link_min": null,
+           "link_max": null,
+           "link_eq": null,
+           "attack_min": null,
+           "attack_max": null,
+           "defense_min": null,
+           "defense_max": null,
+           "tuner": null,
+           "faceup": null,
+           "locations": [],
+           "seq_eq": null,
+           "wrapped": null,
+           "negated": [
+            50720316
+           ],
+           "or_groups": [],
+           "raw": [],
+           "unmodeled": []
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         },
+         {
+          "cid": 9411399,
+          "filter": {
+           "auto": true
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         },
+         {
+          "cid": 9396662,
+          "filter": {
+           "type_groups": [],
+           "race_groups": [],
+           "attr_groups": [],
+           "setcards": [
+            47
+           ],
+           "codes": [],
+           "not_codes": [],
+           "abilities": [
+            "IsAbleToGrave"
+           ],
+           "level_min": null,
+           "level_max": 3,
+           "level_eq": null,
+           "rank_min": null,
+           "rank_max": null,
+           "rank_eq": null,
+           "link_min": null,
+           "link_max": null,
+           "link_eq": null,
+           "attack_min": null,
+           "attack_max": null,
+           "defense_min": null,
+           "defense_max": null,
+           "tuner": null,
+           "faceup": null,
+           "locations": [],
+           "seq_eq": null,
+           "wrapped": null,
+           "negated": [],
+           "or_groups": [],
+           "raw": [],
+           "unmodeled": []
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         }
+        ],
+        "hand_init": [
+         2295440,
+         50720316
+        ],
+        "normal_used": false,
+        "depth": 3,
+        "prov": {
+         "70703416": [
+          2295440
+         ],
+         "9411399": [
+          50720316
+         ],
+         "9396662": [
+          70703416
+         ]
+        },
+        "zones": {
+         "hand": {
+          "9411399": 1
+         },
+         "deck": {
+          "2295440": 2,
+          "50720316": 2,
+          "18094166": 1
+         },
+         "grave": {
+          "50720316": 1,
+          "2295440": 1,
+          "9396662": 1
+         },
+         "field": {
+          "70703416": 1
+         },
+         "szone": {},
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 3
+       },
+       "roles": {
+        "2295440": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ],
+        "50720316": [
+         "opening_hand",
+         "cost",
+         "trigger_effect"
+        ],
+        "70703416": [
+         "deck_selected",
+         "activate_effect",
+         "move_summon_deck",
+         "auto_completed_support"
+        ],
+        "9411399": [
+         "deck_selected",
+         "move_search",
+         "auto_completed_support"
+        ],
+        "9396662": [
+         "deck_selected",
+         "move_send_to_grave",
+         "auto_completed_support"
+        ],
+        "18094166": [
+         "auto_completed_support"
+        ]
+       },
+       "required_main": {
+        "2295440": 1,
+        "50720316": 1,
+        "70703416": 1,
+        "9411399": 1,
+        "9396662": 1
+       },
+       "required_extra": {},
+       "deck_size": 40,
+       "failures": [],
+       "host_incremental": null,
+       "support_log": [
+        {
+         "cid": 70703416,
+         "filter": {
+          "auto": true
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        },
+        {
+         "cid": 18094166,
+         "filter": {
+          "type_groups": [
+           {
+            "mask": 1,
+            "names": [
+             "TYPE_MONSTER"
+            ],
+            "all": false
+           }
+          ],
+          "race_groups": [],
+          "attr_groups": [],
+          "setcards": [
+           8
+          ],
+          "codes": [],
+          "not_codes": [
+           50720316
+          ],
+          "abilities": [
+           "IsAbleToHand"
+          ],
+          "level_min": null,
+          "level_max": null,
+          "level_eq": null,
+          "rank_min": null,
+          "rank_max": null,
+          "rank_eq": null,
+          "link_min": null,
+          "link_max": null,
+          "link_eq": null,
+          "attack_min": null,
+          "attack_max": null,
+          "defense_min": null,
+          "defense_max": null,
+          "tuner": null,
+          "faceup": null,
+          "locations": [],
+          "seq_eq": null,
+          "wrapped": null,
+          "negated": [
+           50720316
+          ],
+          "or_groups": [],
+          "raw": [],
+          "unmodeled": []
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        },
+        {
+         "cid": 9411399,
+         "filter": {
+          "auto": true
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        },
+        {
+         "cid": 9396662,
+         "filter": {
+          "type_groups": [],
+          "race_groups": [],
+          "attr_groups": [],
+          "setcards": [
+           47
+          ],
+          "codes": [],
+          "not_codes": [],
+          "abilities": [
+           "IsAbleToGrave"
+          ],
+          "level_min": null,
+          "level_max": 3,
+          "level_eq": null,
+          "rank_min": null,
+          "rank_max": null,
+          "rank_eq": null,
+          "link_min": null,
+          "link_max": null,
+          "link_eq": null,
+          "attack_min": null,
+          "attack_max": null,
+          "defense_min": null,
+          "defense_max": null,
+          "tuner": null,
+          "faceup": null,
+          "locations": [],
+          "seq_eq": null,
+          "wrapped": null,
+          "negated": [],
+          "or_groups": [],
+          "raw": [],
+          "unmodeled": []
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        }
+       ],
+       "checks": [
+        {
+         "id": "c1",
+         "kind": "chain_activated",
+         "cid": 2295440
+        },
+        {
+         "id": "c2",
+         "kind": "chain_activated",
+         "cid": 50720316
+        },
+        {
+         "id": "c3",
+         "kind": "chain_activated",
+         "cid": 70703416
+        },
+        {
+         "id": "c4",
+         "kind": "in_field",
+         "cid": 70703416
+        },
+        {
+         "id": "c5",
+         "kind": "not_in_initial_hand",
+         "cid": 70703416
+        },
+        {
+         "id": "c6",
+         "kind": "in_hand",
+         "cid": 9411399
+        },
+        {
+         "id": "c7",
+         "kind": "not_in_initial_hand",
+         "cid": 9411399
+        },
+        {
+         "id": "c8",
+         "kind": "in_grave",
+         "cid": 9396662
+        },
+        {
+         "id": "c9",
+         "kind": "not_in_initial_hand",
+         "cid": 9396662
+        }
+       ]
+      }
+     },
+     "level": "T6",
+     "counterfactual": {
+      "removal": {
+       "status": "tested",
+       "tests": [
+        {
+         "cid": 50720316,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "plan_steps_unfinished",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": false,
+          "c4": true,
+          "c5": true,
+          "c6": false,
+          "c7": true,
+          "c8": false,
+          "c9": true
+         }
+        },
+        {
+         "cid": 70703416,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "engine_plan_step_not_offered",
+         "mismatch": "plan_step_not_offered",
+         "checks": {
+          "c1": false,
+          "c2": false,
+          "c3": false,
+          "c4": false,
+          "c5": true,
+          "c6": false,
+          "c7": true,
+          "c8": false,
+          "c9": true
+         }
+        },
+        {
+         "cid": 9411399,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": true,
+         "failure": "expected_payoff_missing:c2,c6",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": true,
+          "c4": true,
+          "c5": true,
+          "c6": false,
+          "c7": true,
+          "c8": true,
+          "c9": true
+         }
+        },
+        {
+         "cid": 9396662,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "engine_plan_step_not_offered",
+         "mismatch": "plan_step_not_offered",
+         "checks": {
+          "c1": true,
+          "c2": true,
+          "c3": false,
+          "c4": true,
+          "c5": true,
+          "c6": true,
+          "c7": true,
+          "c8": false,
+          "c9": true
+         }
+        },
+        {
+         "cid": 18094166,
+         "removed": true,
+         "counterfactual_fails": false,
+         "variant_passed": true,
+         "executed": true,
+         "failure": null,
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true,
+          "c6": true,
+          "c7": true,
+          "c8": true,
+          "c9": true
+         }
+        }
+       ],
+       "confirmed": true,
+       "components_removed_failing": [
+        50720316,
+        70703416,
+        9411399,
+        9396662
+       ],
+       "components_removed_still_passing": [
+        18094166
+       ]
+      },
+      "substitutions": [
+       {
+        "alt": 94145021,
+        "works": false,
+        "executed": false,
+        "mismatch": "plan_step_not_offered",
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": false,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": false,
+         "c9": true
+        }
+       },
+       {
+        "alt": 22865492,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": true,
+         "c9": true
+        }
+       },
+       {
+        "alt": 23950192,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": true,
+         "c9": true
+        }
+       }
+      ],
+      "confirmed": true,
+      "substitute_works": [
+       {
+        "alt": 22865492,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": true,
+         "c9": true
+        }
+       },
+       {
+        "alt": 23950192,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true,
+         "c7": true,
+         "c8": true,
+         "c9": true
+        }
+       }
+      ]
+     }
+    },
+    {
+     "plan": {
+      "start": [
+       2295440
+      ],
+      "cards": [
+       2295440,
+       50720316,
+       70703416,
+       9411399,
+       18094166
+      ],
+      "steps": [
+       {
+        "op": "activate",
+        "card": 2295440,
+        "effect": "e1",
+        "costs": [
+         {
+          "cid": 50720316,
+          "zone": "HAND"
+         }
+        ],
+        "search": [
+         70703416
+        ]
+       },
+       {
+        "op": "trigger",
+        "card": 50720316,
+        "effect": "e2",
+        "search": [
+         9411399
+        ]
+       }
+      ],
+      "outcomes": [
+       {
+        "card": 2295440,
+        "eid": "e1",
+        "moves": [
+         {
+          "op": "summon_deck",
+          "target": 70703416,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "deck_summon"
+        ],
+        "external": []
+       },
+       {
+        "card": 50720316,
+        "eid": "e2",
+        "moves": [
+         {
+          "op": "search",
+          "target": 9411399,
+          "from": "DECK"
+         }
+        ],
+        "payoffs": [
+         "search"
+        ],
+        "external": []
+       }
+      ],
+      "payoffs": [
+       "deck_summon",
+       "search"
+      ],
+      "deps": [
+       {
+        "from": 2295440,
+        "to": 50720316,
+        "via": "trigger_TO_GRAVE"
+       }
+      ],
+      "external": [],
+      "support": [
+       {
+        "cid": 9411399,
+        "count": 1
+       },
+       {
+        "cid": 18094166,
+        "count": 1
+       },
+       {
+        "cid": 70703416,
+        "count": 1
+       }
+      ],
+      "support_log": [
+       {
+        "cid": 70703416,
+        "filter": {
+         "auto": true
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       },
+       {
+        "cid": 18094166,
+        "filter": {
+         "type_groups": [
+          {
+           "mask": 1,
+           "names": [
+            "TYPE_MONSTER"
+           ],
+           "all": false
+          }
+         ],
+         "race_groups": [],
+         "attr_groups": [],
+         "setcards": [
+          8
+         ],
+         "codes": [],
+         "not_codes": [
+          50720316
+         ],
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "level_min": null,
+         "level_max": null,
+         "level_eq": null,
+         "rank_min": null,
+         "rank_max": null,
+         "rank_eq": null,
+         "link_min": null,
+         "link_max": null,
+         "link_eq": null,
+         "attack_min": null,
+         "attack_max": null,
+         "defense_min": null,
+         "defense_max": null,
+         "tuner": null,
+         "faceup": null,
+         "locations": [],
+         "seq_eq": null,
+         "wrapped": null,
+         "negated": [
+          50720316
+         ],
+         "or_groups": [],
+         "raw": [],
+         "unmodeled": []
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       },
+       {
+        "cid": 9411399,
+        "filter": {
+         "auto": true
+        },
+        "zone": "DECK",
+        "via": "auto_completion"
+       }
+      ],
+      "hand_init": [
+       2295440,
+       50720316
+      ],
+      "normal_used": false,
+      "depth": 2,
+      "prov": {
+       "70703416": [
+        2295440
+       ],
+       "9411399": [
+        50720316
+       ]
+      },
+      "zones": {
+       "hand": {
+        "9411399": 1
+       },
+       "deck": {
+        "2295440": 2,
+        "50720316": 2,
+        "18094166": 1
+       },
+       "grave": {
+        "50720316": 1,
+        "2295440": 1
+       },
+       "field": {
+        "70703416": 1
+       },
+       "szone": {},
+       "extra": {},
+       "removed": {}
+      },
+      "n_steps": 2
+     },
+     "tactic": {
+      "schema": "r255_tactic_v1",
+      "id": "r255-a7498462e9",
+      "cards": [
+       2295440,
+       9411399,
+       18094166,
+       50720316,
+       70703416
+      ],
+      "H": [
+       {
+        "slot": "hand",
+        "cid": 2295440,
+        "zone": "HAND",
+        "role": "opening"
+       },
+       {
+        "slot": "hand",
+        "cid": 50720316,
+        "zone": "HAND",
+        "role": "opening"
+       }
+      ],
+      "D": [
+       {
+        "slot": "deck",
+        "cid": 2295440,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 50720316,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 70703416,
+        "count": 1,
+        "role": "required_or_target"
+       },
+       {
+        "slot": "deck",
+        "cid": 9411399,
+        "count": 1,
+        "role": "required_or_target"
+       }
+      ],
+      "E": [],
+      "A": {
+       "steps": [
+        {
+         "op": "activate",
+         "card": 2295440,
+         "effect": "e1",
+         "costs": [
+          {
+           "cid": 50720316,
+           "zone": "HAND"
+          }
+         ],
+         "search": [
+          70703416
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 50720316,
+         "effect": "e2",
+         "search": [
+          9411399
+         ]
+        }
+       ]
+      },
+      "O": {
+       "outputs": [
+        {
+         "eid": "e1",
+         "source": 2295440,
+         "op": "summon_deck",
+         "target": 70703416,
+         "from": "DECK",
+         "label": "卡组特殊召唤"
+        },
+        {
+         "eid": "e2",
+         "source": 50720316,
+         "op": "search",
+         "target": 9411399,
+         "from": "DECK",
+         "label": "卡组检索加入手卡"
+        }
+       ]
+      },
+      "L": {
+       "locks": [
+        {
+         "key": "50720316",
+         "cid": 50720316,
+         "eid": "e2",
+         "limit": 1,
+         "label": "同名卡效果1回合1次候选"
+        }
+       ],
+       "limits": []
+      },
+      "X": [],
+      "components": [
+       {
+        "cid": 2295440,
+        "role": "start",
+        "zone": "HAND",
+        "when": [
+         1
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ]
+       },
+       {
+        "cid": 50720316,
+        "role": "cost",
+        "zone": "HAND",
+        "when": [
+         2
+        ],
+        "consumed": true,
+        "provides_payoff": true,
+        "alternatives": [],
+        "tasks": [
+         "opening_hand",
+         "cost",
+         "trigger_effect"
+        ]
+       },
+       {
+        "cid": 70703416,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         1
+        ],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "move_summon_deck",
+         "auto_completed_support"
+        ]
+       },
+       {
+        "cid": 9411399,
+        "role": "deck_selected",
+        "zone": "DECK",
+        "when": [
+         2
+        ],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "deck_selected",
+         "move_search",
+         "auto_completed_support"
+        ]
+       },
+       {
+        "cid": 18094166,
+        "role": "auto_completed_support",
+        "zone": "DECK",
+        "when": [],
+        "consumed": false,
+        "provides_payoff": false,
+        "alternatives": [],
+        "tasks": [
+         "auto_completed_support"
+        ]
+       }
+      ],
+      "level": "T5",
+      "status": "engine_verified",
+      "engine": {
+       "ok": true,
+       "executed": true,
+       "unclosed_steps": 0,
+       "unclosed_opp": 0,
+       "mismatch": null,
+       "error": null,
+       "core_errors": [],
+       "checks": {
+        "c1": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5": true,
+        "c6": true
+       },
+       "checks_all": true,
+       "trace": [
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "activate:c2295440:2:0:d0",
+         "note": "start_activate"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/8/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c50720316@p0:2:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c70703416@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_PLACE",
+         "label": "place:0/4/0",
+         "note": "place"
+        },
+        {
+         "prompt": "SELECT_POSITION",
+         "label": "position:1",
+         "note": "position"
+        },
+        {
+         "prompt": "SELECT_EFFECTYN",
+         "label": "yes:c50720316",
+         "note": "effectyn_yes"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CARD",
+         "label": "select:c9411399@p0:1:0",
+         "note": "pending_card"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_CHAIN",
+         "label": "no_chain",
+         "note": "chain_pass"
+        },
+        {
+         "prompt": "SELECT_IDLECMD",
+         "label": "to_ep",
+         "note": "idle_pass"
+        }
+       ],
+       "events": [
+        {
+         "kind": "move",
+         "code": 2295440,
+         "reason": 0
+        },
+        {
+         "kind": "chain_activate",
+         "code": 2295440,
+         "controller": 0,
+         "desc_code": 0
+        },
+        {
+         "kind": "move",
+         "code": 50720316,
+         "reason": 128
+        },
+        {
+         "kind": "move",
+         "code": 70703416,
+         "reason": 2048
+        },
+        {
+         "kind": "chain_solved"
+        },
+        {
+         "kind": "move",
+         "code": 2295440,
+         "reason": 1024
+        },
+        {
+         "kind": "chain_activate",
+         "code": 50720316,
+         "controller": 0,
+         "desc_code": 50720316
+        },
+        {
+         "kind": "move",
+         "code": 9411399,
+         "reason": 64
+        },
+        {
+         "kind": "chain_solved"
+        }
+       ],
+       "zones": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          9411399
+         ],
+         "mzone": [
+          70703416
+         ],
+         "szone": [],
+         "grave": [
+          2295440,
+          50720316
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "final": {
+        "0": {
+         "hand": [
+          549481,
+          549481,
+          549481,
+          9411399
+         ],
+         "mzone": [
+          70703416
+         ],
+         "szone": [],
+         "grave": [
+          2295440,
+          50720316
+         ],
+         "extra": [],
+         "removed": []
+        },
+        "1": {
+         "hand": [],
+         "mzone": [],
+         "szone": [],
+         "grave": [],
+         "extra": [],
+         "removed": []
+        },
+        "turn": 1,
+        "phase": 4
+       },
+       "hand_sent": [
+        2295440,
+        50720316,
+        549481,
+        549481,
+        549481
+       ],
+       "deck_snapshot": {
+        "main": [
+         549481,
+         549481,
+         549481,
+         756652,
+         756652,
+         756652,
+         1784619,
+         1784619,
+         1784619,
+         2118022,
+         2118022,
+         2118022,
+         2295440,
+         2830619,
+         2830619,
+         2830619,
+         2863439,
+         2863439,
+         2863439,
+         2957055,
+         2957055,
+         2957055,
+         3134241,
+         3134241,
+         3134241,
+         3285552,
+         3285552,
+         3285552,
+         3606209,
+         3606209,
+         3606209,
+         3985011,
+         3985011,
+         3985011,
+         5388481,
+         5388481,
+         5388481,
+         9411399,
+         50720316,
+         70703416
+        ],
+        "extra": []
+       },
+       "hand_initial": [
+        2295440,
+        50720316,
+        549481,
+        549481,
+        549481
+       ],
+       "hand_required": [
+        2295440,
+        50720316
+       ],
+       "fillers": [
+        {
+         "cid": 549481,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 756652,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 1784619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2118022,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2830619,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2863439,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 2957055,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3134241,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3285552,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3606209,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 3985011,
+         "count": 3,
+         "role": "neutral_filler"
+        },
+        {
+         "cid": 5388481,
+         "count": 3,
+         "role": "neutral_filler"
+        }
+       ],
+       "engine_steps": [
+        {
+         "op": "activate",
+         "card": 2295440,
+         "effect": "e1",
+         "costs": [
+          {
+           "cid": 50720316,
+           "zone": "HAND"
+          }
+         ],
+         "search": [
+          70703416
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 50720316,
+         "effect": "e2",
+         "search": [
+          9411399
+         ]
+        }
+       ]
+      },
+      "counterfactual": null,
+      "meta": {
+       "plan": {
+        "start": [
+         2295440
+        ],
+        "cards": [
+         2295440,
+         50720316,
+         70703416,
+         9411399,
+         18094166
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 2295440,
+          "effect": "e1",
+          "costs": [
+           {
+            "cid": 50720316,
+            "zone": "HAND"
+           }
+          ],
+          "search": [
+           70703416
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 50720316,
+          "effect": "e2",
+          "search": [
+           9411399
+          ]
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 2295440,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "summon_deck",
+            "target": 70703416,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "deck_summon"
+          ],
+          "external": []
+         },
+         {
+          "card": 50720316,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "search",
+            "target": 9411399,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "search"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "deck_summon",
+         "search"
+        ],
+        "deps": [
+         {
+          "from": 2295440,
+          "to": 50720316,
+          "via": "trigger_TO_GRAVE"
+         }
+        ],
+        "external": [],
+        "support": [
+         {
+          "cid": 9411399,
+          "count": 1
+         },
+         {
+          "cid": 18094166,
+          "count": 1
+         },
+         {
+          "cid": 70703416,
+          "count": 1
+         }
+        ],
+        "support_log": [
+         {
+          "cid": 70703416,
+          "filter": {
+           "auto": true
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         },
+         {
+          "cid": 18094166,
+          "filter": {
+           "type_groups": [
+            {
+             "mask": 1,
+             "names": [
+              "TYPE_MONSTER"
+             ],
+             "all": false
+            }
+           ],
+           "race_groups": [],
+           "attr_groups": [],
+           "setcards": [
+            8
+           ],
+           "codes": [],
+           "not_codes": [
+            50720316
+           ],
+           "abilities": [
+            "IsAbleToHand"
+           ],
+           "level_min": null,
+           "level_max": null,
+           "level_eq": null,
+           "rank_min": null,
+           "rank_max": null,
+           "rank_eq": null,
+           "link_min": null,
+           "link_max": null,
+           "link_eq": null,
+           "attack_min": null,
+           "attack_max": null,
+           "defense_min": null,
+           "defense_max": null,
+           "tuner": null,
+           "faceup": null,
+           "locations": [],
+           "seq_eq": null,
+           "wrapped": null,
+           "negated": [
+            50720316
+           ],
+           "or_groups": [],
+           "raw": [],
+           "unmodeled": []
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         },
+         {
+          "cid": 9411399,
+          "filter": {
+           "auto": true
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         }
+        ],
+        "hand_init": [
+         2295440,
+         50720316
+        ],
+        "normal_used": false,
+        "depth": 2,
+        "prov": {
+         "70703416": [
+          2295440
+         ],
+         "9411399": [
+          50720316
+         ]
+        },
+        "zones": {
+         "hand": {
+          "9411399": 1
+         },
+         "deck": {
+          "2295440": 2,
+          "50720316": 2,
+          "18094166": 1
+         },
+         "grave": {
+          "50720316": 1,
+          "2295440": 1
+         },
+         "field": {
+          "70703416": 1
+         },
+         "szone": {},
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 2
+       },
+       "roles": {
+        "2295440": [
+         "start",
+         "opening_hand",
+         "activate_effect"
+        ],
+        "50720316": [
+         "opening_hand",
+         "cost",
+         "trigger_effect"
+        ],
+        "70703416": [
+         "deck_selected",
+         "move_summon_deck",
+         "auto_completed_support"
+        ],
+        "9411399": [
+         "deck_selected",
+         "move_search",
+         "auto_completed_support"
+        ],
+        "18094166": [
+         "auto_completed_support"
+        ]
+       },
+       "required_main": {
+        "2295440": 1,
+        "50720316": 1,
+        "70703416": 1,
+        "9411399": 1
+       },
+       "required_extra": {},
+       "deck_size": 40,
+       "failures": [],
+       "host_incremental": null,
+       "support_log": [
+        {
+         "cid": 70703416,
+         "filter": {
+          "auto": true
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        },
+        {
+         "cid": 18094166,
+         "filter": {
+          "type_groups": [
+           {
+            "mask": 1,
+            "names": [
+             "TYPE_MONSTER"
+            ],
+            "all": false
+           }
+          ],
+          "race_groups": [],
+          "attr_groups": [],
+          "setcards": [
+           8
+          ],
+          "codes": [],
+          "not_codes": [
+           50720316
+          ],
+          "abilities": [
+           "IsAbleToHand"
+          ],
+          "level_min": null,
+          "level_max": null,
+          "level_eq": null,
+          "rank_min": null,
+          "rank_max": null,
+          "rank_eq": null,
+          "link_min": null,
+          "link_max": null,
+          "link_eq": null,
+          "attack_min": null,
+          "attack_max": null,
+          "defense_min": null,
+          "defense_max": null,
+          "tuner": null,
+          "faceup": null,
+          "locations": [],
+          "seq_eq": null,
+          "wrapped": null,
+          "negated": [
+           50720316
+          ],
+          "or_groups": [],
+          "raw": [],
+          "unmodeled": []
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        },
+        {
+         "cid": 9411399,
+         "filter": {
+          "auto": true
+         },
+         "zone": "DECK",
+         "via": "auto_completion"
+        }
+       ],
+       "checks": [
+        {
+         "id": "c1",
+         "kind": "chain_activated",
+         "cid": 2295440
+        },
+        {
+         "id": "c2",
+         "kind": "chain_activated",
+         "cid": 50720316
+        },
+        {
+         "id": "c3",
+         "kind": "in_field",
+         "cid": 70703416
+        },
+        {
+         "id": "c4",
+         "kind": "not_in_initial_hand",
+         "cid": 70703416
+        },
+        {
+         "id": "c5",
+         "kind": "in_hand",
+         "cid": 9411399
+        },
+        {
+         "id": "c6",
+         "kind": "not_in_initial_hand",
+         "cid": 9411399
+        }
+       ]
+      }
+     },
+     "level": "T6",
+     "counterfactual": {
+      "removal": {
+       "status": "tested",
+       "tests": [
+        {
+         "cid": 50720316,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "plan_steps_unfinished",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": true,
+          "c4": true,
+          "c5": false,
+          "c6": true
+         }
+        },
+        {
+         "cid": 70703416,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": false,
+         "failure": "engine_plan_step_not_offered",
+         "mismatch": "plan_step_not_offered",
+         "checks": {
+          "c1": false,
+          "c2": false,
+          "c3": false,
+          "c4": true,
+          "c5": false,
+          "c6": true
+         }
+        },
+        {
+         "cid": 9411399,
+         "removed": true,
+         "counterfactual_fails": true,
+         "variant_passed": false,
+         "executed": true,
+         "failure": "expected_payoff_missing:c2,c5",
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": false,
+          "c3": true,
+          "c4": true,
+          "c5": false,
+          "c6": true
+         }
+        },
+        {
+         "cid": 18094166,
+         "removed": true,
+         "counterfactual_fails": false,
+         "variant_passed": true,
+         "executed": true,
+         "failure": null,
+         "mismatch": null,
+         "checks": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true,
+          "c6": true
+         }
+        }
+       ],
+       "confirmed": true,
+       "components_removed_failing": [
+        50720316,
+        70703416,
+        9411399
+       ],
+       "components_removed_still_passing": [
+        18094166
+       ]
+      },
+      "substitutions": [
+       {
+        "alt": 94145021,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       },
+       {
+        "alt": 22865492,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       }
+      ],
+      "confirmed": true,
+      "substitute_works": [
+       {
+        "alt": 94145021,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       },
+       {
+        "alt": 22865492,
+        "works": true,
+        "executed": true,
+        "mismatch": null,
+        "checks": {
+         "c1": true,
+         "c2": true,
+         "c3": true,
+         "c4": true,
+         "c5": true,
+         "c6": true
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

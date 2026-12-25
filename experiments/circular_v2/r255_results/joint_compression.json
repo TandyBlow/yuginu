@@ -1,0 +1,3754 @@
+{
+ "schema": "r255_joint_compression_v1",
+ "joint": {
+  "schema": "r255_joint_v1",
+  "selected": {
+   "B_chain": "B_firefighter_0",
+   "C_lanka": "C_pool50_0",
+   "C_clock": "C_pool100_62",
+   "A_foolish_sabala": "A1_foolish_0",
+   "C_ff_turb": "C_pool50_11",
+   "C_one": "C_pool50_1",
+   "C_tear": "C_pool200_81"
+  },
+  "pairs": [
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-c8a11e172d",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "26372118": 1,
+      "28201945": 1,
+      "37495766": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "26372118": 1,
+      "28201945": 1,
+      "37495766": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "C_lanka",
+    "a_name": "B_firefighter_0",
+    "b_name": "C_pool50_0"
+   },
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-ad8f37127e",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "26372118": 1,
+      "37495766": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "26372118": 1,
+      "37495766": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "C_clock",
+    "a_name": "B_firefighter_0",
+    "b_name": "C_pool100_62"
+   },
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-9f06958bcc",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "A_foolish_sabala",
+    "a_name": "B_firefighter_0",
+    "b_name": "A1_foolish_0"
+   },
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-0cf56760d1",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 1,
+    "s_exec_same_turn": 1,
+    "shared_cards": [
+     37495766
+    ],
+    "shared_deck_targets": [
+     37495766
+    ],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": [
+      37495766
+     ]
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "C_ff_turb",
+    "a_name": "B_firefighter_0",
+    "b_name": "C_pool50_11"
+   },
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-c048dfe2f5",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "26372118": 1,
+      "37495766": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "26372118": 1,
+      "37495766": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "C_one",
+    "a_name": "B_firefighter_0",
+    "b_name": "C_pool50_1"
+   },
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "26372118": 1,
+      "36577931": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "26372118": 1,
+      "36577931": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "C_tear",
+    "a_name": "B_firefighter_0",
+    "b_name": "C_pool200_81"
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-ad8f37127e",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "28201945": 1,
+      "56308388": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "28201945": 1,
+      "56308388": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": true,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": false,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "C_clock",
+    "a_name": "C_pool50_0",
+    "b_name": "C_pool100_62"
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-9f06958bcc",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "28201945": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "28201945": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "A_foolish_sabala",
+    "a_name": "C_pool50_0",
+    "b_name": "A1_foolish_0"
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-0cf56760d1",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "28201945": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "28201945": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": true,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": false,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "C_ff_turb",
+    "a_name": "C_pool50_0",
+    "b_name": "C_pool50_11"
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-c048dfe2f5",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "28201945": 1,
+      "70703416": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "28201945": 1,
+      "70703416": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "C_one",
+    "a_name": "C_pool50_0",
+    "b_name": "C_pool50_1"
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "28201945": 1,
+      "36577931": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "28201945": 1,
+      "36577931": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "C_tear",
+    "a_name": "C_pool50_0",
+    "b_name": "C_pool200_81"
+   },
+   {
+    "a_id": "r255-ad8f37127e",
+    "b_id": "r255-9f06958bcc",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "10877309": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "56308388": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "10877309": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "56308388": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_clock",
+    "b": "A_foolish_sabala",
+    "a_name": "C_pool100_62",
+    "b_name": "A1_foolish_0"
+   },
+   {
+    "a_id": "r255-ad8f37127e",
+    "b_id": "r255-0cf56760d1",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "10877309": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": true,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": false,
+    "replannable_joint_completion": true,
+    "a": "C_clock",
+    "b": "C_ff_turb",
+    "a_name": "C_pool100_62",
+    "b_name": "C_pool50_11"
+   },
+   {
+    "a_id": "r255-ad8f37127e",
+    "b_id": "r255-c048dfe2f5",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "10877309": 1,
+      "17266660": 1,
+      "56308388": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "10877309": 1,
+      "17266660": 1,
+      "56308388": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_clock",
+    "b": "C_one",
+    "a_name": "C_pool100_62",
+    "b_name": "C_pool50_1"
+   },
+   {
+    "a_id": "r255-ad8f37127e",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "10877309": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "10877309": 1,
+      "36577931": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "10877309": 1,
+      "36577931": 1,
+      "56308388": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_clock",
+    "b": "C_tear",
+    "a_name": "C_pool100_62",
+    "b_name": "C_pool200_81"
+   },
+   {
+    "a_id": "r255-9f06958bcc",
+    "b_id": "r255-0cf56760d1",
+    "c_a": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "A_foolish_sabala",
+    "b": "C_ff_turb",
+    "a_name": "A1_foolish_0",
+    "b_name": "C_pool50_11"
+   },
+   {
+    "a_id": "r255-9f06958bcc",
+    "b_id": "r255-c048dfe2f5",
+    "c_a": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 6,
+     "c_extra": 0,
+     "c_total": 6,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "70703416": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 6,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 6,
+     "c_extra": 0,
+     "c_total": 6,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "70703416": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 6,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "A_foolish_sabala",
+    "b": "C_one",
+    "a_name": "A1_foolish_0",
+    "b_name": "C_pool50_1"
+   },
+   {
+    "a_id": "r255-9f06958bcc",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1,
+      "41165831": 1,
+      "53417695": 1,
+      "81439173": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "A_foolish_sabala",
+    "b": "C_tear",
+    "a_name": "A1_foolish_0",
+    "b_name": "C_pool200_81"
+   },
+   {
+    "a_id": "r255-0cf56760d1",
+    "b_id": "r255-c048dfe2f5",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "37495766": 1,
+      "37617348": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_ff_turb",
+    "b": "C_one",
+    "a_name": "C_pool50_11",
+    "b_name": "C_pool50_1"
+   },
+   {
+    "a_id": "r255-0cf56760d1",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1,
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1,
+      "37495766": 1,
+      "37617348": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_ff_turb",
+    "b": "C_tear",
+    "a_name": "C_pool50_11",
+    "b_name": "C_pool200_81"
+   },
+   {
+    "a_id": "r255-c048dfe2f5",
+    "b_id": "r255-9eccac49d8",
+    "c_a": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "2295440": 1,
+      "17266660": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "572850": 1,
+      "36577931": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "572850": 1,
+      "2295440": 1,
+      "17266660": 1,
+      "36577931": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 5,
+     "c_extra": 0,
+     "c_total": 5,
+     "added_main": {
+      "572850": 1,
+      "2295440": 1,
+      "17266660": 1,
+      "36577931": 1,
+      "70703416": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 5,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 0,
+    "s_exec_same_turn": 0,
+    "shared_cards": [],
+    "shared_deck_targets": [],
+    "shared_consumed_cards": [],
+    "flags": {
+     "shared_physical_entity_consumed": [],
+     "hopt_competition": [],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": []
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": true,
+    "replannable_joint_completion": true,
+    "a": "C_one",
+    "b": "C_tear",
+    "a_name": "C_pool50_1",
+    "b_name": "C_pool200_81"
+   }
+  ],
+  "self_conflicts": [
+   {
+    "a_id": "r255-0b15b84b08",
+    "b_id": "r255-0b15b84b08",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 1,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 2,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 4,
+     "c_extra": 0,
+     "c_total": 4,
+     "added_main": {
+      "26372118": 1,
+      "37495766": 2,
+      "64612053": 1
+     },
+     "added_extra": {},
+     "shared_main": {
+      "38339996": 2,
+      "64612053": 1
+     },
+     "shared_extra": {},
+     "existing_shared_slots": 3,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 4,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 2,
+    "s_exec_same_turn": 0,
+    "shared_cards": [
+     26372118,
+     37495766,
+     38339996,
+     64612053
+    ],
+    "shared_deck_targets": [
+     26372118,
+     37495766,
+     38339996,
+     64612053
+    ],
+    "shared_consumed_cards": [
+     37495766,
+     38339996,
+     64612053
+    ],
+    "flags": {
+     "shared_physical_entity_consumed": [
+      37495766,
+      38339996,
+      64612053
+     ],
+     "hopt_competition": [
+      "37495766+37495766",
+      "38339996+38339996",
+      "64612053"
+     ],
+     "normal_summon_competition": false,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": [
+      26372118,
+      37495766,
+      38339996,
+      64612053
+     ]
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": false,
+    "replannable_joint_completion": true,
+    "a": "B_chain",
+    "b": "B_chain_same_tactic",
+    "self_conflict": true
+   },
+   {
+    "a_id": "r255-c8a11e172d",
+    "b_id": "r255-c8a11e172d",
+    "c_a": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_b": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_build": {
+     "c_main": 2,
+     "c_extra": 0,
+     "c_total": 2,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 1
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 2,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "c_union_exec": {
+     "c_main": 3,
+     "c_extra": 0,
+     "c_total": 3,
+     "added_main": {
+      "28201945": 1,
+      "82738277": 2
+     },
+     "added_extra": {},
+     "shared_main": {},
+     "shared_extra": {},
+     "existing_shared_slots": 0,
+     "host_main_size": 40,
+     "host_extra_size": 15,
+     "must_remove_cards": 3,
+     "removable_neutral_fillers_in_host": 0,
+     "extra_deck_overflow": 0,
+     "hand_requirement_slots": 0
+    },
+    "s_build": 2,
+    "s_exec_same_turn": 1,
+    "shared_cards": [
+     28201945,
+     82738277
+    ],
+    "shared_deck_targets": [
+     28201945,
+     82738277
+    ],
+    "shared_consumed_cards": [
+     82738277
+    ],
+    "flags": {
+     "shared_physical_entity_consumed": [
+      82738277
+     ],
+     "hopt_competition": [],
+     "normal_summon_competition": true,
+     "timing_or_external_conflict": false,
+     "shared_deck_targets": [
+      28201945,
+      82738277
+     ]
+    },
+    "joint_feasible_build": true,
+    "joint_executable_same_turn": false,
+    "replannable_joint_completion": true,
+    "a": "C_lanka",
+    "b": "C_lanka_same_tactic",
+    "self_conflict": true
+   }
+  ]
+ },
+ "compression": {
+  "schema": "r255_compression_v1",
+  "rows": [
+   {
+    "name": "A1_foolish_0",
+    "cards": [
+     41165831,
+     53417695,
+     81439173
+    ],
+    "result": {
+     "status": "tested",
+     "original": {
+      "slots": 3,
+      "coverage": 0.10037112010796222,
+      "cards": [
+       81439173,
+       41165831,
+       53417695
+      ],
+      "outputs": [
+       [
+        "send_to_grave",
+        41165831
+       ],
+       [
+        "set_szone",
+        53417695
+       ]
+      ]
+     },
+     "objective_A": {
+      "slots": 3,
+      "slots_saved": 0,
+      "coverage": 0.10037112010796222,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "objective_B": {
+      "slots": 3,
+      "slots_saved": 0,
+      "coverage": 0.10037112010796222,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "tried": [
+      {
+       "removed": 41165831,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 41165831,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 53417695,
+       "candidate_slots": 3,
+       "candidate_level": "T5",
+       "candidate_status": "engine_verified",
+       "coverage": 0.10037112010796222,
+       "plan": {
+        "start": [
+         81439173
+        ],
+        "cards": [
+         81439173,
+         41165831,
+         53417695
+        ],
+        "steps": [
+         {
+          "op": "activate",
+          "card": 81439173,
+          "effect": "e1",
+          "search": [
+           41165831
+          ]
+         },
+         {
+          "op": "trigger",
+          "card": 41165831,
+          "effect": "e2",
+          "search": [
+           53417695
+          ]
+         }
+        ],
+        "outcomes": [
+         {
+          "card": 81439173,
+          "eid": "e1",
+          "moves": [
+           {
+            "op": "send_to_grave",
+            "target": 41165831,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "grave_setup"
+          ],
+          "external": []
+         },
+         {
+          "card": 41165831,
+          "eid": "e2",
+          "moves": [
+           {
+            "op": "set_szone",
+            "target": 53417695,
+            "from": "DECK"
+           }
+          ],
+          "payoffs": [
+           "set_quick"
+          ],
+          "external": []
+         }
+        ],
+        "payoffs": [
+         "grave_setup",
+         "set_quick"
+        ],
+        "deps": [
+         {
+          "from": 81439173,
+          "to": 41165831,
+          "via": "source_used"
+         },
+         {
+          "from": 81439173,
+          "to": 41165831,
+          "via": "trigger_TO_GRAVE"
+         }
+        ],
+        "external": [],
+        "support": [
+         {
+          "cid": 53417695,
+          "count": 1
+         }
+        ],
+        "support_log": [
+         {
+          "cid": 53417695,
+          "filter": {
+           "type_groups": [
+            {
+             "mask": 6,
+             "names": [
+              "TYPE_SPELL",
+              "TYPE_TRAP"
+             ],
+             "all": false
+            }
+           ],
+           "race_groups": [],
+           "attr_groups": [],
+           "setcards": [
+            304
+           ],
+           "codes": [],
+           "not_codes": [],
+           "abilities": [
+            "IsSSetable"
+           ],
+           "level_min": null,
+           "level_max": null,
+           "level_eq": null,
+           "rank_min": null,
+           "rank_max": null,
+           "rank_eq": null,
+           "link_min": null,
+           "link_max": null,
+           "link_eq": null,
+           "attack_min": null,
+           "attack_max": null,
+           "defense_min": null,
+           "defense_max": null,
+           "tuner": null,
+           "faceup": null,
+           "locations": [],
+           "seq_eq": null,
+           "wrapped": null,
+           "negated": [],
+           "or_groups": [],
+           "raw": [],
+           "unmodeled": []
+          },
+          "zone": "DECK",
+          "via": "auto_completion"
+         }
+        ],
+        "hand_init": [
+         81439173
+        ],
+        "normal_used": false,
+        "depth": 2,
+        "prov": {
+         "41165831": [
+          81439173
+         ],
+         "53417695": [
+          41165831
+         ]
+        },
+        "zones": {
+         "hand": {},
+         "deck": {
+          "81439173": 2,
+          "41165831": 2,
+          "91073013": 3,
+          "92895501": 3,
+          "64612053": 3,
+          "55688914": 3,
+          "9091064": 3,
+          "91025875": 3,
+          "47960073": 3,
+          "92248362": 3,
+          "28642461": 3,
+          "55031170": 3,
+          "93156774": 3,
+          "29302858": 3,
+          "67750322": 3,
+          "29280200": 3,
+          "38339996": 3,
+          "73642296": 3,
+          "14558128": 3,
+          "23434538": 3,
+          "35550352": 3,
+          "80181649": 3,
+          "54562327": 3,
+          "53792930": 3,
+          "24224831": 3,
+          "60883493": 3
+         },
+         "grave": {
+          "41165831": 1,
+          "81439173": 1
+         },
+         "field": {},
+         "szone": {
+          "53417695": 1
+         },
+         "extra": {},
+         "removed": {}
+        },
+        "n_steps": 2
+       },
+       "tactic": {
+        "schema": "r255_tactic_v1",
+        "id": "r255-9f06958bcc",
+        "cards": [
+         41165831,
+         53417695,
+         81439173
+        ],
+        "H": [
+         {
+          "slot": "hand",
+          "cid": 81439173,
+          "zone": "HAND",
+          "role": "opening"
+         }
+        ],
+        "D": [
+         {
+          "slot": "deck",
+          "cid": 41165831,
+          "count": 1,
+          "role": "required_or_target"
+         },
+         {
+          "slot": "deck",
+          "cid": 53417695,
+          "count": 1,
+          "role": "required_or_target"
+         },
+         {
+          "slot": "deck",
+          "cid": 81439173,
+          "count": 1,
+          "role": "required_or_target"
+         }
+        ],
+        "E": [],
+        "A": {
+         "steps": [
+          {
+           "op": "activate",
+           "card": 81439173,
+           "effect": "e1",
+           "search": [
+            41165831
+           ]
+          },
+          {
+           "op": "trigger",
+           "card": 41165831,
+           "effect": "e2",
+           "search": [
+            53417695
+           ]
+          }
+         ]
+        },
+        "O": {
+         "outputs": [
+          {
+           "eid": "e1",
+           "source": 81439173,
+           "op": "send_to_grave",
+           "target": 41165831,
+           "from": "DECK",
+           "label": "送去墓地"
+          },
+          {
+           "eid": "e2",
+           "source": 41165831,
+           "op": "set_szone",
+           "target": 53417695,
+           "from": "DECK",
+           "label": "盖放魔陷"
+          }
+         ]
+        },
+        "L": {
+         "locks": [
+          {
+           "key": "41165832",
+           "cid": 41165831,
+           "eid": "e2",
+           "limit": 1,
+           "label": "同名卡效果1回合1次候选"
+          }
+         ],
+         "limits": []
+        },
+        "X": [],
+        "components": [
+         {
+          "cid": 81439173,
+          "role": "start",
+          "zone": "HAND",
+          "when": [
+           1
+          ],
+          "consumed": true,
+          "provides_payoff": true,
+          "alternatives": [],
+          "tasks": [
+           "start",
+           "opening_hand",
+           "activate_effect"
+          ]
+         },
+         {
+          "cid": 41165831,
+          "role": "deck_selected",
+          "zone": "DECK",
+          "when": [
+           1,
+           2
+          ],
+          "consumed": true,
+          "provides_payoff": true,
+          "alternatives": [],
+          "tasks": [
+           "deck_selected",
+           "trigger_effect",
+           "move_send_to_grave"
+          ]
+         },
+         {
+          "cid": 53417695,
+          "role": "deck_selected",
+          "zone": "DECK",
+          "when": [
+           2
+          ],
+          "consumed": false,
+          "provides_payoff": false,
+          "alternatives": [],
+          "tasks": [
+           "deck_selected",
+           "move_set_szone",
+           "auto_completed_support"
+          ]
+         }
+        ],
+        "level": "T5",
+        "status": "engine_verified",
+        "engine": {
+         "ok": true,
+         "executed": true,
+         "unclosed_steps": 0,
+         "unclosed_opp": 0,
+         "mismatch": null,
+         "error": null,
+         "core_errors": [],
+         "checks": {
+          "c1": true,
+          "c2": true,
+          "c3": true,
+          "c4": true,
+          "c5": true,
+          "c6": true
+         },
+         "checks_all": true,
+         "trace": [
+          {
+           "prompt": "SELECT_IDLECMD",
+           "label": "activate:c81439173:2:0:d0",
+           "note": "start_activate"
+          },
+          {
+           "prompt": "SELECT_PLACE",
+           "label": "place:0/8/0",
+           "note": "place"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_CARD",
+           "label": "select:c41165831@p0:1:33",
+           "note": "pending_card"
+          },
+          {
+           "prompt": "SELECT_EFFECTYN",
+           "label": "yes:c41165831",
+           "note": "effectyn_yes"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_CARD",
+           "label": "select:c53417695@p0:1:0",
+           "note": "pending_card"
+          },
+          {
+           "prompt": "SELECT_PLACE",
+           "label": "place:0/8/0",
+           "note": "place"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_CHAIN",
+           "label": "no_chain",
+           "note": "chain_pass"
+          },
+          {
+           "prompt": "SELECT_IDLECMD",
+           "label": "to_ep",
+           "note": "idle_pass"
+          }
+         ],
+         "events": [
+          {
+           "kind": "move",
+           "code": 81439173,
+           "reason": 0
+          },
+          {
+           "kind": "chain_activate",
+           "code": 81439173,
+           "controller": 0,
+           "desc_code": 0
+          },
+          {
+           "kind": "move",
+           "code": 41165831,
+           "reason": 64
+          },
+          {
+           "kind": "chain_solved"
+          },
+          {
+           "kind": "move",
+           "code": 81439173,
+           "reason": 1024
+          },
+          {
+           "kind": "chain_activate",
+           "code": 41165831,
+           "controller": 0,
+           "desc_code": 0
+          },
+          {
+           "kind": "move",
+           "code": 53417695,
+           "reason": 0
+          },
+          {
+           "kind": "chain_solved"
+          }
+         ],
+         "zones": {
+          "0": {
+           "hand": [
+            549481,
+            549481,
+            549481,
+            756652
+           ],
+           "mzone": [],
+           "szone": [
+            53417695
+           ],
+           "grave": [
+            81439173,
+            41165831
+           ],
+           "extra": [],
+           "removed": []
+          },
+          "1": {
+           "hand": [],
+           "mzone": [],
+           "szone": [],
+           "grave": [],
+           "extra": [],
+           "removed": []
+          },
+          "turn": 1,
+          "phase": 4
+         },
+         "final": {
+          "0": {
+           "hand": [
+            549481,
+            549481,
+            549481,
+            756652
+           ],
+           "mzone": [],
+           "szone": [
+            53417695
+           ],
+           "grave": [
+            81439173,
+            41165831
+           ],
+           "extra": [],
+           "removed": []
+          },
+          "1": {
+           "hand": [],
+           "mzone": [],
+           "szone": [],
+           "grave": [],
+           "extra": [],
+           "removed": []
+          },
+          "turn": 1,
+          "phase": 4
+         },
+         "hand_sent": [
+          81439173,
+          549481,
+          549481,
+          549481,
+          756652
+         ],
+         "deck_snapshot": {
+          "main": [
+           549481,
+           549481,
+           549481,
+           756652,
+           756652,
+           756652,
+           1784619,
+           1784619,
+           1784619,
+           2118022,
+           2118022,
+           2118022,
+           2830619,
+           2830619,
+           2830619,
+           2863439,
+           2863439,
+           2863439,
+           2957055,
+           2957055,
+           2957055,
+           3134241,
+           3134241,
+           3134241,
+           3285552,
+           3285552,
+           3285552,
+           3606209,
+           3606209,
+           3606209,
+           3985011,
+           3985011,
+           3985011,
+           5388481,
+           5388481,
+           5388481,
+           6367785,
+           41165831,
+           53417695,
+           81439173
+          ],
+          "extra": []
+         },
+         "hand_initial": [
+          81439173,
+          549481,
+          549481,
+          549481,
+          756652
+         ],
+         "hand_required": [
+          81439173
+         ],
+         "fillers": [
+          {
+           "cid": 549481,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 756652,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 1784619,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 2118022,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 2830619,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 2863439,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 2957055,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 3134241,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 3285552,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 3606209,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 3985011,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 5388481,
+           "count": 3,
+           "role": "neutral_filler"
+          },
+          {
+           "cid": 6367785,
+           "count": 1,
+           "role": "neutral_filler"
+          }
+         ],
+         "engine_steps": [
+          {
+           "op": "activate",
+           "card": 81439173,
+           "effect": "e1",
+           "search": [
+            41165831
+           ]
+          },
+          {
+           "op": "trigger",
+           "card": 41165831,
+           "effect": "e2",
+           "search": [
+            53417695
+           ]
+          }
+         ]
+        },
+        "counterfactual": null,
+        "meta": {
+         "plan": {
+          "start": [
+           81439173
+          ],
+          "cards": [
+           81439173,
+           41165831,
+           53417695
+          ],
+          "steps": [
+           {
+            "op": "activate",
+            "card": 81439173,
+            "effect": "e1",
+            "search": [
+             41165831
+            ]
+           },
+           {
+            "op": "trigger",
+            "card": 41165831,
+            "effect": "e2",
+            "search": [
+             53417695
+            ]
+           }
+          ],
+          "outcomes": [
+           {
+            "card": 81439173,
+            "eid": "e1",
+            "moves": [
+             {
+              "op": "send_to_grave",
+              "target": 41165831,
+              "from": "DECK"
+             }
+            ],
+            "payoffs": [
+             "grave_setup"
+            ],
+            "external": []
+           },
+           {
+            "card": 41165831,
+            "eid": "e2",
+            "moves": [
+             {
+              "op": "set_szone",
+              "target": 53417695,
+              "from": "DECK"
+             }
+            ],
+            "payoffs": [
+             "set_quick"
+            ],
+            "external": []
+           }
+          ],
+          "payoffs": [
+           "grave_setup",
+           "set_quick"
+          ],
+          "deps": [
+           {
+            "from": 81439173,
+            "to": 41165831,
+            "via": "source_used"
+           },
+           {
+            "from": 81439173,
+            "to": 41165831,
+            "via": "trigger_TO_GRAVE"
+           }
+          ],
+          "external": [],
+          "support": [
+           {
+            "cid": 53417695,
+            "count": 1
+           }
+          ],
+          "support_log": [
+           {
+            "cid": 53417695,
+            "filter": {
+             "type_groups": [
+              {
+               "mask": 6,
+               "names": [
+                "TYPE_SPELL",
+                "TYPE_TRAP"
+               ],
+               "all": false
+              }
+             ],
+             "race_groups": [],
+             "attr_groups": [],
+             "setcards": [
+              304
+             ],
+             "codes": [],
+             "not_codes": [],
+             "abilities": [
+              "IsSSetable"
+             ],
+             "level_min": null,
+             "level_max": null,
+             "level_eq": null,
+             "rank_min": null,
+             "rank_max": null,
+             "rank_eq": null,
+             "link_min": null,
+             "link_max": null,
+             "link_eq": null,
+             "attack_min": null,
+             "attack_max": null,
+             "defense_min": null,
+             "defense_max": null,
+             "tuner": null,
+             "faceup": null,
+             "locations": [],
+             "seq_eq": null,
+             "wrapped": null,
+             "negated": [],
+             "or_groups": [],
+             "raw": [],
+             "unmodeled": []
+            },
+            "zone": "DECK",
+            "via": "auto_completion"
+           }
+          ],
+          "hand_init": [
+           81439173
+          ],
+          "normal_used": false,
+          "depth": 2,
+          "prov": {
+           "41165831": [
+            81439173
+           ],
+           "53417695": [
+            41165831
+           ]
+          },
+          "zones": {
+           "hand": {},
+           "deck": {
+            "81439173": 2,
+            "41165831": 2,
+            "91073013": 3,
+            "92895501": 3,
+            "64612053": 3,
+            "55688914": 3,
+            "9091064": 3,
+            "91025875": 3,
+            "47960073": 3,
+            "92248362": 3,
+            "28642461": 3,
+            "55031170": 3,
+            "93156774": 3,
+            "29302858": 3,
+            "67750322": 3,
+            "29280200": 3,
+            "38339996": 3,
+            "73642296": 3,
+            "14558128": 3,
+            "23434538": 3,
+            "35550352": 3,
+            "80181649": 3,
+            "54562327": 3,
+            "53792930": 3,
+            "24224831": 3,
+            "60883493": 3
+           },
+           "grave": {
+            "41165831": 1,
+            "81439173": 1
+           },
+           "field": {},
+           "szone": {
+            "53417695": 1
+           },
+           "extra": {},
+           "removed": {}
+          },
+          "n_steps": 2
+         },
+         "roles": {
+          "81439173": [
+           "start",
+           "opening_hand",
+           "activate_effect"
+          ],
+          "41165831": [
+           "deck_selected",
+           "trigger_effect",
+           "move_send_to_grave"
+          ],
+          "53417695": [
+           "deck_selected",
+           "move_set_szone",
+           "auto_completed_support"
+          ]
+         },
+         "required_main": {
+          "81439173": 1,
+          "41165831": 1,
+          "53417695": 1
+         },
+         "required_extra": {},
+         "deck_size": 40,
+         "failures": [],
+         "host_incremental": null,
+         "support_log": [
+          {
+           "cid": 53417695,
+           "filter": {
+            "type_groups": [
+             {
+              "mask": 6,
+              "names": [
+               "TYPE_SPELL",
+               "TYPE_TRAP"
+              ],
+              "all": false
+             }
+            ],
+            "race_groups": [],
+            "attr_groups": [],
+            "setcards": [
+             304
+            ],
+            "codes": [],
+            "not_codes": [],
+            "abilities": [
+             "IsSSetable"
+            ],
+            "level_min": null,
+            "level_max": null,
+            "level_eq": null,
+            "rank_min": null,
+            "rank_max": null,
+            "rank_eq": null,
+            "link_min": null,
+            "link_max": null,
+            "link_eq": null,
+            "attack_min": null,
+            "attack_max": null,
+            "defense_min": null,
+            "defense_max": null,
+            "tuner": null,
+            "faceup": null,
+            "locations": [],
+            "seq_eq": null,
+            "wrapped": null,
+            "negated": [],
+            "or_groups": [],
+            "raw": [],
+            "unmodeled": []
+           },
+           "zone": "DECK",
+           "via": "auto_completion"
+          }
+         ],
+         "checks": [
+          {
+           "id": "c1",
+           "kind": "chain_activated",
+           "cid": 81439173
+          },
+          {
+           "id": "c2",
+           "kind": "chain_activated",
+           "cid": 41165831
+          },
+          {
+           "id": "c3",
+           "kind": "in_grave",
+           "cid": 41165831
+          },
+          {
+           "id": "c4",
+           "kind": "not_in_initial_hand",
+           "cid": 41165831
+          },
+          {
+           "id": "c5",
+           "kind": "in_szone",
+           "cid": 53417695
+          },
+          {
+           "id": "c6",
+           "kind": "not_in_initial_hand",
+           "cid": 53417695
+          }
+         ]
+        }
+       }
+      },
+      {
+       "removed": 53417695,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      }
+     ]
+    }
+   },
+   {
+    "name": "B_firefighter_0",
+    "cards": [
+     26372118,
+     37495766,
+     38339996,
+     64612053
+    ],
+    "result": {
+     "status": "tested",
+     "original": {
+      "slots": 4,
+      "coverage": 0.02989173383910226,
+      "cards": [
+       38339996,
+       37495766,
+       64612053,
+       26372118
+      ],
+      "outputs": [
+       [
+        "set_szone",
+        26372118
+       ],
+       [
+        "summon_deck",
+        37495766
+       ],
+       [
+        "summon_self",
+        64612053
+       ]
+      ]
+     },
+     "objective_A": {
+      "slots": 4,
+      "slots_saved": 0,
+      "coverage": 0.02989173383910226,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "objective_B": {
+      "slots": 4,
+      "slots_saved": 0,
+      "coverage": 0.02989173383910226,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "tried": [
+      {
+       "removed": 37495766,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 37495766,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 64612053,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 64612053,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 26372118,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 26372118,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      }
+     ]
+    }
+   },
+   {
+    "name": "C_pool50_0",
+    "cards": [
+     28201945,
+     82738277
+    ],
+    "result": {
+     "status": "tested",
+     "original": {
+      "slots": 2,
+      "coverage": 0.11217948717948718,
+      "cards": [
+       82738277,
+       28201945
+      ],
+      "outputs": [
+       [
+        "search",
+        28201945
+       ]
+      ]
+     },
+     "objective_A": {
+      "slots": 2,
+      "slots_saved": 0,
+      "coverage": 0.11217948717948718,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "objective_B": {
+      "slots": 2,
+      "slots_saved": 0,
+      "coverage": 0.11217948717948718,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "tried": [
+      {
+       "removed": 28201945,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 28201945,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      }
+     ]
+    }
+   },
+   {
+    "name": "C_pool100_62",
+    "cards": [
+     10877309,
+     56308388
+    ],
+    "result": {
+     "status": "tested",
+     "original": {
+      "slots": 2,
+      "coverage": 0.11217948717948718,
+      "cards": [
+       56308388,
+       10877309
+      ],
+      "outputs": [
+       [
+        "search",
+        10877309
+       ]
+      ]
+     },
+     "objective_A": {
+      "slots": 2,
+      "slots_saved": 0,
+      "coverage": 0.11217948717948718,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "objective_B": {
+      "slots": 2,
+      "slots_saved": 0,
+      "coverage": 0.11217948717948718,
+      "removed": null,
+      "plan": null,
+      "tactic": null
+     },
+     "tried": [
+      {
+       "removed": 10877309,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      },
+      {
+       "removed": 10877309,
+       "candidate_slots": null,
+       "reason": "output_changed"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

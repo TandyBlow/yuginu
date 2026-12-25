@@ -1,0 +1,276 @@
+{
+ "schema": "r255_freeze_manifest_v1",
+ "code_files": [
+  {
+   "path": "experiments\\circular_v2\\r255\\__init__.py",
+   "sha256": "18fb73afcdbac5132a257d6719c62f1e29049abb7433eff770f09dd9c5c72e3c",
+   "lines": 1
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\compile_checks.py",
+   "sha256": "fcca71f68a3cdb156862e33840da9c5595c0a0d59a7cc4e348fee0863cb7a8da",
+   "lines": 109
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\compile_plan.py",
+   "sha256": "96b0c14cfe6f260a9e04b9ec34fd70d7acb5c3f5850553e14741b85074bcfa0b",
+   "lines": 177
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\compression.py",
+   "sha256": "68988849c2c6aa360f045919988099f4fe87ef47818f73f20d62f4b3d4dba90e",
+   "lines": 140
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\counterfactual.py",
+   "sha256": "a7263ddaa72d39a8c30c702a83d1fb6fd8ea0ea3a0b01ddbbcb27dfa0acbe058",
+   "lines": 197
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\deckbuild.py",
+   "sha256": "fbc7c2a698e7bd79b556d7091804a61c065b1a951eeeaa6568c734ff7c51b08d",
+   "lines": 190
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\deliverables.py",
+   "sha256": "7fe33277a1a3c11f32ceb03bfc01a0586d38a1ab749ebed0adc7b667898446c3",
+   "lines": 131
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\deliverables_db.py",
+   "sha256": "23bf882d6f82d4cd6a1ad8f6feedc0c3bc8b717e7649b6592cdd99f5cb4f6a69",
+   "lines": 104
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\discover.py",
+   "sha256": "a625fbb50ddceff9b19f45b9eb323e8a3305dcd83d36fb15a65969277ab03948",
+   "lines": 160
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\engine_prompts.py",
+   "sha256": "53eabe96861a0aa5b27f5575e83497ba8f8e53fb2309f0c4686cdc421f97e126",
+   "lines": 175
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\engine_verify.py",
+   "sha256": "5c55c8a384ecbe282c7332b0cfeceb90f348671dcf6c098fdfe78d4e7ad38cbe",
+   "lines": 164
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_a.py",
+   "sha256": "d815547d847bfdbbd47b448be59021f11463b04ba81434b9a4e26410e56a31f0",
+   "lines": 133
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_a_parts.py",
+   "sha256": "8cdc2ded4bab08f02884c8deb5c009922cf47fb02fc69726160a8844f08fb783",
+   "lines": 190
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_b.py",
+   "sha256": "19e5b10b3ed4fa51de711a4ba3d90f5024a27617fe9a6e6476d3a2222c35fea8",
+   "lines": 157
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_b_parts.py",
+   "sha256": "c0ff2365af731dd0414aed6ce314de7fc12dcac70b8d548051b25480ea787948",
+   "lines": 128
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_b_vectors.py",
+   "sha256": "6b8f5f9b11464384b8e96639c29e9e846e4ba9ef69eb6cd4f9598102f1346b5b",
+   "lines": 86
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_c.py",
+   "sha256": "880ff8a53d36e8e6271312c27e804f7c1def09b473dc7012e31ef00f0c2dfae9",
+   "lines": 99
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\experiments_c_parts.py",
+   "sha256": "b83a55a7d5a39a55194cf4ba3755675a2dd5fb01adb675bd9d236fc54b7155ff",
+   "lines": 200
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\freeze.py",
+   "sha256": "3111e37ce79c64e1914ff51412f5b003e12c422ba644b9ec75d57aa28b11d2e5",
+   "lines": 66
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\incremental.py",
+   "sha256": "d670d8ecf1d311b02aed86413f4dbbe0e03e98bcb290d03b8fde781c51b5adc2",
+   "lines": 169
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\joint.py",
+   "sha256": "6c7b09f93cba74004aac449228bce9a5b4d68cd31db6392a1b04bd31a15d29a0",
+   "lines": 120
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\marginal.py",
+   "sha256": "b767142d0676becced609fa72710f0dbfa8d1f3e22b6cf8217a430afe934614b",
+   "lines": 112
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\model.py",
+   "sha256": "8ec305eafa045bac8c8e447759dee03badb755344d189af08e102d26fe59c2e0",
+   "lines": 85
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\negative_controls.py",
+   "sha256": "3a8a626876aba27cc7cc2f02f0cb0309de06e75914f10fe410aea4b850b23d06",
+   "lines": 152
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\output.py",
+   "sha256": "271ee70283fbf8081ea5c50241b8fd4368b2b630db2a5d0bbd984cec09672df4",
+   "lines": 114
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\paths.py",
+   "sha256": "a9835d657d6fb2a6bf937f443eae9b329714de815b1cdda9b1072dc9a3dd4808",
+   "lines": 119
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\performance_probe.py",
+   "sha256": "62ea07459ae069b425c5586757095d4be9545034e991f85445f59963731a0a06",
+   "lines": 110
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_apply.py",
+   "sha256": "80f5b3783d654f97ef8d783b77830c69536c3830503e6ddfa3fb096736f69eaa",
+   "lines": 120
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_costs.py",
+   "sha256": "4316e067cedb7aabddfa27c7a7e3a82ef0bfa0b7339cdee9a66622134245252d",
+   "lines": 122
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_moves.py",
+   "sha256": "dd849b5d8b0016a8c1676d88210a6533702cddb046551acc5952c0bf256e1556",
+   "lines": 5
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_moves_rec.py",
+   "sha256": "06ef802c98f07a5e36e5945a12c390ce1a43412aa3be063b1a8aba873246237e",
+   "lines": 190
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_moves_util.py",
+   "sha256": "52e341903b137db8e5940611169f64ff2e7c5b6c8b53bb46bc8ea121214bc1c8",
+   "lines": 114
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\plan_state.py",
+   "sha256": "bd01e142b14da18019c64e797ae06011c563071e9bdb7bc130de8716404a4314",
+   "lines": 184
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\planner.py",
+   "sha256": "b932a464349d42c9afec63e2df0306bb4b94edcf4feabde76ee1f9e554d92ea6",
+   "lines": 173
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\planner_actions.py",
+   "sha256": "4a815f8e85dfdeca1de70864ec6e35973a2c06e0e5778e1cc994e9315df609dd",
+   "lines": 90
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\pool_stages.py",
+   "sha256": "caf4447e7f3a19d60f8f6e0567813394df865ca753052e82042cef2c62b293fc",
+   "lines": 179
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\pool_validate.py",
+   "sha256": "9e9fbd7d28485d62fa7f53f613be6bb00a3fb0a03d711d1c38b0e9448ff3cbbd",
+   "lines": 168
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\pool_validate_parts.py",
+   "sha256": "564ed5d02bd22c0935860b0fe35ddf351b80920d9cececf56b13e9c38c1e11b1",
+   "lines": 112
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\probability.py",
+   "sha256": "35c7c0f94a2d2ae8bf01dbe53010cb6e07b20e62da1c9a030a9801e30fc90586",
+   "lines": 198
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\run_all.py",
+   "sha256": "e95ffe091c17aa65e1337048d4b1ebb12c84a136aba5157823dcdf00568f9b4c",
+   "lines": 89
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\semantics.py",
+   "sha256": "060c271fb9e7e0b7fe801fbe760816fdde874ec45cb9f7ba5c07726e6c4ee44b",
+   "lines": 114
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\semantics_text.py",
+   "sha256": "dafb09ae14cc64b78882cce94177f0a7182a87f4e13164ec2bec5428580afcf9",
+   "lines": 150
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\support_index.py",
+   "sha256": "0eed8a8c91a57512145746049cbc7a351769144c048467469a0aa30f3e1359a4",
+   "lines": 141
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\synthesize.py",
+   "sha256": "2d59c09924f6b9b6306564b13f0753509744daa18fe483b883b074198b7ae6d4",
+   "lines": 132
+  },
+  {
+   "path": "experiments\\circular_v2\\r255\\synthesize_parts.py",
+   "sha256": "5dcf3ee97b3d0a29cb6aafbe09c5e4b76cd58c04de971352fb0088498112c8bc",
+   "lines": 111
+  }
+ ],
+ "code_bundle_sha256": "8422d1a25a34589d55e3d95dd472a9b1fab24f26595e81b356f0b32bbae07f42",
+ "inputs": {
+  "r254_pools_sha256": "89be90989b74029a1ed076c9040ff9bad7c1168ca5047bbe845e03a0e270d73b",
+  "r254_results_sha256": "41a680f45fa2ebb1e55838c10e208de85809fea2acd6331619a5dfafd312e933",
+  "mechanism_pool_sha256": "6b6114517a6a55dc02cf7e30639ecc8e4b49570098ed58f2384a19d672b765f0",
+  "card_db_sha256": "38084ff65a34891bd7f791c3b2ca9edc8f406d68b036bbb7f4ecf8a4af6364a3"
+ },
+ "seed": 255,
+ "hand_size": 5,
+ "main_size": 40,
+ "extra_max": 15,
+ "max_copies": 3,
+ "discovery_rules_version": "r255_semantics_v1",
+ "verification_rules": {
+  "engine": "real ocgcore via r252.engine_exec",
+  "engine_verified_requires": [
+   "replay.ok",
+   "unclosed_steps==0",
+   "unclosed_opp==0",
+   "no core_errors",
+   "all checks true",
+   "expected zone/event/chain evidence"
+  ],
+  "t4_requires_full_sequence_execution": true,
+  "t6_requires_counterfactual_component_removal_failure": true,
+  "budget_exhaustion_not_counted_as_failure": true,
+  "unattempted_not_counted_as_failure": true
+ },
+ "acceptance_modes": {
+  "A_known_replay": "known positive tactics replayed via generic engine verifier; not counted in B/C/D",
+  "B_start_card": "specified start card discovery (Foolish, Firefighter)",
+  "C_payoff_type": "specified generic payoff type over frozen pools",
+  "D_unguided_pool": "no card/tactic specified; candidate pipeline over frozen pools"
+ },
+ "goals": {
+  "payoff_type_examples": [
+   "search",
+   "summon_deck",
+   "revive",
+   "send_to_grave",
+   "destroy",
+   "draw"
+  ],
+  "no_single_scalar": true
+ },
+ "frozen_at_unix": 1798218456
+}

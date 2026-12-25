@@ -1,0 +1,80 @@
+{
+ "schema": "r255_negative_controls_v1",
+ "cases": [
+  {
+   "case": "same_attribute_no_demand",
+   "cards": [
+    38339996,
+    14558128
+   ],
+   "attribute": "FIRE",
+   "plans_found": 7,
+   "plans_using_ash_with_dependency": 0,
+   "negative_satisfied": true
+  },
+  {
+   "case": "cost_send_not_effect_send",
+   "tactic_cards": [
+    2295440,
+    36577931
+   ],
+   "trigger_steps_for_36577931": 0,
+   "engine_no_chain_activate_36577931": true,
+   "level": "T5",
+   "status": "engine_verified",
+   "negative_satisfied": true
+  },
+  {
+   "case": "wrong_source_zone_wolf",
+   "note": "Wolf triggers only when sent from DECK; 一对一 sends from HAND as cost",
+   "trigger_steps_for_wolf": 0,
+   "negative_satisfied": true
+  },
+  {
+   "case": "no_deck_support_target",
+   "base_cards": [
+    38339996,
+    37495766,
+    64612053,
+    26372118
+   ],
+   "removed": 64612053,
+   "counterfactual_fails": true,
+   "failure": "expected_payoff_missing:c2,c6",
+   "negative_satisfied": true
+  },
+  {
+   "case": "hopt_blocks_second_use",
+   "engine_ok": true,
+   "unclosed_steps": 0,
+   "mismatch": null,
+   "second_chain_check": false,
+   "negative_satisfied": true
+  },
+  {
+   "case": "single_chain_requires_dependency",
+   "plan_cards": [
+    81439173,
+    4939890,
+    3717252,
+    30328508
+   ],
+   "plan_deps": [
+    {
+     "from": 81439173,
+     "to": 4939890,
+     "via": "source_used"
+    },
+    {
+     "from": 81439173,
+     "to": 4939890,
+     "via": "trigger_TO_GRAVE"
+    }
+   ],
+   "note": "two-card tactic only counted when dependency/support chain exists",
+   "negative_satisfied": true
+  }
+ ],
+ "n_satisfied": 6,
+ "n_total": 6
+}

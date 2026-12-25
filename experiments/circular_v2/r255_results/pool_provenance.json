@@ -1,0 +1,203 @@
+{
+ "schema": "r255_pool_provenance_v1",
+ "frozen_r254_pools": {
+  "50": {
+   "sha256_cids": "807efeb397d3f58244adb129f97442d829e39dda143bff7e8a41dc030d99dcb0",
+   "seed": 254,
+   "source_counts": {
+    "resource_type_query": 15,
+    "real_deck_resources": 30,
+    "random_distractor": 5
+   },
+   "selection": "seeded shuffle of real deck resources + setcode effect-monster query + random indexed distractors; not selected by known answers"
+  },
+  "100": {
+   "sha256_cids": "9eb0f318651156aecc2ad08609be9009f24cee4bfd26e2890b62f4fb2b70b734",
+   "seed": 254,
+   "source_counts": {
+    "resource_type_query": 27,
+    "real_deck_resources": 57,
+    "random_distractor": 16
+   },
+   "selection": "seeded shuffle of real deck resources + setcode effect-monster query + random indexed distractors; not selected by known answers"
+  },
+  "200": {
+   "sha256_cids": "0dfbc64d42a70ae37ee306eede07d3f9b21769edca54dd5b64c622d46234ac57",
+   "seed": 254,
+   "source_counts": {
+    "resource_type_query": 50,
+    "real_deck_resources": 120,
+    "random_distractor": 30
+   },
+   "selection": "seeded shuffle of real deck resources + setcode effect-monster query + random indexed distractors; not selected by known answers"
+  }
+ },
+ "mechanism_pool": {
+  "sha256_cids": "eb9355c12b4886287574b527298785417a10d3f65e0c3bc291910e2f22da01b7",
+  "size": 260,
+  "selection": [
+   [
+    "gy_trigger",
+    "t.desc like ?",
+    "%被送去墓地的场合%"
+   ],
+   [
+    "gy_effect_trigger",
+    "t.desc like ?",
+    "%被效果送去墓地%"
+   ],
+   [
+    "gy_deck_trigger",
+    "t.desc like ?",
+    "%从卡组送去墓地%"
+   ],
+   [
+    "gy_self_summon",
+    "t.desc like ?",
+    "%墓地存在的场合%特殊召唤%"
+   ],
+   [
+    "gy_cost_trigger",
+    "t.desc like ?",
+    "%被送去墓地的场合才能发动。从卡组%"
+   ],
+   [
+    "deck_to_gy",
+    "t.desc like ?",
+    "%从卡组把%送去墓地%"
+   ],
+   [
+    "gy_revive",
+    "t.desc like ?",
+    "%从自己墓地把%特殊召唤%"
+   ]
+  ],
+  "sources": {
+   "gy_trigger": 260
+  }
+ },
+ "real_host_decks_available": [
+  "dogmatika.ydk",
+  "fiendsmith.ydk",
+  "floowandereeze_40.ydk",
+  "hero.ydk",
+  "icebarrier_40.ydk",
+  "labrynth.ydk",
+  "speedroid.ydk",
+  "vs.ydk",
+  "yaosheng.ydk",
+  "zhanji.ydk"
+ ],
+ "manual_test_samples_used_in_unguided_search": [],
+ "cover_pool": {
+  "schema": "r255_mechanism_cover_pool_v1",
+  "size": 50,
+  "cids": [
+   2511,
+   64865,
+   64866,
+   1047075,
+   1644289,
+   1683982,
+   1855886,
+   2102065,
+   3496543,
+   3715284,
+   3734202,
+   3909436,
+   4079728,
+   4388680,
+   4483598,
+   5370235,
+   5848934,
+   5929801,
+   6128460,
+   6203182,
+   6351548,
+   6556178,
+   8852158,
+   9342162,
+   9396662,
+   9597987,
+   9677699,
+   9940036,
+   9989792,
+   10813327,
+   10851853,
+   11074235,
+   11161666,
+   11464648,
+   11765832,
+   12172567,
+   12262393,
+   12369277,
+   12467005,
+   12496261,
+   14169843,
+   14457896,
+   14625090,
+   14816857,
+   15079028,
+   15341821,
+   16691074,
+   17535764,
+   17719582,
+   17825378
+  ],
+  "sources": {
+   "2511": "gy_trigger",
+   "64865": "gy_trigger",
+   "64866": "gy_trigger",
+   "1047075": "gy_trigger",
+   "1644289": "gy_trigger",
+   "1683982": "gy_trigger",
+   "1855886": "gy_trigger",
+   "2102065": "gy_trigger",
+   "3496543": "gy_trigger",
+   "3715284": "gy_trigger",
+   "3734202": "gy_trigger",
+   "3909436": "gy_trigger",
+   "4079728": "gy_trigger",
+   "4388680": "gy_trigger",
+   "4483598": "gy_trigger",
+   "5370235": "gy_trigger",
+   "5848934": "gy_trigger",
+   "5929801": "gy_trigger",
+   "6128460": "gy_trigger",
+   "6203182": "gy_trigger",
+   "6351548": "gy_trigger",
+   "6556178": "gy_trigger",
+   "8852158": "gy_trigger",
+   "9342162": "gy_trigger",
+   "9396662": "gy_trigger",
+   "9597987": "gy_trigger",
+   "9677699": "gy_trigger",
+   "9940036": "gy_trigger",
+   "9989792": "gy_trigger",
+   "10813327": "gy_trigger",
+   "10851853": "gy_trigger",
+   "11074235": "gy_trigger",
+   "11161666": "gy_trigger",
+   "11464648": "gy_trigger",
+   "11765832": "gy_trigger",
+   "12172567": "gy_trigger",
+   "12262393": "gy_trigger",
+   "12369277": "gy_trigger",
+   "12467005": "gy_trigger",
+   "12496261": "gy_trigger",
+   "14169843": "gy_trigger",
+   "14457896": "gy_trigger",
+   "14625090": "gy_trigger",
+   "14816857": "gy_trigger",
+   "15079028": "gy_trigger",
+   "15341821": "gy_trigger",
+   "16691074": "gy_trigger",
+   "17535764": "gy_trigger",
+   "17719582": "gy_trigger",
+   "17825378": "gy_trigger"
+  },
+  "sha256_cids": "816d479218bba12ad476c2686e489cb6d6787bc646449e0cd43aff0411e6f159",
+  "selection": "generic_text_pattern_mechanism_then_frozen_pool50",
+  "note": "no card relations or combo answers used"
+ }
+}

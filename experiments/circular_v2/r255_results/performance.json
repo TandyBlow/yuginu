@@ -1,0 +1,165 @@
+{
+ "schema": "r255_performance_v1",
+ "total_run_sec": 32.82,
+ "experiment_a_timing": {
+  "a1_sec": 105.66,
+  "a2_sec": 15.86,
+  "a1_engine_attempts": 28,
+  "a1_evaluated_targets": 60
+ },
+ "experiment_b_timing": {
+  "total_sec": 47.0,
+  "discovery_sec": 42.8
+ },
+ "experiment_c_timing": {
+  "50": 120.14,
+  "100": 104.0,
+  "200": 135.75
+ },
+ "experiment_c_performance": {
+  "total_sec": 430.89,
+  "rss_kb": 185580,
+  "cache_stats": {
+   "semantics_card_actions": {
+    "hits": 32741,
+    "misses": 210,
+    "maxsize": 4096,
+    "currsize": 210
+   },
+   "support_scan": {
+    "hits": 414,
+    "misses": 103,
+    "maxsize": 4096,
+    "currsize": 103
+   }
+  }
+ },
+ "probe": {
+  "schema": "r255_perf_probe_v1",
+  "total_probe_sec": 14.85,
+  "per_card_semantics": {
+   "cards": 50,
+   "actions": 77,
+   "total_sec": 13.628,
+   "ms_per_card": 272.57
+  },
+  "support_scan": {
+   "sample": [
+    94145021,
+    70703416
+   ],
+   "first_call_sec": 0.054,
+   "cache_info": {
+    "hits": 0,
+    "misses": 2,
+    "maxsize": 4096,
+    "currsize": 2
+   }
+  },
+  "probability": {
+   "events": [
+    "any",
+    "fire"
+   ],
+   "deck": "vs.ydk",
+   "sec": 0.02
+  },
+  "incremental_200_calls_sec": 0.017,
+  "plan_sample": {
+   "plans": 1,
+   "expanded": 4,
+   "sec": 0.73
+  },
+  "engine_verify_sample": {
+   "results": [
+    {
+     "level": "T5",
+     "status": "engine_verified",
+     "ok": true
+    }
+   ],
+   "one_replay_sec": 0.235
+  },
+  "semantics_cache_info": {
+   "hits": 12,
+   "misses": 52,
+   "maxsize": 4096,
+   "currsize": 52
+  },
+  "pool_rates": {
+   "50": {
+    "candidates": 529,
+    "raw_candidates": 563,
+    "plan_attempted": 376,
+    "plan_generating": 119,
+    "engine_attempted": 80,
+    "engine_executed": 1,
+    "engine_verified": 56,
+    "counterfactual_confirmed": 25,
+    "engine_failed": 24,
+    "budget_exhausted": 39,
+    "not_attempted": 0,
+    "plan_gen_rate": 0.3165,
+    "engine_exec_ratio": 0.0125,
+    "engine_ok_rate": 0.7,
+    "timing_sec": 120.14,
+    "regen_sec": 48.02,
+    "sampling": "complete_semantic_supported_coverage"
+   },
+   "100": {
+    "candidates": 1057,
+    "raw_candidates": 1135,
+    "plan_attempted": 86,
+    "plan_generating": 27,
+    "engine_attempted": 27,
+    "engine_executed": 3,
+    "engine_verified": 18,
+    "counterfactual_confirmed": 15,
+    "engine_failed": 9,
+    "budget_exhausted": 0,
+    "not_attempted": 754,
+    "plan_gen_rate": 0.314,
+    "engine_exec_ratio": 0.1111,
+    "engine_ok_rate": 0.6667,
+    "timing_sec": 104.0,
+    "regen_sec": 72.14,
+    "sampling": "stratified_by_source_n=10"
+   },
+   "200": {
+    "candidates": 3916,
+    "raw_candidates": 4108,
+    "plan_attempted": 100,
+    "plan_generating": 39,
+    "engine_attempted": 39,
+    "engine_executed": 3,
+    "engine_verified": 30,
+    "counterfactual_confirmed": 15,
+    "engine_failed": 9,
+    "budget_exhausted": 0,
+    "not_attempted": 3309,
+    "plan_gen_rate": 0.39,
+    "engine_exec_ratio": 0.0769,
+    "engine_ok_rate": 0.7692,
+    "timing_sec": 135.75,
+    "regen_sec": 94.51,
+    "sampling": "stratified_by_source_n=10"
+   }
+  },
+  "neutral_fillers": 24
+ },
+ "cache_stats": {
+  "semantics_card_actions": {
+   "hits": 12,
+   "misses": 52,
+   "maxsize": 4096,
+   "currsize": 52
+  },
+  "support_scan": {
+   "hits": 0,
+   "misses": 2,
+   "maxsize": 4096,
+   "currsize": 2
+  }
+ },
+ "rss_kb": 147188
+}
