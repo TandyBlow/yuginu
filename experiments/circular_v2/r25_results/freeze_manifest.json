@@ -2,7 +2,7 @@
  "schema": "r25_freeze_manifest_v1",
  "version": "r25-v1",
  "branch": "experiment/circular-v2-solver",
- "head_at_freeze": "61b5dd4e646de7858dba55fcb97ec95b146864a7",
+ "head_at_freeze": "26dcc1bde34c891101565489feb53c5a19a009d8",
  "files": {
   "r25_py": {
    "__init__.py": {
@@ -378,15 +378,15 @@
   },
   "freeze_manifest.json": {
    "path": "experiments/circular_v2/r25_results/freeze_manifest.json",
-   "bytes": 16689,
-   "mtime": 1798181967,
-   "sha256": "84dcc40cb326ef41f9a58bd4a4216ae0cbe7ce8e2d9640ee85f4fc9110276a8d"
+   "bytes": 16479,
+   "mtime": 1798181972,
+   "sha256": "2054955aa78f11cf7da0a21c41ba1e7f2ed5f17da6f6a89e4c50b2a1b11c51de"
   },
   "isolation_audit.json": {
    "path": "experiments/circular_v2/r25_results/isolation_audit.json",
-   "bytes": 4176,
-   "mtime": 1798181967,
-   "sha256": "aadcaa7180042cbcd4d4b6e404744dd7cb4a1916b5286b182ae1ffa63cab0372"
+   "bytes": 3977,
+   "mtime": 1798181972,
+   "sha256": "4a59bf07d8e634edecf00bef89b5fb9043587ad51d52300217846e797de3ced0"
   },
   "r24_corrected.json": {
    "path": "experiments/circular_v2/r25_results/r24_corrected.json",
@@ -417,6 +417,12 @@
    "bytes": 2257,
    "mtime": 1798181848,
    "sha256": "058fd9c42167929011ee4e68a6bb03ed71b4ee9cdc4e65cce9a658c7ddc6f590"
+  },
+  "yaosheng_counterfactual.json": {
+   "path": "experiments/circular_v2/r25_results/yaosheng_counterfactual.json",
+   "bytes": 9293,
+   "mtime": 1798182003,
+   "sha256": "2122876d9faadfda8c9a835f2d36edf7f51e48a889fcde52ec2880820c100137"
   },
   "yaosheng_static.json": {
    "path": "experiments/circular_v2/r25_results/yaosheng_static.json",
