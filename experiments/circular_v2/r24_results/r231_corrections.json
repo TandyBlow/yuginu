@@ -1,0 +1,678 @@
+{
+ "schema": "r24_r231_corrections_v1",
+ "acceptance": {
+  "source": "experiments\\circular_v2\\r231_results\\acceptance_r231_results.json",
+  "nulls_before": {
+   "user": 31,
+   "heldout_all": 102
+  },
+  "nulls_after": {
+   "user": 0,
+   "heldout_all": 0
+  },
+  "status_counts": {
+   "user": {
+    "ok": 22,
+    "partial": 9
+   },
+   "heldout": {
+    "unsupported": 6,
+    "ok": 77,
+    "partial": 19
+   }
+  },
+  "note": "all other row fields preserved verbatim"
+ },
+ "routes": [
+  {
+   "card": 14558127,
+   "name": "灰流丽",
+   "old": {
+    "start_roles": [],
+    "start_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "extension_roles": [],
+    "extension_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "error": null
+   },
+   "new": {
+    "start_route_count": 0,
+    "extension_route_count": 0,
+    "start_first_traces": [],
+    "extension_first_traces": [],
+    "alone_effective": false,
+    "baseline_without_card": {
+     "max_cap": 4,
+     "effective": true
+    }
+   }
+  },
+  {
+   "card": 32807846,
+   "name": "增援",
+   "old": {
+    "start_roles": [
+     "starter_indirect"
+    ],
+    "start_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "extension_roles": [
+     "extender_pre",
+     "extender_any"
+    ],
+    "extension_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "error": null
+   },
+   "new": {
+    "start_route_count": 1,
+    "extension_route_count": 0,
+    "start_first_traces": [
+     [
+      {
+       "type": "activate",
+       "cid": 32807846,
+       "name": "增援",
+       "eid": "e1"
+      },
+      {
+       "type": "normal_summon",
+       "cid": 27780618,
+       "name": "幻影英雄 仿生人",
+       "eid": null
+      },
+      {
+       "type": "trigger",
+       "cid": 27780618,
+       "name": "幻影英雄 仿生人",
+       "eid": "e1"
+      }
+     ]
+    ],
+    "extension_first_traces": [],
+    "alone_effective": true,
+    "baseline_without_card": {
+     "max_cap": 3,
+     "effective": true
+    }
+   }
+  },
+  {
+   "card": 40044918,
+   "name": "元素英雄 天空侠",
+   "old": {
+    "start_roles": [
+     "starter_direct"
+    ],
+    "start_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "extension_roles": [
+     "extender_pre",
+     "extender_any"
+    ],
+    "extension_trace": [
+     {
+      "type": "normal_summon",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": null
+     },
+     {
+      "type": "trigger",
+      "cid": 40044918,
+      "name": "元素英雄 天空侠",
+      "eid": "e1"
+     },
+     {
+      "type": "activate",
+      "cid": 83965310,
+      "name": "命运英雄 血魔-D",
+      "eid": "e2"
+     }
+    ],
+    "error": null
+   },
+   "new": {
+    "start_route_count": 2,
+    "extension_route_count": 2,
+    "start_first_traces": [
+     [
+      {
+       "type": "normal_summon",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": null
+      },
+      {
+       "type": "trigger",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": "e1"
+      },
+      {
+       "type": "activate",
+       "cid": 83965310,
+       "name": "命运英雄 血魔-D",
+       "eid": "e2"
+      }
+     ],
+     [
+      {
+       "type": "normal_summon",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": null
+      },
+      {
+       "type": "trigger",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": "e1"
+      }
+     ]
+    ],
+    "extension_first_traces": [
+     [
+      {
+       "type": "activate",
+       "cid": 32807846,
+       "name": "增援",
+       "eid": "e1"
+      },
+      {
+       "type": "normal_summon",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": null
+      },
+      {
+       "type": "trigger",
+       "cid": 40044918,
+       "name": "元素英雄 天空侠",
+       "eid": "e1"
+      }
+     ]
+    ],
+    "alone_effective": true,
+    "baseline_without_card": {
+     "max_cap": 1,
+     "effective": true
+    }
+   }
+  }
+ ],
+ "engine_crosswalk": [
+  {
+   "label": "speedroid",
+   "card": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "old_verified": true,
+   "old_hits": [
+    "spsummon"
+   ],
+   "old_initial_labels": [
+    "summon:c81275020:2:0",
+    "spsummon:c81275020:2:0",
+    "mset:c81275020:2:0",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "spsummon:c53932291"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "zhanji",
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "summon:c36521307:2:0",
+    "mset:c36521307:2:0",
+    "activate:c36521307:2:0:d584340912",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "activate:c27182739"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "ice_setter",
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "summon:c18319762:2:0",
+    "mset:c18319762:2:0",
+    "sset:c12580477:2:1",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "spsummon:c50321796"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "ice_mirror",
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "summon:c9396662:2:0",
+    "reposition:c53493204:4:0",
+    "mset:c9396662:2:0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "draw2",
+   "card": 55144522,
+   "name": "强欲之壶",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "sset:c55144522:2:0",
+    "activate:c55144522:2:0:d0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "reinforce",
+   "card": 32807846,
+   "name": "增援",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "sset:c32807846:2:0",
+    "activate:c32807846:2:0:d0",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "summon:c40044918"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "burial",
+   "card": 81439173,
+   "name": "愚蠢的埋葬",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "sset:c81439173:2:0",
+    "activate:c81439173:2:0:d0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "reborn",
+   "card": 83764718,
+   "name": "死者苏生",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "sset:c83764718:2:0",
+    "activate:c83764718:2:0:d0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "bonfire",
+   "card": 85106525,
+   "name": "篝火",
+   "old_verified": false,
+   "old_hits": [],
+   "old_initial_labels": [
+    "sset:c85106525:2:0",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "summon:c90241276"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "coffin",
+   "card": 2463794,
+   "name": "刻魔的镇魂棺",
+   "old_verified": false,
+   "old_hits": [],
+   "old_initial_labels": [
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "activate:c2463794"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "fiendsmith",
+   "card": 35552985,
+   "name": "刻魔的赞圣",
+   "old_verified": true,
+   "old_hits": [
+    "activate"
+   ],
+   "old_initial_labels": [
+    "chain:0:c35552985:d568847760:2:0",
+    "no_chain"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "spsummon:c2463794",
+    "activate:c2463794"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "clock_trap",
+   "card": 2511,
+   "name": "白银之城的狂时钟",
+   "old_verified": false,
+   "old_hits": [],
+   "old_initial_labels": [
+    "chain:0:c2511:d40176:2:0",
+    "no_chain"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "select:c74018812"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "robin",
+   "card": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "old_verified": true,
+   "old_hits": [
+    "summon"
+   ],
+   "old_initial_labels": [
+    "summon:c18940725:2:0",
+    "mset:c18940725:2:0",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "select:c17827173@p0:2"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "nadir",
+   "card": 1984618,
+   "name": "天底的使徒",
+   "old_verified": false,
+   "old_hits": [],
+   "old_initial_labels": [
+    "sset:c1984618:2:0",
+    "to_ep"
+   ],
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "summon:c60303688"
+   ],
+   "divergence": null
+  },
+  {
+   "label": "ash",
+   "card": 14558127,
+   "name": "灰流丽",
+   "old_verified": null,
+   "old_hits": null,
+   "old_initial_labels": [
+    "summon:c14558127:2:0",
+    "mset:c14558127:2:0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "impermanence",
+   "card": 10045474,
+   "name": "无限泡影",
+   "old_verified": null,
+   "old_hits": null,
+   "old_initial_labels": [
+    "sset:c10045474:2:0",
+    "to_ep"
+   ],
+   "new_level": "V4",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": null,
+   "v5_hits": [],
+   "divergence": null
+  },
+  {
+   "label": "heavy",
+   "card": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "old_verified": null,
+   "old_hits": null,
+   "old_initial_labels": null,
+   "new_level": "V5",
+   "new_v1": true,
+   "new_v2": true,
+   "new_v3": true,
+   "new_v4": true,
+   "new_v5": true,
+   "v5_hits": [
+    "activate:c92895501"
+   ],
+   "divergence": null
+  }
+ ],
+ "frozen_manifest": {
+  "file_count": 61
+ },
+ "elapsed_s": 0.777
+}

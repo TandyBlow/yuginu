@@ -1,0 +1,7801 @@
+{
+ "schema": "r24_engine_validation_v2",
+ "levels_definition": {
+  "V0": "static semantic plan (no engine)",
+  "V1": "real engine prompt contains a legal action bound to the probed card/entity",
+  "V2": "the action was executed (activation + cost / summon)",
+  "V3": "the effect/chain resolved (chain_solved / disabled)",
+  "V4": "expected resource actually reached the expected zone / target disabled",
+  "V5": "resource reused by a later executed legal action"
+ },
+ "probes": [
+  {
+   "label": "speedroid",
+   "card": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "kind": "summon",
+   "expect_label": "spsummon:c81275020",
+   "levels": {
+    "V0": true,
+    "V0_plan": "hand self-summon (empty field) -> trigger search Speedroid",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "spsummon:c53932291"
+    ],
+    "v5_offered": [
+     "spsummon:c53932291"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 81275020,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 53932291,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "spsummon"
+    ],
+    "old_labels": [
+     "summon:c81275020:2:0",
+     "spsummon:c81275020:2:0",
+     "mset:c81275020:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "spsummon:c81275020:2:0",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 81275020
+      },
+      {
+       "kind": "spsummoning",
+       "code": 81275020
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "spsummoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c81275020",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 81275020
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c53932291@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 53932291
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "spsummon:c53932291:2:0",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 53932291
+      },
+      {
+       "kind": "spsummoning",
+       "code": 53932291
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "spsummoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c81275020:4:0",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 81275020
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c53932291:4:1",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 53932291
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "zhanji",
+   "card": 36521307,
+   "name": "斩机 圆武",
+   "kind": "activate",
+   "expect_label": "activate:c36521307",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate e1: send Sigma from deck (cost) -> self-summon; Sigma revives from grave; e2 searches Mathmech S/T",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "activate:c27182739"
+    ],
+    "v5_offered": [
+     "activate:c27182739"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 36521307,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 27182739,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 27182739,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 87804365,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "summon:c36521307:2:0",
+     "mset:c36521307:2:0",
+     "activate:c36521307:2:0:d584340912",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c36521307:2:0:d584340912",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "chain_activate",
+       "code": 36521307
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c27182739@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 27182739
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 36521307
+      },
+      {
+       "kind": "spsummoning",
+       "code": 36521307
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c27182739:16:0:d0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 27182739
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 27182739
+      },
+      {
+       "kind": "spsummoning",
+       "code": 27182739
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c36521307",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 36521307
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c87804365@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 87804365
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "sset:c87804365:2:0",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 87804365
+      },
+      {
+       "kind": "set",
+       "code": 87804365
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "ice_setter",
+   "card": 18319762,
+   "name": "冰结界的照魔师",
+   "kind": "activate",
+   "expect_label": "activate:c18319762",
+   "levels": {
+    "V0": true,
+    "V0_plan": "NS -> activate e3 discard 1 -> SS Ice Barrier tuner -> synchro 50321796",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "spsummon:c50321796"
+    ],
+    "v5_offered": [
+     "spsummon:c50321796"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 50321796,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 18319762,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 6,
+   "steps": 30,
+   "v1_matched_steps": [
+    6
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "summon:c18319762:2:0",
+     "mset:c18319762:2:0",
+     "sset:c12580477:2:1",
+     "to_ep",
+     "shuffle_hand"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c18319762:2:0",
+     "label_count": 6,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 18319762
+      },
+      {
+       "kind": "summoning",
+       "code": 18319762
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c18319762:4:0:d293116192",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 18319762
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c50032342@p0:2:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 50032342
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c23950192@p0:1:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 23950192
+      },
+      {
+       "kind": "spsummoning",
+       "code": 23950192
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "spsummon:c50321796:64:0",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c23950192@p0:4:1",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_SUM",
+     "player": 0,
+     "chosen": "select_sum:c18319762@4:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 18319762
+      },
+      {
+       "kind": "move",
+       "code": 23950192
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 7,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 50321796
+      },
+      {
+       "kind": "spsummoning",
+       "code": 50321796
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "spsummoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "ice_mirror",
+   "card": 9396662,
+   "name": "冰结界的镜魔师",
+   "kind": "summon_chain",
+   "expect_label": "spsummon:c60303245",
+   "levels": {
+    "V0": true,
+    "V0_plan": "NS -> extra Link-1 using it -> grave trigger e2 search Ice Barrier card",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": "searched 23950192 cannot be used this turn: normal summon already spent; follow-up resource only",
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 23950192,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 9396662,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 6,
+   "steps": 30,
+   "v1_matched_steps": [
+    6
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "summon:c9396662:2:0",
+     "reposition:c53493204:4:0",
+     "mset:c9396662:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c9396662:2:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 9396662
+      },
+      {
+       "kind": "summoning",
+       "code": 9396662
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "spsummon:c60303245:64:0",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_UNSELECT_CARD",
+     "player": 0,
+     "chosen": "unselect_pick:c9396662@p0:4:0:i0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 9396662
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/5",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 60303245
+      },
+      {
+       "kind": "spsummoning",
+       "code": 60303245
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "spsummoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c9396662",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 9396662
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c23950192@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 23950192
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c23950192:2:0",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 23950192
+      },
+      {
+       "kind": "summoning",
+       "code": 23950192
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "draw2",
+   "card": 55144522,
+   "name": "强欲之壶",
+   "kind": "activate",
+   "expect_label": "activate:c55144522",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate spell: draw 2 (random)",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 55144522,
+      "present": true,
+      "ok": true
+     },
+     {
+      "hand_growth": 1,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "draw",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "sset:c55144522:2:0",
+     "activate:c55144522:2:0:d0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c55144522:2:0:d0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 55144522
+      },
+      {
+       "kind": "chain_activate",
+       "code": 55144522
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "draw",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 55144522
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "reinforce",
+   "card": 32807846,
+   "name": "增援",
+   "kind": "activate",
+   "expect_label": "activate:c32807846",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate search Warrior -> normal summon searched card",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "summon:c40044918"
+    ],
+    "v5_offered": [
+     "summon:c40044918"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 40044918,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "sset:c32807846:2:0",
+     "activate:c32807846:2:0:d0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c32807846:2:0:d0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 32807846
+      },
+      {
+       "kind": "chain_activate",
+       "code": 32807846
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c40044918@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 40044918
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 32807846
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c40044918:2:0",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 40044918
+      },
+      {
+       "kind": "summoning",
+       "code": 40044918
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c40044918:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 40044918
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "burial",
+   "card": 81439173,
+   "name": "愚蠢的埋葬",
+   "kind": "activate",
+   "expect_label": "activate:c81439173",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate: send monster from deck to grave",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 16360142,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "sset:c81439173:2:0",
+     "activate:c81439173:2:0:d0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c81439173:2:0:d0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 81439173
+      },
+      {
+       "kind": "chain_activate",
+       "code": 81439173
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c16360142@p0:1:0",
+     "label_count": 20,
+     "events": [
+      {
+       "kind": "move",
+       "code": 16360142
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 81439173
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "reborn",
+   "card": 83764718,
+   "name": "死者苏生",
+   "kind": "activate",
+   "expect_label": "activate:c83764718",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate: revive monster from grave",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 16360142,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "sset:c83764718:2:0",
+     "activate:c83764718:2:0:d0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c83764718:2:0:d0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 83764718
+      },
+      {
+       "kind": "chain_activate",
+       "code": 83764718
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c16360142@p0:16:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 16360142
+      },
+      {
+       "kind": "spsummoning",
+       "code": 16360142
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 83764718
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c16360142:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 16360142
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "bonfire",
+   "card": 85106525,
+   "name": "篝火",
+   "kind": "activate",
+   "expect_label": "activate:c85106525",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate: search FIRE/FIRE-race <=4 from deck",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "summon:c90241276"
+    ],
+    "v5_offered": [
+     "summon:c90241276"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 90241276,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": false,
+    "old_hits": [],
+    "old_labels": [
+     "sset:c85106525:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c85106525:2:0:d1361704400",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 85106525
+      },
+      {
+       "kind": "chain_activate",
+       "code": 85106525
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c90241276@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 90241276
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 85106525
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c90241276:2:0",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 90241276
+      },
+      {
+       "kind": "summoning",
+       "code": 90241276
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c90241276:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 90241276
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "coffin",
+   "card": 2463794,
+   "name": "刻魔的镇魂棺",
+   "kind": "activate",
+   "expect_label": "activate:c2463794",
+   "levels": {
+    "V0": true,
+    "V0_plan": "field release self -> SS Fiendsmith monster from deck",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "activate:c2463794"
+    ],
+    "v5_offered": [
+     "activate:c2463794"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 28803166,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 2463794,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0,
+    12
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": false,
+    "old_hits": [],
+    "old_labels": [
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c2463794:4:0:d39420704",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "chain_activate",
+       "code": 2463794
+      },
+      {
+       "kind": "move",
+       "code": 2463794
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c28803166@p0:1:0",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 28803166
+      },
+      {
+       "kind": "spsummoning",
+       "code": 28803166
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c28803166",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 28803166
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c60764609@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 60764609
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c2463794:16:0:d39420705",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 2463794
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c28803166@p0:4:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 2463794
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c28803166:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 28803166
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "fiendsmith",
+   "card": 35552985,
+   "name": "刻魔的赞圣",
+   "kind": "activate",
+   "expect_label": "activate:c35552985",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate: token -> Link-1 Coffin -> release SS Fiendsmith",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "spsummon:c2463794",
+     "activate:c2463794"
+    ],
+    "v5_offered": [
+     "spsummon:c2463794",
+     "activate:c2463794"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 28803166,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 35552985,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 2,
+   "steps": 30,
+   "v1_matched_steps": [
+    2
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "activate"
+    ],
+    "old_labels": [
+     "chain:0:c35552985:d568847760:2:0",
+     "no_chain"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c35552985:2:0:d568847760",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 35552985
+      },
+      {
+       "kind": "chain_activate",
+       "code": 35552985
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 35552986
+      },
+      {
+       "kind": "spsummoning",
+       "code": 35552986
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 35552985
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "spsummon:c2463794:64:0",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_UNSELECT_CARD",
+     "player": 0,
+     "chosen": "unselect_pick:c35552986@p0:4:0:i0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 35552986
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/5",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 2463794
+      },
+      {
+       "kind": "spsummoning",
+       "code": 2463794
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "spsummoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c2463794:4:5:d39420704",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 2463794
+      },
+      {
+       "kind": "move",
+       "code": 2463794
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c28803166@p0:1:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 28803166
+      },
+      {
+       "kind": "spsummoning",
+       "code": 28803166
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c2463794:16:1:d39420705",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 2463794
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c28803166@p0:4:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 2463794
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "clock_trap",
+   "card": 2511,
+   "name": "白银之城的狂时钟",
+   "kind": "activate",
+   "expect_label": "chain:0:c2511",
+   "levels": {
+    "V0": true,
+    "V0_plan": "discard self: normal trap can activate set turn; trap summons Labrynth monster",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "select:c74018812"
+    ],
+    "v5_offered": [
+     "select:c74018812"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 2511,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 74018812,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 2,
+   "steps": 30,
+   "v1_matched_steps": [
+    2
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": false,
+    "old_hits": [],
+    "old_labels": [
+     "chain:0:c2511:d40176:2:0",
+     "no_chain"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c5380979:d86095664:8:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "pos_change",
+       "code": 5380979
+      },
+      {
+       "kind": "chain_activate",
+       "code": 5380979
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "chain:0:c2511:d40176:2:0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 2511
+      },
+      {
+       "kind": "move",
+       "code": 2511
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "chain_solved",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c74018812@p0:1:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 74018812
+      },
+      {
+       "kind": "spsummoning",
+       "code": 74018812
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 5380979
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c1225009:4:0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 1225009
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c1225009:4:0",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 1225009
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c74018812:4:1",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 74018812
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "attack:c1225009:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "attack",
+       "code": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "label": "robin",
+   "card": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "kind": "summon",
+   "expect_label": "summon:c18940725",
+   "levels": {
+    "V0": true,
+    "V0_plan": "NS -> trigger search Winged Beast -> extra normal summon",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "select:c17827173@p0:2"
+    ],
+    "v5_offered": [
+     "select:c17827173@p0:2"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 18940725,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 17827173,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "summoned",
+    "summoning"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": true,
+    "old_hits": [
+     "summon"
+    ],
+    "old_labels": [
+     "summon:c18940725:2:0",
+     "mset:c18940725:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c18940725:2:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 18940725
+      },
+      {
+       "kind": "summoning",
+       "code": 18940725
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_EFFECTYN",
+     "player": 0,
+     "chosen": "yes:c18940725",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 18940725
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c17827173@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 17827173
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_YESNO",
+     "player": 0,
+     "chosen": "yes:d303051602",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c17827173@p0:2:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "move",
+       "code": 17827173
+      },
+      {
+       "kind": "summoning",
+       "code": 17827173
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c18940725:4:0",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 18940725
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c17827173:4:1",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 17827173
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "nadir",
+   "card": 1984618,
+   "name": "天底的使徒",
+   "kind": "activate",
+   "expect_label": "activate:c1984618",
+   "levels": {
+    "V0": true,
+    "V0_plan": "activate: send extra deck monster -> add Dogmatika from deck; lock extra SS",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "summon:c60303688"
+    ],
+    "v5_offered": [
+     "summon:c60303688"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 60303688,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "grave",
+      "code": 80532587,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": false,
+    "old_hits": [],
+    "old_labels": [
+     "sset:c1984618:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c1984618:2:0:d0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 1984618
+      },
+      {
+       "kind": "chain_activate",
+       "code": 1984618
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c80532587@p0:64:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 80532587
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c60303688@p0:1:0",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 60303688
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 1984618
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c60303688:2:0",
+     "label_count": 3,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 60303688
+      },
+      {
+       "kind": "summoning",
+       "code": 60303688
+      }
+     ]
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c60303688:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 60303688
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "ash",
+   "card": 14558127,
+   "name": "灰流丽",
+   "kind": "negate",
+   "expect_label": "chain:0:c14558127",
+   "levels": {
+    "V0": true,
+    "V0_plan": "chain negate opponent search; cost self to grave",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "1",
+      "loc": "grave",
+      "code": 14558127,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 90241276,
+      "present": false,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 2,
+   "steps": 30,
+   "v1_matched_steps": [
+    2
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_disabled",
+    "chain_end",
+    "chain_solved",
+    "move"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": null,
+    "old_hits": null,
+    "old_labels": [
+     "summon:c14558127:2:0",
+     "mset:c14558127:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c85106525:2:0:d1361704400",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 85106525
+      },
+      {
+       "kind": "chain_activate",
+       "code": 85106525
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "chain:0:c14558127:d0:2:0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 14558127
+      },
+      {
+       "kind": "move",
+       "code": 14558127
+      }
+     ]
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "chain_disabled",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 85106525
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "impermanence",
+   "card": 10045474,
+   "name": "无限泡影",
+   "kind": "negate",
+   "expect_label": "chain:0:c10045474",
+   "levels": {
+    "V0": true,
+    "V0_plan": "hand trap quick negate target monster on field",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": null,
+    "level": "V4",
+    "v5_hits": [],
+    "v5_offered": []
+   },
+   "target_level": 4,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "1",
+      "loc": "grave",
+      "code": 10045474,
+      "present": true,
+      "ok": true
+     },
+     {
+      "disabled": 16360142,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn"
+   ],
+   "run_error": null,
+   "r231": {
+    "old_verified": null,
+    "old_hits": null,
+    "old_labels": [
+     "sset:c10045474:2:0",
+     "to_ep"
+    ]
+   },
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "chain:0:c10045474:d0:2:0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "player": 1,
+     "chosen": "place:1/8/0",
+     "label_count": 5,
+     "events": [
+      {
+       "kind": "move",
+       "code": 10045474
+      },
+      {
+       "kind": "chain_activate",
+       "code": 10045474
+      }
+     ]
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CARD",
+     "player": 1,
+     "chosen": "select:c16360142@p0:4:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "move",
+       "code": 10045474
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c16360142:4:0",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 16360142
+      }
+     ]
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_ep",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "reposition:c16360142:4:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "pos_change",
+       "code": 16360142
+      }
+     ]
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 0,
+     "chosen": "attack:c16360142:0",
+     "label_count": 3,
+     "events": [
+      {
+       "kind": "attack",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "damage_step_start",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    }
+   ]
+  },
+  {
+   "label": "heavy",
+   "card": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "kind": "activate",
+   "expect_label": "activate:c92895501",
+   "levels": {
+    "V0": true,
+    "V0_plan": "hand e1: bounce VS non-Machine field monster -> SS self; e2 reveal DARK draw",
+    "V1": true,
+    "V2": true,
+    "V3": true,
+    "V4": true,
+    "V5": true,
+    "level": "V5",
+    "v5_hits": [
+     "activate:c92895501"
+    ],
+    "v5_offered": [
+     "activate:c92895501",
+     "chain:0:c92895501"
+    ]
+   },
+   "target_level": 5,
+   "divergence": null,
+   "v5_note": null,
+   "zone_checks": {
+    "ok": true,
+    "items": [
+     {
+      "side": "0",
+      "loc": "mzone",
+      "code": 92895501,
+      "present": true,
+      "ok": true
+     },
+     {
+      "side": "0",
+      "loc": "hand",
+      "code": 29302858,
+      "present": true,
+      "ok": true
+     }
+    ]
+   },
+   "chosen_step": 0,
+   "steps": 30,
+   "v1_matched_steps": [
+    0,
+    8
+   ],
+   "event_kinds": [
+    "chain_activate",
+    "chain_end",
+    "chain_solved",
+    "move",
+    "new_phase",
+    "new_turn",
+    "spsummoned",
+    "spsummoning"
+   ],
+   "run_error": null,
+   "r231": null,
+   "trace": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c92895501:2:0:d1486328016",
+     "label_count": 6,
+     "events": [
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "chain_activate",
+       "code": 92895501
+      }
+     ]
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c29302858@p0:4:0",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "move",
+       "code": 29302858
+      }
+     ]
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/0",
+     "label_count": 5,
+     "events": []
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_POSITION",
+     "player": 0,
+     "chosen": "position:1",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "move",
+       "code": 92895501
+      },
+      {
+       "kind": "spsummoning",
+       "code": 92895501
+      },
+      {
+       "kind": "spsummoned",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 6,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 7,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 8,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "activate:c92895501:4:0:d1486328017",
+     "label_count": 7,
+     "events": [
+      {
+       "kind": "chain_activate",
+       "code": 92895501
+      }
+     ]
+    },
+    {
+     "i": 9,
+     "prompt": "SELECT_CARD",
+     "player": 0,
+     "chosen": "select:c29280200@p0:2:1",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 10,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 11,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "draw",
+       "code": null
+      },
+      {
+       "kind": "chain_solved",
+       "code": null
+      },
+      {
+       "kind": "chain_end",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 12,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 13,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 14,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "summon:c29302858:2:0",
+     "label_count": 8,
+     "events": []
+    },
+    {
+     "i": 15,
+     "prompt": "SELECT_PLACE",
+     "player": 0,
+     "chosen": "place:0/4/1",
+     "label_count": 4,
+     "events": [
+      {
+       "kind": "move",
+       "code": 29302858
+      },
+      {
+       "kind": "summoning",
+       "code": 29302858
+      }
+     ]
+    },
+    {
+     "i": 16,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 17,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "summoned",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 18,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 19,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": []
+    },
+    {
+     "i": 20,
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "chosen": "to_ep",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 21,
+     "prompt": "SELECT_CHAIN",
+     "player": 1,
+     "chosen": "no_chain",
+     "label_count": 1,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      },
+      {
+       "kind": "new_turn",
+       "code": null
+      },
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 22,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 23,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 24,
+     "prompt": "SELECT_IDLECMD",
+     "player": 1,
+     "chosen": "to_bp",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 25,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    },
+    {
+     "i": 26,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 27,
+     "prompt": "SELECT_BATTLECMD",
+     "player": 1,
+     "chosen": "to_m2",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 28,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": []
+    },
+    {
+     "i": 29,
+     "prompt": "SELECT_CHAIN",
+     "player": 0,
+     "chosen": "no_chain",
+     "label_count": 2,
+     "events": [
+      {
+       "kind": "new_phase",
+       "code": null
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "negative_controls": [
+  {
+   "label": "heavy_no_valid_target",
+   "card": 92895501,
+   "basis": "e1 requires a non-Machine VS monster on field; 47960073 is a K9 Machine, not VS",
+   "forbidden_label": "activate:c92895501",
+   "passed": true,
+   "hits": [],
+   "steps": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "reposition:c47960073:4:0",
+      "to_ep"
+     ],
+     "chosen": "reposition:c47960073:4:0"
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "to_ep"
+     ],
+     "chosen": "to_ep"
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "to_bp",
+      "to_ep"
+     ],
+     "chosen": "to_bp"
+    }
+   ],
+   "error": null
+  },
+  {
+   "label": "bonfire_no_pyro_target",
+   "card": 85106525,
+   "basis": "no Pyro <=4 target in deck (40044918 is Warrior)",
+   "forbidden_label": "activate:c85106525",
+   "passed": true,
+   "hits": [],
+   "steps": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "sset:c85106525:2:0",
+      "to_ep"
+     ],
+     "chosen": "sset:c85106525:2:0"
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_PLACE",
+     "labels": [
+      "place:0/8/0",
+      "place:0/8/1",
+      "place:0/8/2",
+      "place:0/8/3",
+      "place:0/8/4"
+     ],
+     "chosen": "place:0/8/0"
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "to_ep"
+     ],
+     "chosen": "to_ep"
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    }
+   ],
+   "error": null
+  },
+  {
+   "label": "coffin_in_hand",
+   "card": 2463794,
+   "basis": "Link-1 extra deck monster cannot activate e1 from hand",
+   "forbidden_label": "activate:c2463794",
+   "passed": true,
+   "hits": [],
+   "steps": [
+    {
+     "i": 0,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "to_ep"
+     ],
+     "chosen": "to_ep"
+    },
+    {
+     "i": 1,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 2,
+     "prompt": "SELECT_IDLECMD",
+     "labels": [
+      "to_bp",
+      "to_ep"
+     ],
+     "chosen": "to_bp"
+    },
+    {
+     "i": 3,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    },
+    {
+     "i": 4,
+     "prompt": "SELECT_BATTLECMD",
+     "labels": [
+      "to_m2",
+      "to_ep"
+     ],
+     "chosen": "to_m2"
+    },
+    {
+     "i": 5,
+     "prompt": "SELECT_CHAIN",
+     "labels": [
+      "no_chain"
+     ],
+     "chosen": "no_chain"
+    }
+   ],
+   "error": null
+  }
+ ],
+ "stats": {
+  "probes": 17,
+  "level_distribution": {
+   "V5": 11,
+   "V4": 6
+  },
+  "targets_met": 17,
+  "negative_controls": 3,
+  "negative_controls_passed": 3,
+  "r231_verified": 10,
+  "r231_unverified": 4
+ },
+ "elapsed_s": 2.897,
+ "note": "read-only real ocgcore replay; MDPro3 install untouched."
+}

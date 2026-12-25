@@ -1,0 +1,9755 @@
+{
+ "user": [
+  {
+   "case": "A",
+   "cid": 81275020,
+   "name": "疾行机人 贝陀螺集合体",
+   "deck": "speedroid",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 51,
+   "elapsed_s": 0.231,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "B",
+   "cid": 36521307,
+   "name": "斩机 圆武",
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 206,
+   "elapsed_s": 0.3452,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "C",
+   "cid": 18319762,
+   "name": "冰结界的照魔师",
+   "deck": "icebarrier_built",
+   "context": "S1_filler",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_pseudo"
+   ],
+   "expected_present": [
+    "starter_pseudo"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 38,
+   "elapsed_s": 0.1153,
+   "_cats": [
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "name": "冰结界的镜魔师",
+   "deck": "icebarrier_built",
+   "context": "S2_field_body",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "extender_pre"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 51,
+   "elapsed_s": 0.0412,
+   "_cats": [
+    "extender_pre",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "name": "冰结界的镜魔师",
+   "deck": "d_icebarrier_link",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct",
+    "extender_pre"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 124,
+   "elapsed_s": 0.1128,
+   "_cats": [
+    "extender_pre",
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "D",
+   "cid": 9396662,
+   "name": "冰结界的镜魔师",
+   "deck": "d_icebarrier_link",
+   "context": "S2_field_body",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "extender_pre"
+   ],
+   "expected_absent": [],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 124,
+   "elapsed_s": 0.1128,
+   "_cats": [
+    "extender_pre"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "E",
+   "cid": 55144522,
+   "name": "强欲之壶",
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 8,
+   "elapsed_s": 0.0092,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "F",
+   "cid": 32807846,
+   "name": "增援",
+   "deck": "hero",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "search_access",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_indirect",
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 39,
+   "elapsed_s": 0.1594,
+   "_cats": [
+    "search_access",
+    "starter_direct",
+    "starter_indirect"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "F",
+   "cid": 32807846,
+   "name": "增援",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.041,
+   "_cats": [
+    "hand_brick",
+    "search_access",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "G",
+   "cid": 81439173,
+   "name": "愚蠢的埋葬",
+   "deck": "hero",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "starter_extender",
+    "starter_indirect"
+   ],
+   "expected_present": [
+    "starter_indirect"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 37,
+   "elapsed_s": 0.0282,
+   "_cats": [
+    "starter_direct",
+    "starter_indirect"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "G",
+   "cid": 81439173,
+   "name": "愚蠢的埋葬",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 44,
+   "elapsed_s": 0.0198,
+   "_cats": [
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "H",
+   "cid": 83764718,
+   "name": "死者苏生",
+   "deck": "zhanji",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "expected_present": [],
+   "expected_absent": [
+    "starter_any",
+    "revive_utility"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 65,
+   "elapsed_s": 0.0527,
+   "_cats": [
+    "revive_utility",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "H",
+   "cid": 83764718,
+   "name": "死者苏生",
+   "deck": "zhanji",
+   "context": "S_grave_target",
+   "roles": [
+    "engine_piece",
+    "extender_post",
+    "revive_utility"
+   ],
+   "expected_present": [
+    "revive_utility",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 65,
+   "elapsed_s": 0.0527,
+   "_cats": [
+    "extender_any",
+    "revive_utility",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "I",
+   "cid": 85106525,
+   "name": "篝火",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "search_access",
+    "starter_extender",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_indirect",
+    "starter_extender"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 80,
+   "elapsed_s": 0.0915,
+   "_cats": [
+    "hand_brick",
+    "starter_direct",
+    "starter_extender",
+    "starter_indirect"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "I",
+   "cid": 85106525,
+   "name": "篝火",
+   "deck": "hero",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0059,
+   "_cats": [
+    "hand_brick",
+    "search_access",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "J",
+   "cid": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "deck": "vs",
+   "context": "S2_field_body",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "extender_any",
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.1708,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "J",
+   "cid": 92895501,
+   "name": "征服斗魂 重型电子人",
+   "deck": "vs",
+   "context": "S2_field_body_partner_dark",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.1708,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "J",
+   "cid": 9091064,
+   "name": "征服斗魂 蛟龙",
+   "deck": "vs",
+   "context": "S1_partner",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [],
+   "expected_absent": [
+    "starter_pseudo",
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 186,
+   "elapsed_s": 0.1974,
+   "_cats": [
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": "J",
+   "cid": 9091064,
+   "name": "征服斗魂 蛟龙",
+   "deck": "vs",
+   "context": "S_field_vs_reveal",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_pseudo",
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 186,
+   "elapsed_s": 0.1974,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": "K",
+   "cid": 35552985,
+   "name": "刻魔的赞圣",
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "interaction",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 16,
+   "elapsed_s": 0.1481,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "K",
+   "cid": 2463794,
+   "name": "刻魔的镇魂棺",
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 60,
+   "elapsed_s": 0.0506,
+   "_cats": [
+    "engine_piece",
+    "material_for_extra",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": "K",
+   "cid": 11464648,
+   "name": "刻魔 赫赫君王",
+   "deck": "fiendsmith",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 201,
+   "elapsed_s": 0.3221,
+   "_cats": [
+    "material_for_extra",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "L",
+   "cid": 2511,
+   "name": "白银之城的狂时钟",
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 62,
+   "elapsed_s": 0.1424,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": "L",
+   "cid": 1225009,
+   "name": "白银之城的召使 阿里安娜",
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "random_gain",
+    "search_access",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 70,
+   "elapsed_s": 0.0487,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": "L",
+   "cid": 2347656,
+   "name": "白银之城的拉比林斯",
+   "deck": "labrynth",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0078,
+   "_cats": [
+    "interaction",
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": "M",
+   "cid": 18940725,
+   "name": "随风旅鸟×知更鸟",
+   "deck": "floowandereeze_built",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0623,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": "M",
+   "cid": 17827173,
+   "name": "随风旅鸟×巨嘴鸟",
+   "deck": "floowandereeze_built",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 41,
+   "elapsed_s": 0.0222,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": "M",
+   "cid": 17827173,
+   "name": "随风旅鸟×巨嘴鸟",
+   "deck": "floowandereeze_built",
+   "context": "S_removed_archetype",
+   "roles": [
+    "engine_piece",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "extender_post"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 41,
+   "elapsed_s": 0.0222,
+   "_cats": [
+    "extender_post",
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": "N",
+   "cid": 60303688,
+   "name": "教导的圣女 艾克莉西娅",
+   "deck": "dogmatika",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 50,
+   "elapsed_s": 0.1337,
+   "_cats": [
+    "search_access",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "N",
+   "cid": 60303688,
+   "name": "教导的圣女 艾克莉西娅",
+   "deck": "dogmatika",
+   "context": "S_extra_field",
+   "roles": [
+    "engine_piece",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 50,
+   "elapsed_s": 0.1337,
+   "_cats": [
+    "search_access",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": "N",
+   "cid": 1984618,
+   "name": "天底的使徒",
+   "deck": "dogmatika",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "search_access",
+    "starter_indirect",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [
+    "starter_direct"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 49,
+   "elapsed_s": 0.0263,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  }
+ ],
+ "heldout_all": [
+  {
+   "case": null,
+   "cid": 89631139,
+   "name": "青眼白龙",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any",
+    "engine_piece"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0079,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74677422,
+   "name": "真红眼黑龙",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0075,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 46986414,
+   "name": "黑魔术师",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.008,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69247929,
+   "name": "基因狼人",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "unsupported",
+   "budget_exhausted": true,
+   "nodes": 47,
+   "elapsed_s": 0.0198,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 5851097,
+   "name": "虚无空间",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 44,
+   "elapsed_s": 0.0173,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 4939890,
+   "name": "影依刺猬",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0805,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30328508,
+   "name": "影依蜥蜴",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.01,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 3717252,
+   "name": "影依兽",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 15,
+   "elapsed_s": 0.0054,
+   "_cats": [
+    "engine_piece",
+    "random_gain",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 77723643,
+   "name": "影依龙",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0081,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 44394295,
+   "name": "影依融合",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0022,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 86120751,
+   "name": "召唤师 阿莱斯特",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 45,
+   "elapsed_s": 0.0201,
+   "_cats": [
+    "search_access",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74063034,
+   "name": "召唤魔术",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0032,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 55273560,
+   "name": "白之圣女 艾克莉西娅",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0032,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 95515789,
+   "name": "赫之圣女 卡尔特西娅",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 95,
+   "elapsed_s": 0.0417,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 68468459,
+   "name": "阿不思的落胤",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.0103,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 44362883,
+   "name": "烙印融合",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0023,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 94886282,
+   "name": "光之援军",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0071,
+   "_cats": [
+    "search_access",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 67169062,
+   "name": "贪欲之壶",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "random_gain",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0043,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72892473,
+   "name": "手札抹杀",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "random_gain",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14087893,
+   "name": "月之书",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 14,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14532163,
+   "name": "闪电风暴",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0019,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 26077387,
+   "name": "闪刀姬-零衣",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_direct"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 69,
+   "elapsed_s": 0.14,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 37351133,
+   "name": "闪刀姬-露世",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "starter_extender",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 85,
+   "elapsed_s": 0.0386,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 9726840,
+   "name": "闪刀起动-连刀",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 92,
+   "elapsed_s": 0.0622,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25733157,
+   "name": "闪刀机-鹰式推进器",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0022,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25955749,
+   "name": "闪刀术式-妨害波纹",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0145,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 51227866,
+   "name": "闪刀机-虎鲨加农炮",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "revive_utility",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 42,
+   "elapsed_s": 0.0263,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 46271408,
+   "name": "闪刀术式-剪斗交刃",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "revive_utility"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0139,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 50005218,
+   "name": "闪刀空域-零区",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "random_gain",
+    "starter_conditional",
+    "starter_extender",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 162,
+   "elapsed_s": 0.0747,
+   "_cats": [
+    "random_gain",
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 24010609,
+   "name": "闪刀机关-多任务战刀机",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 16,
+   "elapsed_s": 0.0043,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25072579,
+   "name": "试号闪刀姬-天津",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 14,
+   "elapsed_s": 0.0084,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": null,
+   "cid": 35261759,
+   "name": "强欲而贪欲之壶",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 68,
+   "elapsed_s": 0.0355,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 70368879,
+   "name": "成金哥布林",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 44,
+   "elapsed_s": 0.0195,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 18144506,
+   "name": "鹰身女妖的羽毛扫",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0133,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 24299458,
+   "name": "禁忌的一滴",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0046,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 41420027,
+   "name": "神之宣告",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 89,
+   "elapsed_s": 0.0307,
+   "_cats": [
+    "interaction",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 40605147,
+   "name": "神之通告",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 69,
+   "elapsed_s": 0.0302,
+   "_cats": [
+    "interaction",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 36261276,
+   "name": "亚空间物质传送装置",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0067,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 12607053,
+   "name": "和睦的使者",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 53,
+   "elapsed_s": 0.0245,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69279219,
+   "name": "我身作盾",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0132,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 95440946,
+   "name": "黄金卿 黄金国巫妖",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.1193,
+   "_cats": [
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20590515,
+   "name": "黄金乡的征服者",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.0079,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 93191801,
+   "name": "黄金乡的盗墓者",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.0082,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 95034141,
+   "name": "黄金乡的七摩天",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.004,
+   "_cats": [
+    "engine_piece",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 20612097,
+   "name": "红化血染之黄金国永生药",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "revive_utility",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 25,
+   "elapsed_s": 0.0123,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 82732705,
+   "name": "技能抽取",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 23,
+   "elapsed_s": 0.008,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30241314,
+   "name": "大宇宙",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0063,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30459350,
+   "name": "王宫的铁壁",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0054,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 53334471,
+   "name": "御前试合",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.0066,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 90846359,
+   "name": "群雄割据",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.0066,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 51452091,
+   "name": "王宫的通告",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 15,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 23002292,
+   "name": "红色重启",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0051,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 74889525,
+   "name": "黄金狂 黄金国巫妖",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 10,
+   "elapsed_s": 0.0049,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 16110708,
+   "name": "闪光No.38 银河巨神",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 6,
+   "elapsed_s": 0.0035,
+   "_cats": [
+    "material_for_extra",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 63977008,
+   "name": "废品同调士",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "revive_utility",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 41,
+   "elapsed_s": 0.0623,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 33420078,
+   "name": "僵尸带菌者",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "extender_any",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "extender_any"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 26,
+   "elapsed_s": 0.0097,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 67441435,
+   "name": "成长的鳞茎",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "extender_post",
+    "random_gain",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "random_gain"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 15,
+   "elapsed_s": 0.0061,
+   "_cats": [
+    "engine_piece",
+    "extender_post",
+    "random_gain",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 1533292,
+   "name": "真次世代锅炉人",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 10,
+   "elapsed_s": 0.0044,
+   "_cats": [
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72291078,
+   "name": "幻兽机 猎户座飞狮",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 8,
+   "elapsed_s": 0.0028,
+   "_cats": [
+    "engine_piece",
+    "material_for_extra",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20001443,
+   "name": "相剑师-莫邪",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "random_gain",
+    "starter_conditional",
+    "support"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.0085,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 56495147,
+   "name": "相剑师-泰阿",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 25,
+   "elapsed_s": 0.0103,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 71197066,
+   "name": "机巧蛇-丛云远吕智",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 18,
+   "elapsed_s": 0.0124,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 28985331,
+   "name": "终末之骑士",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_indirect"
+   ],
+   "expected_present": [
+    "starter_indirect"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0112,
+   "_cats": [
+    "starter_direct",
+    "starter_indirect"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 11110587,
+   "name": "邻家割草",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0027,
+   "_cats": [
+    "random_gain",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 94886282,
+   "name": "光之援军",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0035,
+   "_cats": [
+    "hand_brick",
+    "search_access",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72714392,
+   "name": "黑羽-大旆之伐由",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0037,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 96633955,
+   "name": "相剑大公-承影",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.006,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 6,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69248256,
+   "name": "相剑大师-赤霄",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0065,
+   "_cats": [
+    "material_for_extra",
+    "search_access",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 79606837,
+   "name": "虹光之宣告者",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 6,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 90953320,
+   "name": "科技属 超图书馆员",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0023,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 89631139,
+   "name": "青眼白龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [
+    "support"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.1138,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74677422,
+   "name": "真红眼黑龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0029,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 38517737,
+   "name": "青眼亚白龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 88264978,
+   "name": "真红眼暗钢龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0096,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 41620959,
+   "name": "龙之灵庙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 16,
+   "elapsed_s": 0.0105,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 75500286,
+   "name": "封印之黄金柜",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0068,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 34230233,
+   "name": "暗黑界的龙神 格拉法",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_post"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0117,
+   "_cats": [
+    "extender_post",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 32619583,
+   "name": "暗黑界的军神 希尔瓦",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0094,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 60228941,
+   "name": "暗黑界的术师 丝诺",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "revive_utility",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0082,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 33731070,
+   "name": "暗黑界的尖兵 贝基",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0077,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 5498296,
+   "name": "暗黑界的斥候 斯卡",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 7,
+   "elapsed_s": 0.0034,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 7623640,
+   "name": "暗黑界的导师 塞鲁利",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 33,
+   "elapsed_s": 0.0112,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 33017655,
+   "name": "暗黑界之门",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.007,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14536035,
+   "name": "暗黑战士 格雷法",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 24,
+   "elapsed_s": 0.0097,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 59808784,
+   "name": "炎帝家臣 贝利尼斯",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_pseudo",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_pseudo"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0045,
+   "_cats": [
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 53303460,
+   "name": "魔神仪-蜡烛人偶",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "starter_conditional"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 7,
+   "elapsed_s": 0.0038,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 90241276,
+   "name": "蛇眼炎磷",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 234,
+   "elapsed_s": 0.1559,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 9674034,
+   "name": "蛇眼梣树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 457,
+   "elapsed_s": 0.3739,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 45663742,
+   "name": "蛇眼橡树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "revive_utility",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 275,
+   "elapsed_s": 0.2394,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 12058741,
+   "name": "蛇眼桦树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "starter_extender"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_pre"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 177,
+   "elapsed_s": 0.1498,
+   "_cats": [
+    "extender_pre",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30303854,
+   "name": "熔岩弓手",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 86,
+   "elapsed_s": 0.0392,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 82385847,
+   "name": "恐龙摔跤手·潘克拉辛角龙",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 1533292,
+   "name": "真次世代锅炉人",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 48,
+   "elapsed_s": 0.0349,
+   "_cats": [
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 31226177,
+   "name": "星杯龙 伊姆杜克",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 74,
+   "elapsed_s": 0.1374,
+   "_cats": [
+    "material_for_extra",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 43422537,
+   "name": "二重召唤",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 34,
+   "elapsed_s": 0.0137,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 80604091,
+   "name": "血之代偿",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.007,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 90432163,
+   "name": "幻影骑士团 沾尘袍",
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 91,
+   "elapsed_s": 0.1143,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25538345,
+   "name": "幻影骑士团 破洞鳞甲",
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "starter_pseudo",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "starter_pseudo"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 185,
+   "elapsed_s": 0.2304,
+   "_cats": [
+    "engine_piece",
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 29596581,
+   "name": "雷兽龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "starter_conditional",
+    "starter_extender",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 34,
+   "elapsed_s": 0.1159,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 83107873,
+   "name": "雷鸟龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 41,
+   "elapsed_s": 0.0211,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20318029,
+   "name": "雷源龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_indirect",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 48,
+   "elapsed_s": 0.0186,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 15291624,
+   "name": "超雷龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 27,
+   "elapsed_s": 0.0169,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  }
+ ],
+ "heldout_non_disputed": [
+  {
+   "case": null,
+   "cid": 89631139,
+   "name": "青眼白龙",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any",
+    "engine_piece"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0079,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74677422,
+   "name": "真红眼黑龙",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0075,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 46986414,
+   "name": "黑魔术师",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.008,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69247929,
+   "name": "基因狼人",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "unsupported",
+   "budget_exhausted": true,
+   "nodes": 47,
+   "elapsed_s": 0.0198,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 5851097,
+   "name": "虚无空间",
+   "deck": "d_plain",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 44,
+   "elapsed_s": 0.0173,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 4939890,
+   "name": "影依刺猬",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0805,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30328508,
+   "name": "影依蜥蜴",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.01,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 3717252,
+   "name": "影依兽",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 15,
+   "elapsed_s": 0.0054,
+   "_cats": [
+    "engine_piece",
+    "random_gain",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 77723643,
+   "name": "影依龙",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0081,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 68468459,
+   "name": "阿不思的落胤",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.0103,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 67169062,
+   "name": "贪欲之壶",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "random_gain",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0043,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14087893,
+   "name": "月之书",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 14,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 26077387,
+   "name": "闪刀姬-零衣",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_direct"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 69,
+   "elapsed_s": 0.14,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 37351133,
+   "name": "闪刀姬-露世",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "starter_extender",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 85,
+   "elapsed_s": 0.0386,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25733157,
+   "name": "闪刀机-鹰式推进器",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0022,
+   "_cats": [
+    "extender_any",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 50005218,
+   "name": "闪刀空域-零区",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "random_gain",
+    "starter_conditional",
+    "starter_extender",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 162,
+   "elapsed_s": 0.0747,
+   "_cats": [
+    "random_gain",
+    "starter_direct",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 25072579,
+   "name": "试号闪刀姬-天津",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 14,
+   "elapsed_s": 0.0084,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 2,
+    "unmodeled_total": 2
+   }
+  },
+  {
+   "case": null,
+   "cid": 35261759,
+   "name": "强欲而贪欲之壶",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 68,
+   "elapsed_s": 0.0355,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 70368879,
+   "name": "成金哥布林",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 44,
+   "elapsed_s": 0.0195,
+   "_cats": [
+    "extender_any",
+    "random_gain",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 41420027,
+   "name": "神之宣告",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 89,
+   "elapsed_s": 0.0307,
+   "_cats": [
+    "interaction",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 40605147,
+   "name": "神之通告",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 69,
+   "elapsed_s": 0.0302,
+   "_cats": [
+    "interaction",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 36261276,
+   "name": "亚空间物质传送装置",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0067,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 12607053,
+   "name": "和睦的使者",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 53,
+   "elapsed_s": 0.0245,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69279219,
+   "name": "我身作盾",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0132,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 95440946,
+   "name": "黄金卿 黄金国巫妖",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.1193,
+   "_cats": [
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 82732705,
+   "name": "技能抽取",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 23,
+   "elapsed_s": 0.008,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30241314,
+   "name": "大宇宙",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0063,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 30459350,
+   "name": "王宫的铁壁",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0054,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 53334471,
+   "name": "御前试合",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.0066,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 90846359,
+   "name": "群雄割据",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.0066,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 51452091,
+   "name": "王宫的通告",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 15,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 23002292,
+   "name": "红色重启",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 13,
+   "elapsed_s": 0.0051,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 74889525,
+   "name": "黄金狂 黄金国巫妖",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 10,
+   "elapsed_s": 0.0049,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 16110708,
+   "name": "闪光No.38 银河巨神",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 6,
+   "elapsed_s": 0.0035,
+   "_cats": [
+    "material_for_extra",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 63977008,
+   "name": "废品同调士",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "revive_utility",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 41,
+   "elapsed_s": 0.0623,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 1533292,
+   "name": "真次世代锅炉人",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 10,
+   "elapsed_s": 0.0044,
+   "_cats": [
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72291078,
+   "name": "幻兽机 猎户座飞狮",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece",
+    "material_for_extra"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 8,
+   "elapsed_s": 0.0028,
+   "_cats": [
+    "engine_piece",
+    "material_for_extra",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20001443,
+   "name": "相剑师-莫邪",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "random_gain",
+    "starter_conditional",
+    "support"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 28,
+   "elapsed_s": 0.0085,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 56495147,
+   "name": "相剑师-泰阿",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 25,
+   "elapsed_s": 0.0103,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 71197066,
+   "name": "机巧蛇-丛云远吕智",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "starter_direct",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 18,
+   "elapsed_s": 0.0124,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 28985331,
+   "name": "终末之骑士",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_indirect"
+   ],
+   "expected_present": [
+    "starter_indirect"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0112,
+   "_cats": [
+    "starter_direct",
+    "starter_indirect"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 94886282,
+   "name": "光之援军",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0035,
+   "_cats": [
+    "hand_brick",
+    "search_access",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72714392,
+   "name": "黑羽-大旆之伐由",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0037,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 96633955,
+   "name": "相剑大公-承影",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.006,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 6,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 69248256,
+   "name": "相剑大师-赤霄",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0065,
+   "_cats": [
+    "material_for_extra",
+    "search_access",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 79606837,
+   "name": "虹光之宣告者",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 6,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 90953320,
+   "name": "科技属 超图书馆员",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0023,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 38517737,
+   "name": "青眼亚白龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0055,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 88264978,
+   "name": "真红眼暗钢龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0096,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 75500286,
+   "name": "封印之黄金柜",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 12,
+   "elapsed_s": 0.0068,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 34230233,
+   "name": "暗黑界的龙神 格拉法",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_post"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0117,
+   "_cats": [
+    "extender_post",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 32619583,
+   "name": "暗黑界的军神 希尔瓦",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0094,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 60228941,
+   "name": "暗黑界的术师 丝诺",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "revive_utility",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0082,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 33731070,
+   "name": "暗黑界的尖兵 贝基",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 23,
+   "elapsed_s": 0.0077,
+   "_cats": [
+    "engine_piece",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 7623640,
+   "name": "暗黑界的导师 塞鲁利",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 33,
+   "elapsed_s": 0.0112,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 59808784,
+   "name": "炎帝家臣 贝利尼斯",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_pseudo",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_pseudo"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0045,
+   "_cats": [
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 53303460,
+   "name": "魔神仪-蜡烛人偶",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "search_access",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "starter_conditional"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 7,
+   "elapsed_s": 0.0038,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 9674034,
+   "name": "蛇眼梣树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 457,
+   "elapsed_s": 0.3739,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 45663742,
+   "name": "蛇眼橡树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "revive_utility",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 275,
+   "elapsed_s": 0.2394,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 12058741,
+   "name": "蛇眼桦树灵",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional",
+    "starter_extender"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_pre"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 177,
+   "elapsed_s": 0.1498,
+   "_cats": [
+    "extender_pre",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 82385847,
+   "name": "恐龙摔跤手·潘克拉辛角龙",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 1533292,
+   "name": "真次世代锅炉人",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body"
+   ],
+   "expected_present": [
+    "normal_summon_body"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "search_access"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 48,
+   "elapsed_s": 0.0349,
+   "_cats": [
+    "normal_summon_body",
+    "search_access",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 31226177,
+   "name": "星杯龙 伊姆杜克",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 74,
+   "elapsed_s": 0.1374,
+   "_cats": [
+    "material_for_extra",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 43422537,
+   "name": "二重召唤",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 34,
+   "elapsed_s": 0.0137,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 80604091,
+   "name": "血之代偿",
+   "deck": "d_starcup",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 19,
+   "elapsed_s": 0.007,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 90432163,
+   "name": "幻影骑士团 沾尘袍",
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 91,
+   "elapsed_s": 0.1143,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 15291624,
+   "name": "超雷龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "material_for_extra",
+    "terminal_resource"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 27,
+   "elapsed_s": 0.0169,
+   "_cats": [
+    "material_for_extra",
+    "starter_any",
+    "terminal_resource"
+   ],
+   "disputed": false,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  }
+ ],
+ "heldout_disputed": [
+  {
+   "case": null,
+   "cid": 44394295,
+   "name": "影依融合",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0022,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 86120751,
+   "name": "召唤师 阿莱斯特",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 45,
+   "elapsed_s": 0.0201,
+   "_cats": [
+    "search_access",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74063034,
+   "name": "召唤魔术",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0032,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 55273560,
+   "name": "白之圣女 艾克莉西娅",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.0032,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 95515789,
+   "name": "赫之圣女 卡尔特西娅",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 95,
+   "elapsed_s": 0.0417,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 44362883,
+   "name": "烙印融合",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0023,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 94886282,
+   "name": "光之援军",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "search_access"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.0071,
+   "_cats": [
+    "search_access",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 72892473,
+   "name": "手札抹杀",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 5,
+   "elapsed_s": 0.003,
+   "_cats": [
+    "random_gain",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14532163,
+   "name": "闪电风暴",
+   "deck": "d_shaddoll",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0019,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 9726840,
+   "name": "闪刀起动-连刀",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 92,
+   "elapsed_s": 0.0622,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25955749,
+   "name": "闪刀术式-妨害波纹",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0145,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 51227866,
+   "name": "闪刀机-虎鲨加农炮",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "revive_utility",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 42,
+   "elapsed_s": 0.0263,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 46271408,
+   "name": "闪刀术式-剪斗交刃",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "revive_utility"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 22,
+   "elapsed_s": 0.0139,
+   "_cats": [
+    "engine_piece",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 24010609,
+   "name": "闪刀机关-多任务战刀机",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 16,
+   "elapsed_s": 0.0043,
+   "_cats": [
+    "starter_any",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 5,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 18144506,
+   "name": "鹰身女妖的羽毛扫",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 20,
+   "elapsed_s": 0.0133,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 24299458,
+   "name": "禁忌的一滴",
+   "deck": "d_sky_striker",
+   "context": "S0_lone",
+   "roles": [
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "interaction"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 9,
+   "elapsed_s": 0.0046,
+   "_cats": [
+    "interaction",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20590515,
+   "name": "黄金乡的征服者",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.0079,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 93191801,
+   "name": "黄金乡的盗墓者",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "interaction",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.0082,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 95034141,
+   "name": "黄金乡的七摩天",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "support"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 11,
+   "elapsed_s": 0.004,
+   "_cats": [
+    "engine_piece",
+    "starter_any",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 20612097,
+   "name": "红化血染之黄金国永生药",
+   "deck": "d_eldlich",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "revive_utility",
+    "starter_conditional",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_conditional"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "partial",
+   "budget_exhausted": false,
+   "nodes": 25,
+   "elapsed_s": 0.0123,
+   "_cats": [
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 33420078,
+   "name": "僵尸带菌者",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "extender_any",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "extender_any"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 26,
+   "elapsed_s": 0.0097,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 67441435,
+   "name": "成长的鳞茎",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "extender_post",
+    "random_gain",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "random_gain"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 15,
+   "elapsed_s": 0.0061,
+   "_cats": [
+    "engine_piece",
+    "extender_post",
+    "random_gain",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 11110587,
+   "name": "邻家割草",
+   "deck": "d_synchro_grave",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain"
+   ],
+   "expected_present": [
+    "random_gain"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0027,
+   "_cats": [
+    "random_gain",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 89631139,
+   "name": "青眼白龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "support",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [
+    "support"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.1138,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 74677422,
+   "name": "真红眼黑龙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "unsupported",
+   "budget_exhausted": false,
+   "nodes": 4,
+   "elapsed_s": 0.0029,
+   "_cats": [
+    "engine_piece",
+    "extender_any",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 0,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 41620959,
+   "name": "龙之灵庙",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 16,
+   "elapsed_s": 0.0105,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 5498296,
+   "name": "暗黑界的斥候 斯卡",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "normal_summon_body",
+    "search_access",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "hand_brick"
+   ],
+   "expected_absent": [
+    "starter_any",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 7,
+   "elapsed_s": 0.0034,
+   "_cats": [
+    "extender_any",
+    "hand_brick",
+    "starter_any"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 1,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 33017655,
+   "name": "暗黑界之门",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "random_gain",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 21,
+   "elapsed_s": 0.007,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 14536035,
+   "name": "暗黑战士 格雷法",
+   "deck": "d_chaos_dragon",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_conditional"
+   ],
+   "expected_present": [
+    "starter_conditional",
+    "extender_any"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 24,
+   "elapsed_s": 0.0097,
+   "_cats": [
+    "extender_any",
+    "starter_conditional",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 90241276,
+   "name": "蛇眼炎磷",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "starter_direct"
+   ],
+   "expected_absent": [
+    "hand_brick"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "partial",
+   "budget_exhausted": true,
+   "nodes": 234,
+   "elapsed_s": 0.1559,
+   "_cats": [
+    "hand_brick",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 4,
+    "effects_partial": 1,
+    "unmodeled_total": 1
+   }
+  },
+  {
+   "case": null,
+   "cid": 30303854,
+   "name": "熔岩弓手",
+   "deck": "d_snake_eye",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "normal_summon_body",
+    "starter_direct",
+    "support",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "missing": [],
+   "unexpected": [
+    "starter_direct",
+    "extender_any"
+   ],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 86,
+   "elapsed_s": 0.0392,
+   "_cats": [
+    "extender_any",
+    "normal_summon_body",
+    "starter_direct",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 25538345,
+   "name": "幻影骑士团 破洞鳞甲",
+   "deck": "d_pk",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "hand_brick",
+    "material_for_extra",
+    "normal_summon_body",
+    "support"
+   ],
+   "expected_present": [
+    "starter_pseudo",
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [
+    "starter_pseudo"
+   ],
+   "unexpected": [],
+   "passed": false,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 185,
+   "elapsed_s": 0.2304,
+   "_cats": [
+    "engine_piece",
+    "starter_direct",
+    "starter_pseudo"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 2,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 29596581,
+   "name": "雷兽龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "material_for_extra",
+    "starter_conditional",
+    "starter_extender",
+    "support"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 34,
+   "elapsed_s": 0.1159,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 83107873,
+   "name": "雷鸟龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "interaction",
+    "material_for_extra",
+    "random_gain",
+    "revive_utility",
+    "starter_conditional",
+    "terminal_resource"
+   ],
+   "expected_present": [
+    "engine_piece"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": true,
+   "semantic_status": "ok",
+   "budget_exhausted": true,
+   "nodes": 41,
+   "elapsed_s": 0.0211,
+   "_cats": [
+    "engine_piece",
+    "starter_direct"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  },
+  {
+   "case": null,
+   "cid": 20318029,
+   "name": "雷源龙-雷龙",
+   "deck": "d_thunder",
+   "context": "S0_lone",
+   "roles": [
+    "engine_piece",
+    "extender_any",
+    "extender_post",
+    "extender_pre",
+    "material_for_extra",
+    "normal_summon_body",
+    "search_access",
+    "starter_indirect",
+    "support"
+   ],
+   "expected_present": [
+    "support"
+   ],
+   "expected_absent": [
+    "starter_direct"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "passed": true,
+   "unknown": false,
+   "semantic_status": "ok",
+   "budget_exhausted": false,
+   "nodes": 48,
+   "elapsed_s": 0.0186,
+   "_cats": [
+    "starter_direct",
+    "support"
+   ],
+   "disputed": true,
+   "semantic_detail": {
+    "effects_total": 3,
+    "effects_partial": 0,
+    "unmodeled_total": 0
+   }
+  }
+ ],
+ "analyzed_cards": 127,
+ "summary": {
+  "user": {
+   "entries": 31,
+   "passed": 30,
+   "cards": 21,
+   "cards_all_pass": 20,
+   "unknown": 21,
+   "role_metrics": {
+    "engine_piece": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_any": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_post": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_pre": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "hand_brick": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 8,
+     "n": 12,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "interaction": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "material_for_extra": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "random_gain": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "revive_utility": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 1,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "search_access": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "n": 5,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_any": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 8,
+     "n": 8,
+     "precision": null,
+     "recall": null
+    },
+    "starter_conditional": {
+     "tp": 2,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 2,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_direct": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 1,
+     "tn": 14,
+     "n": 21,
+     "precision": 1.0,
+     "recall": 0.8571
+    },
+    "starter_extender": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_indirect": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_pseudo": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 2,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "support": {
+     "tp": 5,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 5,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   },
+   "failures": [
+    {
+     "case": "N",
+     "cid": 1984618,
+     "name": "天底的使徒",
+     "deck": "dogmatika",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "search_access",
+      "starter_indirect",
+      "terminal_resource"
+     ],
+     "expected_present": [
+      "starter_direct"
+     ],
+     "expected_absent": [
+      "hand_brick"
+     ],
+     "missing": [
+      "starter_direct"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": false,
+     "semantic_status": null,
+     "budget_exhausted": false,
+     "nodes": 49,
+     "elapsed_s": 0.0263,
+     "_cats": [
+      "hand_brick",
+      "starter_direct"
+     ]
+    }
+   ]
+  },
+  "heldout_non_disputed": {
+   "entries": 67,
+   "passed": 66,
+   "unknown": 18,
+   "role_metrics": {
+    "engine_piece": {
+     "tp": 14,
+     "fp": 0,
+     "fn": 0,
+     "tn": 1,
+     "n": 15,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_any": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 12,
+     "n": 15,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_post": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "extender_pre": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "hand_brick": {
+     "tp": 6,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "n": 9,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "interaction": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 3,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "material_for_extra": {
+     "tp": 10,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 10,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "normal_summon_body": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "random_gain": {
+     "tp": 4,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "search_access": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 3,
+     "n": 4,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_any": {
+     "tp": 0,
+     "fp": 0,
+     "fn": 0,
+     "tn": 36,
+     "n": 36,
+     "precision": null,
+     "recall": null
+    },
+    "starter_conditional": {
+     "tp": 13,
+     "fp": 0,
+     "fn": 1,
+     "tn": 0,
+     "n": 14,
+     "precision": 1.0,
+     "recall": 0.9286
+    },
+    "starter_direct": {
+     "tp": 3,
+     "fp": 0,
+     "fn": 0,
+     "tn": 28,
+     "n": 31,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_indirect": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "starter_pseudo": {
+     "tp": 1,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 1,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "support": {
+     "tp": 19,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 19,
+     "precision": 1.0,
+     "recall": 1.0
+    },
+    "terminal_resource": {
+     "tp": 7,
+     "fp": 0,
+     "fn": 0,
+     "tn": 0,
+     "n": 7,
+     "precision": 1.0,
+     "recall": 1.0
+    }
+   },
+   "failures": [
+    {
+     "case": null,
+     "cid": 53303460,
+     "name": "魔神仪-蜡烛人偶",
+     "deck": "d_chaos_dragon",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "normal_summon_body",
+      "search_access",
+      "support",
+      "terminal_resource"
+     ],
+     "expected_present": [
+      "starter_conditional"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "missing": [
+      "starter_conditional"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": false,
+     "semantic_status": null,
+     "budget_exhausted": false,
+     "nodes": 7,
+     "elapsed_s": 0.0038,
+     "_cats": [
+      "starter_conditional",
+      "starter_direct"
+     ],
+     "disputed": false
+    }
+   ]
+  },
+  "heldout_disputed": {
+   "entries": 35,
+   "passed": 30,
+   "failures": [
+    {
+     "case": null,
+     "cid": 33420078,
+     "name": "僵尸带菌者",
+     "deck": "d_synchro_grave",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra",
+      "normal_summon_body",
+      "support"
+     ],
+     "expected_present": [
+      "extender_any",
+      "engine_piece"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "missing": [
+      "extender_any"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": false,
+     "semantic_status": null,
+     "budget_exhausted": false,
+     "nodes": 26,
+     "elapsed_s": 0.0097,
+     "_cats": [
+      "engine_piece",
+      "extender_any",
+      "starter_direct"
+     ],
+     "disputed": true
+    },
+    {
+     "case": null,
+     "cid": 67441435,
+     "name": "成长的鳞茎",
+     "deck": "d_synchro_grave",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "material_for_extra",
+      "normal_summon_body",
+      "starter_conditional"
+     ],
+     "expected_present": [
+      "extender_post",
+      "random_gain",
+      "engine_piece"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "missing": [
+      "random_gain"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": true,
+     "semantic_status": null,
+     "budget_exhausted": true,
+     "nodes": 15,
+     "elapsed_s": 0.0061,
+     "_cats": [
+      "engine_piece",
+      "extender_post",
+      "random_gain",
+      "starter_direct"
+     ],
+     "disputed": true
+    },
+    {
+     "case": null,
+     "cid": 89631139,
+     "name": "青眼白龙",
+     "deck": "d_chaos_dragon",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra"
+     ],
+     "expected_present": [
+      "support",
+      "engine_piece"
+     ],
+     "expected_absent": [
+      "starter_direct",
+      "extender_any"
+     ],
+     "missing": [
+      "support"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": false,
+     "semantic_status": null,
+     "budget_exhausted": false,
+     "nodes": 4,
+     "elapsed_s": 0.1138,
+     "_cats": [
+      "engine_piece",
+      "extender_any",
+      "starter_direct",
+      "support"
+     ],
+     "disputed": true
+    },
+    {
+     "case": null,
+     "cid": 30303854,
+     "name": "熔岩弓手",
+     "deck": "d_snake_eye",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "extender_any",
+      "extender_post",
+      "extender_pre",
+      "interaction",
+      "material_for_extra",
+      "normal_summon_body",
+      "starter_direct",
+      "support",
+      "terminal_resource"
+     ],
+     "expected_present": [
+      "normal_summon_body",
+      "support"
+     ],
+     "expected_absent": [
+      "starter_direct",
+      "extender_any"
+     ],
+     "missing": [],
+     "unexpected": [
+      "starter_direct",
+      "extender_any"
+     ],
+     "passed": false,
+     "unknown": true,
+     "semantic_status": null,
+     "budget_exhausted": true,
+     "nodes": 86,
+     "elapsed_s": 0.0392,
+     "_cats": [
+      "extender_any",
+      "normal_summon_body",
+      "starter_direct",
+      "support"
+     ],
+     "disputed": true
+    },
+    {
+     "case": null,
+     "cid": 25538345,
+     "name": "幻影骑士团 破洞鳞甲",
+     "deck": "d_pk",
+     "context": "S0_lone",
+     "roles": [
+      "engine_piece",
+      "hand_brick",
+      "material_for_extra",
+      "normal_summon_body",
+      "support"
+     ],
+     "expected_present": [
+      "starter_pseudo",
+      "engine_piece"
+     ],
+     "expected_absent": [
+      "starter_direct"
+     ],
+     "missing": [
+      "starter_pseudo"
+     ],
+     "unexpected": [],
+     "passed": false,
+     "unknown": true,
+     "semantic_status": null,
+     "budget_exhausted": true,
+     "nodes": 185,
+     "elapsed_s": 0.2304,
+     "_cats": [
+      "engine_piece",
+      "starter_direct",
+      "starter_pseudo"
+     ],
+     "disputed": true
+    }
+   ]
+  },
+  "analyzed_cards": 127
+ },
+ "elapsed_s": 5.685,
+ "semantic_status_fix": {
+  "source": "experiments\\circular_v2\\r231_results\\acceptance_r231_results.json",
+  "nulls_before": {
+   "user": 31,
+   "heldout_all": 102
+  },
+  "nulls_after": {
+   "user": 0,
+   "heldout_all": 0
+  },
+  "status_counts": {
+   "user": {
+    "ok": 22,
+    "partial": 9
+   },
+   "heldout": {
+    "unsupported": 6,
+    "ok": 77,
+    "partial": 19
+   }
+  },
+  "note": "all other row fields preserved verbatim"
+ }
+}
