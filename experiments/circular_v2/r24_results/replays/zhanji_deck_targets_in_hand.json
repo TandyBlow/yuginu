@@ -1,0 +1,431 @@
+{
+ "steps": [
+  {
+   "i": 0,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:3",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "new_turn",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:3",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "new_phase",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c3723262:2:0",
+    "summon:c17946349:2:2",
+    "summon:c23434538:2:3",
+    "summon:c59438930:2:4",
+    "mset:c3723262:2:0",
+    "mset:c17946349:2:2",
+    "mset:c23434538:2:3",
+    "mset:c59438930:2:4",
+    "sset:c14025912:2:1",
+    "activate:c23434538:2:3:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "summon:c17946349:2:2",
+   "events": []
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ],
+   "chosen": "place:0/4/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 17946349
+    },
+    {
+     "kind": "summoning",
+     "code": 17946349
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "summoned",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:2",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "spsummon:c60303245:64:5",
+    "spsummon:c30342076:64:7",
+    "spsummon:c24842059:64:8",
+    "sset:c14025912:2:1",
+    "activate:c23434538:2:2:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c23434538:2:2:d374952608",
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 23434538
+    },
+    {
+     "kind": "move",
+     "code": 23434538
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "spsummon:c60303245:64:5",
+    "spsummon:c30342076:64:7",
+    "spsummon:c24842059:64:8",
+    "sset:c14025912:2:1",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "spsummon:c60303245:64:5",
+   "events": []
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "labels": [
+    "unselect_pick:c17946349@p0:4:0:i0",
+    "cancel"
+   ],
+   "chosen": "unselect_pick:c17946349@p0:4:0:i0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 17946349
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/4/5",
+    "place:0/4/6"
+   ],
+   "chosen": "place:0/4/5",
+   "events": [
+    {
+     "kind": "move",
+     "code": 60303245
+    },
+    {
+     "kind": "spsummoning",
+     "code": 60303245
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "spsummoned",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "sset:c14025912:2:1",
+    "activate:c14025912:2:1:d0",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c14025912:2:1:d0",
+   "events": []
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ],
+   "chosen": "place:0/8/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 14025912
+    },
+    {
+     "kind": "chain_activate",
+     "code": 14025912
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_CARD",
+   "labels": [
+    "select:c17946349@p0:16:1"
+   ],
+   "chosen": "select:c17946349@p0:16:1",
+   "events": []
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  }
+ ],
+ "final_zones": {
+  "hand": [
+   {
+    "code": 3723262,
+    "name": "男巫@火灵天星"
+   },
+   {
+    "code": 59438930,
+    "name": "幽鬼兔"
+   }
+  ],
+  "mzone": [
+   {
+    "code": 60303245,
+    "name": "转生炎兽 独角兔"
+   }
+  ],
+  "szone": [
+   {
+    "code": 14025912,
+    "name": "斩机方程式"
+   }
+  ],
+  "grave": [
+   {
+    "code": 17946349,
+    "name": "斩机 径武"
+   },
+   {
+    "code": 23434538,
+    "name": "增殖的G"
+   }
+  ],
+  "removed": [],
+  "extra": [
+   {
+    "code": 85692042,
+    "name": "块斩机 算子达朗贝尔"
+   },
+   {
+    "code": 88021907,
+    "name": "块斩机 算子拉普拉斯"
+   },
+   {
+    "code": 16926971,
+    "name": "防火剑刃龙"
+   },
+   {
+    "code": 64211118,
+    "name": "防火龙·暗流体-新电磁泄密风"
+   },
+   {
+    "code": 92422871,
+    "name": "电子界无效亚龙"
+   },
+   {
+    "code": 46947713,
+    "name": "转码语者"
+   },
+   {
+    "code": 30342076,
+    "name": "连接解码员"
+   },
+   {
+    "code": 24842059,
+    "name": "连环栗仔球"
+   },
+   {
+    "code": 59859086,
+    "name": "飞溅闪屏法师"
+   },
+   {
+    "code": 52698008,
+    "name": "电子界小男巫"
+   },
+   {
+    "code": 61668670,
+    "name": "G石人·水晶心"
+   },
+   {
+    "code": 68934651,
+    "name": "防火龙·暗流体"
+   },
+   {
+    "code": 39138610,
+    "name": "协心代码语者@火灵天星"
+   }
+  ],
+  "fzone": []
+ },
+ "final_deck_counts": [
+  40,
+  20
+ ],
+ "error": null
+}

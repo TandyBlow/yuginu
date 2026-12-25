@@ -1,0 +1,508 @@
+{
+ "steps": [
+  {
+   "i": 0,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c40044918:2:1",
+    "mset:c40044918:2:1",
+    "sset:c8949584:2:0",
+    "sset:c75047173:2:2",
+    "sset:c24094653:2:3",
+    "activate:c8949584:2:0:d0",
+    "activate:c24094653:2:3:d0",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c8949584:2:0:d0",
+   "events": [
+    {
+     "kind": "new_turn",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ],
+   "chosen": "place:0/8/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 8949584
+    },
+    {
+     "kind": "chain_activate",
+     "code": 8949584
+    },
+    {
+     "kind": "pay_lp",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CARD",
+   "labels": [
+    "select:c59392529@p0:1:0",
+    "select:c50720316@p0:1:1",
+    "select:c40044918@p0:1:2",
+    "select:c40044918@p0:1:3"
+   ],
+   "chosen": "select:c40044918@p0:1:2",
+   "events": []
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4"
+   ],
+   "chosen": "place:0/4/0",
+   "events": []
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_POSITION",
+   "labels": [
+    "position:1",
+    "position:4"
+   ],
+   "chosen": "position:1",
+   "events": [
+    {
+     "kind": "move",
+     "code": 40044918
+    },
+    {
+     "kind": "spsummoning",
+     "code": 40044918
+    },
+    {
+     "kind": "spsummoned",
+     "code": null
+    },
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "move",
+     "code": 8949584
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_EFFECTYN",
+   "labels": [
+    "yes:c40044918",
+    "no:c40044918"
+   ],
+   "chosen": "yes:c40044918",
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 40044918
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_OPTION",
+   "labels": [
+    "option:640718690"
+   ],
+   "chosen": "option:640718690",
+   "events": []
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_CARD",
+   "labels": [
+    "select:c22865492@p0:1:0",
+    "select:c22865492@p0:1:1",
+    "select:c16605586@p0:1:2",
+    "select:c59392529@p0:1:3",
+    "select:c50720316@p0:1:4",
+    "select:c40044918@p0:1:5",
+    "select:c27780618@p0:1:6",
+    "select:c27780618@p0:1:7",
+    "select:c18094166@p0:1:8",
+    "select:c18094166@p0:1:9",
+    "select:c18094166@p0:1:10",
+    "select:c9411399@p0:1:11"
+   ],
+   "chosen": "select:c40044918@p0:1:5",
+   "events": [
+    {
+     "kind": "move",
+     "code": 40044918
+    },
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c40044918:2:0",
+    "summon:c9411399:2:2",
+    "summon:c40044918:2:3",
+    "mset:c40044918:2:0",
+    "mset:c9411399:2:2",
+    "mset:c40044918:2:3",
+    "sset:c75047173:2:1",
+    "sset:c24094653:2:4",
+    "activate:c24094653:2:4:d0",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c24094653:2:4:d0",
+   "events": []
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/1",
+    "place:0/8/2",
+    "place:0/8/3",
+    "place:0/8/4"
+   ],
+   "chosen": "place:0/8/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 24094653
+    },
+    {
+     "kind": "chain_activate",
+     "code": 24094653
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_CARD",
+   "labels": [
+    "select:c46759931@p0:64:6",
+    "select:c22908820@p0:64:4"
+   ],
+   "chosen": "select:c46759931@p0:64:6",
+   "events": []
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "labels": [
+    "unselect_pick:c40044918@p0:2:0:i0",
+    "unselect_pick:c9411399@p0:2:2:i1",
+    "unselect_pick:c40044918@p0:2:3:i2",
+    "unselect_pick:c40044918@p0:4:0:i3"
+   ],
+   "chosen": "unselect_pick:c40044918@p0:2:0:i0",
+   "events": []
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "labels": [
+    "unselect_pick:c9411399@p0:2:2:i0",
+    "unselect_pick:c40044918@p0:2:3:i1",
+    "unselect_pick:c40044918@p0:4:0:i2",
+    "unselect_pick:c40044918@p0:2:0:i3"
+   ],
+   "chosen": "unselect_pick:c9411399@p0:2:2:i0",
+   "events": []
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_UNSELECT_CARD",
+   "labels": [
+    "unselect_pick:c40044918@p0:2:3:i0",
+    "unselect_pick:c40044918@p0:4:0:i1",
+    "unselect_pick:c40044918@p0:2:0:i2",
+    "unselect_pick:c9411399@p0:2:2:i3"
+   ],
+   "chosen": "unselect_pick:c40044918@p0:2:3:i0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 40044918
+    },
+    {
+     "kind": "move",
+     "code": 9411399
+    },
+    {
+     "kind": "move",
+     "code": 40044918
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/4/1",
+    "place:0/4/2",
+    "place:0/4/3",
+    "place:0/4/4",
+    "place:0/4/5",
+    "place:0/4/6"
+   ],
+   "chosen": "place:0/4/1",
+   "events": []
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_POSITION",
+   "labels": [
+    "position:1",
+    "position:4"
+   ],
+   "chosen": "position:1",
+   "events": [
+    {
+     "kind": "move",
+     "code": 46759931
+    },
+    {
+     "kind": "spsummoning",
+     "code": 46759931
+    },
+    {
+     "kind": "spsummoned",
+     "code": null
+    },
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "move",
+     "code": 24094653
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  }
+ ],
+ "final_zones": {
+  "hand": [
+   {
+    "code": 75047173,
+    "name": "至爱接触"
+   }
+  ],
+  "mzone": [
+   {
+    "code": 40044918,
+    "name": "元素英雄 天空侠"
+   },
+   {
+    "code": 46759931,
+    "name": "幻影英雄 三一人"
+   }
+  ],
+  "szone": [],
+  "grave": [
+   {
+    "code": 8949584,
+    "name": "英雄到来"
+   },
+   {
+    "code": 40044918,
+    "name": "元素英雄 天空侠"
+   },
+   {
+    "code": 24094653,
+    "name": "融合"
+   },
+   {
+    "code": 9411399,
+    "name": "命运英雄 魔性人"
+   },
+   {
+    "code": 40044918,
+    "name": "元素英雄 天空侠"
+   }
+  ],
+  "removed": [],
+  "extra": [
+   {
+    "code": 30757127,
+    "name": "命运英雄 绝命人"
+   },
+   {
+    "code": 89870349,
+    "name": "假面英雄 阵风"
+   },
+   {
+    "code": 58481572,
+    "name": "假面英雄 暗爪"
+   },
+   {
+    "code": 58481572,
+    "name": "假面英雄 暗爪"
+   },
+   {
+    "code": 22908820,
+    "name": "元素英雄 日出侠"
+   },
+   {
+    "code": 93347961,
+    "name": "元素英雄 火焰翼侠-火焰一击"
+   },
+   {
+    "code": 40854197,
+    "name": "元素英雄 绝对零度侠"
+   },
+   {
+    "code": 60461804,
+    "name": "命运英雄 毁灭凤凰人"
+   },
+   {
+    "code": 56733747,
+    "name": "元素英雄 闪光新宇翼侠"
+   },
+   {
+    "code": 32828466,
+    "name": "唤醒你沉睡的元素英雄"
+   },
+   {
+    "code": 90590303,
+    "name": "No.41 泥睡魔兽 睡梦貘"
+   },
+   {
+    "code": 58004362,
+    "name": "特异英雄 十字人"
+   },
+   {
+    "code": 19324993,
+    "name": "特异英雄 地狱裂魔"
+   },
+   {
+    "code": 1948619,
+    "name": "特异英雄 神杖先驱"
+   }
+  ],
+  "fzone": []
+ },
+ "final_deck_counts": [
+  38,
+  20
+ ],
+ "error": null
+}

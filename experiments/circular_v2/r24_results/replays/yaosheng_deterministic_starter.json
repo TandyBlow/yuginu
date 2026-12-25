@@ -1,0 +1,459 @@
+{
+ "steps": [
+  {
+   "i": 0,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:2",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "new_turn",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    },
+    {
+     "kind": "new_phase",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:2",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "new_phase",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c23434538:2:2",
+    "summon:c59438930:2:4",
+    "spsummon:c13597785:2:0",
+    "mset:c23434538:2:2",
+    "mset:c59438930:2:4",
+    "sset:c25661743:2:3",
+    "activate:c10266279:2:1:d1160",
+    "activate:c25661743:2:3:d410587888",
+    "activate:c23434538:2:2:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "spsummon:c13597785:2:0",
+   "events": []
+  },
+  {
+   "i": 3,
+   "prompt": "SELECT_POSITION",
+   "labels": [
+    "position:1",
+    "position:4"
+   ],
+   "chosen": "position:1",
+   "events": [
+    {
+     "kind": "move",
+     "code": 13597785
+    },
+    {
+     "kind": "spsummoning",
+     "code": 13597785
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 5,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "spsummoned",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:1",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 7,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 8,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c23434538:2:1",
+    "summon:c59438930:2:3",
+    "mset:c23434538:2:1",
+    "mset:c59438930:2:3",
+    "sset:c25661743:2:2",
+    "activate:c10266279:2:0:d1160",
+    "activate:c25661743:2:2:d410587888",
+    "activate:c23434538:2:1:d374952608",
+    "activate:c13597785:4:2:d217564560",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c13597785:4:2:d217564560",
+   "events": [
+    {
+     "kind": "chain_activate",
+     "code": 13597785
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 10,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c59438930:d0:2:3",
+    "chain:1:c23434538:d374952608:2:1",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 11,
+   "prompt": "SELECT_CARD",
+   "labels": [
+    "select:c12375297@p0:1:0",
+    "select:c12375297@p0:1:1",
+    "select:c85976588@p0:1:2",
+    "select:c59581480@p0:1:3",
+    "select:c59581480@p0:1:4",
+    "select:c59581480@p0:1:5",
+    "select:c56651978@p0:1:6",
+    "select:c56651978@p0:1:7",
+    "select:c56651978@p0:1:8",
+    "select:c10266279@p0:1:9"
+   ],
+   "chosen": "select:c12375297@p0:1:0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 12375297
+    },
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:1",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 13,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 14,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "summon:c23434538:2:1",
+    "summon:c59438930:2:2",
+    "summon:c12375297:2:4",
+    "mset:c23434538:2:1",
+    "mset:c59438930:2:2",
+    "mset:c12375297:2:4",
+    "sset:c25661743:2:3",
+    "activate:c10266279:2:0:d1160",
+    "activate:c25661743:2:3:d410587888",
+    "activate:c23434538:2:1:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "summon:c59438930:2:2",
+   "events": []
+  },
+  {
+   "i": 15,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/4/0",
+    "place:0/4/1",
+    "place:0/4/3",
+    "place:0/4/4"
+   ],
+   "chosen": "place:0/4/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 59438930
+    },
+    {
+     "kind": "summoning",
+     "code": 59438930
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 17,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "summoned",
+     "code": null
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:1",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 19,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 20,
+   "prompt": "SELECT_IDLECMD",
+   "labels": [
+    "spsummon:c87188910:64:8",
+    "sset:c25661743:2:2",
+    "activate:c10266279:2:0:d1160",
+    "activate:c25661743:2:2:d410587888",
+    "activate:c23434538:2:1:d374952608",
+    "to_ep",
+    "shuffle_hand"
+   ],
+   "chosen": "activate:c10266279:2:0:d1160",
+   "events": []
+  },
+  {
+   "i": 21,
+   "prompt": "SELECT_PLACE",
+   "labels": [
+    "place:0/8/0",
+    "place:0/8/4"
+   ],
+   "chosen": "place:0/8/0",
+   "events": [
+    {
+     "kind": "move",
+     "code": 10266279
+    },
+    {
+     "kind": "chain_activate",
+     "code": 10266279
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": []
+  },
+  {
+   "i": 23,
+   "prompt": "SELECT_CHAIN",
+   "labels": [
+    "chain:0:c23434538:d374952608:2:0",
+    "no_chain"
+   ],
+   "chosen": "no_chain",
+   "events": [
+    {
+     "kind": "chain_solved",
+     "code": null
+    },
+    {
+     "kind": "chain_end",
+     "code": null
+    }
+   ]
+  }
+ ],
+ "final_zones": {
+  "hand": [
+   {
+    "code": 23434538,
+    "name": "增殖的G"
+   },
+   {
+    "code": 25661743,
+    "name": "绝解的狱神门-忒耳弥努斯"
+   },
+   {
+    "code": 12375297,
+    "name": "耀圣诗之狱神精"
+   }
+  ],
+  "mzone": [
+   {
+    "code": 13597785,
+    "name": "耀圣之花诗 卢西娜"
+   },
+   {
+    "code": 59438930,
+    "name": "幽鬼兔"
+   }
+  ],
+  "szone": [
+   {
+    "code": 10266279,
+    "name": "狱神影精-朱诺白化精"
+   }
+  ],
+  "grave": [],
+  "removed": [],
+  "extra": [
+   {
+    "code": 5914858,
+    "name": "调狱神 朱诺拉"
+   },
+   {
+    "code": 42302563,
+    "name": "狱花之大耀圣 鹤望兰"
+   },
+   {
+    "code": 73580471,
+    "name": "黑蔷薇龙"
+   },
+   {
+    "code": 93125329,
+    "name": "金云兽-马龙"
+   },
+   {
+    "code": 79606837,
+    "name": "虹光之宣告者"
+   },
+   {
+    "code": 33158448,
+    "name": "方程式运动员 电光赛道名将"
+   },
+   {
+    "code": 98506199,
+    "name": "风飞马@火灵天星"
+   },
+   {
+    "code": 84815190,
+    "name": "鲜花女男爵"
+   },
+   {
+    "code": 87188910,
+    "name": "饥鳄龙 古鱼龙"
+   },
+   {
+    "code": 22850702,
+    "name": "混沌之双翼"
+   },
+   {
+    "code": 60465049,
+    "name": "念力终结处刑者"
+   },
+   {
+    "code": 78693036,
+    "name": "咒雷神 折罗"
+   },
+   {
+    "code": 50954680,
+    "name": "水晶翼同调龙"
+   },
+   {
+    "code": 37675907,
+    "name": "加速同调士"
+   }
+  ],
+  "fzone": []
+ },
+ "final_deck_counts": [
+  39,
+  20
+ ],
+ "error": null
+}
