@@ -110,14 +110,18 @@ def hand_enumerate_targets(pool, flt, st, opts, zone="DECK", cap=None,
     if z == "DECK":
         dav = opts.get("deck_avail") or {}
         used = st.get("deck_req") or {}
+        fdt = {int(x) for x in (opts.get("forbid_deck_cids") or ())}
         base = [c for c in pool.query(flt or {}, zone="DECK")
-                if int(dav.get(c, dav.get(str(c), 0))) >
+                if int(c) not in fdt and
+                int(dav.get(c, dav.get(str(c), 0))) >
                 int(used.get(int(c), 0))]
     elif z == "EXTRA":
         eav = opts.get("extra_avail") or {}
         used = st.get("extra_req") or {}
+        fet = {int(x) for x in (opts.get("forbid_extra_cids") or ())}
         base = [c for c in pool.query(flt or {}, zone="EXTRA")
-                if int(eav.get(c, eav.get(str(c), 0))) >
+                if int(c) not in fet and
+                int(eav.get(c, eav.get(str(c), 0))) >
                 int(used.get(int(c), 0))]
     elif z in ZONE_FROM_ST:
         zn = ZONE_FROM_ST[z]
@@ -175,6 +179,7 @@ def hand_expand(st, pool, opts):
     fuses = _forbid_list(opts)
     no_emz = bool(opts.get("no_emz"))
     out = []
+    seen_mat = {}
     for mv in moves:
         tag = mv[0]
         if tag == "normal":
@@ -187,6 +192,14 @@ def hand_expand(st, pool, opts):
         elif tag == "extra":
             if no_emz:
                 continue
+            if opts.get("disable_material_reselect"):
+                sig = (mv[1], mv[2],
+                       tuple(sorted(int(c) for c in _move_ref_cids(mv))))
+                prev = seen_mat.get((mv[1], mv[2]))
+                if prev is None:
+                    seen_mat[(mv[1], mv[2])] = sig
+                elif prev != sig:
+                    continue
             if eav is not None:
                 tgt = mv[2]
                 if int(eav.get(tgt, eav.get(str(tgt), 0))) <= \
@@ -206,6 +219,27 @@ def hand_expand(st, pool, opts):
             eid = act.get("eid")
             if _forbidden_effect(opts, cid, eid):
                 continue
+            if opts.get("no_add_from_deck") and any(
+                    ((m.get("op") in ("search", "add_hand") and
+                      "DECK" in (m.get("from") or ()) and
+                      "HAND" in (m.get("to") or ())) or
+                     m.get("op") == "draw")
+                    for m in (act.get("moves") or ())):
+                continue
+            if opts.get("disable_alt_search"):
+                blocked = False
+                for m in act.get("moves") or ():
+                    if m.get("op") != "search":
+                        continue
+                    flt = m.get("filter") or {}
+                    for hc, hn in st["hand"].items():
+                        if int(hn) > 0 and pool.matches(int(hc), flt):
+                            blocked = True
+                            break
+                    if blocked:
+                        break
+                if blocked:
+                    continue
             if no_emz and act.get("fusion"):
                 continue
             src = mv[3] if tag == "action" else mv[4]

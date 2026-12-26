@@ -1,0 +1,581 @@
+{
+ "n_cases": 20,
+ "passed": 20,
+ "cases": [
+  {
+   "case": "A",
+   "ask": "省通召但手里没有可通召怪",
+   "exhaustive_states": 2,
+   "solver_states": 2,
+   "exhaustive_caps": [
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.001,
+   "peak_kb": 5.0,
+   "checks": {
+    "normal_cap_present": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "B",
+   "ask": "省通召可开启第二次完整展开",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0016,
+   "peak_kb": 9.8,
+   "checks": {
+    "field2_reachable": true,
+    "saved_normal_required": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "C",
+   "ask": "同一起手/代价按不同顺序执行",
+   "exhaustive_states": 4,
+   "solver_states": 4,
+   "exhaustive_caps": [
+    "field:3",
+    "field:4",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:3",
+    "field:4",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0025,
+   "peak_kb": 19.6,
+   "checks": {
+    "both_terminals": true,
+    "no_false_both": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "D",
+   "ask": "检索目标已在手，仍可检索另一张继续",
+   "exhaustive_states": 1,
+   "solver_states": 1,
+   "exhaustive_caps": [
+    "hand:3",
+    "normal"
+   ],
+   "solver_caps": [
+    "hand:3",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0,
+   "peak_kb": 1.1,
+   "checks": {
+    "deck_copy_available": true,
+    "safe": true
+   },
+   "ok": true,
+   "note": "虚拟动作按 deck_req 副本上限建模；目标上手+卡组仍有副本时可再检索"
+  },
+  {
+   "case": "E",
+   "ask": "目标上手且所有替代路线失效",
+   "exhaustive_states": 1,
+   "solver_states": 1,
+   "exhaustive_caps": [
+    "hand:3",
+    "normal"
+   ],
+   "solver_caps": [
+    "hand:3",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.001,
+   "peak_kb": 1.1,
+   "checks": {
+    "no_field": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "F",
+   "ask": "卡组特召目标上手但手里也能特召",
+   "exhaustive_states": 6,
+   "solver_states": 6,
+   "exhaustive_caps": [
+    "field:3",
+    "hand:3",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:3",
+    "hand:3",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0046,
+   "peak_kb": 25.2,
+   "checks": {
+    "field3": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "G",
+   "ask": "两个起动点争抢通召",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0015,
+   "peak_kb": 8.9,
+   "checks": {
+    "both_single": true,
+    "no_both": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "H",
+   "ask": "两个起动点接力顺序",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.002,
+   "peak_kb": 9.1,
+   "checks": {
+    "field2": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "I",
+   "ask": "两张同名起动点一张HOPT另一张另有效果",
+   "exhaustive_states": 5,
+   "solver_states": 5,
+   "exhaustive_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hopt_used:h1",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:1",
+    "field:2",
+    "hand:1",
+    "hopt_used:h1",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.004,
+   "peak_kb": 25.2,
+   "checks": {
+    "both": true,
+    "hopt_recorded": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "J",
+   "ask": "原计划中断后剩余手牌替代路线",
+   "exhaustive_states": 2,
+   "solver_states": 2,
+   "exhaustive_caps": [
+    "field:5",
+    "grave:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:5",
+    "grave:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.002,
+   "peak_kb": 5.4,
+   "checks": {
+    "field5": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "K",
+   "ask": "同场不同手牌阻抗不得合并",
+   "exhaustive_states": 2,
+   "solver_states": 2,
+   "exhaustive_caps": [
+    "field:9",
+    "hand:10",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:9",
+    "hand:10",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.001,
+   "peak_kb": 5.1,
+   "checks": {
+    "diff_key": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "L",
+   "ask": "墓地数量不同但表面能力相同",
+   "exhaustive_states": 1,
+   "solver_states": 1,
+   "exhaustive_caps": [
+    "grave:7",
+    "normal"
+   ],
+   "solver_caps": [
+    "grave:7",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.001,
+   "peak_kb": 1.1,
+   "checks": {
+    "diff_key": true,
+    "same_caps": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "M",
+   "ask": "墓地数量相同但卡不同能力不同",
+   "exhaustive_states": 1,
+   "solver_states": 1,
+   "exhaustive_caps": [
+    "grave:7",
+    "normal"
+   ],
+   "solver_caps": [
+    "grave:7",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0,
+   "peak_kb": 1.4,
+   "checks": {
+    "diff_caps": true,
+    "diff_key": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "N",
+   "ask": "省手牌但损失下回合续航",
+   "exhaustive_states": 4,
+   "solver_states": 4,
+   "exhaustive_caps": [
+    "field:6",
+    "field:7",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:6",
+    "field:7",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.005,
+   "peak_kb": 25.1,
+   "checks": {
+    "both_tradeoff": true,
+    "hand1_tradeoff": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "O",
+   "ask": "两个资源单独禁用无损失联合禁用损失",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:8",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:8",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.004,
+   "peak_kb": 9.0,
+   "checks": {
+    "joint_needs_one": true,
+    "safe": true
+   },
+   "ok": true,
+   "complementarity_check": {
+    "forbid_r1": true,
+    "forbid_r2": true,
+    "forbid_both": false
+   }
+  },
+  {
+   "case": "P",
+   "ask": "当前高收益选择耗尽后续资源",
+   "exhaustive_states": 7,
+   "solver_states": 7,
+   "exhaustive_caps": [
+    "field:20",
+    "field:21",
+    "field:22",
+    "hand:1",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:20",
+    "field:21",
+    "field:22",
+    "hand:1",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0041,
+   "peak_kb": 31.4,
+   "checks": {
+    "late_reachable": true,
+    "greedy_kept": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "Q",
+   "ask": "更换融合素材顺序/组合恢复融合能力",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:30",
+    "hand:1",
+    "hand:2",
+    "hand:3",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:30",
+    "hand:1",
+    "hand:2",
+    "hand:3",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.002,
+   "peak_kb": 9.0,
+   "checks": {
+    "fusion": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "R",
+   "ask": "同终场不同资源/次数剩余",
+   "exhaustive_states": 4,
+   "solver_states": 4,
+   "exhaustive_caps": [
+    "field:40",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:40",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0027,
+   "peak_kb": 19.7,
+   "checks": {
+    "both_states": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "S",
+   "ask": "多个阻抗共享同一代价不可同时兑现",
+   "exhaustive_states": 3,
+   "solver_states": 3,
+   "exhaustive_caps": [
+    "field:50",
+    "field:51",
+    "field:52",
+    "hand:1",
+    "normal"
+   ],
+   "solver_caps": [
+    "field:50",
+    "field:51",
+    "field:52",
+    "hand:1",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.0025,
+   "peak_kb": 9.0,
+   "checks": {
+    "not_both": true,
+    "at_least_one": true,
+    "safe": true
+   },
+   "ok": true
+  },
+  {
+   "case": "T",
+   "ask": "所有起手都有单卡动作但无有效终场",
+   "exhaustive_states": 4,
+   "solver_states": 4,
+   "exhaustive_caps": [
+    "grave:1",
+    "grave:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "solver_caps": [
+    "grave:1",
+    "grave:2",
+    "hand:1",
+    "hand:2",
+    "normal"
+   ],
+   "missed_caps": [],
+   "false_caps": [],
+   "merge_dominance_safe": true,
+   "seconds": 0.003,
+   "peak_kb": 19.7,
+   "checks": {
+    "actions_exist": true,
+    "no_field_terminal": true,
+    "safe": true
+   },
+   "ok": true
+  }
+ ],
+ "notes": [
+  "虚拟池为独立穷举状态机，直接复用 r25102 hand_state 的 state_key/gameplay_key/dominates；",
+  "每例对比无合并无支配穷举 vs 合并+支配求解，检查可达/终场能力无漏解无假解；",
+  "P9 真实干扰由 engine 轨迹单独验证；能力计数 HOPT 共享由 capabilities.behavior_units 覆盖。"
+ ]
+}

@@ -5,14 +5,30 @@ from experiments.circular_v2.r25101 import events as EVM
 from experiments.circular_v2.r2510 import forward_rules as FR
 
 _MARKERS = ("的场合", "时，", "时：", "时才能", "时发动", "时也可以", "时，可以")
+_EVENT_KEYS = {
+    "TO_GRAVE": ("送去墓地", "被送去", "送入墓地", "丢弃"),
+    "DESTROYED": ("破坏",),
+    "SPSUMMON_SUCCESS": ("特殊召唤", "召唤"),
+    "SUMMON_SUCCESS": ("召唤",),
+    "NORMAL_SUMMONED": ("召唤",),
+    "FLIP_SUMMON_SUCCESS": ("反转召唤",),
+    "TO_HAND": ("加入手卡", "回到手卡"),
+    "RELEASED": ("解放",),
+    "FUSION_SUMMONED": ("融合召唤",),
+}
 
 
 @lru_cache(maxsize=8192)
-def trigger_clause(txt):
+def trigger_clause(txt, events=()):
     """Restrict trigger matching to trigger-marker lines of a card."""
     lines = [ln.strip() for ln in (txt or "").replace("\r", "\n").split("\n")
              if ln.strip()]
     picked = [ln for ln in lines if any(m in ln for m in _MARKERS)]
+    if len(picked) > 1 and events:
+        keys = tuple(k for ev in events for k in _EVENT_KEYS.get(ev, ()))
+        sub = [ln for ln in picked if any(k in ln for k in keys)]
+        if sub:
+            picked = sub
     return "\n".join(picked) if picked else (txt or "")
 
 
@@ -23,7 +39,7 @@ def event_matches(st, cid, act, ev, is_last=True):
             (k == "SPSUMMON_SUCCESS" and "SUMMON_SUCCESS" in kinds) or
             (k == "NORMAL_SUMMONED" and "SUMMON_SUCCESS" in kinds)):
         return False
-    txt = trigger_clause(act.get("text") or "")
+    txt = trigger_clause(act.get("text") or "", tuple(sorted(kinds)))
     if k in ("TO_GRAVE", "DESTROYED"):
         if "丢弃" in txt:
             if not ev.get("discard"):

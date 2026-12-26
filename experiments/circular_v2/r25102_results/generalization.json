@@ -1,0 +1,7505 @@
+{
+ "freeze": {
+  "files": [
+   {
+    "file": "__init__.py",
+    "sha1": "8e622adae6b5",
+    "bytes": 81
+   },
+   {
+    "file": "brick.py",
+    "sha1": "3daf9f321c54",
+    "bytes": 17752
+   },
+   {
+    "file": "capabilities.py",
+    "sha1": "bb1c76b17a9a",
+    "bytes": 19629
+   },
+   {
+    "file": "cf_resources.py",
+    "sha1": "2aed1491ba4b",
+    "bytes": 9397
+   },
+   {
+    "file": "compare_routes.py",
+    "sha1": "b04671c8e623",
+    "bytes": 11272
+   },
+   {
+    "file": "component_hands.py",
+    "sha1": "695a2dca4d06",
+    "bytes": 11383
+   },
+   {
+    "file": "count_models.py",
+    "sha1": "1b102be5fec8",
+    "bytes": 4694
+   },
+   {
+    "file": "count_prep.py",
+    "sha1": "1cd054345999",
+    "bytes": 12574
+   },
+   {
+    "file": "counterfactual.py",
+    "sha1": "4fe11e429b62",
+    "bytes": 9523
+   },
+   {
+    "file": "decks.py",
+    "sha1": "e23902be5e29",
+    "bytes": 5744
+   },
+   {
+    "file": "demand.py",
+    "sha1": "0f5de3d4906d",
+    "bytes": 13478
+   },
+   {
+    "file": "engine_hand.py",
+    "sha1": "325ff60f7062",
+    "bytes": 9236
+   },
+   {
+    "file": "experiment_util.py",
+    "sha1": "b6fc1f65175e",
+    "bytes": 7660
+   },
+   {
+    "file": "generalize.py",
+    "sha1": "6092f630e16e",
+    "bytes": 14723
+   },
+   {
+    "file": "hand_patch.py",
+    "sha1": "23cb78451e60",
+    "bytes": 13311
+   },
+   {
+    "file": "hand_search.py",
+    "sha1": "dc2030574bea",
+    "bytes": 15961
+   },
+   {
+    "file": "hand_state.py",
+    "sha1": "26abc10ea1ad",
+    "bytes": 4125
+   },
+   {
+    "file": "interrupt.py",
+    "sha1": "99d28d107b0c",
+    "bytes": 21305
+   },
+   {
+    "file": "interrupt_engine.py",
+    "sha1": "8a7430a724ce",
+    "bytes": 9682
+   },
+   {
+    "file": "interrupt_rebuild.py",
+    "sha1": "4e53240ca673",
+    "bytes": 5632
+   },
+   {
+    "file": "p0_audit.py",
+    "sha1": "5190b4785638",
+    "bytes": 11574
+   },
+   {
+    "file": "paths.py",
+    "sha1": "1a0abdeee37e",
+    "bytes": 2296
+   },
+   {
+    "file": "performance.py",
+    "sha1": "0d943255d689",
+    "bytes": 14511
+   },
+   {
+    "file": "reallocation.py",
+    "sha1": "348fb67556ed",
+    "bytes": 8538
+   },
+   {
+    "file": "record.py",
+    "sha1": "a4a6da7f226b",
+    "bytes": 7000
+   },
+   {
+    "file": "reports.py",
+    "sha1": "3b511444597c",
+    "bytes": 29060
+   },
+   {
+    "file": "roles.py",
+    "sha1": "a50da36bae1c",
+    "bytes": 10117
+   },
+   {
+    "file": "run_all.py",
+    "sha1": "9e1bd5b60d69",
+    "bytes": 3958
+   },
+   {
+    "file": "solve_hand.py",
+    "sha1": "f26e71645f76",
+    "bytes": 4243
+   },
+   {
+    "file": "target_in_hand.py",
+    "sha1": "2542bc635dcf",
+    "bytes": 8628
+   },
+   {
+    "file": "terminal_capability.py",
+    "sha1": "a3c37e00187b",
+    "bytes": 11650
+   },
+   {
+    "file": "virtual_validation.py",
+    "sha1": "9d0ccfdca9b3",
+    "bytes": 22414
+   },
+   {
+    "file": "r2510/semantics_fix.py",
+    "sha1": "eb38374a62c3",
+    "bytes": 5964
+   },
+   {
+    "file": "r2510/forward_rules.py",
+    "sha1": "b9757ea83321",
+    "bytes": 7011
+   },
+   {
+    "file": "r2510/forward_costs.py",
+    "sha1": "de9349bb3323",
+    "bytes": 9131
+   },
+   {
+    "file": "r2510/forward_extra.py",
+    "sha1": "18be7a44fca0",
+    "bytes": 7837
+   },
+   {
+    "file": "r2510/forward_fusion.py",
+    "sha1": "c6b1cf11a254",
+    "bytes": 3023
+   },
+   {
+    "file": "r25101/formal_triggers.py",
+    "sha1": "228a0d5c41aa",
+    "bytes": 6836
+   }
+  ],
+  "decks": [
+   "zhanji",
+   "yaosheng",
+   "icebarrier_40",
+   "vs"
+  ],
+  "params": {
+   "max_depth": 7,
+   "max_expansions": 260,
+   "time_limit": 7.0,
+   "route_cap": 2,
+   "sample_seed": 25102,
+   "inert_mode": "none-opt-in-only"
+  },
+  "cache_version": "fresh-semantics-r25102-v1"
+ },
+ "decks": {
+  "zhanji": {
+   "main": 40,
+   "extra": 14,
+   "deck_id": "c47fecc517d2",
+   "unique_main": 25,
+   "first_unsupported_static": {
+    "cid": 3723262,
+    "name": "男巫@火灵天星",
+    "eid": "e1",
+    "kind": "ignition",
+    "unmodeled": [
+     "req:player_affected"
+    ]
+   },
+   "hands": [
+    {
+     "status": "BUDGET_EXHAUSTED",
+     "stats": {
+      "expanded": 260,
+      "visited": 637,
+      "dedup_merges": 591,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 6,
+        "level_seconds": 0.828,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 27,
+        "level_seconds": 0.271,
+        "expanded_total": 7
+       },
+       {
+        "depth": 3,
+        "children": 67,
+        "level_seconds": 0.047,
+        "expanded_total": 34
+       },
+       {
+        "depth": 4,
+        "children": 155,
+        "level_seconds": 0.414,
+        "expanded_total": 101
+       },
+       {
+        "depth": 5,
+        "children": 370,
+        "level_seconds": 0.636,
+        "expanded_total": 256
+       },
+       {
+        "depth": 6,
+        "children": 11,
+        "level_seconds": 0.013,
+        "expanded_total": 260
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 2.21,
+      "stop_reason": "expansion_budget"
+     },
+     "n_states": 637,
+     "quick_tags": [
+      "hand:rip",
+      "negate:effect",
+      "removal:banish",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "negate:effect": 1,
+      "hand:rip": 1,
+      "removal:banish": 1,
+      "value:followup": 1,
+      "protect:effect": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       14025912,
+       16360142,
+       17946349,
+       24842059,
+       27182739,
+       30118811,
+       30342076,
+       36521307,
+       42141493,
+       46947713,
+       52698008,
+       59859086,
+       61668670,
+       85692042,
+       86605184,
+       87804365,
+       88021907
+      ],
+      "hand_cards_used": [
+       36521307,
+       42141493,
+       86605184
+      ],
+      "hand_cards_never_used": [
+       65681983,
+       89558743
+      ],
+      "first_steps": {
+       "activate:36521307:e1": 499,
+       "normal_summon:36521307:None": 21,
+       "normal_summon:42141493:None": 25,
+       "normal_summon:86605184:None": 91
+      },
+      "role_sets": {
+       "27182739": {
+        "cost": 273,
+        "targets": 66,
+        "activate": 97,
+        "materials": 105,
+        "search": 16
+       },
+       "36521307": {
+        "activate": 611,
+        "normal_summon": 21,
+        "trigger": 499,
+        "materials": 450,
+        "targets": 48,
+        "cost": 25
+       },
+       "16360142": {
+        "cost": 173,
+        "targets": 53,
+        "materials": 32
+       },
+       "17946349": {
+        "cost": 165,
+        "targets": 51,
+        "materials": 30,
+        "search": 20
+       },
+       "42141493": {
+        "normal_summon": 125,
+        "materials": 31
+       },
+       "86605184": {
+        "normal_summon": 322,
+        "materials": 235,
+        "cost": 14,
+        "targets": 6
+       },
+       "14025912": {
+        "search": 343,
+        "activate": 187
+       },
+       "87804365": {
+        "search": 156
+       },
+       "24842059": {
+        "materials": 40
+       },
+       "30342076": {
+        "materials": 40
+       },
+       "52698008": {
+        "trigger": 64
+       },
+       "30118811": {
+        "search": 28
+       },
+       "59859086": {
+        "activate": 28
+       },
+       "85692042": {
+        "cost": 12,
+        "activate": 12
+       }
+      },
+      "normal_unused_states": 169
+     },
+     "routes": [
+      {
+       "route_id": "r25102-6d88980e35dd",
+       "depth": 4,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "14025912": 1,
+         "42141493": 1,
+         "65681983": 1,
+         "86605184": 1,
+         "89558743": 1
+        },
+        "field": {
+         "85692042": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "14025912": 1,
+        "27182739": 1
+       },
+       "extra_used": {
+        "85692042": 1
+       },
+       "hopt_used": {
+        "27182739": 1,
+        "36521307": 1,
+        "36521308": 1
+       },
+       "locks": [],
+       "usage": {
+        "36521307": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "65681983": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "86605184": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "89558743": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "27182739": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "material",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "14025912": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e1",
+         "source_zone": "HAND",
+         "costs": [
+          {
+           "cid": 27182739,
+           "name": "斩机 西格马",
+           "zone": "DECK",
+           "slot": null
+          }
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e2",
+         "search": [
+          14025912
+         ],
+         "search_names": [
+          "斩机方程式"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 36521307,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "activate",
+         "card": 27182739,
+         "card_name": "斩机 西格马",
+         "effect": "e1",
+         "source_zone": "GRAVE"
+        },
+        {
+         "op": "xyz_summon",
+         "card": 85692042,
+         "card_name": "块斩机 算子达朗贝尔",
+         "effect": null,
+         "materials": [
+          36521307,
+          27182739
+         ],
+         "materials_names": [
+          "斩机 圆武",
+          "斩机 西格马"
+         ],
+         "target": 85692042,
+         "target_name": "块斩机 算子达朗贝尔",
+         "material_slots": [
+          null,
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:65681983:e1",
+        "move:action:89558743:e1",
+        "move:normal:42141493",
+        "move:normal:86605184",
+        "pot:65681983:e1:HAND",
+        "pot:89558743:e1:HAND",
+        "tag:hand:rip:89558743:e1",
+        "tag:negate:effect:65681983:e1",
+        "tag:removal:banish:89558743:e1",
+        "tag:value:followup:89558743:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14025912": 1,
+         "42141493": 1,
+         "65681983": 1,
+         "86605184": 1,
+         "89558743": 1
+        },
+        "field": {
+         "85692042": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {
+         "14025912": 1,
+         "27182739": 1
+        },
+        "extra_used": {
+         "85692042": 1
+        },
+        "hopt_used": {
+         "27182739": 1,
+         "36521307": 1,
+         "36521308": 1
+        },
+        "locks": [],
+        "depth": 4
+       }
+      },
+      {
+       "route_id": "r25102-6be542d4a3bf",
+       "depth": 5,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14025912": 1,
+         "42141493": 1,
+         "65681983": 1,
+         "89558743": 1
+        },
+        "field": {
+         "85692042": 1,
+         "86605184": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "14025912": 1,
+        "27182739": 1
+       },
+       "extra_used": {
+        "85692042": 1
+       },
+       "hopt_used": {
+        "27182739": 1,
+        "36521307": 1,
+        "36521308": 1
+       },
+       "locks": [],
+       "usage": {
+        "36521307": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "65681983": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "86605184": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "89558743": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "27182739": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "material",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "14025912": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e1",
+         "source_zone": "HAND",
+         "costs": [
+          {
+           "cid": 27182739,
+           "name": "斩机 西格马",
+           "zone": "DECK",
+           "slot": null
+          }
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e2",
+         "search": [
+          14025912
+         ],
+         "search_names": [
+          "斩机方程式"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 36521307,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "activate",
+         "card": 27182739,
+         "card_name": "斩机 西格马",
+         "effect": "e1",
+         "source_zone": "GRAVE"
+        },
+        {
+         "op": "normal_summon",
+         "card": 86605184,
+         "card_name": "防火守护者",
+         "effect": null
+        },
+        {
+         "op": "xyz_summon",
+         "card": 85692042,
+         "card_name": "块斩机 算子达朗贝尔",
+         "effect": null,
+         "materials": [
+          36521307,
+          27182739
+         ],
+         "materials_names": [
+          "斩机 圆武",
+          "斩机 西格马"
+         ],
+         "target": 85692042,
+         "target_name": "块斩机 算子达朗贝尔",
+         "material_slots": [
+          null,
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:65681983:e1",
+        "move:action:89558743:e1",
+        "move:extra:link:24842059",
+        "move:extra:link:30342076",
+        "move:extra:link:52698008",
+        "move:extra:link:59859086",
+        "move:extra:link:61668670",
+        "pot:65681983:e1:HAND",
+        "pot:89558743:e1:HAND",
+        "tag:hand:rip:89558743:e1",
+        "tag:negate:effect:65681983:e1",
+        "tag:removal:banish:89558743:e1",
+        "tag:value:followup:89558743:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14025912": 1,
+         "42141493": 1,
+         "65681983": 1,
+         "89558743": 1
+        },
+        "field": {
+         "85692042": 1,
+         "86605184": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "14025912": 1,
+         "27182739": 1
+        },
+        "extra_used": {
+         "85692042": 1
+        },
+        "hopt_used": {
+         "27182739": 1,
+         "36521307": 1,
+         "36521308": 1
+        },
+        "locks": [],
+        "depth": 5
+       }
+      }
+     ],
+     "target_in_hand_variant": {
+      "target": 14025912,
+      "hand": [
+       14025912,
+       36521307,
+       42141493,
+       65681983,
+       86605184
+      ]
+     },
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 2,
+      "extra_targets": {
+       "85692042": [
+        [
+         27182739,
+         36521307
+        ]
+       ]
+      },
+      "material_changes": [],
+      "searched_targets": [
+       14025912
+      ],
+      "other_uses": [
+       27182739
+      ]
+     },
+     "hand": [
+      36521307,
+      42141493,
+      65681983,
+      86605184,
+      89558743
+     ],
+     "interference": {
+      "attempted": true,
+      "verified": false,
+      "verify": {
+       "executed": true,
+       "checks_all": false,
+       "zones_match_model": false,
+       "mismatch": null,
+       "zone_diffs": {
+        "hand": {
+         "model": {
+          "14025912": 1,
+          "42141493": 1,
+          "65681983": 1,
+          "86605184": 1,
+          "89558743": 1
+         },
+         "engine": {
+          "42141493": 1,
+          "65681983": 1,
+          "86605184": 1,
+          "89558743": 1
+         }
+        }
+       },
+       "seconds": 0.163
+      },
+      "first_unsupported_engine": null
+     }
+    },
+    {
+     "status": "BUDGET_EXHAUSTED",
+     "stats": {
+      "expanded": 260,
+      "visited": 652,
+      "dedup_merges": 446,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 6,
+        "level_seconds": 0.919,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 21,
+        "level_seconds": 0.084,
+        "expanded_total": 7
+       },
+       {
+        "depth": 3,
+        "children": 46,
+        "level_seconds": 0.139,
+        "expanded_total": 28
+       },
+       {
+        "depth": 4,
+        "children": 81,
+        "level_seconds": 0.428,
+        "expanded_total": 74
+       },
+       {
+        "depth": 5,
+        "children": 187,
+        "level_seconds": 0.448,
+        "expanded_total": 155
+       },
+       {
+        "depth": 6,
+        "children": 310,
+        "level_seconds": 0.421,
+        "expanded_total": 260
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 2.44,
+      "stop_reason": "expansion_budget"
+     },
+     "n_states": 652,
+     "quick_tags": [
+      "grave:send",
+      "hand:rip",
+      "negate:effect",
+      "removal:banish",
+      "removal:destroy",
+      "removal:send_grave",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "hand:rip": 1,
+      "removal:banish": 1,
+      "value:followup": 3,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       14025912,
+       16360142,
+       16926971,
+       17946349,
+       24842059,
+       27182739,
+       30118811,
+       30342076,
+       36521307,
+       42141493,
+       46947713,
+       52698008,
+       59438930,
+       59859086,
+       61668670,
+       85692042,
+       87804365,
+       88021907
+      ],
+      "hand_cards_used": [
+       14025912,
+       36521307,
+       42141493,
+       59438930
+      ],
+      "hand_cards_never_used": [
+       89558743
+      ],
+      "first_steps": {
+       "activate:36521307:e1": 581,
+       "normal_summon:36521307:None": 20,
+       "normal_summon:42141493:None": 25,
+       "normal_summon:59438930:None": 25
+      },
+      "role_sets": {
+       "36521307": {
+        "activate": 629,
+        "normal_summon": 20,
+        "trigger": 533,
+        "materials": 531,
+        "targets": 86,
+        "cost": 45
+       },
+       "27182739": {
+        "cost": 371,
+        "targets": 167,
+        "activate": 181,
+        "materials": 262,
+        "search": 14
+       },
+       "16360142": {
+        "cost": 168,
+        "targets": 121,
+        "materials": 105
+       },
+       "17946349": {
+        "cost": 90,
+        "targets": 43,
+        "materials": 29,
+        "search": 42,
+        "normal_summon": 4
+       },
+       "42141493": {
+        "normal_summon": 176,
+        "materials": 51
+       },
+       "59438930": {
+        "normal_summon": 175,
+        "materials": 50
+       },
+       "87804365": {
+        "search": 533
+       },
+       "14025912": {
+        "activate": 376
+       },
+       "24842059": {
+        "materials": 87,
+        "cost": 7,
+        "targets": 3
+       },
+       "30342076": {
+        "materials": 87,
+        "cost": 7,
+        "targets": 3
+       },
+       "52698008": {
+        "trigger": 104
+       },
+       "30118811": {
+        "search": 48,
+        "activate": 4,
+        "normal_summon": 4
+       },
+       "59859086": {
+        "activate": 45,
+        "materials": 15
+       },
+       "85692042": {
+        "cost": 6,
+        "activate": 6,
+        "materials": 9,
+        "targets": 1
+       },
+       "16926971": {
+        "trigger": 11
+       },
+       "61668670": {
+        "materials": 9
+       }
+      },
+      "normal_unused_states": 273
+     },
+     "routes": [
+      {
+       "route_id": "r25102-6160349a9382",
+       "depth": 6,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "42141493": 1,
+         "59438930": 1,
+         "87804365": 1,
+         "89558743": 1
+        },
+        "field": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "grave": {
+         "14025912": 1
+        },
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "27182739": 1,
+        "87804365": 1
+       },
+       "extra_used": {
+        "24842059": 1,
+        "85692042": 1
+       },
+       "hopt_used": {
+        "14025912+EFFECT_COUNT_CODE_OATH": 1,
+        "27182739": 1,
+        "36521307": 1,
+        "36521308": 1
+       },
+       "locks": [],
+       "usage": {
+        "14025912": {
+         "initial_count": 1,
+         "uses": [
+          "own_effect:e1"
+         ],
+         "cost_kinds": []
+        },
+        "36521307": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2",
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59438930": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "89558743": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "27182739": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "material",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "87804365": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e1",
+         "source_zone": "HAND",
+         "costs": [
+          {
+           "cid": 27182739,
+           "name": "斩机 西格马",
+           "zone": "DECK",
+           "slot": null
+          }
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e2",
+         "search": [
+          87804365
+         ],
+         "search_names": [
+          "斩机超阶乘"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 36521307,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "activate",
+         "card": 27182739,
+         "card_name": "斩机 西格马",
+         "effect": "e1",
+         "source_zone": "GRAVE"
+        },
+        {
+         "op": "link_summon",
+         "card": 24842059,
+         "card_name": "连环栗仔球",
+         "effect": null,
+         "materials": [
+          36521307
+         ],
+         "materials_names": [
+          "斩机 圆武"
+         ],
+         "target": 24842059,
+         "target_name": "连环栗仔球",
+         "material_slots": [
+          null
+         ]
+        },
+        {
+         "op": "activate",
+         "card": 14025912,
+         "card_name": "斩机方程式",
+         "effect": "e1",
+         "targets": [
+          36521307
+         ],
+         "targets_names": [
+          "斩机 圆武"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "xyz_summon",
+         "card": 85692042,
+         "card_name": "块斩机 算子达朗贝尔",
+         "effect": null,
+         "materials": [
+          27182739,
+          36521307
+         ],
+         "materials_names": [
+          "斩机 西格马",
+          "斩机 圆武"
+         ],
+         "target": 85692042,
+         "target_name": "块斩机 算子达朗贝尔",
+         "material_slots": [
+          null,
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:89558743:e1",
+        "move:extra:link:52698008",
+        "move:extra:link:59859086",
+        "move:extra:link:61668670",
+        "move:normal:42141493",
+        "move:normal:59438930",
+        "pot:89558743:e1:HAND",
+        "tag:hand:rip:89558743:e1",
+        "tag:removal:banish:89558743:e1",
+        "tag:value:followup:89558743:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "42141493": 1,
+         "59438930": 1,
+         "87804365": 1,
+         "89558743": 1
+        },
+        "field": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "grave": {
+         "14025912": 1
+        },
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {
+         "27182739": 1,
+         "87804365": 1
+        },
+        "extra_used": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "hopt_used": {
+         "14025912+EFFECT_COUNT_CODE_OATH": 1,
+         "27182739": 1,
+         "36521307": 1,
+         "36521308": 1
+        },
+        "locks": [],
+        "depth": 6
+       }
+      },
+      {
+       "route_id": "r25102-5f16cbe774b7",
+       "depth": 6,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14025912": 1,
+         "59438930": 1,
+         "87804365": 1,
+         "89558743": 1
+        },
+        "field": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "grave": {
+         "36521307": 1
+        },
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "27182739": 1,
+        "87804365": 1
+       },
+       "extra_used": {
+        "24842059": 1,
+        "85692042": 1
+       },
+       "hopt_used": {
+        "27182739": 1,
+        "36521307": 1,
+        "36521308": 1
+       },
+       "locks": [],
+       "usage": {
+        "14025912": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "36521307": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "59438930": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "89558743": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "27182739": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "material",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "87804365": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e1",
+         "source_zone": "HAND",
+         "costs": [
+          {
+           "cid": 27182739,
+           "name": "斩机 西格马",
+           "zone": "DECK",
+           "slot": null
+          }
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 36521307,
+         "card_name": "斩机 圆武",
+         "effect": "e2",
+         "search": [
+          87804365
+         ],
+         "search_names": [
+          "斩机超阶乘"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 36521307,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "activate",
+         "card": 27182739,
+         "card_name": "斩机 西格马",
+         "effect": "e1",
+         "source_zone": "GRAVE"
+        },
+        {
+         "op": "normal_summon",
+         "card": 42141493,
+         "card_name": "欢聚友伴·茸茸长尾山雀",
+         "effect": null
+        },
+        {
+         "op": "link_summon",
+         "card": 24842059,
+         "card_name": "连环栗仔球",
+         "effect": null,
+         "materials": [
+          36521307
+         ],
+         "materials_names": [
+          "斩机 圆武"
+         ],
+         "target": 24842059,
+         "target_name": "连环栗仔球",
+         "material_slots": [
+          null
+         ]
+        },
+        {
+         "op": "xyz_summon",
+         "card": 85692042,
+         "card_name": "块斩机 算子达朗贝尔",
+         "effect": null,
+         "materials": [
+          27182739,
+          42141493
+         ],
+         "materials_names": [
+          "斩机 西格马",
+          "欢聚友伴·茸茸长尾山雀"
+         ],
+         "target": 85692042,
+         "target_name": "块斩机 算子达朗贝尔",
+         "material_slots": [
+          null,
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:14025912:e1",
+        "move:action:85692042:e4",
+        "move:action:89558743:e1",
+        "move:extra:link:52698008",
+        "move:extra:link:59859086",
+        "move:extra:link:61668670",
+        "pot:14025912:e1:HAND",
+        "pot:85692042:e4:MZONE",
+        "pot:89558743:e1:HAND",
+        "tag:hand:rip:89558743:e1",
+        "tag:removal:banish:89558743:e1",
+        "tag:value:followup:14025912:e1",
+        "tag:value:followup:85692042:e4",
+        "tag:value:followup:89558743:e1",
+        "tag:value:next_turn:85692042:e4",
+        "tag:value:recycle:85692042:e4"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14025912": 1,
+         "59438930": 1,
+         "87804365": 1,
+         "89558743": 1
+        },
+        "field": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "grave": {
+         "36521307": 1
+        },
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "27182739": 1,
+         "87804365": 1
+        },
+        "extra_used": {
+         "24842059": 1,
+         "85692042": 1
+        },
+        "hopt_used": {
+         "27182739": 1,
+         "36521307": 1,
+         "36521308": 1
+        },
+        "locks": [],
+        "depth": 6
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 2,
+      "extra_targets": {
+       "24842059": [
+        [
+         36521307
+        ]
+       ],
+       "85692042": [
+        [
+         27182739,
+         36521307
+        ],
+        [
+         27182739,
+         42141493
+        ]
+       ]
+      },
+      "material_changes": [
+       {
+        "target": "85692042",
+        "material_sets": [
+         [
+          27182739,
+          36521307
+         ],
+         [
+          27182739,
+          42141493
+         ]
+        ]
+       }
+      ],
+      "searched_targets": [
+       87804365
+      ],
+      "other_uses": [
+       27182739
+      ]
+     },
+     "hand": [
+      14025912,
+      36521307,
+      42141493,
+      59438930,
+      89558743
+     ],
+     "interference": null
+    },
+    {
+     "status": "BUDGET_EXHAUSTED",
+     "stats": {
+      "expanded": 260,
+      "visited": 680,
+      "dedup_merges": 346,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 4,
+        "level_seconds": 0.713,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 10,
+        "level_seconds": 0.21,
+        "expanded_total": 5
+       },
+       {
+        "depth": 3,
+        "children": 21,
+        "level_seconds": 0.007,
+        "expanded_total": 15
+       },
+       {
+        "depth": 4,
+        "children": 49,
+        "level_seconds": 0.266,
+        "expanded_total": 36
+       },
+       {
+        "depth": 5,
+        "children": 146,
+        "level_seconds": 0.185,
+        "expanded_total": 85
+       },
+       {
+        "depth": 6,
+        "children": 369,
+        "level_seconds": 0.211,
+        "expanded_total": 231
+       },
+       {
+        "depth": 7,
+        "children": 80,
+        "level_seconds": 0.035,
+        "expanded_total": 260
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 1.63,
+      "stop_reason": "expansion_budget"
+     },
+     "n_states": 680,
+     "quick_tags": [
+      "negate:effect",
+      "protect:replace",
+      "removal:banish",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "value:next_turn": 1,
+      "value:recycle": 1,
+      "protect:replace": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       3723262,
+       14558127,
+       16926971,
+       17946349,
+       20455229,
+       24842059,
+       25311006,
+       27182739,
+       30118811,
+       30342076,
+       42141493,
+       46947713,
+       52698008,
+       59859086,
+       61668670
+      ],
+      "hand_cards_used": [
+       14558127,
+       20455229,
+       25311006,
+       30118811,
+       42141493
+      ],
+      "hand_cards_never_used": [],
+      "first_steps": {
+       "normal_summon:14558127:None": 1,
+       "normal_summon:20455229:None": 502,
+       "normal_summon:30118811:None": 175,
+       "normal_summon:42141493:None": 1
+      },
+      "role_sets": {
+       "14558127": {
+        "normal_summon": 1,
+        "targets": 218
+       },
+       "20455229": {
+        "normal_summon": 502,
+        "materials": 548,
+        "targets": 221,
+        "cost": 70
+       },
+       "30118811": {
+        "normal_summon": 175,
+        "activate": 501,
+        "trigger": 640,
+        "materials": 622,
+        "targets": 181,
+        "search": 73,
+        "cost": 88
+       },
+       "42141493": {
+        "normal_summon": 1,
+        "targets": 138
+       },
+       "3723262": {
+        "search": 640,
+        "targets": 79,
+        "activate": 348,
+        "cost": 10,
+        "materials": 3
+       },
+       "25311006": {
+        "targets": 138
+       },
+       "16926971": {
+        "trigger": 29,
+        "materials": 9
+       },
+       "24842059": {
+        "materials": 233,
+        "cost": 34,
+        "targets": 26
+       },
+       "30342076": {
+        "materials": 193,
+        "cost": 27,
+        "targets": 15
+       },
+       "52698008": {
+        "trigger": 229
+       },
+       "17946349": {
+        "search": 71
+       },
+       "27182739": {
+        "search": 85,
+        "activate": 14
+       },
+       "59859086": {
+        "activate": 83,
+        "materials": 30
+       },
+       "61668670": {
+        "materials": 12
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-74cb2551684e",
+       "depth": 6,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "3723262": 1,
+         "14558127": 1,
+         "42141493": 1
+        },
+        "field": {
+         "16926971": 1,
+         "24842059": 1
+        },
+        "grave": {
+         "20455229": 1,
+         "25311006": 1,
+         "30118811": 1
+        },
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "3723262": 1
+       },
+       "extra_used": {
+        "16926971": 1,
+        "24842059": 1
+       },
+       "hopt_used": {
+        "30118811": 1,
+        "30118811+30118811": 1,
+        "3723262": 1
+       },
+       "locks": [],
+       "usage": {
+        "14558127": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "20455229": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "normal_summon",
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "25311006": {
+         "initial_count": 1,
+         "uses": [
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "30118811": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "3723262": {
+         "initial_count": 0,
+         "uses": [
+          "own_effect:e1",
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 20455229,
+         "card_name": "防火防守者",
+         "effect": null
+        },
+        {
+         "op": "activate",
+         "card": 30118811,
+         "card_name": "备份员@火灵天星",
+         "effect": "e1",
+         "source_zone": "HAND"
+        },
+        {
+         "op": "trigger",
+         "card": 30118811,
+         "card_name": "备份员@火灵天星",
+         "effect": "e2",
+         "search": [
+          3723262
+         ],
+         "search_names": [
+          "男巫@火灵天星"
+         ],
+         "targets": [
+          25311006
+         ],
+         "targets_names": [
+          "三战之才"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 30118811,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "link_summon",
+         "card": 24842059,
+         "card_name": "连环栗仔球",
+         "effect": null,
+         "materials": [
+          20455229
+         ],
+         "materials_names": [
+          "防火防守者"
+         ],
+         "target": 24842059,
+         "target_name": "连环栗仔球",
+         "material_slots": [
+          null
+         ]
+        },
+        {
+         "op": "activate",
+         "card": 3723262,
+         "card_name": "男巫@火灵天星",
+         "effect": "e1",
+         "targets": [
+          20455229
+         ],
+         "targets_names": [
+          "防火防守者"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "synchro_summon",
+         "card": 16926971,
+         "card_name": "防火剑刃龙",
+         "effect": null,
+         "materials": [
+          30118811,
+          20455229
+         ],
+         "materials_names": [
+          "备份员@火灵天星",
+          "防火防守者"
+         ],
+         "target": 16926971,
+         "target_name": "防火剑刃龙",
+         "material_slots": [
+          null,
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:16926971:e1",
+        "pot:16926971:e1:MZONE",
+        "tag:value:next_turn:16926971:e1",
+        "tag:value:recycle:16926971:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "3723262": 1,
+         "14558127": 1,
+         "42141493": 1
+        },
+        "field": {
+         "16926971": 1,
+         "24842059": 1
+        },
+        "grave": {
+         "20455229": 1,
+         "25311006": 1,
+         "30118811": 1
+        },
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "3723262": 1
+        },
+        "extra_used": {
+         "16926971": 1,
+         "24842059": 1
+        },
+        "hopt_used": {
+         "30118811": 1,
+         "30118811+30118811": 1,
+         "3723262": 1
+        },
+        "locks": [],
+        "depth": 6
+       }
+      },
+      {
+       "route_id": "r25102-a992c22035f1",
+       "depth": 5,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "3723262": 1,
+         "14558127": 1,
+         "42141493": 1
+        },
+        "field": {
+         "16926971": 1,
+         "20455229": 1
+        },
+        "grave": {
+         "25311006": 1,
+         "30118811": 1
+        },
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "3723262": 1
+       },
+       "extra_used": {
+        "16926971": 1
+       },
+       "hopt_used": {
+        "30118811": 1,
+        "30118811+30118811": 1,
+        "3723262": 1
+       },
+       "locks": [],
+       "usage": {
+        "14558127": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "20455229": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "normal_summon",
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "25311006": {
+         "initial_count": 1,
+         "uses": [
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "30118811": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "own_effect:e1",
+          "own_effect:e2"
+         ],
+         "cost_kinds": []
+        },
+        "42141493": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "3723262": {
+         "initial_count": 0,
+         "uses": [
+          "own_effect:e1",
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 20455229,
+         "card_name": "防火防守者",
+         "effect": null
+        },
+        {
+         "op": "activate",
+         "card": 30118811,
+         "card_name": "备份员@火灵天星",
+         "effect": "e1",
+         "source_zone": "HAND"
+        },
+        {
+         "op": "trigger",
+         "card": 30118811,
+         "card_name": "备份员@火灵天星",
+         "effect": "e2",
+         "search": [
+          3723262
+         ],
+         "search_names": [
+          "男巫@火灵天星"
+         ],
+         "targets": [
+          25311006
+         ],
+         "targets_names": [
+          "三战之才"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SPSUMMON_SUCCESS",
+          "cid": 30118811,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "synchro_summon",
+         "card": 16926971,
+         "card_name": "防火剑刃龙",
+         "effect": null,
+         "materials": [
+          30118811,
+          20455229
+         ],
+         "materials_names": [
+          "备份员@火灵天星",
+          "防火防守者"
+         ],
+         "target": 16926971,
+         "target_name": "防火剑刃龙",
+         "material_slots": [
+          null,
+          null
+         ]
+        },
+        {
+         "op": "activate",
+         "card": 3723262,
+         "card_name": "男巫@火灵天星",
+         "effect": "e1",
+         "targets": [
+          20455229
+         ],
+         "targets_names": [
+          "防火防守者"
+         ],
+         "source_zone": "HAND"
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:extra:link:24842059",
+        "move:extra:link:30342076",
+        "move:extra:link:52698008",
+        "move:extra:link:59859086",
+        "move:extra:link:61668670"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "3723262": 1,
+         "14558127": 1,
+         "42141493": 1
+        },
+        "field": {
+         "16926971": 1,
+         "20455229": 1
+        },
+        "grave": {
+         "25311006": 1,
+         "30118811": 1
+        },
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "3723262": 1
+        },
+        "extra_used": {
+         "16926971": 1
+        },
+        "hopt_used": {
+         "30118811": 1,
+         "30118811+30118811": 1,
+         "3723262": 1
+        },
+        "locks": [],
+        "depth": 5
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 2,
+      "normal_saved_routes": 0,
+      "special_summon_routes": 2,
+      "extra_targets": {
+       "24842059": [
+        [
+         20455229
+        ]
+       ],
+       "16926971": [
+        [
+         20455229,
+         30118811
+        ]
+       ]
+      },
+      "material_changes": [],
+      "searched_targets": [
+       3723262
+      ],
+      "other_uses": []
+     },
+     "hand": [
+      14558127,
+      20455229,
+      25311006,
+      30118811,
+      42141493
+     ],
+     "interference": null
+    }
+   ]
+  },
+  "yaosheng": {
+   "main": 40,
+   "extra": 14,
+   "deck_id": "d0c8c3e72936",
+   "unique_main": 19,
+   "first_unsupported_static": {
+    "cid": 9742784,
+    "name": "喷气同调士",
+    "eid": "e1",
+    "kind": "trigger_optional",
+    "unmodeled": [
+     "req:event_reason"
+    ]
+   },
+   "hands": [
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 4,
+      "visited": 4,
+      "dedup_merges": 0,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 3,
+        "level_seconds": 0.702,
+        "expanded_total": 1
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.7,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 4,
+     "quick_tags": [
+      "grave:send",
+      "removal:destroy",
+      "removal:send_grave"
+     ],
+     "best_units": {},
+     "aggregate": {
+      "ever_used": [
+       14558127,
+       59438930,
+       94145021
+      ],
+      "hand_cards_used": [
+       14558127,
+       59438930,
+       94145021
+      ],
+      "hand_cards_never_used": [
+       24092792,
+       59581480
+      ],
+      "first_steps": {
+       "normal_summon:14558127:None": 1,
+       "normal_summon:59438930:None": 1,
+       "normal_summon:94145021:None": 1
+      },
+      "role_sets": {
+       "14558127": {
+        "normal_summon": 1
+       },
+       "59438930": {
+        "normal_summon": 1
+       },
+       "94145021": {
+        "normal_summon": 1
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-03e82ad23cd4",
+       "depth": 0,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "14558127": 1,
+         "24092792": 1,
+         "59438930": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "14558127": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "24092792": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59438930": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59581480": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:normal:14558127",
+        "move:normal:59438930",
+        "move:normal:94145021"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14558127": 1,
+         "24092792": 1,
+         "59438930": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 0
+       }
+      },
+      {
+       "route_id": "r25102-3fe1bae062fe",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "24092792": 1,
+         "59438930": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {
+         "14558127": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "14558127": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "24092792": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59438930": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59581480": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 14558127,
+         "card_name": "灰流丽",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [],
+       "resource_ledger": {
+        "hand": {
+         "24092792": 1,
+         "59438930": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {
+         "14558127": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": false,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      14558127,
+      24092792,
+      59438930,
+      59581480,
+      94145021
+     ],
+     "interference": {
+      "attempted": true,
+      "verified": true,
+      "verify": {
+       "executed": true,
+       "checks_all": true,
+       "zones_match_model": true,
+       "mismatch": null,
+       "zone_diffs": {},
+       "seconds": 0.132
+      },
+      "first_unsupported_engine": null,
+      "offers": 0,
+      "post_interference": "no_legal_window"
+     }
+    },
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 33,
+      "visited": 33,
+      "dedup_merges": 15,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 8,
+        "level_seconds": 0.972,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 15,
+        "level_seconds": 0.005,
+        "expanded_total": 9
+       },
+       {
+        "depth": 3,
+        "children": 6,
+        "level_seconds": 0.002,
+        "expanded_total": 24
+       },
+       {
+        "depth": 4,
+        "children": 3,
+        "level_seconds": 0.001,
+        "expanded_total": 30
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.98,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 33,
+     "quick_tags": [
+      "grave:banish",
+      "grave:send",
+      "lock:restriction",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "lock:restriction": 1,
+      "value:followup": 2,
+      "value:next_turn": 1,
+      "value:recycle": 1,
+      "grave:send": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       10266279,
+       12375297,
+       23434538,
+       25661743,
+       70488851,
+       94145021,
+       97556336
+      ],
+      "hand_cards_used": [
+       23434538,
+       25661743,
+       94145021
+      ],
+      "hand_cards_never_used": [
+       56651978,
+       59581480
+      ],
+      "first_steps": {
+       "activate:25661743:e1": 30,
+       "normal_summon:23434538:None": 1,
+       "normal_summon:94145021:None": 1
+      },
+      "role_sets": {
+       "70488851": {
+        "search": 9,
+        "targets": 10
+       },
+       "25661743": {
+        "activate": 30
+       },
+       "10266279": {
+        "targets": 10
+       },
+       "97556336": {
+        "search": 21,
+        "normal_summon": 12
+       },
+       "12375297": {
+        "targets": 10
+       },
+       "23434538": {
+        "normal_summon": 7
+       },
+       "94145021": {
+        "normal_summon": 7
+       }
+      },
+      "normal_unused_states": 7
+     },
+     "routes": [
+      {
+       "route_id": "r25102-45d39d8183d3",
+       "depth": 0,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "23434538": 1,
+         "25661743": 1,
+         "56651978": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "23434538": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "25661743": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "56651978": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59581480": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:25661743:e1",
+        "move:normal:23434538",
+        "move:normal:94145021",
+        "pot:25661743:e1:HAND",
+        "pot:56651978:e1:HAND",
+        "tag:grave:send:56651978:e1",
+        "tag:lock:restriction:25661743:e1",
+        "tag:value:followup:25661743:e1",
+        "tag:value:followup:56651978:e1",
+        "tag:value:next_turn:25661743:e1",
+        "tag:value:recycle:25661743:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "23434538": 1,
+         "25661743": 1,
+         "56651978": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 0
+       }
+      },
+      {
+       "route_id": "r25102-3adb8f2aaf02",
+       "depth": 2,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "23434538": 1,
+         "56651978": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {
+         "97556336": 1
+        },
+        "grave": {
+         "10266279": 1,
+         "25661743": 1
+        },
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {
+        "10266279": 1,
+        "97556336": 1
+       },
+       "extra_used": {},
+       "hopt_used": {
+        "25661743": 1
+       },
+       "locks": [
+        {
+         "kind": "attack_lock",
+         "text": "不用「狱神」怪兽不能攻击宣言",
+         "source": 25661743
+        }
+       ],
+       "usage": {
+        "23434538": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "25661743": {
+         "initial_count": 1,
+         "uses": [
+          "own_effect:e1"
+         ],
+         "cost_kinds": []
+        },
+        "56651978": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "59581480": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "97556336": {
+         "initial_count": 0,
+         "uses": [
+          "normal_summon",
+          "searched"
+         ],
+         "cost_kinds": []
+        },
+        "10266279": {
+         "initial_count": 0,
+         "uses": [
+          "target"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 25661743,
+         "card_name": "绝解的狱神门-忒耳弥努斯",
+         "effect": "e1",
+         "search": [
+          97556336
+         ],
+         "search_names": [
+          "无垢者 米底乌斯"
+         ],
+         "targets": [
+          10266279
+         ],
+         "targets_names": [
+          "狱神影精-朱诺白化精"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "normal_summon",
+         "card": 97556336,
+         "card_name": "无垢者 米底乌斯",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:97556336:e1",
+        "pot:56651978:e1:HAND",
+        "pot:97556336:e1:MZONE",
+        "tag:grave:send:56651978:e1",
+        "tag:value:followup:56651978:e1",
+        "tag:value:followup:97556336:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "23434538": 1,
+         "56651978": 1,
+         "59581480": 1,
+         "94145021": 1
+        },
+        "field": {
+         "97556336": 1
+        },
+        "grave": {
+         "10266279": 1,
+         "25661743": 1
+        },
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "10266279": 1,
+         "97556336": 1
+        },
+        "extra_used": {},
+        "hopt_used": {
+         "25661743": 1
+        },
+        "locks": [
+         "attack_lock"
+        ],
+        "depth": 2
+       }
+      }
+     ],
+     "target_in_hand_variant": {
+      "target": 97556336,
+      "hand": [
+       23434538,
+       25661743,
+       56651978,
+       59581480,
+       97556336
+      ]
+     },
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [
+       97556336
+      ],
+      "other_uses": []
+     },
+     "hand": [
+      23434538,
+      25661743,
+      56651978,
+      59581480,
+      94145021
+     ],
+     "interference": null
+    },
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 7,
+      "visited": 7,
+      "dedup_merges": 1,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 3,
+        "level_seconds": 0.718,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 2,
+        "level_seconds": 0.001,
+        "expanded_total": 4
+       },
+       {
+        "depth": 3,
+        "children": 1,
+        "level_seconds": 0.0,
+        "expanded_total": 6
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.72,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 7,
+     "quick_tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "value:followup": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       9742784,
+       94145021,
+       97556336
+      ],
+      "hand_cards_used": [
+       9742784,
+       94145021,
+       97556336
+      ],
+      "hand_cards_never_used": [
+       10266279,
+       70088809
+      ],
+      "first_steps": {
+       "normal_summon:9742784:None": 1,
+       "normal_summon:94145021:None": 1,
+       "normal_summon:97556336:None": 4
+      },
+      "role_sets": {
+       "9742784": {
+        "normal_summon": 1
+       },
+       "94145021": {
+        "normal_summon": 1
+       },
+       "97556336": {
+        "normal_summon": 4
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-f07231132223",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "10266279": 1,
+         "70088809": 1,
+         "94145021": 1,
+         "97556336": 1
+        },
+        "field": {
+         "9742784": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "9742784": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "10266279": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "70088809": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "97556336": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 9742784,
+         "card_name": "喷气同调士",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [],
+       "resource_ledger": {
+        "hand": {
+         "10266279": 1,
+         "70088809": 1,
+         "94145021": 1,
+         "97556336": 1
+        },
+        "field": {
+         "9742784": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      },
+      {
+       "route_id": "r25102-4fcd34fc19f9",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "9742784": 1,
+         "10266279": 1,
+         "70088809": 1,
+         "94145021": 1
+        },
+        "field": {
+         "97556336": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "9742784": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "10266279": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "70088809": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "94145021": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "97556336": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 97556336,
+         "card_name": "无垢者 米底乌斯",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:97556336:e1",
+        "pot:97556336:e1:MZONE",
+        "tag:value:followup:97556336:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "9742784": 1,
+         "10266279": 1,
+         "70088809": 1,
+         "94145021": 1
+        },
+        "field": {
+         "97556336": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": false,
+      "normal_summon_routes": 2,
+      "normal_saved_routes": 0,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      9742784,
+      10266279,
+      70088809,
+      94145021,
+      97556336
+     ],
+     "interference": null
+    }
+   ]
+  },
+  "icebarrier_40": {
+   "main": 40,
+   "extra": 15,
+   "deck_id": "dabb7888d6a9",
+   "unique_main": 18,
+   "first_unsupported_static": {
+    "cid": 17197110,
+    "name": "抵达冰结界的晴岚",
+    "eid": "e1",
+    "kind": "activate",
+    "unmodeled": [
+     "procedural:need:GetMZoneCount"
+    ]
+   },
+   "hands": [
+    {
+     "status": "BUDGET_EXHAUSTED",
+     "stats": {
+      "expanded": 260,
+      "visited": 1224,
+      "dedup_merges": 222,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 17,
+        "level_seconds": 1.173,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 52,
+        "level_seconds": 0.022,
+        "expanded_total": 18
+       },
+       {
+        "depth": 3,
+        "children": 625,
+        "level_seconds": 0.427,
+        "expanded_total": 70
+       },
+       {
+        "depth": 4,
+        "children": 529,
+        "level_seconds": 0.216,
+        "expanded_total": 260
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 1.84,
+      "stop_reason": "expansion_budget"
+     },
+     "n_states": 1224,
+     "quick_tags": [
+      "removal:bounce",
+      "removal:destroy",
+      "value:draw",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {
+      "value:followup": 3,
+      "value:next_turn": 1,
+      "value:recycle": 1,
+      "lock:continuous": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       9396662,
+       10691144,
+       17197110,
+       18319762,
+       18482591,
+       23950192,
+       32991027,
+       44308317,
+       44877690,
+       50032342,
+       50088247,
+       56704140,
+       59546528,
+       64990807,
+       70703416,
+       82498947,
+       84206435,
+       90311614
+      ],
+      "hand_cards_used": [
+       9396662,
+       17197110,
+       18482591,
+       56704140,
+       84206435
+      ],
+      "hand_cards_never_used": [],
+      "first_steps": {
+       "activate:84206435:e1": 1220,
+       "normal_summon:9396662:None": 1,
+       "normal_summon:18482591:None": 1,
+       "normal_summon:56704140:None": 1
+      },
+      "role_sets": {
+       "84206435": {
+        "activate": 1220,
+        "cost": 409,
+        "search": 14
+       },
+       "9396662": {
+        "search": 4,
+        "normal_summon": 17,
+        "cost": 517,
+        "targets": 146,
+        "trigger": 222
+       },
+       "18319762": {
+        "search": 1096,
+        "normal_summon": 1092,
+        "activate": 1091,
+        "cost": 1094,
+        "targets": 2
+       },
+       "18482591": {
+        "search": 18,
+        "normal_summon": 17,
+        "cost": 179,
+        "targets": 18
+       },
+       "23950192": {
+        "search": 19,
+        "normal_summon": 1,
+        "targets": 140,
+        "cost": 60
+       },
+       "32991027": {
+        "search": 19,
+        "targets": 209,
+        "cost": 49,
+        "activate": 3,
+        "trigger": 22
+       },
+       "44308317": {
+        "search": 22,
+        "normal_summon": 1,
+        "cost": 74,
+        "activate": 15,
+        "targets": 2
+       },
+       "44877690": {
+        "search": 20,
+        "normal_summon": 2,
+        "cost": 62,
+        "trigger": 1,
+        "targets": 2
+       },
+       "50032342": {
+        "search": 67,
+        "normal_summon": 49,
+        "cost": 107,
+        "activate": 48,
+        "targets": 2
+       },
+       "50088247": {
+        "search": 19,
+        "normal_summon": 1,
+        "cost": 58,
+        "targets": 24
+       },
+       "56704140": {
+        "search": 18,
+        "normal_summon": 17,
+        "targets": 143,
+        "cost": 170
+       },
+       "59546528": {
+        "search": 19,
+        "normal_summon": 1,
+        "cost": 50,
+        "targets": 1
+       },
+       "70703416": {
+        "search": 27,
+        "normal_summon": 9,
+        "targets": 294,
+        "cost": 46,
+        "activate": 182
+       },
+       "82498947": {
+        "search": 19,
+        "normal_summon": 1,
+        "targets": 144,
+        "cost": 45
+       },
+       "90311614": {
+        "search": 19,
+        "normal_summon": 1,
+        "targets": 145,
+        "cost": 44
+       },
+       "10691144": {
+        "cost": 60,
+        "search": 14
+       },
+       "64990807": {
+        "cost": 49,
+        "search": 14
+       },
+       "17197110": {
+        "cost": 111
+       }
+      },
+      "normal_unused_states": 15
+     },
+     "routes": [
+      {
+       "route_id": "r25102-e223ff2cee00",
+       "depth": 3,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "9396662": 1,
+         "17197110": 1,
+         "18482591": 1,
+         "56704140": 1
+        },
+        "field": {
+         "32991027": 1
+        },
+        "grave": {
+         "9396662": 1
+        },
+        "banished": {
+         "18319762": 1,
+         "84206435": 1
+        },
+        "szone": {}
+       },
+       "deck_used": {
+        "9396662": 1,
+        "18319762": 1,
+        "32991027": 1
+       },
+       "extra_used": {},
+       "hopt_used": {
+        "18319762": 1
+       },
+       "locks": [],
+       "usage": {
+        "9396662": {
+         "initial_count": 1,
+         "uses": [
+          "cost"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "17197110": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "56704140": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "84206435": {
+         "initial_count": 1,
+         "uses": [
+          "cost",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "GRAVE"
+         ]
+        },
+        "18319762": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "normal_summon",
+          "own_effect:e3",
+          "searched"
+         ],
+         "cost_kinds": [
+          "FIELD"
+         ]
+        },
+        "32991027": {
+         "initial_count": 0,
+         "uses": [
+          "target"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 84206435,
+         "card_name": "冰结界的纹章",
+         "effect": "e1",
+         "search": [
+          18319762
+         ],
+         "search_names": [
+          "冰结界的照魔师"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "normal_summon",
+         "card": 18319762,
+         "card_name": "冰结界的照魔师",
+         "effect": null
+        },
+        {
+         "op": "activate",
+         "card": 18319762,
+         "card_name": "冰结界的照魔师",
+         "effect": "e3",
+         "targets": [
+          32991027
+         ],
+         "targets_names": [
+          "冰结界的剑士 乔治"
+         ],
+         "source_zone": "MZONE",
+         "costs": [
+          {
+           "cid": 84206435,
+           "name": "冰结界的纹章",
+           "zone": "GRAVE",
+           "slot": null
+          },
+          {
+           "cid": 9396662,
+           "name": "冰结界的镜魔师",
+           "zone": "DECK",
+           "slot": null
+          },
+          {
+           "cid": 18319762,
+           "name": "冰结界的照魔师",
+           "zone": "FIELD",
+           "slot": null
+          }
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:32991027:e2",
+        "move:trigger:32991027:e3",
+        "move:trigger:9396662:e2",
+        "pot:17197110:e1:HAND",
+        "pot:32991027:e2:MZONE",
+        "pot:32991027:e3:MZONE",
+        "pot:9396662:e2:GRAVE",
+        "tag:value:followup:17197110:e1",
+        "tag:value:followup:32991027:e2",
+        "tag:value:followup:32991027:e3",
+        "tag:value:followup:9396662:e2",
+        "tag:value:next_turn:9396662:e2",
+        "tag:value:recycle:9396662:e2"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "9396662": 1,
+         "17197110": 1,
+         "18482591": 1,
+         "56704140": 1
+        },
+        "field": {
+         "32991027": 1
+        },
+        "grave": {
+         "9396662": 1
+        },
+        "banished": {
+         "18319762": 1,
+         "84206435": 1
+        },
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "9396662": 1,
+         "18319762": 1,
+         "32991027": 1
+        },
+        "extra_used": {},
+        "hopt_used": {
+         "18319762": 1
+        },
+        "locks": [],
+        "depth": 3
+       }
+      },
+      {
+       "route_id": "r25102-561405590349",
+       "depth": 4,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "9396662": 1,
+         "17197110": 1,
+         "18482591": 1,
+         "44308317": 1,
+         "56704140": 1
+        },
+        "field": {
+         "32991027": 1
+        },
+        "grave": {
+         "9396662": 1
+        },
+        "banished": {
+         "18319762": 1,
+         "84206435": 1
+        },
+        "szone": {}
+       },
+       "deck_used": {
+        "9396662": 1,
+        "18319762": 1,
+        "32991027": 1,
+        "44308317": 1
+       },
+       "extra_used": {},
+       "hopt_used": {
+        "18319762": 1,
+        "9396662+9396662": 1
+       },
+       "locks": [],
+       "usage": {
+        "9396662": {
+         "initial_count": 1,
+         "uses": [
+          "cost",
+          "own_effect:e2"
+         ],
+         "cost_kinds": [
+          "DECK"
+         ]
+        },
+        "17197110": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "56704140": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "84206435": {
+         "initial_count": 1,
+         "uses": [
+          "cost",
+          "own_effect:e1"
+         ],
+         "cost_kinds": [
+          "GRAVE"
+         ]
+        },
+        "18319762": {
+         "initial_count": 0,
+         "uses": [
+          "cost",
+          "normal_summon",
+          "own_effect:e3",
+          "searched"
+         ],
+         "cost_kinds": [
+          "FIELD"
+         ]
+        },
+        "32991027": {
+         "initial_count": 0,
+         "uses": [
+          "target"
+         ],
+         "cost_kinds": []
+        },
+        "44308317": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "activate",
+         "card": 84206435,
+         "card_name": "冰结界的纹章",
+         "effect": "e1",
+         "search": [
+          18319762
+         ],
+         "search_names": [
+          "冰结界的照魔师"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "normal_summon",
+         "card": 18319762,
+         "card_name": "冰结界的照魔师",
+         "effect": null
+        },
+        {
+         "op": "activate",
+         "card": 18319762,
+         "card_name": "冰结界的照魔师",
+         "effect": "e3",
+         "targets": [
+          32991027
+         ],
+         "targets_names": [
+          "冰结界的剑士 乔治"
+         ],
+         "source_zone": "MZONE",
+         "costs": [
+          {
+           "cid": 84206435,
+           "name": "冰结界的纹章",
+           "zone": "GRAVE",
+           "slot": null
+          },
+          {
+           "cid": 9396662,
+           "name": "冰结界的镜魔师",
+           "zone": "DECK",
+           "slot": null
+          },
+          {
+           "cid": 18319762,
+           "name": "冰结界的照魔师",
+           "zone": "FIELD",
+           "slot": null
+          }
+         ]
+        },
+        {
+         "op": "trigger",
+         "card": 9396662,
+         "card_name": "冰结界的镜魔师",
+         "effect": "e2",
+         "search": [
+          44308317
+         ],
+         "search_names": [
+          "冰结界的依巫"
+         ],
+         "source_zone": "GRAVE",
+         "trigger_event": {
+          "kind": "TO_GRAVE",
+          "cid": 9396662,
+          "from_zone": "DECK",
+          "to_zone": "GRAVE"
+         }
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:32991027:e2",
+        "move:trigger:32991027:e3",
+        "pot:17197110:e1:HAND",
+        "pot:32991027:e2:MZONE",
+        "pot:32991027:e3:MZONE",
+        "pot:44308317:e2:HAND",
+        "tag:value:followup:17197110:e1",
+        "tag:value:followup:32991027:e2",
+        "tag:value:followup:32991027:e3",
+        "tag:value:followup:44308317:e2"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "9396662": 1,
+         "17197110": 1,
+         "18482591": 1,
+         "44308317": 1,
+         "56704140": 1
+        },
+        "field": {
+         "32991027": 1
+        },
+        "grave": {
+         "9396662": 1
+        },
+        "banished": {
+         "18319762": 1,
+         "84206435": 1
+        },
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "9396662": 1,
+         "18319762": 1,
+         "32991027": 1,
+         "44308317": 1
+        },
+        "extra_used": {},
+        "hopt_used": {
+         "18319762": 1,
+         "9396662+9396662": 1
+        },
+        "locks": [],
+        "depth": 4
+       }
+      }
+     ],
+     "target_in_hand_variant": {
+      "target": 18319762,
+      "hand": [
+       9396662,
+       17197110,
+       18319762,
+       18482591,
+       56704140
+      ]
+     },
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 2,
+      "normal_saved_routes": 0,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [
+       18319762,
+       44308317
+      ],
+      "other_uses": [
+       84206435,
+       9396662,
+       18319762
+      ]
+     },
+     "hand": [
+      9396662,
+      17197110,
+      18482591,
+      56704140,
+      84206435
+     ],
+     "interference": {
+      "attempted": true,
+      "verified": false,
+      "verify": {
+       "executed": true,
+       "checks_all": false,
+       "zones_match_model": false,
+       "mismatch": null,
+       "zone_diffs": {
+        "hand": {
+         "model": {
+          "9396662": 1,
+          "17197110": 1,
+          "18482591": 1,
+          "56704140": 1
+         },
+         "engine": {
+          "17197110": 1,
+          "18482591": 1,
+          "56704140": 1
+         }
+        },
+        "mzone": {
+         "model": {
+          "32991027": 1
+         },
+         "engine": {
+          "18319762": 1,
+          "9396662": 1
+         }
+        },
+        "grave": {
+         "model": {
+          "9396662": 1
+         },
+         "engine": {
+          "9396662": 1,
+          "84206435": 1
+         }
+        },
+        "removed": {
+         "model": {
+          "18319762": 1,
+          "84206435": 1
+         },
+         "engine": {}
+        }
+       },
+       "seconds": 0.187
+      },
+      "first_unsupported_engine": null
+     }
+    },
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 7,
+      "visited": 7,
+      "dedup_merges": 1,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 5,
+        "level_seconds": 0.209,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 1,
+        "level_seconds": 0.001,
+        "expanded_total": 6
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.21,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 7,
+     "quick_tags": [
+      "removal:bounce",
+      "value:followup"
+     ],
+     "best_units": {},
+     "aggregate": {
+      "ever_used": [
+       9396662,
+       18482591,
+       23950192,
+       44877690,
+       82498947
+      ],
+      "hand_cards_used": [
+       9396662,
+       18482591,
+       23950192,
+       44877690,
+       82498947
+      ],
+      "hand_cards_never_used": [],
+      "first_steps": {
+       "normal_summon:9396662:None": 1,
+       "normal_summon:18482591:None": 1,
+       "normal_summon:23950192:None": 1,
+       "normal_summon:44877690:None": 2,
+       "normal_summon:82498947:None": 1
+      },
+      "role_sets": {
+       "9396662": {
+        "normal_summon": 1
+       },
+       "18482591": {
+        "normal_summon": 1
+       },
+       "23950192": {
+        "normal_summon": 1
+       },
+       "44877690": {
+        "normal_summon": 2,
+        "trigger": 1
+       },
+       "82498947": {
+        "normal_summon": 1
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-f883beb31b58",
+       "depth": 0,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "9396662": 1,
+         "18482591": 1,
+         "23950192": 1,
+         "44877690": 1,
+         "82498947": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "9396662": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "23950192": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "44877690": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "82498947": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:normal:18482591",
+        "move:normal:23950192",
+        "move:normal:44877690",
+        "move:normal:82498947",
+        "move:normal:9396662"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "9396662": 1,
+         "18482591": 1,
+         "23950192": 1,
+         "44877690": 1,
+         "82498947": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 0
+       }
+      },
+      {
+       "route_id": "r25102-281b5a9acb21",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "9396662": 1,
+         "18482591": 1,
+         "23950192": 1,
+         "82498947": 1
+        },
+        "field": {
+         "44877690": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "9396662": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "23950192": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "44877690": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "82498947": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 44877690,
+         "card_name": "冰结界的神精灵",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:44877690:e1@retreg",
+        "pot:44877690:e1@retreg:MZONE"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "9396662": 1,
+         "18482591": 1,
+         "23950192": 1,
+         "82498947": 1
+        },
+        "field": {
+         "44877690": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": false,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      9396662,
+      18482591,
+      23950192,
+      44877690,
+      82498947
+     ],
+     "interference": null
+    },
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 212,
+      "visited": 212,
+      "dedup_merges": 4,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 5,
+        "level_seconds": 0.213,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 73,
+        "level_seconds": 0.898,
+        "expanded_total": 6
+       },
+       {
+        "depth": 3,
+        "children": 77,
+        "level_seconds": 0.016,
+        "expanded_total": 79
+       },
+       {
+        "depth": 4,
+        "children": 56,
+        "level_seconds": 0.016,
+        "expanded_total": 156
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 1.14,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 212,
+     "quick_tags": [
+      "removal:bounce",
+      "removal:destroy",
+      "value:draw",
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "best_units": {},
+     "aggregate": {
+      "ever_used": [
+       9396662,
+       10691144,
+       17197110,
+       18319762,
+       18482591,
+       23950192,
+       32991027,
+       44308317,
+       44877690,
+       50032342,
+       50088247,
+       56704140,
+       59546528,
+       64990807,
+       70703416,
+       82498947,
+       84206435,
+       90311614
+      ],
+      "hand_cards_used": [
+       18482591,
+       44877690,
+       50032342,
+       56704140,
+       90311614
+      ],
+      "hand_cards_never_used": [],
+      "first_steps": {
+       "normal_summon:18482591:None": 1,
+       "normal_summon:44877690:None": 2,
+       "normal_summon:50032342:None": 206,
+       "normal_summon:56704140:None": 1,
+       "normal_summon:90311614:None": 1
+      },
+      "role_sets": {
+       "18482591": {
+        "normal_summon": 1,
+        "cost": 55,
+        "search": 8,
+        "targets": 1
+       },
+       "44877690": {
+        "normal_summon": 2,
+        "trigger": 1,
+        "cost": 54,
+        "search": 8
+       },
+       "50032342": {
+        "normal_summon": 206,
+        "cost": 205,
+        "activate": 205,
+        "search": 8,
+        "targets": 4
+       },
+       "56704140": {
+        "normal_summon": 1,
+        "cost": 54,
+        "search": 8
+       },
+       "90311614": {
+        "normal_summon": 1,
+        "cost": 54,
+        "search": 8
+       },
+       "9396662": {
+        "cost": 132,
+        "trigger": 124,
+        "search": 4
+       },
+       "17197110": {
+        "cost": 9,
+        "search": 4,
+        "activate": 5
+       },
+       "44308317": {
+        "cost": 4,
+        "search": 8
+       },
+       "10691144": {
+        "cost": 4,
+        "search": 4
+       },
+       "18319762": {
+        "cost": 4,
+        "search": 8
+       },
+       "23950192": {
+        "cost": 4,
+        "search": 8
+       },
+       "32991027": {
+        "cost": 4,
+        "search": 8
+       },
+       "50088247": {
+        "cost": 4,
+        "search": 8
+       },
+       "59546528": {
+        "cost": 4,
+        "search": 8
+       },
+       "64990807": {
+        "cost": 4,
+        "search": 4
+       },
+       "70703416": {
+        "cost": 4,
+        "search": 8
+       },
+       "82498947": {
+        "cost": 4,
+        "search": 8
+       },
+       "84206435": {
+        "cost": 4,
+        "search": 60,
+        "activate": 56
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-1cc6dbf9a8ce",
+       "depth": 0,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "18482591": 1,
+         "44877690": 1,
+         "50032342": 1,
+         "56704140": 1,
+         "90311614": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "44877690": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "50032342": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "56704140": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "90311614": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:normal:18482591",
+        "move:normal:44877690",
+        "move:normal:50032342",
+        "move:normal:56704140",
+        "move:normal:90311614"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "18482591": 1,
+         "44877690": 1,
+         "50032342": 1,
+         "56704140": 1,
+         "90311614": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 0
+       }
+      },
+      {
+       "route_id": "r25102-3132448f9811",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "18482591": 1,
+         "50032342": 1,
+         "56704140": 1,
+         "90311614": 1
+        },
+        "field": {
+         "44877690": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "18482591": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "44877690": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "50032342": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "56704140": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "90311614": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 44877690,
+         "card_name": "冰结界的神精灵",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:44877690:e1@retreg",
+        "pot:44877690:e1@retreg:MZONE"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "18482591": 1,
+         "50032342": 1,
+         "56704140": 1,
+         "90311614": 1
+        },
+        "field": {
+         "44877690": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": false,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      18482591,
+      44877690,
+      50032342,
+      56704140,
+      90311614
+     ],
+     "interference": null
+    }
+   ]
+  },
+  "vs": {
+   "main": 40,
+   "extra": 15,
+   "deck_id": "982a576df35e",
+   "unique_main": 24,
+   "first_unsupported_static": {
+    "cid": 2061963,
+    "name": "No.104 假面魔蹈士 闪光",
+    "eid": "e1",
+    "kind": "quick",
+    "unmodeled": [
+     "req:chain_check",
+     "req:event_reason"
+    ]
+   },
+   "hands": [
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 3,
+      "visited": 3,
+      "dedup_merges": 0,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 2,
+        "level_seconds": 0.401,
+        "expanded_total": 1
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.44,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 3,
+     "quick_tags": [
+      "removal:bounce",
+      "value:followup"
+     ],
+     "best_units": {
+      "value:followup": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       23434538,
+       73642296
+      ],
+      "hand_cards_used": [
+       23434538,
+       73642296
+      ],
+      "hand_cards_never_used": [
+       28642461,
+       54562327,
+       55688914
+      ],
+      "first_steps": {
+       "normal_summon:23434538:None": 1,
+       "normal_summon:73642296:None": 1
+      },
+      "role_sets": {
+       "23434538": {
+        "normal_summon": 1
+       },
+       "73642296": {
+        "normal_summon": 1
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-a379b8c0fdcc",
+       "depth": 0,
+       "normal_used": false,
+       "final_zones": {
+        "hand": {
+         "23434538": 1,
+         "28642461": 1,
+         "54562327": 1,
+         "55688914": 1,
+         "73642296": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "23434538": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "28642461": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "54562327": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "55688914": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:normal:23434538",
+        "move:normal:73642296",
+        "pot:55688914:e1:HAND",
+        "tag:value:followup:55688914:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "23434538": 1,
+         "28642461": 1,
+         "54562327": 1,
+         "55688914": 1,
+         "73642296": 1
+        },
+        "field": {},
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": false,
+        "normal_unused": true,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 0
+       }
+      },
+      {
+       "route_id": "r25102-46d6c95f97d4",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "28642461": 1,
+         "54562327": 1,
+         "55688914": 1,
+         "73642296": 1
+        },
+        "field": {
+         "23434538": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "23434538": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "28642461": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "54562327": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "55688914": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 23434538,
+         "card_name": "增殖的G",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [],
+       "resource_ledger": {
+        "hand": {
+         "28642461": 1,
+         "54562327": 1,
+         "55688914": 1,
+         "73642296": 1
+        },
+        "field": {
+         "23434538": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": false,
+      "normal_summon_routes": 1,
+      "normal_saved_routes": 1,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      23434538,
+      28642461,
+      54562327,
+      55688914,
+      73642296
+     ],
+     "interference": {
+      "attempted": true,
+      "verified": true,
+      "verify": {
+       "executed": true,
+       "checks_all": true,
+       "zones_match_model": true,
+       "mismatch": null,
+       "zone_diffs": {},
+       "seconds": 0.134
+      },
+      "first_unsupported_engine": null,
+      "offers": 0,
+      "post_interference": "no_legal_window"
+     }
+    },
+    {
+     "status": "DEPTH_BOUNDED",
+     "stats": {
+      "expanded": 89,
+      "visited": 97,
+      "dedup_merges": 93,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 3,
+        "level_seconds": 0.415,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 12,
+        "level_seconds": 0.003,
+        "expanded_total": 4
+       },
+       {
+        "depth": 3,
+        "children": 15,
+        "level_seconds": 0.08,
+        "expanded_total": 16
+       },
+       {
+        "depth": 4,
+        "children": 16,
+        "level_seconds": 0.072,
+        "expanded_total": 31
+       },
+       {
+        "depth": 5,
+        "children": 10,
+        "level_seconds": 0.007,
+        "expanded_total": 47
+       },
+       {
+        "depth": 6,
+        "children": 16,
+        "level_seconds": 0.005,
+        "expanded_total": 57
+       },
+       {
+        "depth": 7,
+        "children": 16,
+        "level_seconds": 0.006,
+        "expanded_total": 73
+       },
+       {
+        "depth": 8,
+        "children": 8,
+        "level_seconds": 0.007,
+        "expanded_total": 89
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.59,
+      "stop_reason": "depth"
+     },
+     "n_states": 97,
+     "quick_tags": [
+      "grave:banish",
+      "hand:rip",
+      "protect:destroy",
+      "removal:banish",
+      "value:draw",
+      "value:followup"
+     ],
+     "best_units": {
+      "value:followup": 2,
+      "protect:destroy": 2
+     },
+     "aggregate": {
+      "ever_used": [
+       14558128,
+       28168628,
+       29301450,
+       29302858,
+       64612053,
+       73642296
+      ],
+      "hand_cards_used": [
+       14558128,
+       29302858,
+       64612053,
+       73642296
+      ],
+      "hand_cards_never_used": [
+       47960073
+      ],
+      "first_steps": {
+       "normal_summon:14558128:None": 10,
+       "normal_summon:29302858:None": 76,
+       "normal_summon:73642296:None": 10
+      },
+      "role_sets": {
+       "14558128": {
+        "normal_summon": 10,
+        "materials": 5,
+        "targets": 1
+       },
+       "29302858": {
+        "normal_summon": 76,
+        "trigger": 31,
+        "search": 31,
+        "materials": 51,
+        "targets": 16
+       },
+       "73642296": {
+        "normal_summon": 10,
+        "materials": 5,
+        "targets": 1
+       },
+       "64612053": {
+        "trigger": 53,
+        "materials": 42,
+        "targets": 8
+       },
+       "29301450": {
+        "trigger": 26,
+        "targets": 8
+       },
+       "28168628": {
+        "activate": 12,
+        "materials": 22,
+        "targets": 4
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-f3b88f0622ff",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14558128": 1,
+         "47960073": 1,
+         "64612053": 1,
+         "73642296": 1
+        },
+        "field": {
+         "29302858": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "14558128": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "29302858": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "47960073": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "64612053": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 29302858,
+         "card_name": "征服斗魂 螺禅",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:29302858:e1",
+        "move:trigger:64612053:e1",
+        "pot:29302858:e1:MZONE",
+        "pot:29302858:e4:MZONE",
+        "pot:64612053:e1:HAND",
+        "tag:protect:destroy:29302858:e4",
+        "tag:value:followup:29302858:e1",
+        "tag:value:followup:64612053:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14558128": 1,
+         "47960073": 1,
+         "64612053": 1,
+         "73642296": 1
+        },
+        "field": {
+         "29302858": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      },
+      {
+       "route_id": "r25102-6e4729ca0585",
+       "depth": 2,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14558128": 1,
+         "47960073": 1,
+         "73642296": 1
+        },
+        "field": {
+         "29302858": 1,
+         "64612053": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {
+        "64612053": 1
+       },
+       "locks": [],
+       "usage": {
+        "14558128": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "29302858": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "47960073": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "64612053": {
+         "initial_count": 1,
+         "uses": [
+          "own_effect:e1"
+         ],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 29302858,
+         "card_name": "征服斗魂 螺禅",
+         "effect": null
+        },
+        {
+         "op": "trigger",
+         "card": 64612053,
+         "card_name": "救援ACE队 空中灭火机",
+         "effect": "e1",
+         "source_zone": "HAND",
+         "trigger_event": {
+          "kind": "SUMMON_SUCCESS",
+          "cid": 29302858,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:29302858:e1",
+        "pot:29302858:e1:MZONE",
+        "pot:29302858:e4:MZONE",
+        "tag:protect:destroy:29302858:e4",
+        "tag:value:followup:29302858:e1"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14558128": 1,
+         "47960073": 1,
+         "73642296": 1
+        },
+        "field": {
+         "29302858": 1,
+         "64612053": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {
+         "64612053": 1
+        },
+        "locks": [],
+        "depth": 2
+       }
+      }
+     ],
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 2,
+      "normal_saved_routes": 0,
+      "special_summon_routes": 0,
+      "extra_targets": {},
+      "material_changes": [],
+      "searched_targets": [],
+      "other_uses": []
+     },
+     "hand": [
+      14558128,
+      29302858,
+      47960073,
+      64612053,
+      73642296
+     ],
+     "interference": null
+    },
+    {
+     "status": "EXHAUSTED_COMPLETE",
+     "stats": {
+      "expanded": 36,
+      "visited": 36,
+      "dedup_merges": 7,
+      "dominated_prunes": 0,
+      "frontier_prunes": 0,
+      "levels": [
+       {
+        "depth": 1,
+        "children": 3,
+        "level_seconds": 0.402,
+        "expanded_total": 1
+       },
+       {
+        "depth": 2,
+        "children": 4,
+        "level_seconds": 0.183,
+        "expanded_total": 4
+       },
+       {
+        "depth": 3,
+        "children": 10,
+        "level_seconds": 0.255,
+        "expanded_total": 8
+       },
+       {
+        "depth": 4,
+        "children": 10,
+        "level_seconds": 0.003,
+        "expanded_total": 18
+       },
+       {
+        "depth": 5,
+        "children": 8,
+        "level_seconds": 0.003,
+        "expanded_total": 28
+       }
+      ],
+      "budget": {
+       "max_depth": 7,
+       "max_expansions": 260,
+       "max_states": 1500,
+       "time_limit": 7.0
+      },
+      "seconds": 0.85,
+      "stop_reason": "exhausted"
+     },
+     "n_states": 36,
+     "quick_tags": [
+      "grave:send",
+      "removal:bounce",
+      "value:followup"
+     ],
+     "best_units": {
+      "value:followup": 2,
+      "removal:bounce": 1,
+      "grave:send": 1,
+      "protect:replace": 1
+     },
+     "aggregate": {
+      "ever_used": [
+       9091064,
+       14558128,
+       28168628,
+       29280200,
+       29302858,
+       35550352,
+       55688914,
+       60883493,
+       73642296,
+       91073013,
+       92895501,
+       93156774
+      ],
+      "hand_cards_used": [
+       14558128,
+       29280200,
+       73642296,
+       93156774
+      ],
+      "hand_cards_never_used": [
+       92248362
+      ],
+      "first_steps": {
+       "normal_summon:14558128:None": 1,
+       "normal_summon:29280200:None": 33,
+       "normal_summon:73642296:None": 1
+      },
+      "role_sets": {
+       "14558128": {
+        "normal_summon": 1
+       },
+       "29280200": {
+        "normal_summon": 33,
+        "trigger": 27,
+        "search": 3,
+        "materials": 20,
+        "targets": 10
+       },
+       "73642296": {
+        "normal_summon": 1
+       },
+       "35550352": {
+        "search": 24,
+        "activate": 21
+       },
+       "60883493": {
+        "search": 3
+       },
+       "9091064": {
+        "search": 3
+       },
+       "29302858": {
+        "search": 3
+       },
+       "55688914": {
+        "search": 3
+       },
+       "91073013": {
+        "search": 3
+       },
+       "92895501": {
+        "search": 3
+       },
+       "93156774": {
+        "search": 3
+       },
+       "28168628": {
+        "activate": 10
+       }
+      },
+      "normal_unused_states": 1
+     },
+     "routes": [
+      {
+       "route_id": "r25102-67dabbba09a0",
+       "depth": 1,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14558128": 1,
+         "73642296": 1,
+         "92248362": 1,
+         "93156774": 1
+        },
+        "field": {
+         "29280200": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {}
+       },
+       "deck_used": {},
+       "extra_used": {},
+       "hopt_used": {},
+       "locks": [],
+       "usage": {
+        "14558128": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "29280200": {
+         "initial_count": 1,
+         "uses": [
+          "normal_summon"
+         ],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "92248362": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "93156774": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 29280200,
+         "card_name": "征服斗魂 狂爱博士",
+         "effect": null
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:trigger:29280200:e1",
+        "pot:29280200:e1:MZONE",
+        "pot:29280200:e4:MZONE",
+        "pot:92248362:e2:HAND",
+        "tag:grave:send:92248362:e2",
+        "tag:removal:bounce:29280200:e4",
+        "tag:value:followup:29280200:e1",
+        "tag:value:followup:92248362:e2"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14558128": 1,
+         "73642296": 1,
+         "92248362": 1,
+         "93156774": 1
+        },
+        "field": {
+         "29280200": 1
+        },
+        "grave": {},
+        "banished": {},
+        "szone": {},
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {},
+        "extra_used": {},
+        "hopt_used": {},
+        "locks": [],
+        "depth": 1
+       }
+      },
+      {
+       "route_id": "r25102-cf6214c89cff",
+       "depth": 4,
+       "normal_used": true,
+       "final_zones": {
+        "hand": {
+         "14558128": 1,
+         "73642296": 1,
+         "91073013": 1,
+         "92248362": 1,
+         "93156774": 1
+        },
+        "field": {
+         "28168628": 1
+        },
+        "grave": {
+         "29280200": 1
+        },
+        "banished": {},
+        "szone": {
+         "35550352": 1
+        }
+       },
+       "deck_used": {
+        "35550352": 1,
+        "91073013": 1
+       },
+       "extra_used": {
+        "28168628": 1
+       },
+       "hopt_used": {
+        "29280200": 1,
+        "35550352": 1
+       },
+       "locks": [],
+       "usage": {
+        "14558128": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "29280200": {
+         "initial_count": 1,
+         "uses": [
+          "material",
+          "normal_summon",
+          "own_effect:e1"
+         ],
+         "cost_kinds": []
+        },
+        "73642296": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "92248362": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "93156774": {
+         "initial_count": 1,
+         "uses": [],
+         "cost_kinds": []
+        },
+        "35550352": {
+         "initial_count": 0,
+         "uses": [
+          "own_effect:e2",
+          "searched"
+         ],
+         "cost_kinds": []
+        },
+        "91073013": {
+         "initial_count": 0,
+         "uses": [
+          "searched"
+         ],
+         "cost_kinds": []
+        }
+       },
+       "steps": [
+        {
+         "op": "normal_summon",
+         "card": 29280200,
+         "card_name": "征服斗魂 狂爱博士",
+         "effect": null
+        },
+        {
+         "op": "trigger",
+         "card": 29280200,
+         "card_name": "征服斗魂 狂爱博士",
+         "effect": "e1",
+         "search": [
+          35550352
+         ],
+         "search_names": [
+          "向征服斗魂进发！"
+         ],
+         "source_zone": "MZONE",
+         "trigger_event": {
+          "kind": "SUMMON_SUCCESS",
+          "cid": 29280200,
+          "from_zone": "HAND",
+          "to_zone": "FIELD"
+         }
+        },
+        {
+         "op": "activate",
+         "card": 35550352,
+         "card_name": "向征服斗魂进发！",
+         "effect": "e2",
+         "search": [
+          91073013
+         ],
+         "search_names": [
+          "征服斗魂 龙帝 瓦利乌斯"
+         ],
+         "source_zone": "HAND"
+        },
+        {
+         "op": "link_summon",
+         "card": 28168628,
+         "card_name": "斗神的虚像",
+         "effect": null,
+         "materials": [
+          29280200
+         ],
+         "materials_names": [
+          "征服斗魂 狂爱博士"
+         ],
+         "target": 28168628,
+         "target_name": "斗神的虚像",
+         "material_slots": [
+          null
+         ]
+        }
+       ],
+       "units": null,
+       "legal_units": null,
+       "conditional_units": null,
+       "unit_details": null,
+       "competition": null,
+       "capability_set": [
+        "move:action:28168628:e3",
+        "move:action:28168628:e4",
+        "pot:28168628:e3:MZONE",
+        "pot:28168628:e4:MZONE",
+        "pot:92248362:e2:HAND",
+        "tag:grave:send:92248362:e2",
+        "tag:value:followup:92248362:e2"
+       ],
+       "resource_ledger": {
+        "hand": {
+         "14558128": 1,
+         "73642296": 1,
+         "91073013": 1,
+         "92248362": 1,
+         "93156774": 1
+        },
+        "field": {
+         "28168628": 1
+        },
+        "grave": {
+         "29280200": 1
+        },
+        "banished": {},
+        "szone": {
+         "35550352": 1
+        },
+        "normal_used": true,
+        "normal_unused": false,
+        "deck_used": {
+         "35550352": 1,
+         "91073013": 1
+        },
+        "extra_used": {
+         "28168628": 1
+        },
+        "hopt_used": {
+         "29280200": 1,
+         "35550352": 1
+        },
+        "locks": [],
+        "depth": 4
+       }
+      }
+     ],
+     "target_in_hand_variant": {
+      "target": 35550352,
+      "hand": [
+       14558128,
+       29280200,
+       35550352,
+       73642296,
+       92248362
+      ]
+     },
+     "features": {
+      "n_routes": 2,
+      "has_multi_action": true,
+      "normal_summon_routes": 2,
+      "normal_saved_routes": 0,
+      "special_summon_routes": 1,
+      "extra_targets": {
+       "28168628": [
+        [
+         29280200
+        ]
+       ]
+      },
+      "material_changes": [],
+      "searched_targets": [
+       35550352,
+       91073013
+      ],
+      "other_uses": []
+     },
+     "hand": [
+      14558128,
+      29280200,
+      73642296,
+      92248362,
+      93156774
+     ],
+     "interference": null
+    }
+   ]
+  }
+ },
+ "target_in_hand": {
+  "ti_zhanji|h0": {
+   "status": "BUDGET_EXHAUSTED",
+   "stats": {
+    "expanded": 260,
+    "visited": 695,
+    "dedup_merges": 472,
+    "dominated_prunes": 0,
+    "frontier_prunes": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 6,
+      "level_seconds": 0.737,
+      "expanded_total": 1
+     },
+     {
+      "depth": 2,
+      "children": 23,
+      "level_seconds": 0.144,
+      "expanded_total": 7
+     },
+     {
+      "depth": 3,
+      "children": 52,
+      "level_seconds": 0.016,
+      "expanded_total": 30
+     },
+     {
+      "depth": 4,
+      "children": 114,
+      "level_seconds": 0.235,
+      "expanded_total": 82
+     },
+     {
+      "depth": 5,
+      "children": 279,
+      "level_seconds": 0.3,
+      "expanded_total": 196
+     },
+     {
+      "depth": 6,
+      "children": 220,
+      "level_seconds": 0.117,
+      "expanded_total": 260
+     }
+    ],
+    "budget": {
+     "max_depth": 7,
+     "max_expansions": 260,
+     "max_states": 1500,
+     "time_limit": 7.0
+    },
+    "seconds": 1.55,
+    "stop_reason": "expansion_budget"
+   },
+   "n_states": 695,
+   "quick_tags": [
+    "negate:effect",
+    "removal:banish",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "negate:effect": 1,
+    "value:followup": 2,
+    "value:next_turn": 1,
+    "value:recycle": 1
+   },
+   "aggregate": {
+    "ever_used": [
+     14025912,
+     16360142,
+     17946349,
+     24842059,
+     27182739,
+     30118811,
+     30342076,
+     36521307,
+     42141493,
+     46947713,
+     52698008,
+     59859086,
+     61668670,
+     85692042,
+     86605184,
+     87804365,
+     88021907
+    ],
+    "hand_cards_used": [
+     14025912,
+     36521307,
+     42141493,
+     86605184
+    ],
+    "hand_cards_never_used": [
+     65681983
+    ],
+    "first_steps": {
+     "activate:36521307:e1": 566,
+     "normal_summon:36521307:None": 20,
+     "normal_summon:42141493:None": 25,
+     "normal_summon:86605184:None": 83
+    },
+    "role_sets": {
+     "36521307": {
+      "activate": 670,
+      "normal_summon": 20,
+      "trigger": 552,
+      "materials": 526,
+      "targets": 79,
+      "cost": 40
+     },
+     "27182739": {
+      "cost": 403,
+      "targets": 170,
+      "activate": 187,
+      "materials": 280,
+      "search": 10
+     },
+     "16360142": {
+      "cost": 136,
+      "targets": 51,
+      "materials": 32
+     },
+     "17946349": {
+      "cost": 131,
+      "targets": 49,
+      "materials": 30,
+      "search": 38,
+      "normal_summon": 4
+     },
+     "42141493": {
+      "normal_summon": 137,
+      "materials": 32
+     },
+     "86605184": {
+      "normal_summon": 298,
+      "materials": 197,
+      "cost": 7,
+      "targets": 3
+     },
+     "87804365": {
+      "search": 552
+     },
+     "14025912": {
+      "activate": 316
+     },
+     "24842059": {
+      "materials": 70,
+      "cost": 4,
+      "targets": 2
+     },
+     "30342076": {
+      "materials": 70,
+      "cost": 4,
+      "targets": 2
+     },
+     "52698008": {
+      "trigger": 95
+     },
+     "30118811": {
+      "search": 47,
+      "activate": 4,
+      "normal_summon": 4
+     },
+     "59859086": {
+      "activate": 44,
+      "materials": 17
+     },
+     "85692042": {
+      "cost": 6,
+      "activate": 6,
+      "materials": 6
+     },
+     "61668670": {
+      "materials": 11
+     }
+    },
+    "normal_unused_states": 232
+   },
+   "routes": [
+    {
+     "route_id": "r25102-5f73614d3725",
+     "depth": 6,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "42141493": 1,
+       "65681983": 1,
+       "86605184": 1,
+       "87804365": 1
+      },
+      "field": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "grave": {
+       "14025912": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "deck_used": {
+      "27182739": 1,
+      "87804365": 1
+     },
+     "extra_used": {
+      "24842059": 1,
+      "85692042": 1
+     },
+     "hopt_used": {
+      "14025912+EFFECT_COUNT_CODE_OATH": 1,
+      "27182739": 1,
+      "36521307": 1,
+      "36521308": 1
+     },
+     "locks": [],
+     "usage": {
+      "14025912": {
+       "initial_count": 1,
+       "uses": [
+        "own_effect:e1"
+       ],
+       "cost_kinds": []
+      },
+      "36521307": {
+       "initial_count": 1,
+       "uses": [
+        "material",
+        "own_effect:e1",
+        "own_effect:e2",
+        "target"
+       ],
+       "cost_kinds": []
+      },
+      "42141493": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "65681983": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "86605184": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "27182739": {
+       "initial_count": 0,
+       "uses": [
+        "cost",
+        "material",
+        "own_effect:e1"
+       ],
+       "cost_kinds": [
+        "DECK"
+       ]
+      },
+      "87804365": {
+       "initial_count": 0,
+       "uses": [
+        "searched"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "name": "斩机 西格马",
+         "zone": "DECK",
+         "slot": null
+        }
+       ]
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e2",
+       "search": [
+        87804365
+       ],
+       "search_names": [
+        "斩机超阶乘"
+       ],
+       "source_zone": "MZONE",
+       "trigger_event": {
+        "kind": "SPSUMMON_SUCCESS",
+        "cid": 36521307,
+        "from_zone": "HAND",
+        "to_zone": "FIELD"
+       }
+      },
+      {
+       "op": "activate",
+       "card": 27182739,
+       "card_name": "斩机 西格马",
+       "effect": "e1",
+       "source_zone": "GRAVE"
+      },
+      {
+       "op": "link_summon",
+       "card": 24842059,
+       "card_name": "连环栗仔球",
+       "effect": null,
+       "materials": [
+        36521307
+       ],
+       "materials_names": [
+        "斩机 圆武"
+       ],
+       "target": 24842059,
+       "target_name": "连环栗仔球",
+       "material_slots": [
+        null
+       ]
+      },
+      {
+       "op": "activate",
+       "card": 14025912,
+       "card_name": "斩机方程式",
+       "effect": "e1",
+       "targets": [
+        36521307
+       ],
+       "targets_names": [
+        "斩机 圆武"
+       ],
+       "source_zone": "HAND"
+      },
+      {
+       "op": "xyz_summon",
+       "card": 85692042,
+       "card_name": "块斩机 算子达朗贝尔",
+       "effect": null,
+       "materials": [
+        27182739,
+        36521307
+       ],
+       "materials_names": [
+        "斩机 西格马",
+        "斩机 圆武"
+       ],
+       "target": 85692042,
+       "target_name": "块斩机 算子达朗贝尔",
+       "material_slots": [
+        null,
+        null
+       ]
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:action:65681983:e1",
+      "move:extra:link:52698008",
+      "move:extra:link:59859086",
+      "move:extra:link:61668670",
+      "move:normal:42141493",
+      "move:normal:86605184",
+      "pot:65681983:e1:HAND",
+      "tag:negate:effect:65681983:e1"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "42141493": 1,
+       "65681983": 1,
+       "86605184": 1,
+       "87804365": 1
+      },
+      "field": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "grave": {
+       "14025912": 1
+      },
+      "banished": {},
+      "szone": {},
+      "normal_used": false,
+      "normal_unused": true,
+      "deck_used": {
+       "27182739": 1,
+       "87804365": 1
+      },
+      "extra_used": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "hopt_used": {
+       "14025912+EFFECT_COUNT_CODE_OATH": 1,
+       "27182739": 1,
+       "36521307": 1,
+       "36521308": 1
+      },
+      "locks": [],
+      "depth": 6
+     }
+    },
+    {
+     "route_id": "r25102-71d0011bae7e",
+     "depth": 6,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "14025912": 1,
+       "65681983": 1,
+       "86605184": 1,
+       "87804365": 1
+      },
+      "field": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "grave": {
+       "36521307": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "deck_used": {
+      "27182739": 1,
+      "87804365": 1
+     },
+     "extra_used": {
+      "24842059": 1,
+      "85692042": 1
+     },
+     "hopt_used": {
+      "27182739": 1,
+      "36521307": 1,
+      "36521308": 1
+     },
+     "locks": [],
+     "usage": {
+      "14025912": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "36521307": {
+       "initial_count": 1,
+       "uses": [
+        "material",
+        "own_effect:e1",
+        "own_effect:e2"
+       ],
+       "cost_kinds": []
+      },
+      "42141493": {
+       "initial_count": 1,
+       "uses": [
+        "material",
+        "normal_summon"
+       ],
+       "cost_kinds": []
+      },
+      "65681983": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "86605184": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "27182739": {
+       "initial_count": 0,
+       "uses": [
+        "cost",
+        "material",
+        "own_effect:e1"
+       ],
+       "cost_kinds": [
+        "DECK"
+       ]
+      },
+      "87804365": {
+       "initial_count": 0,
+       "uses": [
+        "searched"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "name": "斩机 西格马",
+         "zone": "DECK",
+         "slot": null
+        }
+       ]
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e2",
+       "search": [
+        87804365
+       ],
+       "search_names": [
+        "斩机超阶乘"
+       ],
+       "source_zone": "MZONE",
+       "trigger_event": {
+        "kind": "SPSUMMON_SUCCESS",
+        "cid": 36521307,
+        "from_zone": "HAND",
+        "to_zone": "FIELD"
+       }
+      },
+      {
+       "op": "activate",
+       "card": 27182739,
+       "card_name": "斩机 西格马",
+       "effect": "e1",
+       "source_zone": "GRAVE"
+      },
+      {
+       "op": "normal_summon",
+       "card": 42141493,
+       "card_name": "欢聚友伴·茸茸长尾山雀",
+       "effect": null
+      },
+      {
+       "op": "link_summon",
+       "card": 24842059,
+       "card_name": "连环栗仔球",
+       "effect": null,
+       "materials": [
+        36521307
+       ],
+       "materials_names": [
+        "斩机 圆武"
+       ],
+       "target": 24842059,
+       "target_name": "连环栗仔球",
+       "material_slots": [
+        null
+       ]
+      },
+      {
+       "op": "xyz_summon",
+       "card": 85692042,
+       "card_name": "块斩机 算子达朗贝尔",
+       "effect": null,
+       "materials": [
+        27182739,
+        42141493
+       ],
+       "materials_names": [
+        "斩机 西格马",
+        "欢聚友伴·茸茸长尾山雀"
+       ],
+       "target": 85692042,
+       "target_name": "块斩机 算子达朗贝尔",
+       "material_slots": [
+        null,
+        null
+       ]
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:action:14025912:e1",
+      "move:action:65681983:e1",
+      "move:action:85692042:e4",
+      "move:extra:link:52698008",
+      "move:extra:link:59859086",
+      "move:extra:link:61668670",
+      "pot:14025912:e1:HAND",
+      "pot:65681983:e1:HAND",
+      "pot:85692042:e4:MZONE",
+      "tag:negate:effect:65681983:e1",
+      "tag:value:followup:14025912:e1",
+      "tag:value:followup:85692042:e4",
+      "tag:value:next_turn:85692042:e4",
+      "tag:value:recycle:85692042:e4"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "14025912": 1,
+       "65681983": 1,
+       "86605184": 1,
+       "87804365": 1
+      },
+      "field": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "grave": {
+       "36521307": 1
+      },
+      "banished": {},
+      "szone": {},
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {
+       "27182739": 1,
+       "87804365": 1
+      },
+      "extra_used": {
+       "24842059": 1,
+       "85692042": 1
+      },
+      "hopt_used": {
+       "27182739": 1,
+       "36521307": 1,
+       "36521308": 1
+      },
+      "locks": [],
+      "depth": 6
+     }
+    }
+   ]
+  },
+  "ti_yaosheng|h1": {
+   "status": "EXHAUSTED_COMPLETE",
+   "stats": {
+    "expanded": 42,
+    "visited": 42,
+    "dedup_merges": 19,
+    "dominated_prunes": 0,
+    "frontier_prunes": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 8,
+      "level_seconds": 0.744,
+      "expanded_total": 1
+     },
+     {
+      "depth": 2,
+      "children": 14,
+      "level_seconds": 0.005,
+      "expanded_total": 9
+     },
+     {
+      "depth": 3,
+      "children": 13,
+      "level_seconds": 0.003,
+      "expanded_total": 23
+     },
+     {
+      "depth": 4,
+      "children": 6,
+      "level_seconds": 0.003,
+      "expanded_total": 36
+     }
+    ],
+    "budget": {
+     "max_depth": 7,
+     "max_expansions": 260,
+     "max_states": 1500,
+     "time_limit": 7.0
+    },
+    "seconds": 0.75,
+    "stop_reason": "exhausted"
+   },
+   "n_states": 42,
+   "quick_tags": [
+    "grave:banish",
+    "grave:send",
+    "lock:restriction",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 3,
+    "lock:restriction": 1,
+    "value:next_turn": 1,
+    "value:recycle": 1,
+    "grave:send": 1
+   },
+   "aggregate": {
+    "ever_used": [
+     10266279,
+     12375297,
+     23434538,
+     25661743,
+     70488851,
+     97556336
+    ],
+    "hand_cards_used": [
+     23434538,
+     25661743,
+     97556336
+    ],
+    "hand_cards_never_used": [
+     56651978,
+     59581480
+    ],
+    "first_steps": {
+     "activate:25661743:e1": 36,
+     "normal_summon:23434538:None": 1,
+     "normal_summon:97556336:None": 4
+    },
+    "role_sets": {
+     "25661743": {
+      "activate": 36
+     },
+     "70488851": {
+      "search": 18,
+      "targets": 12
+     },
+     "10266279": {
+      "targets": 12
+     },
+     "97556336": {
+      "search": 18,
+      "normal_summon": 28
+     },
+     "12375297": {
+      "targets": 12
+     },
+     "23434538": {
+      "normal_summon": 7
+     }
+    },
+    "normal_unused_states": 7
+   },
+   "routes": [
+    {
+     "route_id": "r25102-2f84d1f9b956",
+     "depth": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "23434538": 1,
+       "25661743": 1,
+       "56651978": 1,
+       "59581480": 1
+      },
+      "field": {
+       "97556336": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "deck_used": {},
+     "extra_used": {},
+     "hopt_used": {},
+     "locks": [],
+     "usage": {
+      "23434538": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "25661743": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "56651978": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "59581480": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "97556336": {
+       "initial_count": 1,
+       "uses": [
+        "normal_summon"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 97556336,
+       "card_name": "无垢者 米底乌斯",
+       "effect": null
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:trigger:97556336:e1",
+      "pot:25661743:e1:HAND",
+      "pot:56651978:e1:HAND",
+      "pot:97556336:e1:MZONE",
+      "tag:grave:send:56651978:e1",
+      "tag:lock:restriction:25661743:e1",
+      "tag:value:followup:25661743:e1",
+      "tag:value:followup:56651978:e1",
+      "tag:value:followup:97556336:e1",
+      "tag:value:next_turn:25661743:e1",
+      "tag:value:recycle:25661743:e1"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "23434538": 1,
+       "25661743": 1,
+       "56651978": 1,
+       "59581480": 1
+      },
+      "field": {
+       "97556336": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {},
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {},
+      "extra_used": {},
+      "hopt_used": {},
+      "locks": [],
+      "depth": 1
+     }
+    },
+    {
+     "route_id": "r25102-b7c9d9ba034a",
+     "depth": 0,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "23434538": 1,
+       "25661743": 1,
+       "56651978": 1,
+       "59581480": 1,
+       "97556336": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "deck_used": {},
+     "extra_used": {},
+     "hopt_used": {},
+     "locks": [],
+     "usage": {
+      "23434538": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "25661743": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "56651978": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "59581480": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "97556336": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      }
+     },
+     "steps": [],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:action:25661743:e1",
+      "move:normal:23434538",
+      "move:normal:97556336",
+      "pot:25661743:e1:HAND",
+      "pot:56651978:e1:HAND",
+      "tag:grave:send:56651978:e1",
+      "tag:lock:restriction:25661743:e1",
+      "tag:value:followup:25661743:e1",
+      "tag:value:followup:56651978:e1",
+      "tag:value:next_turn:25661743:e1",
+      "tag:value:recycle:25661743:e1"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "23434538": 1,
+       "25661743": 1,
+       "56651978": 1,
+       "59581480": 1,
+       "97556336": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {},
+      "szone": {},
+      "normal_used": false,
+      "normal_unused": true,
+      "deck_used": {},
+      "extra_used": {},
+      "hopt_used": {},
+      "locks": [],
+      "depth": 0
+     }
+    }
+   ]
+  },
+  "ti_icebarrier_40|h0": {
+   "status": "BUDGET_EXHAUSTED",
+   "stats": {
+    "expanded": 260,
+    "visited": 1217,
+    "dedup_merges": 209,
+    "dominated_prunes": 0,
+    "frontier_prunes": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 4,
+      "level_seconds": 0.567,
+      "expanded_total": 1
+     },
+     {
+      "depth": 2,
+      "children": 472,
+      "level_seconds": 0.591,
+      "expanded_total": 5
+     },
+     {
+      "depth": 3,
+      "children": 740,
+      "level_seconds": 0.218,
+      "expanded_total": 260
+     }
+    ],
+    "budget": {
+     "max_depth": 7,
+     "max_expansions": 260,
+     "max_states": 1500,
+     "time_limit": 7.0
+    },
+    "seconds": 1.38,
+    "stop_reason": "expansion_budget"
+   },
+   "n_states": 1217,
+   "quick_tags": [
+    "removal:bounce",
+    "removal:destroy",
+    "value:draw",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 3,
+    "value:next_turn": 1,
+    "value:recycle": 1,
+    "lock:continuous": 1
+   },
+   "aggregate": {
+    "ever_used": [
+     9396662,
+     10691144,
+     17197110,
+     18319762,
+     18482591,
+     23950192,
+     32991027,
+     44308317,
+     44877690,
+     50032342,
+     50088247,
+     56704140,
+     59546528,
+     64990807,
+     70703416,
+     82498947,
+     84206435,
+     90311614
+    ],
+    "hand_cards_used": [
+     9396662,
+     17197110,
+     18319762,
+     18482591,
+     56704140
+    ],
+    "hand_cards_never_used": [],
+    "first_steps": {
+     "normal_summon:9396662:None": 1,
+     "normal_summon:18319762:None": 1213,
+     "normal_summon:18482591:None": 1,
+     "normal_summon:56704140:None": 1
+    },
+    "role_sets": {
+     "9396662": {
+      "normal_summon": 1,
+      "cost": 681,
+      "targets": 160,
+      "trigger": 333
+     },
+     "18319762": {
+      "normal_summon": 1213,
+      "cost": 1212,
+      "activate": 1212,
+      "search": 21,
+      "targets": 2
+     },
+     "18482591": {
+      "normal_summon": 1,
+      "cost": 312,
+      "search": 21,
+      "targets": 22
+     },
+     "56704140": {
+      "normal_summon": 1,
+      "targets": 153,
+      "cost": 157,
+      "search": 21
+     },
+     "23950192": {
+      "targets": 149,
+      "cost": 50,
+      "search": 21
+     },
+     "32991027": {
+      "targets": 246,
+      "cost": 40,
+      "search": 18,
+      "trigger": 28
+     },
+     "70703416": {
+      "targets": 353,
+      "cost": 44,
+      "search": 21,
+      "activate": 228
+     },
+     "82498947": {
+      "targets": 157,
+      "cost": 42,
+      "search": 21
+     },
+     "90311614": {
+      "targets": 159,
+      "cost": 40,
+      "search": 21
+     },
+     "44308317": {
+      "cost": 82,
+      "search": 21,
+      "activate": 18,
+      "targets": 3
+     },
+     "10691144": {
+      "cost": 61,
+      "search": 21
+     },
+     "44877690": {
+      "cost": 52,
+      "search": 21,
+      "targets": 2
+     },
+     "50032342": {
+      "cost": 52,
+      "search": 21,
+      "targets": 2
+     },
+     "50088247": {
+      "cost": 48,
+      "search": 21,
+      "targets": 28
+     },
+     "59546528": {
+      "cost": 52,
+      "search": 21,
+      "targets": 2
+     },
+     "64990807": {
+      "cost": 50,
+      "search": 21
+     },
+     "84206435": {
+      "cost": 50,
+      "search": 21
+     },
+     "17197110": {
+      "cost": 409
+     }
+    },
+    "normal_unused_states": 1
+   },
+   "routes": [
+    {
+     "route_id": "r25102-baaaf873a477",
+     "depth": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "17197110": 1,
+       "18482591": 1,
+       "56704140": 1
+      },
+      "field": {
+       "32991027": 1
+      },
+      "grave": {
+       "9396662": 1
+      },
+      "banished": {
+       "9396662": 1,
+       "18319762": 1
+      },
+      "szone": {}
+     },
+     "deck_used": {
+      "9396662": 1,
+      "32991027": 1
+     },
+     "extra_used": {},
+     "hopt_used": {
+      "18319762": 1
+     },
+     "locks": [],
+     "usage": {
+      "9396662": {
+       "initial_count": 1,
+       "uses": [
+        "cost"
+       ],
+       "cost_kinds": [
+        "DECK",
+        "HAND"
+       ]
+      },
+      "17197110": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "18319762": {
+       "initial_count": 1,
+       "uses": [
+        "cost",
+        "normal_summon",
+        "own_effect:e3"
+       ],
+       "cost_kinds": [
+        "FIELD"
+       ]
+      },
+      "18482591": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "56704140": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "32991027": {
+       "initial_count": 0,
+       "uses": [
+        "target"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 18319762,
+       "card_name": "冰结界的照魔师",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 18319762,
+       "card_name": "冰结界的照魔师",
+       "effect": "e3",
+       "targets": [
+        32991027
+       ],
+       "targets_names": [
+        "冰结界的剑士 乔治"
+       ],
+       "source_zone": "MZONE",
+       "costs": [
+        {
+         "cid": 9396662,
+         "name": "冰结界的镜魔师",
+         "zone": "HAND",
+         "slot": null
+        },
+        {
+         "cid": 9396662,
+         "name": "冰结界的镜魔师",
+         "zone": "DECK",
+         "slot": null
+        },
+        {
+         "cid": 18319762,
+         "name": "冰结界的照魔师",
+         "zone": "FIELD",
+         "slot": null
+        }
+       ]
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:trigger:32991027:e2",
+      "move:trigger:32991027:e3",
+      "move:trigger:9396662:e2",
+      "pot:17197110:e1:HAND",
+      "pot:32991027:e2:MZONE",
+      "pot:32991027:e3:MZONE",
+      "pot:9396662:e2:GRAVE",
+      "tag:value:followup:17197110:e1",
+      "tag:value:followup:32991027:e2",
+      "tag:value:followup:32991027:e3",
+      "tag:value:followup:9396662:e2",
+      "tag:value:next_turn:9396662:e2",
+      "tag:value:recycle:9396662:e2"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "17197110": 1,
+       "18482591": 1,
+       "56704140": 1
+      },
+      "field": {
+       "32991027": 1
+      },
+      "grave": {
+       "9396662": 1
+      },
+      "banished": {
+       "9396662": 1,
+       "18319762": 1
+      },
+      "szone": {},
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {
+       "9396662": 1,
+       "32991027": 1
+      },
+      "extra_used": {},
+      "hopt_used": {
+       "18319762": 1
+      },
+      "locks": [],
+      "depth": 2
+     }
+    },
+    {
+     "route_id": "r25102-a069ca452c19",
+     "depth": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "9396662": 1,
+       "17197110": 1,
+       "56704140": 1
+      },
+      "field": {
+       "32991027": 1
+      },
+      "grave": {
+       "9396662": 1
+      },
+      "banished": {
+       "18319762": 1,
+       "18482591": 1
+      },
+      "szone": {}
+     },
+     "deck_used": {
+      "9396662": 1,
+      "32991027": 1
+     },
+     "extra_used": {},
+     "hopt_used": {
+      "18319762": 1
+     },
+     "locks": [],
+     "usage": {
+      "9396662": {
+       "initial_count": 1,
+       "uses": [
+        "cost"
+       ],
+       "cost_kinds": [
+        "DECK"
+       ]
+      },
+      "17197110": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "18319762": {
+       "initial_count": 1,
+       "uses": [
+        "cost",
+        "normal_summon",
+        "own_effect:e3"
+       ],
+       "cost_kinds": [
+        "FIELD"
+       ]
+      },
+      "18482591": {
+       "initial_count": 1,
+       "uses": [
+        "cost"
+       ],
+       "cost_kinds": [
+        "HAND"
+       ]
+      },
+      "56704140": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "32991027": {
+       "initial_count": 0,
+       "uses": [
+        "target"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 18319762,
+       "card_name": "冰结界的照魔师",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 18319762,
+       "card_name": "冰结界的照魔师",
+       "effect": "e3",
+       "targets": [
+        32991027
+       ],
+       "targets_names": [
+        "冰结界的剑士 乔治"
+       ],
+       "source_zone": "MZONE",
+       "costs": [
+        {
+         "cid": 18482591,
+         "name": "冰结界的破术师",
+         "zone": "HAND",
+         "slot": null
+        },
+        {
+         "cid": 9396662,
+         "name": "冰结界的镜魔师",
+         "zone": "DECK",
+         "slot": null
+        },
+        {
+         "cid": 18319762,
+         "name": "冰结界的照魔师",
+         "zone": "FIELD",
+         "slot": null
+        }
+       ]
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:trigger:32991027:e2",
+      "move:trigger:32991027:e3",
+      "move:trigger:9396662:e2",
+      "pot:17197110:e1:HAND",
+      "pot:32991027:e2:MZONE",
+      "pot:32991027:e3:MZONE",
+      "pot:9396662:e2:GRAVE",
+      "tag:value:followup:17197110:e1",
+      "tag:value:followup:32991027:e2",
+      "tag:value:followup:32991027:e3",
+      "tag:value:followup:9396662:e2",
+      "tag:value:next_turn:9396662:e2",
+      "tag:value:recycle:9396662:e2"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "9396662": 1,
+       "17197110": 1,
+       "56704140": 1
+      },
+      "field": {
+       "32991027": 1
+      },
+      "grave": {
+       "9396662": 1
+      },
+      "banished": {
+       "18319762": 1,
+       "18482591": 1
+      },
+      "szone": {},
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {
+       "9396662": 1,
+       "32991027": 1
+      },
+      "extra_used": {},
+      "hopt_used": {
+       "18319762": 1
+      },
+      "locks": [],
+      "depth": 2
+     }
+    }
+   ]
+  },
+  "ti_vs|h2": {
+   "status": "EXHAUSTED_COMPLETE",
+   "stats": {
+    "expanded": 54,
+    "visited": 54,
+    "dedup_merges": 4,
+    "dominated_prunes": 0,
+    "frontier_prunes": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 3,
+      "level_seconds": 0.679,
+      "expanded_total": 1
+     },
+     {
+      "depth": 2,
+      "children": 3,
+      "level_seconds": 0.084,
+      "expanded_total": 4
+     },
+     {
+      "depth": 3,
+      "children": 9,
+      "level_seconds": 0.35,
+      "expanded_total": 7
+     },
+     {
+      "depth": 4,
+      "children": 16,
+      "level_seconds": 0.005,
+      "expanded_total": 16
+     },
+     {
+      "depth": 5,
+      "children": 15,
+      "level_seconds": 0.007,
+      "expanded_total": 32
+     },
+     {
+      "depth": 6,
+      "children": 7,
+      "level_seconds": 0.004,
+      "expanded_total": 47
+     }
+    ],
+    "budget": {
+     "max_depth": 7,
+     "max_expansions": 260,
+     "max_states": 1500,
+     "time_limit": 7.0
+    },
+    "seconds": 1.13,
+    "stop_reason": "exhausted"
+   },
+   "n_states": 54,
+   "quick_tags": [
+    "grave:send",
+    "removal:bounce",
+    "value:followup"
+   ],
+   "best_units": {
+    "removal:bounce": 1,
+    "grave:send": 1,
+    "value:followup": 1,
+    "protect:replace": 1
+   },
+   "aggregate": {
+    "ever_used": [
+     9091064,
+     14558128,
+     28168628,
+     29280200,
+     29302858,
+     35550352,
+     55688914,
+     60883493,
+     73642296,
+     91073013,
+     92895501,
+     93156774
+    ],
+    "hand_cards_used": [
+     14558128,
+     29280200,
+     35550352,
+     73642296
+    ],
+    "hand_cards_never_used": [
+     92248362
+    ],
+    "first_steps": {
+     "normal_summon:14558128:None": 1,
+     "normal_summon:29280200:None": 51,
+     "normal_summon:73642296:None": 1
+    },
+    "role_sets": {
+     "14558128": {
+      "normal_summon": 1
+     },
+     "29280200": {
+      "normal_summon": 51,
+      "trigger": 24,
+      "search": 6,
+      "materials": 32,
+      "targets": 16
+     },
+     "73642296": {
+      "normal_summon": 1
+     },
+     "60883493": {
+      "search": 24
+     },
+     "9091064": {
+      "search": 6
+     },
+     "35550352": {
+      "activate": 42
+     },
+     "29302858": {
+      "search": 6
+     },
+     "55688914": {
+      "search": 6
+     },
+     "91073013": {
+      "search": 6
+     },
+     "92895501": {
+      "search": 6
+     },
+     "93156774": {
+      "search": 6
+     },
+     "28168628": {
+      "activate": 16
+     }
+    },
+    "normal_unused_states": 1
+   },
+   "routes": [
+    {
+     "route_id": "r25102-40dd1f17728f",
+     "depth": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "14558128": 1,
+       "73642296": 1,
+       "91073013": 1,
+       "92248362": 1
+      },
+      "field": {
+       "29280200": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {
+       "35550352": 1
+      }
+     },
+     "deck_used": {
+      "91073013": 1
+     },
+     "extra_used": {},
+     "hopt_used": {
+      "35550352": 1
+     },
+     "locks": [],
+     "usage": {
+      "14558128": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "29280200": {
+       "initial_count": 1,
+       "uses": [
+        "normal_summon"
+       ],
+       "cost_kinds": []
+      },
+      "35550352": {
+       "initial_count": 1,
+       "uses": [
+        "own_effect:e2"
+       ],
+       "cost_kinds": []
+      },
+      "73642296": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "92248362": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "91073013": {
+       "initial_count": 0,
+       "uses": [
+        "searched"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 29280200,
+       "card_name": "征服斗魂 狂爱博士",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 35550352,
+       "card_name": "向征服斗魂进发！",
+       "effect": "e2",
+       "search": [
+        91073013
+       ],
+       "search_names": [
+        "征服斗魂 龙帝 瓦利乌斯"
+       ],
+       "source_zone": "HAND"
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:extra:link:28168628",
+      "pot:29280200:e4:MZONE",
+      "pot:92248362:e2:HAND",
+      "tag:grave:send:92248362:e2",
+      "tag:removal:bounce:29280200:e4",
+      "tag:value:followup:92248362:e2"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "14558128": 1,
+       "73642296": 1,
+       "91073013": 1,
+       "92248362": 1
+      },
+      "field": {
+       "29280200": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {
+       "35550352": 1
+      },
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {
+       "91073013": 1
+      },
+      "extra_used": {},
+      "hopt_used": {
+       "35550352": 1
+      },
+      "locks": [],
+      "depth": 2
+     }
+    },
+    {
+     "route_id": "r25102-1617665ec03b",
+     "depth": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "14558128": 1,
+       "73642296": 1,
+       "92248362": 1,
+       "92895501": 1
+      },
+      "field": {
+       "29280200": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {
+       "35550352": 1
+      }
+     },
+     "deck_used": {
+      "92895501": 1
+     },
+     "extra_used": {},
+     "hopt_used": {
+      "35550352": 1
+     },
+     "locks": [],
+     "usage": {
+      "14558128": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "29280200": {
+       "initial_count": 1,
+       "uses": [
+        "normal_summon"
+       ],
+       "cost_kinds": []
+      },
+      "35550352": {
+       "initial_count": 1,
+       "uses": [
+        "own_effect:e2"
+       ],
+       "cost_kinds": []
+      },
+      "73642296": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "92248362": {
+       "initial_count": 1,
+       "uses": [],
+       "cost_kinds": []
+      },
+      "92895501": {
+       "initial_count": 0,
+       "uses": [
+        "searched"
+       ],
+       "cost_kinds": []
+      }
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 29280200,
+       "card_name": "征服斗魂 狂爱博士",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 35550352,
+       "card_name": "向征服斗魂进发！",
+       "effect": "e2",
+       "search": [
+        92895501
+       ],
+       "search_names": [
+        "征服斗魂 重型电子人"
+       ],
+       "source_zone": "HAND"
+      }
+     ],
+     "units": null,
+     "legal_units": null,
+     "conditional_units": null,
+     "unit_details": null,
+     "competition": null,
+     "capability_set": [
+      "move:extra:link:28168628",
+      "pot:29280200:e4:MZONE",
+      "pot:92248362:e2:HAND",
+      "tag:grave:send:92248362:e2",
+      "tag:removal:bounce:29280200:e4",
+      "tag:value:followup:92248362:e2"
+     ],
+     "resource_ledger": {
+      "hand": {
+       "14558128": 1,
+       "73642296": 1,
+       "92248362": 1,
+       "92895501": 1
+      },
+      "field": {
+       "29280200": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {
+       "35550352": 1
+      },
+      "normal_used": true,
+      "normal_unused": false,
+      "deck_used": {
+       "92895501": 1
+      },
+      "extra_used": {},
+      "hopt_used": {
+       "35550352": 1
+      },
+      "locks": [],
+      "depth": 2
+     }
+    }
+   ]
+  }
+ }
+}

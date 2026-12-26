@@ -1,0 +1,6940 @@
+{
+ "budget": {
+  "growth_expansions": 400,
+  "time_limit": 12.0,
+  "ablation_expansions": 400
+ },
+ "effective_card_growth": [
+  {
+   "label": "growth_1",
+   "status": "DEPTH_BOUNDED",
+   "seconds": 26.804,
+   "stats_seconds": 0.33,
+   "peak_kb": 54268.8,
+   "expanded": 46,
+   "visited": 92,
+   "dedup_merges": 49,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "depth",
+   "n_states": 92,
+   "n_all_states": 92,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 1,
+    "value:next_turn": 1,
+    "value:recycle": 1,
+    "lock:continuous": 1,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-93483924cf1f",
+    "depth": 9,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "549481": 1,
+      "732302": 1
+     },
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "grave": {
+      "19000848": 1,
+      "28803166": 1,
+      "98567237": 1
+     },
+     "banished": {},
+     "szone": {}
+    },
+    "deck_used": {
+     "19000848": 1,
+     "28803166": 1,
+     "60764609": 1,
+     "97651498": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "28143384": 1,
+     "49867899": 1
+    },
+    "hopt_used": {
+     "28143384": 1,
+     "28803166": 1,
+     "49867899": 1,
+     "60764609+60764609*2": 1,
+     "98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "549481": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "732302": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 0,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "cost",
+       "own_effect:e1"
+      ],
+      "cost_kinds": [
+       "GRAVE"
+      ]
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e1",
+       "target"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e3",
+       "target"
+      ],
+      "cost_kinds": []
+     },
+     "49867899": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "28143384": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "19000848": {
+      "initial_count": 0,
+      "uses": [
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       97651498
+      ],
+      "search_names": [
+       "魔轰神 路里"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       28803166
+      ],
+      "targets_names": [
+       "红泪之魔 落泪"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "trigger",
+      "card": 28803166,
+      "card_name": "红泪之魔 落泪",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE",
+      "trigger_event": {
+       "kind": "SPSUMMON_SUCCESS",
+       "cid": 28803166,
+       "from_zone": "DECK",
+       "to_zone": "FIELD"
+      }
+     },
+     {
+      "op": "activate",
+      "card": 60764609,
+      "card_name": "刻印群魔的刻魔锻冶师",
+      "effect": "e3",
+      "source_zone": "GRAVE",
+      "costs": [
+       {
+        "cid": 2463794,
+        "name": "刻魔的镇魂棺",
+        "zone": "GRAVE",
+        "slot": null
+       }
+      ]
+     },
+     {
+      "op": "link_summon",
+      "card": 49867899,
+      "card_name": "刻魔的大圣棺",
+      "effect": null,
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 49867899,
+      "target_name": "刻魔的大圣棺",
+      "material_slots": [
+       null,
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 49867899,
+      "card_name": "刻魔的大圣棺",
+      "effect": "e1",
+      "materials": [
+       97651498,
+       60764609
+      ],
+      "materials_names": [
+       "魔轰神 路里",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 28143384,
+      "target_name": "大气吸收者",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "MZONE",
+      "material_zones": [
+       "grave",
+       "grave"
+      ]
+     },
+     {
+      "op": "trigger",
+      "card": 28143384,
+      "card_name": "大气吸收者",
+      "effect": "e1",
+      "targets": [
+       19000848
+      ],
+      "targets_names": [
+       "夜明之光 布幽"
+      ],
+      "source_zone": "MZONE",
+      "trigger_event": {
+       "kind": "SPSUMMON_SUCCESS",
+       "cid": 28143384,
+       "from_zone": "EXTRA",
+       "to_zone": "FIELD"
+      }
+     }
+    ],
+    "units": {
+     "value:followup": 1,
+     "value:next_turn": 1,
+     "value:recycle": 1,
+     "lock:continuous": 1
+    },
+    "legal_units": {
+     "value:followup": 1,
+     "value:next_turn": 1,
+     "value:recycle": 1
+    },
+    "conditional_units": {
+     "lock:continuous": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "lock:continuous": [
+      {
+       "cid": 49867899,
+       "name": "刻魔的大圣棺",
+       "eid": "static",
+       "zone": "MZONE",
+       "timing": "static",
+       "status": "static",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": true
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:19000848:e2",
+     "pot:19000848:e2:GRAVE",
+     "tag:value:followup:19000848:e2",
+     "tag:value:next_turn:19000848:e2",
+     "tag:value:recycle:19000848:e2"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "549481": 1,
+      "732302": 1
+     },
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "grave": {
+      "19000848": 1,
+      "28803166": 1,
+      "98567237": 1
+     },
+     "banished": {},
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "19000848": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "hopt_used": {
+      "28143384": 1,
+      "28803166": 1,
+      "49867899": 1,
+      "60764609+60764609*2": 1,
+      "98567237": 1
+     },
+     "locks": [],
+     "depth": 9
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     549481,
+     487395,
+     732302
+    ],
+    "inert_mode": "strict"
+   },
+   "effective_cards": 1,
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ]
+  },
+  {
+   "label": "growth_2",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 31.567,
+   "stats_seconds": 4.26,
+   "peak_kb": 69973.0,
+   "expanded": 400,
+   "visited": 914,
+   "dedup_merges": 752,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 914,
+   "n_all_states": 914,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "grave:bounce": 1,
+    "value:followup": 3,
+    "value:next_turn": 2,
+    "value:recycle": 2,
+    "lock:continuous": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-94c02bbfa28d",
+    "depth": 7,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "549481": 1,
+      "96576187": 1
+     },
+     "field": {
+      "49867899": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "98567237": 1
+     },
+     "banished": {},
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1,
+     "97651498": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "49867899": 1
+    },
+    "hopt_used": {
+     "28803166": 1,
+     "60764609+60764609*2": 1,
+     "98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "549481": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 0,
+      "uses": [
+       "cost",
+       "discard",
+       "material",
+       "own_effect:e1",
+       "searched"
+      ],
+      "cost_kinds": [
+       "GRAVE"
+      ]
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e1",
+       "target"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e3",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       97651498
+      ],
+      "search_names": [
+       "魔轰神 路里"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       28803166
+      ],
+      "targets_names": [
+       "红泪之魔 落泪"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "trigger",
+      "card": 28803166,
+      "card_name": "红泪之魔 落泪",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE",
+      "trigger_event": {
+       "kind": "SPSUMMON_SUCCESS",
+       "cid": 28803166,
+       "from_zone": "DECK",
+       "to_zone": "FIELD"
+      }
+     },
+     {
+      "op": "activate",
+      "card": 60764609,
+      "card_name": "刻印群魔的刻魔锻冶师",
+      "effect": "e3",
+      "source_zone": "GRAVE",
+      "costs": [
+       {
+        "cid": 97651498,
+        "name": "魔轰神 路里",
+        "zone": "GRAVE",
+        "slot": null
+       }
+      ]
+     },
+     {
+      "op": "link_summon",
+      "card": 49867899,
+      "card_name": "刻魔的大圣棺",
+      "effect": null,
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 49867899,
+      "target_name": "刻魔的大圣棺",
+      "material_slots": [
+       null,
+       null
+      ]
+     }
+    ],
+    "units": {
+     "grave:bounce": 1,
+     "value:followup": 2,
+     "value:next_turn": 2,
+     "value:recycle": 2,
+     "lock:continuous": 1
+    },
+    "legal_units": {
+     "value:next_turn": 2,
+     "value:recycle": 2,
+     "value:followup": 1
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1,
+     "lock:continuous": 1
+    },
+    "unit_details": {
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:followup": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 49867899,
+       "name": "刻魔的大圣棺",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 49867899,
+       "name": "刻魔的大圣棺",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "lock:continuous": [
+      {
+       "cid": 49867899,
+       "name": "刻魔的大圣棺",
+       "eid": "static",
+       "zone": "MZONE",
+       "timing": "static",
+       "status": "static",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": true
+      }
+     ]
+    },
+    "competition": [
+     {
+      "cid": 49867899,
+      "name": "刻魔的大圣棺",
+      "uses": [
+       "e1:MZONE",
+       "static:MZONE"
+      ]
+     }
+    ],
+    "capability_set": [
+     "move:action:49867899:e1",
+     "move:action:96576187:e1",
+     "move:action:98567237:e2",
+     "move:normal:96576187",
+     "pot:28803166:e3:GRAVE",
+     "pot:49867899:e1:MZONE",
+     "pot:96576187:e1:HAND",
+     "pot:98567237:e2:GRAVE",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:49867899:e1",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:49867899:e1",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "549481": 1,
+      "96576187": 1
+     },
+     "field": {
+      "49867899": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "98567237": 1
+     },
+     "banished": {},
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "49867899": 1
+     },
+     "hopt_used": {
+      "28803166": 1,
+      "60764609+60764609*2": 1,
+      "98567237": 1
+     },
+     "locks": [],
+     "depth": 7
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     549481,
+     487395
+    ],
+    "inert_mode": "strict"
+   },
+   "effective_cards": 2,
+   "hand": [
+    98567237,
+    96576187,
+    32864,
+    487395,
+    549481
+   ]
+  },
+  {
+   "label": "growth_3",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 32.954,
+   "stats_seconds": 5.34,
+   "peak_kb": 74403.7,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   },
+   "effective_cards": 3,
+   "hand": [
+    98567237,
+    96576187,
+    97651498,
+    32864,
+    487395
+   ]
+  },
+  {
+   "label": "growth_4",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 7.912,
+   "stats_seconds": 6.22,
+   "peak_kb": 23670.5,
+   "expanded": 400,
+   "visited": 1417,
+   "dedup_merges": 1033,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1417,
+   "n_all_states": 1417,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-11a6cf9b0091",
+    "depth": 4,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "96576187": 1
+     },
+     "field": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 1,
+      "uses": [
+       "material"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       60764609,
+       28803166
+      ],
+      "materials_names": [
+       "刻印群魔的刻魔锻冶师",
+       "红泪之魔 落泪"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "hand"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "legal_units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {},
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 2463794,
+       "name": "刻魔的镇魂棺",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "quick",
+       "status": "legal_now",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [
+     {
+      "cid": 2463794,
+      "name": "刻魔的镇魂棺",
+      "uses": [
+       "e1:MZONE",
+       "e2:MZONE"
+      ]
+     }
+    ],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:value:followup:2463794:e1",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "96576187": 1
+     },
+     "field": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 4
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864
+    ],
+    "inert_mode": "strict"
+   },
+   "effective_cards": 4,
+   "hand": [
+    98567237,
+    96576187,
+    97651498,
+    60764609,
+    32864
+   ]
+  },
+  {
+   "label": "growth_5",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 33.904,
+   "stats_seconds": 7.02,
+   "peak_kb": 77552.1,
+   "expanded": 400,
+   "visited": 1511,
+   "dedup_merges": 1250,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1511,
+   "n_all_states": 1511,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "negate:effect",
+    "protect:destroy",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 5,
+    "value:next_turn": 4,
+    "value:recycle": 4,
+    "negate:effect": 1,
+    "protect:destroy": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-8463bb66e776",
+    "depth": 4,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "19000848": 1,
+      "96576187": 1
+     },
+     "field": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 1,
+      "uses": [
+       "material"
+      ],
+      "cost_kinds": []
+     },
+     "19000848": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       60764609,
+       28803166
+      ],
+      "materials_names": [
+       "刻印群魔的刻魔锻冶师",
+       "红泪之魔 落泪"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "hand"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 5,
+     "value:next_turn": 4,
+     "value:recycle": 4,
+     "negate:effect": 1,
+     "protect:destroy": 1
+    },
+    "legal_units": {
+     "value:followup": 5,
+     "value:next_turn": 4,
+     "value:recycle": 4,
+     "negate:effect": 1,
+     "protect:destroy": 1
+    },
+    "conditional_units": {},
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 2463794,
+       "name": "刻魔的镇魂棺",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "quick",
+       "status": "legal_now",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "negate:effect": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "protect:destroy": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [
+     {
+      "cid": 2463794,
+      "name": "刻魔的镇魂棺",
+      "uses": [
+       "e1:MZONE",
+       "e2:MZONE"
+      ]
+     }
+    ],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:19000848:e1:HAND",
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:negate:effect:19000848:e1",
+     "tag:protect:destroy:19000848:e1",
+     "tag:value:followup:19000848:e1",
+     "tag:value:followup:2463794:e1",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:19000848:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:19000848:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "19000848": 1,
+      "96576187": 1
+     },
+     "field": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 4
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [],
+    "inert_mode": "strict"
+   },
+   "effective_cards": 5,
+   "hand": [
+    98567237,
+    96576187,
+    97651498,
+    60764609,
+    19000848
+   ]
+  }
+ ],
+ "base_depth": 5,
+ "ablations": {
+  "ab_base": {
+   "label": "ab_base",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 32.916,
+   "stats_seconds": 5.14,
+   "peak_kb": 74403.7,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_budget_100": {
+   "label": "ab_budget_100",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 1.186,
+   "stats_seconds": 0.98,
+   "peak_kb": 4759.9,
+   "expanded": 100,
+   "visited": 301,
+   "dedup_merges": 140,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 301,
+   "n_all_states": 301,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 3,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-0ebf429a31db",
+    "depth": 4,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "material"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       60764609
+      ],
+      "search_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       60764609,
+       2463794
+      ],
+      "materials_names": [
+       "刻印群魔的刻魔锻冶师",
+       "刻魔的镇魂棺"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {},
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 4
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_budget_200": {
+   "label": "ab_budget_200",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 2.91,
+   "stats_seconds": 2.42,
+   "peak_kb": 10369.4,
+   "expanded": 200,
+   "visited": 623,
+   "dedup_merges": 336,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 623,
+   "n_all_states": 623,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1,
+    "lock:continuous": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_no_alt_search": {
+   "label": "ab_no_alt_search",
+   "status": "DEPTH_BOUNDED",
+   "seconds": 6.451,
+   "stats_seconds": 5.01,
+   "peak_kb": 19794.8,
+   "expanded": 400,
+   "visited": 955,
+   "dedup_merges": 785,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "depth",
+   "n_states": 955,
+   "n_all_states": 955,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 3,
+    "value:next_turn": 2,
+    "value:recycle": 2,
+    "lock:continuous": 1,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-0735ea6c52b2",
+    "depth": 8,
+    "normal_used": true,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1,
+      "98567237": 1
+     },
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "grave": {
+      "19000848": 1,
+      "28803166": 1
+     },
+     "banished": {},
+     "szone": {}
+    },
+    "deck_used": {
+     "19000848": 1,
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "28143384": 1,
+     "49867899": 1
+    },
+    "hopt_used": {
+     "28143384": 1,
+     "28803166": 1,
+     "49867899": 1,
+     "60764609+60764609*2": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "material",
+       "normal_summon"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "cost",
+       "own_effect:e1"
+      ],
+      "cost_kinds": [
+       "GRAVE"
+      ]
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e1",
+       "target"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "own_effect:e3",
+       "target"
+      ],
+      "cost_kinds": []
+     },
+     "49867899": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "28143384": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "19000848": {
+      "initial_count": 0,
+      "uses": [
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "normal_summon",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": null
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       28803166
+      ],
+      "targets_names": [
+       "红泪之魔 落泪"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "trigger",
+      "card": 28803166,
+      "card_name": "红泪之魔 落泪",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE",
+      "trigger_event": {
+       "kind": "SPSUMMON_SUCCESS",
+       "cid": 28803166,
+       "from_zone": "DECK",
+       "to_zone": "FIELD"
+      }
+     },
+     {
+      "op": "activate",
+      "card": 60764609,
+      "card_name": "刻印群魔的刻魔锻冶师",
+      "effect": "e3",
+      "source_zone": "GRAVE",
+      "costs": [
+       {
+        "cid": 2463794,
+        "name": "刻魔的镇魂棺",
+        "zone": "GRAVE",
+        "slot": null
+       }
+      ]
+     },
+     {
+      "op": "link_summon",
+      "card": 49867899,
+      "card_name": "刻魔的大圣棺",
+      "effect": null,
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 49867899,
+      "target_name": "刻魔的大圣棺",
+      "material_slots": [
+       null,
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 49867899,
+      "card_name": "刻魔的大圣棺",
+      "effect": "e1",
+      "materials": [
+       97651498,
+       60764609
+      ],
+      "materials_names": [
+       "魔轰神 路里",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 28143384,
+      "target_name": "大气吸收者",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "MZONE",
+      "material_zones": [
+       "grave",
+       "grave"
+      ]
+     },
+     {
+      "op": "trigger",
+      "card": 28143384,
+      "card_name": "大气吸收者",
+      "effect": "e1",
+      "targets": [
+       19000848
+      ],
+      "targets_names": [
+       "夜明之光 布幽"
+      ],
+      "source_zone": "MZONE",
+      "trigger_event": {
+       "kind": "SPSUMMON_SUCCESS",
+       "cid": 28143384,
+       "from_zone": "EXTRA",
+       "to_zone": "FIELD"
+      }
+     }
+    ],
+    "units": {
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2,
+     "lock:continuous": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "conditional_units": {
+     "lock:continuous": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 98567237,
+       "name": "刻魔的咏圣",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 19000848,
+       "name": "夜明之光 布幽",
+       "eid": "e2",
+       "zone": "GRAVE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "lock:continuous": [
+      {
+       "cid": 49867899,
+       "name": "刻魔的大圣棺",
+       "eid": "static",
+       "zone": "MZONE",
+       "timing": "static",
+       "status": "static",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": true
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:19000848:e2",
+     "pot:19000848:e2:GRAVE",
+     "pot:96576187:e1:HAND",
+     "pot:98567237:e1:HAND",
+     "tag:value:followup:19000848:e2",
+     "tag:value:followup:96576187:e1",
+     "tag:value:followup:98567237:e1",
+     "tag:value:next_turn:19000848:e2",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:19000848:e2",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1,
+      "98567237": 1
+     },
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "grave": {
+      "19000848": 1,
+      "28803166": 1
+     },
+     "banished": {},
+     "szone": {},
+     "normal_used": true,
+     "normal_unused": false,
+     "deck_used": {
+      "19000848": 1,
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "hopt_used": {
+      "28143384": 1,
+      "28803166": 1,
+      "49867899": 1,
+      "60764609+60764609*2": 1
+     },
+     "locks": [],
+     "depth": 8
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_no_dominance": {
+   "label": "ab_no_dominance",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 30.147,
+   "stats_seconds": 4.09,
+   "peak_kb": 73668.9,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict",
+    "disable_dominance": true
+   }
+  },
+  "ab_no_material_reselect": {
+   "label": "ab_no_material_reselect",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 5.5,
+   "stats_seconds": 4.88,
+   "peak_kb": 22005.2,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_abstract_only": {
+   "label": "ab_abstract_only",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 4.86,
+   "stats_seconds": 4.47,
+   "peak_kb": 20153.6,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 0,
+   "quick_tags": [],
+   "best_units": {},
+   "prefix_satisfied_states": null,
+   "first_route": null,
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_no_merge": {
+   "label": "ab_no_merge",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 12.589,
+   "stats_seconds": 12.01,
+   "peak_kb": 24895.7,
+   "expanded": 344,
+   "visited": 1567,
+   "dedup_merges": 0,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "time_budget",
+   "n_states": 1567,
+   "n_all_states": 1567,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 3,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-0ebf429a31db",
+    "depth": 4,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "material"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       60764609
+      ],
+      "search_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       60764609,
+       2463794
+      ],
+      "materials_names": [
+       "刻印群魔的刻魔锻冶师",
+       "刻魔的镇魂棺"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {},
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 4
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_prefix_first_step": {
+   "label": "ab_prefix_first_step",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 4.201,
+   "stats_seconds": 3.73,
+   "peak_kb": 22824.4,
+   "expanded": 400,
+   "visited": 1291,
+   "dedup_merges": 675,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1291,
+   "n_all_states": 1291,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": 1290,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_continue_past_original_depth": {
+   "label": "ab_continue_past_original_depth",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 18.449,
+   "stats_seconds": 3.22,
+   "peak_kb": 74403.8,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_stop_at_original_depth": {
+   "label": "ab_stop_at_original_depth",
+   "status": "DEPTH_BOUNDED",
+   "seconds": 18.833,
+   "stats_seconds": 3.21,
+   "peak_kb": 74403.8,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "depth",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  },
+  "ab_base_repeat": {
+   "label": "ab_base_repeat",
+   "status": "BUDGET_EXHAUSTED",
+   "seconds": 3.439,
+   "stats_seconds": 2.99,
+   "peak_kb": 22128.8,
+   "expanded": 400,
+   "visited": 1266,
+   "dedup_merges": 751,
+   "dominated_prunes": 0,
+   "frontier_prunes": 0,
+   "stop_reason": "expansion_budget",
+   "n_states": 1266,
+   "n_all_states": 1266,
+   "n_routes": 3,
+   "quick_tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ],
+   "best_units": {
+    "value:followup": 4,
+    "value:next_turn": 3,
+    "value:recycle": 3,
+    "grave:bounce": 1
+   },
+   "prefix_satisfied_states": null,
+   "first_route": {
+    "route_id": "r25102-a90e82f9e1d3",
+    "depth": 5,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 1,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [
+       "own_effect:e1",
+       "own_effect:e2"
+      ],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [
+       "discard",
+       "material",
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "searched"
+      ],
+      "cost_kinds": []
+     },
+     "2463794": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e1"
+      ],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "material",
+       "target"
+      ],
+      "cost_kinds": []
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e1",
+      "search": [
+       28803166
+      ],
+      "search_names": [
+       "红泪之魔 落泪"
+      ],
+      "discard": [
+       97651498
+      ],
+      "discard_names": [
+       "魔轰神 路里"
+      ],
+      "source_zone": "HAND"
+     },
+     {
+      "op": "trigger",
+      "card": 97651498,
+      "card_name": "魔轰神 路里",
+      "effect": "e1",
+      "source_zone": "GRAVE",
+      "trigger_event": {
+       "kind": "TO_GRAVE",
+       "cid": 97651498,
+       "from_zone": "HAND",
+       "to_zone": "GRAVE"
+      }
+     },
+     {
+      "op": "link_summon",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": null,
+      "materials": [
+       97651498
+      ],
+      "materials_names": [
+       "魔轰神 路里"
+      ],
+      "target": 2463794,
+      "target_name": "刻魔的镇魂棺",
+      "material_slots": [
+       null
+      ]
+     },
+     {
+      "op": "activate",
+      "card": 2463794,
+      "card_name": "刻魔的镇魂棺",
+      "effect": "e1",
+      "targets": [
+       60764609
+      ],
+      "targets_names": [
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "source_zone": "MZONE"
+     },
+     {
+      "op": "activate",
+      "card": 98567237,
+      "card_name": "刻魔的咏圣",
+      "effect": "e2",
+      "materials": [
+       28803166,
+       60764609
+      ],
+      "materials_names": [
+       "红泪之魔 落泪",
+       "刻印群魔的刻魔锻冶师"
+      ],
+      "target": 46640168,
+      "target_name": "刻魔 落泪之日",
+      "material_slots": [
+       null,
+       null
+      ],
+      "source_zone": "GRAVE",
+      "material_zones": [
+       "hand",
+       "field"
+      ]
+     }
+    ],
+    "units": {
+     "value:followup": 4,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "grave:bounce": 1
+    },
+    "legal_units": {
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "value:followup": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 46640168,
+       "name": "刻魔 落泪之日",
+       "eid": "e1",
+       "zone": "MZONE",
+       "timing": "trigger",
+       "status": "pending",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:trigger:46640168:e1",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:46640168:e1:MZONE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:46640168:e1",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:46640168:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:46640168:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 5
+    }
+   },
+   "opts_summary": {
+    "allow_extra": true,
+    "inert_cids": [
+     32864,
+     487395
+    ],
+    "inert_mode": "strict"
+   }
+  }
+ },
+ "engine_verify": {
+  "route_id": "r25102-a90e82f9e1d3",
+  "executed": true,
+  "checks_all": true,
+  "zones_match_model": true,
+  "seconds": 0.103,
+  "prompts_or_trace_steps": 37,
+  "prompts_per_second": 359.2
+ },
+ "engine_direct_greedy_rollout": {
+  "ok": true,
+  "prompts": 200,
+  "actions": [],
+  "zones": {
+   "hand": [
+    32864,
+    487395
+   ],
+   "mzone": [
+    46640168
+   ],
+   "szone": [],
+   "grave": [
+    96576187,
+    97651498,
+    97651498
+   ],
+   "removed": [
+    98567237
+   ],
+   "extra": [
+    2463794,
+    49867899,
+    28143384,
+    46640168
+   ]
+  },
+  "seconds": 0.02,
+  "core_errors": []
+ },
+ "cross_hand_cache": {
+  "seconds": 5.381,
+  "static_cache_hits": 13540,
+  "static_cache_misses": 0,
+  "entries": 16,
+  "safe": "card capability/actions are count-independent"
+ },
+ "cache_runs": [
+  {
+   "k": 1,
+   "seconds": 0.103,
+   "tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ]
+  },
+  {
+   "k": 2,
+   "seconds": 0.99,
+   "tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ]
+  },
+  {
+   "k": 3,
+   "seconds": 1.077,
+   "tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ]
+  },
+  {
+   "k": 4,
+   "seconds": 1.544,
+   "tags": [
+    "grave:bounce",
+    "grave:send",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ]
+  },
+  {
+   "k": 5,
+   "seconds": 1.667,
+   "tags": [
+    "grave:bounce",
+    "grave:send",
+    "negate:effect",
+    "protect:destroy",
+    "value:followup",
+    "value:next_turn",
+    "value:recycle"
+   ]
+  }
+ ],
+ "not_applicable_switches": {
+  "disable_demand_propagation": "full-hand solver has no backward demand propagation; P7 demand is an external query over extra/grave, not a search switch",
+  "real_engine_direct_search": "measured engine verification + greedy real-engine rollout; exhaustive real-engine branching search not implemented here"
+ },
+ "stability": {
+  "same_tags": true,
+  "same_units": true,
+  "same_n_states": true
+ }
+}

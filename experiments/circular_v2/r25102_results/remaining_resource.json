@@ -1,0 +1,4841 @@
+{
+ "ok": true,
+ "route_id": "r25102-5d607d695078",
+ "route_zones": {
+  "hand": {
+   "32864": 1,
+   "487395": 1,
+   "96576187": 1
+  },
+  "field": {
+   "46640168": 1
+  },
+  "grave": {
+   "2463794": 1,
+   "28803166": 2,
+   "60764609": 1,
+   "97651498": 1
+  },
+  "banished": {
+   "98567237": 1
+  },
+  "szone": {}
+ },
+ "route_steps": [
+  {
+   "op": "activate",
+   "card": 98567237,
+   "card_name": "刻魔的咏圣",
+   "effect": "e1",
+   "search": [
+    28803166
+   ],
+   "search_names": [
+    "红泪之魔 落泪"
+   ],
+   "discard": [
+    97651498
+   ],
+   "discard_names": [
+    "魔轰神 路里"
+   ],
+   "source_zone": "HAND"
+  },
+  {
+   "op": "trigger",
+   "card": 97651498,
+   "card_name": "魔轰神 路里",
+   "effect": "e1",
+   "source_zone": "GRAVE",
+   "trigger_event": {
+    "kind": "TO_GRAVE",
+    "cid": 97651498,
+    "from_zone": "HAND",
+    "to_zone": "GRAVE"
+   }
+  },
+  {
+   "op": "link_summon",
+   "card": 2463794,
+   "card_name": "刻魔的镇魂棺",
+   "effect": null,
+   "materials": [
+    97651498
+   ],
+   "materials_names": [
+    "魔轰神 路里"
+   ],
+   "target": 2463794,
+   "target_name": "刻魔的镇魂棺",
+   "material_slots": [
+    null
+   ]
+  },
+  {
+   "op": "activate",
+   "card": 2463794,
+   "card_name": "刻魔的镇魂棺",
+   "effect": "e1",
+   "targets": [
+    28803166
+   ],
+   "targets_names": [
+    "红泪之魔 落泪"
+   ],
+   "source_zone": "MZONE"
+  },
+  {
+   "op": "trigger",
+   "card": 28803166,
+   "card_name": "红泪之魔 落泪",
+   "effect": "e1",
+   "targets": [
+    60764609
+   ],
+   "targets_names": [
+    "刻印群魔的刻魔锻冶师"
+   ],
+   "source_zone": "MZONE",
+   "trigger_event": {
+    "kind": "SPSUMMON_SUCCESS",
+    "cid": 28803166,
+    "from_zone": "DECK",
+    "to_zone": "FIELD"
+   }
+  },
+  {
+   "op": "activate",
+   "card": 98567237,
+   "card_name": "刻魔的咏圣",
+   "effect": "e2",
+   "materials": [
+    28803166,
+    28803166
+   ],
+   "materials_names": [
+    "红泪之魔 落泪",
+    "红泪之魔 落泪"
+   ],
+   "target": 46640168,
+   "target_name": "刻魔 落泪之日",
+   "material_slots": [
+    null,
+    null
+   ],
+   "source_zone": "GRAVE",
+   "material_zones": [
+    "hand",
+    "field"
+   ]
+  }
+ ],
+ "terminal_resources": {
+  "hand": {
+   "32864": 1,
+   "487395": 1,
+   "96576187": 1
+  },
+  "field": {
+   "46640168": 1
+  },
+  "grave": {
+   "2463794": 1,
+   "28803166": 2,
+   "60764609": 1,
+   "97651498": 1
+  },
+  "banished": {
+   "98567237": 1
+  },
+  "szone": {},
+  "normal_used": false,
+  "normal_unused": true,
+  "deck_used": {
+   "28803166": 2,
+   "60764609": 1
+  },
+  "extra_used": {
+   "2463794": 1,
+   "46640168": 1
+  },
+  "hopt_used": {
+   "28803166": 1,
+   "98567237": 1,
+   "98567237+98567237": 1
+  },
+  "locks": [],
+  "depth": 0
+ },
+ "base_continuation": {
+  "status": "BUDGET_EXHAUSTED",
+  "n_states": 1974,
+  "caps": 49,
+  "tags": [
+   "grave:bounce",
+   "grave:send",
+   "value:followup",
+   "value:next_turn",
+   "value:recycle"
+  ],
+  "units": {
+   "grave:bounce": 1,
+   "value:followup": 3,
+   "value:next_turn": 2,
+   "value:recycle": 2
+  },
+  "routes": [
+   {
+    "route_id": "r25102-26264e74f2cc",
+    "depth": 0,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 2,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 2,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "28803166": 1,
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     }
+    },
+    "steps": [],
+    "units": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "legal_units": {
+     "value:followup": 2,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:followup": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 60764609,
+       "name": "刻印群魔的刻魔锻冶师",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:action:2463794:e2",
+     "move:action:60764609:e3",
+     "move:action:96576187:e1",
+     "move:normal:96576187",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:60764609:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:60764609:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:60764609:e3",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:60764609:e3",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 2,
+      "60764609": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 2,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "28803166": 1,
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 0
+    }
+   },
+   {
+    "route_id": "r25102-4482e9f90ca0",
+    "depth": 1,
+    "normal_used": false,
+    "final_zones": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1,
+      "60764609": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {}
+    },
+    "deck_used": {
+     "28803166": 2,
+     "60764609": 1
+    },
+    "extra_used": {
+     "2463794": 1,
+     "46640168": 1
+    },
+    "hopt_used": {
+     "28803166": 1,
+     "60764609+60764609*2": 1,
+     "98567237": 1,
+     "98567237+98567237": 1
+    },
+    "locks": [],
+    "usage": {
+     "98567237": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "96576187": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "97651498": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "32864": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "487395": {
+      "initial_count": 1,
+      "uses": [],
+      "cost_kinds": []
+     },
+     "60764609": {
+      "initial_count": 0,
+      "uses": [
+       "own_effect:e3"
+      ],
+      "cost_kinds": []
+     },
+     "28803166": {
+      "initial_count": 0,
+      "uses": [
+       "cost"
+      ],
+      "cost_kinds": [
+       "GRAVE"
+      ]
+     }
+    },
+    "steps": [
+     {
+      "op": "activate",
+      "card": 60764609,
+      "card_name": "刻印群魔的刻魔锻冶师",
+      "effect": "e3",
+      "source_zone": "GRAVE",
+      "costs": [
+       {
+        "cid": 28803166,
+        "name": "红泪之魔 落泪",
+        "zone": "GRAVE",
+        "slot": null
+       }
+      ]
+     }
+    ],
+    "units": {
+     "grave:bounce": 1,
+     "value:followup": 2,
+     "value:next_turn": 1,
+     "value:recycle": 1
+    },
+    "legal_units": {
+     "value:followup": 1,
+     "value:next_turn": 1,
+     "value:recycle": 1
+    },
+    "conditional_units": {
+     "grave:bounce": 1,
+     "value:followup": 1
+    },
+    "unit_details": {
+     "grave:bounce": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:followup": [
+      {
+       "cid": 28803166,
+       "name": "红泪之魔 落泪",
+       "eid": "e3",
+       "zone": "GRAVE",
+       "timing": "opponent_turn",
+       "status": "window_conditional",
+       "requires_opponent_window": true,
+       "target_count": 1,
+       "conditional": false
+      },
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:next_turn": [
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ],
+     "value:recycle": [
+      {
+       "cid": 96576187,
+       "name": "光道恶魔 魏丝",
+       "eid": "e1",
+       "zone": "HAND",
+       "timing": "own_turn",
+       "status": "legal_now",
+       "requires_opponent_window": false,
+       "target_count": 1,
+       "conditional": false
+      }
+     ]
+    },
+    "competition": [],
+    "capability_set": [
+     "move:action:2463794:e2",
+     "move:action:96576187:e1",
+     "move:extra:link:49867899",
+     "move:normal:96576187",
+     "pot:2463794:e2:GRAVE",
+     "pot:28803166:e3:GRAVE",
+     "pot:96576187:e1:HAND",
+     "tag:grave:bounce:28803166:e3",
+     "tag:value:followup:28803166:e3",
+     "tag:value:followup:96576187:e1",
+     "tag:value:next_turn:96576187:e1",
+     "tag:value:recycle:96576187:e1"
+    ],
+    "resource_ledger": {
+     "hand": {
+      "32864": 1,
+      "487395": 1,
+      "96576187": 1
+     },
+     "field": {
+      "46640168": 1,
+      "60764609": 1
+     },
+     "grave": {
+      "2463794": 1,
+      "28803166": 1,
+      "97651498": 1
+     },
+     "banished": {
+      "98567237": 1
+     },
+     "szone": {},
+     "normal_used": false,
+     "normal_unused": true,
+     "deck_used": {
+      "28803166": 2,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1
+     },
+     "hopt_used": {
+      "28803166": 1,
+      "60764609+60764609*2": 1,
+      "98567237": 1,
+      "98567237+98567237": 1
+     },
+     "locks": [],
+     "depth": 1
+    }
+   }
+  ]
+ },
+ "resources": [
+  {
+   "rid": "normal",
+   "kind": "normal_summon",
+   "label": "一次通常召唤权",
+   "cid": null,
+   "zone": null,
+   "eid": null,
+   "restriction": {
+    "no_normal_summon": true
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1199,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1199,
+     "dedup_merges": 430,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.753,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.08,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 37,
+       "level_seconds": 0.101,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 216,
+       "level_seconds": 0.156,
+       "expanded_total": 51
+      },
+      {
+       "depth": 5,
+       "children": 723,
+       "level_seconds": 0.298,
+       "expanded_total": 267
+      },
+      {
+       "depth": 6,
+       "children": 209,
+       "level_seconds": 0.105,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.49,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "hand_card:32864:hand:None",
+   "kind": "hand_card",
+   "label": "一张手牌:第13人的埋葬者",
+   "cid": 32864,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 32864,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.892,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.074,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.112,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.307,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.623,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 2.01,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "hand_card:487395:hand:None",
+   "kind": "hand_card",
+   "label": "一张手牌:水精灵",
+   "cid": 487395,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 487395,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.899,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.076,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.111,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.329,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.637,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 2.05,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "self_special_hand:96576187:hand:None",
+   "kind": "self_special_hand",
+   "label": "光道恶魔 魏丝",
+   "cid": 96576187,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 96576187,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.854,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.067,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.092,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.098,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.108,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.062,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.035,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.084,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.41,
+     "stop_reason": "depth"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "attr_hand:96576187",
+   "kind": "attr_hand",
+   "label": "光属性手牌:光道恶魔 魏丝",
+   "cid": 96576187,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 96576187,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.88,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.063,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.087,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.08,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.115,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.062,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.008,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.036,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.079,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.41,
+     "stop_reason": "depth"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "race_hand:96576187",
+   "kind": "race_hand",
+   "label": "恶魔族手牌:光道恶魔 魏丝",
+   "cid": 96576187,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 96576187,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.892,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.073,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.081,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.084,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.103,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.059,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.037,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.077,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.41,
+     "stop_reason": "depth"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "hand_card:96576187:hand:None",
+   "kind": "hand_card",
+   "label": "一张手牌:光道恶魔 魏丝",
+   "cid": 96576187,
+   "zone": "hand",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 96576187,
+      "zone": "hand"
+     }
+    ]
+   },
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.028,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.055,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.076,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.093,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.011,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.052,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.197,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.51,
+     "stop_reason": "depth"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "grave_monster:2463794:grave:None",
+   "kind": "grave_monster",
+   "label": "墓地怪兽:刻魔的镇魂棺",
+   "cid": 2463794,
+   "zone": "grave",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 2463794,
+      "zone": "grave"
+     }
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1150,
+    "caps_lost": [
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "tag:value:followup:2463794:e1"
+    ],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [
+     "value:followup"
+    ],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1150,
+     "dedup_merges": 577,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.003,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.004,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 48,
+       "level_seconds": 0.055,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 282,
+       "level_seconds": 0.22,
+       "expanded_total": 62
+      },
+      {
+       "depth": 5,
+       "children": 589,
+       "level_seconds": 0.498,
+       "expanded_total": 344
+      },
+      {
+       "depth": 6,
+       "children": 217,
+       "level_seconds": 0.149,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.93,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "grave_monster:28803166:grave:None",
+   "kind": "grave_monster",
+   "label": "墓地怪兽:红泪之魔 落泪",
+   "cid": 28803166,
+   "zone": "grave",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 28803166,
+      "zone": "grave"
+     }
+    ]
+   },
+   "delta": {
+    "status": "EXHAUSTED_COMPLETE",
+    "n_states": 867,
+    "caps_lost": [
+     "normal:28803166",
+     "normal_card:28803166"
+    ],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 867,
+     "dedup_merges": 499,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.007,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 40,
+       "level_seconds": 0.056,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 198,
+       "level_seconds": 0.164,
+       "expanded_total": 54
+      },
+      {
+       "depth": 5,
+       "children": 342,
+       "level_seconds": 0.285,
+       "expanded_total": 252
+      },
+      {
+       "depth": 6,
+       "children": 273,
+       "level_seconds": 0.321,
+       "expanded_total": 594
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.84,
+     "stop_reason": "exhausted"
+    }
+   },
+   "used_in_continuation": true,
+   "used_at_first_step": true,
+   "no_use_found": false
+  },
+  {
+   "rid": "grave_monster:60764609:grave:None",
+   "kind": "grave_monster",
+   "label": "墓地怪兽:刻印群魔的刻魔锻冶师",
+   "cid": 60764609,
+   "zone": "grave",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 60764609,
+      "zone": "grave"
+     }
+    ]
+   },
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 912,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498",
+     "pot:60764609:e1:HAND",
+     "tag:value:followup:60764609:e1"
+    ],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [
+     "value:followup"
+    ],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 912,
+     "dedup_merges": 357,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 2,
+       "level_seconds": 0.0,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 1,
+       "level_seconds": 0.002,
+       "expanded_total": 3
+      },
+      {
+       "depth": 3,
+       "children": 22,
+       "level_seconds": 0.028,
+       "expanded_total": 4
+      },
+      {
+       "depth": 4,
+       "children": 153,
+       "level_seconds": 0.128,
+       "expanded_total": 26
+      },
+      {
+       "depth": 5,
+       "children": 144,
+       "level_seconds": 0.073,
+       "expanded_total": 179
+      },
+      {
+       "depth": 6,
+       "children": 39,
+       "level_seconds": 0.141,
+       "expanded_total": 323
+      },
+      {
+       "depth": 7,
+       "children": 53,
+       "level_seconds": 0.031,
+       "expanded_total": 362
+      },
+      {
+       "depth": 8,
+       "children": 243,
+       "level_seconds": 0.167,
+       "expanded_total": 415
+      },
+      {
+       "depth": 9,
+       "children": 254,
+       "level_seconds": 0.287,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.86,
+     "stop_reason": "depth"
+    }
+   },
+   "used_in_continuation": true,
+   "used_at_first_step": true,
+   "no_use_found": false
+  },
+  {
+   "rid": "grave_monster:97651498:grave:None",
+   "kind": "grave_monster",
+   "label": "墓地怪兽:魔轰神 路里",
+   "cid": 97651498,
+   "zone": "grave",
+   "eid": null,
+   "restriction": {
+    "forbid_use": [
+     {
+      "cid": 97651498,
+      "zone": "grave"
+     }
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1167,
+    "caps_lost": [
+     "normal:97651498",
+     "normal_card:97651498",
+     "pot:97651498:e1:MZONE",
+     "tag:value:followup:97651498:e1"
+    ],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [
+     "value:followup"
+    ],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1167,
+     "dedup_merges": 610,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.004,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 48,
+       "level_seconds": 0.053,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 282,
+       "level_seconds": 0.225,
+       "expanded_total": 62
+      },
+      {
+       "depth": 5,
+       "children": 613,
+       "level_seconds": 0.419,
+       "expanded_total": 344
+      },
+      {
+       "depth": 6,
+       "children": 210,
+       "level_seconds": 0.243,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.95,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "grave_effect:2463794:e2",
+   "kind": "grave_effect",
+   "label": "墓地效果:刻魔的镇魂棺:e2",
+   "cid": 2463794,
+   "zone": "grave",
+   "eid": "e2",
+   "restriction": {
+    "forbid_effects": "{(2463794, 'e2')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1956,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1956,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.008,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.078,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.339,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1328,
+       "level_seconds": 0.834,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.26,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "grave_effect:28803166:e3",
+   "kind": "grave_effect",
+   "label": "墓地效果:红泪之魔 落泪:e3",
+   "cid": 28803166,
+   "zone": "grave",
+   "eid": "e3",
+   "restriction": {
+    "forbid_effects": "{(28803166, 'e3')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.007,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.093,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.386,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.904,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.39,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "grave_effect:60764609:e3",
+   "kind": "grave_effect",
+   "label": "墓地效果:刻印群魔的刻魔锻冶师:e3",
+   "cid": 60764609,
+   "zone": "grave",
+   "eid": "e3",
+   "restriction": {
+    "forbid_effects": "{(60764609, 'e3')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 787,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498"
+    ],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 787,
+     "dedup_merges": 402,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 2,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 1,
+       "level_seconds": 0.001,
+       "expanded_total": 3
+      },
+      {
+       "depth": 3,
+       "children": 32,
+       "level_seconds": 0.027,
+       "expanded_total": 4
+      },
+      {
+       "depth": 4,
+       "children": 252,
+       "level_seconds": 0.071,
+       "expanded_total": 36
+      },
+      {
+       "depth": 5,
+       "children": 254,
+       "level_seconds": 0.127,
+       "expanded_total": 288
+      },
+      {
+       "depth": 6,
+       "children": 80,
+       "level_seconds": 0.297,
+       "expanded_total": 542
+      },
+      {
+       "depth": 7,
+       "children": 165,
+       "level_seconds": 0.061,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.58,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": true,
+   "used_at_first_step": true,
+   "no_use_found": false
+  },
+  {
+   "rid": "monster_zone",
+   "kind": "monster_zone",
+   "label": "一个可用怪兽区域",
+   "cid": null,
+   "zone": null,
+   "eid": null,
+   "restriction": {
+    "field_cap": 5
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.069,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.061,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.375,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.882,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.39,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "emz",
+   "kind": "emz",
+   "label": "一个额外怪兽区",
+   "cid": null,
+   "zone": null,
+   "eid": null,
+   "restriction": {
+    "no_emz": true
+   },
+   "delta": {
+    "status": "EXHAUSTED_COMPLETE",
+    "n_states": 15,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498",
+     "normal_card:28803166",
+     "normal_card:97651498",
+     "pot:19000848:e2:GRAVE",
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "pot:28143384:e1:MZONE",
+     "pot:49867899:e1:MZONE",
+     "pot:49867899:e2:MZONE",
+     "pot:60764609:e1:HAND",
+     "pot:71593652:e1:HAND",
+     "pot:96576187:e2:GRAVE",
+     "pot:97651498:e1:MZONE",
+     "tag:value:followup:19000848:e2",
+     "tag:value:followup:2463794:e1",
+     "tag:value:followup:60764609:e1",
+     "tag:value:followup:96576187:e2",
+     "tag:value:followup:97651498:e1",
+     "tag:value:next_turn:19000848:e2",
+     "tag:value:next_turn:49867899:e1",
+     "tag:value:next_turn:71593652:e1",
+     "tag:value:recycle:19000848:e2",
+     "tag:value:recycle:49867899:e1",
+     "tag:value:recycle:71593652:e1"
+    ],
+    "caps_gained": [],
+    "tags_lost": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 15,
+     "visited": 15,
+     "dedup_merges": 6,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.007,
+       "expanded_total": 6
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.01,
+     "stop_reason": "exhausted"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "extra_card:28143384",
+   "kind": "extra_card",
+   "label": "额外卡组怪兽:大气吸收者",
+   "cid": 28143384,
+   "zone": "extra",
+   "eid": null,
+   "restriction": {
+    "extra_pool": [
+     2463794,
+     46640168,
+     49867899
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1422,
+    "caps_lost": [
+     "pot:19000848:e2:GRAVE",
+     "pot:28143384:e1:MZONE",
+     "pot:71593652:e1:HAND",
+     "tag:value:followup:19000848:e2",
+     "tag:value:next_turn:19000848:e2",
+     "tag:value:next_turn:71593652:e1",
+     "tag:value:recycle:19000848:e2",
+     "tag:value:recycle:71593652:e1"
+    ],
+    "caps_gained": [],
+    "tags_lost": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1422,
+     "dedup_merges": 821,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.006,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 47,
+       "level_seconds": 0.044,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 303,
+       "level_seconds": 0.264,
+       "expanded_total": 66
+      },
+      {
+       "depth": 5,
+       "children": 841,
+       "level_seconds": 0.492,
+       "expanded_total": 369
+      },
+      {
+       "depth": 6,
+       "children": 212,
+       "level_seconds": 0.139,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.95,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "extra_card:46640168",
+   "kind": "extra_card",
+   "label": "额外卡组怪兽:刻魔 落泪之日",
+   "cid": 46640168,
+   "zone": "extra",
+   "eid": null,
+   "restriction": {
+    "extra_pool": [
+     2463794,
+     28143384,
+     49867899
+    ]
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1025,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498",
+     "normal_card:28803166",
+     "normal_card:97651498",
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "pot:60764609:e1:HAND",
+     "pot:97651498:e1:MZONE",
+     "tag:value:followup:2463794:e1",
+     "tag:value:followup:60764609:e1",
+     "tag:value:followup:97651498:e1"
+    ],
+    "caps_gained": [],
+    "tags_lost": [
+     "value:followup"
+    ],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1025,
+     "dedup_merges": 600,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.003,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.005,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 47,
+       "level_seconds": 0.037,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 237,
+       "level_seconds": 0.158,
+       "expanded_total": 66
+      },
+      {
+       "depth": 5,
+       "children": 514,
+       "level_seconds": 0.324,
+       "expanded_total": 303
+      },
+      {
+       "depth": 6,
+       "children": 208,
+       "level_seconds": 0.117,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.64,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "extra_card:49867899",
+   "kind": "extra_card",
+   "label": "额外卡组怪兽:刻魔的大圣棺",
+   "cid": 49867899,
+   "zone": "extra",
+   "eid": null,
+   "restriction": {
+    "extra_pool": [
+     2463794,
+     28143384,
+     46640168
+    ]
+   },
+   "delta": {
+    "status": "EXHAUSTED_COMPLETE",
+    "n_states": 15,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498",
+     "normal_card:28803166",
+     "normal_card:97651498",
+     "pot:19000848:e2:GRAVE",
+     "pot:2463794:e1:MZONE",
+     "pot:2463794:e2:MZONE",
+     "pot:28143384:e1:MZONE",
+     "pot:49867899:e1:MZONE",
+     "pot:49867899:e2:MZONE",
+     "pot:60764609:e1:HAND",
+     "pot:71593652:e1:HAND",
+     "pot:96576187:e2:GRAVE",
+     "pot:97651498:e1:MZONE",
+     "tag:value:followup:19000848:e2",
+     "tag:value:followup:2463794:e1",
+     "tag:value:followup:60764609:e1",
+     "tag:value:followup:96576187:e2",
+     "tag:value:followup:97651498:e1",
+     "tag:value:next_turn:19000848:e2",
+     "tag:value:next_turn:49867899:e1",
+     "tag:value:next_turn:71593652:e1",
+     "tag:value:recycle:19000848:e2",
+     "tag:value:recycle:49867899:e1",
+     "tag:value:recycle:71593652:e1"
+    ],
+    "caps_gained": [],
+    "tags_lost": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 15,
+     "visited": 15,
+     "dedup_merges": 6,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.005,
+       "expanded_total": 6
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.01,
+     "stop_reason": "exhausted"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": false
+  },
+  {
+   "rid": "unused_hopt:2463794:e2",
+   "kind": "unused_hopt",
+   "label": "未使用同名效果:刻魔的镇魂棺:e2",
+   "cid": 2463794,
+   "zone": "GRAVE",
+   "eid": "e2",
+   "restriction": {
+    "forbid_effects": "{(2463794, 'e2')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1956,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1956,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.006,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.08,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.325,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1328,
+       "level_seconds": 0.927,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.34,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "unused_hopt:28803166:e3",
+   "kind": "unused_hopt",
+   "label": "未使用同名效果:红泪之魔 落泪:e3",
+   "cid": 28803166,
+   "zone": "GRAVE",
+   "eid": "e3",
+   "restriction": {
+    "forbid_effects": "{(28803166, 'e3')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.082,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.091,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.322,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.677,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.17,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  },
+  {
+   "rid": "unused_hopt:60764609:e3",
+   "kind": "unused_hopt",
+   "label": "未使用同名效果:刻印群魔的刻魔锻冶师:e3",
+   "cid": 60764609,
+   "zone": "GRAVE",
+   "eid": "e3",
+   "restriction": {
+    "forbid_effects": "{(60764609, 'e3')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 787,
+    "caps_lost": [
+     "normal:28803166",
+     "normal:97651498"
+    ],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 787,
+     "dedup_merges": 402,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 2,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 1,
+       "level_seconds": 0.0,
+       "expanded_total": 3
+      },
+      {
+       "depth": 3,
+       "children": 32,
+       "level_seconds": 0.038,
+       "expanded_total": 4
+      },
+      {
+       "depth": 4,
+       "children": 252,
+       "level_seconds": 0.073,
+       "expanded_total": 36
+      },
+      {
+       "depth": 5,
+       "children": 254,
+       "level_seconds": 0.205,
+       "expanded_total": 288
+      },
+      {
+       "depth": 6,
+       "children": 80,
+       "level_seconds": 0.165,
+       "expanded_total": 542
+      },
+      {
+       "depth": 7,
+       "children": 165,
+       "level_seconds": 0.071,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.55,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": true,
+   "used_at_first_step": true,
+   "no_use_found": false
+  },
+  {
+   "rid": "unused_hopt:96576187:e1",
+   "kind": "unused_hopt",
+   "label": "未使用同名效果:光道恶魔 魏丝:e1",
+   "cid": 96576187,
+   "zone": "HAND",
+   "eid": "e1",
+   "restriction": {
+    "forbid_effects": "{(96576187, 'e1')}"
+   },
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1361,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1361,
+     "dedup_merges": 1023,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 7,
+       "level_seconds": 0.006,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 68,
+       "level_seconds": 0.155,
+       "expanded_total": 12
+      },
+      {
+       "depth": 4,
+       "children": 490,
+       "level_seconds": 0.236,
+       "expanded_total": 80
+      },
+      {
+       "depth": 5,
+       "children": 756,
+       "level_seconds": 0.512,
+       "expanded_total": 570
+      },
+      {
+       "depth": 6,
+       "children": 35,
+       "level_seconds": 0.011,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.92,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "used_in_continuation": false,
+   "used_at_first_step": false,
+   "no_use_found": true
+  }
+ ],
+ "pairs": [
+  {
+   "pair": "pair:normal+hand_card:32864:hand:None",
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1199,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1199,
+     "dedup_merges": 430,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.864,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.081,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 37,
+       "level_seconds": 0.094,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 216,
+       "level_seconds": 0.167,
+       "expanded_total": 51
+      },
+      {
+       "depth": 5,
+       "children": 723,
+       "level_seconds": 0.325,
+       "expanded_total": 267
+      },
+      {
+       "depth": 6,
+       "children": 209,
+       "level_seconds": 0.133,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.66,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:normal+hand_card:487395:hand:None",
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1199,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:71593652:e2:GRAVE",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1199,
+     "dedup_merges": 430,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 4,
+       "level_seconds": 0.929,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 9,
+       "level_seconds": 0.071,
+       "expanded_total": 5
+      },
+      {
+       "depth": 3,
+       "children": 37,
+       "level_seconds": 0.091,
+       "expanded_total": 14
+      },
+      {
+       "depth": 4,
+       "children": 216,
+       "level_seconds": 0.157,
+       "expanded_total": 51
+      },
+      {
+       "depth": 5,
+       "children": 723,
+       "level_seconds": 0.308,
+       "expanded_total": 267
+      },
+      {
+       "depth": 6,
+       "children": 209,
+       "level_seconds": 0.125,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.68,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:normal+self_special_hand:96576187:hand:None",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 557,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 471,
+     "visited": 557,
+     "dedup_merges": 247,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.878,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.076,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.088,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.109,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 146,
+       "level_seconds": 0.111,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 33,
+       "level_seconds": 0.06,
+       "expanded_total": 355
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.011,
+       "expanded_total": 388
+      },
+      {
+       "depth": 8,
+       "children": 68,
+       "level_seconds": 0.047,
+       "expanded_total": 403
+      },
+      {
+       "depth": 9,
+       "children": 86,
+       "level_seconds": 0.077,
+       "expanded_total": 471
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.46,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:normal+attr_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 557,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 471,
+     "visited": 557,
+     "dedup_merges": 247,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.948,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.069,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.096,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.101,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 146,
+       "level_seconds": 0.12,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 33,
+       "level_seconds": 0.054,
+       "expanded_total": 355
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 388
+      },
+      {
+       "depth": 8,
+       "children": 68,
+       "level_seconds": 0.039,
+       "expanded_total": 403
+      },
+      {
+       "depth": 9,
+       "children": 86,
+       "level_seconds": 0.08,
+       "expanded_total": 471
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.51,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:normal+race_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 557,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 471,
+     "visited": 557,
+     "dedup_merges": 247,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.945,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.066,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.101,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.104,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 146,
+       "level_seconds": 0.109,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 33,
+       "level_seconds": 0.058,
+       "expanded_total": 355
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 388
+      },
+      {
+       "depth": 8,
+       "children": 68,
+       "level_seconds": 0.044,
+       "expanded_total": 403
+      },
+      {
+       "depth": 9,
+       "children": 86,
+       "level_seconds": 0.083,
+       "expanded_total": 471
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 1.52,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:32864:hand:None+hand_card:487395:hand:None",
+   "delta": {
+    "status": "BUDGET_EXHAUSTED",
+    "n_states": 1974,
+    "caps_lost": [],
+    "caps_gained": [],
+    "tags_lost": [],
+    "tags_gained": [],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 600,
+     "visited": 1974,
+     "dedup_merges": 1126,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 5,
+       "level_seconds": 0.935,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 13,
+       "level_seconds": 0.068,
+       "expanded_total": 6
+      },
+      {
+       "depth": 3,
+       "children": 77,
+       "level_seconds": 0.129,
+       "expanded_total": 19
+      },
+      {
+       "depth": 4,
+       "children": 532,
+       "level_seconds": 0.326,
+       "expanded_total": 96
+      },
+      {
+       "depth": 5,
+       "children": 1346,
+       "level_seconds": 0.717,
+       "expanded_total": 600
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 2.18,
+     "stop_reason": "expansion_budget"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:32864:hand:None+self_special_hand:96576187:hand:None",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.03,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.035,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.061,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.078,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.01,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.058,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.105,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.38,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:32864:hand:None+attr_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.041,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.057,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.082,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.083,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.005,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.048,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.089,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.41,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:32864:hand:None+race_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.035,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.131,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.075,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.08,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.056,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.119,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.5,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:487395:hand:None+self_special_hand:96576187:hand:None",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.003,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.032,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.055,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.077,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.088,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.011,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.051,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.096,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.41,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:487395:hand:None+attr_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.048,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.116,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.069,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.073,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.01,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.053,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.093,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.47,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:hand_card:487395:hand:None+race_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.0,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.004,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.114,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.059,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.084,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.083,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.011,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.058,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.099,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.51,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:self_special_hand:96576187:hand:None+attr_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.114,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.059,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.08,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.077,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.006,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.037,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.1,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.47,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:self_special_hand:96576187:hand:None+race_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.002,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.043,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.133,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.075,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.066,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.007,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.039,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.088,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.45,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  },
+  {
+   "pair": "pair:attr_hand:96576187+race_hand:96576187",
+   "delta": {
+    "status": "DEPTH_BOUNDED",
+    "n_states": 603,
+    "caps_lost": [],
+    "caps_gained": [
+     "pot:28143384:e2:GRAVE",
+     "pot:49867899:e2:GRAVE",
+     "pot:71593652:e2:GRAVE",
+     "tag:value:followup:28143384:e2",
+     "tag:value:next_turn:71593652:e2",
+     "tag:value:recycle:71593652:e2"
+    ],
+    "tags_lost": [],
+    "tags_gained": [
+     "value:followup",
+     "value:next_turn",
+     "value:recycle"
+    ],
+    "units_base": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 2,
+     "value:recycle": 2
+    },
+    "units_alt": {
+     "grave:bounce": 1,
+     "value:followup": 3,
+     "value:next_turn": 3,
+     "value:recycle": 3,
+     "lock:continuous": 1
+    },
+    "n_routes": 2,
+    "normal_unused_possible": true,
+    "max_hand_remaining": 3,
+    "stats": {
+     "expanded": 507,
+     "visited": 603,
+     "dedup_merges": 272,
+     "dominated_prunes": 0,
+     "frontier_prunes": 0,
+     "levels": [
+      {
+       "depth": 1,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 1
+      },
+      {
+       "depth": 2,
+       "children": 3,
+       "level_seconds": 0.001,
+       "expanded_total": 4
+      },
+      {
+       "depth": 3,
+       "children": 28,
+       "level_seconds": 0.103,
+       "expanded_total": 7
+      },
+      {
+       "depth": 4,
+       "children": 174,
+       "level_seconds": 0.058,
+       "expanded_total": 35
+      },
+      {
+       "depth": 5,
+       "children": 163,
+       "level_seconds": 0.079,
+       "expanded_total": 209
+      },
+      {
+       "depth": 6,
+       "children": 50,
+       "level_seconds": 0.058,
+       "expanded_total": 372
+      },
+      {
+       "depth": 7,
+       "children": 15,
+       "level_seconds": 0.006,
+       "expanded_total": 422
+      },
+      {
+       "depth": 8,
+       "children": 70,
+       "level_seconds": 0.041,
+       "expanded_total": 437
+      },
+      {
+       "depth": 9,
+       "children": 96,
+       "level_seconds": 0.081,
+       "expanded_total": 507
+      }
+     ],
+     "budget": {
+      "max_depth": 8,
+      "max_expansions": 600,
+      "max_states": 1500,
+      "time_limit": 20.0
+     },
+     "seconds": 0.43,
+     "stop_reason": "depth"
+    }
+   },
+   "complementarity": false
+  }
+ ],
+ "engine_verify": {
+  "verify_ok": true,
+  "chosen": {
+   "executed": true,
+   "checks_all": true,
+   "zones_match_model": true,
+   "zone_diffs": {},
+   "mismatch": null
+  },
+  "zones_engine": {
+   "hand": [
+    96576187,
+    32864,
+    487395
+   ],
+   "mzone": [
+    46640168
+   ],
+   "szone": [],
+   "grave": [
+    97651498,
+    60764609,
+    28803166,
+    28803166,
+    2463794
+   ],
+   "removed": [
+    98567237
+   ],
+   "extra": [
+    49867899,
+    28143384,
+    46640168
+   ]
+  },
+  "advance": {
+   "ok": true,
+   "mismatch": null,
+   "milestones": {
+    "T0": {
+     "turn": 1,
+     "phase": 4,
+     "zones": {
+      "0": {
+       "hand": [
+        96576187,
+        32864,
+        487395
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        97651498,
+        60764609,
+        28803166,
+        28803166,
+        2463794
+       ],
+       "extra": [
+        49867899,
+        28143384,
+        46640168,
+        46640168
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "1": {
+       "hand": [
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [],
+       "extra": [],
+       "removed": []
+      },
+      "turn": 1,
+      "phase": 4
+     }
+    },
+    "T1": {
+     "turn": 1,
+     "phase": 4,
+     "zones": {
+      "0": {
+       "hand": [
+        96576187,
+        32864,
+        487395
+       ],
+       "mzone": [
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        97651498,
+        60764609,
+        28803166,
+        28803166,
+        2463794
+       ],
+       "extra": [
+        49867899,
+        28143384,
+        46640168
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "1": {
+       "hand": [
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [],
+       "extra": [],
+       "removed": []
+      },
+      "turn": 1,
+      "phase": 4
+     }
+    },
+    "T2": {
+     "turn": 2,
+     "phase": 4,
+     "zones": {
+      "0": {
+       "hand": [
+        96576187,
+        32864,
+        487395
+       ],
+       "mzone": [
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        97651498,
+        60764609,
+        28803166,
+        28803166,
+        2463794
+       ],
+       "extra": [
+        49867899,
+        28143384,
+        46640168
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "1": {
+       "hand": [
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [],
+       "extra": [],
+       "removed": []
+      },
+      "turn": 2,
+      "phase": 4
+     }
+    },
+    "T3": {
+     "turn": 3,
+     "phase": 4,
+     "zones": {
+      "0": {
+       "hand": [
+        96576187,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        97651498,
+        60764609,
+        28803166,
+        28803166,
+        2463794
+       ],
+       "extra": [
+        49867899,
+        28143384,
+        46640168
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "1": {
+       "hand": [
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139,
+        89631139
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [],
+       "extra": [],
+       "removed": []
+      },
+      "turn": 3,
+      "phase": 4
+     }
+    }
+   }
+  }
+ },
+ "hand": [
+  98567237,
+  96576187,
+  97651498,
+  32864,
+  487395
+ ],
+ "deck_id": "b8156dc652fa"
+}

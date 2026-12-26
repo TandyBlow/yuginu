@@ -79,7 +79,33 @@ def _aggregate(states, hand0):
     normal_unused = 0
     max_field = max_hand = max_grave = 0
     locks = set()
+    first_steps = {}
+    role_sets = {}
     for st in states:
+        steps = st.get("steps") or []
+        if steps:
+            fs = steps[0]
+            fk = "%s:%s:%s" % (fs.get("op"), fs.get("card"),
+                               fs.get("effect"))
+            first_steps[fk] = first_steps.get(fk, 0) + 1
+        seen = set()
+        for s in steps:
+            op = s.get("op")
+            card = s.get("card")
+            if op == "normal_summon" and card is not None:
+                seen.add(("normal_summon", int(card)))
+            if op in ("activate", "trigger") and card is not None:
+                seen.add((op, int(card)))
+            for k in ("search", "discard", "materials", "targets"):
+                for c in s.get(k) or ():
+                    if c is not None:
+                        seen.add((k, int(c)))
+            for c in s.get("costs") or ():
+                if c.get("cid") is not None:
+                    seen.add(("cost", int(c["cid"])))
+        for role, cid in seen:
+            row = role_sets.setdefault(str(cid), {})
+            row[role] = row.get(role, 0) + 1
         if not st["normal_used"]:
             normal_unused += 1
         for z in ST.ZONES:
@@ -108,6 +134,7 @@ def _aggregate(states, hand0):
         "ops": ops, "normal_unused_states": normal_unused,
         "max_field_count": max_field, "max_hand_count": max_hand,
         "max_grave_count": max_grave, "locks_possible": sorted(locks),
+        "first_steps": first_steps, "role_sets": role_sets,
         "hand_cards_used": sorted(c for c in ever_used if c in set(hand0)),
         "hand_cards_never_used": sorted(c for c in set(hand0)
                                         if c not in ever_used),
@@ -213,7 +240,7 @@ def solve_hand(pool, deck, hand, opts=None, max_depth=12, max_expansions=1500,
                     if prefix_at_start and depth < plen and p2 <= p:
                         continue
                     k = (HS.state_key(ns), p2)
-                    if k in seen:
+                    if k in seen and not o.get("disable_merge"):
                         stats["dedup_merges"] += 1
                         continue
                     if not o.get("disable_dominance"):
@@ -319,6 +346,8 @@ def solve_hand(pool, deck, hand, opts=None, max_depth=12, max_expansions=1500,
         "goal_met": bool(goal_states), "n_goal_states": len(goal_states),
         "aggregate": agg,
         "capability_union": sorted(cap_union),
+        "quick_capability_union": sorted(set().union(*qcaps.values()))
+        if qcaps else [],
         "best_units": best_units,
         "routes": routes,
         "goal_routes": goal_routes,

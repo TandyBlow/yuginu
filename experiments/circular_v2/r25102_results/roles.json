@@ -1,0 +1,3944 @@
+{
+ "cards": {
+  "32864": {
+   "cid": 32864,
+   "name": "第13人的埋葬者",
+   "roles": [
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "used_by_other": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "35699": {
+   "cid": 35699,
+   "name": "秘旋谍-龙卷风",
+   "roles": [
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:no_normal",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:F_keisheng_grave_effect:A_wei_only",
+      "kind": null
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:E_block_both",
+      "kind": null
+     }
+    ],
+    "action_caps": [
+     {
+      "eid": "e1",
+      "kind": "hand_self_summon",
+      "tags": [
+       "grave:banish",
+       "grave:send",
+       "hand:rip",
+       "removal:destroy",
+       "removal:send_grave"
+      ]
+     },
+     {
+      "eid": "e2",
+      "kind": "quick",
+      "tags": [
+       "removal:destroy"
+      ]
+     }
+    ],
+    "quick_actions": [
+     "e2"
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "protection_terminal": []
+   }
+  },
+  "487395": {
+   "cid": 487395,
+   "name": "水精灵",
+   "roles": [
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "used_by_other": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "549481": {
+   "cid": 549481,
+   "name": "硬毛鼠",
+   "roles": [
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "used_by_other": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "732302": {
+   "cid": 732302,
+   "name": "骷髅寺院",
+   "roles": [
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_wei",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "hand"
+     },
+     {
+      "source": "P4:single_keisheng_self_discard",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "used_by_other": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "756652": {
+   "cid": 756652,
+   "name": "多隆",
+   "roles": [
+    "hand_cost_or_fodder",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "1184620": {
+   "cid": 1184620,
+   "name": "魔物狩人",
+   "roles": [
+    "hand_cost_or_fodder",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "1761063": {
+   "cid": 1761063,
+   "name": "猫妖精",
+   "roles": [
+    "hand_cost_or_fodder",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "1784619": {
+   "cid": 1784619,
+   "name": "荒野盗龙",
+   "roles": [
+    "hand_cost_or_fodder",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "2463794": {
+   "cid": 2463794,
+   "name": "刻魔的镇魂棺",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "verified_routes",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "kind": null
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "kind": null
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "grave"
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P3:J_natural_five:A_wei_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:B_lurrie_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:C_both_free",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:no_normal",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:forbid_hand_card",
+      "tag": "protect:destroy"
+     }
+    ],
+    "quick_actions": [
+     "e1"
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": []
+   }
+  },
+  "3557275": {
+   "cid": 3557275,
+   "name": "白尘妖",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "kind": null
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:E_block_both",
+      "kind": null
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:prefix_wei",
+      "kind": null
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:no_extra",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:C_both_free",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "14558127": {
+   "cid": 14558127,
+   "name": "灰流丽",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:H_keisheng_handtrap:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:H_keisheng_handtrap:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:no_extra",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:H_keisheng_handtrap:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:forbid_hand_card",
+      "zone": "hand"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:C_both_free",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "19000848": {
+   "cid": 19000848,
+   "name": "夜明之光 布幽",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "grave"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:no_normal",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P4:buuy_in_hand",
+      "op": "trigger",
+      "effect": "e2",
+      "first": false
+     }
+    ],
+    "action_caps": [
+     {
+      "eid": "e1",
+      "kind": "ignition",
+      "tags": [
+       "negate:effect",
+       "protect:destroy",
+       "value:followup",
+       "value:next_turn",
+       "value:recycle"
+      ]
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "quick_actions": []
+   }
+  },
+  "27204312": {
+   "cid": 27204312,
+   "name": "原始生命态衍生物",
+   "roles": [
+    "hand_cost_or_fodder",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "P9:L:nibiru",
+      "zone": "field"
+     },
+     {
+      "source": "P9:W:nibiru",
+      "zone": "field"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P9:W:nibiru",
+      "kind": null
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "used_by_other": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "sustain_terminal": [],
+    "quick_actions": []
+   }
+  },
+  "28143384": {
+   "cid": 28143384,
+   "name": "大气吸收者",
+   "roles": [
+    "self_effect_participant",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "self_actions": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "field"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "field"
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P4:buuy_in_hand",
+      "tag": "protect:destroy"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "used_by_other": [],
+    "hand_cost": [],
+    "quick_actions": [],
+    "action_caps": []
+   }
+  },
+  "28803166": {
+   "cid": 28803166,
+   "name": "红泪之魔 落泪",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "verified_routes",
+      "role": "targets",
+      "card": 2463794,
+      "effect": "e1"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "targets",
+      "card": 2463794,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:G_keisheng_independent_starter:A_wei_only",
+      "kind": null
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:E_block_both",
+      "kind": null
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:prefix_wei",
+      "kind": null
+     },
+     {
+      "source": "P9:WL:ghost_ogre",
+      "kind": null
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P3:J_natural_five:A_wei_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:no_extra",
+      "tag": "protect:destroy"
+     }
+    ],
+    "action_caps": [
+     {
+      "eid": "e3",
+      "kind": "quick",
+      "tags": [
+       "grave:bounce",
+       "value:followup"
+      ]
+     }
+    ],
+    "quick_actions": [
+     "e3"
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": []
+   }
+  },
+  "33746252": {
+   "cid": 33746252,
+   "name": "威光魔人",
+   "roles": [
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "role": "targets",
+      "card": 46640168,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "kind": null
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "kind": null
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_wei",
+      "kind": null
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_lurrie",
+      "zone": "grave"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:forbid_hand_card",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_lurrie",
+      "zone": "grave"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "self_actions": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "40159926": {
+   "cid": 40159926,
+   "name": "镜子共鸣者",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "role": "targets",
+      "card": 28143384,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:E_block_both",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:A_wei_only",
+      "zone": "grave"
+     }
+    ],
+    "action_caps": [
+     {
+      "eid": "e1",
+      "kind": "ignition",
+      "tags": [
+       "grave:banish",
+       "hand:rip",
+       "value:followup"
+      ]
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "quick_actions": []
+   }
+  },
+  "46640168": {
+   "cid": 46640168,
+   "name": "刻魔 落泪之日",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "kind": null
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:B_lurrie_only",
+      "kind": null
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:C_both_free",
+      "kind": null
+     },
+     {
+      "source": "P9:WL:ash",
+      "kind": null
+     },
+     {
+      "source": "P9:WL:ghost_belle",
+      "kind": null
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P3:J_natural_five:B_lurrie_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:C_both_free",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:no_normal",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:forbid_hand_card",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P4:buuy_in_hand",
+      "tag": "protect:destroy"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "quick_actions": [],
+    "action_caps": []
+   }
+  },
+  "49867899": {
+   "cid": 49867899,
+   "name": "刻魔的大圣棺",
+   "roles": [
+    "one_card_or_first_action_candidate",
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "material",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "field"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "field"
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:G_keisheng_independent_starter:no_normal",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "P9:L:veiler",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P9:W:veiler",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "P9:W:veiler",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P9:W:imperm",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "P9:W:imperm",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P9:W:dd_crow",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "P9:W:ghost_belle",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P4:buuy_in_hand",
+      "tag": "protect:destroy"
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "quick_actions": [],
+    "action_caps": []
+   }
+  },
+  "60764609": {
+   "cid": 60764609,
+   "name": "刻印群魔的刻魔锻冶师",
+   "roles": [
+    "one_card_or_first_action_candidate",
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "interference_capability",
+    "terminal_presence"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "verified_routes",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 49867899,
+      "effect": null
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "activate",
+      "effect": "e3",
+      "first": false
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P3:J_natural_five:A_wei_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:E_block_both",
+      "tag": "protect:destroy"
+     }
+    ],
+    "action_caps": [
+     {
+      "eid": "e2",
+      "kind": "ignition",
+      "tags": [
+       "grave:send"
+      ]
+     }
+    ],
+    "never_used_in_hand": [],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "quick_actions": []
+   }
+  },
+  "71593652": {
+   "cid": 71593652,
+   "name": "天国之乱",
+   "roles": [
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "sustain_or_next_turn_resource",
+    "terminal_presence",
+    "conditional_brick_under_budget"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:no_normal",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     },
+     {
+      "source": "P4:buuy_in_hand",
+      "role": "search",
+      "card": 19000848,
+      "effect": "e2"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:B_lurrie_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P4:buuy_in_hand",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:E_block_both",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:no_normal",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "zone": "hand"
+     },
+     {
+      "source": "P4:buuy_in_hand",
+      "zone": "hand"
+     }
+    ],
+    "never_used_in_hand": [
+     {
+      "source": "P6:natural_hand",
+      "status": "EXHAUSTED_COMPLETE"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P9:WL:dd_crow",
+      "op": "activate",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "interruption_new_use": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "96576187": {
+   "cid": 96576187,
+   "name": "光道恶魔 魏丝",
+   "roles": [
+    "one_card_or_first_action_candidate",
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "sustain_or_next_turn_resource",
+    "terminal_presence",
+    "post_interruption_alternative"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "verified_routes",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 98567237,
+      "effect": "e2"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "hand"
+     },
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "zone": "hand"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "op": "normal_summon",
+      "effect": null,
+      "first": false
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:F_keisheng_grave_effect:prefix_wei",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:prefix_wei",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "P3:E_keisheng_self_special:prefix_wei",
+      "kind": null
+     },
+     {
+      "source": "P3:H_keisheng_handtrap:prefix_wei",
+      "kind": null
+     }
+    ],
+    "interruption_new_use": [
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 1
+     },
+     {
+      "source": "P9:W:ash",
+      "window": 0
+     },
+     {
+      "source": "P9:W:ash",
+      "window": 1
+     },
+     {
+      "source": "P9:W:ash",
+      "window": 2
+     },
+     {
+      "source": "P9:W:veiler",
+      "window": 0
+     },
+     {
+      "source": "P9:W:veiler",
+      "window": 1
+     },
+     {
+      "source": "P9:W:veiler",
+      "window": 2
+     }
+    ],
+    "never_used_in_hand": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  },
+  "97651498": {
+   "cid": 97651498,
+   "name": "魔轰神 路里",
+   "roles": [
+    "one_card_or_first_action_candidate",
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "hand_cost_or_fodder",
+    "material",
+    "normal_summon_used",
+    "protection_capability",
+    "sustain_or_next_turn_resource",
+    "terminal_presence",
+    "post_interruption_alternative"
+   ],
+   "evidence": {
+    "used_by_other": [
+     {
+      "source": "verified_routes",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "verified_routes",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "verified_routes",
+      "role": "materials",
+      "card": 49867899,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "discard",
+      "card": 98567237,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "role": "materials",
+      "card": 2463794,
+      "effect": null
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "role": "search",
+      "card": 98567237,
+      "effect": "e1"
+     }
+    ],
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "op": "trigger",
+      "effect": "e1",
+      "first": false
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:no_extra",
+      "zone": "field"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_normal",
+      "zone": "grave"
+     }
+    ],
+    "hand_cost": [
+     {
+      "source": "verified_routes",
+      "kind": null
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "kind": null
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "kind": null
+     },
+     {
+      "source": "P3:A_one_keisheng:no_normal",
+      "kind": null
+     },
+     {
+      "source": "P3:A_one_keisheng:forbid_hand_card",
+      "kind": null
+     },
+     {
+      "source": "P3:A_one_keisheng:prefix_lurrie",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "kind": null
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "kind": null
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_normal",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:prefix_lurrie",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:D_keisheng_normal_summon_lf:B_lurrie_only",
+      "zone": "grave"
+     }
+    ],
+    "protection_terminal": [
+     {
+      "source": "P3:J_natural_five:B_lurrie_only",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:C_both_free",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:no_normal",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:no_extra",
+      "tag": "protect:destroy"
+     },
+     {
+      "source": "P3:J_natural_five:forbid_hand_card",
+      "tag": "protect:destroy"
+     }
+    ],
+    "interruption_new_use": [
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 1
+     },
+     {
+      "source": "P9:L:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:L:maxx_c",
+      "window": 1
+     }
+    ],
+    "never_used_in_hand": [],
+    "quick_actions": [],
+    "action_caps": []
+   }
+  },
+  "98567237": {
+   "cid": 98567237,
+   "name": "刻魔的咏圣",
+   "roles": [
+    "one_card_or_first_action_candidate",
+    "self_effect_participant",
+    "deck_required_target_or_material",
+    "sustain_or_next_turn_resource",
+    "terminal_presence",
+    "post_interruption_alternative"
+   ],
+   "evidence": {
+    "self_actions": [
+     {
+      "source": "verified_routes",
+      "op": "activate",
+      "effect": "e1",
+      "first": true
+     },
+     {
+      "source": "verified_routes",
+      "op": "activate",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": true
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "activate",
+      "effect": "e1",
+      "first": true
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "op": "activate",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "activate",
+      "effect": "e1",
+      "first": true
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "op": "activate",
+      "effect": "e2",
+      "first": false
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "op": "activate",
+      "effect": "e1",
+      "first": true
+     }
+    ],
+    "terminal_zone": [
+     {
+      "source": "verified_routes",
+      "zone": "banished"
+     },
+     {
+      "source": "verified_routes",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:A_wei_only",
+      "zone": "hand"
+     },
+     {
+      "source": "P3:A_one_keisheng:B_lurrie_only",
+      "zone": "banished"
+     },
+     {
+      "source": "P3:A_one_keisheng:C_both_free",
+      "zone": "banished"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:A_one_keisheng:E_block_both",
+      "zone": "hand"
+     }
+    ],
+    "sustain_terminal": [
+     {
+      "source": "P3:B_keisheng_any_hand:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:C_both_free",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:E_block_both",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:B_keisheng_any_hand:forbid_hand_card",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:A_wei_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "zone": "grave"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:C_both_free",
+      "zone": "grave"
+     }
+    ],
+    "used_by_other": [
+     {
+      "source": "P3:C_keisheng_light_fiend:B_lurrie_only",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:C_keisheng_light_fiend:no_extra",
+      "role": "search",
+      "card": 60764609,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:no_normal",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:no_extra",
+      "role": "search",
+      "card": 60764609,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:E_keisheng_self_special:prefix_lurrie",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:B_lurrie_only",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:C_both_free",
+      "role": "targets",
+      "card": 28803166,
+      "effect": "e1"
+     },
+     {
+      "source": "P3:G_keisheng_independent_starter:no_extra",
+      "role": "search",
+      "card": 60764609,
+      "effect": "e1"
+     }
+    ],
+    "interruption_new_use": [
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:WL:maxx_c",
+      "window": 1
+     },
+     {
+      "source": "P9:L:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:L:maxx_c",
+      "window": 1
+     },
+     {
+      "source": "P9:W:maxx_c",
+      "window": 0
+     },
+     {
+      "source": "P9:W:maxx_c",
+      "window": 1
+     }
+    ],
+    "never_used_in_hand": [],
+    "hand_cost": [],
+    "protection_terminal": [],
+    "action_caps": [],
+    "quick_actions": []
+   }
+  }
+ },
+ "note": "标签由具体手牌/路线/干扰结果推出；不作强度排序；conditional_brick 仅表示预算内该上手样本未使用。"
+}

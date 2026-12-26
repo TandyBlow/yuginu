@@ -1,0 +1,190 @@
+{
+ "started": "2026-12-26 20:05:56",
+ "config": {
+  "w": 6,
+  "cmp_exp": 1000,
+  "cf_exp": 600,
+  "p5_exp": 70,
+  "int_exp": 450
+ },
+ "steps": [
+  {
+   "step": "p0",
+   "module": "experiments.circular_v2.r25102.p0_audit",
+   "args": [],
+   "rc": 0,
+   "seconds": 0.18
+  },
+  {
+   "step": "compare",
+   "module": "experiments.circular_v2.r25102.compare_routes",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "1000"
+   ],
+   "rc": 0,
+   "seconds": 51.49
+  },
+  {
+   "step": "counterfactual",
+   "module": "experiments.circular_v2.r25102.counterfactual",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "600",
+    "--engine-verify"
+   ],
+   "rc": 0,
+   "seconds": 54.78
+  },
+  {
+   "step": "target_in_hand",
+   "module": "experiments.circular_v2.r25102.target_in_hand",
+   "args": [
+    "--workers",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 5.08
+  },
+  {
+   "step": "reallocation",
+   "module": "experiments.circular_v2.r25102.reallocation",
+   "args": [
+    "--workers",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 15.13
+  },
+  {
+   "step": "demand",
+   "module": "experiments.circular_v2.r25102.demand",
+   "args": [
+    "--expansions",
+    "9000",
+    "--time-limit",
+    "60",
+    "--engine-verify"
+   ],
+   "rc": 0,
+   "seconds": 41.97
+  },
+  {
+   "step": "component_hands",
+   "module": "experiments.circular_v2.r25102.component_hands",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "70",
+    "--time-limit",
+    "1.0",
+    "--route-cap",
+    "1"
+   ],
+   "rc": 0,
+   "seconds": 96.32
+  },
+  {
+   "step": "interrupt",
+   "module": "experiments.circular_v2.r25102.interrupt",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "450",
+    "--time-limit",
+    "10",
+    "--rebuild-routes"
+   ],
+   "rc": 0,
+   "seconds": 114.74
+  },
+  {
+   "step": "brick",
+   "module": "experiments.circular_v2.r25102.brick",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "350",
+    "--time-limit",
+    "8"
+   ],
+   "rc": 0,
+   "seconds": 24.23
+  },
+  {
+   "step": "virtual",
+   "module": "experiments.circular_v2.r25102.virtual_validation",
+   "args": [],
+   "rc": 0,
+   "seconds": 0.07
+  },
+  {
+   "step": "terminal_capability",
+   "module": "experiments.circular_v2.r25102.terminal_capability",
+   "args": [],
+   "rc": 0,
+   "seconds": 0.05
+  },
+  {
+   "step": "count_prep",
+   "module": "experiments.circular_v2.r25102.count_prep",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "300",
+    "--time-limit",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 23.25
+  },
+  {
+   "step": "performance",
+   "module": "experiments.circular_v2.r25102.performance",
+   "args": [
+    "--workers",
+    "6"
+   ],
+   "rc": 0,
+   "seconds": 73.06
+  },
+  {
+   "step": "generalize",
+   "module": "experiments.circular_v2.r25102.generalize",
+   "args": [
+    "--workers",
+    "6",
+    "--expansions",
+    "260",
+    "--time-limit",
+    "7"
+   ],
+   "rc": 0,
+   "seconds": 33.5
+  },
+  {
+   "step": "roles",
+   "module": "experiments.circular_v2.r25102.roles",
+   "args": [],
+   "rc": 0,
+   "seconds": 0.21
+  },
+  {
+   "step": "reports",
+   "module": "experiments.circular_v2.r25102.reports",
+   "args": [],
+   "rc": 0,
+   "seconds": 0.29
+  }
+ ],
+ "seconds": 534.34,
+ "failed": 0
+}

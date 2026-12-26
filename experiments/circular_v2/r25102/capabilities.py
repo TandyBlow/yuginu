@@ -51,8 +51,17 @@ def _opp_facing(txt, act):
     return False
 
 
-def classify_action(pool, cid, act):
+def act_text(act):
     txt = act.get("text") or ""
+    if act.get("tkind") or str(act.get("kind") or "").startswith("trigger"):
+        from experiments.circular_v2.r25101 import formal_triggers as FT
+        evs = tuple(sorted(set(act.get("events") or ())))
+        return FT.trigger_clause(txt, evs)
+    return txt
+
+
+def classify_action(pool, cid, act):
+    txt = act_text(act)
     ops = {m.get("op") for m in act.get("moves") or ()}
     tags = set()
     opp = _opp_facing(txt, act)
@@ -269,7 +278,7 @@ def static_rows(pool, st):
 
 
 def _effect_row(pool, cid, act, src, legal_keys, st, opts, status=None):
-    txt = act.get("text") or ""
+    txt = act_text(act)
     tags = classify_action(pool, cid, act)
     opp = _opp_facing(txt, act)
     f = pool.feat(cid)
@@ -331,8 +340,43 @@ def terminal_profile(pool, st, opts, include_potential=True):
                 "target_count": r["target_count"],
                 "conditional": bool(r.get("conditional"))})
     comp = {}
+    beh = {}
     for r in rows:
         comp.setdefault(r["cid"], []).append("%s:%s" % (r["eid"], r["zone"]))
+        rel = [t for t in r["tags"] if t.startswith(tag_prefixes)]
+        if not rel:
+            continue
+        key = r["hopt"] or "no-hopt:%d:%s" % (r["cid"], r["eid"])
+        b = beh.setdefault(key, {
+            "tags": set(), "statuses": set(), "cids": set(),
+            "zones": set(), "timing": r["timing"],
+            "requires_opponent_window": r["requires_opponent_window"]})
+        b["tags"] |= set(rel)
+        b["statuses"].add(r.get("status"))
+        b["cids"].add(r["cid"])
+        b["zones"].add(r["zone"])
+    behavior = {"legal_now": 0, "conditional": 0, "static": 0,
+                "shared_key_groups": [], "keys": {}}
+    for key, b in sorted(beh.items()):
+        sts = b["statuses"]
+        if "legal_now" in sts or "pending" in sts:
+            behavior["legal_now"] += 1
+            kind = "legal_now"
+        elif "static" in sts:
+            behavior["static"] += 1
+            kind = "static"
+        else:
+            behavior["conditional"] += 1
+            kind = "conditional"
+        rowb = {"kind": kind, "tags": sorted(b["tags"]),
+                "cids": sorted(b["cids"]), "zones": sorted(b["zones"]),
+                "timing": b["timing"],
+                "requires_opponent_window": b["requires_opponent_window"]}
+        behavior["keys"][key] = rowb
+        if len(b["tags"]) > 1 or len(b["cids"]) > 1:
+            behavior["shared_key_groups"].append({"key": key, **rowb})
+    behavior["total"] = behavior["legal_now"] + behavior["conditional"] + \
+        behavior["static"]
     competition = [
         {"cid": cid, "name": pool.feat(cid)["name"], "uses": sorted(set(u))}
         for cid, u in sorted(comp.items()) if len(set(u)) > 1]
@@ -346,6 +390,7 @@ def terminal_profile(pool, st, opts, include_potential=True):
         "legal_units": legal_units,
         "conditional_units": cond_units,
         "unit_details": details,
+        "behavior_units": behavior,
         "competition": competition,
         "field_atk_sum": atk,
         "battle_lethal_vs_8000": bool(atk >= 8000),
@@ -375,6 +420,7 @@ def state_capability_set(pool, st, opts):
 
 
 _STATIC = {}
+_STATIC_STATS = {"hits": 0, "misses": 0}
 
 _ZONE_UP = {"hand": "HAND", "field": "MZONE", "grave": "GRAVE",
             "banished": "REMOVED", "szone": "SZONE"}
@@ -383,7 +429,9 @@ _ZONE_UP = {"hand": "HAND", "field": "MZONE", "grave": "GRAVE",
 def static_card_caps(pool, cid):
     key = (id(pool.base) if hasattr(pool, "base") else id(pool), int(cid))
     if key in _STATIC:
+        _STATIC_STATS["hits"] += 1
         return _STATIC[key]
+    _STATIC_STATS["misses"] += 1
     out = []
     for act in pool.actions(int(cid)):
         if act.get("tkind") == "unsupported_trigger":
@@ -400,8 +448,8 @@ def static_card_caps(pool, cid):
             "tags": tags, "hopt": _hopt_key(act),
             "hopt_n": int(act.get("hopt_n") or 99),
             "external": act.get("external"),
-            "timing": _timing(act, act.get("text") or ""),
-            "opponent_facing": _opp_facing(act.get("text") or "", act),
+            "timing": _timing(act, act_text(act)),
+            "opponent_facing": _opp_facing(act_text(act), act),
             "requires_window": bool(act.get("external") or
                                     act.get("tkind") == "event" or
                                     act.get("kind") in ("quick",
