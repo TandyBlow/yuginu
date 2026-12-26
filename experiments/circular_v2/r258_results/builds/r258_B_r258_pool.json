@@ -1,0 +1,6417 @@
+{
+ "schema": "r258_build_v1",
+ "ok": true,
+ "name": "r258_B_r258_pool",
+ "mode": "B",
+ "opponent": "none",
+ "envs": [],
+ "args": {
+  "pool": "r258_pool",
+  "main_size": 40,
+  "extra_limit": 15,
+  "copy_limit": 3,
+  "seed": 258,
+  "max_evals": 130,
+  "max_iters": 6,
+  "samples": 100
+ },
+ "main_counts": {
+  "3723262": 3,
+  "9742784": 2,
+  "13090893": 2,
+  "13173832": 1,
+  "14025912": 1,
+  "17946349": 2,
+  "24508238": 1,
+  "36521307": 3,
+  "37617348": 2,
+  "38267552": 2,
+  "38339996": 3,
+  "43839002": 2,
+  "53577438": 2,
+  "57160136": 1,
+  "59778096": 1,
+  "65037172": 1,
+  "67750322": 3,
+  "73642296": 2,
+  "87804365": 2,
+  "89743495": 2,
+  "91269402": 2
+ },
+ "extra_counts": {
+  "9608555": 1,
+  "21065189": 1,
+  "58720904": 1,
+  "61399402": 1,
+  "80796456": 1,
+  "85692042": 1,
+  "93777634": 1,
+  "95169481": 1
+ },
+ "vec": {
+  "startup": 0.619624685414159,
+  "any": 0.6204103901472322,
+  "routes": 4.043526826421563,
+  "handtrap": 0.7417797352007878,
+  "handtrap2": 0.31141262720210083,
+  "robust": 0.0,
+  "caps": 1.3517464833254307,
+  "extra_used": 2.4335995914943283,
+  "dup": 0.27383253699043175,
+  "no_tactic": 0.3795896098527678,
+  "usable_ht": 0.5771236823868403,
+  "usable_ht2": 0.15424736477368056,
+  "usable_distinct": 0.11701833412359729,
+  "usable_any": 0.8506401137980085,
+  "usable_any2": 0.4772403982930299,
+  "usable_any_distinct": 0.42573038625670206,
+  "negate": 0.5066442961179803,
+  "destroy": 0.0,
+  "banish": 0.125,
+  "gy_disruption": 0.5771236823868403,
+  "lock": 0.0,
+  "self_special": 0.5771236823868403,
+  "draw": 0.0,
+  "traps_from_hand": 0.0,
+  "success_generic": 0.9431871862994121
+ },
+ "best_eval": {
+  "main": {
+   "3723262": 3,
+   "9742784": 2,
+   "13090893": 2,
+   "13173832": 1,
+   "14025912": 1,
+   "17946349": 2,
+   "24508238": 1,
+   "36521307": 3,
+   "37617348": 2,
+   "38267552": 2,
+   "38339996": 3,
+   "43839002": 2,
+   "53577438": 2,
+   "57160136": 1,
+   "59778096": 1,
+   "65037172": 1,
+   "67750322": 3,
+   "73642296": 2,
+   "87804365": 2,
+   "89743495": 2,
+   "91269402": 2
+  },
+  "extra": {
+   "9608555": 1,
+   "21065189": 1,
+   "58720904": 1,
+   "61399402": 1,
+   "80796456": 1,
+   "85692042": 1,
+   "93777634": 1,
+   "95169481": 1
+  },
+  "vec": {
+   "startup": 0.619624685414159,
+   "any": 0.6204103901472322,
+   "routes": 4.043526826421563,
+   "handtrap": 0.7417797352007878,
+   "handtrap2": 0.31141262720210083,
+   "robust": 0.0,
+   "caps": 1.3517464833254307,
+   "extra_used": 2.4335995914943283,
+   "dup": 0.27383253699043175,
+   "no_tactic": 0.3795896098527678,
+   "usable_ht": 0.5771236823868403,
+   "usable_ht2": 0.15424736477368056,
+   "usable_distinct": 0.11701833412359729,
+   "usable_any": 0.8506401137980085,
+   "usable_any2": 0.4772403982930299,
+   "usable_any_distinct": 0.42573038625670206,
+   "negate": 0.5066442961179803,
+   "destroy": 0.0,
+   "banish": 0.125,
+   "gy_disruption": 0.5771236823868403,
+   "lock": 0.0,
+   "self_special": 0.5771236823868403,
+   "draw": 0.0,
+   "traps_from_hand": 0.0,
+   "success_generic": 0.9431871862994121
+  },
+  "key": null,
+  "generic": {
+   "usable_ht": {
+    "numerator": 379752,
+    "denominator": 658008,
+    "probability": 0.5771236823868403
+   },
+   "usable_ht2": {
+    "numerator": 101496,
+    "denominator": 658008,
+    "probability": 0.15424736477368056
+   },
+   "usable_distinct": {
+    "numerator": 76999,
+    "denominator": 658008,
+    "probability": 0.11701833412359729
+   },
+   "usable_any": {
+    "numerator": 559728,
+    "denominator": 658008,
+    "probability": 0.8506401137980085
+   },
+   "usable_any2": {
+    "numerator": 314028,
+    "denominator": 658008,
+    "probability": 0.4772403982930299
+   },
+   "usable_any_distinct": {
+    "numerator": 280134,
+    "denominator": 658008,
+    "probability": 0.42573038625670206
+   },
+   "n_usable_copies": 6,
+   "n_usable_any_copies": 12,
+   "n_handtrap_copies": 16,
+   "rows": {
+    "9742784": {
+     "cid": 9742784,
+     "supported": false,
+     "interference": false,
+     "indirect": false,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "count": 2
+    },
+    "24508238": {
+     "cid": 24508238,
+     "supported": true,
+     "interference": true,
+     "indirect": false,
+     "categories": [
+      "banish",
+      "gy_disruption"
+     ],
+     "count": 1
+    },
+    "36521307": {
+     "cid": 36521307,
+     "supported": true,
+     "interference": false,
+     "indirect": true,
+     "categories": [
+      "self_special_or_indirect"
+     ],
+     "count": 3
+    },
+    "38339996": {
+     "cid": 38339996,
+     "supported": true,
+     "interference": false,
+     "indirect": true,
+     "categories": [
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "count": 3
+    },
+    "67750322": {
+     "cid": 67750322,
+     "supported": true,
+     "interference": true,
+     "indirect": false,
+     "categories": [
+      "hand_activation_effect_negate",
+      "gy_disruption"
+     ],
+     "count": 3
+    },
+    "73642296": {
+     "cid": 73642296,
+     "supported": true,
+     "interference": true,
+     "indirect": false,
+     "categories": [
+      "hand_activation_negate_activation",
+      "gy_disruption"
+     ],
+     "count": 2
+    },
+    "89743495": {
+     "cid": 89743495,
+     "supported": true,
+     "interference": false,
+     "indirect": false,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "count": 2
+    }
+   },
+   "negate": {
+    "numerator": 333376,
+    "denominator": 658008,
+    "probability": 0.5066442961179803
+   },
+   "negate_cids": [
+    67750322,
+    73642296
+   ],
+   "destroy": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "destroy_cids": [],
+   "banish": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "banish_cids": [
+    24508238
+   ],
+   "gy_disruption": {
+    "numerator": 379752,
+    "denominator": 658008,
+    "probability": 0.5771236823868403
+   },
+   "gy_disruption_cids": [
+    24508238,
+    67750322,
+    73642296
+   ],
+   "lock": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "lock_cids": [],
+   "self_special": {
+    "numerator": 379752,
+    "denominator": 658008,
+    "probability": 0.5771236823868403
+   },
+   "self_special_cids": [
+    36521307,
+    38339996
+   ],
+   "draw": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "draw_cids": [],
+   "traps_from_hand": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "traps_from_hand_cids": []
+  },
+  "result_summary": {
+   "A": {
+    "prob_any_tactic": 0.6204103901472322,
+    "any_num": 408235,
+    "prob_any_startup": 0.619624685414159,
+    "startup_num": 407718,
+    "prob_one_card": 0.0,
+    "prob_pseudo_one": 0.12494528941897363,
+    "prob_two_card": 0.5524628879892037,
+    "prob_three_card": 0.0,
+    "prob_multi_card": 0.0,
+    "prob_joint_no_single": 0.49467939599518546,
+    "joint_no_single_num": 325503,
+    "prob_no_tactic": 0.3795896098527678,
+    "prob_hand_sat_deck_missing": 0.002541002541002541,
+    "any_category": {
+     "pseudo_one": 0.12494528941897363,
+     "two_card": 0.5532820269662375
+    },
+    "startup_category": {
+     "pseudo_one": 0.12494528941897363,
+     "two_card": 0.5524628879892037
+    }
+   },
+   "B": {
+    "capability_prob": {
+     "deck_summon": 0.3262194380615433,
+     "normal_summon": 0.30419994893679103,
+     "search": 0.41712714739030526,
+     "xyz_summon": 0.30419994893679103
+    },
+    "capability_weight": {
+     "deck_summon": 214655,
+     "normal_summon": 200166,
+     "search": 274473,
+     "xyz_summon": 200166
+    },
+    "expected_distinct_capabilities": 1.3517464833254307,
+    "expected_routes": 4.043526826421563,
+    "prob_multi_route": 0.55283066467277,
+    "route_histogram": {
+     "1": 0.06757972547446231,
+     "2": 0.02700727042832306,
+     "3": 0.008056133056133057,
+     "4": 0.08356129408760987,
+     "5": 0.014288580078053762,
+     "6": 0.08545792756319072,
+     "7": 0.006027282343071817,
+     "8": 0.2266978516978517,
+     "9": 0.024628879892037787,
+     "10": 0.07710544552649816
+    }
+   },
+   "D": {
+    "total_copies": 9,
+    "distinct_names": 4,
+    "cards": [
+     {
+      "cid": 24508238,
+      "name": "D.D.乌鸦",
+      "count": 1
+     },
+     {
+      "cid": 38339996,
+      "name": "救援ACE队 脉冲灭火员",
+      "count": 3
+     },
+     {
+      "cid": 67750322,
+      "name": "骷髅大王",
+      "count": 3
+     },
+     {
+      "cid": 73642296,
+      "name": "屋敷童",
+      "count": 2
+     }
+    ],
+    "prob_at_least_one": 0.7417797352007878,
+    "prob_at_least_two": 0.31141262720210083,
+    "prob_two_distinct_names": 0.2621807029701767,
+    "expected_copies": 1.125,
+    "at_least_one_num": 488097,
+    "two_distinct_num": 172517,
+    "event_type_union": [],
+    "prob_usable_ht": 0.7417797352007878
+   }
+  }
+ },
+ "env_eval": null,
+ "report": {
+  "decklist": "# Main Deck (40)\n3 x 3723262 男巫@火灵天星\n3 x 36521307 斩机 圆武\n3 x 38339996 救援ACE队 脉冲灭火员\n3 x 67750322 骷髅大王\n2 x 9742784 喷气同调士\n2 x 13090893 网格扫除机\n2 x 17946349 斩机 径武\n2 x 37617348 救援ACE队 消防栓\n2 x 38267552 梦魔镜的黑骑士-卢甫斯\n2 x 43839002 电脑网后门\n2 x 53577438 斩机 纳布拉\n2 x 73642296 屋敷童\n2 x 87804365 斩机超阶乘\n2 x 89743495 斩机 除武\n2 x 91269402 电子界信标\n1 x 13173832 转生炎兽 狼獾\n1 x 14025912 斩机方程式\n1 x 24508238 D.D.乌鸦\n1 x 57160136 电脑网挖矿\n1 x 59778096 星遗物的选托\n1 x 65037172 电子界贤者\n\n# Extra Deck (8)\n1 x 9608555 转生炎兽 烈焰龙\n1 x 21065189 防火超限龙\n1 x 58720904 挂起事务鲸\n1 x 61399402 光龙王@火灵天星\n1 x 80796456 No.70 大罪蛛\n1 x 85692042 块斩机 算子达朗贝尔\n1 x 93777634 No.39 希望皇 霍普·升腾\n1 x 95169481 恐牙狼 钻石恐狼\n",
+  "main_card_rows": {
+   "3723262": {
+    "count": 3,
+    "name": "男巫@火灵天星",
+    "tactic_roles": [
+     {
+      "tactic": "4e44284cd718c833",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-81e6632f58ec",
+      "zone": "H",
+      "kind": "match",
+      "category": "pseudo_one"
+     },
+     {
+      "tactic": "r256-81e6632f58ec",
+      "zone": "D",
+      "kind": "named",
+      "category": "pseudo_one"
+     },
+     {
+      "tactic": "r256-c844c3affe0d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-293d2695de36",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 3723262,
+     "name": "男巫@火灵天星",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "grave",
+      "hand",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [
+       "end"
+      ],
+      "events": [],
+      "conditions": [
+       "external_trigger"
+      ]
+     },
+     "opponent_event_conditions": [],
+     "target_scope": {
+      "zones": [
+       "grave",
+       "mzone"
+      ],
+      "opponent_hint": true,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ],
+         "attr_groups": [
+          {
+           "names": [
+            "ATTRIBUTE_DARK"
+           ],
+           "bits": 32
+          }
+         ]
+        }
+       },
+       {
+        "kind": "target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {}
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "3723262",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": true,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "lock",
+      "self_special_or_indirect",
+      "own_turn_only_hand_effect"
+     ],
+     "interference_effect": true,
+     "indirect_interference": true,
+     "opponent_ability_change": [
+      "lock"
+     ],
+     "own_benefit": [],
+     "duration": [
+      "phase+phase_end"
+     ],
+     "self_locks": [
+      {
+       "card": 3723262,
+       "effect": "e1@spop",
+       "kind": "cannot_special_summon",
+       "code": "EFFECT_CANNOT_SPECIAL_SUMMON",
+       "fn_name": "s.splimit",
+       "fn": {
+        "node": "FunctionDef",
+        "span": 69,
+        "params": [
+         "e",
+         "c"
+        ],
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "ReturnStep",
+           "span": 70,
+           "values": [
+            {
+             "node": "UnOp",
+             "op": "not",
+             "operand": {
+              "node": "Invoke",
+              "rt_det": true,
+              "obj": {
+               "node": "Name",
+               "id": "c"
+              },
+              "method": "IsRace",
+              "args": [
+               {
+                "node": "ConstRef",
+                "name": "RACE_CYBERSE"
+               }
+              ]
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "role": "handler"
+       },
+       "turn": true,
+       "serial": true,
+       "span": 60,
+       "owner_effect": "e1",
+       "resolved_on_action": true
+      }
+     ],
+     "needed_other_hand": [
+      {
+       "kind": "require",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ],
+        "attr_groups": [
+         {
+          "names": [
+           "ATTRIBUTE_DARK"
+          ],
+          "bits": 32
+         }
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 3453,
+      "actions": 2,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "9742784": {
+    "count": 2,
+    "name": "喷气同调士",
+    "tactic_roles": [
+     {
+      "tactic": "r256-f22dcc5f2390",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad47c9155636",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 9742784,
+     "name": "喷气同调士",
+     "type": 4129,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "grave",
+      "hand",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [],
+      "events": [
+       "be_material",
+       "event_be_material"
+      ],
+      "conditions": [
+       "self_trigger",
+       "sent_to_grave",
+       "trigger",
+       "used_as_material"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_be_material"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          67
+         ],
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "type_groups": [
+          {
+           "mask": 1,
+           "names": [
+            "TYPE_MONSTER"
+           ],
+           "all": false
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "discard",
+       "zones": [
+        "HAND"
+       ],
+       "self": false,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "9742784",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_redirect"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         67
+        ],
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ]
+       }
+      },
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 2397,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "13090893": {
+    "count": 2,
+    "name": "网格扫除机",
+    "tactic_roles": [
+     {
+      "tactic": "c7c0639bf6e20348",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "265acb64a083b1e1",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "b8cbf10fd7e5a45d",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "a25bb733672cd88d",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "e925e64756af9de7",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 13090893,
+     "name": "网格扫除机",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "grave",
+      "hand"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [],
+      "events": [],
+      "conditions": []
+     },
+     "opponent_event_conditions": [],
+     "target_scope": {
+      "zones": [
+       "mzone",
+       "szone"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "mzone",
+         "szone"
+        ],
+        "self": false,
+        "filter": {}
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "13090893",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": true,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "self_special_or_indirect",
+      "own_turn_only_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "self_special"
+     ],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemoveAsCost"
+        ],
+        "type_groups": [
+         {
+          "mask": 67108864,
+          "names": [
+           "TYPE_LINK"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require",
+       "zones": [
+        "fzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemoveAsCost"
+        ],
+        "type_groups": [
+         {
+          "mask": 67108864,
+          "names": [
+           "TYPE_LINK"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "mzone",
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2356,
+      "actions": 2,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "13173832": {
+    "count": 1,
+    "name": "转生炎兽 狼獾",
+    "tactic_roles": [
+     {
+      "tactic": "f0a66fdad962f945",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 13173832,
+     "name": "转生炎兽 狼獾",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_be_material",
+       "event_spsummon_success",
+       "event_to_hand",
+       "spsummon_success",
+       "to_hand"
+      ],
+      "conditions": [
+       "event_trigger",
+       "mandatory",
+       "self_trigger",
+       "trigger"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_be_material",
+      "event_spsummon_success",
+      "event_to_hand"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "attr_groups": [
+          {
+           "names": [
+            "ATTRIBUTE_FIRE"
+           ],
+           "bits": 4
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "13173832",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": true,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "bounce"
+     ],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "attr_groups": [
+         {
+          "names": [
+           "ATTRIBUTE_FIRE"
+          ],
+          "bits": 4
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2630,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "14025912": {
+    "count": 1,
+    "name": "斩机方程式",
+    "tactic_roles": [
+     {
+      "tactic": "r256-fe97faabfde0",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d39793ceec8e",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 14025912,
+     "name": "斩机方程式",
+     "type": 2,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand",
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_free_chain"
+      ],
+      "conditions": []
+     },
+     "opponent_event_conditions": [
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          306
+         ],
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "14025912+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "self_special_or_indirect",
+      "own_turn_only_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 1502,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "17946349": {
+    "count": 2,
+    "name": "斩机 径武",
+    "tactic_roles": [
+     {
+      "tactic": "f0a66fdad962f945",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "c7c0639bf6e20348",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "265acb64a083b1e1",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "4e44284cd718c833",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "b8cbf10fd7e5a45d",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "05f54110b2774651",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "a25bb733672cd88d",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "e925e64756af9de7",
+      "zone": "D",
+      "kind": "match",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 17946349,
+     "name": "斩机 径武",
+     "type": 4129,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": true,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "be_material",
+       "chaining",
+       "event_be_material",
+       "event_chaining",
+       "event_summon_success",
+       "summon_success"
+      ],
+      "conditions": [
+       "mandatory",
+       "opp_monster_effect_on_field",
+       "self_trigger",
+       "trigger"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_be_material",
+      "event_chaining",
+      "event_summon_success",
+      "opp_monster_effect_on_field"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ],
+         "level_eq": 4,
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "17946349",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_standard",
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_eq": 4,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_eq": 4,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [
+      "opp_monster_effect_on_field"
+     ],
+     "chain_restrictions": [
+      "event_chaining",
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 3606,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "24508238": {
+    "count": 1,
+    "name": "D.D.乌鸦",
+    "tactic_roles": [],
+    "capability": {
+     "cid": 24508238,
+     "name": "D.D.乌鸦",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "event_free_chain"
+      ],
+      "conditions": [
+       "opponent_turn",
+       "quick"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave"
+      ],
+      "opponent_hint": true,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToRemove"
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [
+      {
+       "kind": "send_self_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      },
+      {
+       "kind": "send_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "24508238",
+        "n": 99
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": true,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": true,
+      "resource_exchange": false
+     },
+     "categories": [
+      "banish",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "banish",
+      "gy_disruption"
+     ],
+     "own_benefit": [],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 1312,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "36521307": {
+    "count": 3,
+    "name": "斩机 圆武",
+    "tactic_roles": [
+     {
+      "tactic": "f0a66fdad962f945",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "c7c0639bf6e20348",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "265acb64a083b1e1",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "4e44284cd718c833",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "b8cbf10fd7e5a45d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "05f54110b2774651",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "05f54110b2774651",
+      "zone": "H",
+      "kind": "match",
+      "category": "two_card"
+     },
+     {
+      "tactic": "a25bb733672cd88d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "e925e64756af9de7",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 36521307,
+     "name": "斩机 圆武",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_attack_announce",
+       "event_spsummon_success",
+       "event_summon_success",
+       "spsummon_success",
+       "summon_success"
+      ],
+      "conditions": [
+       "event_trigger",
+       "trigger",
+       "trigger_filter"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_attack_announce",
+      "event_spsummon_success",
+      "event_summon_success"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          306
+         ],
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "type_groups": [
+          {
+           "mask": 6,
+           "names": [
+            "TYPE_SPELL",
+            "TYPE_TRAP"
+           ],
+           "all": false
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "send_to_grave",
+       "zones": [
+        "DECK"
+       ],
+       "self": false,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "36521307",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": true,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "self_special"
+     ],
+     "duration": [
+      "phase+phase_end"
+     ],
+     "self_locks": [
+      {
+       "card": 36521307,
+       "effect": "e2@spop",
+       "kind": "cannot_attack",
+       "code": "EFFECT_CANNOT_ATTACK_ANNOUNCE",
+       "fn_name": "c36521307.atktg",
+       "fn": {
+        "node": "FunctionDef",
+        "span": 79,
+        "params": [
+         "e",
+         "c"
+        ],
+        "body": {
+         "node": "Block",
+         "body": [
+          {
+           "node": "ReturnStep",
+           "span": 80,
+           "values": [
+            {
+             "node": "BinOp",
+             "op": "~=",
+             "lhs": {
+              "node": "Invoke",
+              "rt_det": true,
+              "obj": {
+               "node": "Name",
+               "id": "c"
+              },
+              "method": "GetFieldID",
+              "args": []
+             },
+             "rhs": {
+              "node": "Invoke",
+              "rt_det": true,
+              "obj": {
+               "node": "Name",
+               "id": "e"
+              },
+              "method": "GetLabel",
+              "args": []
+             }
+            }
+           ]
+          }
+         ]
+        },
+        "role": "handler"
+       },
+       "turn": true,
+       "serial": true,
+       "span": 59,
+       "owner_effect": "e1",
+       "resolved_on_action": true
+      }
+     ],
+     "needed_other_hand": [],
+     "resource_requirements": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ],
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "slot",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "type_groups": [
+         {
+          "mask": 6,
+          "names": [
+           "TYPE_SPELL",
+           "TYPE_TRAP"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 3802,
+      "actions": 3,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "37617348": {
+    "count": 2,
+    "name": "救援ACE队 消防栓",
+    "tactic_roles": [
+     {
+      "tactic": "r256-5ae8c4c242dd",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-80eef5b53a13",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-a9251024be68",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f38ded1b8715",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f22dcc5f2390",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad47c9155636",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f0316d130132",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f0316d130132",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-21da79145f06",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-21da79145f06",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-83c1acfb217a",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f9df502b8629",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e832f54b857d",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e5de053ab066",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-5daf38418e0c",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad4941851436",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-423a672b302b",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-92051a4727d4",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d94f8db0d83a",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-7c0152add5a8",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-663d69dbb92c",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-8ab97010b2a1",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-c844c3affe0d",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-293d2695de36",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-fe97faabfde0",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d39793ceec8e",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-b1497ae40023",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 37617348,
+     "name": "救援ACE队 消防栓",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_sset"
+      ],
+      "conditions": [
+       "mandatory"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_sset"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "not_codes": [
+          37617348
+         ],
+         "setcards": [
+          395
+         ],
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "type_groups": [
+          {
+           "mask": 1,
+           "names": [
+            "TYPE_MONSTER"
+           ],
+           "all": false
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "37617348+37617348",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [
+      {
+       "card": 37617348,
+       "effect": "e2",
+       "kind": "cannot_be_target",
+       "code": "EFFECT_CANNOT_BE_EFFECT_TARGET",
+       "fn_name": null,
+       "fn": null,
+       "turn": false,
+       "serial": false,
+       "span": 13,
+       "owner_effect": "e2",
+       "resolved_on_action": false
+      }
+     ],
+     "needed_other_hand": [
+      {
+       "kind": "require",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         395
+        ],
+        "faceup": true
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "require",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         395
+        ],
+        "faceup": true
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "not_codes": [
+         37617348
+        ],
+        "setcards": [
+         395
+        ],
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2605,
+      "actions": 1,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "38267552": {
+    "count": 2,
+    "name": "梦魔镜的黑骑士-卢甫斯",
+    "tactic_roles": [
+     {
+      "tactic": "r256-83c1acfb217a",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f9df502b8629",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 38267552,
+     "name": "梦魔镜的黑骑士-卢甫斯",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": true,
+      "phases": [
+       "main1",
+       "battle_start",
+       "battle",
+       "main2"
+      ],
+      "events": [
+       "event_free_chain",
+       "event_spsummon_success",
+       "spsummon_success"
+      ],
+      "conditions": [
+       "event_trigger",
+       "quick",
+       "trigger"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_free_chain",
+      "event_spsummon_success"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck",
+       "mzone",
+       "szone"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "mzone",
+         "szone"
+        ],
+        "self": false,
+        "filter": {}
+       },
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "codes": [
+          1872843
+         ],
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [
+      {
+       "kind": "release",
+       "zones": [],
+       "self": true,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "38267552",
+        "n": 1
+       },
+       {
+        "key": "38267553",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": true,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": true
+     },
+     "categories": [],
+     "interference_effect": true,
+     "indirect_interference": true,
+     "opponent_ability_change": [
+      "destroy"
+     ],
+     "own_benefit": [
+      "resource_exchange"
+     ],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone",
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "codes": [
+         1872843
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2912,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "38339996": {
+    "count": 3,
+    "name": "救援ACE队 脉冲灭火员",
+    "tactic_roles": [
+     {
+      "tactic": "r256-5ae8c4c242dd",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-5ae8c4c242dd",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-80eef5b53a13",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-a9251024be68",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-a9251024be68",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f38ded1b8715",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f22dcc5f2390",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f22dcc5f2390",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad47c9155636",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f0316d130132",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f0316d130132",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-21da79145f06",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-83c1acfb217a",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-83c1acfb217a",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f9df502b8629",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e832f54b857d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e832f54b857d",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e5de053ab066",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-5daf38418e0c",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-5daf38418e0c",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad4941851436",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-423a672b302b",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-423a672b302b",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-92051a4727d4",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d94f8db0d83a",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d94f8db0d83a",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-7c0152add5a8",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-663d69dbb92c",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-663d69dbb92c",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-8ab97010b2a1",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-c844c3affe0d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-c844c3affe0d",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-293d2695de36",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-fe97faabfde0",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-fe97faabfde0",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-d39793ceec8e",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-b1497ae40023",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-b1497ae40023",
+      "zone": "D",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 38339996,
+     "name": "救援ACE队 脉冲灭火员",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": false,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "chaining",
+       "event_chaining"
+      ],
+      "conditions": [
+       "external_trigger",
+       "opp_monster_effect_on_field",
+       "quick"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_chaining",
+      "opp_monster_effect_on_field"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck",
+       "mzone"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {
+         "faceup": true,
+         "type_groups": [
+          {
+           "mask": 32,
+           "names": [
+            "TYPE_EFFECT"
+           ],
+           "all": false
+          }
+         ]
+        }
+       },
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          395
+         ],
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_MACHINE"
+           ],
+           "bits": 32
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "release",
+       "zones": [],
+       "self": true,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "38339996+38339996",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": true
+     },
+     "categories": [
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "resource_exchange"
+     ],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "type_groups": [
+         {
+          "mask": 32,
+          "names": [
+           "TYPE_EFFECT"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         395
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_MACHINE"
+          ],
+          "bits": 32
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [
+      "opp_monster_effect_on_field"
+     ],
+     "chain_restrictions": [
+      "event_chaining"
+     ],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 2571,
+      "actions": 2,
+      "eids": [
+       "e2"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "43839002": {
+    "count": 2,
+    "name": "电脑网后门",
+    "tactic_roles": [
+     {
+      "tactic": "r256-e832f54b857d",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-e5de053ab066",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 43839002,
+     "name": "电脑网后门",
+     "type": 65538,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand",
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": true,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [
+       "standby",
+       "standby+reset_self_turn",
+       "end"
+      ],
+      "events": [
+       "event_free_chain",
+       "event_phase+phase_standby"
+      ],
+      "conditions": []
+     },
+     "opponent_event_conditions": [
+      "event_free_chain",
+      "event_phase+phase_standby"
+     ],
+     "target_scope": {
+      "zones": [
+       "mzone"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToRemove"
+         ],
+         "faceup": true,
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "43839002+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": true,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "banish",
+      "own_turn_only_hand_effect"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "banish"
+     ],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [
+      "phase+phase_standby+reset_self_turn",
+      "event+resets_standard+reset_phase+phase_standby+reset_self_turn",
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ],
+        "faceup": true,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ],
+        "faceup": true,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 3353,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "53577438": {
+    "count": 2,
+    "name": "斩机 纳布拉",
+    "tactic_roles": [
+     {
+      "tactic": "r256-5daf38418e0c",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-ad4941851436",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 53577438,
+     "name": "斩机 纳布拉",
+     "type": 4129,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "grave",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_to_grave",
+       "to_grave"
+      ],
+      "conditions": [
+       "self_trigger",
+       "sent_to_grave",
+       "trigger"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_to_grave"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck",
+       "mzone"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          306
+         ],
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ]
+        }
+       },
+       {
+        "kind": "target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {
+         "faceup": true,
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [
+      {
+       "kind": "release",
+       "zones": [
+        "MZONE"
+       ],
+       "self": false,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "53577438",
+        "n": 1
+       },
+       {
+        "key": "53577439",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2743,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "57160136": {
+    "count": 1,
+    "name": "电脑网挖矿",
+    "tactic_roles": [
+     {
+      "tactic": "r256-81e6632f58ec",
+      "zone": "H",
+      "kind": "named",
+      "category": "pseudo_one"
+     }
+    ],
+    "capability": {
+     "cid": 57160136,
+     "name": "电脑网挖矿",
+     "type": 2,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand",
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "spell_speed_1",
+      "quick": false,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "event_free_chain"
+      ],
+      "conditions": []
+     },
+     "opponent_event_conditions": [
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "discard",
+       "zones": [
+        "HAND"
+       ],
+       "self": false,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "57160136+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "other_opponent_turn_hand_effect",
+      "own_turn_only_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToGraveAsCost"
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 1258,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "59778096": {
+    "count": 1,
+    "name": "星遗物的选托",
+    "tactic_roles": [
+     {
+      "tactic": "r256-a9251024be68",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-f38ded1b8715",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 59778096,
+     "name": "星遗物的选托",
+     "type": 4,
+     "is_trap": true,
+     "hand_activation": false,
+     "activation_zones": [
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trap_ss2",
+      "quick": false,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "event_free_chain"
+      ],
+      "conditions": []
+     },
+     "opponent_event_conditions": [
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck",
+       "mzone"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {
+         "faceup": true,
+         "type_groups": [
+          {
+           "mask": 67108864,
+           "names": [
+            "TYPE_LINK"
+           ],
+           "all": false
+          }
+         ]
+        }
+       },
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "banish",
+       "zones": [
+        "GRAVE"
+       ],
+       "self": false,
+       "count": 7
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "59778096+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": true,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "banish"
+     ],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         254
+        ],
+        "abilities": [
+         "IsAbleToRemoveAsCost"
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "type_groups": [
+         {
+          "mask": 67108864,
+          "names": [
+           "TYPE_LINK"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         254
+        ],
+        "abilities": [
+         "IsAbleToRemoveAsCost"
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 2484,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "65037172": {
+    "count": 1,
+    "name": "电子界贤者",
+    "tactic_roles": [
+     {
+      "tactic": "r256-423a672b302b",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-92051a4727d4",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 65037172,
+     "name": "电子界贤者",
+     "type": 4257,
+     "is_trap": false,
+     "hand_activation": false,
+     "activation_zones": [
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [],
+      "events": [
+       "be_material",
+       "event_be_material"
+      ],
+      "conditions": [
+       "self_trigger",
+       "sent_to_grave",
+       "trigger",
+       "used_as_material"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_be_material"
+     ],
+     "target_scope": {
+      "zones": [
+       "extra",
+       "grave"
+      ],
+      "opponent_hint": false,
+      "own_hint": true,
+      "needs": [
+       {
+        "kind": "target",
+        "zones": [
+         "extra"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ],
+         "type_groups": [
+          {
+           "mask": 64,
+           "names": [
+            "TYPE_FUSION"
+           ],
+           "all": false
+          }
+         ]
+        }
+       },
+       {
+        "kind": "require_target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToRemove"
+         ],
+         "type_groups": [
+          {
+           "mask": 1,
+           "names": [
+            "TYPE_MONSTER"
+           ],
+           "all": false
+          }
+         ]
+        }
+       },
+       {
+        "kind": "target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "65037172",
+        "n": 1
+       },
+       {
+        "key": "65037173",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": true,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": true,
+      "protection": false,
+      "bounce": true,
+      "burn": false,
+      "gy_disruption": true,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": true,
+     "indirect_interference": true,
+     "opponent_ability_change": [
+      "banish",
+      "gy_disruption",
+      "bounce"
+     ],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ],
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "target",
+       "zones": [
+        "extra"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "type_groups": [
+         {
+          "mask": 64,
+          "names": [
+           "TYPE_FUSION"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ],
+        "type_groups": [
+         {
+          "mask": 1,
+          "names": [
+           "TYPE_MONSTER"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 4575,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "67750322": {
+    "count": 3,
+    "name": "骷髅大王",
+    "tactic_roles": [],
+    "capability": {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "chaining",
+       "event_chaining"
+      ],
+      "conditions": [
+       "external_trigger",
+       "quick",
+       "window:chain"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_chaining",
+      "window:chain"
+     ],
+     "target_scope": {
+      "zones": [],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [],
+      "chain_target": true
+     },
+     "costs": [
+      {
+       "kind": "send_self_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      },
+      {
+       "kind": "send_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "67750322",
+        "n": 99
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": true,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": true,
+      "resource_exchange": false
+     },
+     "categories": [
+      "hand_activation_effect_negate",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "negate_effect",
+      "gy_disruption"
+     ],
+     "own_benefit": [],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "event_chaining",
+      "chain_info",
+      "chain_target"
+     ],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 1020,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "73642296": {
+    "count": 2,
+    "name": "屋敷童",
+    "tactic_roles": [],
+    "capability": {
+     "cid": 73642296,
+     "name": "屋敷童",
+     "type": 4129,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "hand"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "quick_effect_ss2",
+      "quick": true,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "chaining",
+       "event_chaining"
+      ],
+      "conditions": [
+       "quick",
+       "window:chain"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_chaining",
+      "window:chain"
+     ],
+     "target_scope": {
+      "zones": [],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [],
+      "chain_target": false
+     },
+     "costs": [
+      {
+       "kind": "send_self_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      },
+      {
+       "kind": "send_to_grave",
+       "zones": [
+        "HAND"
+       ],
+       "self": true,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "73642296",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": true,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": true,
+      "resource_exchange": false
+     },
+     "categories": [
+      "hand_activation_negate_activation",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "opponent_ability_change": [
+      "negate_activation",
+      "gy_disruption"
+     ],
+     "own_benefit": [],
+     "duration": [],
+     "self_locks": [],
+     "needed_other_hand": [],
+     "resource_requirements": [],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "event_chaining"
+     ],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 2122,
+      "actions": 1,
+      "eids": [
+       "e1"
+      ]
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "87804365": {
+    "count": 2,
+    "name": "斩机超阶乘",
+    "tactic_roles": [
+     {
+      "tactic": "r256-5ae8c4c242dd",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-80eef5b53a13",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 87804365,
+     "name": "斩机超阶乘",
+     "type": 4,
+     "is_trap": true,
+     "hand_activation": false,
+     "activation_zones": [
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trap_ss2",
+      "quick": false,
+      "trigger": false,
+      "phases": [],
+      "events": [
+       "event_free_chain"
+      ],
+      "conditions": []
+     },
+     "opponent_event_conditions": [
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "grave"
+        ],
+        "self": false,
+        "filter": {
+         "setcards": [
+          306
+         ],
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ]
+        }
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "87804365+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": true,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_standard",
+      "turn_set"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         306
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_info",
+      "chain_target"
+     ],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 4442,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "89743495": {
+    "count": 2,
+    "name": "斩机 除武",
+    "tactic_roles": [
+     {
+      "tactic": "r256-d94f8db0d83a",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-7c0152add5a8",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 89743495,
+     "name": "斩机 除武",
+     "type": 33,
+     "is_trap": false,
+     "hand_activation": true,
+     "activation_zones": [
+      "grave",
+      "hand",
+      "mzone"
+     ],
+     "can_activate_in_opponent_turn": true,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trigger_ss1",
+      "quick": false,
+      "trigger": true,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_to_grave",
+       "to_grave"
+      ],
+      "conditions": [
+       "self_trigger",
+       "sent_to_grave",
+       "trigger"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_to_grave"
+     ],
+     "target_scope": {
+      "zones": [
+       "grave",
+       "hand",
+       "mzone"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "grave",
+         "hand"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsCanBeSpecialSummoned"
+         ],
+         "level_eq": 4,
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       },
+       {
+        "kind": "target",
+        "zones": [
+         "mzone"
+        ],
+        "self": false,
+        "filter": {}
+       }
+      ],
+      "chain_target": true
+     },
+     "costs": [
+      {
+       "kind": "release",
+       "zones": [
+        "MZONE"
+       ],
+       "self": false,
+       "count": 1
+      }
+     ],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "89743495",
+        "n": 1
+       },
+       {
+        "key": "89743496",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": false,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "opponent_ability_change": [],
+     "own_benefit": [],
+     "duration": [
+      "event+resets_standard+reset_phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave",
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_eq": 4,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "pay_cost",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave",
+        "hand"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_eq": 4,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [
+      "chain_target"
+     ],
+     "handtrap_like": true,
+     "evidence": {
+      "lua_len": 3020,
+      "actions": 2,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   },
+   "91269402": {
+    "count": 2,
+    "name": "电子界信标",
+    "tactic_roles": [
+     {
+      "tactic": "r256-663d69dbb92c",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     },
+     {
+      "tactic": "r256-8ab97010b2a1",
+      "zone": "H",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ],
+    "capability": {
+     "cid": 91269402,
+     "name": "电子界信标",
+     "type": 4,
+     "is_trap": true,
+     "hand_activation": false,
+     "activation_zones": [
+      "szone"
+     ],
+     "can_activate_in_opponent_turn": false,
+     "own_turn_only": false,
+     "timing": {
+      "response_speed": "trap_ss2",
+      "quick": false,
+      "trigger": false,
+      "phases": [
+       "end"
+      ],
+      "events": [
+       "event_damage",
+       "event_free_chain"
+      ],
+      "conditions": [
+       "mandatory"
+      ]
+     },
+     "opponent_event_conditions": [
+      "event_damage",
+      "event_free_chain"
+     ],
+     "target_scope": {
+      "zones": [
+       "deck"
+      ],
+      "opponent_hint": false,
+      "own_hint": false,
+      "needs": [
+       {
+        "kind": "require_target",
+        "zones": [
+         "deck"
+        ],
+        "self": false,
+        "filter": {
+         "abilities": [
+          "IsAbleToHand"
+         ],
+         "race_groups": [
+          {
+           "names": [
+            "RACE_CYBERSE"
+           ],
+           "bits": 16777216
+          }
+         ]
+        }
+       }
+      ],
+      "chain_target": false
+     },
+     "costs": [],
+     "use_counts": {
+      "hopt": [
+       {
+        "key": "91269402+EFFECT_COUNT_CODE_OATH",
+        "n": 1
+       }
+      ]
+     },
+     "resolution": {
+      "negate_activation": false,
+      "negate_effect": false,
+      "negate_summon": false,
+      "destroy": false,
+      "banish": false,
+      "release": false,
+      "lock": false,
+      "draw": false,
+      "self_special": false,
+      "special_summon_other": false,
+      "search": true,
+      "protection": false,
+      "bounce": false,
+      "burn": false,
+      "gy_disruption": false,
+      "resource_exchange": false
+     },
+     "categories": [],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "opponent_ability_change": [],
+     "own_benefit": [
+      "search"
+     ],
+     "duration": [
+      "phase+phase_end"
+     ],
+     "self_locks": [],
+     "needed_other_hand": [
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "resource_requirements": [
+      {
+       "kind": "set_ready",
+       "zones": [
+        "szone"
+       ],
+       "self": false,
+       "filter": {}
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_CYBERSE"
+          ],
+          "bits": 16777216
+         }
+        ]
+       }
+      }
+     ],
+     "opponent_field_conditions": [],
+     "chain_restrictions": [],
+     "handtrap_like": false,
+     "evidence": {
+      "lua_len": 1645,
+      "actions": 1,
+      "eids": []
+     },
+     "confidence": "high",
+     "unmodeled": []
+    },
+    "eval": null,
+    "copy_rationale": {
+     "1": {
+      "P_have": {
+       "numerator": 82251,
+       "denominator": 658008,
+       "probability": 0.125
+      },
+      "P_hold_ge2": {
+       "numerator": 0,
+       "denominator": 658008,
+       "probability": 0.0
+      }
+     },
+     "2": {
+      "P_have": {
+       "numerator": 156066,
+       "denominator": 658008,
+       "probability": 0.23717948717948717
+      },
+      "P_hold_ge2": {
+       "numerator": 8436,
+       "denominator": 658008,
+       "probability": 0.01282051282051282
+      }
+     },
+     "3": {
+      "P_have": {
+       "numerator": 222111,
+       "denominator": 658008,
+       "probability": 0.3375506072874494
+      },
+      "P_hold_ge2": {
+       "numerator": 23976,
+       "denominator": 658008,
+       "probability": 0.03643724696356275
+      }
+     }
+    }
+   }
+  },
+  "extra_card_rows": {
+   "9608555": {
+    "count": 1,
+    "name": "转生炎兽 烈焰龙",
+    "tactic_roles": [
+     {
+      "tactic": "f0a66fdad962f945",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "21065189": {
+    "count": 1,
+    "name": "防火超限龙",
+    "tactic_roles": [
+     {
+      "tactic": "c7c0639bf6e20348",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "58720904": {
+    "count": 1,
+    "name": "挂起事务鲸",
+    "tactic_roles": [
+     {
+      "tactic": "265acb64a083b1e1",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "61399402": {
+    "count": 1,
+    "name": "光龙王@火灵天星",
+    "tactic_roles": [
+     {
+      "tactic": "4e44284cd718c833",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "80796456": {
+    "count": 1,
+    "name": "No.70 大罪蛛",
+    "tactic_roles": [
+     {
+      "tactic": "b8cbf10fd7e5a45d",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "85692042": {
+    "count": 1,
+    "name": "块斩机 算子达朗贝尔",
+    "tactic_roles": [
+     {
+      "tactic": "05f54110b2774651",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "93777634": {
+    "count": 1,
+    "name": "No.39 希望皇 霍普·升腾",
+    "tactic_roles": [
+     {
+      "tactic": "a25bb733672cd88d",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   },
+   "95169481": {
+    "count": 1,
+    "name": "恐牙狼 钻石恐狼",
+    "tactic_roles": [
+     {
+      "tactic": "e925e64756af9de7",
+      "zone": "E",
+      "kind": "named",
+      "category": "two_card"
+     }
+    ]
+   }
+  },
+  "starters": {
+   "startup_category_prob": {
+    "pseudo_one": 0.12494528941897363,
+    "two_card": 0.5524628879892037
+   },
+   "prob_one_card": 0.0,
+   "prob_pseudo_one": 0.12494528941897363,
+   "prob_two_card": 0.5524628879892037,
+   "prob_joint_no_single": 0.49467939599518546,
+   "startup_tactics": [
+    {
+     "id": "f0a66fdad962f945",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "c7c0639bf6e20348",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "265acb64a083b1e1",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "4e44284cd718c833",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "b8cbf10fd7e5a45d",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "05f54110b2774651",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "a25bb733672cd88d",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "e925e64756af9de7",
+     "category": "two_card",
+     "prob_covered": 0.30419994893679103,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "normal_summon",
+      "xyz_summon"
+     ]
+    },
+    {
+     "id": "r256-5ae8c4c242dd",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-a9251024be68",
+     "category": "two_card",
+     "prob_covered": 0.03526552868658132,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-f22dcc5f2390",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-f0316d130132",
+     "category": "two_card",
+     "prob_covered": 0.06510559142138089,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-83c1acfb217a",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-e832f54b857d",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-5daf38418e0c",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-81e6632f58ec",
+     "category": "pseudo_one",
+     "prob_covered": 0.12494528941897363,
+     "h_len": 2,
+     "d_len": 1,
+     "tags": [
+      "search"
+     ]
+    },
+    {
+     "id": "r256-423a672b302b",
+     "category": "two_card",
+     "prob_covered": 0.03526552868658132,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-d94f8db0d83a",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-663d69dbb92c",
+     "category": "two_card",
+     "prob_covered": 0.06766331108436371,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-c844c3affe0d",
+     "category": "two_card",
+     "prob_covered": 0.09735291972134077,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-fe97faabfde0",
+     "category": "two_card",
+     "prob_covered": 0.03526552868658132,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    },
+    {
+     "id": "r256-b1497ae40023",
+     "category": "two_card",
+     "prob_covered": 0.0,
+     "h_len": 2,
+     "d_len": 2,
+     "tags": [
+      "deck_summon",
+      "search"
+     ]
+    }
+   ],
+   "extender_tactics": [
+    {
+     "id": "r256-80eef5b53a13",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-f38ded1b8715",
+     "category": "two_card",
+     "prob_covered": 0.03532023926760769,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-ad47c9155636",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-21da79145f06",
+     "category": "two_card",
+     "prob_covered": 0.06521197310670995,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-f9df502b8629",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-e5de053ab066",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-ad4941851436",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-92051a4727d4",
+     "category": "two_card",
+     "prob_covered": 0.03532023926760769,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-7c0152add5a8",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-8ab97010b2a1",
+     "category": "two_card",
+     "prob_covered": 0.06777121250805461,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-293d2695de36",
+     "category": "two_card",
+     "prob_covered": 0.09751249224933435,
+     "tags": [
+      "deck_summon"
+     ]
+    },
+    {
+     "id": "r256-d39793ceec8e",
+     "category": "two_card",
+     "prob_covered": 0.03532023926760769,
+     "tags": [
+      "deck_summon"
+     ]
+    }
+   ]
+  },
+  "handtraps": null,
+  "env_metrics": null,
+  "generic_metrics": {
+   "9742784": {
+    "cid": 9742784,
+    "supported": false,
+    "interference": false,
+    "indirect": false,
+    "categories": [
+     "other_opponent_turn_hand_effect"
+    ],
+    "count": 2
+   },
+   "24508238": {
+    "cid": 24508238,
+    "supported": true,
+    "interference": true,
+    "indirect": false,
+    "categories": [
+     "banish",
+     "gy_disruption"
+    ],
+    "count": 1
+   },
+   "36521307": {
+    "cid": 36521307,
+    "supported": true,
+    "interference": false,
+    "indirect": true,
+    "categories": [
+     "self_special_or_indirect"
+    ],
+    "count": 3
+   },
+   "38339996": {
+    "cid": 38339996,
+    "supported": true,
+    "interference": false,
+    "indirect": true,
+    "categories": [
+     "resource_exchange",
+     "self_special_or_indirect"
+    ],
+    "count": 3
+   },
+   "67750322": {
+    "cid": 67750322,
+    "supported": true,
+    "interference": true,
+    "indirect": false,
+    "categories": [
+     "hand_activation_effect_negate",
+     "gy_disruption"
+    ],
+    "count": 3
+   },
+   "73642296": {
+    "cid": 73642296,
+    "supported": true,
+    "interference": true,
+    "indirect": false,
+    "categories": [
+     "hand_activation_negate_activation",
+     "gy_disruption"
+    ],
+    "count": 2
+   },
+   "89743495": {
+    "cid": 89743495,
+    "supported": true,
+    "interference": false,
+    "indirect": false,
+    "categories": [
+     "other_opponent_turn_hand_effect"
+    ],
+    "count": 2
+   }
+  },
+  "tactic_roles_hint": "roles map tactic slots to this card"
+ },
+ "legal": {
+  "ok": true,
+  "errors": [],
+  "main_count": 40,
+  "extra_count": 8,
+  "by_base": {
+   "3723262": 3,
+   "9608555": 1,
+   "9742784": 2,
+   "13090893": 2,
+   "13173832": 1,
+   "14025912": 1,
+   "17946349": 2,
+   "21065189": 1,
+   "24508238": 1,
+   "36521307": 3,
+   "37617348": 2,
+   "38267552": 2,
+   "38339996": 3,
+   "43839002": 2,
+   "53577438": 2,
+   "57160136": 1,
+   "58720904": 1,
+   "59778096": 1,
+   "61399402": 1,
+   "65037172": 1,
+   "67750322": 3,
+   "73642296": 2,
+   "80796456": 1,
+   "85692042": 1,
+   "87804365": 2,
+   "89743495": 2,
+   "91269402": 2,
+   "93777634": 1,
+   "95169481": 1
+  }
+ },
+ "verification": {
+  "legal": {
+   "ok": true,
+   "errors": [],
+   "main_count": 40,
+   "extra_count": 8,
+   "by_base": {
+    "3723262": 3,
+    "9608555": 1,
+    "9742784": 2,
+    "13090893": 2,
+    "13173832": 1,
+    "14025912": 1,
+    "17946349": 2,
+    "21065189": 1,
+    "24508238": 1,
+    "36521307": 3,
+    "37617348": 2,
+    "38267552": 2,
+    "38339996": 3,
+    "43839002": 2,
+    "53577438": 2,
+    "57160136": 1,
+    "58720904": 1,
+    "59778096": 1,
+    "61399402": 1,
+    "65037172": 1,
+    "67750322": 3,
+    "73642296": 2,
+    "80796456": 1,
+    "85692042": 1,
+    "87804365": 2,
+    "89743495": 2,
+    "91269402": 2,
+    "93777634": 1,
+    "95169481": 1
+   }
+  }
+ },
+ "n_evaluated": 119,
+ "n_lookups": 121,
+ "n_invalid": 0,
+ "n_capped": 0,
+ "pareto_E": null,
+ "outputs": {
+  "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r258_results\\decks\\r258_B_r258_pool.ydk",
+  "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r258_results\\decks\\r258_B_r258_pool.txt"
+ },
+ "elapsed_s": 546.0
+}

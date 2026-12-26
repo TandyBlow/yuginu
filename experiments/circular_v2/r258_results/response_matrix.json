@@ -1,0 +1,741 @@
+{
+ "schema": "r258_response_matrix_v1",
+ "envs": [
+  "yaosheng",
+  "zhanji"
+ ],
+ "rows": [
+  {
+   "cid": 10045474,
+   "name": "无限泡影",
+   "categories": [
+    "hand_activation_effect_negate",
+    "traps_from_hand"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 13.54,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.9166666666666666,
+     "interrupt_rate": 0.3333333333333333,
+     "same_endboard_rate": 0.08333333333333333,
+     "zero_benefit_rate": 0.08333333333333333,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    },
+    "zhanji": {
+     "P_legal_route": 0.98,
+     "windows_per_route": 5.07,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.08333333333333333,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.9166666666666666,
+     "zero_benefit_rate": 0.9166666666666666,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    }
+   }
+  },
+  {
+   "cid": 14558127,
+   "name": "灰流丽",
+   "categories": [
+    "hand_activation_effect_negate"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.96,
+     "windows_per_route": 3.4,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.75,
+     "interrupt_rate": 0.16666666666666666,
+     "same_endboard_rate": 0.25,
+     "zero_benefit_rate": 0.25,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    },
+    "zhanji": {
+     "P_legal_route": 0.67,
+     "windows_per_route": 0.92,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.8333333333333334,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.25,
+     "zero_benefit_rate": 0.16666666666666666,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    }
+   }
+  },
+  {
+   "cid": 23434538,
+   "name": "增殖的G",
+   "categories": [
+    "draw",
+    "resource_exchange"
+   ],
+   "interference_effect": false,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 16.44,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.9166666666666666,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.08333333333333333,
+     "draw_total": 33,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    },
+    "zhanji": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 8.8,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.4166666666666667,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.5833333333333334,
+     "draw_total": 8,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    }
+   }
+  },
+  {
+   "cid": 24508238,
+   "name": "D.D.乌鸦",
+   "categories": [
+    "banish",
+    "gy_disruption"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.92,
+     "windows_per_route": 12.6,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.08333333333333333,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.84,
+     "windows_per_route": 5.16,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 27204311,
+   "name": "原始生命态 尼比鲁",
+   "categories": [
+    "self_special_or_indirect"
+   ],
+   "interference_effect": true,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.32,
+     "windows_per_route": 1.6,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.3,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 10,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 38339996,
+   "name": "救援ACE队 脉冲灭火员",
+   "categories": [
+    "resource_exchange",
+    "self_special_or_indirect"
+   ],
+   "interference_effect": false,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.92,
+     "windows_per_route": 2.32,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.9166666666666666,
+     "same_endboard_rate": 0.9166666666666666,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.16,
+     "windows_per_route": 0.16,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 1.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 4,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 42141493,
+   "name": "欢聚友伴·茸茸长尾山雀",
+   "categories": [
+    "draw",
+    "resource_exchange"
+   ],
+   "interference_effect": false,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 1.0,
+     "windows_per_route": null,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.75,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.25,
+     "draw_total": 12,
+     "branch_samples": 12,
+     "n_route_samples": null
+    },
+    "zhanji": {
+     "P_legal_route": 1.0,
+     "windows_per_route": null,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 1.0,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": null
+    }
+   }
+  },
+  {
+   "cid": 52038441,
+   "name": "朔夜时雨",
+   "categories": [
+    "hand_activation_effect_negate"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.84,
+     "windows_per_route": 2.6,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.9166666666666666,
+     "interrupt_rate": 0.4166666666666667,
+     "same_endboard_rate": 0.08333333333333333,
+     "zero_benefit_rate": 0.08333333333333333,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.4,
+     "windows_per_route": 0.64,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.25,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.75,
+     "zero_benefit_rate": 0.75,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 59438930,
+   "name": "幽鬼兔",
+   "categories": [
+    "destroy"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.96,
+     "windows_per_route": 3.32,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.9166666666666666,
+     "interrupt_rate": 0.6666666666666666,
+     "same_endboard_rate": 0.08333333333333333,
+     "zero_benefit_rate": 0.08333333333333333,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.16,
+     "windows_per_route": 0.16,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 4,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 60018643,
+   "name": "电脑网编解码",
+   "categories": [
+    "lock"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "windows_per_route": null,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": null
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": null,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": null
+    }
+   }
+  },
+  {
+   "cid": 62015408,
+   "name": "浮幽樱",
+   "categories": [
+    "banish"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.68,
+     "windows_per_route": 4.28,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 1.0,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 67750322,
+   "name": "骷髅大王",
+   "categories": [
+    "hand_activation_effect_negate",
+    "gy_disruption"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.04,
+     "windows_per_route": 0.04,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 1,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 73642296,
+   "name": "屋敷童",
+   "categories": [
+    "hand_activation_negate_activation",
+    "gy_disruption"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.32,
+     "windows_per_route": 0.36,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 11,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.04,
+     "windows_per_route": 0.04,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 0,
+     "branch_samples": 1,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 84192580,
+   "name": "欢聚友伴·抖抖海月水母",
+   "categories": [
+    "draw",
+    "resource_exchange"
+   ],
+   "interference_effect": false,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 16.52,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 30,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 8.6,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 1.0,
+     "zero_benefit_rate": 0.0,
+     "draw_total": 20,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 87988305,
+   "name": "怨念之邪恶灵",
+   "categories": [
+    "resource_exchange",
+    "self_special_or_indirect"
+   ],
+   "interference_effect": false,
+   "indirect_interference": true,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 88240999,
+   "name": "决战兵器之影灵衣",
+   "categories": [
+    "other_opponent_turn_hand_effect"
+   ],
+   "interference_effect": false,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": 0.0,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 90861137,
+   "name": "『焰圣剑-咎瓦尤斯』",
+   "categories": [
+    "destroy",
+    "gy_disruption"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "windows_per_route": null,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": null
+    },
+    "zhanji": {
+     "P_legal_route": 0.0,
+     "windows_per_route": null,
+     "activation_success_rate": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "interrupt_rate": null,
+     "same_endboard_rate": null,
+     "zero_benefit_rate": null,
+     "draw_total": 0,
+     "branch_samples": 0,
+     "n_route_samples": null
+    }
+   }
+  },
+  {
+   "cid": 94145021,
+   "name": "小丑与锁鸟",
+   "categories": [
+    "continuous_lock"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 0.92,
+     "windows_per_route": 2.32,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.6666666666666666,
+     "interrupt_rate": 0.16666666666666666,
+     "same_endboard_rate": 0.3333333333333333,
+     "zero_benefit_rate": 0.3333333333333333,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    },
+    "zhanji": {
+     "P_legal_route": 0.6,
+     "windows_per_route": 0.68,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.08333333333333333,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.9166666666666666,
+     "zero_benefit_rate": 0.9166666666666666,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 25
+    }
+   }
+  },
+  {
+   "cid": 97268402,
+   "name": "效果遮蒙者",
+   "categories": [
+    "hand_activation_effect_negate"
+   ],
+   "interference_effect": true,
+   "indirect_interference": false,
+   "handtrap_like": true,
+   "envs": {
+    "yaosheng": {
+     "P_legal_route": 1.0,
+     "windows_per_route": 11.65,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.9166666666666666,
+     "interrupt_rate": 0.3333333333333333,
+     "same_endboard_rate": 0.08333333333333333,
+     "zero_benefit_rate": 0.08333333333333333,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    },
+    "zhanji": {
+     "P_legal_route": 0.98,
+     "windows_per_route": 4.1,
+     "activation_success_rate": 1.0,
+     "resolve_rate": 1.0,
+     "impact_rate": 0.08333333333333333,
+     "interrupt_rate": 0.0,
+     "same_endboard_rate": 0.9166666666666666,
+     "zero_benefit_rate": 0.9166666666666666,
+     "draw_total": 0,
+     "branch_samples": 12,
+     "n_route_samples": 100
+    }
+   }
+  }
+ ]
+}

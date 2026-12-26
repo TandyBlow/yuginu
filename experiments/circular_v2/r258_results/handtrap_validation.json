@@ -1,0 +1,3979 @@
+{
+ "schema": "r258_handtrap_validate_v1",
+ "summary": {
+  "n": 19,
+  "extractor_checks_ok": 19,
+  "engine_offered": 12,
+  "negative_engine_offered": 0
+ },
+ "samples": [
+  {
+   "sample": {
+    "cid": 14558127,
+    "role": "hand_effect_negate",
+    "expect_cats": [
+     "hand_activation_effect_negate"
+    ]
+   },
+   "extractor": {
+    "cid": 14558127,
+    "name": "灰流丽",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_effect_negate"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_effect"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": true,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "chaining",
+      "event_chaining"
+     ],
+     "conditions": [
+      "quick",
+      "window:chain"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "14558127",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 14558127,
+    "windows": 48,
+    "offered": 10,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 3,
+      "labels": {
+       "chain:0:c14558127:d0:2:0": 3
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 2,
+      "labels": {
+       "chain:0:c14558127:d0:2:0": 2
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 5,
+      "labels": {
+       "chain:0:c14558127:d0:2:0": 5
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 23434538,
+    "role": "draw_resource_trade",
+    "expect_cats": [
+     "draw",
+     "resource_exchange"
+    ],
+    "expect_interf": false
+   },
+   "extractor": {
+    "cid": 23434538,
+    "name": "增殖的G",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "draw",
+     "resource_exchange"
+    ],
+    "interference_effect": false,
+    "indirect_interference": true,
+    "opponent_ability_change": [],
+    "own_benefit": [
+     "draw",
+     "resource_exchange"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": true,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": true
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "event_chain_solved",
+      "event_free_chain",
+      "event_spsummon_success"
+     ],
+     "conditions": [
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "23434538",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 23434538,
+    "windows": 57,
+    "offered": 52,
+    "runs": [
+     {
+      "windows": 18,
+      "offered": 16,
+      "labels": {
+       "chain:0:c23434538:d374952608:2:0": 16
+      },
+      "steps": 60,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 13,
+      "offered": 12,
+      "labels": {
+       "chain:0:c23434538:d374952608:2:0": 12
+      },
+      "steps": 37,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 26,
+      "offered": 24,
+      "labels": {
+       "chain:0:c23434538:d374952608:2:0": 24
+      },
+      "steps": 85,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true,
+    "interference_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 10045474,
+    "role": "hand_trap_from_hand_activates",
+    "expect_cats": [
+     "hand_activation_effect_negate"
+    ]
+   },
+   "extractor": {
+    "cid": 10045474,
+    "name": "无限泡影",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_effect_negate",
+     "traps_from_hand"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_effect"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": true,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "trap_ss2",
+     "quick": false,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "event_chain_solving",
+      "event_free_chain"
+     ],
+     "conditions": [
+      "external_trigger",
+      "mandatory",
+      "opp_monster_effect_on_field"
+     ]
+    },
+    "costs": [],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": true,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "type_groups": [
+         {
+          "mask": 32,
+          "names": [
+           "TYPE_EFFECT"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "faceup": true,
+       "type_groups": [
+        {
+         "mask": 32,
+         "names": [
+          "TYPE_EFFECT"
+         ],
+         "all": false
+        }
+       ]
+      }
+     },
+     {
+      "kind": "set_ready",
+      "zones": [
+       "szone"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "state",
+      "zones": [],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [
+     {
+      "kind": "set_ready",
+      "zones": [
+       "szone"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "opponent_field_conditions": [
+     "opp_monster_effect_on_field"
+    ],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "10045474",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 10045474,
+    "windows": 53,
+    "offered": 46,
+    "runs": [
+     {
+      "windows": 16,
+      "offered": 14,
+      "labels": {
+       "chain:0:c10045474:d0:2:0": 14
+      },
+      "steps": 58,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 13,
+      "offered": 11,
+      "labels": {
+       "chain:0:c10045474:d0:2:0": 11
+      },
+      "steps": 37,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 24,
+      "offered": 21,
+      "labels": {
+       "chain:0:c10045474:d0:2:0": 21
+      },
+      "steps": 83,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 97268402,
+    "role": "hand_effect_negate",
+    "expect_cats": [
+     "hand_activation_effect_negate"
+    ]
+   },
+   "extractor": {
+    "cid": 97268402,
+    "name": "效果遮蒙者",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_effect_negate"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_effect"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": true,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "main1",
+      "main2",
+      "end"
+     ],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": [
+      "external_trigger",
+      "opp_main_phase",
+      "opp_monster_effect_on_field",
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": true,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "type_groups": [
+         {
+          "mask": 32,
+          "names": [
+           "TYPE_EFFECT"
+          ],
+          "all": false
+         }
+        ]
+       }
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "faceup": true,
+       "type_groups": [
+        {
+         "mask": 32,
+         "names": [
+          "TYPE_EFFECT"
+         ],
+         "all": false
+        }
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [
+     "opp_main_phase",
+     "opp_monster_effect_on_field"
+    ],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "97268402",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 97268402,
+    "windows": 48,
+    "offered": 39,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 13,
+      "labels": {
+       "chain:0:c97268402:d1556294432:2:0": 13
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 6,
+      "labels": {
+       "chain:0:c97268402:d1556294432:2:0": 6
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 20,
+      "labels": {
+       "chain:0:c97268402:d1556294432:2:0": 20
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 59438930,
+    "role": "hand_destroy",
+    "expect_cats": [
+     "destroy"
+    ]
+   },
+   "extractor": {
+    "cid": 59438930,
+    "name": "幽鬼兔",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "destroy"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "destroy"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": true,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "chaining",
+      "event_chaining"
+     ],
+     "conditions": [
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "MZONE",
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "59438930",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 59438930,
+    "windows": 48,
+    "offered": 11,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 3,
+      "labels": {
+       "chain:0:c59438930:d0:2:0": 3
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 3,
+      "labels": {
+       "chain:0:c59438930:d0:2:0": 3
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 5,
+      "labels": {
+       "chain:0:c59438930:d0:2:0": 5
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 24508238,
+    "role": "gy_banish",
+    "expect_cats": [
+     "banish",
+     "gy_disruption"
+    ]
+   },
+   "extractor": {
+    "cid": 24508238,
+    "name": "D.D.乌鸦",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "banish",
+     "gy_disruption"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "banish",
+     "gy_disruption"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": true,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": true,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": [
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "grave"
+     ],
+     "opponent_hint": true,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ]
+       }
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "grave"
+      ],
+      "self": false,
+      "filter": {
+       "abilities": [
+        "IsAbleToRemove"
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "24508238",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 24508238,
+    "windows": 53,
+    "offered": 41,
+    "runs": [
+     {
+      "windows": 16,
+      "offered": 10,
+      "labels": {
+       "chain:0:c24508238:d392131808:2:0": 10
+      },
+      "steps": 58,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 13,
+      "offered": 12,
+      "labels": {
+       "chain:0:c24508238:d392131808:2:0": 12
+      },
+      "steps": 37,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 24,
+      "offered": 19,
+      "labels": {
+       "chain:0:c24508238:d392131808:2:0": 19
+      },
+      "steps": 83,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 73642296,
+    "role": "gy_activation_negate",
+    "expect_cats": [
+     "hand_activation_negate_activation",
+     "gy_disruption"
+    ]
+   },
+   "extractor": {
+    "cid": 73642296,
+    "name": "屋敷童",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_negate_activation",
+     "gy_disruption"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_activation",
+     "gy_disruption"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": true,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": true,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "chaining",
+      "event_chaining"
+     ],
+     "conditions": [
+      "quick",
+      "window:chain"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "73642296",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 73642296,
+    "windows": 48,
+    "offered": 1,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 1,
+      "labels": {
+       "chain:0:c73642296:d1178276736:2:0": 1
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 27204311,
+    "role": "summon_count_self_special",
+    "expect_cats": [
+     "self_special_or_indirect"
+    ]
+   },
+   "extractor": {
+    "cid": 27204311,
+    "name": "原始生命态 尼比鲁",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "self_special_or_indirect"
+    ],
+    "interference_effect": true,
+    "indirect_interference": true,
+    "opponent_ability_change": [
+     "release"
+    ],
+    "own_benefit": [
+     "self_special"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": true,
+     "lock": false,
+     "draw": false,
+     "self_special": true,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "end",
+      "main1",
+      "main2"
+     ],
+     "events": [
+      "event_free_chain",
+      "event_spsummon_success",
+      "event_summon_success"
+     ],
+     "conditions": [
+      "mandatory",
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "state",
+      "zones": [],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "require",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "faceup": true
+      }
+     },
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [
+     {
+      "kind": "require",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "faceup": true
+      }
+     }
+    ],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "27204311",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 27204311,
+    "windows": 48,
+    "offered": 10,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 10,
+      "labels": {
+       "chain:0:c27204311:d435268976:2:0": 10
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 94145021,
+    "role": "add_lock",
+    "expect_cats": [
+     "continuous_lock"
+    ]
+   },
+   "extractor": {
+    "cid": 94145021,
+    "name": "小丑与锁鸟",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "continuous_lock"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "lock"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": true,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "draw",
+      "end"
+     ],
+     "events": [
+      "event_custom+94145021",
+      "event_to_hand",
+      "to_hand"
+     ],
+     "conditions": [
+      "mandatory",
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": true,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "94145021",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 94145021,
+    "windows": 48,
+    "offered": 7,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 3,
+      "labels": {
+       "chain:0:c94145021:d1506320336:2:0": 3
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 1,
+      "labels": {
+       "chain:0:c94145021:d1506320336:2:0": 1
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 3,
+      "labels": {
+       "chain:0:c94145021:d1506320336:2:0": 3
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 62015408,
+    "role": "extra_banish",
+    "expect_cats": [
+     "banish"
+    ]
+   },
+   "extractor": {
+    "cid": 62015408,
+    "name": "浮幽樱",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "banish"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "banish"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": true,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": [
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "field_nonempty",
+      "zones": [
+       "extra"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "field_nonempty",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "state",
+      "zones": [],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "require",
+      "zones": [
+       "extra"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [
+     {
+      "kind": "field_nonempty",
+      "zones": [
+       "extra"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "field_nonempty",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "require",
+      "zones": [
+       "extra"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "62015408",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 62015408,
+    "windows": 50,
+    "offered": 11,
+    "runs": [
+     {
+      "windows": 16,
+      "offered": 4,
+      "labels": {
+       "chain:0:c62015408:d0:2:0": 4
+      },
+      "steps": 58,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 24,
+      "offered": 7,
+      "labels": {
+       "chain:0:c62015408:d0:2:0": 7
+      },
+      "steps": 83,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 52038441,
+    "role": "spsummon_negate",
+    "expect_cats": [
+     "hand_activation_effect_negate"
+    ]
+   },
+   "extractor": {
+    "cid": 52038441,
+    "name": "朔夜时雨",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_effect_negate"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_effect"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": true,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "trigger_ss1",
+     "quick": false,
+     "trigger": true,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "custom:52038441",
+      "event_custom+52038441",
+      "event_leave_field",
+      "event_spsummon_success"
+     ],
+     "conditions": [
+      "event_trigger",
+      "external_trigger",
+      "opp_monster_effect_on_field",
+      "trigger"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [
+     "opp_monster_effect_on_field"
+    ],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "52038441",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 52038441,
+    "windows": 48,
+    "offered": 8,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 2,
+      "labels": {
+       "chain:0:c52038441:d832615056:2:0": 2
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 2,
+      "labels": {
+       "chain:0:c52038441:d832615056:2:0": 2
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 4,
+      "labels": {
+       "chain:0:c52038441:d832615056:2:0": 4
+      },
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 38339996,
+    "role": "hand_release_deck_summon",
+    "expect_cats": [
+     "self_special_or_indirect"
+    ],
+    "expect_interf": false,
+    "targeted": {
+     "mzone": [],
+     "grave": [],
+     "deck_cards": [
+      37617348
+     ]
+    }
+   },
+   "extractor": {
+    "cid": 38339996,
+    "name": "救援ACE队 脉冲灭火员",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "resource_exchange",
+     "self_special_or_indirect"
+    ],
+    "interference_effect": false,
+    "indirect_interference": true,
+    "opponent_ability_change": [],
+    "own_benefit": [
+     "resource_exchange"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": true,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": true
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "chaining",
+      "event_chaining"
+     ],
+     "conditions": [
+      "external_trigger",
+      "opp_monster_effect_on_field",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "release",
+      "zones": [],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "deck",
+      "mzone"
+     ],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "faceup": true,
+        "type_groups": [
+         {
+          "mask": 32,
+          "names": [
+           "TYPE_EFFECT"
+          ],
+          "all": false
+         }
+        ]
+       }
+      },
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         395
+        ],
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_MACHINE"
+          ],
+          "bits": 32
+         }
+        ]
+       }
+      }
+     ],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "faceup": true,
+       "type_groups": [
+        {
+         "mask": 32,
+         "names": [
+          "TYPE_EFFECT"
+         ],
+         "all": false
+        }
+       ]
+      }
+     },
+     {
+      "kind": "require_target",
+      "zones": [
+       "deck"
+      ],
+      "self": false,
+      "filter": {
+       "setcards": [
+        395
+       ],
+       "abilities": [
+        "IsCanBeSpecialSummoned"
+       ],
+       "race_groups": [
+        {
+         "names": [
+          "RACE_MACHINE"
+         ],
+         "bits": 32
+        }
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [
+     "opp_monster_effect_on_field"
+    ],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "38339996+38339996",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 38339996,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "targeted": {
+    "cid": 38339996,
+    "windows": 25,
+    "offered": 5,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 2,
+      "labels": {
+       "chain:0:c38339996:d613439937:2:0": 2
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 3,
+      "labels": {
+       "chain:0:c38339996:d613439937:2:0": 3
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true,
+    "interference_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 87988305,
+    "role": "conditional_gv_fiend_revive",
+    "expect_cats": [
+     "self_special_or_indirect"
+    ],
+    "expect_interf": false,
+    "targeted": {
+     "mzone": [],
+     "grave": [
+      28423537
+     ]
+    }
+   },
+   "extractor": {
+    "cid": 87988305,
+    "name": "怨念之邪恶灵",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "resource_exchange",
+     "self_special_or_indirect"
+    ],
+    "interference_effect": false,
+    "indirect_interference": true,
+    "opponent_ability_change": [],
+    "own_benefit": [
+     "resource_exchange"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": true,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": true
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": true,
+     "phases": [],
+     "events": [
+      "chaining",
+      "event_chaining",
+      "event_to_grave",
+      "to_grave"
+     ],
+     "conditions": [
+      "external_trigger",
+      "opp_monster_effect_on_field",
+      "quick",
+      "self_trigger",
+      "trigger"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND",
+       "MZONE"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND",
+       "MZONE"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "grave"
+     ],
+     "opponent_hint": false,
+     "own_hint": true,
+     "needs": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "grave"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsCanBeSpecialSummoned"
+        ],
+        "level_eq": 8,
+        "race_groups": [
+         {
+          "names": [
+           "RACE_FIEND"
+          ],
+          "bits": 8
+         }
+        ]
+       }
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "slot",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     },
+     {
+      "kind": "require_target",
+      "zones": [
+       "grave"
+      ],
+      "self": false,
+      "filter": {
+       "abilities": [
+        "IsCanBeSpecialSummoned"
+       ],
+       "level_eq": 8,
+       "race_groups": [
+        {
+         "names": [
+          "RACE_FIEND"
+         ],
+         "bits": 8
+        }
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [
+     {
+      "kind": "require_target",
+      "zones": [
+       "grave"
+      ],
+      "self": false,
+      "filter": {
+       "abilities": [
+        "IsCanBeSpecialSummoned"
+       ],
+       "level_eq": 8,
+       "race_groups": [
+        {
+         "names": [
+          "RACE_FIEND"
+         ],
+         "bits": 8
+        }
+       ]
+      }
+     }
+    ],
+    "opponent_field_conditions": [
+     "opp_monster_effect_on_field"
+    ],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "87988305",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 87988305,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "targeted": {
+    "cid": 87988305,
+    "windows": 25,
+    "offered": 10,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 6,
+      "labels": {
+       "chain:0:c87988305:d1407812880:2:0": 6
+      },
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 4,
+      "labels": {
+       "chain:0:c87988305:d1407812880:2:0": 4
+      },
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true,
+    "interference_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 88240999,
+    "role": "conditional_own_archetype_buff",
+    "expect_cats": [
+     "other_opponent_turn_hand_effect"
+    ],
+    "expect_interf": false,
+    "targeted": {
+     "mzone": [
+      {
+       "code": 88240999,
+       "position": 1,
+       "sequence": 0
+      }
+     ],
+     "grave": []
+    }
+   },
+   "extractor": {
+    "cid": 88240999,
+    "name": "决战兵器之影灵衣",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "other_opponent_turn_hand_effect"
+    ],
+    "interference_effect": false,
+    "indirect_interference": false,
+    "opponent_ability_change": [],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": [
+      "external_trigger",
+      "mandatory",
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [
+      "mzone",
+      "szone"
+     ],
+     "opponent_hint": true,
+     "own_hint": true,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {
+        "setcards": [
+         180
+        ],
+        "faceup": true
+       }
+      },
+      {
+       "kind": "target",
+       "zones": [
+        "mzone",
+        "szone"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToRemove"
+        ]
+       }
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {
+       "setcards": [
+        180
+       ],
+       "faceup": true
+      }
+     },
+     {
+      "kind": "target",
+      "zones": [
+       "mzone",
+       "szone"
+      ],
+      "self": false,
+      "filter": {
+       "abilities": [
+        "IsAbleToRemove"
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "88240999",
+       "n": 1
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 88240999,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "targeted": {
+    "cid": 88240999,
+    "windows": 31,
+    "offered": 28,
+    "runs": [
+     {
+      "windows": 18,
+      "offered": 16,
+      "labels": {
+       "chain:0:c88240999:d1411855984:2:0": 16
+      },
+      "steps": 60,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 13,
+      "offered": 12,
+      "labels": {
+       "chain:0:c88240999:d1411855984:2:0": 12
+      },
+      "steps": 37,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true,
+    "interference_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 67750322,
+    "role": "gy_effect_negate",
+    "expect_cats": [
+     "hand_activation_effect_negate"
+    ]
+   },
+   "extractor": {
+    "cid": 67750322,
+    "name": "骷髅大王",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "hand_activation_effect_negate",
+     "gy_disruption"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "negate_effect",
+     "gy_disruption"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": true,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": true,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "chaining",
+      "event_chaining"
+     ],
+     "conditions": [
+      "external_trigger",
+      "quick",
+      "window:chain"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     },
+     {
+      "kind": "send_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": true
+    },
+    "resource_requirements": [],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "67750322",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 67750322,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 84192580,
+    "role": "hand_draw_resource",
+    "expect_cats": [
+     "draw"
+    ],
+    "expect_interf": false
+   },
+   "extractor": {
+    "cid": 84192580,
+    "name": "欢聚友伴·抖抖海月水母",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": true,
+    "handtrap_like": true,
+    "categories": [
+     "draw",
+     "resource_exchange"
+    ],
+    "interference_effect": false,
+    "indirect_interference": true,
+    "opponent_ability_change": [],
+    "own_benefit": [
+     "draw",
+     "resource_exchange"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": true,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": true
+    },
+    "timing": {
+     "response_speed": "quick_effect_ss2",
+     "quick": true,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "event_chain_solved",
+      "event_free_chain",
+      "event_phase+phase_end",
+      "event_spsummon_success",
+      "event_summon_success",
+      "summon_success"
+     ],
+     "conditions": [
+      "opponent_turn",
+      "quick"
+     ]
+    },
+    "costs": [
+     {
+      "kind": "send_self_to_grave",
+      "zones": [
+       "HAND"
+      ],
+      "self": true,
+      "count": 1
+     }
+    ],
+    "target_scope": {
+     "zones": [],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "state",
+      "zones": [],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "84192580",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 84192580,
+    "windows": 57,
+    "offered": 52,
+    "runs": [
+     {
+      "windows": 18,
+      "offered": 16,
+      "labels": {
+       "chain:0:c84192580:d1347081280:2:0": 16
+      },
+      "steps": 60,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 13,
+      "offered": 12,
+      "labels": {
+       "chain:0:c84192580:d1347081280:2:0": 12
+      },
+      "steps": 37,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 26,
+      "offered": 24,
+      "labels": {
+       "chain:0:c84192580:d1347081280:2:0": 24
+      },
+      "steps": 85,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "cats_present": true,
+    "interference_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 32807846,
+    "role": "neg_own_turn_spell",
+    "negative": true,
+    "expect_handtrap_like": false
+   },
+   "extractor": {
+    "cid": 32807846,
+    "name": "增援",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": false,
+    "handtrap_like": false,
+    "categories": [
+     "other_opponent_turn_hand_effect",
+     "own_turn_only_hand_effect"
+    ],
+    "interference_effect": false,
+    "indirect_interference": false,
+    "opponent_ability_change": [],
+    "own_benefit": [
+     "search"
+    ],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": true,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "spell_speed_1",
+     "quick": false,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": []
+    },
+    "costs": [],
+    "target_scope": {
+     "zones": [
+      "deck"
+     ],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "require_target",
+       "zones": [
+        "deck"
+       ],
+       "self": false,
+       "filter": {
+        "abilities": [
+         "IsAbleToHand"
+        ],
+        "race_groups": [
+         {
+          "names": [
+           "RACE_WARRIOR"
+          ],
+          "bits": 1
+         }
+        ]
+       }
+      }
+     ],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "require_target",
+      "zones": [
+       "deck"
+      ],
+      "self": false,
+      "filter": {
+       "abilities": [
+        "IsAbleToHand"
+       ],
+       "race_groups": [
+        {
+         "names": [
+          "RACE_WARRIOR"
+         ],
+         "bits": 1
+        }
+       ]
+      }
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "32807846",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 32807846,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "handtrap_like_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 53129443,
+    "role": "neg_own_turn_spell",
+    "negative": true,
+    "expect_handtrap_like": false
+   },
+   "extractor": {
+    "cid": 53129443,
+    "name": "黑洞",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": false,
+    "handtrap_like": false,
+    "categories": [
+     "destroy",
+     "own_turn_only_hand_effect"
+    ],
+    "interference_effect": true,
+    "indirect_interference": false,
+    "opponent_ability_change": [
+     "destroy"
+    ],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": true,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "spell_speed_1",
+     "quick": false,
+     "trigger": false,
+     "phases": [],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": []
+    },
+    "costs": [],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": false,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "chain_target": false
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "53129443",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 53129443,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "handtrap_like_match": true
+   },
+   "checks_ok": true
+  },
+  {
+   "sample": {
+    "cid": 37520316,
+    "role": "neg_own_turn_spell",
+    "negative": true,
+    "expect_handtrap_like": false
+   },
+   "extractor": {
+    "cid": 37520316,
+    "name": "精神操作",
+    "hand_activation": true,
+    "can_activate_in_opponent_turn": false,
+    "handtrap_like": false,
+    "categories": [
+     "other_opponent_turn_hand_effect",
+     "own_turn_only_hand_effect"
+    ],
+    "interference_effect": false,
+    "indirect_interference": false,
+    "opponent_ability_change": [],
+    "own_benefit": [],
+    "resolution": {
+     "negate_activation": false,
+     "negate_effect": false,
+     "negate_summon": false,
+     "destroy": false,
+     "banish": false,
+     "release": false,
+     "lock": false,
+     "draw": false,
+     "self_special": false,
+     "special_summon_other": false,
+     "search": false,
+     "protection": false,
+     "bounce": false,
+     "burn": false,
+     "gy_disruption": false,
+     "resource_exchange": false
+    },
+    "timing": {
+     "response_speed": "spell_speed_1",
+     "quick": false,
+     "trigger": false,
+     "phases": [
+      "end"
+     ],
+     "events": [
+      "event_free_chain"
+     ],
+     "conditions": [
+      "external_trigger"
+     ]
+    },
+    "costs": [],
+    "target_scope": {
+     "zones": [
+      "mzone"
+     ],
+     "opponent_hint": true,
+     "own_hint": false,
+     "needs": [
+      {
+       "kind": "target",
+       "zones": [
+        "mzone"
+       ],
+       "self": false,
+       "filter": {}
+      }
+     ],
+     "chain_target": true
+    },
+    "resource_requirements": [
+     {
+      "kind": "target",
+      "zones": [
+       "mzone"
+      ],
+      "self": false,
+      "filter": {}
+     }
+    ],
+    "needed_other_hand": [],
+    "opponent_field_conditions": [],
+    "use_counts": {
+     "hopt": [
+      {
+       "key": "37520316",
+       "n": 99
+      }
+     ]
+    },
+    "confidence": "high",
+    "unmodeled": []
+   },
+   "probe": {
+    "cid": 37520316,
+    "windows": 48,
+    "offered": 0,
+    "runs": [
+     {
+      "windows": 15,
+      "offered": 0,
+      "labels": {},
+      "steps": 57,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 7,
+       "move": 12,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_activate": 6,
+       "chain_solved": 6,
+       "chain_end": 6,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 1
+     },
+     {
+      "windows": 10,
+      "offered": 0,
+      "labels": {},
+      "steps": 34,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "chain_activate": 4,
+       "move": 5,
+       "spsummoning": 2,
+       "spsummoned": 2,
+       "chain_solved": 4,
+       "chain_end": 4,
+       "summoning": 1,
+       "summoned": 1
+      },
+      "final_turn_player": 1,
+      "seed": 2
+     },
+     {
+      "windows": 23,
+      "offered": 0,
+      "labels": {},
+      "steps": 82,
+      "stop": "turn_switched",
+      "events": {
+       "new_turn": 2,
+       "new_phase": 5,
+       "move": 18,
+       "spsummoning": 4,
+       "spsummoned": 4,
+       "chain_activate": 10,
+       "chain_solved": 10,
+       "chain_end": 10,
+       "summoning": 1,
+       "summoned": 1,
+       "set": 1
+      },
+      "final_turn_player": 1,
+      "seed": 3
+     }
+    ]
+   },
+   "checks": {
+    "handtrap_like_match": true
+   },
+   "checks_ok": true
+  }
+ ]
+}

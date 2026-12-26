@@ -1,0 +1,93 @@
+{
+ "schema": "r258_state_audit_v1",
+ "cases": [
+  {
+   "case": "xyz3_summon",
+   "overlays": 3,
+   "physical": 14
+  },
+  {
+   "case": "detach_equip",
+   "overlays": 2,
+   "equip_owner": 1
+  },
+  {
+   "case": "xyz_leave",
+   "grave": [
+    36521307,
+    53129443,
+    2061963,
+    3723262,
+    13090893
+   ]
+  },
+  {
+   "case": "control_transfer",
+   "p0_ctrl": 13,
+   "p0_owner": 12,
+   "p1_owner": 11
+  },
+  {
+   "case": "tokens",
+   "tokens": 4,
+   "physical": 12,
+   "rule_objects": 16
+  },
+  {
+   "case": "pendulum_extra",
+   "extra_faceup": [
+    66150724
+   ]
+  },
+  {
+   "case": "equip_spell",
+   "equip": true
+  },
+  {
+   "case": "trap_monster",
+   "trap_monster": true
+  },
+  {
+   "case": "temp_banish",
+   "return_phase": 512
+  },
+  {
+   "case": "summon_negated",
+   "negations": {
+    "summon_negated": true,
+    "negator_codes": [
+     41420027
+    ],
+    "negated_codes": [
+     38339996
+    ]
+   }
+  },
+  {
+   "case": "activation_negated",
+   "negations": {
+    "activation_negated": true,
+    "effect_negated": false,
+    "negator_codes": [
+     41420027
+    ],
+    "negated_codes": [
+     32807846
+    ]
+   }
+  },
+  {
+   "case": "effect_negated",
+   "negations": {
+    "activation_negated": false,
+    "effect_negated": true,
+    "negator_codes": [
+     14558127
+    ],
+    "negated_codes": [
+     32807846
+    ]
+   }
+  }
+ ]
+}

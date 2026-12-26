@@ -1,0 +1,2179 @@
+{
+ "schema": "r258_deck_eval_v1",
+ "main_size": 40,
+ "extra_size": 8,
+ "envs": {
+  "yaosheng": {
+   "env": "yaosheng",
+   "hand_size": 5,
+   "deck_size": 40,
+   "handtrap_cards": {
+    "9742784": {
+     "cid": 9742784,
+     "name": "喷气同调士",
+     "count": 2,
+     "supported": false,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    },
+    "24508238": {
+     "cid": 24508238,
+     "name": "D.D.乌鸦",
+     "count": 1,
+     "supported": true,
+     "categories": [
+      "banish",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 82251,
+      "denominator": 658008,
+      "probability": 0.125
+     },
+     "P_hold_ge2": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "P_legal_route": 0.92,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.125,
+     "env_probe": {
+      "cid": 24508238,
+      "n_route_samples": 25,
+      "offered_routes": 23,
+      "offered_windows": 315,
+      "P_legal_route": 0.92,
+      "windows_per_route": 12.6,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.08333333333333333,
+      "loss_rate": 0.3333333333333333,
+      "gain_rate": 0.0,
+      "same_endboard_rate": 0.0,
+      "branch_samples": 12,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 35
+     },
+     "P_legal_sampled": 0.115,
+     "P_resolve_sampled": 0.115,
+     "P_impact_sampled": 0.115
+    },
+    "36521307": {
+     "cid": 36521307,
+     "name": "斩机 圆武",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    },
+    "38339996": {
+     "cid": 38339996,
+     "name": "救援ACE队 脉冲灭火员",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": 0.92,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {
+      "cid": 38339996,
+      "n_route_samples": 25,
+      "offered_routes": 23,
+      "offered_windows": 58,
+      "P_legal_route": 0.92,
+      "windows_per_route": 2.32,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.9166666666666666,
+      "loss_rate": 0.0,
+      "gain_rate": 0.0,
+      "same_endboard_rate": 0.9166666666666666,
+      "branch_samples": 12,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 36
+     },
+     "P_legal_sampled": 0.31054655870445347,
+     "P_resolve_sampled": 0.31054655870445347,
+     "P_impact_sampled": 0.31054655870445347
+    },
+    "67750322": {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "hand_activation_effect_negate",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": 0.0,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {
+      "cid": 67750322,
+      "n_route_samples": 25,
+      "offered_routes": 0,
+      "offered_windows": 0,
+      "P_legal_route": 0.0,
+      "windows_per_route": 0.0,
+      "resolve_rate": null,
+      "impact_rate": null,
+      "interrupt_rate": null,
+      "loss_rate": null,
+      "gain_rate": null,
+      "same_endboard_rate": null,
+      "branch_samples": 0,
+      "mean_unknown_ratio": null,
+      "draw_total": 0,
+      "activation_success_rate": null,
+      "zero_benefit_rate": null,
+      "n_samples": 40,
+      "offered_samples": 0
+     },
+     "P_legal_sampled": 0.0,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    },
+    "73642296": {
+     "cid": 73642296,
+     "name": "屋敷童",
+     "count": 2,
+     "supported": true,
+     "categories": [
+      "hand_activation_negate_activation",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": 0.32,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {
+      "cid": 73642296,
+      "n_route_samples": 25,
+      "offered_routes": 8,
+      "offered_windows": 9,
+      "P_legal_route": 0.32,
+      "windows_per_route": 0.36,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.0,
+      "loss_rate": 0.7272727272727273,
+      "gain_rate": 0.0,
+      "same_endboard_rate": 0.0,
+      "branch_samples": 11,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 11
+     },
+     "P_legal_sampled": 0.0758974358974359,
+     "P_resolve_sampled": 0.0758974358974359,
+     "P_impact_sampled": 0.0758974358974359
+    },
+    "89743495": {
+     "cid": 89743495,
+     "name": "斩机 除武",
+     "count": 2,
+     "supported": true,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    }
+   },
+   "P_have_any_handtrap": {
+    "numerator": 615504,
+    "denominator": 658008,
+    "probability": 0.9354050406681985
+   },
+   "P_legal_any_measured": {
+    "probability": 0.4456322003623058,
+    "denominator": 658008,
+    "numerator_float": 293229.5528960001,
+    "items": [
+     [
+      24508238,
+      0.92
+     ],
+     [
+      38339996,
+      0.92
+     ],
+     [
+      73642296,
+      0.32
+     ]
+    ]
+   },
+   "P_resolve_any_measured": {
+    "probability": 0.4456322003623058,
+    "denominator": 658008,
+    "numerator_float": 293229.5528960001,
+    "items": [
+     [
+      24508238,
+      0.92
+     ],
+     [
+      38339996,
+      0.92
+     ],
+     [
+      73642296,
+      0.32
+     ]
+    ]
+   },
+   "P_impact_any_measured": {
+    "probability": 0.4456322003623058,
+    "denominator": 658008,
+    "numerator_float": 293229.5528960001,
+    "items": [
+     [
+      24508238,
+      0.92
+     ],
+     [
+      38339996,
+      0.92
+     ],
+     [
+      73642296,
+      0.32
+     ]
+    ]
+   },
+   "P_legal_given_have": 0.47640560076945093,
+   "P_resolve_given_have": 0.47640560076945093,
+   "P_impact_given_have": 0.47640560076945093,
+   "unknown_handtrap_copies": 7,
+   "handtrap_copies": 16,
+   "unknown_handtrap_fraction": 0.4375,
+   "legal_cards": [
+    24508238,
+    38339996,
+    73642296
+   ],
+   "impact_cards": [
+    24508238,
+    38339996,
+    73642296
+   ],
+   "duplicates": {
+    "9742784": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    },
+    "24508238": {
+     "hold_ge1": {
+      "numerator": 82251,
+      "denominator": 658008,
+      "probability": 0.125
+     },
+     "hold_ge2": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.0,
+     "marginal_second": -0.125
+    },
+    "36521307": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "38339996": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "67750322": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "73642296": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    },
+    "89743495": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    }
+   }
+  },
+  "zhanji": {
+   "env": "zhanji",
+   "hand_size": 5,
+   "deck_size": 40,
+   "handtrap_cards": {
+    "9742784": {
+     "cid": 9742784,
+     "name": "喷气同调士",
+     "count": 2,
+     "supported": false,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    },
+    "24508238": {
+     "cid": 24508238,
+     "name": "D.D.乌鸦",
+     "count": 1,
+     "supported": true,
+     "categories": [
+      "banish",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 82251,
+      "denominator": 658008,
+      "probability": 0.125
+     },
+     "P_hold_ge2": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "P_legal_route": 0.84,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.125,
+     "env_probe": {
+      "cid": 24508238,
+      "n_route_samples": 25,
+      "offered_routes": 21,
+      "offered_windows": 129,
+      "P_legal_route": 0.84,
+      "windows_per_route": 5.16,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.0,
+      "loss_rate": 0.5,
+      "gain_rate": 0.0,
+      "same_endboard_rate": 0.0,
+      "branch_samples": 12,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 35
+     },
+     "P_legal_sampled": 0.105,
+     "P_resolve_sampled": 0.105,
+     "P_impact_sampled": 0.105
+    },
+    "36521307": {
+     "cid": 36521307,
+     "name": "斩机 圆武",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    },
+    "38339996": {
+     "cid": 38339996,
+     "name": "救援ACE队 脉冲灭火员",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": true,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": 0.16,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {
+      "cid": 38339996,
+      "n_route_samples": 25,
+      "offered_routes": 4,
+      "offered_windows": 4,
+      "P_legal_route": 0.16,
+      "windows_per_route": 0.16,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 1.0,
+      "loss_rate": 0.0,
+      "gain_rate": 0.0,
+      "same_endboard_rate": 1.0,
+      "branch_samples": 4,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 4
+     },
+     "P_legal_sampled": 0.054008097165991906,
+     "P_resolve_sampled": 0.054008097165991906,
+     "P_impact_sampled": 0.054008097165991906
+    },
+    "67750322": {
+     "cid": 67750322,
+     "name": "骷髅大王",
+     "count": 3,
+     "supported": true,
+     "categories": [
+      "hand_activation_effect_negate",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "P_hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "P_legal_route": 0.04,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.30111336032388664,
+     "env_probe": {
+      "cid": 67750322,
+      "n_route_samples": 25,
+      "offered_routes": 1,
+      "offered_windows": 1,
+      "P_legal_route": 0.04,
+      "windows_per_route": 0.04,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.0,
+      "loss_rate": 1.0,
+      "gain_rate": 1.0,
+      "same_endboard_rate": 0.0,
+      "branch_samples": 1,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 1
+     },
+     "P_legal_sampled": 0.013502024291497976,
+     "P_resolve_sampled": 0.013502024291497976,
+     "P_impact_sampled": 0.013502024291497976
+    },
+    "73642296": {
+     "cid": 73642296,
+     "name": "屋敷童",
+     "count": 2,
+     "supported": true,
+     "categories": [
+      "hand_activation_negate_activation",
+      "gy_disruption"
+     ],
+     "interference_effect": true,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": 0.04,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {
+      "cid": 73642296,
+      "n_route_samples": 25,
+      "offered_routes": 1,
+      "offered_windows": 1,
+      "P_legal_route": 0.04,
+      "windows_per_route": 0.04,
+      "resolve_rate": 1.0,
+      "impact_rate": 1.0,
+      "interrupt_rate": 0.0,
+      "loss_rate": 1.0,
+      "gain_rate": 1.0,
+      "same_endboard_rate": 0.0,
+      "branch_samples": 1,
+      "mean_unknown_ratio": 0.0,
+      "draw_total": 0,
+      "activation_success_rate": 1.0,
+      "zero_benefit_rate": 0.0,
+      "n_samples": 40,
+      "offered_samples": 1
+     },
+     "P_legal_sampled": 0.009487179487179488,
+     "P_resolve_sampled": 0.009487179487179488,
+     "P_impact_sampled": 0.009487179487179488
+    },
+    "89743495": {
+     "cid": 89743495,
+     "name": "斩机 除武",
+     "count": 2,
+     "supported": true,
+     "categories": [
+      "other_opponent_turn_hand_effect"
+     ],
+     "interference_effect": false,
+     "indirect_interference": false,
+     "P_have": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "P_hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "duplicate_marginal": -0.22435897435897434,
+     "env_probe": {},
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null
+    }
+   },
+   "P_have_any_handtrap": {
+    "numerator": 615504,
+    "denominator": 658008,
+    "probability": 0.9354050406681985
+   },
+   "P_legal_any_measured": {
+    "probability": 0.17412262678095106,
+    "denominator": 658008,
+    "numerator_float": 114574.08140288004,
+    "items": [
+     [
+      24508238,
+      0.84
+     ],
+     [
+      38339996,
+      0.16
+     ],
+     [
+      67750322,
+      0.04
+     ],
+     [
+      73642296,
+      0.04
+     ]
+    ]
+   },
+   "P_resolve_any_measured": {
+    "probability": 0.17412262678095106,
+    "denominator": 658008,
+    "numerator_float": 114574.08140288004,
+    "items": [
+     [
+      24508238,
+      0.84
+     ],
+     [
+      38339996,
+      0.16
+     ],
+     [
+      67750322,
+      0.04
+     ],
+     [
+      73642296,
+      0.04
+     ]
+    ]
+   },
+   "P_impact_any_measured": {
+    "probability": 0.17412262678095106,
+    "denominator": 658008,
+    "numerator_float": 114574.08140288004,
+    "items": [
+     [
+      24508238,
+      0.84
+     ],
+     [
+      38339996,
+      0.16
+     ],
+     [
+      67750322,
+      0.04
+     ],
+     [
+      73642296,
+      0.04
+     ]
+    ]
+   },
+   "P_legal_given_have": 0.18614676980633765,
+   "P_resolve_given_have": 0.18614676980633765,
+   "P_impact_given_have": 0.18614676980633765,
+   "unknown_handtrap_copies": 7,
+   "handtrap_copies": 16,
+   "unknown_handtrap_fraction": 0.4375,
+   "legal_cards": [
+    24508238,
+    38339996,
+    67750322,
+    73642296
+   ],
+   "impact_cards": [
+    24508238,
+    38339996,
+    67750322,
+    73642296
+   ],
+   "duplicates": {
+    "9742784": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    },
+    "24508238": {
+     "hold_ge1": {
+      "numerator": 82251,
+      "denominator": 658008,
+      "probability": 0.125
+     },
+     "hold_ge2": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.0,
+     "marginal_second": -0.125
+    },
+    "36521307": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "38339996": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "67750322": {
+     "hold_ge1": {
+      "numerator": 222111,
+      "denominator": 658008,
+      "probability": 0.3375506072874494
+     },
+     "hold_ge2": {
+      "numerator": 23976,
+      "denominator": 658008,
+      "probability": 0.03643724696356275
+     },
+     "hold_ge3": {
+      "numerator": 666,
+      "denominator": 658008,
+      "probability": 0.0010121457489878543
+     },
+     "hold_ge2_given_ge1": 0.10794602698650674,
+     "marginal_second": -0.30111336032388664
+    },
+    "73642296": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    },
+    "89743495": {
+     "hold_ge1": {
+      "numerator": 156066,
+      "denominator": 658008,
+      "probability": 0.23717948717948717
+     },
+     "hold_ge2": {
+      "numerator": 8436,
+      "denominator": 658008,
+      "probability": 0.01282051282051282
+     },
+     "hold_ge3": {
+      "numerator": 0,
+      "denominator": 658008,
+      "probability": 0.0
+     },
+     "hold_ge2_given_ge1": 0.05405405405405406,
+     "marginal_second": -0.22435897435897434
+    }
+   }
+  }
+ },
+ "cards": {
+  "3723262": {
+   "cid": 3723262,
+   "name": "男巫@火灵天星",
+   "count": 3,
+   "categories": [
+    "lock",
+    "self_special_or_indirect",
+    "own_turn_only_hand_effect"
+   ],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 222111,
+    "denominator": 658008,
+    "probability": 0.3375506072874494
+   },
+   "P_hold_ge2": {
+    "numerator": 23976,
+    "denominator": 658008,
+    "probability": 0.03643724696356275
+   },
+   "duplicate_marginal": -0.30111336032388664,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "9742784": {
+   "cid": 9742784,
+   "name": "喷气同调士",
+   "count": 2,
+   "categories": [
+    "other_opponent_turn_hand_effect"
+   ],
+   "handtrap_like": true,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": false,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "13090893": {
+   "cid": 13090893,
+   "name": "网格扫除机",
+   "count": 2,
+   "categories": [
+    "self_special_or_indirect",
+    "own_turn_only_hand_effect"
+   ],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "13173832": {
+   "cid": 13173832,
+   "name": "转生炎兽 狼獾",
+   "count": 1,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "14025912": {
+   "cid": 14025912,
+   "name": "斩机方程式",
+   "count": 1,
+   "categories": [
+    "self_special_or_indirect",
+    "own_turn_only_hand_effect"
+   ],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "17946349": {
+   "cid": 17946349,
+   "name": "斩机 径武",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "24508238": {
+   "cid": 24508238,
+   "name": "D.D.乌鸦",
+   "count": 1,
+   "categories": [
+    "banish",
+    "gy_disruption"
+   ],
+   "handtrap_like": true,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": 0.92,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.115,
+     "P_resolve_sampled": 0.115,
+     "P_impact_sampled": 0.115,
+     "same_endboard_rate": 0.0,
+     "interrupt_rate": 0.08333333333333333,
+     "loss_rate": 0.3333333333333333,
+     "gain_rate": 0.0,
+     "draw_total": 0
+    },
+    "zhanji": {
+     "P_legal_route": 0.84,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.105,
+     "P_resolve_sampled": 0.105,
+     "P_impact_sampled": 0.105,
+     "same_endboard_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "loss_rate": 0.5,
+     "gain_rate": 0.0,
+     "draw_total": 0
+    }
+   }
+  },
+  "36521307": {
+   "cid": 36521307,
+   "name": "斩机 圆武",
+   "count": 3,
+   "categories": [
+    "self_special_or_indirect"
+   ],
+   "handtrap_like": true,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 222111,
+    "denominator": 658008,
+    "probability": 0.3375506072874494
+   },
+   "P_hold_ge2": {
+    "numerator": 23976,
+    "denominator": 658008,
+    "probability": 0.03643724696356275
+   },
+   "duplicate_marginal": -0.30111336032388664,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "37617348": {
+   "cid": 37617348,
+   "name": "救援ACE队 消防栓",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "38267552": {
+   "cid": 38267552,
+   "name": "梦魔镜的黑骑士-卢甫斯",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "38339996": {
+   "cid": 38339996,
+   "name": "救援ACE队 脉冲灭火员",
+   "count": 3,
+   "categories": [
+    "resource_exchange",
+    "self_special_or_indirect"
+   ],
+   "handtrap_like": true,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 222111,
+    "denominator": 658008,
+    "probability": 0.3375506072874494
+   },
+   "P_hold_ge2": {
+    "numerator": 23976,
+    "denominator": 658008,
+    "probability": 0.03643724696356275
+   },
+   "duplicate_marginal": -0.30111336032388664,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": 0.92,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.31054655870445347,
+     "P_resolve_sampled": 0.31054655870445347,
+     "P_impact_sampled": 0.31054655870445347,
+     "same_endboard_rate": 0.9166666666666666,
+     "interrupt_rate": 0.9166666666666666,
+     "loss_rate": 0.0,
+     "gain_rate": 0.0,
+     "draw_total": 0
+    },
+    "zhanji": {
+     "P_legal_route": 0.16,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.054008097165991906,
+     "P_resolve_sampled": 0.054008097165991906,
+     "P_impact_sampled": 0.054008097165991906,
+     "same_endboard_rate": 1.0,
+     "interrupt_rate": 1.0,
+     "loss_rate": 0.0,
+     "gain_rate": 0.0,
+     "draw_total": 0
+    }
+   }
+  },
+  "43839002": {
+   "cid": 43839002,
+   "name": "电脑网后门",
+   "count": 2,
+   "categories": [
+    "banish",
+    "own_turn_only_hand_effect"
+   ],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "53577438": {
+   "cid": 53577438,
+   "name": "斩机 纳布拉",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "57160136": {
+   "cid": 57160136,
+   "name": "电脑网挖矿",
+   "count": 1,
+   "categories": [
+    "other_opponent_turn_hand_effect",
+    "own_turn_only_hand_effect"
+   ],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "59778096": {
+   "cid": 59778096,
+   "name": "星遗物的选托",
+   "count": 1,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "65037172": {
+   "cid": 65037172,
+   "name": "电子界贤者",
+   "count": 1,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 82251,
+    "denominator": 658008,
+    "probability": 0.125
+   },
+   "P_hold_ge2": {
+    "numerator": 0,
+    "denominator": 658008,
+    "probability": 0.0
+   },
+   "duplicate_marginal": -0.125,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "67750322": {
+   "cid": 67750322,
+   "name": "骷髅大王",
+   "count": 3,
+   "categories": [
+    "hand_activation_effect_negate",
+    "gy_disruption"
+   ],
+   "handtrap_like": true,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 222111,
+    "denominator": 658008,
+    "probability": 0.3375506072874494
+   },
+   "P_hold_ge2": {
+    "numerator": 23976,
+    "denominator": 658008,
+    "probability": 0.03643724696356275
+   },
+   "duplicate_marginal": -0.30111336032388664,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": 0.0,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": 0.0,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": 0
+    },
+    "zhanji": {
+     "P_legal_route": 0.04,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.013502024291497976,
+     "P_resolve_sampled": 0.013502024291497976,
+     "P_impact_sampled": 0.013502024291497976,
+     "same_endboard_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "loss_rate": 1.0,
+     "gain_rate": 1.0,
+     "draw_total": 0
+    }
+   }
+  },
+  "73642296": {
+   "cid": 73642296,
+   "name": "屋敷童",
+   "count": 2,
+   "categories": [
+    "hand_activation_negate_activation",
+    "gy_disruption"
+   ],
+   "handtrap_like": true,
+   "interference_effect": true,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": 0.32,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.0758974358974359,
+     "P_resolve_sampled": 0.0758974358974359,
+     "P_impact_sampled": 0.0758974358974359,
+     "same_endboard_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "loss_rate": 0.7272727272727273,
+     "gain_rate": 0.0,
+     "draw_total": 0
+    },
+    "zhanji": {
+     "P_legal_route": 0.04,
+     "resolve_rate": 1.0,
+     "impact_rate": 1.0,
+     "P_legal_sampled": 0.009487179487179488,
+     "P_resolve_sampled": 0.009487179487179488,
+     "P_impact_sampled": 0.009487179487179488,
+     "same_endboard_rate": 0.0,
+     "interrupt_rate": 0.0,
+     "loss_rate": 1.0,
+     "gain_rate": 1.0,
+     "draw_total": 0
+    }
+   }
+  },
+  "87804365": {
+   "cid": 87804365,
+   "name": "斩机超阶乘",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "89743495": {
+   "cid": 89743495,
+   "name": "斩机 除武",
+   "count": 2,
+   "categories": [
+    "other_opponent_turn_hand_effect"
+   ],
+   "handtrap_like": true,
+   "interference_effect": false,
+   "can_activate_opponent_turn": true,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  },
+  "91269402": {
+   "cid": 91269402,
+   "name": "电子界信标",
+   "count": 2,
+   "categories": [],
+   "handtrap_like": false,
+   "interference_effect": false,
+   "can_activate_opponent_turn": false,
+   "supported_generic": true,
+   "P_have": {
+    "numerator": 156066,
+    "denominator": 658008,
+    "probability": 0.23717948717948717
+   },
+   "P_hold_ge2": {
+    "numerator": 8436,
+    "denominator": 658008,
+    "probability": 0.01282051282051282
+   },
+   "duplicate_marginal": -0.22435897435897434,
+   "unidentified": false,
+   "brick_flag": false,
+   "env": {
+    "yaosheng": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    },
+    "zhanji": {
+     "P_legal_route": null,
+     "resolve_rate": null,
+     "impact_rate": null,
+     "P_legal_sampled": null,
+     "P_resolve_sampled": null,
+     "P_impact_sampled": null,
+     "same_endboard_rate": null,
+     "interrupt_rate": null,
+     "loss_rate": null,
+     "gain_rate": null,
+     "draw_total": null
+    }
+   }
+  }
+ },
+ "version": {
+  "yaosheng": {
+   "key": "fbf87b8313a36ddf2be38647",
+   "env": "yaosheng",
+   "deck_sig": "ff9c2f4e5fbee6da",
+   "cdb": "38084ff65a34891b",
+   "lua": "daeb84794eb19d31",
+   "v2": "a7a7cd04839d5e8e"
+  },
+  "zhanji": {
+   "key": "3903d472ed7e2ab14a1ddef7",
+   "env": "zhanji",
+   "deck_sig": "90adf8c2bee81c76",
+   "cdb": "38084ff65a34891b",
+   "lua": "daeb84794eb19d31",
+   "v2": "a7a7cd04839d5e8e"
+  }
+ },
+ "summary": {
+  "handtrap_cards": [
+   "9742784",
+   "24508238",
+   "36521307",
+   "38339996",
+   "67750322",
+   "73642296",
+   "89743495"
+  ],
+  "unsupported_handtraps": [
+   "9742784"
+  ],
+  "no_use_cards": [],
+  "unidentified_cards": [],
+  "brick_flagged": []
+ },
+ "build_name": "r258_B_r258_pool",
+ "mode": "B"
+}

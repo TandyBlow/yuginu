@@ -1,0 +1,1015 @@
+{
+ "yaosheng": {
+  "nibiru": {
+   "env": "yaosheng",
+   "card": 27204311,
+   "found": true,
+   "seed": 50006,
+   "prompt": "SELECT_CHAIN",
+   "window_public_opp_field": [
+    10266279,
+    56651978,
+    13597785,
+    97556336
+   ],
+   "window_public_opp_szone": [],
+   "branch_summons": [
+    {
+     "kind": "special",
+     "code": 27204311,
+     "event_idx": 7,
+     "result": "succeeded",
+     "negated_by": null,
+     "move_to": null
+    },
+    {
+     "kind": "special",
+     "code": 27204312,
+     "event_idx": 10,
+     "result": "succeeded",
+     "negated_by": null,
+     "move_to": null
+    }
+   ],
+   "opponent_before_field": [
+    10266279,
+    13597785,
+    56651978,
+    97556336
+   ],
+   "opponent_after_mzone": [
+    {
+     "code": 27204312,
+     "token": true,
+     "atk": null,
+     "def": null,
+     "level": 11,
+     "attribute": 16,
+     "race": 256,
+     "name": "原始生命态衍生物"
+    }
+   ],
+   "opponent_mzone_after_tokens": [
+    {
+     "code": 27204312,
+     "token": true,
+     "atk": null,
+     "def": null,
+     "level": 11,
+     "attribute": 16,
+     "race": 256,
+     "name": "原始生命态衍生物"
+    }
+   ],
+   "our_mzone_after": [
+    {
+     "code": 27204311,
+     "token": false,
+     "atk": 3000,
+     "def": 600,
+     "level": 11,
+     "attribute": 16,
+     "race": 256,
+     "name": "原始生命态 尼比鲁"
+    }
+   ],
+   "outcome": "lost_output",
+   "observed_lost": [
+    "field_ge_2",
+    "field_ge_3",
+    "has_field_body"
+   ],
+   "observed_gained": [],
+   "opponent_resources": {
+    "pass": {
+     "hand": 3,
+     "gy": 3,
+     "removed": 0,
+     "mzone": 4,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 1,
+     "overlays": 0,
+     "deck_count": 29,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 3,
+     "gy": 6,
+     "removed": 0,
+     "mzone": 1,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 2,
+     "overlays": 0,
+     "deck_count": 29,
+     "lp": 8000
+    },
+    "hand_delta": 0,
+    "gy_delta": 3,
+    "field_delta": -3,
+    "overlay_delta": 0,
+    "deck_delta": 0,
+    "lp_delta": 0
+   },
+   "our_resources": {
+    "pass": {
+     "hand": 5,
+     "gy": 0,
+     "removed": 0,
+     "mzone": 0,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 35,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 4,
+     "gy": 0,
+     "removed": 0,
+     "mzone": 1,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 35,
+     "lp": 8000
+    }
+   },
+   "mechanism": {
+    "opponent_summon_events": 2,
+    "opponent_summon_codes": [
+     27204311,
+     27204312
+    ],
+    "our_draw_count": 0,
+    "our_draw_codes": [],
+    "destroyed_or_removed_codes": [
+     13597785,
+     56651978,
+     97556336
+    ],
+    "gy_to_removed_codes": [],
+    "activation_negated": false,
+    "effect_negated": false,
+    "summon_negated": false,
+    "negator_codes": [],
+    "negated_codes": []
+   },
+   "pass_field_preset": [
+    {
+     "code": 10266279,
+     "token": null,
+     "atk": 300,
+     "def": 200,
+     "level": 16842762,
+     "attribute": 32,
+     "race": 8,
+     "name": "狱神影精-朱诺白化精"
+    },
+    {
+     "code": 13597785,
+     "token": null,
+     "atk": 2500,
+     "def": 1800,
+     "level": 6,
+     "attribute": 4,
+     "race": 2,
+     "name": "耀圣之花诗 卢西娜"
+    },
+    {
+     "code": 56651978,
+     "token": null,
+     "atk": 2000,
+     "def": 1800,
+     "level": 6,
+     "attribute": 8,
+     "race": 2,
+     "name": "耀圣之风诗 蕾吉娜"
+    },
+    {
+     "code": 97556336,
+     "token": null,
+     "atk": 1800,
+     "def": 1800,
+     "level": 4,
+     "attribute": 32,
+     "race": 4,
+     "name": "无垢者 米底乌斯"
+    }
+   ]
+  },
+  "lock": {
+   "env": "yaosheng",
+   "card": 94145021,
+   "found": true,
+   "seed": 50000,
+   "prompt": "SELECT_CHAIN",
+   "outcome": "same_endboard",
+   "same_endboard": true,
+   "observed_lost": [],
+   "observed_gained": [],
+   "opponent_resources": {
+    "pass": {
+     "hand": 3,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 3,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 33,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 3,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 3,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 33,
+     "lp": 8000
+    },
+    "hand_delta": 0,
+    "gy_delta": 0,
+    "field_delta": 0,
+    "overlay_delta": 0,
+    "deck_delta": 0,
+    "lp_delta": 0
+   },
+   "mechanism": {
+    "opponent_summon_events": 3,
+    "opponent_summon_codes": [
+     56651978,
+     13597785,
+     42141493
+    ],
+    "our_draw_count": 0,
+    "our_draw_codes": [],
+    "destroyed_or_removed_codes": [],
+    "gy_to_removed_codes": [],
+    "activation_negated": false,
+    "effect_negated": false,
+    "summon_negated": false,
+    "negator_codes": [],
+    "negated_codes": []
+   },
+   "final_constraints": {
+    "normal_summon_activity": [
+     0,
+     0
+    ],
+    "flags": {},
+    "restrictions": {
+     "0": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    },
+    "blocked_effects": [],
+    "player_effects": {
+     "0": [
+      [
+       1012,
+       2058,
+       0
+      ],
+      [
+       8193,
+       2058,
+       0
+      ]
+     ],
+     "1": [
+      [
+       65,
+       2,
+       1
+      ],
+      [
+       25,
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   "legal_actions_probe_note": "final snapshot constraints/flags"
+  },
+  "maxx": {
+   "env": "yaosheng",
+   "card": 23434538,
+   "found": true,
+   "seed": 50000,
+   "prompt": "SELECT_CHAIN",
+   "our_draw_count": 3,
+   "our_draw_codes": [
+    89631139,
+    89631139,
+    89631139
+   ],
+   "opponent_summon_events_in_branch": 4,
+   "draws_per_event_sequence": [
+    {
+     "summon_kind": "spsummoning",
+     "summon_code": 13597785,
+     "controller": null,
+     "draws": [
+      1
+     ],
+     "draw_codes": [
+      89631139
+     ]
+    },
+    {
+     "summon_kind": "spsummoning",
+     "summon_code": 56651978,
+     "controller": null,
+     "draws": [
+      1
+     ],
+     "draw_codes": [
+      89631139
+     ]
+    },
+    {
+     "summon_kind": "spsummoning",
+     "summon_code": 13597785,
+     "controller": null,
+     "draws": [
+      1
+     ],
+     "draw_codes": [
+      89631139
+     ]
+    },
+    {
+     "summon_kind": "summoning",
+     "summon_code": 42141493,
+     "controller": null,
+     "draws": [],
+     "draw_codes": []
+    }
+   ],
+   "draw_events_raw": [
+    {
+     "kind": "draw",
+     "player": 1,
+     "count": 1,
+     "codes": [
+      89631139
+     ]
+    },
+    {
+     "kind": "draw",
+     "player": 1,
+     "count": 1,
+     "codes": [
+      89631139
+     ]
+    },
+    {
+     "kind": "draw",
+     "player": 1,
+     "count": 1,
+     "codes": [
+      89631139
+     ]
+    }
+   ],
+   "our_hand_after": [
+    {
+     "code": 89631139,
+     "fid": 4,
+     "sequence": 0,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 5,
+     "sequence": 1,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 6,
+     "sequence": 2,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 7,
+     "sequence": 3,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 215,
+     "sequence": 4,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 227,
+     "sequence": 5,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 234,
+     "sequence": 6,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    }
+   ],
+   "mechanism": {
+    "opponent_summon_events": 4,
+    "opponent_summon_codes": [
+     13597785,
+     56651978,
+     13597785,
+     42141493
+    ],
+    "our_draw_count": 3,
+    "our_draw_codes": [
+     89631139,
+     89631139,
+     89631139
+    ],
+    "destroyed_or_removed_codes": [
+     13597785
+    ],
+    "gy_to_removed_codes": [],
+    "activation_negated": false,
+    "effect_negated": false,
+    "summon_negated": false,
+    "negator_codes": [],
+    "negated_codes": []
+   },
+   "outcome": "same_endboard",
+   "same_endboard": true,
+   "opponent_resources": {
+    "pass": {
+     "hand": 3,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 3,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 33,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 3,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 3,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 33,
+     "lp": 8000
+    },
+    "hand_delta": 0,
+    "gy_delta": 0,
+    "field_delta": 0,
+    "overlay_delta": 0,
+    "deck_delta": 0,
+    "lp_delta": 0
+   },
+   "our_resources": {
+    "pass": {
+     "hand": 5,
+     "gy": 0,
+     "removed": 0,
+     "mzone": 0,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 35,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 7,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 0,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 32,
+     "lp": 8000
+    }
+   }
+  }
+ },
+ "zhanji": {
+  "nibiru": {
+   "env": "zhanji",
+   "card": 27204311,
+   "found": false
+  },
+  "lock": {
+   "env": "zhanji",
+   "card": 94145021,
+   "found": true,
+   "seed": 50000,
+   "prompt": "SELECT_CHAIN",
+   "outcome": "same_endboard",
+   "same_endboard": true,
+   "observed_lost": [],
+   "observed_gained": [],
+   "opponent_resources": {
+    "pass": {
+     "hand": 1,
+     "gy": 2,
+     "removed": 3,
+     "mzone": 2,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 32,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 1,
+     "gy": 2,
+     "removed": 3,
+     "mzone": 2,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 32,
+     "lp": 8000
+    },
+    "hand_delta": 0,
+    "gy_delta": 0,
+    "field_delta": 0,
+    "overlay_delta": 0,
+    "deck_delta": 0,
+    "lp_delta": 0
+   },
+   "mechanism": {
+    "opponent_summon_events": 2,
+    "opponent_summon_codes": [
+     27182739,
+     3723262
+    ],
+    "our_draw_count": 0,
+    "our_draw_codes": [],
+    "destroyed_or_removed_codes": [],
+    "gy_to_removed_codes": [],
+    "activation_negated": false,
+    "effect_negated": false,
+    "summon_negated": false,
+    "negator_codes": [],
+    "negated_codes": []
+   },
+   "final_constraints": {
+    "normal_summon_activity": [
+     0,
+     0
+    ],
+    "flags": {},
+    "restrictions": {
+     "0": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     },
+     "1": {
+      "cannot_ss": false,
+      "cannot_summon": false,
+      "cannot_activate": false
+     }
+    },
+    "blocked_effects": [],
+    "player_effects": {
+     "0": [
+      [
+       1012,
+       2058,
+       0
+      ],
+      [
+       22,
+       2,
+       1
+      ],
+      [
+       2,
+       2,
+       1
+      ],
+      [
+       1020,
+       2058,
+       1
+      ],
+      [
+       10,
+       2,
+       1
+      ]
+     ],
+     "1": [
+      [
+       65,
+       2,
+       1
+      ],
+      [
+       25,
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   "legal_actions_probe_note": "final snapshot constraints/flags"
+  },
+  "maxx": {
+   "env": "zhanji",
+   "card": 23434538,
+   "found": true,
+   "seed": 50000,
+   "prompt": "SELECT_CHAIN",
+   "our_draw_count": 1,
+   "our_draw_codes": [
+    89631139
+   ],
+   "opponent_summon_events_in_branch": 2,
+   "draws_per_event_sequence": [
+    {
+     "summon_kind": "spsummoning",
+     "summon_code": 27182739,
+     "controller": null,
+     "draws": [
+      1
+     ],
+     "draw_codes": [
+      89631139
+     ]
+    },
+    {
+     "summon_kind": "summoning",
+     "summon_code": 3723262,
+     "controller": null,
+     "draws": [],
+     "draw_codes": []
+    }
+   ],
+   "draw_events_raw": [
+    {
+     "kind": "draw",
+     "player": 1,
+     "count": 1,
+     "codes": [
+      89631139
+     ]
+    }
+   ],
+   "our_hand_after": [
+    {
+     "code": 89631139,
+     "fid": 4,
+     "sequence": 0,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 5,
+     "sequence": 1,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 6,
+     "sequence": 2,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 7,
+     "sequence": 3,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    },
+    {
+     "code": 89631139,
+     "fid": 201,
+     "sequence": 4,
+     "position": 10,
+     "disabled": false,
+     "controller": 1,
+     "owner": 1,
+     "owner_known": true,
+     "zone": "hand",
+     "token": false,
+     "is_extra": false,
+     "pendulum": false,
+     "trap_monster": false,
+     "equip": false,
+     "overlays": []
+    }
+   ],
+   "mechanism": {
+    "opponent_summon_events": 2,
+    "opponent_summon_codes": [
+     27182739,
+     3723262
+    ],
+    "our_draw_count": 1,
+    "our_draw_codes": [
+     89631139
+    ],
+    "destroyed_or_removed_codes": [],
+    "gy_to_removed_codes": [],
+    "activation_negated": false,
+    "effect_negated": false,
+    "summon_negated": false,
+    "negator_codes": [],
+    "negated_codes": []
+   },
+   "outcome": "same_endboard",
+   "same_endboard": true,
+   "opponent_resources": {
+    "pass": {
+     "hand": 1,
+     "gy": 2,
+     "removed": 3,
+     "mzone": 2,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 32,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 1,
+     "gy": 2,
+     "removed": 3,
+     "mzone": 2,
+     "szone": 0,
+     "extra": 0,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 32,
+     "lp": 8000
+    },
+    "hand_delta": 0,
+    "gy_delta": 0,
+    "field_delta": 0,
+    "overlay_delta": 0,
+    "deck_delta": 0,
+    "lp_delta": 0
+   },
+   "our_resources": {
+    "pass": {
+     "hand": 5,
+     "gy": 0,
+     "removed": 0,
+     "mzone": 0,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 35,
+     "lp": 8000
+    },
+    "branch": {
+     "hand": 5,
+     "gy": 1,
+     "removed": 0,
+     "mzone": 0,
+     "szone": 0,
+     "extra": 1,
+     "extra_faceup": 0,
+     "overlays": 0,
+     "deck_count": 34,
+     "lp": 8000
+    }
+   }
+  }
+ },
+ "maxx_multi_summon": {
+  "found": true,
+  "seed": 999,
+  "window_step": 2,
+  "window_prompt": "SELECT_CHAIN",
+  "window_legal": [
+   "chain:0:c23434538:d374952608:2:0",
+   "no_chain"
+  ],
+  "window_chain": [
+   {
+    "code": 73915051,
+    "controller": 0,
+    "location": 8,
+    "sequence": 0,
+    "position": 5,
+    "targets": [],
+    "target_player": 2,
+    "target_param": 0,
+    "chain_id": 88
+   }
+  ],
+  "special_summon_events": 4,
+  "summon_codes": [
+   73915052,
+   73915053,
+   73915054,
+   73915055
+  ],
+  "draw_events": 1,
+  "draw_player_and_codes": [
+   {
+    "player": 1,
+    "codes": [
+     89631139
+    ]
+   }
+  ],
+  "final_opp_mzone": [
+   73915052,
+   73915052,
+   73915052,
+   73915052
+  ],
+  "our_hand_size_after": 5,
+  "event_sequence": [
+   {
+    "kind": "spsummoning",
+    "code": 73915052,
+    "player": null,
+    "codes": null
+   },
+   {
+    "kind": "spsummoning",
+    "code": 73915053,
+    "player": null,
+    "codes": null
+   },
+   {
+    "kind": "spsummoning",
+    "code": 73915054,
+    "player": null,
+    "codes": null
+   },
+   {
+    "kind": "spsummoning",
+    "code": 73915055,
+    "player": null,
+    "codes": null
+   },
+   {
+    "kind": "draw",
+    "code": null,
+    "player": 1,
+    "codes": [
+     89631139
+    ]
+   }
+  ],
+  "outcome": "same_endboard"
+ }
+}

@@ -1,0 +1,118 @@
+{
+ "schema": "r258_perf_v1",
+ "env": "yaosheng",
+ "expansion_quiet_s": 0.2533,
+ "expansion_quiet_steps": 63,
+ "window_enumeration_s": 0.1508,
+ "window_enumeration_windows": 19,
+ "windows_per_expansion": 0.30158730158730157,
+ "one_branch_s": 3.4836,
+ "one_branch_ok": true,
+ "joint_branch_s": 0.1471,
+ "joint_branch_ok": true,
+ "branch_peak_bytes": 74086414,
+ "versions_cache_s": 0.0004,
+ "env_probe_cache_hit_s": 0.0191,
+ "env_metrics_two_env_s": 4.8115,
+ "deck_eval_two_env_s": 0.0027,
+ "state_dedup": {
+  "window_public_states": 19,
+  "unique_public_states": 18,
+  "duplicate_ratio": 0.052631578947368474,
+  "note": "public route-window states, not solver search nodes"
+ },
+ "search_budget_sensitivity": [
+  {
+   "seed": 77700,
+   "max_steps": 150,
+   "truncated": false,
+   "steps": 63,
+   "final_field": [
+    56651978,
+    13597785,
+    14558127
+   ],
+   "elapsed_s": 0.2175
+  },
+  {
+   "seed": 77700,
+   "max_steps": 350,
+   "truncated": false,
+   "steps": 63,
+   "final_field": [
+    56651978,
+    13597785,
+    14558127
+   ],
+   "elapsed_s": 0.1532
+  },
+  {
+   "seed": 77701,
+   "max_steps": 150,
+   "truncated": false,
+   "steps": 30,
+   "final_field": [
+    56651978,
+    94145021,
+    13597785
+   ],
+   "elapsed_s": 0.1941
+  },
+  {
+   "seed": 77701,
+   "max_steps": 350,
+   "truncated": false,
+   "steps": 30,
+   "final_field": [
+    56651978,
+    94145021,
+    13597785
+   ],
+   "elapsed_s": 0.1365
+  }
+ ],
+ "builds": {
+  "_smoke_A": {
+   "elapsed_s": 24.79,
+   "n_evaluated": 2,
+   "n_lookups": 2,
+   "n_capped": 0
+  },
+  "_smoke_B": {
+   "elapsed_s": 26.45,
+   "n_evaluated": 3,
+   "n_lookups": 3,
+   "n_capped": 0
+  },
+  "r258_A_r258_pool": {
+   "elapsed_s": 596.65,
+   "n_evaluated": 130,
+   "n_lookups": 132,
+   "n_capped": 0
+  },
+  "r258_B_r258_pool": {
+   "elapsed_s": 546.0,
+   "n_evaluated": 119,
+   "n_lookups": 121,
+   "n_capped": 0
+  },
+  "r258_C_r258_pool": {
+   "elapsed_s": 499.53,
+   "n_evaluated": 120,
+   "n_lookups": 121,
+   "n_capped": 0
+  },
+  "r258_D_r258_pool": {
+   "elapsed_s": 497.1,
+   "n_evaluated": 120,
+   "n_lookups": 121,
+   "n_capped": 0
+  },
+  "r258_E_r258_pool": {
+   "elapsed_s": 497.92,
+   "n_evaluated": 120,
+   "n_lookups": 121,
+   "n_capped": 0
+  }
+ }
+}

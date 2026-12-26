@@ -1,0 +1,2339 @@
+{
+ "yaosheng": {
+  "schema": "r258_omniscient_gap_v1",
+  "env": "yaosheng",
+  "n_windows": 8,
+  "seed0": 94000,
+  "max_scan": 40,
+  "p0_eq_p1": 6,
+  "p2_differs": 2,
+  "digest_equal": 8,
+  "p0_agree_hidden": 8,
+  "p1_agree_hidden": 8,
+  "rows": [
+   {
+    "seed": 94000,
+    "step": 9,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      13597785
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "573b52edd0d6fbd5c8ed8ef812b3441b8adeea5a",
+     "digest_2": "573b52edd0d6fbd5c8ed8ef812b3441b8adeea5a",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        13597785
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        13597785
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       42141493,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "draw",
+       "hand_activation_effect_negate",
+       "resource_exchange",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      42141493,
+      12375297,
+      94145021,
+      13597785,
+      13597785
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 11,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     14558127,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c14558127:d0:2:0",
+     "chain:1:c10045474:d0:2:2",
+     "chain:2:c97268402:d1556294432:2:3",
+     "chain:3:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:3:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c97268402:d1556294432:2:3",
+    "p2_choice": "chain:0:c14558127:d0:2:0",
+    "p0_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P1_public_local",
+     "chosen_cid": 97268402,
+     "score": 3,
+     "visible_opp_field": [
+      13597785
+     ]
+    },
+    "p2_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P2_omniscient",
+     "chosen_cid": 14558127,
+     "score": 4,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": false,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "bdb5f97e30e3dd7b88880cbba43aea92e05d90f3",
+     "digest_2": "bdb5f97e30e3dd7b88880cbba43aea92e05d90f3",
+     "p0_choice_1": "chain:3:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:3:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c97268402:d1556294432:2:3",
+     "p1_choice_2": "chain:2:c97268402:d1556294432:2:3",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 97268402,
+       "score": 3,
+       "visible_opp_field": [
+        13597785
+       ]
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 97268402,
+       "score": 3,
+       "visible_opp_field": [
+        13597785
+       ]
+      }
+     ],
+     "p2_choice": "chain:0:c14558127:d0:2:0",
+     "p2_info": {
+      "event_type": "opponent_chain_link",
+      "policy": "P2_omniscient",
+      "chosen_cid": 14558127,
+      "score": 4,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       42141493,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "draw",
+       "hand_activation_effect_negate",
+       "resource_exchange",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      85976588,
+      42141493,
+      97268402,
+      42141493,
+      70488851
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 21,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     14558127,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c14558127:d0:2:0",
+     "chain:1:c10045474:d0:2:2",
+     "chain:2:c97268402:d1556294432:2:3",
+     "chain:3:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:3:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c97268402:d1556294432:2:3",
+    "p2_choice": "chain:0:c14558127:d0:2:0",
+    "p0_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P1_public_local",
+     "chosen_cid": 97268402,
+     "score": 3,
+     "visible_opp_field": [
+      56651978
+     ]
+    },
+    "p2_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P2_omniscient",
+     "chosen_cid": 14558127,
+     "score": 4,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": false,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "21d96a67b37c1f3a9cc433d5b1c4d39809788828",
+     "digest_2": "21d96a67b37c1f3a9cc433d5b1c4d39809788828",
+     "p0_choice_1": "chain:3:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:3:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c97268402:d1556294432:2:3",
+     "p1_choice_2": "chain:2:c97268402:d1556294432:2:3",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 97268402,
+       "score": 3,
+       "visible_opp_field": [
+        56651978
+       ]
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 97268402,
+       "score": 3,
+       "visible_opp_field": [
+        56651978
+       ]
+      }
+     ],
+     "p2_choice": "chain:0:c14558127:d0:2:0",
+     "p2_info": {
+      "event_type": "opponent_chain_link",
+      "policy": "P2_omniscient",
+      "chosen_cid": 14558127,
+      "score": 4,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       42141493,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "draw",
+       "hand_activation_effect_negate",
+       "resource_exchange",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      13597785,
+      23434538,
+      24092792,
+      70088809,
+      42141493
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 27,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      56651978,
+      13597785
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "15c3b6eba3836183e50c7043167d1dfa0488bf2e",
+     "digest_2": "15c3b6eba3836183e50c7043167d1dfa0488bf2e",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       42141493,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "draw",
+       "hand_activation_effect_negate",
+       "resource_exchange",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      70088809,
+      42141493,
+      64491754,
+      97556336,
+      97268402
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 33,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      56651978,
+      13597785,
+      42141493
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "6d6cb3d3924b7e74ff6f984374dd3d26b4bc7b96",
+     "digest_2": "6d6cb3d3924b7e74ff6f984374dd3d26b4bc7b96",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "hand_activation_effect_negate",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      23434538,
+      59438930,
+      12375297,
+      25661743,
+      97556336
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 36,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      56651978,
+      13597785,
+      42141493
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "f0885dd7944c71596e1fa49ab6d754828e2bd4c4",
+     "digest_2": "f0885dd7944c71596e1fa49ab6d754828e2bd4c4",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "hand_activation_effect_negate",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      59581480,
+      13597785,
+      97268402,
+      59581480,
+      59438930
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 37,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:1:c23434538:d374952608:2:1",
+    "p1_choice": "chain:1:c23434538:d374952608:2:1",
+    "p2_choice": "chain:1:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      56651978,
+      13597785,
+      42141493
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      13597785,
+      59438930,
+      42141493,
+      97268402,
+      85976588
+     ],
+     "hidden_categories": [
+      "destroy",
+      "draw",
+      "hand_activation_effect_negate",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "0697bd4f6afd7c5ae977c66bf81761b1088c196b",
+     "digest_2": "0697bd4f6afd7c5ae977c66bf81761b1088c196b",
+     "p0_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        56651978,
+        13597785,
+        42141493
+       ]
+      }
+     ],
+     "p2_choice": "chain:1:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       59438930,
+       97268402,
+       85976588
+      ],
+      "hidden_categories": [
+       "destroy",
+       "hand_activation_effect_negate",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      59438930,
+      97268402,
+      85976588
+     ],
+     "hidden_hand_alternative": [
+      56651978,
+      97556336,
+      85976588,
+      10266279,
+      70088809
+     ]
+    }
+   },
+   {
+    "seed": 94001,
+    "step": 9,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      13597785
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      42141493,
+      12375297,
+      94145021,
+      13597785,
+      13597785
+     ],
+     "hidden_categories": [
+      "continuous_lock",
+      "draw",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "573b52edd0d6fbd5c8ed8ef812b3441b8adeea5a",
+     "digest_2": "573b52edd0d6fbd5c8ed8ef812b3441b8adeea5a",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        13597785
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        13597785
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       42141493,
+       12375297,
+       94145021,
+       13597785
+      ],
+      "hidden_categories": [
+       "continuous_lock",
+       "draw",
+       "resource_exchange",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      42141493,
+      12375297,
+      94145021,
+      13597785
+     ],
+     "hidden_hand_alternative": [
+      97268402,
+      25661743,
+      97556336,
+      70088809,
+      13597785
+     ]
+    }
+   }
+  ],
+  "elapsed_s": 2.59
+ },
+ "zhanji": {
+  "schema": "r258_omniscient_gap_v1",
+  "env": "zhanji",
+  "n_windows": 8,
+  "seed0": 94000,
+  "max_scan": 40,
+  "p0_eq_p1": 6,
+  "p2_differs": 4,
+  "digest_equal": 8,
+  "p0_agree_hidden": 8,
+  "p1_agree_hidden": 8,
+  "rows": [
+   {
+    "seed": 94000,
+    "step": 4,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     14558127,
+     23434538
+    ],
+    "legal_labels": [
+     "chain:0:c14558127:d0:2:0",
+     "chain:1:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:1:c23434538:d374952608:2:1",
+    "p1_choice": "chain:0:c14558127:d0:2:0",
+    "p2_choice": "chain:0:c14558127:d0:2:0",
+    "p0_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P1_public_local",
+     "chosen_cid": 14558127,
+     "score": 3,
+     "visible_opp_field": []
+    },
+    "p2_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P2_omniscient",
+     "chosen_cid": 14558127,
+     "score": 5,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      94145021,
+      89558743,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_categories": [
+      "banish",
+      "continuous_lock",
+      "gy_disruption",
+      "hand_activation_negate_activation",
+      "lock",
+      "own_turn_only_hand_effect",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": true,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": false,
+    "p2_eq_p0": false,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "6fea4f1f759f8eb1e2580d08360c150ad666eabe",
+     "digest_2": "6fea4f1f759f8eb1e2580d08360c150ad666eabe",
+     "p0_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:0:c14558127:d0:2:0",
+     "p1_choice_2": "chain:0:c14558127:d0:2:0",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 14558127,
+       "score": 3,
+       "visible_opp_field": []
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 14558127,
+       "score": 3,
+       "visible_opp_field": []
+      }
+     ],
+     "p2_choice": "chain:0:c14558127:d0:2:0",
+     "p2_info": {
+      "event_type": "opponent_chain_link",
+      "policy": "P2_omniscient",
+      "chosen_cid": 14558127,
+      "score": 4,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       94145021,
+       71278040,
+       73642296,
+       27182739
+      ],
+      "hidden_categories": [
+       "continuous_lock",
+       "gy_disruption",
+       "hand_activation_negate_activation",
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      94145021,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_hand_alternative": [
+      71278040,
+      3723262,
+      42141493,
+      94145021,
+      17946349
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:0:c10045474:d0:2:2",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      27182739
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 10045474,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      94145021,
+      89558743,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_categories": [
+      "banish",
+      "continuous_lock",
+      "gy_disruption",
+      "hand_activation_negate_activation",
+      "lock",
+      "own_turn_only_hand_effect",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": true,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "c1dfc2be16e0ff1b5c03e26cfb725ac43287ab49",
+     "digest_2": "c1dfc2be16e0ff1b5c03e26cfb725ac43287ab49",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        27182739
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        27182739
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       3723262,
+       71278040,
+       73642296
+      ],
+      "hidden_categories": [
+       "gy_disruption",
+       "hand_activation_negate_activation",
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      3723262,
+      71278040,
+      73642296
+     ],
+     "hidden_hand_alternative": [
+      27182739,
+      71278040,
+      74652966,
+      71278040,
+      79015062
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 23,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:0:c10045474:d0:2:2",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      73642296,
+      27182739
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 10045474,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      94145021,
+      89558743,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_categories": [
+      "banish",
+      "continuous_lock",
+      "gy_disruption",
+      "hand_activation_negate_activation",
+      "lock",
+      "own_turn_only_hand_effect",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": true,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "3464278c8c8b688aadb0da51b8fda375dbb907b4",
+     "digest_2": "3464278c8c8b688aadb0da51b8fda375dbb907b4",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       3723262,
+       71278040
+      ],
+      "hidden_categories": [
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      3723262,
+      71278040
+     ],
+     "hidden_hand_alternative": [
+      94145021,
+      89558743,
+      86605184,
+      14558127,
+      71278040
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 26,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:0:c10045474:d0:2:2",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      73642296,
+      27182739
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 10045474,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      94145021,
+      89558743,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_categories": [
+      "banish",
+      "continuous_lock",
+      "gy_disruption",
+      "hand_activation_negate_activation",
+      "lock",
+      "own_turn_only_hand_effect",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": true,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "3464278c8c8b688aadb0da51b8fda375dbb907b4",
+     "digest_2": "3464278c8c8b688aadb0da51b8fda375dbb907b4",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       3723262,
+       71278040
+      ],
+      "hidden_categories": [
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      3723262,
+      71278040
+     ],
+     "hidden_hand_alternative": [
+      14558127,
+      71278040,
+      20455229,
+      30118811,
+      84192580
+     ]
+    }
+   },
+   {
+    "seed": 94000,
+    "step": 27,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:1:c23434538:d374952608:2:1",
+    "p1_choice": "chain:1:c23434538:d374952608:2:1",
+    "p2_choice": "chain:0:c10045474:d0:2:2",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      73642296,
+      27182739
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 10045474,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      94145021,
+      89558743,
+      71278040,
+      73642296,
+      27182739
+     ],
+     "hidden_categories": [
+      "banish",
+      "continuous_lock",
+      "gy_disruption",
+      "hand_activation_negate_activation",
+      "lock",
+      "own_turn_only_hand_effect",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": true,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": false,
+    "p2_eq_p1": false,
+    "p2_differs": true,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "b6955ae92d966ec1fbdb10059ad3e5a0f88195ac",
+     "digest_2": "b6955ae92d966ec1fbdb10059ad3e5a0f88195ac",
+     "p0_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        73642296,
+        27182739
+       ]
+      }
+     ],
+     "p2_choice": "chain:1:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       3723262,
+       71278040
+      ],
+      "hidden_categories": [
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      3723262,
+      71278040
+     ],
+     "hidden_hand_alternative": [
+      89558743,
+      89558743,
+      3723262,
+      23434538,
+      30118811
+     ]
+    }
+   },
+   {
+    "seed": 94001,
+    "step": 5,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     14558127,
+     23434538
+    ],
+    "legal_labels": [
+     "chain:0:c14558127:d0:2:0",
+     "chain:1:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:1:c23434538:d374952608:2:1",
+    "p1_choice": "chain:0:c14558127:d0:2:0",
+    "p2_choice": "chain:0:c14558127:d0:2:0",
+    "p0_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P1_public_local",
+     "chosen_cid": 14558127,
+     "score": 3,
+     "visible_opp_field": []
+    },
+    "p2_info": {
+     "event_type": "opponent_chain_link",
+     "policy": "P2_omniscient",
+     "chosen_cid": 14558127,
+     "score": 4,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      71278040,
+      3723262,
+      42141493,
+      94145021,
+      17946349
+     ],
+     "hidden_categories": [
+      "continuous_lock",
+      "draw",
+      "lock",
+      "own_turn_only_hand_effect",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": false,
+    "p2_eq_p0": false,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "381ed1d8d909938a5bc07b90b5232499cb9fa497",
+     "digest_2": "381ed1d8d909938a5bc07b90b5232499cb9fa497",
+     "p0_choice_1": "chain:1:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:1:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:0:c14558127:d0:2:0",
+     "p1_choice_2": "chain:0:c14558127:d0:2:0",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 14558127,
+       "score": 3,
+       "visible_opp_field": []
+      },
+      {
+       "event_type": "opponent_chain_link",
+       "policy": "P1_public_local",
+       "chosen_cid": 14558127,
+       "score": 3,
+       "visible_opp_field": []
+      }
+     ],
+     "p2_choice": "chain:0:c14558127:d0:2:0",
+     "p2_info": {
+      "event_type": "opponent_chain_link",
+      "policy": "P2_omniscient",
+      "chosen_cid": 14558127,
+      "score": 4,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       71278040,
+       3723262,
+       94145021,
+       17946349
+      ],
+      "hidden_categories": [
+       "continuous_lock",
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      71278040,
+      3723262,
+      94145021,
+      17946349
+     ],
+     "hidden_hand_alternative": [
+      36521307,
+      17946349,
+      73642296,
+      36521307,
+      89558743
+     ]
+    }
+   },
+   {
+    "seed": 94001,
+    "step": 14,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      17946349
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      71278040,
+      3723262,
+      42141493,
+      94145021,
+      17946349
+     ],
+     "hidden_categories": [
+      "continuous_lock",
+      "draw",
+      "lock",
+      "own_turn_only_hand_effect",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "c6a6a3d17f96f9cc0b59f3b9e1794018b96c5fa8",
+     "digest_2": "c6a6a3d17f96f9cc0b59f3b9e1794018b96c5fa8",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        17946349
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        17946349
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       71278040,
+       3723262,
+       94145021
+      ],
+      "hidden_categories": [
+       "continuous_lock",
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      71278040,
+      3723262,
+      94145021
+     ],
+     "hidden_hand_alternative": [
+      14025912,
+      30118811,
+      27182739,
+      20455229,
+      14558127
+     ]
+    }
+   },
+   {
+    "seed": 94001,
+    "step": 17,
+    "prompt": "SELECT_CHAIN",
+    "watch_cids": [
+     10045474,
+     23434538,
+     97268402
+    ],
+    "legal_labels": [
+     "chain:0:c10045474:d0:2:2",
+     "chain:1:c97268402:d1556294432:2:3",
+     "chain:2:c23434538:d374952608:2:1",
+     "no_chain"
+    ],
+    "p0_choice": "chain:2:c23434538:d374952608:2:1",
+    "p1_choice": "chain:2:c23434538:d374952608:2:1",
+    "p2_choice": "chain:2:c23434538:d374952608:2:1",
+    "p0_info": {
+     "event_type": "free_timing",
+     "policy": "P0_fixed_public",
+     "chosen_cid": 23434538
+    },
+    "p1_info": {
+     "event_type": "free_timing",
+     "policy": "P1_public_local",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "visible_opp_field": [
+      17946349
+     ]
+    },
+    "p2_info": {
+     "event_type": "free_timing",
+     "policy": "P2_omniscient",
+     "chosen_cid": 23434538,
+     "score": 2,
+     "hidden_info_used": true,
+     "hidden_hand": [
+      71278040,
+      3723262,
+      42141493,
+      94145021,
+      17946349
+     ],
+     "hidden_categories": [
+      "continuous_lock",
+      "draw",
+      "lock",
+      "own_turn_only_hand_effect",
+      "resource_exchange",
+      "self_special_or_indirect"
+     ],
+     "hidden_types": {
+      "monster": true,
+      "spell": false,
+      "trap": false
+     }
+    },
+    "p0_eq_p1": true,
+    "p2_eq_p0": true,
+    "p2_eq_p1": true,
+    "p2_differs": false,
+    "public_control": {
+     "public_digest_equal": true,
+     "digest_1": "133959c50fe4e08d7cd7f18dc611d8b6438930ab",
+     "digest_2": "133959c50fe4e08d7cd7f18dc611d8b6438930ab",
+     "p0_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p0_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p0_agree": true,
+     "p0_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P0_fixed_public",
+       "chosen_cid": 23434538
+      }
+     ],
+     "p1_choice_1": "chain:2:c23434538:d374952608:2:1",
+     "p1_choice_2": "chain:2:c23434538:d374952608:2:1",
+     "p1_agree": true,
+     "p1_info": [
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        17946349
+       ]
+      },
+      {
+       "event_type": "free_timing",
+       "policy": "P1_public_local",
+       "chosen_cid": 23434538,
+       "score": 2,
+       "visible_opp_field": [
+        17946349
+       ]
+      }
+     ],
+     "p2_choice": "chain:2:c23434538:d374952608:2:1",
+     "p2_info": {
+      "event_type": "free_timing",
+      "policy": "P2_omniscient",
+      "chosen_cid": 23434538,
+      "score": 2,
+      "hidden_info_used": true,
+      "hidden_hand": [
+       71278040,
+       3723262,
+       94145021
+      ],
+      "hidden_categories": [
+       "continuous_lock",
+       "lock",
+       "own_turn_only_hand_effect",
+       "self_special_or_indirect"
+      ],
+      "hidden_types": {
+       "monster": true,
+       "spell": false,
+       "trap": false
+      }
+     },
+     "hidden_hand_original": [
+      71278040,
+      3723262,
+      94145021
+     ],
+     "hidden_hand_alternative": [
+      84192580,
+      59438930,
+      30118811,
+      14558127,
+      94145021
+     ]
+    }
+   }
+  ],
+  "elapsed_s": 3.81
+ }
+}
