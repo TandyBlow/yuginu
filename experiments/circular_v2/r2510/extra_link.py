@@ -6,9 +6,9 @@ from functools import lru_cache
 from experiments.circular_v2.r251 import cards as C
 
 from . import paths as P, semantics as SM, state as ST
-from .extra_rules import DESC_ATTR, DESC_RACE
 
 
+@lru_cache(maxsize=None)
 def _setname_codes():
     path = P.ROOT / "strings.conf"
     out = {}
@@ -29,6 +29,7 @@ def _setname_codes():
     return out
 
 
+@lru_cache(maxsize=None)
 def _name_to_cids():
     con = sqlite3.connect(f"file:{P.CARD_DB}?mode=ro", uri=True)
     try:
@@ -43,6 +44,7 @@ def _name_to_cids():
 
 def _alt_filters(part):
     base = {}
+    from .extra_rules import DESC_ATTR, DESC_RACE
     q = re.findall(r"「([^」]+)」", part)
     noq = re.sub(r"「[^」]+」", "", part)
     races = [bits for name, bits in DESC_RACE.items() if name in noq]
@@ -90,6 +92,7 @@ def _alt_filters(part):
     return [base]
 
 
+@lru_cache(maxsize=None)
 def parse_link_desc(target):
     desc = C.meta(int(target)).get("desc") or ""
     first = re.split(r"[\r\n]", desc)[0].strip() if desc else ""

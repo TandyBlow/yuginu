@@ -1,0 +1,1018 @@
+{
+ "target": 98567237,
+ "meta": {
+  "r2510_components": [
+   2463794,
+   11464648,
+   19000848,
+   24269962,
+   26236560,
+   28143384,
+   28803166,
+   35552985,
+   46640168,
+   49867899,
+   60764609,
+   71593652,
+   78355370,
+   85243784,
+   96576187,
+   98567237
+  ],
+  "r2510_external": [
+   19000848,
+   24269962,
+   26236560,
+   28143384,
+   71593652,
+   78355370,
+   85243784,
+   96576187
+  ],
+  "search_targets_count": 61
+ },
+ "pools": {
+  "A_full": {
+   "pool_size": {
+    "main": 12278,
+    "extra": 2274
+   },
+   "stats": {
+    "expanded": 250,
+    "visited": 381,
+    "stop_reason": "expansion_budget",
+    "seconds": 0.56,
+    "dedup_merges": 10,
+    "dominated_prunes": 0
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "n_routes": 97,
+   "first_layer_branches": 122,
+   "first_layer_search_targets": 61,
+   "route_classes": [
+    "2card_typed",
+    "pseudo_1card_any",
+    "single"
+   ],
+   "top_routes": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651499": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651499",
+      "effect:97651499:e1",
+      "effect:98567237:e1",
+      "field:97651499",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651499"
+     ]
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651498": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651498",
+      "effect:97651498:e1",
+      "effect:98567237:e1",
+      "field:97651498",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651498"
+     ]
+    },
+    {
+     "route_id": "r25101-0a9270236765",
+     "route_class": "2card_typed",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "97439806": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97439806",
+      "effect:97439806:e1",
+      "effect:98567237:e1",
+      "grave:98567237",
+      "hand:97439806",
+      "normal_available",
+      "searched:97439806"
+     ]
+    },
+    {
+     "route_id": "r25101-1f3626da14d7",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "35552985": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:35552985",
+      "normal_available",
+      "searched:35552985",
+      "searched:60764609"
+     ]
+    },
+    {
+     "route_id": "r25101-720d82f34de8",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "59829423": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {
+       "98567237": 1
+      },
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:59829423:e1",
+      "effect:98567237:e1",
+      "hand:59829423",
+      "normal_available",
+      "searched:59829423"
+     ]
+    },
+    {
+     "route_id": "r25101-c620d743fd33",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "26434972": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:26434972",
+      "normal_available",
+      "searched:26434972",
+      "searched:60764609"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    }
+   ],
+   "seconds": 1.36,
+   "note": "cold start formal solver, no preset end board"
+  },
+  "B_target_same_archetype": {
+   "pool_size": {
+    "main": 6,
+    "extra": 6
+   },
+   "stats": {
+    "expanded": 31,
+    "visited": 61,
+    "stop_reason": "exhausted",
+    "seconds": 0.03,
+    "dedup_merges": 26,
+    "dominated_prunes": 0
+   },
+   "status": "VERIFIED",
+   "n_routes": 4,
+   "first_layer_branches": 4,
+   "first_layer_search_targets": 2,
+   "route_classes": [
+    "pseudo_1card_any"
+   ],
+   "top_routes": [
+    {
+     "route_id": "r25101-1f3626da14d7",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "35552985": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:35552985",
+      "normal_available",
+      "searched:35552985",
+      "searched:60764609"
+     ]
+    },
+    {
+     "route_id": "r25101-c620d743fd33",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "26434972": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:26434972",
+      "normal_available",
+      "searched:26434972",
+      "searched:60764609"
+     ]
+    },
+    {
+     "route_id": "r25101-550efc9d34e1",
+     "route_class": "pseudo_1card_any",
+     "depth": 3,
+     "opening_slots": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "28803166": 1
+      },
+      "grave": {
+       "98567237": 1,
+       "26434972": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:28803166:e1",
+      "effect:98567237:e1",
+      "field:28803166",
+      "grave:26434972",
+      "grave:98567237",
+      "searched:28803166"
+     ]
+    },
+    {
+     "route_id": "r25101-b48dbd1c4237",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "28803166": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:98567237:e1",
+      "field:28803166",
+      "grave:98567237",
+      "searched:28803166"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "route_id": "r25101-1f3626da14d7",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    },
+    {
+     "route_id": "r25101-c620d743fd33",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    }
+   ],
+   "seconds": 0.51,
+   "note": "cold start formal solver, no preset end board"
+  },
+  "C_target_all_light_fiend": {
+   "pool_size": {
+    "main": 63,
+    "extra": 34
+   },
+   "stats": {
+    "expanded": 250,
+    "visited": 407,
+    "stop_reason": "expansion_budget",
+    "seconds": 0.2,
+    "dedup_merges": 56,
+    "dominated_prunes": 0
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "n_routes": 97,
+   "first_layer_branches": 122,
+   "first_layer_search_targets": 61,
+   "route_classes": [
+    "2card_typed",
+    "pseudo_1card_any",
+    "single"
+   ],
+   "top_routes": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651499": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651499",
+      "effect:97651499:e1",
+      "effect:98567237:e1",
+      "field:97651499",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651499"
+     ]
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651498": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651498",
+      "effect:97651498:e1",
+      "effect:98567237:e1",
+      "field:97651498",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651498"
+     ]
+    },
+    {
+     "route_id": "r25101-0a9270236765",
+     "route_class": "2card_typed",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "97439806": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97439806",
+      "effect:97439806:e1",
+      "effect:98567237:e1",
+      "grave:98567237",
+      "hand:97439806",
+      "normal_available",
+      "searched:97439806"
+     ]
+    },
+    {
+     "route_id": "r25101-5608873a1e14",
+     "route_class": "2card_typed",
+     "depth": 3,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "98567237": 1
+      },
+      "field": {
+       "60764609": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:60764609:e3",
+      "effect:98567237:e1",
+      "field:60764609",
+      "grave:98567237",
+      "hand:98567237",
+      "normal_available",
+      "searched:60764609",
+      "searched:98567237"
+     ]
+    },
+    {
+     "route_id": "r25101-720d82f34de8",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "59829423": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {
+       "98567237": 1
+      },
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:59829423:e1",
+      "effect:98567237:e1",
+      "hand:59829423",
+      "normal_available",
+      "searched:59829423"
+     ]
+    },
+    {
+     "route_id": "r25101-e50c6f0a70bf",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "88124568": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:88124568:e1",
+      "effect:98567237:e1",
+      "field:88124568",
+      "grave:98567237",
+      "normal_available",
+      "searched:88124568"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    }
+   ],
+   "seconds": 0.67,
+   "note": "cold start formal solver, no preset end board"
+  },
+  "D_no_same_archetype_except_target": {
+   "pool_size": {
+    "main": 12273,
+    "extra": 2268
+   },
+   "stats": {
+    "expanded": 212,
+    "visited": 212,
+    "stop_reason": "exhausted",
+    "seconds": 0.78,
+    "dedup_merges": 5,
+    "dominated_prunes": 0
+   },
+   "status": "VERIFIED",
+   "n_routes": 69,
+   "first_layer_branches": 118,
+   "first_layer_search_targets": 59,
+   "route_classes": [
+    "2card_typed",
+    "pseudo_1card_any",
+    "single"
+   ],
+   "top_routes": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651499": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651499",
+      "effect:97651499:e1",
+      "effect:98567237:e1",
+      "field:97651499",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651499"
+     ]
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651498": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651498",
+      "effect:97651498:e1",
+      "effect:98567237:e1",
+      "field:97651498",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651498"
+     ]
+    },
+    {
+     "route_id": "r25101-0a9270236765",
+     "route_class": "2card_typed",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "97439806": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97439806",
+      "effect:97439806:e1",
+      "effect:98567237:e1",
+      "grave:98567237",
+      "hand:97439806",
+      "normal_available",
+      "searched:97439806"
+     ]
+    },
+    {
+     "route_id": "r25101-720d82f34de8",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "59829423": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {
+       "98567237": 1
+      },
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:59829423:e1",
+      "effect:98567237:e1",
+      "hand:59829423",
+      "normal_available",
+      "searched:59829423"
+     ]
+    },
+    {
+     "route_id": "r25101-e50c6f0a70bf",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "88124568": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:88124568:e1",
+      "effect:98567237:e1",
+      "field:88124568",
+      "grave:98567237",
+      "normal_available",
+      "searched:88124568"
+     ]
+    },
+    {
+     "route_id": "r25101-04655d946894",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "64591429": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:98567237:e1",
+      "field:64591429",
+      "grave:98567237",
+      "searched:64591429"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    }
+   ],
+   "seconds": 1.63,
+   "note": "cold start formal solver, no preset end board"
+  },
+  "E_no_r2510_external": {
+   "pool_size": {
+    "main": 12273,
+    "extra": 2271
+   },
+   "stats": {
+    "expanded": 250,
+    "visited": 379,
+    "stop_reason": "expansion_budget",
+    "seconds": 1.37,
+    "dedup_merges": 10,
+    "dominated_prunes": 0
+   },
+   "status": "BUDGET_EXHAUSTED",
+   "n_routes": 93,
+   "first_layer_branches": 118,
+   "first_layer_search_targets": 59,
+   "route_classes": [
+    "2card_typed",
+    "pseudo_1card_any",
+    "single"
+   ],
+   "top_routes": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651499": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651499",
+      "effect:97651499:e1",
+      "effect:98567237:e1",
+      "field:97651499",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651499"
+     ]
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "97651498": 1
+      },
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97651498",
+      "effect:97651498:e1",
+      "effect:98567237:e1",
+      "field:97651498",
+      "grave:98567237",
+      "normal_available",
+      "searched:97651498"
+     ]
+    },
+    {
+     "route_id": "r25101-0a9270236765",
+     "route_class": "2card_typed",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "97439806": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "discarded:97439806",
+      "effect:97439806:e1",
+      "effect:98567237:e1",
+      "grave:98567237",
+      "hand:97439806",
+      "normal_available",
+      "searched:97439806"
+     ]
+    },
+    {
+     "route_id": "r25101-1f3626da14d7",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "35552985": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:35552985",
+      "normal_available",
+      "searched:35552985",
+      "searched:60764609"
+     ]
+    },
+    {
+     "route_id": "r25101-720d82f34de8",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "59829423": 1
+      },
+      "field": {},
+      "grave": {},
+      "banished": {
+       "98567237": 1
+      },
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:59829423:e1",
+      "effect:98567237:e1",
+      "hand:59829423",
+      "normal_available",
+      "searched:59829423"
+     ]
+    },
+    {
+     "route_id": "r25101-c620d743fd33",
+     "route_class": "pseudo_1card_any",
+     "depth": 2,
+     "opening_slots": 2,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "26434972": 1
+      },
+      "field": {},
+      "grave": {
+       "98567237": 1,
+       "60764609": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "capabilities": [
+      "effect:60764609:e1",
+      "effect:98567237:e1",
+      "grave:60764609",
+      "grave:98567237",
+      "hand:26434972",
+      "normal_available",
+      "searched:26434972",
+      "searched:60764609"
+     ]
+    }
+   ],
+   "verified": [
+    {
+     "route_id": "r25101-7baa779cf66e",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    },
+    {
+     "route_id": "r25101-b7f9073c4eed",
+     "status": "VERIFIED",
+     "ok": true,
+     "failure": null
+    }
+   ],
+   "seconds": 1.88,
+   "note": "cold start formal solver, no preset end board"
+  },
+  "F_no_entry_and_search_alt": {
+   "pool_size": {
+    "main": 12212,
+    "extra": 2267
+   },
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.08,
+    "dedup_merges": 0,
+    "dominated_prunes": 0
+   },
+   "status": "PROVEN_IMPOSSIBLE",
+   "n_routes": 0,
+   "first_layer_branches": 0,
+   "first_layer_search_targets": 0,
+   "route_classes": [],
+   "top_routes": [],
+   "verified": [],
+   "seconds": 0.08,
+   "note": "cold start formal solver, no preset end board"
+  }
+ }
+}

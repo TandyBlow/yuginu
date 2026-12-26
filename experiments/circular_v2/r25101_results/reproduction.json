@@ -1,0 +1,397 @@
+{
+ "files": {
+  "discover_98567237.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false,
+   "frozen": {
+    "expanded": 470,
+    "visited": 7833,
+    "stop_reason": "depth",
+    "seconds": 16.58,
+    "n_routes": 60,
+    "top_ids": [
+     "r2510-64fcdc9d681d",
+     "r2510-2ff7ebb1cbe0",
+     "r2510-5a0b7b2f4b0d",
+     "r2510-f78da0180f0c",
+     "r2510-e2acef5bd64c"
+    ],
+    "verified": 3
+   },
+   "uncached": {
+    "expanded": 42,
+    "visited": 59,
+    "stop_reason": "time_budget",
+    "seconds": 20.62,
+    "n_routes": 33,
+    "top_ids": [
+     "r2510-26ef4285642a",
+     "r2510-c6695dddc128",
+     "r2510-eccae657fa67",
+     "r2510-61ff7e091f4b",
+     "r2510-87bec8e1d38f"
+    ],
+    "verified": 12
+   },
+   "fixed": {
+    "expanded": 377,
+    "visited": 3961,
+    "stop_reason": "depth",
+    "seconds": 9.56,
+    "n_routes": 60,
+    "top_ids": [
+     "r2510-2ff7ebb1cbe0",
+     "r2510-5a0b7b2f4b0d",
+     "r2510-f78da0180f0c",
+     "r2510-0bb6dae902a8",
+     "r2510-70a217310be3"
+    ],
+    "verified": 11
+   }
+  },
+  "verified_routes.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false,
+   "frozen": {
+    "n": 10,
+    "ids": [
+     "r2510-2ff7ebb1cbe0",
+     "r2510-5a0b7b2f4b0d",
+     "r2510-f78da0180f0c",
+     "r2510-01a2f74abdc7",
+     "r2510-26ef4285642a",
+     "r2510-3ee7908325ed",
+     "r2510-346691a06ed2",
+     "r2510-70a217310be3",
+     "r2510-c6695dddc128",
+     "r2510-eccae657fa67"
+    ]
+   },
+   "uncached": {
+    "n": 14,
+    "ids": [
+     "r2510-26ef4285642a",
+     "r2510-c6695dddc128",
+     "r2510-eccae657fa67",
+     "r2510-61ff7e091f4b",
+     "r2510-87bec8e1d38f",
+     "r2510-74457aeb5409",
+     "r2510-bdc2b3edbbe6",
+     "r2510-c62b1c1e56da",
+     "r2510-9c47dcbf0cf5",
+     "r2510-c858e5cb1271",
+     "r2510-4aa7a19e835f",
+     "r2510-c15fbb9fa417",
+     "r2510-26316a2e4257",
+     "r2510-5e3e9fba2b9b"
+    ]
+   },
+   "fixed": {
+    "n": 15,
+    "ids": [
+     "r2510-2ff7ebb1cbe0",
+     "r2510-5a0b7b2f4b0d",
+     "r2510-f78da0180f0c",
+     "r2510-70a217310be3",
+     "r2510-8248503f6a88",
+     "r2510-26ef4285642a",
+     "r2510-c6695dddc128",
+     "r2510-3ee7908325ed",
+     "r2510-64fcdc9d681d",
+     "r2510-e0cbc34bb6ee",
+     "r2510-368658da9d7e",
+     "r2510-4ed3b5347ba2",
+     "r2510-01a2f74abdc7",
+     "r2510-bcad550f7344",
+     "r2510-9bc293760a87"
+    ]
+   }
+  },
+  "freeze.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false,
+   "frozen": {
+    "freeze_hash": "916e1338370dd0bdf6ed1c7eeacf7a5b2ff79c58ddd903fbf0fc72fbacacf46a",
+    "source_hash": "cd75ede1faf1d29fa6e961ce42ee94cdcee4d5f4db8ab7c120c980ea2a7297f4",
+    "discovery_hash": "d20009e872d16dabffbadb75dc89270e41a3202cb07f0aa8ba9304858e45662d",
+    "engine_verification_hash": "28623a0db38e888b8efeebcaf642ea44c753bc58d88d7be3a69e6bba33fbacbc",
+    "sem_cache_sha": "c3296249579fb27471ba229db7fdf5b3ccfd50db7ce2fb90506e941d22ae497c"
+   },
+   "fixed": {
+    "freeze_hash": "07aa6b3ad36a91c3ad8e39cc4f04a72bfebcbc592dded4cf4e34e7302fc9309d",
+    "source_hash": "97fa349256f20cede373c231d443e879a0c7c63dc13747810db90610a794253e",
+    "discovery_hash": "12de5a9db76d219de9922299326983fdade8f1281122809e2e0785536e4a08a4",
+    "engine_verification_hash": "b83ae49164c7d2965dc87c63c406f0128a2201c9ef67106285db0b53c9b17a95",
+    "sem_cache_sha": "5d1c2d27b541e8525314ab0a26a6866f8fa55ccfb7ea7efaf9738e46aa0d9ef1"
+   }
+  },
+  "growth.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false,
+   "frozen": {
+    "n_verified": 10,
+    "rounds": 1,
+    "stop": "budget_exhausted"
+   },
+   "fixed": {
+    "n_verified": 15,
+    "rounds": 3,
+    "stop": "schedule_done"
+   }
+  },
+  "perf.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false,
+   "frozen_index": {
+    "cache_file_mb": 28.73,
+    "cache_load_seconds": 0.297,
+    "cache_cards": 14552,
+    "cache_hit_rate": 1.0,
+    "query_cold_seconds": 0.024,
+    "query_hot_seconds": 0.0,
+    "index_full_build_seconds": 252.36,
+    "index_workers": 10,
+    "index_n_cids": 14552,
+    "index_errors": {},
+    "sample_extract_seconds_per_card": 0.0613,
+    "sequential_estimate_seconds": 892.5,
+    "multiprocess_speedup_est": 3.54,
+    "rss_mb": 448.4,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 16,
+      "kept": 16,
+      "visited_total": 17,
+      "level_seconds": 0.702,
+      "new_cap_signatures": 15,
+      "score_max": 12.75
+     },
+     {
+      "depth": 2,
+      "children": 10,
+      "kept": 10,
+      "visited_total": 27,
+      "level_seconds": 0.282,
+      "new_cap_signatures": 9,
+      "score_max": 22.5
+     },
+     {
+      "depth": 3,
+      "children": 12,
+      "kept": 12,
+      "visited_total": 39,
+      "level_seconds": 0.108,
+      "new_cap_signatures": 11,
+      "score_max": 35.25
+     },
+     {
+      "depth": 4,
+      "children": 18,
+      "kept": 18,
+      "visited_total": 57,
+      "level_seconds": 0.14,
+      "new_cap_signatures": 17,
+      "score_max": 41.0
+     },
+     {
+      "depth": 5,
+      "children": 68,
+      "kept": 48,
+      "visited_total": 125,
+      "level_seconds": 0.175,
+      "new_cap_signatures": 35,
+      "score_max": 43.75
+     },
+     {
+      "depth": 6,
+      "children": 82,
+      "kept": 50,
+      "visited_total": 207,
+      "level_seconds": 0.402,
+      "new_cap_signatures": 34,
+      "score_max": 55.5
+     },
+     {
+      "depth": 7,
+      "children": 405,
+      "kept": 60,
+      "visited_total": 612,
+      "level_seconds": 0.423,
+      "new_cap_signatures": 50,
+      "score_max": 57.25
+     },
+     {
+      "depth": 8,
+      "children": 534,
+      "kept": 60,
+      "visited_total": 1146,
+      "level_seconds": 2.401,
+      "new_cap_signatures": 36,
+      "score_max": 67.0
+     },
+     {
+      "depth": 9,
+      "children": 1027,
+      "kept": 60,
+      "visited_total": 2173,
+      "level_seconds": 1.389,
+      "new_cap_signatures": 50,
+      "score_max": 79.75
+     }
+    ],
+    "dedup_ratio": 0.0159,
+    "pruned_beam": 1838,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.7
+   },
+   "fixed_index": {
+    "cache_file_mb": 28.73,
+    "cache_load_seconds": 0.335,
+    "cache_cards": 14552,
+    "cache_hit_rate": 1.0,
+    "query_cold_seconds": 0.0262,
+    "query_hot_seconds": 0.0,
+    "index_full_build_seconds": 306.13,
+    "index_workers": 10,
+    "index_n_cids": 14552,
+    "index_errors": {},
+    "sample_extract_seconds_per_card": 0.0623,
+    "sequential_estimate_seconds": 906.0,
+    "multiprocess_speedup_est": 2.96,
+    "rss_mb": 480.9,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 16,
+      "kept": 16,
+      "visited_total": 17,
+      "level_seconds": 0.003,
+      "new_cap_signatures": 15,
+      "score_max": 12.75
+     },
+     {
+      "depth": 2,
+      "children": 10,
+      "kept": 10,
+      "visited_total": 27,
+      "level_seconds": 0.007,
+      "new_cap_signatures": 9,
+      "score_max": 22.5
+     },
+     {
+      "depth": 3,
+      "children": 12,
+      "kept": 12,
+      "visited_total": 39,
+      "level_seconds": 0.041,
+      "new_cap_signatures": 11,
+      "score_max": 35.25
+     },
+     {
+      "depth": 4,
+      "children": 18,
+      "kept": 18,
+      "visited_total": 57,
+      "level_seconds": 0.058,
+      "new_cap_signatures": 17,
+      "score_max": 41.0
+     },
+     {
+      "depth": 5,
+      "children": 68,
+      "kept": 48,
+      "visited_total": 125,
+      "level_seconds": 0.121,
+      "new_cap_signatures": 35,
+      "score_max": 43.75
+     },
+     {
+      "depth": 6,
+      "children": 82,
+      "kept": 50,
+      "visited_total": 207,
+      "level_seconds": 0.339,
+      "new_cap_signatures": 34,
+      "score_max": 55.5
+     },
+     {
+      "depth": 7,
+      "children": 405,
+      "kept": 60,
+      "visited_total": 612,
+      "level_seconds": 0.602,
+      "new_cap_signatures": 50,
+      "score_max": 57.25
+     },
+     {
+      "depth": 8,
+      "children": 534,
+      "kept": 60,
+      "visited_total": 1146,
+      "level_seconds": 0.712,
+      "new_cap_signatures": 36,
+      "score_max": 67.0
+     },
+     {
+      "depth": 9,
+      "children": 1027,
+      "kept": 60,
+      "visited_total": 2173,
+      "level_seconds": 1.021,
+      "new_cap_signatures": 50,
+      "score_max": 79.75
+     }
+    ],
+    "dedup_ratio": 0.0159,
+    "pruned_beam": 1838,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.0
+   }
+  },
+  "generality.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false
+  },
+  "analysis.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false
+  },
+  "necessity.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false
+  },
+  "interference.json": {
+   "frozen_vs_fixed_equal": true,
+   "frozen_vs_uncached_equal": false
+  },
+  "experiments.json": {
+   "frozen_vs_fixed_equal": false,
+   "frozen_vs_uncached_equal": false
+  }
+ },
+ "source_fixes": [
+  "r2510/extra_link.py: lru_cache on _setname_codes, _name_to_cids, parse_link_desc; lazy import DESC_ATTR/DESC_RACE breaks cycle",
+  "r2510/extra.py: lru_cache on summon_blocked",
+  "r2510/extra_rules.py: lru_cache on _desc_link_req",
+  "r2510/search.py: removed duplicate identical make_state",
+  "r2510/forward_move_ops.py: discard_choice_cap opt (default 6, unchanged; formal sets unlimited)"
+ ],
+ "cold_index": {
+  "log": "_r25101_index_cold.log",
+  "elapsed_s": 306.13,
+  "n_cids": 14552,
+  "errors": 0
+ },
+ "retracted_numbers": [
+  "R25.10 discover expanded=470 visited=7833 seconds=16.58",
+  "R25.10 discover 60 routes/verified 10 overall (fixed run: 60 routes, 15 verified after 3 growth rounds)",
+  "R25.10 growth 1 round/budget_exhausted (fixed run: 3 rounds/depth)",
+  "R25.10 index_full_build_seconds=252.36 (cold remeasure 306.13)"
+ ],
+ "notes": [
+  "uncached cold run: 42 expansions in 20.62s, time_budget stop, different route set; root cause parse_link_desc/_name_to_cids full-table sqlite read per expansion",
+  "fixed cold run: 377 expansions in 9.56s, top-3 routes identical (2ff7/5a0b/f78d), 8/10 frozen verified ids reproduced; remaining differences from time-budgeted growth and extra-cache source hash",
+  "original frozen artifacts restored from backup; reproduction outputs kept under r25101_results/repro_uncached and repro_fixed"
+ ]
+}

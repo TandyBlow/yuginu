@@ -1,0 +1,193 @@
+{
+ "target": 98567237,
+ "ablations": {
+  "forward_only": {
+   "seconds": 10.15,
+   "n_routes": 22,
+   "max_tier": 6,
+   "stop_reason": "time_budget",
+   "expanded": 30,
+   "visited": 41,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-26ef4285642a",
+   "top_core": 5,
+   "top_depth": 4
+  },
+  "backward_only": {
+   "seconds": 0.0,
+   "n_nodes": 79,
+   "n_edges": 2256,
+   "expanded_cards": 12,
+   "best_provider": 35699,
+   "best_provider_name": "秘旋谍-龙卷风"
+  },
+  "bidirectional": {
+   "seconds": 10.84,
+   "n_routes": 20,
+   "max_tier": 5,
+   "stop_reason": "exhausted",
+   "expanded": 29,
+   "visited": 46,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-895dcee7a057",
+   "top_core": 4,
+   "top_depth": 3,
+   "provider_seed": 35699,
+   "provider_name": "秘旋谍-龙卷风"
+  },
+  "no_extra": {
+   "seconds": 0.01,
+   "n_routes": 15,
+   "max_tier": 4,
+   "stop_reason": "exhausted",
+   "expanded": 31,
+   "visited": 31,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-fd3a0e82013e",
+   "top_core": 4,
+   "top_depth": 3
+  },
+  "no_gy_event": {
+   "seconds": 10.2,
+   "n_routes": 21,
+   "max_tier": 5,
+   "stop_reason": "time_budget",
+   "expanded": 30,
+   "visited": 39,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-74457aeb5409",
+   "top_core": 3,
+   "top_depth": 3
+  },
+  "no_cost_payoff": {
+   "seconds": 10.43,
+   "n_routes": 23,
+   "max_tier": 5,
+   "stop_reason": "time_budget",
+   "expanded": 31,
+   "visited": 41,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-74457aeb5409",
+   "top_core": 3,
+   "top_depth": 3
+  },
+  "no_multi_card": {
+   "seconds": 0.01,
+   "n_routes": 3,
+   "max_tier": 1,
+   "stop_reason": "exhausted",
+   "expanded": 11,
+   "visited": 11,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-39a25df858f5",
+   "top_core": 2,
+   "top_depth": 1
+  },
+  "no_engine_feedback": {
+   "seconds": 10.2,
+   "n_routes": 40,
+   "max_tier": 6,
+   "stop_reason": "depth",
+   "expanded": 387,
+   "visited": 12422,
+   "dedup_merges": 0,
+   "pruned_beam": 11975,
+   "top_route": "r2510-4b4dc68f357b",
+   "top_core": 7,
+   "top_depth": 9
+  }
+ },
+ "index": {
+  "cache_file_mb": 28.73,
+  "cache_load_seconds": 0.466,
+  "cache_cards": 14552,
+  "cache_hit_rate": 1.0,
+  "query_cold_seconds": 0.0385,
+  "query_hot_seconds": 0.0019,
+  "index_full_build_seconds": 306.13,
+  "index_workers": 10,
+  "index_n_cids": 14552,
+  "index_errors": {},
+  "sample_extract_seconds_per_card": 0.0533,
+  "sequential_estimate_seconds": 775.3,
+  "multiprocess_speedup_est": 2.53,
+  "rss_mb": 450.5,
+  "levels": [
+   {
+    "depth": 1,
+    "children": 16,
+    "kept": 16,
+    "visited_total": 17,
+    "level_seconds": 0.003,
+    "new_cap_signatures": 15,
+    "score_max": 12.75
+   },
+   {
+    "depth": 2,
+    "children": 10,
+    "kept": 10,
+    "visited_total": 27,
+    "level_seconds": 0.008,
+    "new_cap_signatures": 9,
+    "score_max": 22.5
+   },
+   {
+    "depth": 3,
+    "children": 12,
+    "kept": 12,
+    "visited_total": 39,
+    "level_seconds": 6.825,
+    "new_cap_signatures": 11,
+    "score_max": 35.25
+   },
+   {
+    "depth": 4,
+    "children": 2,
+    "kept": 2,
+    "visited_total": 41,
+    "level_seconds": 3.31,
+    "new_cap_signatures": 2,
+    "score_max": 41.0
+   }
+  ],
+  "dedup_ratio": 0.0,
+  "pruned_beam": 0,
+  "first_route_depth": 1,
+  "first_route_seconds": 0.0
+ },
+ "determinism": {
+  "equal_route_ids": true,
+  "n_routes": 37,
+  "expanded_equal": true,
+  "visited_equal": true,
+  "seconds_a": 31.01,
+  "seconds_b": 30.24
+ },
+ "engine_verification": {
+  "verified_ok": 14,
+  "verified_total": 14,
+  "success_rate": 1.0
+ },
+ "feedback_corrections": [
+  "link_desc: parse 描述首行 包含/每只/或/setcode 条件 (48835607 等)",
+  "summon_blocked: 拦截需灵摆指示物/非连接召唤不能特殊召唤的额外怪",
+  "filter_match: Link/Xyz 不再把连接值/阶级当等级匹配",
+  "fusion_parts: 从描述补全光属性/恶魔族素材条件 (大气吸收者/巴风特)",
+  "fusion_constraints: 种族不同/相同属性/等级不同等描述约束校验",
+  "trigger_match: 丢弃/从卡组/从手卡/融合召唤 事件条件过滤",
+  "effect_text: 按 V2 desc_idx 取对应效果文本修复 其他 排除自身",
+  "cost_repair: 干扰后从真实墓地状态重选合法代价与融合素材"
+ ],
+ "n_feedback_corrections": 8,
+ "notes": [
+  "所有消融共享同一 beam/depth/time_budget，差异只来自开关",
+  "no_engine_feedback 临时移除描述约束，用于量化引擎反馈修正的收益",
+  "multiprocess_speedup_est 由 30 卡顺序抽样外推，非全池顺序实测"
+ ]
+}

@@ -25,16 +25,6 @@ def make_state(target, extra_generic=()):
     return st
 
 
-def make_state(target, extra_generic=()):
-    st = ST.new_state()
-    ST.add_slot(st, cid=int(target), role="target",
-                reason="目标卡「%s」" % SM.brief(target)["name"])
-    for flt in extra_generic:
-        ST.add_slot(st, cid=None, flt=flt or {}, role="extra_opening",
-                    reason="额外手卡（由后续需求约束）")
-    return st
-
-
 def run_search(pool, target, opts=None, beam=70, max_depth=10, time_limit=60.0,
                experiment="", extra_generic=(), max_routes=60):
     base_opts = dict(DEFAULT_OPTS)

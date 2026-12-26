@@ -22,6 +22,7 @@ PROC_KINDS = ("xyz", "link", "synchro", "fusion", "contact_fusion")
 from .extra_link import (_desc_req_ok, material_ok_raw)
 
 
+@lru_cache(maxsize=None)
 def _desc_link_req(cid):
     desc = C.meta(int(cid)).get("desc") or ""
     m = re.search(r"包含([^。]+?)的怪兽", desc)

@@ -1,0 +1,4867 @@
+{
+ "primary": "r2510-2ff7ebb1cbe0",
+ "routes": [
+  {
+   "route_id": "r2510-2ff7ebb1cbe0",
+   "base_ok": true,
+   "opening_bindings": [
+    {
+     "slot": 0,
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "mode": "given"
+    },
+    {
+     "slot": 1,
+     "cid": 3557275,
+     "name": "白尘妖",
+     "mode": "filtered",
+     "filter": {
+      "race_groups": [
+       {
+        "names": [
+         "RACE_FIEND"
+        ],
+        "bits": 8
+       }
+      ],
+      "attr_groups": [
+       {
+        "names": [
+         "ATTRIBUTE_LIGHT"
+        ],
+        "bits": 16
+       }
+      ],
+      "not_codes": [
+       60764609
+      ],
+      "abilities": [
+       "IsAbleToDeckOrExtraAsCost"
+      ]
+     },
+     "filter_desc": "恶魔族 光属性 非60764609"
+    }
+   ],
+   "components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 2463794,
+        "target": 2463794,
+        "materials": [
+         96576187
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": false,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "fusion_summon",
+        "card": 49867899,
+        "target": 28143384,
+        "materials": [
+         96576187,
+         60764609
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 2830693,
+         "materials": [
+          96576187,
+          60764609
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 3557275,
+         "materials": [
+          96576187,
+          60764609
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 5230799,
+         "materials": [
+          96576187,
+          60764609
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 8316661,
+         "materials": [
+          96576187,
+          60764609
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 49867899,
+        "target": 49867899,
+        "materials": [
+         28803166,
+         60764609
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:2:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_28803166": true,
+       "grave_19000848": true
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "normal_summon",
+        "card": 96576187
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c549481:2:1",
+        "summon:c487395:2:2",
+        "summon:c28803166:2:3",
+        "mset:c32864:2:0",
+        "mset:c549481:2:1",
+        "mset:c487395:2:2",
+        "mset:c28803166:2:3",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": false,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": true,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "substitutable",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "roles": [
+      "target",
+      "opening"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 98567237,
+        "effect": "e1",
+        "search": [
+         96576187
+        ],
+        "discard": [
+         3557275
+        ]
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c3557275:2:1",
+        "summon:c32864:2:2",
+        "summon:c487395:2:3",
+        "summon:c549481:2:4",
+        "mset:c32864:2:0",
+        "mset:c3557275:2:1",
+        "mset:c32864:2:2",
+        "mset:c487395:2:3",
+        "mset:c549481:2:4",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": false,
+       "grave_2463794": false,
+       "grave_28803166": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c2830693:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c2830693:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c3557275:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c3557275:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c5230799:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c5230799:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c8316661:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c8316661:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-5a0b7b2f4b0d",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    }
+   ]
+  },
+  {
+   "route_id": "r2510-5a0b7b2f4b0d",
+   "base_ok": true,
+   "opening_bindings": [
+    {
+     "slot": 0,
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "mode": "given"
+    },
+    {
+     "slot": 1,
+     "cid": 3557275,
+     "name": "白尘妖",
+     "mode": "filtered",
+     "filter": {
+      "race_groups": [
+       {
+        "names": [
+         "RACE_FIEND"
+        ],
+        "bits": 8
+       }
+      ],
+      "attr_groups": [
+       {
+        "names": [
+         "ATTRIBUTE_LIGHT"
+        ],
+        "bits": 16
+       }
+      ],
+      "not_codes": [
+       60764609
+      ],
+      "abilities": [
+       "IsAbleToDeckOrExtraAsCost"
+      ]
+     },
+     "filter_desc": "恶魔族 光属性 非60764609"
+    }
+   ],
+   "components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 2463794,
+        "target": 2463794,
+        "materials": [
+         96576187
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": true,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "fusion_summon",
+        "card": 49867899,
+        "target": 28143384,
+        "materials": [
+         96576187,
+         2463794
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": true,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 2830693,
+         "materials": [
+          96576187,
+          2463794
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 3557275,
+         "materials": [
+          96576187,
+          2463794
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 5230799,
+         "materials": [
+          96576187,
+          2463794
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 8316661,
+         "materials": [
+          96576187,
+          2463794
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 49867899,
+        "target": 49867899,
+        "materials": [
+         28803166,
+         60764609
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:2:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": false,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": true,
+       "grave_60764609": true,
+       "grave_19000848": true
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "normal_summon",
+        "card": 96576187
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c549481:2:1",
+        "summon:c487395:2:2",
+        "summon:c28803166:2:3",
+        "mset:c32864:2:0",
+        "mset:c549481:2:1",
+        "mset:c487395:2:2",
+        "mset:c28803166:2:3",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_28803166": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": true,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "substitutable",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "roles": [
+      "target",
+      "opening"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 98567237,
+        "effect": "e1",
+        "search": [
+         96576187
+        ],
+        "discard": [
+         3557275
+        ]
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c3557275:2:1",
+        "summon:c32864:2:2",
+        "summon:c487395:2:3",
+        "summon:c549481:2:4",
+        "mset:c32864:2:0",
+        "mset:c3557275:2:1",
+        "mset:c32864:2:2",
+        "mset:c487395:2:3",
+        "mset:c549481:2:4",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": false,
+       "grave_28803166": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c2830693:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c2830693:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c3557275:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c3557275:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c5230799:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c5230799:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c8316661:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c8316661:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-f78da0180f0c",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    }
+   ]
+  },
+  {
+   "route_id": "r2510-f78da0180f0c",
+   "base_ok": true,
+   "opening_bindings": [
+    {
+     "slot": 0,
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "mode": "given"
+    },
+    {
+     "slot": 1,
+     "cid": 3557275,
+     "name": "白尘妖",
+     "mode": "filtered",
+     "filter": {
+      "race_groups": [
+       {
+        "names": [
+         "RACE_FIEND"
+        ],
+        "bits": 8
+       }
+      ],
+      "attr_groups": [
+       {
+        "names": [
+         "ATTRIBUTE_LIGHT"
+        ],
+        "bits": 16
+       }
+      ],
+      "not_codes": [
+       60764609
+      ],
+      "abilities": [
+       "IsAbleToDeckOrExtraAsCost"
+      ]
+     },
+     "filter_desc": "恶魔族 光属性 非60764609"
+    }
+   ],
+   "components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 2463794,
+        "target": 2463794,
+        "materials": [
+         96576187
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          96576187
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "fusion_summon",
+        "card": 49867899,
+        "target": 28143384,
+        "materials": [
+         96576187,
+         28803166
+        ]
+       },
+       "available": [
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 2830693,
+         "materials": [
+          96576187,
+          28803166
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 3557275,
+         "materials": [
+          96576187,
+          28803166
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 5230799,
+         "materials": [
+          96576187,
+          28803166
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "fusion_summon",
+         "card": 49867899,
+         "target": 8316661,
+         "materials": [
+          96576187,
+          28803166
+         ]
+        },
+        "available": [
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 60764609,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "roles": [
+      "extra"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "link_summon",
+        "card": 49867899,
+        "target": 49867899,
+        "materials": [
+         28803166,
+         60764609
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:2:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": true,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 2830693,
+         "target": 2830693,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 3557275,
+         "target": 3557275,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 5230799,
+         "target": 5230799,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "link_summon",
+         "card": 8316661,
+         "target": 8316661,
+         "materials": [
+          28803166,
+          60764609
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:2:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 60764609,
+        "effect": "e3",
+        "costs": [
+         {
+          "cid": 3557275,
+          "zone": "GRAVE"
+         }
+        ]
+       },
+       "available": [
+        "activate:c2463794:16:3:d39420705",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e3",
+         "costs": [
+          {
+           "cid": 3557275,
+           "zone": "GRAVE"
+          }
+         ]
+        },
+        "available": [
+         "activate:c2463794:16:3:d39420705",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": true,
+      "mismatch": null,
+      "checks": {
+       "field_49867899": true,
+       "field_28143384": true,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": true,
+       "grave_60764609": true,
+       "grave_19000848": true
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": null
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7"
+     ],
+     "classification": "multi_route",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝",
+     "roles": [
+      "deck"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "normal_summon",
+        "card": 96576187
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c549481:2:1",
+        "summon:c487395:2:2",
+        "summon:c28803166:2:3",
+        "mset:c32864:2:0",
+        "mset:c549481:2:1",
+        "mset:c487395:2:2",
+        "mset:c28803166:2:3",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": true,
+       "grave_2463794": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": true,
+       "mismatch": null
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "substitutable",
+     "tested": "remove_from_build+vanilla_substitute"
+    },
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "roles": [
+      "target",
+      "opening"
+     ],
+     "remove_test": {
+      "ok": false,
+      "executed": false,
+      "mismatch": {
+       "reason": "plan_step_not_offered",
+       "prompt": "SELECT_IDLECMD",
+       "player": 0,
+       "note": "plan_step_not_offered",
+       "step": {
+        "op": "activate",
+        "card": 98567237,
+        "effect": "e1",
+        "search": [
+         96576187
+        ],
+        "discard": [
+         3557275
+        ]
+       },
+       "available": [
+        "summon:c32864:2:0",
+        "summon:c3557275:2:1",
+        "summon:c32864:2:2",
+        "summon:c487395:2:3",
+        "summon:c549481:2:4",
+        "mset:c32864:2:0",
+        "mset:c3557275:2:1",
+        "mset:c32864:2:2",
+        "mset:c487395:2:3",
+        "mset:c549481:2:4",
+        "to_ep",
+        "shuffle_hand"
+       ]
+      },
+      "checks": {
+       "field_49867899": false,
+       "field_28143384": false,
+       "hand_71593652": false,
+       "grave_98567237": false,
+       "grave_2463794": false,
+       "grave_60764609": false,
+       "grave_19000848": false
+      }
+     },
+     "substitute_tests": [
+      {
+       "substitute": 2830693,
+       "name": "彩虹栗子球",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 2830693,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c2830693:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c2830693:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 3557275,
+       "name": "白尘妖",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 3557275,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c3557275:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c3557275:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 5230799,
+       "name": "魔弹射手 小子",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 5230799,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c5230799:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c5230799:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      },
+      {
+       "substitute": 8316661,
+       "name": "魔轰神 米兹托西",
+       "ok": false,
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 8316661,
+         "effect": "e1",
+         "search": [
+          96576187
+         ],
+         "discard": [
+          3557275
+         ]
+        },
+        "available": [
+         "summon:c8316661:2:0",
+         "summon:c3557275:2:1",
+         "summon:c32864:2:2",
+         "summon:c487395:2:3",
+         "summon:c549481:2:4",
+         "mset:c8316661:2:0",
+         "mset:c3557275:2:1",
+         "mset:c32864:2:2",
+         "mset:c487395:2:3",
+         "mset:c549481:2:4",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       }
+      }
+     ],
+     "used_by_other_routes": [
+      "r2510-2ff7ebb1cbe0",
+      "r2510-5a0b7b2f4b0d",
+      "r2510-01a2f74abdc7",
+      "r2510-70a217310be3",
+      "r2510-8248503f6a88",
+      "r2510-26ef4285642a",
+      "r2510-c6695dddc128",
+      "r2510-bcad550f7344",
+      "r2510-9bc293760a87",
+      "r2510-3ee7908325ed",
+      "r2510-64fcdc9d681d",
+      "r2510-e0cbc34bb6ee",
+      "r2510-368658da9d7e",
+      "r2510-4ed3b5347ba2"
+     ],
+     "classification": "necessary",
+     "tested": "remove_from_build+vanilla_substitute"
+    }
+   ]
+  }
+ ],
+ "method_notes": [
+  "remove_from_build: 用中性填充怪替换该卡的全部主卡组/手卡副本，额外卡组直接移除",
+  "substitute: 仅对类别槽位/普通召唤光属恶魔族的同类替代卡做引擎替换验证",
+  "pool ban 与 disable-effect 未逐一做全池搜索；以移除+白板替代作为反事实证据",
+  "未被任何已证路线使用的卡不会进入最终推荐构筑"
+ ],
+ "summary": {
+  "necessary": 3,
+  "substitutable": 1,
+  "multi_route": 5,
+  "ceiling_or_extra": 0,
+  "stability": 0
+ },
+ "primary_components": [
+  {
+   "cid": 2463794,
+   "name": "刻魔的镇魂棺",
+   "roles": [
+    "extra"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "link_summon",
+      "card": 2463794,
+      "target": 2463794,
+      "materials": [
+       96576187
+      ]
+     },
+     "available": [
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": false,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 2830693,
+       "target": 2830693,
+       "materials": [
+        96576187
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 3557275,
+       "target": 3557275,
+       "materials": [
+        96576187
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 5230799,
+       "target": 5230799,
+       "materials": [
+        96576187
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 8316661,
+       "target": 8316661,
+       "materials": [
+        96576187
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-70a217310be3",
+    "r2510-8248503f6a88",
+    "r2510-26ef4285642a",
+    "r2510-c6695dddc128",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "necessary",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 19000848,
+   "name": "夜明之光 布幽",
+   "roles": [
+    "deck"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": true,
+    "mismatch": null,
+    "checks": {
+     "field_49867899": true,
+     "field_28143384": true,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": true,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": null
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7"
+   ],
+   "classification": "multi_route",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 28143384,
+   "name": "大气吸收者",
+   "roles": [
+    "extra"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "fusion_summon",
+      "card": 49867899,
+      "target": 28143384,
+      "materials": [
+       96576187,
+       60764609
+      ]
+     },
+     "available": [
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": true,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": true,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "fusion_summon",
+       "card": 49867899,
+       "target": 2830693,
+       "materials": [
+        96576187,
+        60764609
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "fusion_summon",
+       "card": 49867899,
+       "target": 3557275,
+       "materials": [
+        96576187,
+        60764609
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "fusion_summon",
+       "card": 49867899,
+       "target": 5230799,
+       "materials": [
+        96576187,
+        60764609
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "fusion_summon",
+       "card": 49867899,
+       "target": 8316661,
+       "materials": [
+        96576187,
+        60764609
+       ]
+      },
+      "available": [
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7"
+   ],
+   "classification": "multi_route",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 28803166,
+   "name": "红泪之魔 落泪",
+   "roles": [
+    "deck"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e3",
+      "costs": [
+       {
+        "cid": 3557275,
+        "zone": "GRAVE"
+       }
+      ]
+     },
+     "available": [
+      "activate:c2463794:16:3:d39420705",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-70a217310be3",
+    "r2510-8248503f6a88",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "multi_route",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 49867899,
+   "name": "刻魔的大圣棺",
+   "roles": [
+    "extra"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "link_summon",
+      "card": 49867899,
+      "target": 49867899,
+      "materials": [
+       28803166,
+       60764609
+      ]
+     },
+     "available": [
+      "activate:c2463794:16:2:d39420705",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 2830693,
+       "target": 2830693,
+       "materials": [
+        28803166,
+        60764609
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:2:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 3557275,
+       "target": 3557275,
+       "materials": [
+        28803166,
+        60764609
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:2:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 5230799,
+       "target": 5230799,
+       "materials": [
+        28803166,
+        60764609
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:2:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 8316661,
+       "target": 8316661,
+       "materials": [
+        28803166,
+        60764609
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:2:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "multi_route",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 60764609,
+   "name": "刻印群魔的刻魔锻冶师",
+   "roles": [
+    "deck"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e3",
+      "costs": [
+       {
+        "cid": 3557275,
+        "zone": "GRAVE"
+       }
+      ]
+     },
+     "available": [
+      "activate:c2463794:16:3:d39420705",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 2830693,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 3557275,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 5230799,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 8316661,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 3557275,
+         "zone": "GRAVE"
+        }
+       ]
+      },
+      "available": [
+       "activate:c2463794:16:3:d39420705",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-70a217310be3",
+    "r2510-8248503f6a88",
+    "r2510-26ef4285642a",
+    "r2510-c6695dddc128",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "necessary",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 71593652,
+   "name": "天国之乱",
+   "roles": [
+    "deck"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": true,
+    "mismatch": null,
+    "checks": {
+     "field_49867899": true,
+     "field_28143384": true,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": true,
+     "grave_28803166": true,
+     "grave_19000848": true
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": null
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": null
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7"
+   ],
+   "classification": "multi_route",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 96576187,
+   "name": "光道恶魔 魏丝",
+   "roles": [
+    "deck"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "normal_summon",
+      "card": 96576187
+     },
+     "available": [
+      "summon:c32864:2:0",
+      "summon:c549481:2:1",
+      "summon:c487395:2:2",
+      "summon:c28803166:2:3",
+      "mset:c32864:2:0",
+      "mset:c549481:2:1",
+      "mset:c487395:2:2",
+      "mset:c28803166:2:3",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": true,
+     "grave_2463794": false,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": true,
+     "mismatch": null
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-70a217310be3",
+    "r2510-8248503f6a88",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "substitutable",
+   "tested": "remove_from_build+vanilla_substitute"
+  },
+  {
+   "cid": 98567237,
+   "name": "刻魔的咏圣",
+   "roles": [
+    "target",
+    "opening"
+   ],
+   "remove_test": {
+    "ok": false,
+    "executed": false,
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 98567237,
+      "effect": "e1",
+      "search": [
+       96576187
+      ],
+      "discard": [
+       3557275
+      ]
+     },
+     "available": [
+      "summon:c32864:2:0",
+      "summon:c3557275:2:1",
+      "summon:c32864:2:2",
+      "summon:c487395:2:3",
+      "summon:c549481:2:4",
+      "mset:c32864:2:0",
+      "mset:c3557275:2:1",
+      "mset:c32864:2:2",
+      "mset:c487395:2:3",
+      "mset:c549481:2:4",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "checks": {
+     "field_49867899": false,
+     "field_28143384": false,
+     "hand_71593652": false,
+     "grave_98567237": false,
+     "grave_2463794": false,
+     "grave_28803166": false,
+     "grave_19000848": false
+    }
+   },
+   "substitute_tests": [
+    {
+     "substitute": 2830693,
+     "name": "彩虹栗子球",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 2830693,
+       "effect": "e1",
+       "search": [
+        96576187
+       ],
+       "discard": [
+        3557275
+       ]
+      },
+      "available": [
+       "summon:c2830693:2:0",
+       "summon:c3557275:2:1",
+       "summon:c32864:2:2",
+       "summon:c487395:2:3",
+       "summon:c549481:2:4",
+       "mset:c2830693:2:0",
+       "mset:c3557275:2:1",
+       "mset:c32864:2:2",
+       "mset:c487395:2:3",
+       "mset:c549481:2:4",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 3557275,
+     "name": "白尘妖",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 3557275,
+       "effect": "e1",
+       "search": [
+        96576187
+       ],
+       "discard": [
+        3557275
+       ]
+      },
+      "available": [
+       "summon:c3557275:2:0",
+       "summon:c3557275:2:1",
+       "summon:c32864:2:2",
+       "summon:c487395:2:3",
+       "summon:c549481:2:4",
+       "mset:c3557275:2:0",
+       "mset:c3557275:2:1",
+       "mset:c32864:2:2",
+       "mset:c487395:2:3",
+       "mset:c549481:2:4",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 5230799,
+     "name": "魔弹射手 小子",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 5230799,
+       "effect": "e1",
+       "search": [
+        96576187
+       ],
+       "discard": [
+        3557275
+       ]
+      },
+      "available": [
+       "summon:c5230799:2:0",
+       "summon:c3557275:2:1",
+       "summon:c32864:2:2",
+       "summon:c487395:2:3",
+       "summon:c549481:2:4",
+       "mset:c5230799:2:0",
+       "mset:c3557275:2:1",
+       "mset:c32864:2:2",
+       "mset:c487395:2:3",
+       "mset:c549481:2:4",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    },
+    {
+     "substitute": 8316661,
+     "name": "魔轰神 米兹托西",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 8316661,
+       "effect": "e1",
+       "search": [
+        96576187
+       ],
+       "discard": [
+        3557275
+       ]
+      },
+      "available": [
+       "summon:c8316661:2:0",
+       "summon:c3557275:2:1",
+       "summon:c32864:2:2",
+       "summon:c487395:2:3",
+       "summon:c549481:2:4",
+       "mset:c8316661:2:0",
+       "mset:c3557275:2:1",
+       "mset:c32864:2:2",
+       "mset:c487395:2:3",
+       "mset:c549481:2:4",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     }
+    }
+   ],
+   "used_by_other_routes": [
+    "r2510-5a0b7b2f4b0d",
+    "r2510-f78da0180f0c",
+    "r2510-01a2f74abdc7",
+    "r2510-70a217310be3",
+    "r2510-8248503f6a88",
+    "r2510-26ef4285642a",
+    "r2510-c6695dddc128",
+    "r2510-bcad550f7344",
+    "r2510-9bc293760a87",
+    "r2510-3ee7908325ed",
+    "r2510-64fcdc9d681d",
+    "r2510-e0cbc34bb6ee",
+    "r2510-368658da9d7e",
+    "r2510-4ed3b5347ba2"
+   ],
+   "classification": "necessary",
+   "tested": "remove_from_build+vanilla_substitute"
+  }
+ ]
+}

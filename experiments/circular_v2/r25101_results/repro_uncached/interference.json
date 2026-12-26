@@ -1,0 +1,971 @@
+{
+ "routes": [
+  {
+   "route_id": "r2510-26ef4285642a",
+   "trap_catalog": {
+    "ash": 14558127,
+    "veiler": 97268402,
+    "imperm": 10045474,
+    "ghost_ogre": 59438930,
+    "dd_crow": 24508238,
+    "ghost_belle": 73642296,
+    "droll": 94145021,
+    "nibiru": 27204311,
+    "maxx_c": 23434538,
+    "fuwalos": 42141493
+   },
+   "probes": [
+    {
+     "trap": "ash",
+     "name": "灰流丽",
+     "cid": 14558127,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c14558127:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_35552985": false,
+      "grave_98567237": true,
+      "grave_60764609": false
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e1",
+       "search": [
+        35552985
+       ]
+      },
+      "available": [
+       "summon:c3557275:2:0",
+       "summon:c32864:2:1",
+       "summon:c487395:2:2",
+       "summon:c549481:2:3",
+       "mset:c3557275:2:0",
+       "mset:c32864:2:1",
+       "mset:c487395:2:2",
+       "mset:c549481:2:3",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 3,
+     "final_field": []
+    },
+    {
+     "trap": "veiler",
+     "name": "效果遮蒙者",
+     "cid": 97268402,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c97268402:d1556294432:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "imperm",
+     "name": "无限泡影",
+     "cid": 10045474,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c10045474:d0:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "ghost_ogre",
+     "name": "幽鬼兔",
+     "cid": 59438930,
+     "injected": false,
+     "window": null,
+     "window_label": null,
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "dd_crow",
+     "name": "D.D.乌鸦",
+     "cid": 24508238,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c24508238:d392131808:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "ghost_belle",
+     "name": "屋敷童",
+     "cid": 73642296,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c73642296:d1178276736:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 2463794,
+       "target": 2463794,
+       "materials": [
+        60764609
+       ]
+      },
+      "available": [
+       "summon:c32864:2:1",
+       "summon:c487395:2:2",
+       "summon:c549481:2:3",
+       "mset:c32864:2:1",
+       "mset:c487395:2:2",
+       "mset:c549481:2:3",
+       "sset:c35552985:2:0",
+       "activate:c35552985:2:0:d568847760",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 1,
+     "final_field": []
+    },
+    {
+     "trap": "droll",
+     "name": "小丑与锁鸟",
+     "cid": 94145021,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c94145021:d1506320336:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_35552985": false,
+      "grave_98567237": true,
+      "grave_60764609": false
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e1",
+       "search": [
+        35552985
+       ]
+      },
+      "available": [
+       "summon:c32864:2:0",
+       "summon:c549481:2:1",
+       "summon:c487395:2:2",
+       "mset:c32864:2:0",
+       "mset:c549481:2:1",
+       "mset:c487395:2:2",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 3,
+     "final_field": []
+    },
+    {
+     "trap": "nibiru",
+     "name": "原始生命态 尼比鲁",
+     "cid": 27204311,
+     "injected": false,
+     "window": null,
+     "window_label": null,
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "maxx_c",
+     "name": "增殖的G",
+     "cid": 23434538,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c23434538:d374952608:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "fuwalos",
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "cid": 42141493,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c42141493:d674263888:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_35552985": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    }
+   ],
+   "summary": {
+    "n_probes": 10,
+    "injected": 8,
+    "survived": 5,
+    "stopped": 3,
+    "no_window": 2
+   }
+  },
+  {
+   "route_id": "r2510-c6695dddc128",
+   "trap_catalog": {
+    "ash": 14558127,
+    "veiler": 97268402,
+    "imperm": 10045474,
+    "ghost_ogre": 59438930,
+    "dd_crow": 24508238,
+    "ghost_belle": 73642296,
+    "droll": 94145021,
+    "nibiru": 27204311,
+    "maxx_c": 23434538,
+    "fuwalos": 42141493
+   },
+   "probes": [
+    {
+     "trap": "ash",
+     "name": "灰流丽",
+     "cid": 14558127,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c14558127:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_98567237": false,
+      "grave_98567237": true,
+      "grave_60764609": false
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e1",
+       "search": [
+        98567237
+       ]
+      },
+      "available": [
+       "summon:c3557275:2:0",
+       "summon:c32864:2:1",
+       "summon:c487395:2:2",
+       "summon:c549481:2:3",
+       "mset:c3557275:2:0",
+       "mset:c32864:2:1",
+       "mset:c487395:2:2",
+       "mset:c549481:2:3",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 3,
+     "final_field": []
+    },
+    {
+     "trap": "veiler",
+     "name": "效果遮蒙者",
+     "cid": 97268402,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c97268402:d1556294432:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "imperm",
+     "name": "无限泡影",
+     "cid": 10045474,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c10045474:d0:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "ghost_ogre",
+     "name": "幽鬼兔",
+     "cid": 59438930,
+     "injected": false,
+     "window": null,
+     "window_label": null,
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "dd_crow",
+     "name": "D.D.乌鸦",
+     "cid": 24508238,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c24508238:d392131808:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "ghost_belle",
+     "name": "屋敷童",
+     "cid": 73642296,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c73642296:d1178276736:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "link_summon",
+       "card": 2463794,
+       "target": 2463794,
+       "materials": [
+        60764609
+       ]
+      },
+      "available": [
+       "summon:c32864:2:1",
+       "summon:c487395:2:2",
+       "summon:c549481:2:3",
+       "mset:c32864:2:1",
+       "mset:c487395:2:2",
+       "mset:c549481:2:3",
+       "sset:c98567237:2:0",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 1,
+     "final_field": []
+    },
+    {
+     "trap": "droll",
+     "name": "小丑与锁鸟",
+     "cid": 94145021,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c94145021:d1506320336:2:0",
+     "ok": false,
+     "executed": false,
+     "checks": {
+      "field_2463794": false,
+      "hand_98567237": false,
+      "grave_98567237": true,
+      "grave_60764609": false
+     },
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e1",
+       "search": [
+        98567237
+       ]
+      },
+      "available": [
+       "summon:c32864:2:0",
+       "summon:c549481:2:1",
+       "summon:c487395:2:2",
+       "mset:c32864:2:0",
+       "mset:c549481:2:1",
+       "mset:c487395:2:2",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "unclosed_steps": 3,
+     "final_field": []
+    },
+    {
+     "trap": "nibiru",
+     "name": "原始生命态 尼比鲁",
+     "cid": 27204311,
+     "injected": false,
+     "window": null,
+     "window_label": null,
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "maxx_c",
+     "name": "增殖的G",
+     "cid": 23434538,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c23434538:d374952608:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    },
+    {
+     "trap": "fuwalos",
+     "name": "欢聚友伴·茸茸长尾山雀",
+     "cid": 42141493,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c42141493:d674263888:2:0",
+     "ok": true,
+     "executed": true,
+     "checks": {
+      "field_2463794": true,
+      "hand_98567237": true,
+      "grave_98567237": true,
+      "grave_60764609": true
+     },
+     "mismatch": null,
+     "unclosed_steps": 0,
+     "final_field": [
+      2463794
+     ]
+    }
+   ],
+   "summary": {
+    "n_probes": 10,
+    "injected": 8,
+    "survived": 5,
+    "stopped": 3,
+    "no_window": 2
+   }
+  }
+ ],
+ "resilience": [
+  {
+   "route_id": "r2510-26ef4285642a",
+   "trap": "ash",
+   "ash_cid": 14558127,
+   "opening_without_backup": [
+    98567237,
+    3557275,
+    32864,
+    487395,
+    549481
+   ],
+   "without_backup": {
+    "ok": false,
+    "executed": false,
+    "checks": {
+     "field_2463794": false,
+     "hand_35552985": false,
+     "grave_98567237": true,
+     "grave_60764609": false
+    },
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e1",
+      "search": [
+       35552985
+      ]
+     },
+     "available": [
+      "summon:c3557275:2:0",
+      "summon:c32864:2:1",
+      "summon:c487395:2:2",
+      "summon:c549481:2:3",
+      "mset:c3557275:2:0",
+      "mset:c32864:2:1",
+      "mset:c487395:2:2",
+      "mset:c549481:2:3",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "injection": {
+     "injected": true,
+     "label": "chain:0:c14558127:d0:2:0",
+     "prompt": "SELECT_CHAIN"
+    },
+    "unclosed_steps": 3
+   },
+   "opening_with_backup": [
+    98567237,
+    3557275,
+    96576187,
+    487395,
+    549481
+   ],
+   "backup_cid": 96576187,
+   "backup_name": "光道恶魔 魏丝",
+   "repaired_steps": [
+    {
+     "op": "activate",
+     "card": 98567237,
+     "effect": "e1",
+     "search": [
+      60764609
+     ],
+     "discard": [
+      3557275
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 60764609,
+     "effect": "e1",
+     "search": [
+      35552985
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 60764609,
+     "effect": "e3",
+     "costs": [
+      {
+       "cid": 3557275,
+       "zone": "GRAVE"
+      }
+     ]
+    },
+    {
+     "op": "link_summon",
+     "card": 2463794,
+     "target": 2463794,
+     "materials": [
+      60764609
+     ]
+    }
+   ],
+   "with_backup": {
+    "ok": false,
+    "executed": false,
+    "checks": {
+     "field_2463794": false,
+     "hand_35552985": false,
+     "grave_98567237": true,
+     "grave_60764609": false
+    },
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e1",
+      "search": [
+       35552985
+      ]
+     },
+     "available": [
+      "summon:c3557275:2:0",
+      "summon:c96576187:2:1",
+      "summon:c487395:2:2",
+      "summon:c549481:2:3",
+      "mset:c3557275:2:0",
+      "mset:c96576187:2:1",
+      "mset:c487395:2:2",
+      "mset:c549481:2:3",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "injection": {
+     "injected": true,
+     "label": "chain:0:c14558127:d0:2:0",
+     "prompt": "SELECT_CHAIN"
+    },
+    "zones": {
+     "0": {
+      "hand": [
+       3557275,
+       96576187,
+       487395,
+       549481
+      ],
+      "mzone": [],
+      "szone": [],
+      "grave": [
+       98567237
+      ],
+      "extra": [
+       2463794
+      ],
+      "removed": []
+     },
+     "1": {
+      "hand": [
+       32864,
+       487395,
+       549481,
+       732302
+      ],
+      "mzone": [],
+      "szone": [],
+      "grave": [
+       14558127
+      ],
+      "extra": [],
+      "removed": []
+     },
+     "turn": 1,
+     "phase": 4
+    },
+    "unclosed_steps": 3
+   },
+   "resilience_gain": false
+  },
+  {
+   "route_id": "r2510-c6695dddc128",
+   "trap": "ash",
+   "ash_cid": 14558127,
+   "opening_without_backup": [
+    98567237,
+    3557275,
+    32864,
+    487395,
+    549481
+   ],
+   "without_backup": {
+    "ok": false,
+    "executed": false,
+    "checks": {
+     "field_2463794": false,
+     "hand_98567237": false,
+     "grave_98567237": true,
+     "grave_60764609": false
+    },
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e1",
+      "search": [
+       98567237
+      ]
+     },
+     "available": [
+      "summon:c3557275:2:0",
+      "summon:c32864:2:1",
+      "summon:c487395:2:2",
+      "summon:c549481:2:3",
+      "mset:c3557275:2:0",
+      "mset:c32864:2:1",
+      "mset:c487395:2:2",
+      "mset:c549481:2:3",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "injection": {
+     "injected": true,
+     "label": "chain:0:c14558127:d0:2:0",
+     "prompt": "SELECT_CHAIN"
+    },
+    "unclosed_steps": 3
+   },
+   "opening_with_backup": [
+    98567237,
+    3557275,
+    96576187,
+    487395,
+    549481
+   ],
+   "backup_cid": 96576187,
+   "backup_name": "光道恶魔 魏丝",
+   "repaired_steps": [
+    {
+     "op": "activate",
+     "card": 98567237,
+     "effect": "e1",
+     "search": [
+      60764609
+     ],
+     "discard": [
+      3557275
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 60764609,
+     "effect": "e1",
+     "search": [
+      98567237
+     ]
+    },
+    {
+     "op": "activate",
+     "card": 60764609,
+     "effect": "e3",
+     "costs": [
+      {
+       "cid": 3557275,
+       "zone": "GRAVE"
+      }
+     ]
+    },
+    {
+     "op": "link_summon",
+     "card": 2463794,
+     "target": 2463794,
+     "materials": [
+      60764609
+     ]
+    }
+   ],
+   "with_backup": {
+    "ok": false,
+    "executed": false,
+    "checks": {
+     "field_2463794": false,
+     "hand_98567237": false,
+     "grave_98567237": true,
+     "grave_60764609": false
+    },
+    "mismatch": {
+     "reason": "plan_step_not_offered",
+     "prompt": "SELECT_IDLECMD",
+     "player": 0,
+     "note": "plan_step_not_offered",
+     "step": {
+      "op": "activate",
+      "card": 60764609,
+      "effect": "e1",
+      "search": [
+       98567237
+      ]
+     },
+     "available": [
+      "summon:c3557275:2:0",
+      "summon:c96576187:2:1",
+      "summon:c487395:2:2",
+      "summon:c549481:2:3",
+      "mset:c3557275:2:0",
+      "mset:c96576187:2:1",
+      "mset:c487395:2:2",
+      "mset:c549481:2:3",
+      "to_ep",
+      "shuffle_hand"
+     ]
+    },
+    "injection": {
+     "injected": true,
+     "label": "chain:0:c14558127:d0:2:0",
+     "prompt": "SELECT_CHAIN"
+    },
+    "zones": {
+     "0": {
+      "hand": [
+       3557275,
+       96576187,
+       487395,
+       549481
+      ],
+      "mzone": [],
+      "szone": [],
+      "grave": [
+       98567237
+      ],
+      "extra": [
+       2463794
+      ],
+      "removed": []
+     },
+     "1": {
+      "hand": [
+       32864,
+       487395,
+       549481,
+       732302
+      ],
+      "mzone": [],
+      "szone": [],
+      "grave": [
+       14558127
+      ],
+      "extra": [],
+      "removed": []
+     },
+     "turn": 1,
+     "phase": 4
+    },
+    "unclosed_steps": 3
+   },
+   "resilience_gain": false
+  }
+ ]
+}

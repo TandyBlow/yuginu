@@ -1,0 +1,238 @@
+{
+ "target": 98567237,
+ "ablations": {
+  "forward_only": {
+   "seconds": 3.33,
+   "n_routes": 40,
+   "max_tier": 6,
+   "stop_reason": "depth",
+   "expanded": 275,
+   "visited": 2173,
+   "dedup_merges": 35,
+   "pruned_beam": 1838,
+   "top_route": "r2510-0bb6dae902a8",
+   "top_core": 5,
+   "top_depth": 8
+  },
+  "backward_only": {
+   "seconds": 0.0,
+   "n_nodes": 79,
+   "n_edges": 2256,
+   "expanded_cards": 12,
+   "best_provider": 35699,
+   "best_provider_name": "秘旋谍-龙卷风"
+  },
+  "bidirectional": {
+   "seconds": 3.63,
+   "n_routes": 40,
+   "max_tier": 6,
+   "stop_reason": "depth",
+   "expanded": 312,
+   "visited": 3251,
+   "dedup_merges": 63,
+   "pruned_beam": 2879,
+   "top_route": "r2510-0484fa3a3175",
+   "top_core": 5,
+   "top_depth": 4,
+   "provider_seed": 35699,
+   "provider_name": "秘旋谍-龙卷风"
+  },
+  "no_extra": {
+   "seconds": 0.01,
+   "n_routes": 15,
+   "max_tier": 4,
+   "stop_reason": "exhausted",
+   "expanded": 31,
+   "visited": 31,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-fd3a0e82013e",
+   "top_core": 4,
+   "top_depth": 3
+  },
+  "no_gy_event": {
+   "seconds": 0.31,
+   "n_routes": 25,
+   "max_tier": 5,
+   "stop_reason": "exhausted",
+   "expanded": 93,
+   "visited": 109,
+   "dedup_merges": 0,
+   "pruned_beam": 16,
+   "top_route": "r2510-74457aeb5409",
+   "top_core": 3,
+   "top_depth": 3
+  },
+  "no_cost_payoff": {
+   "seconds": 0.43,
+   "n_routes": 25,
+   "max_tier": 5,
+   "stop_reason": "exhausted",
+   "expanded": 111,
+   "visited": 127,
+   "dedup_merges": 0,
+   "pruned_beam": 16,
+   "top_route": "r2510-74457aeb5409",
+   "top_core": 3,
+   "top_depth": 3
+  },
+  "no_multi_card": {
+   "seconds": 0.0,
+   "n_routes": 3,
+   "max_tier": 1,
+   "stop_reason": "exhausted",
+   "expanded": 11,
+   "visited": 11,
+   "dedup_merges": 0,
+   "pruned_beam": 0,
+   "top_route": "r2510-39a25df858f5",
+   "top_core": 2,
+   "top_depth": 1
+  },
+  "no_engine_feedback": {
+   "seconds": 6.95,
+   "n_routes": 40,
+   "max_tier": 6,
+   "stop_reason": "depth",
+   "expanded": 387,
+   "visited": 12422,
+   "dedup_merges": 0,
+   "pruned_beam": 11975,
+   "top_route": "r2510-4b4dc68f357b",
+   "top_core": 7,
+   "top_depth": 9
+  }
+ },
+ "index": {
+  "cache_file_mb": 28.73,
+  "cache_load_seconds": 0.335,
+  "cache_cards": 14552,
+  "cache_hit_rate": 1.0,
+  "query_cold_seconds": 0.0262,
+  "query_hot_seconds": 0.0,
+  "index_full_build_seconds": 306.13,
+  "index_workers": 10,
+  "index_n_cids": 14552,
+  "index_errors": {},
+  "sample_extract_seconds_per_card": 0.0623,
+  "sequential_estimate_seconds": 906.0,
+  "multiprocess_speedup_est": 2.96,
+  "rss_mb": 480.9,
+  "levels": [
+   {
+    "depth": 1,
+    "children": 16,
+    "kept": 16,
+    "visited_total": 17,
+    "level_seconds": 0.003,
+    "new_cap_signatures": 15,
+    "score_max": 12.75
+   },
+   {
+    "depth": 2,
+    "children": 10,
+    "kept": 10,
+    "visited_total": 27,
+    "level_seconds": 0.007,
+    "new_cap_signatures": 9,
+    "score_max": 22.5
+   },
+   {
+    "depth": 3,
+    "children": 12,
+    "kept": 12,
+    "visited_total": 39,
+    "level_seconds": 0.041,
+    "new_cap_signatures": 11,
+    "score_max": 35.25
+   },
+   {
+    "depth": 4,
+    "children": 18,
+    "kept": 18,
+    "visited_total": 57,
+    "level_seconds": 0.058,
+    "new_cap_signatures": 17,
+    "score_max": 41.0
+   },
+   {
+    "depth": 5,
+    "children": 68,
+    "kept": 48,
+    "visited_total": 125,
+    "level_seconds": 0.121,
+    "new_cap_signatures": 35,
+    "score_max": 43.75
+   },
+   {
+    "depth": 6,
+    "children": 82,
+    "kept": 50,
+    "visited_total": 207,
+    "level_seconds": 0.339,
+    "new_cap_signatures": 34,
+    "score_max": 55.5
+   },
+   {
+    "depth": 7,
+    "children": 405,
+    "kept": 60,
+    "visited_total": 612,
+    "level_seconds": 0.602,
+    "new_cap_signatures": 50,
+    "score_max": 57.25
+   },
+   {
+    "depth": 8,
+    "children": 534,
+    "kept": 60,
+    "visited_total": 1146,
+    "level_seconds": 0.712,
+    "new_cap_signatures": 36,
+    "score_max": 67.0
+   },
+   {
+    "depth": 9,
+    "children": 1027,
+    "kept": 60,
+    "visited_total": 2173,
+    "level_seconds": 1.021,
+    "new_cap_signatures": 50,
+    "score_max": 79.75
+   }
+  ],
+  "dedup_ratio": 0.0159,
+  "pruned_beam": 1838,
+  "first_route_depth": 1,
+  "first_route_seconds": 0.0
+ },
+ "determinism": {
+  "equal_route_ids": true,
+  "n_routes": 60,
+  "expanded_equal": true,
+  "visited_equal": true,
+  "seconds_a": 1.24,
+  "seconds_b": 1.24
+ },
+ "engine_verification": {
+  "verified_ok": 15,
+  "verified_total": 15,
+  "success_rate": 1.0
+ },
+ "feedback_corrections": [
+  "link_desc: parse 描述首行 包含/每只/或/setcode 条件 (48835607 等)",
+  "summon_blocked: 拦截需灵摆指示物/非连接召唤不能特殊召唤的额外怪",
+  "filter_match: Link/Xyz 不再把连接值/阶级当等级匹配",
+  "fusion_parts: 从描述补全光属性/恶魔族素材条件 (大气吸收者/巴风特)",
+  "fusion_constraints: 种族不同/相同属性/等级不同等描述约束校验",
+  "trigger_match: 丢弃/从卡组/从手卡/融合召唤 事件条件过滤",
+  "effect_text: 按 V2 desc_idx 取对应效果文本修复 其他 排除自身",
+  "cost_repair: 干扰后从真实墓地状态重选合法代价与融合素材"
+ ],
+ "n_feedback_corrections": 8,
+ "notes": [
+  "所有消融共享同一 beam/depth/time_budget，差异只来自开关",
+  "no_engine_feedback 临时移除描述约束，用于量化引擎反馈修正的收益",
+  "multiprocess_speedup_est 由 30 卡顺序抽样外推，非全池顺序实测"
+ ]
+}

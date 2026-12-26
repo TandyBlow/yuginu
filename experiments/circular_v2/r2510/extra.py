@@ -45,6 +45,7 @@ def _avail_entities(st, zones, pool):
 
 
 
+@lru_cache(maxsize=None)
 def summon_blocked(cid):
     desc = C.meta(int(cid)).get("desc") or ""
     if "连接召唤若非" in desc or "特殊召唤若非" in desc:

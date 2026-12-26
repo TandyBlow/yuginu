@@ -57,7 +57,8 @@ def _apply_move(st, step, mv, pool, cid, act, opts):
             else:
                 choices.append({"cid": None, "sym": True,
                                 "ent": st["symbolic"]["hand"][v]})
-        for ch in choices[:6]:
+        ch_cap = int(opts.get("discard_choice_cap", 6))
+        for ch in choices if ch_cap <= 0 else choices[:ch_cap]:
             ns = ST.clone(st)
             if ch["sym"]:
                 try:

@@ -1,0 +1,1188 @@
+{
+ "route_id": "r2510-2ff7ebb1cbe0",
+ "final_zones": {
+  "hand": {
+   "71593652": 1
+  },
+  "field": {
+   "49867899": 1,
+   "28143384": 1
+  },
+  "grave": {
+   "98567237": 1,
+   "2463794": 1,
+   "28803166": 1,
+   "19000848": 1
+  },
+  "banished": {},
+  "szone": {}
+ },
+ "replay_ok": true,
+ "replay_failed_at": null,
+ "gy": [
+  2463794,
+  19000848,
+  28803166,
+  98567237
+ ],
+ "legal_now": [
+  {
+   "tag": "action",
+   "card": 71593652,
+   "effect": "e1"
+  }
+ ],
+ "opponent_turn_actions": [
+  {
+   "card": 2463794,
+   "zone": "grave",
+   "effect": "e1",
+   "kind": "quick",
+   "zones": [
+    "MZONE"
+   ],
+   "text": "①：自己·对方的主要阶段，把这张卡解放才能发动。从手卡·卡组把1只「刻魔」怪兽特殊召唤。"
+  },
+  {
+   "card": 28803166,
+   "zone": "grave",
+   "effect": "e3",
+   "kind": "quick",
+   "zones": [
+    "GRAVE"
+   ],
+   "text": "②：对方回合，这张卡在墓地存在的场合，以自己墓地1只「刻魔」连接怪兽为对象才能发动。这张卡回到卡组，作为对象的怪兽特殊召唤。"
+  }
+ ],
+ "legal_next_own_turn": [
+  {
+   "tag": "action",
+   "card": 49867899,
+   "effect": "e1"
+  },
+  {
+   "tag": "action",
+   "card": 71593652,
+   "effect": "e1"
+  },
+  {
+   "tag": "action",
+   "card": 98567237,
+   "effect": "e2"
+  }
+ ],
+ "legal_next_count": 3,
+ "endpoint_facts": {
+  "28143384": {
+   "name": "大气吸收者",
+   "zones": {
+    "hand": 0,
+    "field": 1,
+    "grave": 0,
+    "banished": 0,
+    "szone": 0
+   },
+   "actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "tkind": "summon",
+     "zones": [
+      "MZONE"
+     ],
+     "text": "①：这张卡融合召唤的场合才能发动。从卡组把1只恶魔族怪兽送去墓地。",
+     "unmodeled": []
+    },
+    {
+     "eid": "e2",
+     "kind": "ignition",
+     "tkind": null,
+     "zones": [
+      "GRAVE"
+     ],
+     "text": "②：这张卡在墓地存在的场合，把除「大气吸收者」外的2只6星以上而相同属性的恶魔族怪兽从自己墓地除外才能发动。这张卡特殊召唤。",
+     "unmodeled": []
+    }
+   ]
+  },
+  "19000848": {
+   "name": "夜明之光 布幽",
+   "zones": {
+    "hand": 0,
+    "field": 0,
+    "grave": 1,
+    "banished": 0,
+    "szone": 0
+   },
+   "actions": [
+    {
+     "eid": "e1",
+     "kind": "ignition",
+     "tkind": null,
+     "zones": [
+      "HAND"
+     ],
+     "text": "自己主要怪兽区域左端和右端的怪兽不会被效果破坏。\r\n「夜明之光 布幽」的以下效果1回合各能使用1次。\r\n这张卡在手卡存在的场合：可以以自己场上1只恶魔族效果怪兽为对象；那个效果无效，这张卡特殊召唤。\r",
+     "unmodeled": []
+    },
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "tkind": "grave",
+     "zones": [
+      "GRAVE"
+     ],
+     "text": "自己主要怪兽区域左端和右端的怪兽不会被效果破坏。\r\n「夜明之光 布幽」的以下效果1回合各能使用1次。\r\n这张卡在手卡存在的场合：可以以自己场上1只恶魔族效果怪兽为对象；那个效果无效，这张卡特殊召唤。\r",
+     "unmodeled": []
+    }
+   ]
+  },
+  "71593652": {
+   "name": "天国之乱",
+   "zones": {
+    "hand": 1,
+    "field": 0,
+    "grave": 0,
+    "banished": 0,
+    "szone": 0
+   },
+   "actions": [
+    {
+     "eid": "e1",
+     "kind": "activate",
+     "tkind": null,
+     "zones": [
+      "SZONE",
+      "HAND"
+     ],
+     "text": "自己墓地的恶魔族·天使族怪兽作为融合素材回到卡组，把1只恶魔族·天使族融合怪兽融合召唤。\r\n这张卡在自己墓地存在的场合：可以从自己的手卡·场上（表侧）把1只恶魔族·天使族怪兽送去墓地；这张卡加入手卡。",
+     "unmodeled": [
+      "v2_approximation"
+     ]
+    },
+    {
+     "eid": "e2",
+     "kind": "ignition",
+     "tkind": null,
+     "zones": [
+      "GRAVE"
+     ],
+     "text": "自己墓地的恶魔族·天使族怪兽作为融合素材回到卡组，把1只恶魔族·天使族融合怪兽融合召唤。\r\n这张卡在自己墓地存在的场合：可以从自己的手卡·场上（表侧）把1只恶魔族·天使族怪兽送去墓地；这张卡加入手卡。",
+     "unmodeled": []
+    }
+   ]
+  }
+ },
+ "fusion_candidates": {
+  "gy_cards": [
+   {
+    "cid": 2463794,
+    "name": "刻魔的镇魂棺",
+    "attr": 16,
+    "race": 8,
+    "level": 1,
+    "type": 67108897
+   },
+   {
+    "cid": 19000848,
+    "name": "夜明之光 布幽",
+    "attr": 32,
+    "race": 8,
+    "level": 3,
+    "type": 33
+   },
+   {
+    "cid": 28803166,
+    "name": "红泪之魔 落泪",
+    "attr": 16,
+    "race": 8,
+    "level": 4,
+    "type": 33
+   },
+   {
+    "cid": 98567237,
+    "name": "刻魔的咏圣",
+    "attr": 0,
+    "race": 0,
+    "level": 0,
+    "type": 2
+   }
+  ],
+  "extra_fiend_fairy_fusion_count": 101,
+  "targets": [
+   {
+    "cid": 43227,
+    "name": "后援魔投手 马格努姆",
+    "attr": 16,
+    "race": 8,
+    "level": 8,
+    "material_line": "从额外卡组特殊召唤的怪兽＋手卡的怪兽"
+   },
+   {
+    "cid": 464362,
+    "name": "魔玩具·剪刀虎",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「锋利小鬼·剪刀」＋「毛绒动物」怪兽1只以上"
+   },
+   {
+    "cid": 3113836,
+    "name": "宝石骑士·斜绿",
+    "attr": 1,
+    "race": 4,
+    "level": 5,
+    "material_line": "「宝石骑士」怪兽＋光属性怪兽"
+   },
+   {
+    "cid": 3544583,
+    "name": "无之毕竟",
+    "attr": 32,
+    "race": 4,
+    "level": 2,
+    "material_line": "通常怪兽×2"
+   },
+   {
+    "cid": 4167084,
+    "name": "黎明之堕天使 路西菲尔",
+    "attr": 32,
+    "race": 4,
+    "level": 12,
+    "material_line": "天使族·暗属性怪兽×3"
+   },
+   {
+    "cid": 6840573,
+    "name": "巴洛克斯",
+    "attr": 32,
+    "race": 8,
+    "level": 5,
+    "material_line": "「杀人熊猫」＋「石像怪」"
+   },
+   {
+    "cid": 6855503,
+    "name": "赫灼龙 伪装龙",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「死狱乡」怪兽＋光·暗属性怪兽"
+   },
+   {
+    "cid": 7894706,
+    "name": "混沌之三幻魔",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "不能通常召唤的10星怪兽×3"
+   },
+   {
+    "cid": 7894707,
+    "name": "混沌之三幻魔",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "不能通常召唤的10星怪兽×3"
+   },
+   {
+    "cid": 8463720,
+    "name": "DDD 克龙王 贝奥武夫",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「DDD」怪兽＋「DD」怪兽"
+   },
+   {
+    "cid": 10136446,
+    "name": "黄昏之堕天使 路西法",
+    "attr": 32,
+    "race": 4,
+    "level": 12,
+    "material_line": "6星以上的天使族·暗属性怪兽×2"
+   },
+   {
+    "cid": 10383554,
+    "name": "魔玩具·轮锯狮",
+    "attr": 32,
+    "race": 8,
+    "level": 7,
+    "material_line": "「锋利小鬼·锯子」＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 10383555,
+    "name": "魔玩具·轮锯狮",
+    "attr": 32,
+    "race": 8,
+    "level": 7,
+    "material_line": "「锋利小鬼·锯子」＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 11039171,
+    "name": "魔玩具·剪刀狼",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「锋利小鬼·剪刀」＋「毛绒动物」怪兽1只以上"
+   },
+   {
+    "cid": 11270236,
+    "name": "召唤兽 埃律西昂",
+    "attr": 16,
+    "race": 4,
+    "level": 10,
+    "material_line": "「召唤兽」怪兽＋从额外卡组特殊召唤的怪兽"
+   },
+   {
+    "cid": 11464648,
+    "name": "刻魔 赫赫君王",
+    "attr": 16,
+    "race": 8,
+    "level": 9,
+    "material_line": "「刻魔」融合怪兽＋融合·连接怪兽"
+   },
+   {
+    "cid": 11852093,
+    "name": "DDD 圣贤王 阿尔弗雷德",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「DD」怪兽×2"
+   },
+   {
+    "cid": 12307878,
+    "name": "召唤兽 普尔加托里奥",
+    "attr": 4,
+    "race": 8,
+    "level": 7,
+    "material_line": "「召唤师 阿莱斯特」＋炎属性怪兽"
+   },
+   {
+    "cid": 12686296,
+    "name": "秘仪之力EX-混沌支配者",
+    "attr": 16,
+    "race": 4,
+    "level": 10,
+    "material_line": "卡名不同的「秘仪之力」怪兽×3"
+   },
+   {
+    "cid": 13293158,
+    "name": "邪心英雄 荒野风魔",
+    "attr": 1,
+    "race": 8,
+    "level": 8,
+    "material_line": "「元素英雄 荒野侠」＋「元素英雄 羽翼侠」"
+   },
+   {
+    "cid": 13708888,
+    "name": "邪心英雄 新宇支配者",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「元素英雄 新宇侠」（或者有那个卡名记述的融合怪兽）＋场上的效果怪兽"
+   },
+   {
+    "cid": 13803864,
+    "name": "悠悠王",
+    "attr": 16,
+    "race": 4,
+    "level": 6,
+    "material_line": "「悠悠」＋「悠悠」＋「悠悠」"
+   },
+   {
+    "cid": 16006416,
+    "name": "DDD 烈火大王 决策铁木真",
+    "attr": 4,
+    "race": 8,
+    "level": 8,
+    "material_line": "5星以上的「DD」怪兽＋「DD」怪兽"
+   },
+   {
+    "cid": 17412721,
+    "name": "旧神 诺登",
+    "attr": 2,
+    "race": 4,
+    "level": 4,
+    "material_line": "同调怪兽或超量怪兽＋同调怪兽或超量怪兽"
+   },
+   {
+    "cid": 18386170,
+    "name": "彼岸的巡礼者 但丁",
+    "attr": 16,
+    "race": 4,
+    "level": 9,
+    "material_line": "卡名不同的「彼岸」怪兽×3"
+   },
+   {
+    "cid": 18666161,
+    "name": "死狱乡演员·镜框舞台龙",
+    "attr": 16,
+    "race": 8,
+    "level": 11,
+    "material_line": "「死狱乡」怪兽＋光属性怪兽＋暗属性怪兽"
+   },
+   {
+    "cid": 18832779,
+    "name": "海造贼-双翼之光照号",
+    "attr": 16,
+    "race": 8,
+    "level": 8,
+    "material_line": "「海造贼」怪兽×2"
+   },
+   {
+    "cid": 19261966,
+    "name": "神影依·异花莉莉丝",
+    "attr": 2,
+    "race": 8,
+    "level": 9,
+    "material_line": "「影依」怪兽＋水属性怪兽"
+   },
+   {
+    "cid": 20366274,
+    "name": "神影依·拿非利",
+    "attr": 16,
+    "race": 4,
+    "level": 8,
+    "material_line": "「影依」怪兽＋光属性怪兽"
+   },
+   {
+    "cid": 20366275,
+    "name": "神影依·拿非利",
+    "attr": 16,
+    "race": 4,
+    "level": 8,
+    "material_line": "「影依」怪兽＋光属性怪兽"
+   },
+   {
+    "cid": 21175632,
+    "name": "圣女 贞德",
+    "attr": 16,
+    "race": 4,
+    "level": 7,
+    "material_line": "「大慈大悲的修女」＋「堕天使 玛丽」"
+   },
+   {
+    "cid": 21947653,
+    "name": "邪心英雄 闪电巨魔",
+    "attr": 16,
+    "race": 8,
+    "level": 6,
+    "material_line": "「元素英雄 电光侠」＋「元素英雄 黏土侠」"
+   },
+   {
+    "cid": 22160245,
+    "name": "邪心英雄 业火翼魔",
+    "attr": 4,
+    "race": 8,
+    "level": 6,
+    "material_line": "「元素英雄 羽翼侠」＋「元素英雄 爆热女郎」"
+   },
+   {
+    "cid": 22723778,
+    "name": "暗黑界的混沌王 卡勒莱斯",
+    "attr": 32,
+    "race": 8,
+    "level": 12,
+    "material_line": "「暗黑界的魔神 雷恩」＋恶魔族怪兽2只以上"
+   },
+   {
+    "cid": 23804920,
+    "name": "圣神兽 塞勒凯特",
+    "attr": 1,
+    "race": 4,
+    "level": 6,
+    "material_line": "「塞勒凯特」怪兽＋攻击力2500以下的怪兽"
+   },
+   {
+    "cid": 24672164,
+    "name": "幻奏的华歌圣 花之普莉玛",
+    "attr": 16,
+    "race": 4,
+    "level": 7,
+    "material_line": "「幻奏的音姬」怪兽＋「幻奏」怪兽1只以上"
+   },
+   {
+    "cid": 25655502,
+    "name": "恶魔箱",
+    "attr": 32,
+    "race": 8,
+    "level": 7,
+    "material_line": "「杀人小丑」＋「梦幻小丑」"
+   },
+   {
+    "cid": 26435595,
+    "name": "圣菓使 考维曲天使",
+    "attr": 32,
+    "race": 4,
+    "level": 5,
+    "material_line": "←1 【灵摆】 1→"
+   },
+   {
+    "cid": 27184601,
+    "name": "神艺狱徒 底亚克托罗斯",
+    "attr": 16,
+    "race": 4,
+    "level": 8,
+    "material_line": "「无垢者 米底乌斯」＋「神艺」怪兽"
+   },
+   {
+    "cid": 27873305,
+    "name": "DDD 怒涛坏薙王 恺撒末日神",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「DDD」怪兽×2"
+   },
+   {
+    "cid": 28143384,
+    "name": "大气吸收者",
+    "attr": 8,
+    "race": 8,
+    "level": 6,
+    "material_line": "相同属性的恶魔族怪兽×2"
+   },
+   {
+    "cid": 28226490,
+    "name": "珠泪哀歌族·卡雷多哈特",
+    "attr": 32,
+    "race": 8,
+    "level": 9,
+    "material_line": "「珠泪哀歌族·雷诺哈特」＋水族怪兽×2"
+   },
+   {
+    "cid": 32775808,
+    "name": "恶魔显现",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「恶魔召唤」＋暗属性怪兽"
+   },
+   {
+    "cid": 33166263,
+    "name": "超越召唤兽 纪元",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "属性不同的融合怪兽×2只以上"
+   },
+   {
+    "cid": 33202303,
+    "name": "地缚戒隶 地画女精怪",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「地缚」怪兽＋暗属性怪兽"
+   },
+   {
+    "cid": 35187185,
+    "name": "梦魔镜的天魔-涅伊洛斯",
+    "attr": 16,
+    "race": 4,
+    "level": 10,
+    "material_line": "属性不同的「梦魔镜」怪兽×2"
+   },
+   {
+    "cid": 35877582,
+    "name": "法典之守护者 艾华斯",
+    "attr": 8,
+    "race": 8,
+    "level": 8,
+    "material_line": "「大贤者」怪兽＋魔法师族怪兽"
+   },
+   {
+    "cid": 37678339,
+    "name": "梦魔镜的魇魔-涅伊洛斯",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "属性不同的「梦魔镜」怪兽×2"
+   },
+   {
+    "cid": 39552584,
+    "name": "暗黑界的龙神王 格拉法",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「暗黑界的龙神 格拉法」＋暗属性怪兽"
+   },
+   {
+    "cid": 40636712,
+    "name": "魔玩具·钩乌贼",
+    "attr": 2,
+    "race": 8,
+    "level": 8,
+    "material_line": "「锋利小鬼」怪兽＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 43378048,
+    "name": "混沌幻魔 阿米泰尔",
+    "attr": 32,
+    "race": 8,
+    "level": 12,
+    "material_line": "「神炎皇 乌利亚」＋「降雷皇 哈蒙」＋「幻魔皇 拉比艾尔」"
+   },
+   {
+    "cid": 45409943,
+    "name": "日暮之暗 露彻",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "自己墓地的恶魔族·天使族怪兽×3"
+   },
+   {
+    "cid": 45445571,
+    "name": "死灵公爵",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "恶魔族·不死族怪兽×2"
+   },
+   {
+    "cid": 45716579,
+    "name": "地缚戒隶 地画乌贼",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「地缚」怪兽×2"
+   },
+   {
+    "cid": 46640168,
+    "name": "刻魔 落泪之日",
+    "attr": 16,
+    "race": 8,
+    "level": 6,
+    "material_line": "恶魔族·光属性怪兽×2"
+   },
+   {
+    "cid": 47172959,
+    "name": "于贝尔-永远之爱的守护者",
+    "attr": 32,
+    "race": 8,
+    "level": 12,
+    "material_line": "「于贝尔」怪兽＋场上的效果怪兽1只以上"
+   },
+   {
+    "cid": 49820233,
+    "name": "娱乐伙伴 机炮食尸鬼",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「娱乐伙伴」怪兽＋5星以上的暗属性怪兽"
+   },
+   {
+    "cid": 50282757,
+    "name": "邪心英雄 地狱狙魔",
+    "attr": 4,
+    "race": 8,
+    "level": 6,
+    "material_line": "「元素英雄 黏土侠」＋「元素英雄 爆热女郎」"
+   },
+   {
+    "cid": 50687050,
+    "name": "针渊之群豪将士-阿耳克托斯12",
+    "attr": 1,
+    "race": 4,
+    "level": 12,
+    "material_line": "←12 【灵摆】 12→"
+   },
+   {
+    "cid": 55610199,
+    "name": "宝石骑士女郎·玫钻",
+    "attr": 1,
+    "race": 4,
+    "level": 8,
+    "material_line": "「宝石骑士」怪兽＋天使族怪兽"
+   },
+   {
+    "cid": 55990317,
+    "name": "神碑之翼 胡基",
+    "attr": 16,
+    "race": 4,
+    "level": 2,
+    "material_line": "「神碑」怪兽×2"
+   },
+   {
+    "cid": 56208713,
+    "name": "幻奏的音姬 壮丽之巴赫",
+    "attr": 16,
+    "race": 4,
+    "level": 7,
+    "material_line": "「幻奏」怪兽×2"
+   },
+   {
+    "cid": 57477163,
+    "name": "魔玩具·链绵羊",
+    "attr": 32,
+    "race": 8,
+    "level": 5,
+    "material_line": "「锋利小鬼·链子」＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 57594700,
+    "name": "幻奏的音姬 巨匠之舒伯特",
+    "attr": 16,
+    "race": 4,
+    "level": 6,
+    "material_line": "「幻奏」怪兽×2"
+   },
+   {
+    "cid": 58332301,
+    "name": "邪心英雄 暗黑地魔",
+    "attr": 1,
+    "race": 8,
+    "level": 8,
+    "material_line": "恶魔族怪兽＋岩石族怪兽"
+   },
+   {
+    "cid": 58468105,
+    "name": "凶邪魔玩具·梦魇玛丽",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「锋利小鬼」怪兽＋「毛绒动物」怪兽×2"
+   },
+   {
+    "cid": 59893882,
+    "name": "邪心英雄 业火翼魔-地狱逆火",
+    "attr": 4,
+    "race": 8,
+    "level": 6,
+    "material_line": "「元素英雄 羽翼侠」或「元素英雄 爆热女郎」＋「英雄」怪兽"
+   },
+   {
+    "cid": 60110982,
+    "name": "混沌幻魔 阿米泰尔-虚无幻影罗生闷",
+    "attr": 32,
+    "race": 8,
+    "level": 12,
+    "material_line": "「神炎皇 乌利亚」＋「降雷皇 哈蒙」＋「幻魔皇 拉比艾尔」"
+   },
+   {
+    "cid": 64804137,
+    "name": "淘气仙星乐队·德拉玛蒂丝",
+    "attr": 16,
+    "race": 4,
+    "level": 6,
+    "material_line": "「淘气仙星」怪兽×2"
+   },
+   {
+    "cid": 65815684,
+    "name": "维舍斯-阿修特罗德",
+    "attr": 32,
+    "race": 4,
+    "level": 8,
+    "material_line": "「维萨斯-斯塔弗罗斯特」＋攻击力1500/守备力2100的怪兽"
+   },
+   {
+    "cid": 69601012,
+    "name": "幻兽魔王 巴风特",
+    "attr": 8,
+    "race": 8,
+    "level": 6,
+    "material_line": "种族不同的兽族·恶魔族·幻想魔族怪兽×2"
+   },
+   {
+    "cid": 70219023,
+    "name": "三相魔神 科迪乌斯",
+    "attr": 32,
+    "race": 8,
+    "level": 9,
+    "material_line": "同调怪兽＋超量怪兽＋连接怪兽"
+   },
+   {
+    "cid": 71101678,
+    "name": "地缚戒隶 地画翼犬魔",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「地缚」融合怪兽＋「地缚」同调怪兽"
+   },
+   {
+    "cid": 71398055,
+    "name": "DDDD 伟次元王 弧线危机神",
+    "attr": 32,
+    "race": 8,
+    "level": 12,
+    "material_line": "←13 【灵摆】 13→"
+   },
+   {
+    "cid": 72272462,
+    "name": "死狱乡演员·奎里蒂斯",
+    "attr": 16,
+    "race": 8,
+    "level": 8,
+    "material_line": "「死狱乡」怪兽＋光·暗属性怪兽"
+   },
+   {
+    "cid": 72664875,
+    "name": "暗黑方界邪神 深红之挪婆·三神一体",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "「暗黑方界神 深红之挪婆」×3"
+   },
+   {
+    "cid": 72869010,
+    "name": "狩魂魔人",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「神灯魔人」＋「来自异次元的侵略者」"
+   },
+   {
+    "cid": 74583607,
+    "name": "DDD 烈火王 铁木真",
+    "attr": 4,
+    "race": 8,
+    "level": 6,
+    "material_line": "「DD」怪兽×2"
+   },
+   {
+    "cid": 78778375,
+    "name": "魔玩具·残虐虎鲸",
+    "attr": 2,
+    "race": 8,
+    "level": 9,
+    "material_line": "「锋利小鬼」怪兽＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 80071763,
+    "name": "魔人 暗黑护持师",
+    "attr": 32,
+    "race": 8,
+    "level": 5,
+    "material_line": "「凭依的血魂」＋「边境的大贤者」"
+   },
+   {
+    "cid": 80453041,
+    "name": "于贝尔幻影",
+    "attr": 32,
+    "race": 8,
+    "level": 9,
+    "material_line": "「于贝尔」怪兽＋攻击力和守备力是0的恶魔族怪兽"
+   },
+   {
+    "cid": 80532587,
+    "name": "旧神 努茨",
+    "attr": 16,
+    "race": 4,
+    "level": 4,
+    "material_line": "同调怪兽＋超量怪兽"
+   },
+   {
+    "cid": 80889750,
+    "name": "魔玩具·军刀剑齿虎",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「魔玩具」融合怪兽＋「毛绒动物」怪兽或者「锋利小鬼」怪兽1只以上"
+   },
+   {
+    "cid": 82135803,
+    "name": "刻魔 震怒之日",
+    "attr": 16,
+    "race": 8,
+    "level": 9,
+    "material_line": "「刻印群魔的刻魔锻冶师」＋恶魔族·光属性怪兽×2"
+   },
+   {
+    "cid": 82734805,
+    "name": "狱火机·提耶拉",
+    "attr": 4,
+    "race": 8,
+    "level": 11,
+    "material_line": "「狱火机·拿玛」＋「狱火机·莉莉丝」＋「狱火机」怪兽1只以上"
+   },
+   {
+    "cid": 82956492,
+    "name": "DDD 神托王 达克",
+    "attr": 32,
+    "race": 8,
+    "level": 7,
+    "material_line": "「DD」怪兽×2"
+   },
+   {
+    "cid": 83793721,
+    "name": "幻奏的华歌神 花开之埃图瓦勒",
+    "attr": 16,
+    "race": 4,
+    "level": 8,
+    "material_line": "「幻奏的音姬」怪兽＋「幻奏」怪兽×2"
+   },
+   {
+    "cid": 83866861,
+    "name": "魔玩具·狂乱奇美拉",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「魔玩具」怪兽×3"
+   },
+   {
+    "cid": 84569886,
+    "name": "DDD 超死伟王 紫地狱终末神",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "←1 【灵摆】 1→"
+   },
+   {
+    "cid": 84988419,
+    "name": "幻奏的华歌圣 花之蒂娃",
+    "attr": 16,
+    "race": 4,
+    "level": 6,
+    "material_line": "「幻奏的音姬」怪兽＋「幻奏」怪兽"
+   },
+   {
+    "cid": 85545073,
+    "name": "魔玩具·剪刀熊",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "「锋利小鬼·剪刀」＋「毛绒动物·熊」"
+   },
+   {
+    "cid": 86165817,
+    "name": "邪心英雄 恶刃死魔",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「邪心英雄」怪兽＋5星以上的怪兽"
+   },
+   {
+    "cid": 86282581,
+    "name": "邪心英雄 暗黑骑魔",
+    "attr": 1,
+    "race": 8,
+    "level": 8,
+    "material_line": "恶魔族怪兽＋战士族怪兽"
+   },
+   {
+    "cid": 86676862,
+    "name": "邪心英雄 恶刃魔鬼",
+    "attr": 4,
+    "race": 8,
+    "level": 8,
+    "material_line": "「邪心英雄 恶刃魔」＋6星以上的恶魔族怪兽"
+   },
+   {
+    "cid": 91034681,
+    "name": "魔玩具·冒失鬼",
+    "attr": 32,
+    "race": 8,
+    "level": 8,
+    "material_line": "「锋利小鬼」怪兽＋「毛绒动物」怪兽"
+   },
+   {
+    "cid": 91272072,
+    "name": "淘气仙星乐队·吉她斯薇特",
+    "attr": 16,
+    "race": 4,
+    "level": 7,
+    "material_line": "「淘气仙星」连接怪兽＋「淘气仙星」怪兽"
+   },
+   {
+    "cid": 92385016,
+    "name": "神碑之翼 穆宁",
+    "attr": 16,
+    "race": 4,
+    "level": 3,
+    "material_line": "「神碑」怪兽×2"
+   },
+   {
+    "cid": 93860227,
+    "name": "优丽的灵镜姬",
+    "attr": 32,
+    "race": 8,
+    "level": 6,
+    "material_line": "有怪兽卡装备的怪兽＋恶魔族怪兽卡"
+   },
+   {
+    "cid": 95463814,
+    "name": "幻魔帝 三联电子人",
+    "attr": 32,
+    "race": 8,
+    "level": 10,
+    "material_line": "10星怪兽×3"
+   },
+   {
+    "cid": 97051536,
+    "name": "狱火机·邪恶",
+    "attr": 4,
+    "race": 8,
+    "level": 1,
+    "material_line": "「狱火机」怪兽×2"
+   },
+   {
+    "cid": 97300502,
+    "name": "召唤兽 光体",
+    "attr": 16,
+    "race": 4,
+    "level": 8,
+    "material_line": "「召唤师 阿莱斯特」＋融合怪兽"
+   }
+  ]
+ },
+ "engine_tian_fusion_probes": [
+  {
+   "ok": false,
+   "executed": false,
+   "mismatch": {
+    "reason": "plan_step_not_offered",
+    "prompt": "SELECT_IDLECMD",
+    "player": 0,
+    "note": "plan_step_not_offered",
+    "step": {
+     "op": "activate",
+     "card": 71593652,
+     "effect": "e1"
+    },
+    "available": [
+     "sset:c71593652:2:2",
+     "to_ep",
+     "shuffle_hand"
+    ]
+   },
+   "unclosed": 1,
+   "zones_me": {
+    "hand": [
+     32864,
+     487395,
+     549481,
+     71593652
+    ],
+    "mzone": [
+     49867899,
+     28143384
+    ],
+    "szone": [],
+    "grave": [
+     98567237,
+     28803166,
+     19000848,
+     2463794
+    ],
+    "extra": []
+   },
+   "move_log_tail": [
+    {
+     "kind": "move",
+     "code": 19000848,
+     "from_player": 0,
+     "from_location": 1,
+     "to_player": 0,
+     "to_location": 16,
+     "reason": 64
+    },
+    {
+     "kind": "chain_activate",
+     "code": 19000848,
+     "controller": 0,
+     "desc_code": 19000848
+    },
+    {
+     "kind": "move",
+     "code": 71593652,
+     "from_player": 0,
+     "from_location": 1,
+     "to_player": 0,
+     "to_location": 2,
+     "reason": 64
+    }
+   ],
+   "extra_add": null,
+   "extra_add_name": null
+  },
+  {
+   "ok": true,
+   "executed": true,
+   "mismatch": null,
+   "unclosed": 0,
+   "zones_me": {
+    "hand": [
+     32864,
+     487395,
+     549481
+    ],
+    "mzone": [
+     49867899,
+     28143384,
+     46640168
+    ],
+    "szone": [],
+    "grave": [
+     98567237,
+     19000848,
+     71593652
+    ],
+    "extra": [
+     2463794
+    ]
+   },
+   "move_log_tail": [
+    {
+     "kind": "spsummoning",
+     "code": 46640168
+    },
+    {
+     "kind": "spsummoned"
+    },
+    {
+     "kind": "move",
+     "code": 71593652,
+     "from_player": 0,
+     "from_location": 8,
+     "to_player": 0,
+     "to_location": 16,
+     "reason": 1024
+    }
+   ],
+   "extra_add": 46640168,
+   "extra_add_name": null
+  },
+  {
+   "ok": true,
+   "executed": true,
+   "mismatch": null,
+   "unclosed": 0,
+   "zones_me": {
+    "hand": [
+     32864,
+     487395,
+     549481
+    ],
+    "mzone": [
+     49867899,
+     28143384,
+     28143384
+    ],
+    "szone": [],
+    "grave": [
+     98567237,
+     19000848,
+     71593652
+    ],
+    "extra": [
+     2463794
+    ]
+   },
+   "move_log_tail": [
+    {
+     "kind": "spsummoning",
+     "code": 28143384
+    },
+    {
+     "kind": "spsummoned"
+    },
+    {
+     "kind": "move",
+     "code": 71593652,
+     "from_player": 0,
+     "from_location": 8,
+     "to_player": 0,
+     "to_location": 16,
+     "reason": 1024
+    }
+   ],
+   "extra_add": 28143384,
+   "extra_add_name": "大气吸收者"
+  }
+ ]
+}

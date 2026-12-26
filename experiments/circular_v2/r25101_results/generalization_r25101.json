@@ -1,0 +1,560 @@
+{
+ "targets": [
+  {
+   "cid": 36521307,
+   "name": "斩机圆武",
+   "resolve_note": "resolved_by_name",
+   "search_status": "VERIFIED",
+   "stats": {
+    "expanded": 62,
+    "visited": 149,
+    "stop_reason": "exhausted",
+    "seconds": 0.5
+   },
+   "n_routes": 14,
+   "top_routes": [
+    {
+     "route_id": "r25101-0894b3fd329b",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {
+       "14025912": 1
+      },
+      "field": {
+       "36521307": 1
+      },
+      "grave": {
+       "27182739": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "name": "斩机 西格马",
+         "zone": "DECK",
+         "slot": null
+        }
+       ]
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e2",
+       "search": [
+        14025912
+       ],
+       "search_names": [
+        "斩机方程式"
+       ],
+       "source_zone": "MZONE",
+       "trigger_event": {
+        "kind": "SPSUMMON_SUCCESS",
+        "cid": 36521307,
+        "from_zone": "HAND",
+        "to_zone": "FIELD"
+       }
+      }
+     ]
+    },
+    {
+     "route_id": "r25101-cdd35ffa9126",
+     "route_class": "single",
+     "depth": 1,
+     "opening_slots": 1,
+     "normal_used": false,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "36521307": 1
+      },
+      "grave": {
+       "27182739": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "activate",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e1",
+       "source_zone": "HAND",
+       "costs": [
+        {
+         "cid": 27182739,
+         "name": "斩机 西格马",
+         "zone": "DECK",
+         "slot": null
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "route_id": "r25101-10a9ede350d2",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "87804365": 1
+      },
+      "field": {
+       "36521307": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": null
+      },
+      {
+       "op": "trigger",
+       "card": 36521307,
+       "card_name": "斩机 圆武",
+       "effect": "e2",
+       "search": [
+        87804365
+       ],
+       "search_names": [
+        "斩机超阶乘"
+       ],
+       "source_zone": "MZONE",
+       "trigger_event": {
+        "kind": "SUMMON_SUCCESS",
+        "cid": 36521307,
+        "from_zone": "HAND",
+        "to_zone": "FIELD"
+       }
+      }
+     ]
+    }
+   ],
+   "replacement_plan": {
+    "ok": true,
+    "entity": 14025912,
+    "search_step": 1,
+    "roles": [
+     "search_result"
+    ],
+    "reason": null
+   },
+   "candidate_count": 4,
+   "optimize": {
+    "status": "ENGINE_REJECTED",
+    "candidate_count": 3,
+    "route_successes": 3,
+    "seconds": 1.8,
+    "experiments": {
+     "A": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "B": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "C": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "D": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "E": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "F": {
+      "verified": 0,
+      "rejected": 3
+     },
+     "G": {
+      "verified": 0,
+      "rejected": 3
+     },
+     "H": {
+      "verified": 0,
+      "rejected": 3
+     },
+     "I": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "J": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "K": {
+      "verified": 0,
+      "rejected": 0
+     }
+    }
+   },
+   "engine_verify_top": {
+    "status": "ENGINE_REJECTED",
+    "ok": false,
+    "failure": "variant_failed"
+   },
+   "seconds": 3.08
+  },
+  {
+   "cid": 87804365,
+   "name": "斩机超阶乘",
+   "resolve_note": "closest_db_match_to_超阶乘至拉普拉斯",
+   "search_status": "PROVEN_IMPOSSIBLE",
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "top_routes": [],
+   "optimize": {
+    "status": "NOT_ATTEMPTED",
+    "reason": "no_route_found"
+   },
+   "seconds": 0.0
+  },
+  {
+   "cid": 13597785,
+   "name": "耀圣之花诗 卢西娜",
+   "resolve_note": "closest_db_match_to_耀圣小红",
+   "search_status": "PROVEN_IMPOSSIBLE",
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "top_routes": [],
+   "optimize": {
+    "status": "NOT_ATTEMPTED",
+    "reason": "no_route_found"
+   },
+   "seconds": 0.0
+  },
+  {
+   "cid": 81439173,
+   "name": "愚蠢的埋葬",
+   "resolve_note": "resolved_by_name",
+   "search_status": "BUDGET_EXHAUSTED",
+   "stats": {
+    "expanded": 1,
+    "visited": 7302,
+    "stop_reason": "time_budget",
+    "seconds": 44.49
+   },
+   "n_routes": 0,
+   "top_routes": [],
+   "optimize": {
+    "status": "NOT_ATTEMPTED",
+    "reason": "no_route_found"
+   },
+   "seconds": 44.51
+  },
+  {
+   "cid": 37617348,
+   "name": "救援ACE队 消防栓",
+   "resolve_note": "starter_choice_for_救援ACE",
+   "search_status": "VERIFIED",
+   "stats": {
+    "expanded": 73,
+    "visited": 1610,
+    "stop_reason": "exhausted",
+    "seconds": 1.7
+   },
+   "n_routes": 20,
+   "top_routes": [
+    {
+     "route_id": "r25101-06da159cdafc",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "90000652": 1
+      },
+      "field": {
+       "37617348": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 37617348,
+       "card_name": "救援ACE队 消防栓",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 37617348,
+       "card_name": "救援ACE队 消防栓",
+       "effect": "e5",
+       "search": [
+        90000652
+       ],
+       "search_names": [
+        "救援ACE队 消防战车人"
+       ],
+       "source_zone": "MZONE"
+      }
+     ]
+    },
+    {
+     "route_id": "r25101-10451b15207e",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {
+       "41443249": 1
+      },
+      "field": {
+       "37617348": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 37617348,
+       "card_name": "救援ACE队 消防栓",
+       "effect": null
+      },
+      {
+       "op": "activate",
+       "card": 37617348,
+       "card_name": "救援ACE队 消防栓",
+       "effect": "e5",
+       "search": [
+        41443249
+       ],
+       "search_names": [
+        "救援ACE队 火灾防控者"
+       ],
+       "source_zone": "MZONE"
+      }
+     ]
+    },
+    {
+     "route_id": "r25101-1af0f1aa9354",
+     "route_class": "single",
+     "depth": 2,
+     "opening_slots": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "41999284": 1
+      },
+      "grave": {
+       "37617348": 1
+      },
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 37617348,
+       "card_name": "救援ACE队 消防栓",
+       "effect": null
+      },
+      {
+       "op": "link_summon",
+       "card": 41999284,
+       "card_name": "连接栗子球",
+       "effect": null,
+       "materials": [
+        37617348
+       ],
+       "materials_names": [
+        "救援ACE队 消防栓"
+       ],
+       "target": 41999284,
+       "target_name": "连接栗子球",
+       "material_slots": [
+        null
+       ]
+      }
+     ]
+    }
+   ],
+   "replacement_plan": {
+    "ok": true,
+    "entity": 90000652,
+    "search_step": 1,
+    "roles": [
+     "search_result"
+    ],
+    "reason": null
+   },
+   "candidate_count": 9,
+   "optimize": {
+    "status": "VERIFIED",
+    "candidate_count": 8,
+    "route_successes": 8,
+    "seconds": 1.56,
+    "experiments": {
+     "A": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "B": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "C": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "D": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "E": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "F": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "G": {
+      "verified": 5,
+      "rejected": 0
+     },
+     "H": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "I": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "J": {
+      "verified": 0,
+      "rejected": 0
+     },
+     "K": {
+      "verified": 0,
+      "rejected": 0
+     }
+    }
+   },
+   "engine_verify_top": {
+    "status": "VERIFIED",
+    "ok": true,
+    "failure": null
+   },
+   "seconds": 3.51
+  },
+  {
+   "cid": 9396662,
+   "name": "冰结界的镜魔师",
+   "resolve_note": "resolved_by_name",
+   "search_status": "VERIFIED",
+   "stats": {
+    "expanded": 2,
+    "visited": 2,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 1,
+   "top_routes": [
+    {
+     "route_id": "r25101-c8176faafc35",
+     "route_class": "single",
+     "depth": 1,
+     "opening_slots": 1,
+     "normal_used": true,
+     "final_zones": {
+      "hand": {},
+      "field": {
+       "9396662": 1
+      },
+      "grave": {},
+      "banished": {},
+      "szone": {}
+     },
+     "steps": [
+      {
+       "op": "normal_summon",
+       "card": 9396662,
+       "card_name": "冰结界的镜魔师",
+       "effect": null
+      }
+     ]
+    }
+   ],
+   "replacement_plan": {
+    "ok": false,
+    "entity": null,
+    "search_step": null,
+    "roles": null,
+    "reason": "no_concrete_search"
+   },
+   "optimize": {
+    "status": "UNSUPPORTED",
+    "reason": "no_concrete_search"
+   },
+   "engine_verify_top": {
+    "status": "VERIFIED",
+    "ok": true,
+    "failure": null
+   },
+   "seconds": 0.25
+  },
+  {
+   "cid": 36458063,
+   "name": "魔女的一击",
+   "resolve_note": "resolved_by_name",
+   "search_status": "PROVEN_IMPOSSIBLE",
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "top_routes": [],
+   "optimize": {
+    "status": "NOT_ATTEMPTED",
+    "reason": "no_route_found"
+   },
+   "seconds": 0.0
+  }
+ ],
+ "note": "frozen formal algorithm/options; no replacement answers supplied"
+}

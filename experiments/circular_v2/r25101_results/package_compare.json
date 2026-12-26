@@ -1,0 +1,428 @@
+{
+ "components": [
+  {
+   "cid": 98567237,
+   "name": "刻魔的咏圣",
+   "role": "starter/search",
+   "route_roles": [
+    "deck_req",
+    "searched"
+   ],
+   "copies": {
+    "1": "可用咏圣起手并检索",
+    "2": "第二张可在咏圣被灰后/后续回合再用",
+    "3": "边际低，主卡位紧张"
+   },
+   "starter": true,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 96576187,
+   "name": "光道恶魔 魏丝",
+   "role": "normal body/cost",
+   "route_roles": [
+    "deck_req",
+    "material",
+    "normal_summon",
+    "searched"
+   ],
+   "copies": {
+    "1": "检索后通召/融合素材",
+    "2": "第二张可作为额外光属性恶魔丢弃代价",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": true,
+   "cost_card": true,
+   "normal_summon": true
+  },
+  {
+   "cid": 97651498,
+   "name": "魔轰神 路里",
+   "role": "discard self-special body",
+   "route_roles": [
+    "deck_req",
+    "material",
+    "searched"
+   ],
+   "copies": {
+    "1": "足够：咏圣检索后自弃自特召",
+    "2": "自然抽到第二张仍有丢弃触发潜力",
+    "3": "边际低，非硬性需求"
+   },
+   "starter": false,
+   "extender": true,
+   "cost_card": true,
+   "normal_summon": false
+  },
+  {
+   "cid": 28803166,
+   "name": "红泪之魔 落泪",
+   "role": "summon trigger/dump",
+   "route_roles": [
+    "deck_req",
+    "material"
+   ],
+   "copies": {
+    "1": "镇魂棺①从卡组特召核心",
+    "2": "备用/被干扰后第二路线",
+    "3": "边际低，HOPT 卡名"
+   },
+   "starter": false,
+   "extender": true,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 60764609,
+   "name": "刻印群魔的刻魔锻冶师",
+   "role": "GY self-summon/cost",
+   "route_roles": [
+    "deck_req",
+    "material",
+    "searched"
+   ],
+   "copies": {
+    "1": "红泪①送墓后③自特召",
+    "2": "卡名 HOPT 同名收益不叠加",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": true,
+   "cost_card": true,
+   "normal_summon": false
+  },
+  {
+   "cid": 19000848,
+   "name": "夜明之光 布幽",
+   "role": "GY search 天国之乱",
+   "route_roles": [
+    "deck_req"
+   ],
+   "copies": {
+    "1": "终场检索天国之乱",
+    "2": "防止第一张上手/后续再检索",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 71593652,
+   "name": "天国之乱",
+   "role": "fusion spell/grind",
+   "route_roles": [
+    "deck_req",
+    "searched"
+   ],
+   "copies": {
+    "1": "当前终场不可发动（缺额外融合目标）",
+    "2": "第二张供布幽②下回合检索",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 28143384,
+   "name": "大气吸收者",
+   "role": "fusion endpoint/dump",
+   "route_roles": [
+    "extra_req"
+   ],
+   "copies": {
+    "1": "融合终场①送墓恶魔",
+    "2": "第二张额外可用于天国之乱①",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 49867899,
+   "name": "刻魔的大圣棺",
+   "role": "fusion engine/link",
+   "route_roles": [
+    "extra_req",
+    "material"
+   ],
+   "copies": {
+    "1": "额外融合引擎",
+    "2": "第二张可作备用/融合素材",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 2463794,
+   "name": "刻魔的镇魂棺",
+   "role": "link summon engine/GY equip",
+   "route_roles": [
+    "cost",
+    "extra_req",
+    "material"
+   ],
+   "copies": {
+    "1": "连接1启动/墓地红泪③对象",
+    "2": "第二张备用",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  },
+  {
+   "cid": 46640168,
+   "name": "刻魔 落泪之日",
+   "role": "extra fusion unlock",
+   "route_roles": [
+    "extra_req",
+    "material"
+   ],
+   "copies": {
+    "1": "解锁天国之乱①（原路线光属性墓材）",
+    "2": "备用融合目标",
+    "3": "边际低"
+   },
+   "starter": false,
+   "extender": false,
+   "cost_card": false,
+   "normal_summon": false
+  }
+ ],
+ "plans": [
+  {
+   "plan_id": "P_lurrie_minimal_1card",
+   "specified_main": [
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "count": 1,
+     "role": "starter"
+    },
+    {
+     "cid": 97651498,
+     "name": "魔轰神 路里",
+     "count": 1,
+     "role": "discard_body"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "count": 1,
+     "role": "summon"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "count": 1,
+     "role": "gy_summon"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "count": 1,
+     "role": "gy_search"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "count": 1,
+     "role": "endpoint"
+    }
+   ],
+   "specified_extra": [
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "count": 1,
+     "role": "extra"
+    }
+   ],
+   "specified_count": 9,
+   "unspecified_slots": 34,
+   "tradeoffs": [
+    "起手1卡、不用通召",
+    "失去墓地镇魂棺→失去红泪③对手回合与镇魂棺②装备",
+    "天国之乱①仍缺额外融合目标"
+   ],
+   "normal_summon_need": false,
+   "opening_card_need": 1,
+   "status": "verified_route_available"
+  },
+  {
+   "plan_id": "P_wei_minimal_2card_typed",
+   "specified_main": [
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "count": 1,
+     "role": "starter"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝",
+     "count": 2,
+     "role": "normal_body_and_discard_cost"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "count": 1,
+     "role": "summon"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "count": 1,
+     "role": "gy_summon"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "count": 1,
+     "role": "gy_search"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "count": 1,
+     "role": "endpoint"
+    }
+   ],
+   "specified_extra": [
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "count": 1,
+     "role": "extra"
+    }
+   ],
+   "specified_count": 10,
+   "unspecified_slots": 33,
+   "tradeoffs": [
+    "需额外1张恶魔族光属性手卡（丢弃代价）",
+    "使用通常召唤",
+    "保留墓地镇魂棺与红泪③对手回合线",
+    "天国之乱①需再加1张融合目标"
+   ],
+   "normal_summon_need": true,
+   "opening_card_need": 2,
+   "status": "verified_route_available"
+  },
+  {
+   "plan_id": "P_wei_plus_fusion_unlock",
+   "specified_main": [
+    {
+     "cid": 98567237,
+     "name": "刻魔的咏圣",
+     "count": 1,
+     "role": "starter"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝",
+     "count": 2,
+     "role": "normal_body_and_discard_cost"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪",
+     "count": 1,
+     "role": "summon"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师",
+     "count": 1,
+     "role": "gy_summon"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽",
+     "count": 1,
+     "role": "gy_search"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱",
+     "count": 1,
+     "role": "endpoint"
+    }
+   ],
+   "specified_extra": [
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者",
+     "count": 1,
+     "role": "extra"
+    },
+    {
+     "cid": 46640168,
+     "name": "刻魔 落泪之日",
+     "count": 1,
+     "role": "tian_fusion_target"
+    }
+   ],
+   "specified_count": 11,
+   "unspecified_slots": 33,
+   "tradeoffs": [
+    "多占1额外卡位",
+    "引擎验证天国之乱①可发动",
+    "仍保留原终场"
+   ],
+   "normal_summon_need": true,
+   "opening_card_need": 2,
+   "status": "endpoint_engine_verified"
+  }
+ ],
+ "method": "route-level resources vs deck-level utility separated; copies 2/3 are marginal unless enabling a distinct effect"
+}

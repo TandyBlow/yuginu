@@ -1,0 +1,424 @@
+{
+ "original": {
+  "route_id": "r2510-2ff7ebb1cbe0",
+  "resource_vector": {
+   "opening_slots": 2,
+   "extra_opening_slots": 1,
+   "typed_slots": 1,
+   "fixed_opening_cards": 1,
+   "normal_used": true,
+   "normal_summon_count": 1,
+   "discard_count": 1,
+   "deck_component_cards": 5,
+   "deck_component_distinct": 5,
+   "extra_component_distinct": 3,
+   "hand_remaining": 1,
+   "field_count": 2,
+   "grave_count": 4,
+   "banished_count": 0,
+   "lock_count": 0,
+   "external_steps": 0
+  },
+  "probe": {
+   "summary": {
+    "n_probes": 8,
+    "injected": 8,
+    "survived": 3,
+    "stopped": 5,
+    "no_window": 0
+   },
+   "rows": [
+    {
+     "trap": "ash",
+     "name": "灰流丽",
+     "cid": 14558127,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c14558127:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'normal_summon', 'card': 96576187}, 'available': ['summon:c3557275:2:0', 's",
+     "final_field": []
+    },
+    {
+     "trap": "veiler",
+     "name": "效果遮蒙者",
+     "cid": 97268402,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c97268402:d1556294432:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "imperm",
+     "name": "无限泡影",
+     "cid": 10045474,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c10045474:d0:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "ghost_ogre",
+     "name": "幽鬼兔",
+     "cid": 59438930,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c59438930:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'link_summon', 'card': 49867899, 'target': 49867899, 'materials': [28803166",
+     "final_field": [
+      60764609
+     ]
+    },
+    {
+     "trap": "dd_crow",
+     "name": "D.D.乌鸦",
+     "cid": 24508238,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c24508238:d392131808:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "ghost_belle",
+     "name": "屋敷童",
+     "cid": 73642296,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c73642296:d1178276736:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'link_summon', 'card': 49867899, 'target': 49867899, 'materials': [28803166",
+     "final_field": [
+      28803166
+     ]
+    },
+    {
+     "trap": "droll",
+     "name": "小丑与锁鸟",
+     "cid": 94145021,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c94145021:d1506320336:2:0",
+     "ok": false,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "nibiru",
+     "name": "原始生命态 尼比鲁",
+     "cid": 27204311,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c27204311:d435268976:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'fusion_summon', 'card': 49867899, 'target': 28143384, 'materials': [965761",
+     "final_field": [
+      27204312
+     ]
+    }
+   ]
+  }
+ },
+ "lurrie_improved": {
+  "route_id": "r25101-c4908f9f4d36",
+  "status": "VERIFIED",
+  "resource_vector": {
+   "opening_slots": 1,
+   "extra_opening_slots": 0,
+   "typed_slots": 0,
+   "normal_used": false,
+   "normal_summon_count": 0,
+   "discard_count": 1,
+   "deck_component_cards": 5,
+   "deck_component_distinct": 5,
+   "extra_component_distinct": 3,
+   "hand_remaining": 1,
+   "field_count": 2,
+   "grave_count": 3,
+   "banished_count": 0,
+   "lock_count": 0,
+   "external_steps": 0
+  },
+  "probe": {
+   "summary": {
+    "n_probes": 8,
+    "injected": 8,
+    "survived": 3,
+    "stopped": 5,
+    "no_window": 0
+   },
+   "rows": [
+    {
+     "trap": "ash",
+     "name": "灰流丽",
+     "cid": 14558127,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c14558127:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'link_summon', 'card': 2463794, 'target': 2463794, 'materials': [97651498]}",
+     "final_field": []
+    },
+    {
+     "trap": "veiler",
+     "name": "效果遮蒙者",
+     "cid": 97268402,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c97268402:d1556294432:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "imperm",
+     "name": "无限泡影",
+     "cid": 10045474,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c10045474:d0:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "ghost_ogre",
+     "name": "幽鬼兔",
+     "cid": 59438930,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c59438930:d0:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'link_summon', 'card': 49867899, 'target': 49867899, 'materials': [28803166",
+     "final_field": [
+      60764609
+     ]
+    },
+    {
+     "trap": "dd_crow",
+     "name": "D.D.乌鸦",
+     "cid": 24508238,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c24508238:d392131808:2:0",
+     "ok": true,
+     "executed": true,
+     "mismatch": "None",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "ghost_belle",
+     "name": "屋敷童",
+     "cid": 73642296,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c73642296:d1178276736:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'link_summon', 'card': 2463794, 'target': 2463794, 'materials': [97651498]}",
+     "final_field": []
+    },
+    {
+     "trap": "droll",
+     "name": "小丑与锁鸟",
+     "cid": 94145021,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c94145021:d1506320336:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'activate', 'card': 19000848, 'effect': 'e2', 'search': [71593652]}, 'avail",
+     "final_field": [
+      49867899,
+      28143384
+     ]
+    },
+    {
+     "trap": "nibiru",
+     "name": "原始生命态 尼比鲁",
+     "cid": 27204311,
+     "injected": true,
+     "window": "SELECT_CHAIN",
+     "window_label": "chain:0:c27204311:d435268976:2:0",
+     "ok": false,
+     "executed": false,
+     "mismatch": "{'reason': 'plan_step_not_offered', 'prompt': 'SELECT_IDLECMD', 'player': 0, 'note': 'plan_step_not_offered', 'step': {'op': 'fusion_summon', 'card': 49867899, 'target': 28143384, 'materials': [976514",
+     "final_field": [
+      27204312
+     ]
+    }
+   ]
+  }
+ },
+ "comparison": [
+  {
+   "trap": "ash",
+   "name": "灰流丽",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": false,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": false,
+   "orig_final_field": [],
+   "lur_final_field": []
+  },
+  {
+   "trap": "veiler",
+   "name": "效果遮蒙者",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": true,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": true,
+   "orig_final_field": [
+    49867899,
+    28143384
+   ],
+   "lur_final_field": [
+    49867899,
+    28143384
+   ]
+  },
+  {
+   "trap": "imperm",
+   "name": "无限泡影",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": true,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": true,
+   "orig_final_field": [
+    49867899,
+    28143384
+   ],
+   "lur_final_field": [
+    49867899,
+    28143384
+   ]
+  },
+  {
+   "trap": "ghost_ogre",
+   "name": "幽鬼兔",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": false,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": false,
+   "orig_final_field": [
+    60764609
+   ],
+   "lur_final_field": [
+    60764609
+   ]
+  },
+  {
+   "trap": "dd_crow",
+   "name": "D.D.乌鸦",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": true,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": true,
+   "orig_final_field": [
+    49867899,
+    28143384
+   ],
+   "lur_final_field": [
+    49867899,
+    28143384
+   ]
+  },
+  {
+   "trap": "ghost_belle",
+   "name": "屋敷童",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": false,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": false,
+   "orig_final_field": [
+    28803166
+   ],
+   "lur_final_field": []
+  },
+  {
+   "trap": "droll",
+   "name": "小丑与锁鸟",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": false,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": false,
+   "orig_final_field": [
+    49867899,
+    28143384
+   ],
+   "lur_final_field": [
+    49867899,
+    28143384
+   ]
+  },
+  {
+   "trap": "nibiru",
+   "name": "原始生命态 尼比鲁",
+   "orig_injected": true,
+   "orig_window": "SELECT_CHAIN",
+   "orig_ok": false,
+   "lur_injected": true,
+   "lur_window": "SELECT_CHAIN",
+   "lur_ok": false,
+   "orig_final_field": [
+    27204312
+   ],
+   "lur_final_field": [
+    27204312
+   ]
+  }
+ ]
+}

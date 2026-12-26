@@ -1,0 +1,1992 @@
+{
+ "n_modules": 65,
+ "edges": {
+  "capabilities": [
+   "semantics",
+   "state"
+  ],
+  "deck_build": [
+   "plan_math"
+  ],
+  "discover": [
+   "engine_verify",
+   "paths",
+   "pool",
+   "search"
+  ],
+  "engine_bind": [
+   "paths"
+  ],
+  "engine_verify": [
+   "engine_bind",
+   "paths",
+   "semantics",
+   "state"
+  ],
+  "experiments": [
+   "exp_combos",
+   "exp_isolate",
+   "exp_search_scan",
+   "interference",
+   "target_semantics"
+  ],
+  "explain": [
+   "paths"
+  ],
+  "exp_combos": [
+   "capabilities",
+   "engine_verify",
+   "exp_pairs",
+   "search",
+   "state"
+  ],
+  "exp_isolate": [
+   "engine_verify",
+   "grow",
+   "pool",
+   "search"
+  ],
+  "exp_pairs": [
+   "capabilities",
+   "engine_verify",
+   "state"
+  ],
+  "exp_search_scan": [
+   "engine_verify",
+   "paths"
+  ],
+  "extra": [
+   "extra_fusion",
+   "extra_link",
+   "extra_rules",
+   "paths",
+   "semantics",
+   "state"
+  ],
+  "extra_fusion": [
+   "extra_rules",
+   "state"
+  ],
+  "extra_link": [
+   "extra_rules",
+   "paths",
+   "semantics",
+   "state"
+  ],
+  "extra_rules": [
+   "extra_link",
+   "paths",
+   "semantics",
+   "state"
+  ],
+  "forward": [
+   "forward_costs",
+   "forward_extra",
+   "forward_moves",
+   "forward_rules",
+   "semantics",
+   "state"
+  ],
+  "forward_costs": [
+   "forward_cost_util",
+   "semantics",
+   "state"
+  ],
+  "forward_cost_util": [
+   "semantics",
+   "state"
+  ],
+  "forward_extra": [
+   "extra",
+   "forward_moves",
+   "forward_rules",
+   "semantics",
+   "state"
+  ],
+  "forward_fusion": [
+   "extra",
+   "forward_move_common",
+   "semantics",
+   "state"
+  ],
+  "forward_moves": [
+   "forward_fusion",
+   "forward_move_common",
+   "forward_move_ops",
+   "forward_move_special"
+  ],
+  "forward_move_common": [
+   "extra",
+   "semantics",
+   "state"
+  ],
+  "forward_move_ops": [
+   "forward_move_common",
+   "forward_move_special",
+   "semantics",
+   "state"
+  ],
+  "forward_move_special": [
+   "forward_move_common",
+   "semantics",
+   "state"
+  ],
+  "forward_rules": [
+   "semantics",
+   "state"
+  ],
+  "freeze": [
+   "paths",
+   "search"
+  ],
+  "generality": [
+   "engine_verify",
+   "forward",
+   "paths",
+   "providers",
+   "search"
+  ],
+  "grow": [
+   "deck_build",
+   "engine_verify",
+   "forward",
+   "grow_dirs",
+   "paths",
+   "pool",
+   "search"
+  ],
+  "grow_dirs": [
+   "deck_build",
+   "engine_verify",
+   "forward",
+   "paths",
+   "search"
+  ],
+  "index_build": [
+   "paths",
+   "pool",
+   "semantics"
+  ],
+  "inspect": [
+   "paths",
+   "pool",
+   "target_semantics"
+  ],
+  "interference": [
+   "engine_verify",
+   "interference_replay",
+   "interference_tools"
+  ],
+  "interference_replay": [
+   "engine_verify",
+   "extra",
+   "interference_tools"
+  ],
+  "interference_tools": [
+   "engine_verify",
+   "paths",
+   "state"
+  ],
+  "necessity": [
+   "deck_build",
+   "engine_verify",
+   "semantics"
+  ],
+  "paths": [],
+  "perf": [
+   "extra",
+   "forward",
+   "paths",
+   "pool",
+   "providers",
+   "search",
+   "semantics"
+  ],
+  "plan_math": [
+   "semantics"
+  ],
+  "pool": [
+   "paths",
+   "pool_fill",
+   "semantics"
+  ],
+  "pool_fill": [
+   "paths"
+  ],
+  "providers": [
+   "extra",
+   "forward_moves",
+   "providers_demands",
+   "semantics"
+  ],
+  "providers_demands": [
+   "extra"
+  ],
+  "reports": [
+   "paths",
+   "report_combos",
+   "report_guide",
+   "report_main",
+   "report_perf",
+   "report_r259",
+   "report_target",
+   "report_utils"
+  ],
+  "report_combos": [
+   "report_utils"
+  ],
+  "report_guide": [
+   "report_utils"
+  ],
+  "report_main": [
+   "report_main_tail",
+   "report_utils"
+  ],
+  "report_main_tail": [
+   "report_utils"
+  ],
+  "report_perf": [
+   "report_utils"
+  ],
+  "report_r259": [],
+  "report_target": [
+   "report_utils"
+  ],
+  "report_utils": [
+   "paths"
+  ],
+  "run_all": [
+   "deck_build",
+   "engine_verify",
+   "experiments",
+   "forward",
+   "freeze",
+   "generality",
+   "grow",
+   "interference",
+   "necessity",
+   "paths",
+   "perf",
+   "pool",
+   "reports",
+   "search"
+  ],
+  "search": [
+   "capabilities",
+   "forward",
+   "search_route",
+   "semantics",
+   "state"
+  ],
+  "search_route": [
+   "capabilities",
+   "semantics",
+   "state"
+  ],
+  "semantics": [
+   "semantics_filter",
+   "semantics_fix"
+  ],
+  "semantics_filter": [],
+  "semantics_fix": [
+   "semantics_filter"
+  ],
+  "state": [
+   "semantics",
+   "state_core",
+   "state_match"
+  ],
+  "state_core": [],
+  "state_match": [
+   "semantics",
+   "state",
+   "state_core"
+  ],
+  "target_semantics": [
+   "extra",
+   "pool",
+   "providers",
+   "semantics"
+  ],
+  "virtual_cases": [
+   "virtual_cases_defs",
+   "virtual_toy"
+  ],
+  "virtual_cases_defs": [],
+  "virtual_toy": [],
+  "__init__": []
+ },
+ "cycles": [
+  [
+   "state",
+   "state_match",
+   "state"
+  ],
+  [
+   "extra_rules",
+   "extra_link",
+   "extra_rules"
+  ]
+ ],
+ "unreferenced": [
+  "__init__",
+  "discover",
+  "explain",
+  "index_build",
+  "inspect",
+  "run_all",
+  "virtual_cases"
+ ],
+ "import_order": {
+  "checked": 64,
+  "failed": [],
+  "rows": [
+   {
+    "module": "capabilities",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "deck_build",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "discover",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "engine_bind",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "engine_verify",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "exp_combos",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "exp_isolate",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "exp_pairs",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "exp_search_scan",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "experiments",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "explain",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "extra",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "extra_fusion",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "extra_link",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "extra_rules",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_cost_util",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_costs",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_extra",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_fusion",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_move_common",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_move_ops",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_move_special",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_moves",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "forward_rules",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "freeze",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "generality",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "grow",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "grow_dirs",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "index_build",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "inspect",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "interference",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "interference_replay",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "interference_tools",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "necessity",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "paths",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "perf",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "plan_math",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "pool",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "pool_fill",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "providers",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "providers_demands",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_combos",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_guide",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_main",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_main_tail",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_perf",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_r259",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_target",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "report_utils",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "reports",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "run_all",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "search",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "search_route",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "semantics",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "semantics_filter",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "semantics_fix",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "state",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "state_core",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "state_match",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "target_semantics",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "virtual_cases",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "virtual_cases_defs",
+    "ok": true,
+    "error": null
+   },
+   {
+    "module": "virtual_toy",
+    "ok": true,
+    "error": null
+   }
+  ]
+ },
+ "duplicate_defs": [],
+ "pyflakes": {
+  "available": true,
+  "n_all": 159,
+  "findings": [],
+  "all": [
+   {
+    "file": "capabilities.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\capabilities.py:2:1: '.state as ST' imported but unused"
+   },
+   {
+    "file": "deck_build.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\deck_build.py:6:1: '.plan_math.hypergeom_at_least' imported but unused"
+   },
+   {
+    "file": "deck_build.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\deck_build.py:6:1: '.plan_math._matching_plan_cards' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:2:1: 'json' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:3:1: 'sqlite3' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:5:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:7:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 12,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:12:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 12,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:12:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 12,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:12:1: '.state as ST' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 13,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:13:1: '.engine_bind._neutral_fillers' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 13,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:13:1: '.engine_bind._route_source_cards' imported but unused"
+   },
+   {
+    "file": "engine_verify.py",
+    "line": 13,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\engine_verify.py:13:1: '.engine_bind._route_filters' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:2:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:4:1: '.capabilities as CAP' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:4:1: '.state as ST' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 78,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:78:1: '.exp_pairs._second_info' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 78,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:78:1: '.exp_pairs._searched_card' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 78,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:78:1: '.exp_pairs._single_state_yield' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 78,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:78:1: '.exp_pairs._swap_first_two' imported but unused"
+   },
+   {
+    "file": "exp_combos.py",
+    "line": 78,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_combos.py:78:1: '.exp_pairs.pair_analysis' imported but unused"
+   },
+   {
+    "file": "exp_search_scan.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\exp_search_scan.py:2:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:3:1: 'json' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:4:1: 're' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:5:1: 'sqlite3' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:6:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 12,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:12:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 12,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:12:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 13,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:13:1: '.extra_rules.DESC_ATTR' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 13,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:13:1: '.extra_rules.DESC_RACE' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link._alt_filters' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link._desc_req_ok' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link._name_to_cids' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link._setname_codes' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link.material_ok_desc' imported but unused"
+   },
+   {
+    "file": "extra.py",
+    "line": 15,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra.py:15:1: '.extra_link.material_ok_raw' imported but unused"
+   },
+   {
+    "file": "extra_rules.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra_rules.py:4:1: 'sqlite3' imported but unused"
+   },
+   {
+    "file": "extra_rules.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra_rules.py:9:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "extra_rules.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra_rules.py:9:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "extra_rules.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\extra_rules.py:9:1: '.state as ST' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:2:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:6:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:7:1: '.forward_extra._proc_groups' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:8:1: '.forward_rules.SUMMON_KINDS' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:8:1: '.forward_rules._deck_has' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:8:1: '.forward_rules.clause_ok' imported but unused"
+   },
+   {
+    "file": "forward.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward.py:8:1: '.forward_rules.reqs_ok' imported but unused"
+   },
+   {
+    "file": "forward_costs.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_costs.py:2:1: 'itertools' imported but unused"
+   },
+   {
+    "file": "forward_costs.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_costs.py:3:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "forward_costs.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_costs.py:5:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "forward_costs.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_costs.py:8:1: '.forward_cost_util._excl_self' imported but unused"
+   },
+   {
+    "file": "forward_move_common.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_common.py:2:1: 'itertools' imported but unused"
+   },
+   {
+    "file": "forward_move_common.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_common.py:4:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "forward_move_common.py",
+    "line": 8,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_common.py:8:1: '.extra as EX' imported but unused"
+   },
+   {
+    "file": "forward_move_ops.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_ops.py:2:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "forward_move_ops.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_ops.py:5:1: '.forward_move_common._concrete_hand_choices' imported but unused"
+   },
+   {
+    "file": "forward_move_ops.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_ops.py:5:1: '.forward_move_common.useful_score' imported but unused"
+   },
+   {
+    "file": "forward_move_special.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_move_special.py:2:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "forward_rules.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_rules.py:2:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "forward_rules.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\forward_rules.py:4:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "freeze.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\freeze.py:6:1: 'sqlite3' imported but unused"
+   },
+   {
+    "file": "generality.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\generality.py:2:1: 'json' imported but unused"
+   },
+   {
+    "file": "generality.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\generality.py:7:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "generality.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\generality.py:7:1: '.providers as PV' imported but unused"
+   },
+   {
+    "file": "grow.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow.py:2:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "grow.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow.py:7:1: '.grow_dirs.propose_directions' imported but unused"
+   },
+   {
+    "file": "grow.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow.py:7:1: '.grow_dirs.starter_candidates' imported but unused"
+   },
+   {
+    "file": "grow.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow.py:7:1: '.grow_dirs.undominated_plans' imported but unused"
+   },
+   {
+    "file": "grow_dirs.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow_dirs.py:6:1: '.deck_build as DB' imported but unused"
+   },
+   {
+    "file": "grow_dirs.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow_dirs.py:6:1: '.engine_verify as EV' imported but unused"
+   },
+   {
+    "file": "grow_dirs.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow_dirs.py:6:1: '.forward as FW' imported but unused"
+   },
+   {
+    "file": "grow_dirs.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow_dirs.py:6:1: '.paths as P' imported but unused"
+   },
+   {
+    "file": "grow_dirs.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\grow_dirs.py:6:1: '.search as S' imported but unused"
+   },
+   {
+    "file": "interference.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\interference.py:6:1: '.interference_tools._cost_filter' imported but unused"
+   },
+   {
+    "file": "interference.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\interference.py:6:1: '.interference_tools._fusion_zones' imported but unused"
+   },
+   {
+    "file": "interference.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\interference.py:6:1: '.interference_tools._zlist' imported but unused"
+   },
+   {
+    "file": "interference.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\interference.py:6:1: '.interference_tools._zones_state' imported but unused"
+   },
+   {
+    "file": "interference_tools.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\interference_tools.py:4:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "necessity.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\necessity.py:2:1: 'copy' imported but unused"
+   },
+   {
+    "file": "necessity.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\necessity.py:3:1: 'json' imported but unused"
+   },
+   {
+    "file": "necessity.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\necessity.py:7:1: '.deck_build as DB' imported but unused"
+   },
+   {
+    "file": "necessity.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\necessity.py:7:1: '.semantics as SM' imported but unused"
+   },
+   {
+    "file": "necessity.py",
+    "line": 86,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\necessity.py:86:5: local variable 'other_routes' is assigned to but never used"
+   },
+   {
+    "file": "perf.py",
+    "line": 92,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\perf.py:92:5: local variable 'q1' is assigned to but never used"
+   },
+   {
+    "file": "perf.py",
+    "line": 95,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\perf.py:95:5: local variable 'q2' is assigned to but never used"
+   },
+   {
+    "file": "pool.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\pool.py:6:1: 'functools.lru_cache' imported but unused"
+   },
+   {
+    "file": "pool.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\pool.py:9:1: 'experiments.circular_v2.r251.filters as F' imported but unused"
+   },
+   {
+    "file": "pool.py",
+    "line": 195,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\pool.py:195:1: '.pool_fill.filter_filler' imported but unused"
+   },
+   {
+    "file": "pool.py",
+    "line": 195,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\pool.py:195:1: '.pool_fill.is_main_monster' imported but unused"
+   },
+   {
+    "file": "pool.py",
+    "line": 195,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\pool.py:195:1: '.pool_fill.neutral_filler_pool' imported but unused"
+   },
+   {
+    "file": "providers.py",
+    "line": 4,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\providers.py:4:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "providers.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\providers.py:6:1: '.extra as EX' imported but unused"
+   },
+   {
+    "file": "providers.py",
+    "line": 6,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\providers.py:6:1: '.forward_moves as FM' imported but unused"
+   },
+   {
+    "file": "providers.py",
+    "line": 49,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\providers.py:49:1: '.providers_demands._fusion_material_demands' imported but unused"
+   },
+   {
+    "file": "providers.py",
+    "line": 70,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\providers.py:70:5: local variable 'card_demands' is assigned to but never used"
+   },
+   {
+    "file": "report_combos.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_combos.py:2:1: '.report_utils.load' imported but unused"
+   },
+   {
+    "file": "report_combos.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_combos.py:2:1: '.report_utils.nm' imported but unused"
+   },
+   {
+    "file": "report_combos.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_combos.py:2:1: '.report_utils.write' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.counts_text' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.load' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.nm' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.names' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.route_steps' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:2:1: '.report_utils.write' imported but unused"
+   },
+   {
+    "file": "report_main.py",
+    "line": 15,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:15:5: local variable 'dt' is assigned to but never used"
+   },
+   {
+    "file": "report_main.py",
+    "line": 23,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:23:5: local variable 'primary' is assigned to but never used"
+   },
+   {
+    "file": "report_main.py",
+    "line": 30,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:30:5: local variable 'multi_ok' is assigned to but never used"
+   },
+   {
+    "file": "report_main.py",
+    "line": 32,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:32:5: local variable 'stopped' is assigned to but never used"
+   },
+   {
+    "file": "report_main.py",
+    "line": 33,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:33:5: local variable 'survived' is assigned to but never used"
+   },
+   {
+    "file": "report_main.py",
+    "line": 34,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_main.py:34:5: local variable 'res_row' is assigned to but never used"
+   },
+   {
+    "file": "report_perf.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_perf.py:2:1: '.report_utils.load' imported but unused"
+   },
+   {
+    "file": "report_perf.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_perf.py:2:1: '.report_utils.nm' imported but unused"
+   },
+   {
+    "file": "report_perf.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_perf.py:2:1: '.report_utils.route_steps' imported but unused"
+   },
+   {
+    "file": "report_target.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_target.py:2:1: '.report_utils.load' imported but unused"
+   },
+   {
+    "file": "report_target.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_target.py:2:1: '.report_utils.nm' imported but unused"
+   },
+   {
+    "file": "report_target.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\report_target.py:2:1: '.report_utils.names' imported but unused"
+   },
+   {
+    "file": "reports.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\reports.py:2:1: 'json' imported but unused"
+   },
+   {
+    "file": "search.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\search.py:5:1: '.search_route.narrate' imported but unused"
+   },
+   {
+    "file": "search.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\search.py:5:1: '.search_route._step_view' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 5,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:5:1: 'experiments.circular_v2.r251.cards as C' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:9:1: '.semantics_filter.brief' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:9:1: '.semantics_filter.compact_filter' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:9:1: '.semantics_filter.describe_filter' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 9,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:9:1: '.semantics_filter.filter_match' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 11,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:11:1: '.semantics_fix._CIRC' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 11,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:11:1: '.semantics_fix._add_not_code' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 11,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:11:1: '.semantics_fix._extra_locks' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 11,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:11:1: '.semantics_fix._merge_filters' imported but unused"
+   },
+   {
+    "file": "semantics.py",
+    "line": 11,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\semantics.py:11:1: '.semantics_fix._v2_effect' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.MAX_OPENING' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.ZONE_NAMES' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.ZONES' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.add_deck_req' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.add_extra_req' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.add_slot' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.clone' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.consume' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.move_card' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.new_state' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.opening_size' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.spend_existing_slot' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:2:1: '.state_core.spend_generic_slot' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.all_zone_entities' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.bind_slot' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.canonical_key' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.consume_matching' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.count_matching' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.mark_slot_spent' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.matching_in' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.serialize' imported but unused"
+   },
+   {
+    "file": "state.py",
+    "line": 40,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state.py:40:1: '.state_match.zone_counter_name' imported but unused"
+   },
+   {
+    "file": "state_core.py",
+    "line": 72,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\state_core.py:72:5: local variable 'cid' is assigned to but never used"
+   },
+   {
+    "file": "target_semantics.py",
+    "line": 2,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\target_semantics.py:2:1: 'collections.Counter' imported but unused"
+   },
+   {
+    "file": "target_semantics.py",
+    "line": 7,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\target_semantics.py:7:1: '.pool as PL' imported but unused"
+   },
+   {
+    "file": "target_semantics.py",
+    "line": 80,
+    "cls": "UnusedVariable",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\target_semantics.py:80:5: local variable 'tgt_name' is assigned to but never used"
+   },
+   {
+    "file": "virtual_cases.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\virtual_cases.py:3:1: '.virtual_toy._apply' imported but unused"
+   },
+   {
+    "file": "virtual_cases.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\virtual_cases.py:3:1: '.virtual_toy._key' imported but unused"
+   },
+   {
+    "file": "virtual_cases.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\virtual_cases.py:3:1: '.virtual_toy._score' imported but unused"
+   },
+   {
+    "file": "virtual_cases.py",
+    "line": 3,
+    "cls": "UnusedImport",
+    "msg": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r2510\\virtual_cases.py:3:1: '.virtual_toy._latent_reachable' imported but unused"
+   }
+  ]
+ },
+ "line_counts": [
+  {
+   "file": "__init__.py",
+   "lines": 1,
+   "over_200": false
+  },
+  {
+   "file": "capabilities.py",
+   "lines": 191,
+   "over_200": false
+  },
+  {
+   "file": "deck_build.py",
+   "lines": 177,
+   "over_200": false
+  },
+  {
+   "file": "discover.py",
+   "lines": 54,
+   "over_200": false
+  },
+  {
+   "file": "engine_bind.py",
+   "lines": 172,
+   "over_200": false
+  },
+  {
+   "file": "engine_verify.py",
+   "lines": 199,
+   "over_200": false
+  },
+  {
+   "file": "exp_combos.py",
+   "lines": 118,
+   "over_200": false
+  },
+  {
+   "file": "exp_isolate.py",
+   "lines": 105,
+   "over_200": false
+  },
+  {
+   "file": "exp_pairs.py",
+   "lines": 112,
+   "over_200": false
+  },
+  {
+   "file": "exp_search_scan.py",
+   "lines": 73,
+   "over_200": false
+  },
+  {
+   "file": "experiments.py",
+   "lines": 29,
+   "over_200": false
+  },
+  {
+   "file": "explain.py",
+   "lines": 62,
+   "over_200": false
+  },
+  {
+   "file": "extra.py",
+   "lines": 183,
+   "over_200": false
+  },
+  {
+   "file": "extra_fusion.py",
+   "lines": 131,
+   "over_200": false
+  },
+  {
+   "file": "extra_link.py",
+   "lines": 167,
+   "over_200": false
+  },
+  {
+   "file": "extra_rules.py",
+   "lines": 86,
+   "over_200": false
+  },
+  {
+   "file": "forward.py",
+   "lines": 149,
+   "over_200": false
+  },
+  {
+   "file": "forward_cost_util.py",
+   "lines": 62,
+   "over_200": false
+  },
+  {
+   "file": "forward_costs.py",
+   "lines": 179,
+   "over_200": false
+  },
+  {
+   "file": "forward_extra.py",
+   "lines": 179,
+   "over_200": false
+  },
+  {
+   "file": "forward_fusion.py",
+   "lines": 59,
+   "over_200": false
+  },
+  {
+   "file": "forward_move_common.py",
+   "lines": 79,
+   "over_200": false
+  },
+  {
+   "file": "forward_move_ops.py",
+   "lines": 166,
+   "over_200": false
+  },
+  {
+   "file": "forward_move_special.py",
+   "lines": 91,
+   "over_200": false
+  },
+  {
+   "file": "forward_moves.py",
+   "lines": 55,
+   "over_200": false
+  },
+  {
+   "file": "forward_rules.py",
+   "lines": 159,
+   "over_200": false
+  },
+  {
+   "file": "freeze.py",
+   "lines": 132,
+   "over_200": false
+  },
+  {
+   "file": "generality.py",
+   "lines": 170,
+   "over_200": false
+  },
+  {
+   "file": "grow.py",
+   "lines": 121,
+   "over_200": false
+  },
+  {
+   "file": "grow_dirs.py",
+   "lines": 123,
+   "over_200": false
+  },
+  {
+   "file": "index_build.py",
+   "lines": 58,
+   "over_200": false
+  },
+  {
+   "file": "inspect.py",
+   "lines": 46,
+   "over_200": false
+  },
+  {
+   "file": "interference.py",
+   "lines": 91,
+   "over_200": false
+  },
+  {
+   "file": "interference_replay.py",
+   "lines": 63,
+   "over_200": false
+  },
+  {
+   "file": "interference_tools.py",
+   "lines": 116,
+   "over_200": false
+  },
+  {
+   "file": "necessity.py",
+   "lines": 169,
+   "over_200": false
+  },
+  {
+   "file": "paths.py",
+   "lines": 140,
+   "over_200": false
+  },
+  {
+   "file": "perf.py",
+   "lines": 182,
+   "over_200": false
+  },
+  {
+   "file": "plan_math.py",
+   "lines": 80,
+   "over_200": false
+  },
+  {
+   "file": "pool.py",
+   "lines": 195,
+   "over_200": false
+  },
+  {
+   "file": "pool_fill.py",
+   "lines": 53,
+   "over_200": false
+  },
+  {
+   "file": "providers.py",
+   "lines": 130,
+   "over_200": false
+  },
+  {
+   "file": "providers_demands.py",
+   "lines": 77,
+   "over_200": false
+  },
+  {
+   "file": "report_combos.py",
+   "lines": 158,
+   "over_200": false
+  },
+  {
+   "file": "report_guide.py",
+   "lines": 92,
+   "over_200": false
+  },
+  {
+   "file": "report_main.py",
+   "lines": 123,
+   "over_200": false
+  },
+  {
+   "file": "report_main_tail.py",
+   "lines": 124,
+   "over_200": false
+  },
+  {
+   "file": "report_perf.py",
+   "lines": 151,
+   "over_200": false
+  },
+  {
+   "file": "report_r259.py",
+   "lines": 90,
+   "over_200": false
+  },
+  {
+   "file": "report_target.py",
+   "lines": 109,
+   "over_200": false
+  },
+  {
+   "file": "report_utils.py",
+   "lines": 69,
+   "over_200": false
+  },
+  {
+   "file": "reports.py",
+   "lines": 48,
+   "over_200": false
+  },
+  {
+   "file": "run_all.py",
+   "lines": 127,
+   "over_200": false
+  },
+  {
+   "file": "search.py",
+   "lines": 167,
+   "over_200": false
+  },
+  {
+   "file": "search_route.py",
+   "lines": 125,
+   "over_200": false
+  },
+  {
+   "file": "semantics.py",
+   "lines": 85,
+   "over_200": false
+  },
+  {
+   "file": "semantics_filter.py",
+   "lines": 143,
+   "over_200": false
+  },
+  {
+   "file": "semantics_fix.py",
+   "lines": 165,
+   "over_200": false
+  },
+  {
+   "file": "state.py",
+   "lines": 42,
+   "over_200": false
+  },
+  {
+   "file": "state_core.py",
+   "lines": 137,
+   "over_200": false
+  },
+  {
+   "file": "state_match.py",
+   "lines": 119,
+   "over_200": false
+  },
+  {
+   "file": "target_semantics.py",
+   "lines": 171,
+   "over_200": false
+  },
+  {
+   "file": "virtual_cases.py",
+   "lines": 32,
+   "over_200": false
+  },
+  {
+   "file": "virtual_cases_defs.py",
+   "lines": 77,
+   "over_200": false
+  },
+  {
+   "file": "virtual_toy.py",
+   "lines": 145,
+   "over_200": false
+  }
+ ],
+ "frozen_drift": {
+  "available": true,
+  "n_files": 65,
+  "drift": [
+   {
+    "file": "extra.py",
+    "state": "changed",
+    "frozen": "9c8ca3d0593a7e22293fa2512e75893363bea007cb0c9804bf4b1159c3509f50",
+    "live": "bae9d860bb5d05510fd0e44ae8607b2d921d5c298f70ffc68463b7b81ab3920f"
+   },
+   {
+    "file": "extra_link.py",
+    "state": "changed",
+    "frozen": "6ba3fc4b74749fa9a8ec121b2353ac1bd331239ce248fbb8cba7ddb5cad5c759",
+    "live": "e29940b9f9e469d14e9d9e8be6829dc64a1ab28c303c77a8239e09bd8a57193d"
+   },
+   {
+    "file": "extra_rules.py",
+    "state": "changed",
+    "frozen": "7b3f235619125dd93823c0eaf0c6eadf9ad7aa6b8c0b82f260c6275287702d3a",
+    "live": "eb56cb4f61b1d7cd7abffbaa523101df5cc30775b7ee3a241ef78434fceeaa26"
+   },
+   {
+    "file": "forward_move_ops.py",
+    "state": "changed",
+    "frozen": "0cba01de8f1244e772fdf65ad9718fc83af74f8bd074031caa36869323cd93e3",
+    "live": "27c37517ef8b3ff1520ac9412aec5bd7145f6c6f68890e0ac5c051925f45d9c1"
+   },
+   {
+    "file": "search.py",
+    "state": "changed",
+    "frozen": "bae8bd09bc9e05fec66855f44022891724f14b7209aaaa1b7c1621ca75c80898",
+    "live": "e7e9b9fcfc8c23e3cf033119fe6178af510f32242ce495c0bbce3df5e7536934"
+   }
+  ],
+  "freeze_hash": "916e1338370dd0bdf6ed1c7eeacf7a5b2ff79c58ddd903fbf0fc72fbacacf46a"
+ }
+}

@@ -1,0 +1,732 @@
+{
+ "round": 3,
+ "direction": "I",
+ "search_stats": {
+  "expanded": 527,
+  "visited": 6728,
+  "dedup_merges": 45,
+  "pruned_beam": 6116,
+  "levels": [
+   {
+    "depth": 1,
+    "children": 16,
+    "kept": 16,
+    "visited_total": 17,
+    "level_seconds": 0.002,
+    "new_cap_signatures": 15,
+    "score_max": 12.75
+   },
+   {
+    "depth": 2,
+    "children": 10,
+    "kept": 10,
+    "visited_total": 27,
+    "level_seconds": 0.014,
+    "new_cap_signatures": 9,
+    "score_max": 22.5
+   },
+   {
+    "depth": 3,
+    "children": 12,
+    "kept": 12,
+    "visited_total": 39,
+    "level_seconds": 0.027,
+    "new_cap_signatures": 11,
+    "score_max": 35.25
+   },
+   {
+    "depth": 4,
+    "children": 18,
+    "kept": 18,
+    "visited_total": 57,
+    "level_seconds": 0.056,
+    "new_cap_signatures": 17,
+    "score_max": 41.0
+   },
+   {
+    "depth": 5,
+    "children": 68,
+    "kept": 61,
+    "visited_total": 125,
+    "level_seconds": 0.108,
+    "new_cap_signatures": 35,
+    "score_max": 43.75
+   },
+   {
+    "depth": 6,
+    "children": 100,
+    "kept": 69,
+    "visited_total": 225,
+    "level_seconds": 0.395,
+    "new_cap_signatures": 35,
+    "score_max": 55.5
+   },
+   {
+    "depth": 7,
+    "children": 711,
+    "kept": 85,
+    "visited_total": 936,
+    "level_seconds": 0.873,
+    "new_cap_signatures": 59,
+    "score_max": 57.25
+   },
+   {
+    "depth": 8,
+    "children": 613,
+    "kept": 85,
+    "visited_total": 1549,
+    "level_seconds": 1.098,
+    "new_cap_signatures": 42,
+    "score_max": 67.0
+   },
+   {
+    "depth": 9,
+    "children": 1505,
+    "kept": 85,
+    "visited_total": 3054,
+    "level_seconds": 2.364,
+    "new_cap_signatures": 53,
+    "score_max": 79.75
+   },
+   {
+    "depth": 10,
+    "children": 1706,
+    "kept": 85,
+    "visited_total": 4760,
+    "level_seconds": 1.859,
+    "new_cap_signatures": 64,
+    "score_max": 82.5
+   },
+   {
+    "depth": 11,
+    "children": 1968,
+    "kept": 85,
+    "visited_total": 6728,
+    "level_seconds": 2.606,
+    "new_cap_signatures": 62,
+    "score_max": 90.25
+   }
+  ],
+  "stop_reason": "depth",
+  "seconds": 9.42,
+  "first_route_depth": 1,
+  "first_route_seconds": 0.0
+ },
+ "budget_stopped": false,
+ "routes_found": 60,
+ "verified_added": [
+  "r2510-bcad550f7344",
+  "r2510-9bc293760a87"
+ ],
+ "components_new": [
+  {
+   "cid": 2830693,
+   "name": "彩虹栗子球"
+  }
+ ],
+ "components_total": 19,
+ "plans": [
+  {
+   "plan": "紧凑型",
+   "threshold_note": "主路线最小配置：目标1+类别1+路线检索/送墓所需各1",
+   "target": 98567237,
+   "target_count": 1,
+   "category_count": 1,
+   "category_filter": {
+    "race_groups": [
+     {
+      "names": [
+       "RACE_FIEND"
+      ],
+      "bits": 8
+     }
+    ],
+    "attr_groups": [
+     {
+      "names": [
+       "ATTRIBUTE_LIGHT"
+      ],
+      "bits": 16
+     }
+    ],
+    "not_codes": [
+     60764609
+    ],
+    "abilities": [
+     "IsAbleToDeckOrExtraAsCost"
+    ]
+   },
+   "category_desc": "恶魔族 光属性 非60764609",
+   "main_counts": {
+    "98567237": 1,
+    "96576187": 1,
+    "28803166": 1,
+    "60764609": 1,
+    "19000848": 1,
+    "71593652": 1
+   },
+   "main_specified": 7,
+   "filler_cards": 33,
+   "extra_counts": {
+    "2463794": 1,
+    "49867899": 1,
+    "28143384": 1
+   },
+   "primary_route": "r2510-2ff7ebb1cbe0",
+   "opening_coverage_primary_route": 0.03548,
+   "legality": {
+    "total_le_40": true,
+    "copy_limits_ok": true
+   },
+   "coverage_per_route": [
+    {
+     "route_id": "r2510-2ff7ebb1cbe0",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-5a0b7b2f4b0d",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-f78da0180f0c",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-70a217310be3",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-8248503f6a88",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-26ef4285642a",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-c6695dddc128",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-3ee7908325ed",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-64fcdc9d681d",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-e0cbc34bb6ee",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-368658da9d7e",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-4ed3b5347ba2",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-01a2f74abdc7",
+     "coverage": 0.03548
+    },
+    {
+     "route_id": "r2510-bcad550f7344",
+     "coverage": 0.00293
+    },
+    {
+     "route_id": "r2510-9bc293760a87",
+     "coverage": 0.03548
+    }
+   ],
+   "main_deck_size_with_category": 40
+  },
+  {
+   "plan": "多动点型",
+   "threshold_note": "按覆盖率阈值把目标与类别各提到3，减少起手缺组件",
+   "target": 98567237,
+   "target_count": 3,
+   "category_count": 3,
+   "category_filter": {
+    "race_groups": [
+     {
+      "names": [
+       "RACE_FIEND"
+      ],
+      "bits": 8
+     }
+    ],
+    "attr_groups": [
+     {
+      "names": [
+       "ATTRIBUTE_LIGHT"
+      ],
+      "bits": 16
+     }
+    ],
+    "not_codes": [
+     60764609
+    ],
+    "abilities": [
+     "IsAbleToDeckOrExtraAsCost"
+    ]
+   },
+   "category_desc": "恶魔族 光属性 非60764609",
+   "main_counts": {
+    "98567237": 3,
+    "96576187": 1,
+    "28803166": 1,
+    "60764609": 1,
+    "19000848": 1,
+    "71593652": 1
+   },
+   "main_specified": 11,
+   "filler_cards": 29,
+   "extra_counts": {
+    "2463794": 1,
+    "49867899": 1,
+    "28143384": 1
+   },
+   "primary_route": "r2510-2ff7ebb1cbe0",
+   "opening_coverage_primary_route": 0.15023,
+   "legality": {
+    "total_le_40": true,
+    "copy_limits_ok": true
+   },
+   "coverage_per_route": [
+    {
+     "route_id": "r2510-2ff7ebb1cbe0",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-5a0b7b2f4b0d",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-f78da0180f0c",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-70a217310be3",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-8248503f6a88",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-26ef4285642a",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-c6695dddc128",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-3ee7908325ed",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-64fcdc9d681d",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-e0cbc34bb6ee",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-368658da9d7e",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-4ed3b5347ba2",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-01a2f74abdc7",
+     "coverage": 0.15023
+    },
+    {
+     "route_id": "r2510-bcad550f7344",
+     "coverage": 0.02562
+    },
+    {
+     "route_id": "r2510-9bc293760a87",
+     "coverage": 0.15023
+    }
+   ],
+   "main_deck_size_with_category": 40
+  },
+  {
+   "plan": "高上限型",
+   "threshold_note": "纳入已证路线出现的额外怪兽，按额外卡位上限截断",
+   "target": 98567237,
+   "target_count": 2,
+   "category_count": 2,
+   "category_filter": {
+    "race_groups": [
+     {
+      "names": [
+       "RACE_FIEND"
+      ],
+      "bits": 8
+     }
+    ],
+    "attr_groups": [
+     {
+      "names": [
+       "ATTRIBUTE_LIGHT"
+      ],
+      "bits": 16
+     }
+    ],
+    "not_codes": [
+     60764609
+    ],
+    "abilities": [
+     "IsAbleToDeckOrExtraAsCost"
+    ]
+   },
+   "category_desc": "恶魔族 光属性 非60764609",
+   "main_counts": {
+    "98567237": 2,
+    "96576187": 1,
+    "28803166": 1,
+    "60764609": 1,
+    "19000848": 1,
+    "71593652": 1,
+    "26236560": 1,
+    "35552985": 1,
+    "2830693": 1
+   },
+   "main_specified": 12,
+   "filler_cards": 28,
+   "extra_counts": {
+    "2463794": 1,
+    "49867899": 1,
+    "28143384": 1,
+    "24269962": 1,
+    "24269961": 1,
+    "46640168": 1,
+    "11464648": 1,
+    "85243784": 1,
+    "58036229": 1,
+    "2772337": 1
+   },
+   "primary_route": "r2510-2ff7ebb1cbe0",
+   "opening_coverage_primary_route": 0.10451,
+   "legality": {
+    "total_le_40": true,
+    "copy_limits_ok": true
+   },
+   "coverage_per_route": [
+    {
+     "route_id": "r2510-2ff7ebb1cbe0",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-5a0b7b2f4b0d",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-f78da0180f0c",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-70a217310be3",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-8248503f6a88",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-26ef4285642a",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-c6695dddc128",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-3ee7908325ed",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-64fcdc9d681d",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-e0cbc34bb6ee",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-368658da9d7e",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-4ed3b5347ba2",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-01a2f74abdc7",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-bcad550f7344",
+     "coverage": 0.01758
+    },
+    {
+     "route_id": "r2510-9bc293760a87",
+     "coverage": 0.10451
+    }
+   ],
+   "main_deck_size_with_category": 40
+  },
+  {
+   "plan": "抗干扰型",
+   "threshold_note": "保留目标+类别各2并加入抗一次干扰的替代入口组件",
+   "target": 98567237,
+   "target_count": 2,
+   "category_count": 2,
+   "category_filter": {
+    "race_groups": [
+     {
+      "names": [
+       "RACE_FIEND"
+      ],
+      "bits": 8
+     }
+    ],
+    "attr_groups": [
+     {
+      "names": [
+       "ATTRIBUTE_LIGHT"
+      ],
+      "bits": 16
+     }
+    ],
+    "not_codes": [
+     60764609
+    ],
+    "abilities": [
+     "IsAbleToDeckOrExtraAsCost"
+    ]
+   },
+   "category_desc": "恶魔族 光属性 非60764609",
+   "main_counts": {
+    "98567237": 2,
+    "96576187": 1,
+    "28803166": 1,
+    "60764609": 1,
+    "19000848": 1,
+    "71593652": 1
+   },
+   "main_specified": 9,
+   "filler_cards": 31,
+   "extra_counts": {
+    "2463794": 1,
+    "49867899": 1,
+    "28143384": 1
+   },
+   "primary_route": "r2510-2ff7ebb1cbe0",
+   "opening_coverage_primary_route": 0.08713,
+   "legality": {
+    "total_le_40": true,
+    "copy_limits_ok": true
+   },
+   "coverage_per_route": [
+    {
+     "route_id": "r2510-2ff7ebb1cbe0",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-5a0b7b2f4b0d",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-f78da0180f0c",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-70a217310be3",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-8248503f6a88",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-26ef4285642a",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-c6695dddc128",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-3ee7908325ed",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-64fcdc9d681d",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-e0cbc34bb6ee",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-368658da9d7e",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-4ed3b5347ba2",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-01a2f74abdc7",
+     "coverage": 0.08713
+    },
+    {
+     "route_id": "r2510-bcad550f7344",
+     "coverage": 0.01096
+    },
+    {
+     "route_id": "r2510-9bc293760a87",
+     "coverage": 0.08713
+    }
+   ],
+   "main_deck_size_with_category": 40
+  },
+  {
+   "plan": "跨主题型",
+   "threshold_note": "加入跨主题路线中与目标不同 setcode 的组件",
+   "target": 98567237,
+   "target_count": 2,
+   "category_count": 2,
+   "category_filter": {
+    "race_groups": [
+     {
+      "names": [
+       "RACE_FIEND"
+      ],
+      "bits": 8
+     }
+    ],
+    "attr_groups": [
+     {
+      "names": [
+       "ATTRIBUTE_LIGHT"
+      ],
+      "bits": 16
+     }
+    ],
+    "not_codes": [
+     60764609
+    ],
+    "abilities": [
+     "IsAbleToDeckOrExtraAsCost"
+    ]
+   },
+   "category_desc": "恶魔族 光属性 非60764609",
+   "main_counts": {
+    "98567237": 2,
+    "96576187": 1,
+    "28803166": 1,
+    "60764609": 1,
+    "19000848": 1,
+    "71593652": 1,
+    "26236560": 1,
+    "2830693": 1
+   },
+   "main_specified": 11,
+   "filler_cards": 29,
+   "extra_counts": {
+    "2463794": 1,
+    "49867899": 1,
+    "28143384": 1,
+    "24269962": 1,
+    "24269961": 1,
+    "46640168": 1,
+    "11464648": 1,
+    "85243784": 1,
+    "58036229": 1,
+    "2772337": 1
+   },
+   "primary_route": "r2510-2ff7ebb1cbe0",
+   "opening_coverage_primary_route": 0.10451,
+   "legality": {
+    "total_le_40": true,
+    "copy_limits_ok": true
+   },
+   "coverage_per_route": [
+    {
+     "route_id": "r2510-2ff7ebb1cbe0",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-5a0b7b2f4b0d",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-f78da0180f0c",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-70a217310be3",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-8248503f6a88",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-26ef4285642a",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-c6695dddc128",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-3ee7908325ed",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-64fcdc9d681d",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-e0cbc34bb6ee",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-368658da9d7e",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-4ed3b5347ba2",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-01a2f74abdc7",
+     "coverage": 0.10451
+    },
+    {
+     "route_id": "r2510-bcad550f7344",
+     "coverage": 0.01758
+    },
+    {
+     "route_id": "r2510-9bc293760a87",
+     "coverage": 0.10451
+    }
+   ],
+   "main_deck_size_with_category": 40
+  }
+ ],
+ "primary_coverage": 0.03548,
+ "stop_reason": "depth",
+ "narration": "第3轮（方向I）：搜索得到 60 条候选，新证 2 条，组件共 19 张；首方案覆盖率 0.03548；停止原因 depth"
+}

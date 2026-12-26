@@ -1,0 +1,954 @@
+{
+ "n_files": 81,
+ "n_findings": 63,
+ "counts": {
+  "2_rule_value": 6,
+  "1_human_card_value": 38,
+  "4_search_budget": 15,
+  "5_order_only": 4
+ },
+ "findings": [
+  {
+   "file": "capabilities.py",
+   "function": "hand_capabilities",
+   "line": 61,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [],
+   "calls_sorted": true,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "capabilities.py",
+   "function": "capability_signature",
+   "line": 101,
+   "keyword": "capability_signature",
+   "category": "能力签名去重",
+   "constants": [],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "capabilities.py",
+   "function": "state_score",
+   "line": 111,
+   "keyword": "state_score",
+   "category": "人工状态分（场上/墓地/手牌加权）",
+   "constants": [
+    0.0,
+    0.25,
+    1.0,
+    2.0,
+    3,
+    4.0,
+    6.0,
+    8.0
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "capabilities.py",
+   "function": "route_yield",
+   "line": 167,
+   "keyword": "route_yield",
+   "category": "手工终场等级",
+   "constants": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "discover.py",
+   "function": "main",
+   "line": 7,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    0,
+    1,
+    5,
+    6,
+    9,
+    12,
+    20.0,
+    40,
+    60,
+    98567237
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "_brief",
+   "line": 7,
+   "keyword": "core_relevance",
+   "category": "同系列优先分",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "single_card",
+   "line": 29,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    1,
+    3,
+    7,
+    10,
+    12,
+    25
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "pseudo_one",
+   "line": 40,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    1,
+    2,
+    6,
+    8,
+    10,
+    15,
+    40
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "typed_variants",
+   "line": 61,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    0,
+    2,
+    6,
+    10,
+    15,
+    40
+   ],
+   "calls_sorted": true,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "extra_compare",
+   "line": 82,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    0,
+    2,
+    9,
+    12,
+    24,
+    35
+   ],
+   "calls_sorted": true,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_combos.py",
+   "function": "multi_card",
+   "line": 107,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    3,
+    5,
+    8,
+    10,
+    18,
+    45
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_isolate.py",
+   "function": "exp_H",
+   "line": 32,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    1,
+    9,
+    10,
+    15,
+    35
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "exp_pairs.py",
+   "function": "_single_state_yield",
+   "line": 7,
+   "keyword": "route_yield",
+   "category": "手工终场等级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "exp_search_scan.py",
+   "function": "run",
+   "line": 49,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [
+    1
+   ],
+   "calls_sorted": false,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "experiments.py",
+   "function": "run_experiments",
+   "line": 9,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    1,
+    12,
+    18
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "explain.py",
+   "function": "explain",
+   "line": 14,
+   "keyword": "core_relevance",
+   "category": "同系列优先分",
+   "constants": [
+    1,
+    5
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward.py",
+   "function": "normal_summon",
+   "line": 35,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [
+    0,
+    1
+   ],
+   "calls_sorted": false,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "forward.py",
+   "function": "expand",
+   "line": 107,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [
+    0
+   ],
+   "calls_sorted": true,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "forward_cost_util.py",
+   "function": "_pick_from_zone",
+   "line": 15,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_costs.py",
+   "function": "_pay_one",
+   "line": 22,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6,
+    8,
+    2000
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_extra.py",
+   "function": "_extra_targets",
+   "line": 40,
+   "keyword": "useful_score",
+   "category": "人工卡片价值分",
+   "constants": [
+    0,
+    1,
+    2,
+    60
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_fusion.py",
+   "function": "fusion_apply",
+   "line": 8,
+   "keyword": "useful_score",
+   "category": "人工卡片价值分",
+   "constants": [
+    1,
+    6,
+    20,
+    32,
+    16384
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_move_common.py",
+   "function": "useful_score",
+   "line": 23,
+   "keyword": "useful_score",
+   "category": "人工卡片价值分",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_move_common.py",
+   "function": "candidate_targets",
+   "line": 48,
+   "keyword": "useful_score",
+   "category": "人工卡片价值分",
+   "constants": [
+    0,
+    2,
+    10
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "forward_move_ops.py",
+   "function": "_apply_move",
+   "line": 10,
+   "keyword": "target_cap",
+   "category": "候选截断",
+   "constants": [
+    0,
+    1,
+    3,
+    6,
+    8,
+    10,
+    12
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "forward_move_special.py",
+   "function": "special_moves",
+   "line": 8,
+   "keyword": "summon_cap",
+   "category": "特召候选截断",
+   "constants": [
+    0,
+    1,
+    8
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "generality.py",
+   "function": "analyze_target",
+   "line": 110,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    0,
+    1,
+    2,
+    8,
+    10,
+    30
+   ],
+   "calls_sorted": true,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "grow.py",
+   "function": "run_growth",
+   "line": 11,
+   "keyword": "target_cap",
+   "category": "候选截断",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    9,
+    10,
+    12,
+    15,
+    28,
+    40,
+    45,
+    55
+   ],
+   "calls_sorted": true,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "inspect.py",
+   "function": "main",
+   "line": 8,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    98567237
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "necessity.py",
+   "function": "_substitutes",
+   "line": 50,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [
+    4
+   ],
+   "calls_sorted": false,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "perf.py",
+   "function": "_summ_search",
+   "line": 9,
+   "keyword": "beam",
+   "category": "beam 截断",
+   "constants": [
+    0,
+    2
+   ],
+   "calls_sorted": false,
+   "class": "5_order_only"
+  },
+  {
+   "file": "perf.py",
+   "function": "_run_search",
+   "line": 25,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    8,
+    10,
+    30,
+    40
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "perf.py",
+   "function": "_best_provider",
+   "line": 32,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "perf.py",
+   "function": "ablations",
+   "line": 46,
+   "keyword": "best_provider",
+   "category": "提供者排序分",
+   "constants": [
+    1,
+    3,
+    10
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "perf.py",
+   "function": "index_metrics",
+   "line": 87,
+   "keyword": "beam",
+   "category": "beam 截断",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    30,
+    1000000.0
+   ],
+   "calls_sorted": false,
+   "class": "5_order_only"
+  },
+  {
+   "file": "perf.py",
+   "function": "determinism",
+   "line": 139,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    7,
+    25,
+    30
+   ],
+   "calls_sorted": false,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "perf.py",
+   "function": "run",
+   "line": 166,
+   "keyword": "beam",
+   "category": "beam 截断",
+   "constants": [
+    0,
+    4,
+    10,
+    30
+   ],
+   "calls_sorted": false,
+   "class": "5_order_only"
+  },
+  {
+   "file": "pool.py",
+   "function": "feat",
+   "line": 86,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    1,
+    4,
+    16384
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "pool.py",
+   "function": "build_index",
+   "line": 133,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    2
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "providers.py",
+   "function": "provider_summary",
+   "line": 13,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "providers.py",
+   "function": "_select_expand",
+   "line": 52,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    2,
+    6
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "providers.py",
+   "function": "derive_demands",
+   "line": 66,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    1,
+    2,
+    6,
+    40,
+    90
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "report_combos.py",
+   "function": "discovered_combos",
+   "line": 5,
+   "keyword": "core_relevance",
+   "category": "同系列优先分",
+   "constants": [
+    0,
+    1,
+    3
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "report_main.py",
+   "function": "compose",
+   "line": 10,
+   "keyword": "normal_summonable",
+   "category": "可通召标记",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    98567237
+   ],
+   "calls_sorted": false,
+   "class": "2_rule_value"
+  },
+  {
+   "file": "report_main_tail.py",
+   "function": "tail",
+   "line": 9,
+   "keyword": "useful_score",
+   "category": "人工卡片价值分",
+   "constants": [
+    0,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "report_perf.py",
+   "function": "search_performance",
+   "line": 73,
+   "keyword": "beam",
+   "category": "beam 截断",
+   "constants": [
+    0
+   ],
+   "calls_sorted": false,
+   "class": "5_order_only"
+  },
+  {
+   "file": "report_target.py",
+   "function": "target_semantics",
+   "line": 5,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "report_target.py",
+   "function": "recursive_discovery",
+   "line": 64,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    0,
+    20
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "report_utils.py",
+   "function": "route_line",
+   "line": 31,
+   "keyword": "core_relevance",
+   "category": "同系列优先分",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "run_all.py",
+   "function": "run_stage",
+   "line": 20,
+   "keyword": "time_limit",
+   "category": "时间预算",
+   "constants": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    10,
+    12,
+    20,
+    35,
+    40
+   ],
+   "calls_sorted": true,
+   "class": "4_search_budget"
+  },
+  {
+   "file": "search.py",
+   "function": "run_search",
+   "line": 28,
+   "keyword": "state_score",
+   "category": "人工状态分（场上/墓地/手牌加权）",
+   "constants": [
+    0,
+    1,
+    2,
+    3,
+    10,
+    30,
+    50,
+    60.0,
+    70,
+    120
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "search_route.py",
+   "function": "core_relevance",
+   "line": 79,
+   "keyword": "core_relevance",
+   "category": "同系列优先分",
+   "constants": [
+    0,
+    1,
+    2
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "search_route.py",
+   "function": "route_record",
+   "line": 91,
+   "keyword": "state_score",
+   "category": "人工状态分（场上/墓地/手牌加权）",
+   "constants": [
+    12
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "semantics_filter.py",
+   "function": "filter_match",
+   "line": 72,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [
+    8388608,
+    67108864
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "semantics_filter.py",
+   "function": "describe_filter",
+   "line": 89,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [
+    0
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "state.py",
+   "function": "_filter_subset",
+   "line": 19,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "target_semantics.py",
+   "function": "scan_search_targets",
+   "line": 43,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "target_semantics.py",
+   "function": "scan_full_pool",
+   "line": 77,
+   "keyword": "gy_actions",
+   "category": "墓地动作排序偏好",
+   "constants": [
+    20,
+    120
+   ],
+   "calls_sorted": true,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "filters.py",
+   "function": "match",
+   "line": 17,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [
+    0,
+    4,
+    16,
+    4095,
+    4096,
+    65535
+   ],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "filters.py",
+   "function": "describe",
+   "line": 85,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "filter_parse.py",
+   "function": "filter_from_spec",
+   "line": 93,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "filter_scan.py",
+   "function": "empty",
+   "line": 7,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  },
+  {
+   "file": "filter_scan.py",
+   "function": "is_empty",
+   "line": 20,
+   "keyword": "rank",
+   "category": "排名/阶级",
+   "constants": [],
+   "calls_sorted": false,
+   "class": "1_human_card_value"
+  }
+ ],
+ "formal_removed": {
+  "useful_score": "formal_patch sets to 0 and bypasses candidate_targets",
+  "candidate_signature_dedup": "bypassed: enumerate_targets keeps all",
+  "target_search_dump_summon_caps": "set to 10**9 in formal_opts",
+  "fusion_combo_extra_link_caps": "set to 10**9 in formal_opts",
+  "apply_moves_16_caps": "formal_apply.apply_moves_full has no cap",
+  "pick_from_zone_gy_pref": "formal_patch installs cid-order picker",
+  "state_score_beam_order": "formal_search uses fair round-robin and resource-lexicographic ordering only"
+ },
+ "formal_caps": {
+  "search_cap": 1000000000,
+  "target_cap": 1000000000,
+  "dump_cap": 1000000000,
+  "summon_cap": 1000000000,
+  "discard_choice_cap": 1000000000,
+  "fusion_target_cap": 1000000000,
+  "fusion_result_cap": 1000000000,
+  "combo_cap": 1000000000,
+  "extra_link_cap": 1000000000,
+  "move_result_cap": 1000000000,
+  "move_branch_cap": 1000000000,
+  "cost_option_cap": 1000000000,
+  "cost_choice_cap": 1000000000
+ }
+}

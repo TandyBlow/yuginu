@@ -1,0 +1,1510 @@
+{
+ "named": [
+  {
+   "target": 81439173,
+   "name": "愚蠢的埋葬",
+   "semantics": {
+    "cid": 81439173,
+    "name": "愚蠢的埋葬",
+    "desc": "①：从卡组把1只怪兽送去墓地。",
+    "type": 2,
+    "attr": 0,
+    "race": 0,
+    "setcodes": [],
+    "n_actions": 1,
+    "ops": [
+     "send_to_grave"
+    ],
+    "zones": [
+     "HAND",
+     "SZONE"
+    ],
+    "triggers": [],
+    "opponent_clause": false,
+    "unmodeled": [],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 300,
+    "visited": 2047,
+    "dedup_merges": 0,
+    "pruned_beam": 1687,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 6,
+      "kept": 6,
+      "visited_total": 7,
+      "level_seconds": 0.322,
+      "new_cap_signatures": 6,
+      "score_max": 8.75
+     },
+     {
+      "depth": 2,
+      "children": 14,
+      "kept": 14,
+      "visited_total": 21,
+      "level_seconds": 0.781,
+      "new_cap_signatures": 14,
+      "score_max": 14.5
+     },
+     {
+      "depth": 3,
+      "children": 10,
+      "kept": 10,
+      "visited_total": 31,
+      "level_seconds": 0.021,
+      "new_cap_signatures": 9,
+      "score_max": 26.25
+     },
+     {
+      "depth": 4,
+      "children": 29,
+      "kept": 29,
+      "visited_total": 60,
+      "level_seconds": 0.376,
+      "new_cap_signatures": 26,
+      "score_max": 36.0
+     },
+     {
+      "depth": 5,
+      "children": 133,
+      "kept": 60,
+      "visited_total": 193,
+      "level_seconds": 0.156,
+      "new_cap_signatures": 50,
+      "score_max": 41.75
+     },
+     {
+      "depth": 6,
+      "children": 156,
+      "kept": 60,
+      "visited_total": 349,
+      "level_seconds": 0.983,
+      "new_cap_signatures": 55,
+      "score_max": 53.5
+     },
+     {
+      "depth": 7,
+      "children": 360,
+      "kept": 60,
+      "visited_total": 709,
+      "level_seconds": 1.884,
+      "new_cap_signatures": 55,
+      "score_max": 58.25
+     },
+     {
+      "depth": 8,
+      "children": 750,
+      "kept": 60,
+      "visited_total": 1459,
+      "level_seconds": 1.148,
+      "new_cap_signatures": 54,
+      "score_max": 67.0
+     },
+     {
+      "depth": 9,
+      "children": 588,
+      "kept": 60,
+      "visited_total": 2047,
+      "level_seconds": 1.052,
+      "new_cap_signatures": 51,
+      "score_max": 77.75
+     }
+    ],
+    "stop_reason": "depth",
+    "seconds": 6.73,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.32
+   },
+   "n_routes": 30,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 6,
+   "auto_extra_routes": 30,
+   "layers": {
+    "layer1_direct": [
+     146746,
+     293542,
+     2772337,
+     2772338
+    ],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [
+     1061200,
+     2144946,
+     4914353,
+     6821579,
+     12450071,
+     12931061,
+     15123983,
+     15240238,
+     16968936,
+     22125101,
+     22423493,
+     23361526,
+     25200959,
+     25919316,
+     26577155,
+     28273805,
+     29071332,
+     30348744,
+     30607616,
+     30674956,
+     36668118,
+     37337327,
+     39271553,
+     39838559,
+     41999284,
+     46057733,
+     47158777,
+     47759571,
+     50588353,
+     58036229,
+     58901502,
+     63013339,
+     64910482,
+     67288539,
+     73309655,
+     73539069,
+     81439173,
+     97520532
+    ],
+    "counts": {
+     "l1": 4,
+     "l2": 0,
+     "l3": 38
+    }
+   },
+   "n_components": 42,
+   "components": [
+    146746,
+    293542,
+    1061200,
+    2144946,
+    2772337,
+    2772338,
+    4914353,
+    6821579,
+    12450071,
+    12931061,
+    15123983,
+    15240238,
+    16968936,
+    22125101,
+    22423493,
+    23361526,
+    25200959,
+    25919316,
+    26577155,
+    28273805,
+    29071332,
+    30348744,
+    30607616,
+    30674956,
+    36668118,
+    37337327,
+    39271553,
+    39838559,
+    41999284,
+    46057733,
+    47158777,
+    47759571,
+    50588353,
+    58036229,
+    58901502,
+    63013339,
+    64910482,
+    67288539,
+    73309655,
+    73539069,
+    81439173,
+    97520532
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-f18d0ae8dcd9",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "normal_summon",
+       "card": 64910482
+      },
+      "available": [
+       "summon:c32864:2:0",
+       "summon:c487395:2:1",
+       "summon:c549481:2:2",
+       "summon:c732302:2:3",
+       "mset:c32864:2:0",
+       "mset:c487395:2:1",
+       "mset:c549481:2:2",
+       "mset:c732302:2:3",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_50588353": false,
+        "field_73539069": false,
+        "hand_36668118": false,
+        "grave_293542": true,
+        "grave_81439173": true,
+        "grave_64910482": false,
+        "grave_30348744": false,
+        "grave_26577155": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "normal_summon",
+         "card": 64910482
+        },
+        "available": [
+         "summon:c32864:2:0",
+         "summon:c487395:2:1",
+         "summon:c549481:2:2",
+         "summon:c732302:2:3",
+         "mset:c32864:2:0",
+         "mset:c487395:2:1",
+         "mset:c549481:2:2",
+         "mset:c732302:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 7,
+       "seconds": 0.509
+      },
+      {
+       "variant": 0,
+       "option_mode": "last",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_50588353": false,
+        "field_73539069": false,
+        "hand_36668118": false,
+        "grave_293542": true,
+        "grave_81439173": true,
+        "grave_64910482": false,
+        "grave_30348744": false,
+        "grave_26577155": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "normal_summon",
+         "card": 64910482
+        },
+        "available": [
+         "summon:c32864:2:0",
+         "summon:c487395:2:1",
+         "summon:c549481:2:2",
+         "summon:c732302:2:3",
+         "mset:c32864:2:0",
+         "mset:c487395:2:1",
+         "mset:c549481:2:2",
+         "mset:c732302:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 7,
+       "seconds": 0.647
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_50588353": false,
+        "field_73539069": false,
+        "hand_36668118": false,
+        "grave_293542": true,
+        "grave_81439173": true,
+        "grave_64910482": false,
+        "grave_30348744": false,
+        "grave_26577155": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "normal_summon",
+         "card": 64910482
+        },
+        "available": [
+         "summon:c487395:2:0",
+         "summon:c549481:2:1",
+         "summon:c732302:2:2",
+         "summon:c756652:2:3",
+         "mset:c487395:2:0",
+         "mset:c549481:2:1",
+         "mset:c732302:2:2",
+         "mset:c756652:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 7,
+       "seconds": 0.144
+      },
+      {
+       "variant": 1,
+       "option_mode": "last",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_50588353": false,
+        "field_73539069": false,
+        "hand_36668118": false,
+        "grave_293542": true,
+        "grave_81439173": true,
+        "grave_64910482": false,
+        "grave_30348744": false,
+        "grave_26577155": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "normal_summon",
+         "card": 64910482
+        },
+        "available": [
+         "summon:c487395:2:0",
+         "summon:c549481:2:1",
+         "summon:c732302:2:2",
+         "summon:c756652:2:3",
+         "mset:c487395:2:0",
+         "mset:c549481:2:1",
+         "mset:c732302:2:2",
+         "mset:c756652:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 7,
+       "seconds": 0.261
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [],
+   "stop_reason": "depth",
+   "seconds": 7.89,
+   "label": "愚蠢的埋葬"
+  },
+  {
+   "target": 36521307,
+   "name": "斩机 圆武",
+   "semantics": {
+    "cid": 36521307,
+    "name": "斩机 圆武",
+    "desc": "这个卡名的①②的效果1回合各能使用1次。\r\n①：从卡组把「斩机 圆武」以外的1只「斩机」怪兽送去墓地才能发动。这张卡从手卡特殊召唤。这个效果的发动后，直到回合结束时自己只能用1只怪兽攻击。\r\n②：这张卡在怪兽区域存在的状态，自己场上有「斩机」怪兽召唤·特殊召唤的场合才能发动。从卡组把1张「斩机」魔法·陷阱卡加入手卡。",
+    "type": 33,
+    "attr": 16,
+    "race": 16777216,
+    "setcodes": [
+     306
+    ],
+    "n_actions": 3,
+    "ops": [
+     "search",
+     "summon_self"
+    ],
+    "zones": [
+     "HAND",
+     "MZONE"
+    ],
+    "triggers": [
+     "summon"
+    ],
+    "opponent_clause": false,
+    "unmodeled": [],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 326,
+    "visited": 13664,
+    "dedup_merges": 0,
+    "pruned_beam": 13264,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 4,
+      "kept": 4,
+      "visited_total": 5,
+      "level_seconds": 0.045,
+      "new_cap_signatures": 3,
+      "score_max": 23.75
+     },
+     {
+      "depth": 2,
+      "children": 49,
+      "kept": 35,
+      "visited_total": 54,
+      "level_seconds": 0.253,
+      "new_cap_signatures": 25,
+      "score_max": 34.5
+     },
+     {
+      "depth": 3,
+      "children": 316,
+      "kept": 60,
+      "visited_total": 370,
+      "level_seconds": 0.673,
+      "new_cap_signatures": 41,
+      "score_max": 41.25
+     },
+     {
+      "depth": 4,
+      "children": 3919,
+      "kept": 60,
+      "visited_total": 4289,
+      "level_seconds": 2.082,
+      "new_cap_signatures": 48,
+      "score_max": 58.0
+     },
+     {
+      "depth": 5,
+      "children": 1390,
+      "kept": 60,
+      "visited_total": 5679,
+      "level_seconds": 0.81,
+      "new_cap_signatures": 44,
+      "score_max": 69.75
+     },
+     {
+      "depth": 6,
+      "children": 5117,
+      "kept": 60,
+      "visited_total": 10796,
+      "level_seconds": 2.209,
+      "new_cap_signatures": 47,
+      "score_max": 69.5
+     },
+     {
+      "depth": 7,
+      "children": 2683,
+      "kept": 60,
+      "visited_total": 13479,
+      "level_seconds": 3.043,
+      "new_cap_signatures": 53,
+      "score_max": 82.25
+     },
+     {
+      "depth": 8,
+      "children": 185,
+      "kept": 60,
+      "visited_total": 13664,
+      "level_seconds": 1.065,
+      "new_cap_signatures": 60,
+      "score_max": 87.0
+     }
+    ],
+    "stop_reason": "time_budget",
+    "seconds": 10.19,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.04
+   },
+   "n_routes": 30,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 6,
+   "auto_extra_routes": 30,
+   "layers": {
+    "layer1_direct": [
+     14025912
+    ],
+    "layer2_same_theme": [
+     15248594,
+     27182739,
+     36521307
+    ],
+    "layer3_cross_theme": [
+     1295111,
+     3322931,
+     3486020,
+     4478086,
+     4914353,
+     9348522,
+     9753964,
+     10515412,
+     11674673,
+     12450071,
+     14812471,
+     19048328,
+     22125101,
+     25919316,
+     47158777,
+     47759571,
+     48815792,
+     50588353,
+     51476410,
+     52698008,
+     63013339,
+     63265554,
+     66698383,
+     69191257,
+     74163487,
+     75676192,
+     77656797,
+     80040886,
+     84121193,
+     87188910,
+     92519087,
+     97677329
+    ],
+    "counts": {
+     "l1": 1,
+     "l2": 3,
+     "l3": 32
+    }
+   },
+   "n_components": 36,
+   "components": [
+    1295111,
+    3322931,
+    3486020,
+    4478086,
+    4914353,
+    9348522,
+    9753964,
+    10515412,
+    11674673,
+    12450071,
+    14025912,
+    14812471,
+    15248594,
+    19048328,
+    22125101,
+    25919316,
+    27182739,
+    36521307,
+    47158777,
+    47759571,
+    48815792,
+    50588353,
+    51476410,
+    52698008,
+    63013339,
+    63265554,
+    66698383,
+    69191257,
+    74163487,
+    75676192,
+    77656797,
+    80040886,
+    84121193,
+    87188910,
+    92519087,
+    97677329
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-028273d70e66",
+     "ok": false,
+     "mismatch": {
+      "reason": "plan_step_not_offered",
+      "prompt": "SELECT_IDLECMD",
+      "player": 0,
+      "note": "plan_step_not_offered",
+      "step": {
+       "op": "activate",
+       "card": 14025912,
+       "effect": "e1",
+       "targets": [
+        36521307
+       ]
+      },
+      "available": [
+       "summon:c32864:2:0",
+       "summon:c487395:2:1",
+       "summon:c549481:2:2",
+       "summon:c732302:2:3",
+       "mset:c32864:2:0",
+       "mset:c487395:2:1",
+       "mset:c549481:2:2",
+       "mset:c732302:2:3",
+       "to_ep",
+       "shuffle_hand"
+      ]
+     },
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_63013339": false,
+        "hand_1295111": false,
+        "grave_14025912": false,
+        "grave_27182739": true,
+        "grave_36521307": true,
+        "grave_14812471": false,
+        "grave_15248594": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 14025912,
+         "effect": "e1",
+         "targets": [
+          36521307
+         ]
+        },
+        "available": [
+         "summon:c32864:2:0",
+         "summon:c487395:2:1",
+         "summon:c549481:2:2",
+         "summon:c732302:2:3",
+         "mset:c32864:2:0",
+         "mset:c487395:2:1",
+         "mset:c549481:2:2",
+         "mset:c732302:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 5,
+       "seconds": 0.132
+      },
+      {
+       "variant": 0,
+       "option_mode": "last",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_63013339": false,
+        "hand_1295111": false,
+        "grave_14025912": false,
+        "grave_27182739": true,
+        "grave_36521307": true,
+        "grave_14812471": false,
+        "grave_15248594": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 14025912,
+         "effect": "e1",
+         "targets": [
+          36521307
+         ]
+        },
+        "available": [
+         "summon:c32864:2:0",
+         "summon:c487395:2:1",
+         "summon:c549481:2:2",
+         "summon:c732302:2:3",
+         "mset:c32864:2:0",
+         "mset:c487395:2:1",
+         "mset:c549481:2:2",
+         "mset:c732302:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 5,
+       "seconds": 0.265
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_63013339": false,
+        "hand_1295111": false,
+        "grave_14025912": false,
+        "grave_27182739": true,
+        "grave_36521307": true,
+        "grave_14812471": false,
+        "grave_15248594": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 14025912,
+         "effect": "e1",
+         "targets": [
+          36521307
+         ]
+        },
+        "available": [
+         "summon:c487395:2:0",
+         "summon:c549481:2:1",
+         "summon:c732302:2:2",
+         "summon:c756652:2:3",
+         "mset:c487395:2:0",
+         "mset:c549481:2:1",
+         "mset:c732302:2:2",
+         "mset:c756652:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 5,
+       "seconds": 0.137
+      },
+      {
+       "variant": 1,
+       "option_mode": "last",
+       "ok": false,
+       "executed": false,
+       "checks": {
+        "field_63013339": false,
+        "hand_1295111": false,
+        "grave_14025912": false,
+        "grave_27182739": true,
+        "grave_36521307": true,
+        "grave_14812471": false,
+        "grave_15248594": false
+       },
+       "mismatch": {
+        "reason": "plan_step_not_offered",
+        "prompt": "SELECT_IDLECMD",
+        "player": 0,
+        "note": "plan_step_not_offered",
+        "step": {
+         "op": "activate",
+         "card": 14025912,
+         "effect": "e1",
+         "targets": [
+          36521307
+         ]
+        },
+        "available": [
+         "summon:c487395:2:0",
+         "summon:c549481:2:1",
+         "summon:c732302:2:2",
+         "summon:c756652:2:3",
+         "mset:c487395:2:0",
+         "mset:c549481:2:1",
+         "mset:c732302:2:2",
+         "mset:c756652:2:3",
+         "to_ep",
+         "shuffle_hand"
+        ]
+       },
+       "error": null,
+       "unclosed_steps": 5,
+       "seconds": 0.589
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [],
+   "stop_reason": "time_budget",
+   "seconds": 11.3,
+   "label": "斩机圆武"
+  },
+  {
+   "target": 9396662,
+   "name": "冰结界的镜魔师",
+   "semantics": {
+    "cid": 9396662,
+    "name": "冰结界的镜魔师",
+    "desc": "这个卡名的①②的效果1回合各能使用1次。\r\n①：把自己场上1只其他的效果怪兽解放才能发动。在自己场上把最多3只「冰结界衍生物」（水族·水·1星·攻/守0）特殊召唤，这张卡的等级上升那个数量的数值。这个回合，自己不是水属性同调怪兽不能从额外卡组特殊召唤。\r\n②：这张卡被送去墓地的场合才能发动。「冰结界的镜魔师」以外的自己的卡组·除外状态的1张「冰结界」卡加入手卡。",
+    "type": 4129,
+    "attr": 2,
+    "race": 64,
+    "setcodes": [
+     47
+    ],
+    "n_actions": 2,
+    "ops": [
+     "search",
+     "special_summon_other"
+    ],
+    "zones": [
+     "GRAVE",
+     "MZONE"
+    ],
+    "triggers": [
+     "grave"
+    ],
+    "opponent_clause": false,
+    "unmodeled": [],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 2,
+    "visited": 2,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 1,
+      "kept": 1,
+      "visited_total": 2,
+      "level_seconds": 0.0,
+      "new_cap_signatures": 1,
+      "score_max": 15.75
+     }
+    ],
+    "stop_reason": "exhausted",
+    "seconds": 0.0,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.0
+   },
+   "n_routes": 1,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 2,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [
+     9396662
+    ],
+    "layer3_cross_theme": [],
+    "counts": {
+     "l1": 0,
+     "l2": 1,
+     "l3": 0
+    }
+   },
+   "n_components": 1,
+   "components": [
+    9396662
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-e6cf20f23bb0",
+     "ok": true,
+     "mismatch": null,
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_9396662": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.117
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_9396662": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.118
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.3,
+   "label": "冰结界的镜魔师"
+  },
+  {
+   "target": 36458063,
+   "name": "魔女的一击",
+   "semantics": {
+    "cid": 36458063,
+    "name": "魔女的一击",
+    "desc": "①：对方把怪兽的召唤·特殊召唤无效的场合或者对方把魔法·陷阱·怪兽的效果的发动无效的场合才能发动。对方的手卡·场上的卡全部破坏。",
+    "type": 4,
+    "attr": 0,
+    "race": 0,
+    "setcodes": [],
+    "n_actions": 3,
+    "ops": [
+     "destroy"
+    ],
+    "zones": [
+     "SZONE"
+    ],
+    "triggers": [
+     "event"
+    ],
+    "opponent_clause": true,
+    "unmodeled": [
+     "opponent_clause"
+    ],
+    "has_fusion_extra": false,
+    "external": true
+   },
+   "search_stats": {
+    "expanded": 1,
+    "visited": 1,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [],
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "route_classes": [],
+   "max_yield_tier": 0,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [],
+    "counts": {
+     "l1": 0,
+     "l2": 0,
+     "l3": 0
+    }
+   },
+   "n_components": 0,
+   "components": [],
+   "verified": [],
+   "useful_components": false,
+   "gaps": [
+    "opponent-event model missing",
+    "unmodeled: opponent_clause",
+    "no route found within search budget: exhausted",
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.0,
+   "label": "魔女的一击"
+  }
+ ],
+ "holdout": [
+  {
+   "target": 66413481,
+   "name": "炎王兽 夜叉",
+   "semantics": {
+    "cid": 66413481,
+    "name": "炎王兽 夜叉",
+    "desc": "这个卡名的②的效果1回合只能使用1次。\r\n①：自己场上的表侧表示的「炎王」怪兽被效果破坏的场合才能发动。这张卡从手卡特殊召唤。\r\n②：这张卡被破坏送去墓地的场合才能发动。自己的手卡·场上1张卡破坏。",
+    "type": 33,
+    "attr": 4,
+    "race": 32768,
+    "setcodes": [
+     4225
+    ],
+    "n_actions": 2,
+    "ops": [
+     "destroy",
+     "summon_self"
+    ],
+    "zones": [
+     "GRAVE",
+     "HAND"
+    ],
+    "triggers": [
+     "event",
+     "grave"
+    ],
+    "opponent_clause": false,
+    "unmodeled": [],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 2,
+    "visited": 2,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 1,
+      "kept": 1,
+      "visited_total": 2,
+      "level_seconds": 0.0,
+      "new_cap_signatures": 1,
+      "score_max": 13.75
+     }
+    ],
+    "stop_reason": "exhausted",
+    "seconds": 0.0,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.0
+   },
+   "n_routes": 1,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 2,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [
+     66413481
+    ],
+    "layer3_cross_theme": [],
+    "counts": {
+     "l1": 0,
+     "l2": 1,
+     "l3": 0
+    }
+   },
+   "n_components": 1,
+   "components": [
+    66413481
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-1825933aeb98",
+     "ok": true,
+     "mismatch": null,
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_66413481": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.12
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_66413481": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.119
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.24,
+   "label": "炎王兽 夜叉"
+  },
+  {
+   "target": 40012727,
+   "name": "爆裂斩",
+   "semantics": {
+    "cid": 40012727,
+    "name": "爆裂斩",
+    "desc": "自己场上有名字带有「/爆裂体」的怪兽表侧表示存在的场合才能发动。场上表侧表示存在的怪兽全部破坏。",
+    "type": 4,
+    "attr": 0,
+    "race": 0,
+    "setcodes": [],
+    "n_actions": 1,
+    "ops": [
+     "destroy"
+    ],
+    "zones": [
+     "SZONE"
+    ],
+    "triggers": [],
+    "opponent_clause": true,
+    "unmodeled": [
+     "opponent_clause"
+    ],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 1,
+    "visited": 1,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [],
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "route_classes": [],
+   "max_yield_tier": 0,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [],
+    "counts": {
+     "l1": 0,
+     "l2": 0,
+     "l3": 0
+    }
+   },
+   "n_components": 0,
+   "components": [],
+   "verified": [],
+   "useful_components": false,
+   "gaps": [
+    "opponent-event model missing",
+    "unmodeled: opponent_clause",
+    "no route found within search budget: exhausted",
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.02,
+   "label": "爆裂斩"
+  },
+  {
+   "target": 69846323,
+   "name": "贯通海鳝",
+   "semantics": {
+    "cid": 69846323,
+    "name": "贯通海鳝",
+    "desc": "1回合1次，自己的主要阶段时把这张卡以外的自己场上1只鱼族·海龙族·水族怪兽解放才能发动。这张卡的攻击力上升600。此外，这张卡向守备表示怪兽攻击时，若攻击力超过那个守备力，给与对方基本分那个数值的战斗伤害。",
+    "type": 33,
+    "attr": 2,
+    "race": 131072,
+    "setcodes": [],
+    "n_actions": 1,
+    "ops": [],
+    "zones": [
+     "MZONE"
+    ],
+    "triggers": [],
+    "opponent_clause": false,
+    "unmodeled": [],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 2,
+    "visited": 2,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 1,
+      "kept": 1,
+      "visited_total": 2,
+      "level_seconds": 0.0,
+      "new_cap_signatures": 1,
+      "score_max": 15.75
+     }
+    ],
+    "stop_reason": "exhausted",
+    "seconds": 0.0,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.0
+   },
+   "n_routes": 1,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 2,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [
+     69846323
+    ],
+    "counts": {
+     "l1": 0,
+     "l2": 0,
+     "l3": 1
+    }
+   },
+   "n_components": 1,
+   "components": [
+    69846323
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-a9befa3d6a94",
+     "ok": true,
+     "mismatch": null,
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_69846323": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.12
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_69846323": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.12
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.24,
+   "label": "贯通海鳝"
+  },
+  {
+   "target": 76520646,
+   "name": "无限暗魔",
+   "semantics": {
+    "cid": 76520646,
+    "name": "无限暗魔",
+    "desc": "这张卡在墓地或者场上表侧表示存在的场合，当作通常怪兽使用。场上表侧表示存在的这张卡可以作当成通常召唤使用的再度召唤，这张卡变成当作效果怪兽使用并得到以下效果。\r\n●这张卡的攻击宣言时，可以把对方场上存在的1只表侧表示怪兽的表示形式改变。",
+    "type": 2081,
+    "attr": 32,
+    "race": 8,
+    "setcodes": [],
+    "n_actions": 1,
+    "ops": [],
+    "zones": [
+     "MZONE"
+    ],
+    "triggers": [
+     "event"
+    ],
+    "opponent_clause": true,
+    "unmodeled": [
+     "IsCanChangePosition",
+     "opponent_clause"
+    ],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 2,
+    "visited": 2,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [
+     {
+      "depth": 1,
+      "children": 1,
+      "kept": 1,
+      "visited_total": 2,
+      "level_seconds": 0.0,
+      "new_cap_signatures": 1,
+      "score_max": 13.75
+     }
+    ],
+    "stop_reason": "exhausted",
+    "seconds": 0.0,
+    "first_route_depth": 1,
+    "first_route_seconds": 0.0
+   },
+   "n_routes": 1,
+   "route_classes": [
+    "single"
+   ],
+   "max_yield_tier": 2,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [
+     76520646
+    ],
+    "counts": {
+     "l1": 0,
+     "l2": 0,
+     "l3": 1
+    }
+   },
+   "n_components": 1,
+   "components": [
+    76520646
+   ],
+   "verified": [
+    {
+     "route_id": "r2510-4c4fd20f008c",
+     "ok": true,
+     "mismatch": null,
+     "attempts": [
+      {
+       "variant": 0,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_76520646": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.119
+      },
+      {
+       "variant": 1,
+       "option_mode": "first",
+       "ok": true,
+       "executed": true,
+       "checks": {
+        "field_76520646": true
+       },
+       "mismatch": null,
+       "error": null,
+       "unclosed_steps": 0,
+       "seconds": 0.115
+      }
+     ]
+    }
+   ],
+   "useful_components": true,
+   "gaps": [
+    "opponent-event model missing",
+    "unmodeled: IsCanChangePosition,opponent_clause",
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.24,
+   "label": "无限暗魔"
+  },
+  {
+   "target": 53276089,
+   "name": "雷火沸动质量驱动器",
+   "semantics": {
+    "cid": 53276089,
+    "name": "雷火沸动质量驱动器",
+    "desc": "这个卡名的①②的效果1回合各能使用1次。\r\n①：这个回合中，以下效果适用。那之后，可以把这张卡作为自己场上的4阶超量怪兽的超量素材。\r\n●自己场上的「雷火沸动」怪兽的攻击力上升1000。\r\n②：这张卡从场上以外送去墓地的场合，以对方墓地1张卡为对象才能发动。那张卡除外。",
+    "type": 4,
+    "attr": 0,
+    "race": 0,
+    "setcodes": [
+     446
+    ],
+    "n_actions": 2,
+    "ops": [
+     "banish"
+    ],
+    "zones": [
+     "GRAVE",
+     "SZONE"
+    ],
+    "triggers": [
+     "grave"
+    ],
+    "opponent_clause": true,
+    "unmodeled": [
+     "opponent_clause",
+     "v2_approximation"
+    ],
+    "has_fusion_extra": false,
+    "external": false
+   },
+   "search_stats": {
+    "expanded": 1,
+    "visited": 1,
+    "dedup_merges": 0,
+    "pruned_beam": 0,
+    "levels": [],
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "n_routes": 0,
+   "route_classes": [],
+   "max_yield_tier": 0,
+   "auto_extra_routes": 0,
+   "layers": {
+    "layer1_direct": [],
+    "layer2_same_theme": [],
+    "layer3_cross_theme": [],
+    "counts": {
+     "l1": 0,
+     "l2": 0,
+     "l3": 0
+    }
+   },
+   "n_components": 0,
+   "components": [],
+   "verified": [],
+   "useful_components": false,
+   "gaps": [
+    "opponent-event model missing",
+    "unmodeled: opponent_clause,v2_approximation",
+    "no route found within search budget: exhausted",
+    "no auto extra-deck route"
+   ],
+   "stop_reason": "exhausted",
+   "seconds": 0.01,
+   "label": "雷火沸动质量驱动器"
+  }
+ ],
+ "notes": [
+  "随机抽卡种子固定 2510，从 full pool 主卡组无放回抽 5 张",
+  "魔女的一击依赖对手事件，当前模型仅识别为缺失能力"
+ ]
+}

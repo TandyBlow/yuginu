@@ -1,0 +1,646 @@
+{
+ "route_id": "r25101-c4908f9f4d36",
+ "experiment": "lurrie_route",
+ "target": 98567237,
+ "route_class": "single",
+ "opening_requirements": [
+  {
+   "slot": 0,
+   "card": 98567237,
+   "filter": {},
+   "filter_desc": "任意卡",
+   "role": "target",
+   "reason": "目标卡「刻魔的咏圣」",
+   "spent": false
+  }
+ ],
+ "steps": [
+  {
+   "op": "activate",
+   "card": 98567237,
+   "card_name": "刻魔的咏圣",
+   "effect": "e1",
+   "search": [
+    97651498
+   ],
+   "search_names": [
+    "魔轰神 路里"
+   ],
+   "discard": [
+    97651498
+   ],
+   "discard_names": [
+    "魔轰神 路里"
+   ],
+   "source_zone": "HAND"
+  },
+  {
+   "op": "trigger",
+   "card": 97651498,
+   "card_name": "魔轰神 路里",
+   "effect": "e1",
+   "source_zone": "GRAVE",
+   "trigger_event": {
+    "kind": "TO_GRAVE",
+    "cid": 97651498,
+    "from_zone": "HAND",
+    "to_zone": "GRAVE"
+   }
+  },
+  {
+   "op": "link_summon",
+   "card": 2463794,
+   "card_name": "刻魔的镇魂棺",
+   "effect": null,
+   "materials": [
+    97651498
+   ],
+   "materials_names": [
+    "魔轰神 路里"
+   ],
+   "target": 2463794,
+   "target_name": "刻魔的镇魂棺",
+   "material_slots": [
+    null
+   ]
+  },
+  {
+   "op": "activate",
+   "card": 2463794,
+   "card_name": "刻魔的镇魂棺",
+   "effect": "e1",
+   "targets": [
+    28803166
+   ],
+   "targets_names": [
+    "红泪之魔 落泪"
+   ],
+   "source_zone": "MZONE"
+  },
+  {
+   "op": "trigger",
+   "card": 28803166,
+   "card_name": "红泪之魔 落泪",
+   "effect": "e1",
+   "targets": [
+    60764609
+   ],
+   "targets_names": [
+    "刻印群魔的刻魔锻冶师"
+   ],
+   "source_zone": "MZONE",
+   "trigger_event": {
+    "kind": "SPSUMMON_SUCCESS",
+    "cid": 28803166,
+    "from_zone": "DECK",
+    "to_zone": "FIELD"
+   }
+  },
+  {
+   "op": "activate",
+   "card": 60764609,
+   "card_name": "刻印群魔的刻魔锻冶师",
+   "effect": "e3",
+   "source_zone": "GRAVE",
+   "costs": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺",
+     "zone": "GRAVE",
+     "slot": null
+    }
+   ]
+  },
+  {
+   "op": "link_summon",
+   "card": 49867899,
+   "card_name": "刻魔的大圣棺",
+   "effect": null,
+   "materials": [
+    28803166,
+    60764609
+   ],
+   "materials_names": [
+    "红泪之魔 落泪",
+    "刻印群魔的刻魔锻冶师"
+   ],
+   "target": 49867899,
+   "target_name": "刻魔的大圣棺",
+   "material_slots": [
+    null,
+    null
+   ]
+  },
+  {
+   "op": "activate",
+   "card": 49867899,
+   "card_name": "刻魔的大圣棺",
+   "effect": "e1",
+   "materials": [
+    97651498,
+    60764609
+   ],
+   "materials_names": [
+    "魔轰神 路里",
+    "刻印群魔的刻魔锻冶师"
+   ],
+   "target": 28143384,
+   "target_name": "大气吸收者",
+   "material_slots": [
+    null,
+    null
+   ],
+   "source_zone": "MZONE",
+   "material_zones": [
+    "grave",
+    "grave"
+   ]
+  },
+  {
+   "op": "trigger",
+   "card": 28143384,
+   "card_name": "大气吸收者",
+   "effect": "e1",
+   "targets": [
+    19000848
+   ],
+   "targets_names": [
+    "夜明之光 布幽"
+   ],
+   "source_zone": "MZONE",
+   "trigger_event": {
+    "kind": "SPSUMMON_SUCCESS",
+    "cid": 28143384,
+    "from_zone": "EXTRA",
+    "to_zone": "FIELD"
+   }
+  },
+  {
+   "op": "activate",
+   "card": 19000848,
+   "card_name": "夜明之光 布幽",
+   "effect": "e2",
+   "search": [
+    71593652
+   ],
+   "search_names": [
+    "天国之乱"
+   ],
+   "source_zone": "GRAVE"
+  }
+ ],
+ "narration": [
+  "1. 刻魔的咏圣 发动 e1，检索 魔轰神 路里，丢弃 魔轰神 路里",
+  "2. 魔轰神 路里 发动 e1",
+  "3. link召唤 刻魔的镇魂棺（素材：魔轰神 路里）",
+  "4. 刻魔的镇魂棺 发动 e1，选择 红泪之魔 落泪",
+  "5. 红泪之魔 落泪 发动 e1，选择 刻印群魔的刻魔锻冶师",
+  "6. 刻印群魔的刻魔锻冶师 发动 e3",
+  "7. link召唤 刻魔的大圣棺（素材：红泪之魔 落泪、刻印群魔的刻魔锻冶师）",
+  "8. 刻魔的大圣棺 发动 e1，融合召唤 大气吸收者（素材：魔轰神 路里、刻印群魔的刻魔锻冶师）",
+  "9. 大气吸收者 发动 e1，选择 夜明之光 布幽",
+  "10. 夜明之光 布幽 发动 e2，检索 天国之乱"
+ ],
+ "final_zones": {
+  "hand": {
+   "71593652": 1
+  },
+  "field": {
+   "49867899": 1,
+   "28143384": 1
+  },
+  "grave": {
+   "98567237": 1,
+   "28803166": 1,
+   "19000848": 1
+  },
+  "banished": {},
+  "szone": {}
+ },
+ "deck_req": {
+  "97651498": 1,
+  "28803166": 1,
+  "60764609": 1,
+  "19000848": 1,
+  "71593652": 1
+ },
+ "deck_roles": {
+  "97651498": [
+   {
+    "role": "search_target",
+    "reason": "刻魔的咏圣 检索/加入手卡"
+   }
+  ],
+  "28803166": [
+   {
+    "role": "summon_target",
+    "reason": "刻魔的镇魂棺 从卡组特殊召唤"
+   }
+  ],
+  "60764609": [
+   {
+    "role": "dump_target",
+    "reason": "红泪之魔 落泪 从卡组送去墓地"
+   }
+  ],
+  "19000848": [
+   {
+    "role": "dump_target",
+    "reason": "大气吸收者 从卡组送去墓地"
+   }
+  ],
+  "71593652": [
+   {
+    "role": "search_target",
+    "reason": "夜明之光 布幽 检索/加入手卡"
+   }
+  ]
+ },
+ "extra_req": {
+  "2463794": 1,
+  "49867899": 1,
+  "28143384": 1
+ },
+ "extra_roles": {
+  "2463794": [
+   {
+    "role": "extra_summon",
+    "reason": "link召唤 刻魔的镇魂棺"
+   }
+  ],
+  "49867899": [
+   {
+    "role": "extra_summon",
+    "reason": "link召唤 刻魔的大圣棺"
+   }
+  ],
+  "28143384": [
+   {
+    "role": "fusion_target",
+    "reason": "刻魔的大圣棺 融合召唤"
+   }
+  ]
+ },
+ "capabilities": {
+  "field": [
+   {
+    "cid": 28143384,
+    "name": "大气吸收者",
+    "count": 1,
+    "extra": true,
+    "roles": [
+     "active",
+     "dump",
+     "extra_body",
+     "summon",
+     "trigger"
+    ]
+   },
+   {
+    "cid": 49867899,
+    "name": "刻魔的大圣棺",
+    "count": 1,
+    "extra": true,
+    "roles": [
+     "active",
+     "dump",
+     "extra_body",
+     "fusion"
+    ]
+   }
+  ],
+  "hand": [
+   {
+    "cid": 71593652,
+    "name": "天国之乱",
+    "count": 1,
+    "roles": [
+     "active",
+     "fusion",
+     "removal",
+     "summon"
+    ]
+   }
+  ],
+  "grave": [
+   {
+    "cid": 19000848,
+    "name": "夜明之光 布幽",
+    "count": 1,
+    "roles": [
+     "grave_trigger",
+     "search",
+     "trigger"
+    ]
+   },
+   {
+    "cid": 28803166,
+    "name": "红泪之魔 落泪",
+    "count": 1,
+    "roles": [
+     "active",
+     "dump",
+     "removal",
+     "summon",
+     "trigger"
+    ]
+   },
+   {
+    "cid": 98567237,
+    "name": "刻魔的咏圣",
+    "count": 1,
+    "roles": [
+     "active",
+     "fusion"
+    ]
+   }
+  ],
+  "field_count": 2,
+  "hand_count": 1,
+  "grave_count": 3,
+  "normal_used": false,
+  "opening_slots": 1,
+  "extra_req": {
+   "2463794": 1,
+   "49867899": 1,
+   "28143384": 1
+  },
+  "deck_req": {
+   "97651498": 1,
+   "28803166": 1,
+   "60764609": 1,
+   "19000848": 1,
+   "71593652": 1
+  },
+  "locks": [],
+  "has_field_effect": true,
+  "has_extra_body": true,
+  "extra_summons": [
+   2463794,
+   49867899
+  ]
+ },
+ "resource_vector": {
+  "opening_slots": 1,
+  "extra_opening_slots": 0,
+  "typed_slots": 0,
+  "normal_used": false,
+  "normal_summon_count": 0,
+  "discard_count": 1,
+  "deck_component_cards": 5,
+  "deck_component_distinct": 5,
+  "extra_component_distinct": 3,
+  "hand_remaining": 1,
+  "field_count": 2,
+  "grave_count": 3,
+  "banished_count": 0,
+  "lock_count": 0,
+  "external_steps": 0
+ },
+ "capability_predicates": [
+  "discarded:97651498",
+  "effect:19000848:e2",
+  "effect:2463794:e1",
+  "effect:28143384:e1",
+  "effect:28803166:e1",
+  "effect:49867899:e1",
+  "effect:60764609:e3",
+  "effect:97651498:e1",
+  "effect:98567237:e1",
+  "extra_req:2463794",
+  "extra_req:28143384",
+  "extra_req:49867899",
+  "field:28143384",
+  "field:49867899",
+  "grave:19000848",
+  "grave:28803166",
+  "grave:98567237",
+  "hand:71593652",
+  "normal_available",
+  "searched:71593652",
+  "searched:97651498",
+  "summoned:2463794",
+  "summoned:49867899"
+ ],
+ "depth": 10,
+ "normal_used": false,
+ "locks": [],
+ "external": [],
+ "notes": [],
+ "reasons": [],
+ "trace": [
+  {
+   "kind": "opening_slot",
+   "slot": 0,
+   "cid": 98567237,
+   "filter": {},
+   "role": "target",
+   "reason": "目标卡「刻魔的咏圣」"
+  },
+  {
+   "kind": "extra",
+   "op": "link",
+   "target": 2463794,
+   "materials": [
+    97651498
+   ]
+  },
+  {
+   "kind": "extra",
+   "op": "link",
+   "target": 49867899,
+   "materials": [
+    28803166,
+    60764609
+   ]
+  }
+ ],
+ "snapshots": [
+  {
+   "step": 1,
+   "op": "activate",
+   "card": 98567237,
+   "hand": {},
+   "field": {},
+   "grave": {
+    "97651498": 1,
+    "98567237": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 2,
+   "op": "trigger",
+   "card": 97651498,
+   "hand": {},
+   "field": {
+    "97651498": 1
+   },
+   "grave": {
+    "98567237": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 3,
+   "op": "link_summon",
+   "card": 2463794,
+   "hand": {},
+   "field": {
+    "2463794": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "97651498": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 4,
+   "op": "activate",
+   "card": 2463794,
+   "hand": {},
+   "field": {
+    "28803166": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "97651498": 1,
+    "2463794": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 5,
+   "op": "trigger",
+   "card": 28803166,
+   "hand": {},
+   "field": {
+    "28803166": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "97651498": 1,
+    "2463794": 1,
+    "60764609": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 6,
+   "op": "activate",
+   "card": 60764609,
+   "hand": {},
+   "field": {
+    "28803166": 1,
+    "60764609": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "97651498": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 7,
+   "op": "link_summon",
+   "card": 49867899,
+   "hand": {},
+   "field": {
+    "49867899": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "97651498": 1,
+    "28803166": 1,
+    "60764609": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 8,
+   "op": "activate",
+   "card": 49867899,
+   "hand": {},
+   "field": {
+    "49867899": 1,
+    "28143384": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "28803166": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 9,
+   "op": "trigger",
+   "card": 28143384,
+   "hand": {},
+   "field": {
+    "49867899": 1,
+    "28143384": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "28803166": 1,
+    "19000848": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  },
+  {
+   "step": 10,
+   "op": "activate",
+   "card": 19000848,
+   "hand": {
+    "71593652": 1
+   },
+   "field": {
+    "49867899": 1,
+    "28143384": 1
+   },
+   "grave": {
+    "98567237": 1,
+    "28803166": 1,
+    "19000848": 1
+   },
+   "banished": {},
+   "szone": {},
+   "normal_used": false,
+   "locks": []
+  }
+ ],
+ "goal_met": false,
+ "status": "VERIFIED",
+ "search_opts": {},
+ "engine_verify": {
+  "ok": true
+ }
+}
