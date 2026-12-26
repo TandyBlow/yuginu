@@ -1,7 +1,7 @@
 """Main zone move branches for forward actions."""
 from experiments.circular_v2.r251 import cards as C
 
-from . import semantics as SM, state as ST
+from . import equip as EQ, semantics as SM, state as ST
 from .forward_move_common import (_add_event, _concrete_hand_choices,
                                   candidate_targets, useful_score)
 from .forward_move_special import special_moves
@@ -15,6 +15,28 @@ def _apply_move(st, step, mv, pool, cid, act, opts):
     selfmv = bool(mv.get("self"))
     src = ST.ZONE_NAMES.get(str(step.get("source_zone") or "").upper(),
                             str(step.get("source_zone") or "").lower())
+    if op == "equip_self":
+        tgts = [v for k, v in ST.matching_in(st, "field", flt or {})
+                if k == "cid"]
+        zones = ([ST.ZONE_NAMES.get(z, z.lower()) for z in frm] if frm
+                 else [src])
+        zones = [z for z in zones if z in ST.ZONES] or ["field"]
+        for t in tgts[:opts.get("target_cap", 10)]:
+            for z in zones:
+                if ST.count_matching(st, z, cid=cid) <= 0:
+                    continue
+                ns = ST.clone(st)
+                ST.consume(ns, z, cid, 1)
+                ns["szone"][int(cid)] += 1
+                ns["flags"].setdefault("equips", []).append(
+                    {"equip": int(cid), "target": int(t), "from": z.upper()})
+                st2 = dict(step)
+                st2["targets"] = list(step.get("targets") or []) + [t]
+                _add_event(ns, "EQUIPPED", cid=cid, frm=z.upper(),
+                           to="SZONE", source=cid)
+                yield ns, st2
+                break
+        return
     if op in ("search", "to_hand") and "DECK" in frm:
         res = candidate_targets(pool, flt, st, opts, cap=opts.get("search_cap", 12))
         for t in res["chosen"]:
@@ -147,9 +169,19 @@ def _apply_move(st, step, mv, pool, cid, act, opts):
             if op == "banish":
                 ns["banished"][t["cid"]] += 1
             elif op == "to_hand":
-                ns["hand"][t["cid"]] += 1
+                if C.is_extra(t["cid"]):
+                    if int(ns["extra_req"].get(t["cid"], 0)) > 0:
+                        ns["extra_req"][t["cid"]] -= 1
+                        if ns["extra_req"][t["cid"]] <= 0:
+                            del ns["extra_req"][t["cid"]]
+                else:
+                    ns["hand"][t["cid"]] += 1
             elif op == "to_deck":
-                pass
+                if C.is_extra(t["cid"]) and \
+                        int(ns["extra_req"].get(t["cid"], 0)) > 0:
+                    ns["extra_req"][t["cid"]] -= 1
+                    if ns["extra_req"][t["cid"]] <= 0:
+                        del ns["extra_req"][t["cid"]]
             else:
                 ns["grave"][t["cid"]] += 1
             st2 = dict(step)

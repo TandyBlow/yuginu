@@ -17,7 +17,8 @@ def new_state():
         "symbolic": {z: [] for z in ZONES},
         "deck_req": Counter(), "extra_req": Counter(),
         "deck_roles": {}, "extra_roles": {},
-        "normal_used": False, "hopt": Counter(), "events": [],
+        "normal_used": False, "hopt": Counter(), "sp_used": Counter(),
+        "events": [],
         "steps": [], "reasons": [], "locks": [], "external": [],
         "notes": [], "depth": 0, "flags": {}, "trace": [],
     }
@@ -33,6 +34,7 @@ def clone(st):
     ns["deck_req"] = st["deck_req"].copy()
     ns["extra_req"] = st["extra_req"].copy()
     ns["hopt"] = st["hopt"].copy()
+    ns["sp_used"] = st["sp_used"].copy()
     ns["deck_roles"] = {k: list(v) for k, v in st["deck_roles"].items()}
     ns["extra_roles"] = {k: list(v) for k, v in st["extra_roles"].items()}
     for k in ("events", "steps", "reasons", "locks", "external", "notes",

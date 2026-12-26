@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from experiments.circular_v2.r251 import cards as C
 from experiments.circular_v2.r251 import procedures as PR
 
-from . import extra as EX, forward_moves as FM, semantics as SM, state as ST
+from . import extra as EX, forward_moves as FM, semantics as SM, sp_once as SPO, state as ST
 from .forward_rules import _snap
 
 
@@ -153,6 +153,8 @@ def _extra_targets(pool, st, opts):
 def _extra_apply(st, pool, kind, tgt, refs, opts):
     if tgt not in pool.extra_set:
         return None
+    if SPO.blocked(st, tgt):
+        return None
     ns = ST.clone(st)
     if not EX.consume_materials(ns, refs):
         return None
@@ -177,6 +179,7 @@ def _extra_apply(st, pool, kind, tgt, refs, opts):
                           to="GRAVE", by_effect=True, source=tgt,
                           material=True)
     ns["field"][int(tgt)] += 1
+    SPO.mark(ns, tgt)
     ST.add_extra_req(ns, tgt, "extra_summon",
                      "%s召唤 %s" % (kind, SM.brief(tgt)["name"]), extra=True)
     FM._add_event(ns, "SPSUMMON_SUCCESS", cid=tgt, frm="EXTRA", to="FIELD",

@@ -105,6 +105,11 @@ def compile_template(st, hand, extra_used, self_hand_fn=None):
                   for x in (st.get("locks") or [])],
         "hopt": {str(k): int(v) for k, v in sorted(st["hopt"].items())
                  if int(v) > 0},
+        "sp_used": {str(k): int(v) for k, v in
+                    sorted((st.get("sp_used") or {}).items())
+                    if int(v) > 0},
+        "equips": [dict(e) for e in
+                   ((st.get("flags") or {}).get("equips") or [])],
         "zones": zones,
         "hand_add": {str(int(k)): int(v) for k, v in sorted(add.items())
                      if int(v) > 0},

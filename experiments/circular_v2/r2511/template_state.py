@@ -60,6 +60,8 @@ def build_state(template, hand_override=None, hand_extra=None):
     st["normal_used"] = bool(template.get("normal_used"))
     for k, v in (template.get("hopt") or {}).items():
         st["hopt"][str(k)] = int(v)
+    for k, v in (template.get("sp_used") or {}).items():
+        st["sp_used"][int(k)] = int(v)
     for lk in template.get("locks") or ():
         st["locks"].append(dict(lk) if isinstance(lk, dict)
                            else {"kind": str(lk), "source": None})
@@ -68,6 +70,8 @@ def build_state(template, hand_override=None, hand_extra=None):
     for k, v in (template.get("extra_req") or {}).items():
         st["extra_req"][int(k)] = int(v)
     st["flags"]["snapshot"] = True
+    if template.get("equips"):
+        st["flags"]["equips"] = [dict(e) for e in template["equips"]]
     return st
 
 
@@ -101,6 +105,9 @@ def _cache_key(template, mode, presence):
                      (template.get("hand_add") or {}).items())),
         tuple(sorted((str(k), int(v)) for k, v in
                      (template.get("hopt") or {}).items())),
+        tuple(sorted((int(k), int(v)) for k, v in
+                     (template.get("sp_used") or {}).items())),
+        repr(template.get("equips") or []),
         bool(template.get("normal_used")),
         repr(template.get("locks") or []),
         tuple(sorted((str(k), int(v)) for k, v in

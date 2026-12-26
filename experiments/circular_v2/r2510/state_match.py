@@ -9,10 +9,11 @@ def matching_in(st, zone, flt, exclude=()):
     from . import semantics as SM
     if zone not in ZONES:
         return []
+    from . import equip as EQ
     excl = set(int(x) for x in exclude or ())
     out = []
     for cid, n in st[zone].items():
-        if n > 0 and cid not in excl and SM.filter_match(cid, flt or {}):
+        if n > 0 and cid not in excl and EQ.match_zone(st, zone, cid, flt):
             out.append(("cid", cid))
     for i, ent in enumerate(st["symbolic"][zone]):
         from . import state as _state

@@ -1,7 +1,7 @@
 """Special summon/draw/set move branches (split from forward_moves)."""
 from experiments.circular_v2.r251 import cards as C
 
-from . import semantics as SM, state as ST
+from . import semantics as SM, sp_once as SPO, state as ST
 from .forward_move_common import _add_event, candidate_targets, token_cid
 
 
@@ -13,6 +13,8 @@ def special_moves(st, step, mv, pool, cid, act, opts):
     src = ST.ZONE_NAMES.get(str(step.get("source_zone") or "").upper(),
                             str(step.get("source_zone") or "").lower())
     if op in ("summon_self", "special_summon_other", "summon_from_hand"):
+        if SPO.blocked(st, cid):
+            return
         ns = ST.clone(st)
         if op == "special_summon_other" and not frm:
             tok = token_cid(cid)
@@ -34,6 +36,7 @@ def special_moves(st, step, mv, pool, cid, act, opts):
                 if not ST.consume(ns, z, cid, 1):
                     continue
                 ns["field"][int(cid)] += 1
+                SPO.mark(ns, cid)
                 _add_event(ns, "SPSUMMON_SUCCESS", cid=cid, frm=z.upper(),
                            to="FIELD", by_effect=True, source=cid)
                 _add_event(ns, "SUMMON_SUCCESS", cid=cid, frm=z.upper(),
@@ -48,6 +51,8 @@ def special_moves(st, step, mv, pool, cid, act, opts):
                                 cap=opts.get("summon_cap", 8),
                                 monster_only=True)
         for t in res["chosen"]:
+            if SPO.blocked(st, t):
+                continue
             ns = ST.clone(st)
             z = "deck" if zone == "DECK" else "grave"
             if z == "deck":
@@ -57,6 +62,7 @@ def special_moves(st, step, mv, pool, cid, act, opts):
                 if not ST.consume(ns, "grave", t, 1):
                     continue
             ns["field"][t] += 1
+            SPO.mark(ns, t)
             st2 = dict(step)
             st2["targets"] = list(step.get("targets") or []) + [t]
             _add_event(ns, "SPSUMMON_SUCCESS", cid=t, frm=zone, to="FIELD",

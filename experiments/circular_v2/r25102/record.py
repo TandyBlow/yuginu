@@ -100,8 +100,13 @@ def record_route(pool, st, hand0, deck, opts, target=None, experiment="",
                        sorted(st["extra_req"].items()) if int(v) > 0},
         "hopt_used": {str(k): int(v) for k, v in sorted(st["hopt"].items())
                       if int(v) > 0},
+        "sp_used": {str(k): int(v) for k, v in
+                    sorted((st.get("sp_used") or {}).items())
+                    if int(v) > 0},
         "normal_used": bool(st["normal_used"]),
         "locks": st.get("locks") or [],
+        "equips": [dict(e) for e in
+                   ((st.get("flags") or {}).get("equips") or [])],
         "depth": len(steps),
         "resource_ledger": HS.ledger(st),
         "usage": usage_of_steps(steps, hand0),

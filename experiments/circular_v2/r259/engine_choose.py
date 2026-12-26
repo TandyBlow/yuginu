@@ -2,6 +2,7 @@
 from experiments.circular_v2.r252 import prompt_match as PM
 from experiments.circular_v2.r255.engine_prompts import PASS_PREF, _pass
 from .engine_pending import EXTRA_OPS, pending  # noqa
+from . import option_intent as OI
 
 __all__ = ["EXTRA_OPS", "pending", "choose"]
 
@@ -66,6 +67,7 @@ def _main_for(step, raw):
 
 def _start(st, step):
     st["started"] = True
+    st["or_op"] = step.get("or_op")
     st["pending"] = pending(step)
     if not st["pending"]:
         st["idx"] += 1
@@ -173,5 +175,8 @@ def choose(name, raw, st, is_self, self_st, opp_st):
                 return c, "select_sum"
         return _pass(raw) or raw[0], "sum_fallback"
     if name in ("SELECT_OPTION", "ANNOUNCE_NUMBER"):
+        c = OI.pick_option(raw, st.get("or_op"))
+        if c is not None:
+            return c, "option_intent"
         return PM.choose_first(raw, ("option",)) or raw[0], "option"
     return _pass(raw) or raw[0], "auto_pass"

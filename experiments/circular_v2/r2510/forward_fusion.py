@@ -1,7 +1,7 @@
 """Fusion-effect application (split from forward_moves)."""
 from experiments.circular_v2.r251 import cards as C
 
-from . import extra as EX, semantics as SM, state as ST
+from . import extra as EX, semantics as SM, sp_once as SPO, state as ST
 from .forward_move_common import _add_event, useful_score
 
 
@@ -23,6 +23,8 @@ def fusion_apply(st, step, pool, cid, act, opts):
     result_cap = opts.get("fusion_result_cap", 32)
     out = []
     for tgt in targets[:cap]:
+        if SPO.blocked(st, tgt):
+            continue
         combos = EX.combo_refs_for_fusion_effect(pool, st, act, tgt,
                                                  cap=opts.get("combo_cap", 6))
         for refs in combos:
@@ -42,6 +44,7 @@ def fusion_apply(st, step, pool, cid, act, opts):
                                    to="GRAVE", by_effect=True,
                                    source=cid, material=True)
             ns["field"][int(tgt)] += 1
+            SPO.mark(ns, tgt)
             ST.add_extra_req(ns, tgt, "fusion_target",
                              "%s 融合召唤" % SM.brief(cid)["name"],
                              extra=True)

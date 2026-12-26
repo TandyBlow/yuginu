@@ -33,6 +33,8 @@ def gameplay_key(st):
                       tuple(sorted((_fkey(e.get("filter")), e.get("slot"))
                                    for e in st["symbolic"][z]))))
     parts.append(tuple(sorted((str(k), int(v)) for k, v in st["hopt"].items())))
+    parts.append(tuple(sorted((int(k), int(v)) for k, v in
+                              (st.get("sp_used") or {}).items())))
     parts.append(bool(st["normal_used"]))
     parts.append(tuple(sorted((x.get("kind"), x.get("source"))
                               for x in st.get("locks") or ())))

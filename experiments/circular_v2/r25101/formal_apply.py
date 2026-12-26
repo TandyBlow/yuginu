@@ -2,6 +2,7 @@
 from experiments.circular_v2.r251 import cards as C
 from experiments.circular_v2.r25101 import events as EVM
 from experiments.circular_v2.r25101 import formal_triggers as FT
+from experiments.circular_v2.r2510 import equip as EQ
 from experiments.circular_v2.r2510 import forward as FW
 from experiments.circular_v2.r2510 import forward_costs as FC
 from experiments.circular_v2.r2510 import forward_extra as FE
@@ -18,7 +19,8 @@ def apply_moves_full(st, pool, cid, act, src_zone, step, opts, cost_refs):
                           "slot": r.get("slot")} for r in cost_refs
                          if not r.get("self")]
     if act.get("fusion"):
-        return FF.fusion_apply(st, step, pool, cid, act, opts)
+        return [(EQ.prune_equips(s), sp)
+                for s, sp in FF.fusion_apply(st, step, pool, cid, act, opts)]
     moves = act.get("moves") or []
     if act.get("or_moves"):
         alts = []
@@ -47,6 +49,7 @@ def apply_moves_full(st, pool, cid, act, src_zone, step, opts, cost_refs):
             if orop:
                 sp = dict(sp)
                 sp["or_op"] = orop
+            EQ.prune_equips(s)
             results.append((s, sp))
     return results
 
@@ -118,6 +121,7 @@ def extra_apply_formal(st, pool, kind, tgt, refs, opts):
     ns = FE._extra_apply(st, pool, kind, tgt, refs, opts)
     if ns is None:
         return []
+    EQ.prune_equips(ns)
     return [_finish_events(st, ns, pool, opts)]
 
 

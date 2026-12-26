@@ -67,6 +67,8 @@ def steps_to_engine(route, binding):
                     cs.append({"cid": cid, "zone": c.get("zone")})
             if cs:
                 es["costs"] = cs
+        if s.get("or_op"):
+            es["or_op"] = s["or_op"]
         out.append(es)
     return out
 

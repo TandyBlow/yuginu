@@ -45,6 +45,23 @@ def _postprocess(cid, a):
     _fix_other(a, int(cid))
     _fix_costs(a, int(cid))
     _fix_self_from(a)
+    if "装备魔法卡" in (a.get("text") or "") and \
+            ("当作" in a["text"] or "视为" in a["text"]):
+        moves = []
+        for m in a.get("moves") or ():
+            if m.get("op") in ("send_to_grave", "to_szone", "equip") and \
+                    m.get("self") and m.get("filter"):
+                m = dict(m)
+                zs = [z for z in (m.get("from") or ())
+                      if z in ("HAND", "MZONE", "GRAVE", "ONFIELD")]
+                if "从手卡" in a["text"] and "HAND" not in zs:
+                    zs = ["HAND"] + zs
+                m["op"] = "equip_self"
+                m["from"] = zs or ["MZONE", "GRAVE"]
+                m["to"] = ["SZONE"]
+                m["self"] = True
+            moves.append(m)
+        a["moves"] = moves
     fus = _fusion_effect_info(cid, a)
     if fus:
         a["fusion"] = fus

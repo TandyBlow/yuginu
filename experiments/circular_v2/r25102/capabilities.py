@@ -109,7 +109,8 @@ def classify_action(pool, cid, act):
         tags.add("protect:target")
     if "不会被效果破坏" in txt or "不会被破坏" in txt:
         tags.add("protect:destroy")
-    if "不受" in txt and "效果" in txt or "效果不会被无效化" in txt:
+    if ("不受" in txt and "效果" in txt or "效果不会被无效化" in txt) and \
+            not ("装备" in txt and ("只要" in txt or "只要有" in txt)):
         tags.add("protect:effect")
     if "代替" in txt and "破坏" in txt:
         tags.add("protect:replace")
@@ -245,7 +246,8 @@ def _static_tags(txt):
     tags = set()
     if "不会被效果破坏" in txt or "不会被破坏" in txt:
         tags.add("protect:destroy")
-    if "不受" in txt and "效果" in txt or "效果不会被无效化" in txt:
+    if ("不受" in txt and "效果" in txt or "效果不会被无效化" in txt) and \
+            not ("装备" in txt and ("只要" in txt or "只要有" in txt)):
         tags.add("protect:effect")
     if "不能作为效果的对象" in txt or "不会成为效果的对象" in txt:
         tags.add("protect:target")
@@ -254,6 +256,45 @@ def _static_tags(txt):
     if "对方不能" in txt and "不能" in txt:
         tags.add("lock:continuous")
     return tags
+
+
+def _equip_rows(pool, st):
+    eqs = (st.get("flags") or {}).get("equips") or []
+    rows = []
+    for e in eqs:
+        ec, tg = int(e.get("equip")), int(e.get("target"))
+        f = pool.feat(ec)
+        if "装备怪兽作为效果的对象" in (f.get("desc") or ""):
+            rows.append({
+                "cid": ec, "name": f["name"], "eid": "equip", "kind": "static",
+                "zone": "SZONE", "timing": "static",
+                "tags": ["protect:target"], "opponent_facing": True,
+                "target_count": 1, "hopt": None, "legal_now": True,
+                "status": "static", "requires_opponent_window": False,
+                "unmodeled": [], "costs": [], "conditional": True,
+                "protects_cid": tg})
+    for cid, n in sorted(st["field"].items()):
+        if int(n) <= 0:
+            continue
+        desc = pool.feat(int(cid)).get("desc") or ""
+        if "不受" not in desc or "装备" not in desc:
+            continue
+        toks = re.findall(r"「([^」]+)」装备魔法卡", desc)
+        if not toks:
+            continue
+        for e in eqs:
+            nm = pool.feat(int(e.get("equip"))).get("name") or ""
+            if any(t in nm for t in toks):
+                rows.append({
+                    "cid": int(cid), "name": pool.feat(int(cid))["name"],
+                    "eid": "equip_static", "kind": "static", "zone": "MZONE",
+                    "timing": "static", "tags": ["protect:effect"],
+                    "opponent_facing": True, "target_count": 1, "hopt": None,
+                    "legal_now": True, "status": "static",
+                    "requires_opponent_window": False, "unmodeled": [],
+                    "costs": [], "conditional": True})
+                break
+    return rows
 
 
 def static_rows(pool, st):
@@ -274,6 +315,7 @@ def static_rows(pool, st):
                 "status": "static", "requires_opponent_window": False,
                 "unmodeled": [], "costs": [], "conditional": True,
             })
+    rows.extend(_equip_rows(pool, st))
     return rows
 
 
