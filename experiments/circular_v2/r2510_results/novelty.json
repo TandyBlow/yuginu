@@ -1,0 +1,646 @@
+{
+ "d5_deck": {
+  "name": "d5_cross_theme",
+  "variant": "primary",
+  "pool": "mixed_500",
+  "target": null,
+  "main": [
+   9251497,
+   9251497,
+   9251497,
+   9491461,
+   9491461,
+   13090893,
+   13090893,
+   16360142,
+   16360142,
+   22617205,
+   22617205,
+   23166823,
+   23166823,
+   27182739,
+   27182739,
+   28803166,
+   28803166,
+   35561352,
+   35561352,
+   36521307,
+   36521307,
+   37495766,
+   37617348,
+   37617348,
+   38339996,
+   38339996,
+   38339996,
+   57357130,
+   57357130,
+   60303688,
+   60764609,
+   60764609,
+   64612053,
+   64612053,
+   64612053,
+   96576187,
+   96576187,
+   98567237,
+   98567237,
+   98567237
+  ],
+  "extra": [],
+  "main_counts": {
+   "9251497": 3,
+   "9491461": 2,
+   "13090893": 2,
+   "16360142": 2,
+   "22617205": 2,
+   "23166823": 2,
+   "27182739": 2,
+   "28803166": 2,
+   "35561352": 2,
+   "36521307": 2,
+   "37495766": 1,
+   "37617348": 2,
+   "38339996": 3,
+   "57357130": 2,
+   "60303688": 1,
+   "60764609": 2,
+   "64612053": 3,
+   "96576187": 2,
+   "98567237": 3
+  },
+  "extra_counts": {},
+  "metrics": {
+   "p_combo": 0.3526,
+   "p_one_card": 0.3376,
+   "p_multi_line": 0.0038,
+   "p_brick": 0.0019,
+   "p_utility": 0.0,
+   "p_dup_hopt": 0.1429
+  },
+  "hand_classes": {
+   "n_hands": 200,
+   "counts": {
+    "engine_verified_line": 74,
+    "starter_no_line": 125,
+    "brick": 1
+   },
+   "probabilities": {
+    "engine_verified_line": 0.37,
+    "starter_no_line": 0.625,
+    "brick": 0.005
+   }
+  },
+  "core_tactics": [
+   "t259-7663470f2a31",
+   "t259-4665dc3e24f5"
+  ]
+ },
+ "r259_d5_summary": {
+  "n_main": 40,
+  "n_extra": 0,
+  "has_target": true,
+  "has_extra_deck": false
+ },
+ "lines": [
+  {
+   "route_id": "r2510-2ff7ebb1cbe0",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-5a0b7b2f4b0d",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-f78da0180f0c",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-01a2f74abdc7",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 19000848,
+     "name": "夜明之光 布幽"
+    },
+    {
+     "cid": 28143384,
+     "name": "大气吸收者"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 71593652,
+     "name": "天国之乱"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-26ef4285642a",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 35552985,
+     "name": "刻魔的赞圣"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 35552985,
+     "name": "刻魔的赞圣"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-3ee7908325ed",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 11464648,
+     "name": "刻魔 赫赫君王"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 46640168,
+     "name": "刻魔 落泪之日"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 11464648,
+     "name": "刻魔 赫赫君王"
+    },
+    {
+     "cid": 46640168,
+     "name": "刻魔 落泪之日"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-346691a06ed2",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 46640168,
+     "name": "刻魔 落泪之日"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 78355370,
+     "name": "苏生栗子球"
+    },
+    {
+     "cid": 85243784,
+     "name": "连接十字"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 46640168,
+     "name": "刻魔 落泪之日"
+    },
+    {
+     "cid": 49867899,
+     "name": "刻魔的大圣棺"
+    },
+    {
+     "cid": 78355370,
+     "name": "苏生栗子球"
+    },
+    {
+     "cid": 85243784,
+     "name": "连接十字"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-70a217310be3",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [
+    {
+     "cid": 24269962,
+     "name": "破械神王 阎摩"
+    },
+    {
+     "cid": 26236560,
+     "name": "破械童子 阿罗汉"
+    },
+    {
+     "cid": 96576187,
+     "name": "光道恶魔 魏丝"
+    }
+   ],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 24269962,
+     "name": "破械神王 阎摩"
+    },
+    {
+     "cid": 26236560,
+     "name": "破械童子 阿罗汉"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "different_line_cross_theme",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-c6695dddc128",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    }
+   ],
+   "classification": [
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  },
+  {
+   "route_id": "r2510-eccae657fa67",
+   "theme_components": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 28803166,
+     "name": "红泪之魔 落泪"
+    },
+    {
+     "cid": 35552985,
+     "name": "刻魔的赞圣"
+    },
+    {
+     "cid": 60764609,
+     "name": "刻印群魔的刻魔锻冶师"
+    }
+   ],
+   "cross_components": [],
+   "not_in_r259_d5": [
+    {
+     "cid": 2463794,
+     "name": "刻魔的镇魂棺"
+    },
+    {
+     "cid": 35552985,
+     "name": "刻魔的赞圣"
+    }
+   ],
+   "classification": [
+    "rediscovered_common_line",
+    "not_in_r259_results",
+    "community_status_unverified"
+   ]
+  }
+ ],
+ "notes": [
+  "R25.9 D5 为历史冻结结果，未修改其文件",
+  "rediscovered_common_line 依据刻魔 setcode 核心组件>=3 判定",
+  "社区未知无法用本地数据证明，标记为 community_status_unverified"
+ ]
+}
