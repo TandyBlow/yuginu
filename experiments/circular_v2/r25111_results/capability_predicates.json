@@ -1,0 +1,5171 @@
+{
+ "n_conditions": 185,
+ "class_counts": {
+  "A_process_state": 1,
+  "B_intermediate_resource": 18,
+  "C_realized_resource_dep": 60,
+  "D_counted_metric": 73,
+  "D_legal_now": 12,
+  "E_conditional_ability": 12,
+  "F_win_condition": 1,
+  "G_uncertain_or_meta": 8
+ },
+ "dead_conditions": [
+  "lethal",
+  "legal:grave:bounce",
+  "normal_legal:grave:bounce",
+  "legal:lock:continuous",
+  "normal_legal:lock:continuous",
+  "legal:protect:destroy",
+  "normal_legal:protect:destroy",
+  "joint_legal:grave:bounce+lock:continuous",
+  "joint_legal:grave:bounce+protect:destroy",
+  "joint_legal:grave:bounce+value:followup",
+  "joint_legal:grave:bounce+value:next_turn",
+  "joint_legal:grave:bounce+value:recycle",
+  "joint_legal:lock:continuous+protect:destroy",
+  "joint_legal:lock:continuous+value:followup",
+  "joint_legal:lock:continuous+value:next_turn",
+  "joint_legal:lock:continuous+value:recycle",
+  "joint_legal:protect:destroy+value:followup",
+  "joint_legal:protect:destroy+value:next_turn",
+  "joint_legal:protect:destroy+value:recycle",
+  "hand_ge_legal:1:grave:bounce",
+  "hand_ge_legal:1:lock:continuous",
+  "hand_ge_legal:1:protect:destroy",
+  "hand_ge_legal:2:grave:bounce",
+  "hand_ge_legal:2:lock:continuous",
+  "hand_ge_legal:2:protect:destroy",
+  "hand_ge_legal:3:grave:bounce",
+  "hand_ge_legal:3:lock:continuous",
+  "hand_ge_legal:3:protect:destroy",
+  "hand_ge_legal:4:grave:bounce",
+  "hand_ge_legal:4:lock:continuous",
+  "hand_ge_legal:4:protect:destroy",
+  "hand_ge_legal:5:grave:bounce",
+  "hand_ge_legal:5:lock:continuous",
+  "hand_ge_reach:5:protect:destroy",
+  "hand_ge_legal:5:protect:destroy",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal"
+ ],
+ "exact_equivalent_pairs": [
+  [
+   "normal_unused",
+   "hand_ge:1"
+  ],
+  [
+   "normal_unused",
+   "hand_ge:2"
+  ],
+  [
+   "normal_unused",
+   "hand_ge:3"
+  ],
+  [
+   "normal_unused",
+   "hand_ge:4"
+  ],
+  [
+   "normal_unused",
+   "hand_ge:5"
+  ],
+  [
+   "lethal",
+   "legal:grave:bounce"
+  ],
+  [
+   "lethal",
+   "normal_legal:grave:bounce"
+  ],
+  [
+   "lethal",
+   "legal:lock:continuous"
+  ],
+  [
+   "lethal",
+   "normal_legal:lock:continuous"
+  ],
+  [
+   "lethal",
+   "legal:protect:destroy"
+  ],
+  [
+   "lethal",
+   "normal_legal:protect:destroy"
+  ],
+  [
+   "lethal",
+   "joint_legal:grave:bounce+lock:continuous"
+  ],
+  [
+   "lethal",
+   "joint_legal:grave:bounce+protect:destroy"
+  ],
+  [
+   "lethal",
+   "joint_legal:grave:bounce+value:followup"
+  ],
+  [
+   "lethal",
+   "joint_legal:grave:bounce+value:next_turn"
+  ],
+  [
+   "lethal",
+   "joint_legal:grave:bounce+value:recycle"
+  ],
+  [
+   "lethal",
+   "joint_legal:lock:continuous+protect:destroy"
+  ],
+  [
+   "lethal",
+   "joint_legal:lock:continuous+value:followup"
+  ],
+  [
+   "lethal",
+   "joint_legal:lock:continuous+value:next_turn"
+  ],
+  [
+   "lethal",
+   "joint_legal:lock:continuous+value:recycle"
+  ],
+  [
+   "lethal",
+   "joint_legal:protect:destroy+value:followup"
+  ],
+  [
+   "lethal",
+   "joint_legal:protect:destroy+value:next_turn"
+  ],
+  [
+   "lethal",
+   "joint_legal:protect:destroy+value:recycle"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:1:grave:bounce"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:1:lock:continuous"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:1:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:2:grave:bounce"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:2:lock:continuous"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:2:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:3:grave:bounce"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:3:lock:continuous"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:3:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:4:grave:bounce"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:4:lock:continuous"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:4:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:5:grave:bounce"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:5:lock:continuous"
+  ],
+  [
+   "lethal",
+   "hand_ge_reach:5:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_legal:5:protect:destroy"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "lethal",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "reach:grave:bounce",
+   "joint_reach:grave:bounce+value:followup"
+  ],
+  [
+   "reach:grave:bounce",
+   "beh_conditional_ge:1"
+  ],
+  [
+   "reach:grave:bounce",
+   "beh_conditional_ge:2"
+  ],
+  [
+   "reach:grave:bounce",
+   "cat_grave_total_ge:1"
+  ],
+  [
+   "reach:grave:bounce",
+   "hand_ge_reach:1:grave:bounce"
+  ],
+  [
+   "reach:grave:bounce",
+   "hand_ge_reach:2:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "normal_legal:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "legal:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "normal_legal:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "legal:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "normal_legal:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:grave:bounce+lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:grave:bounce+protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:grave:bounce+value:followup"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:grave:bounce+value:next_turn"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:grave:bounce+value:recycle"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:lock:continuous+protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:lock:continuous+value:followup"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:lock:continuous+value:next_turn"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:lock:continuous+value:recycle"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:protect:destroy+value:followup"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:protect:destroy+value:next_turn"
+  ],
+  [
+   "legal:grave:bounce",
+   "joint_legal:protect:destroy+value:recycle"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:1:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:1:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:1:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:2:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:2:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:2:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:3:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:3:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:3:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:4:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:4:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:4:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:5:grave:bounce"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:5:lock:continuous"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_reach:5:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_legal:5:protect:destroy"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "legal:grave:bounce",
+   "hand_ge_beh_equal"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "legal:lock:continuous"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "normal_legal:lock:continuous"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "legal:protect:destroy"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "normal_legal:protect:destroy"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "joint_legal:grave:bounce+lock:continuous"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "joint_legal:grave:bounce+protect:destroy"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "joint_legal:grave:bounce+value:followup"
+  ],
+  [
+   "normal_legal:grave:bounce",
+   "joint_legal:grave:bounce+value:next_turn"
+  ]
+ ],
+ "n_exact_equivalent_pairs": 1121,
+ "implications": {
+  "expand": {
+   "implied_by_count": 15,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "beh_total_ge:1",
+    "hand_ge_beh_equal"
+   ]
+  },
+  "normal_unused": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "lethal": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous",
+    "legal:lock:continuous"
+   ]
+  },
+  "reach:grave:bounce": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3"
+   ]
+  },
+  "legal:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous",
+    "legal:lock:continuous"
+   ]
+  },
+  "normal_reach:grave:bounce": {
+   "implied_by_count": 90,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup"
+   ]
+  },
+  "normal_legal:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "reach:lock:continuous",
+    "legal:lock:continuous"
+   ]
+  },
+  "reach:lock:continuous": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "legal:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "normal_reach:lock:continuous": {
+   "implied_by_count": 62,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup",
+    "normal_legal:value:followup",
+    "reach:value:next_turn"
+   ]
+  },
+  "normal_legal:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "reach:protect:destroy": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "field_ge:1"
+   ]
+  },
+  "legal:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "normal_reach:protect:destroy": {
+   "implied_by_count": 75,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup"
+   ]
+  },
+  "normal_legal:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "reach:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "legal:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "normal_reach:value:followup": {
+   "implied_by_count": 31,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3"
+   ]
+  },
+  "normal_legal:value:followup": {
+   "implied_by_count": 31,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3"
+   ]
+  },
+  "total_ge:value:followup:2": {
+   "implied_by_count": 64,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "total_ge:value:followup:3": {
+   "implied_by_count": 74,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "total_ge:value:followup:4": {
+   "implied_by_count": 116,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "normal_reach:grave:bounce",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup"
+   ]
+  },
+  "legal_ge:value:followup:2": {
+   "implied_by_count": 69,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "reach:value:next_turn",
+    "legal:value:next_turn"
+   ]
+  },
+  "legal_ge:value:followup:3": {
+   "implied_by_count": 79,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "total_ge:value:followup:3",
+    "legal_ge:value:followup:2"
+   ]
+  },
+  "reach:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle",
+    "joint_reach:value:next_turn+value:recycle"
+   ]
+  },
+  "legal:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle",
+    "joint_reach:value:next_turn+value:recycle"
+   ]
+  },
+  "normal_reach:value:next_turn": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "normal_legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "normal_legal:value:next_turn": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "normal_reach:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "total_ge:value:next_turn:2": {
+   "implied_by_count": 67,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "legal_ge:value:next_turn:2"
+   ]
+  },
+  "total_ge:value:next_turn:3": {
+   "implied_by_count": 86,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "legal_ge:value:next_turn:2": {
+   "implied_by_count": 67,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "legal_ge:value:next_turn:3": {
+   "implied_by_count": 86,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "reach:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "legal:value:recycle",
+    "joint_reach:value:next_turn+value:recycle"
+   ]
+  },
+  "legal:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "joint_reach:value:next_turn+value:recycle"
+   ]
+  },
+  "normal_reach:value:recycle": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "normal_reach:value:next_turn",
+    "normal_legal:value:next_turn"
+   ]
+  },
+  "normal_legal:value:recycle": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "normal_reach:value:next_turn",
+    "normal_legal:value:next_turn"
+   ]
+  },
+  "total_ge:value:recycle:2": {
+   "implied_by_count": 67,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "total_ge:value:recycle:3": {
+   "implied_by_count": 86,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "legal_ge:value:recycle:2": {
+   "implied_by_count": 67,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "legal_ge:value:recycle:3": {
+   "implied_by_count": 86,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "total_ge:value:next_turn:2"
+   ]
+  },
+  "joint_reach:grave:bounce+lock:continuous": {
+   "implied_by_count": 79,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "joint_legal:grave:bounce+lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:grave:bounce+protect:destroy": {
+   "implied_by_count": 88,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2"
+   ]
+  },
+  "joint_legal:grave:bounce+protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:grave:bounce+value:followup": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3"
+   ]
+  },
+  "joint_legal:grave:bounce+value:followup": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:grave:bounce+value:next_turn": {
+   "implied_by_count": 65,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:grave:bounce+value:next_turn": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:grave:bounce+value:recycle": {
+   "implied_by_count": 65,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:grave:bounce+value:recycle": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:lock:continuous+protect:destroy": {
+   "implied_by_count": 73,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn"
+   ]
+  },
+  "joint_legal:lock:continuous+protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:lock:continuous+value:followup": {
+   "implied_by_count": 61,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:lock:continuous+value:followup": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:lock:continuous+value:next_turn": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:lock:continuous+value:next_turn": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:lock:continuous+value:recycle": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:lock:continuous+value:recycle": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:protect:destroy+value:followup": {
+   "implied_by_count": 39,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3"
+   ]
+  },
+  "joint_legal:protect:destroy+value:followup": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:protect:destroy+value:next_turn": {
+   "implied_by_count": 60,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:protect:destroy+value:next_turn": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:protect:destroy+value:recycle": {
+   "implied_by_count": 60,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "joint_legal:protect:destroy+value:recycle": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "joint_reach:value:followup+value:next_turn": {
+   "implied_by_count": 51,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "joint_legal:value:followup+value:next_turn": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "joint_reach:value:followup+value:recycle": {
+   "implied_by_count": 51,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "joint_legal:value:followup+value:recycle": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "joint_reach:value:next_turn+value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "joint_legal:value:next_turn+value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge:1": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge:2": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge:3": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge:4": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge:5": {
+   "implied_by_count": 5,
+   "examples_broader": [
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "field_ge:1": {
+   "implied_by_count": 16,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "beh_total_ge:1"
+   ]
+  },
+  "field_ge:2": {
+   "implied_by_count": 18,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "field_ge:1"
+   ]
+  },
+  "field_ge:3": {
+   "implied_by_count": 56,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "field_ge:4": {
+   "implied_by_count": 64,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "field_ge:5": {
+   "implied_by_count": 98,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup",
+    "normal_legal:value:followup"
+   ]
+  },
+  "grave_lf_ge:1": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "grave_lf_ge:2": {
+   "implied_by_count": 30,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "grave_lf_ge:3": {
+   "implied_by_count": 56,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "grave_lf_ge:4": {
+   "implied_by_count": 57,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "grave_lf_ge:5": {
+   "implied_by_count": 60,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup",
+    "normal_legal:value:followup",
+    "reach:value:next_turn"
+   ]
+  },
+  "grave_lf_ge:6": {
+   "implied_by_count": 81,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "normal_reach:value:followup",
+    "normal_legal:value:followup"
+   ]
+  },
+  "grave_lf_ge:7": {
+   "implied_by_count": 98,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "normal_reach:grave:bounce",
+    "reach:lock:continuous",
+    "normal_reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup"
+   ]
+  },
+  "beh_legal_ge:1": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "beh_legal_ge:2": {
+   "implied_by_count": 51,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "beh_legal_ge:3": {
+   "implied_by_count": 73,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "beh_legal_ge:4": {
+   "implied_by_count": 92,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "beh_conditional_ge:1": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "beh_conditional_ge:2": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "beh_static_ge:1": {
+   "implied_by_count": 17,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "field_ge:1"
+   ]
+  },
+  "beh_static_ge:2": {
+   "implied_by_count": 73,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn"
+   ]
+  },
+  "beh_total_ge:1": {
+   "implied_by_count": 15,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "hand_ge_beh_equal"
+   ]
+  },
+  "beh_total_ge:2": {
+   "implied_by_count": 30,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "beh_total_ge:3": {
+   "implied_by_count": 50,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "beh_total_ge:4": {
+   "implied_by_count": 66,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "beh_total_ge:5": {
+   "implied_by_count": 72,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "reach:value:next_turn",
+    "legal:value:next_turn"
+   ]
+  },
+  "beh_total_ge:6": {
+   "implied_by_count": 88,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "beh_total_ge:7": {
+   "implied_by_count": 114,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "total_ge:value:followup:3"
+   ]
+  },
+  "beh_total_ge:8": {
+   "implied_by_count": 135,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:protect:destroy",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2"
+   ]
+  },
+  "cat_grave_total_ge:1": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "cat_lock_total_ge:1": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "cat_protect_total_ge:1": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "cat_value_legal_ge:1": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "cat_value_legal_ge:2": {
+   "implied_by_count": 51,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "cat_value_legal_ge:3": {
+   "implied_by_count": 73,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "cat_value_legal_ge:4": {
+   "implied_by_count": 92,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "cat_value_total_ge:1": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "cat_value_total_ge:2": {
+   "implied_by_count": 49,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "cat_value_total_ge:3": {
+   "implied_by_count": 70,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "cat_value_total_ge:4": {
+   "implied_by_count": 86,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "cat_value_total_ge:5": {
+   "implied_by_count": 119,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "total_ge:value:followup:3"
+   ]
+  },
+  "cat_disruption_total_ge:1": {
+   "implied_by_count": 33,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "cat_disruption_total_ge:2": {
+   "implied_by_count": 79,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_reach:1:grave:bounce": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "hand_ge_legal:1:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:1:lock:continuous": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "hand_ge_legal:1:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:1:protect:destroy": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge_legal:1:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:1:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_legal:1:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_reach:1:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:1:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:1:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:1:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:2:grave:bounce": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "hand_ge_legal:2:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:2:lock:continuous": {
+   "implied_by_count": 55,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "hand_ge_legal:2:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:2:protect:destroy": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge_legal:2:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:2:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_legal:2:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_reach:2:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:2:value:next_turn": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:2:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:2:value:recycle": {
+   "implied_by_count": 44,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:3:grave:bounce": {
+   "implied_by_count": 41,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "hand_ge_legal:3:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:3:lock:continuous": {
+   "implied_by_count": 60,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "hand_ge_legal:3:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:3:protect:destroy": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge_legal:3:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:3:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_legal:3:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_reach:3:value:next_turn": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:3:value:next_turn": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:3:value:recycle": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:3:value:recycle": {
+   "implied_by_count": 48,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:4:grave:bounce": {
+   "implied_by_count": 42,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:value:followup",
+    "legal:value:followup",
+    "joint_reach:grave:bounce+value:followup",
+    "hand_ge:1",
+    "hand_ge:2"
+   ]
+  },
+  "hand_ge_legal:4:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:4:lock:continuous": {
+   "implied_by_count": 61,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle"
+   ]
+  },
+  "hand_ge_legal:4:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:4:protect:destroy": {
+   "implied_by_count": 23,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:protect:destroy",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5"
+   ]
+  },
+  "hand_ge_legal:4:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:4:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_legal:4:value:followup": {
+   "implied_by_count": 29,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_reach:4:value:next_turn": {
+   "implied_by_count": 59,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:4:value:next_turn": {
+   "implied_by_count": 59,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:4:value:recycle": {
+   "implied_by_count": 59,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_legal:4:value:recycle": {
+   "implied_by_count": 59,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "reach:value:next_turn",
+    "legal:value:next_turn",
+    "reach:value:recycle",
+    "legal:value:recycle"
+   ]
+  },
+  "hand_ge_reach:5:grave:bounce": {
+   "implied_by_count": 105,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:grave:bounce",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2"
+   ]
+  },
+  "hand_ge_legal:5:grave:bounce": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:5:lock:continuous": {
+   "implied_by_count": 79,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_legal:5:lock:continuous": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:5:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_legal:5:protect:destroy": {
+   "implied_by_count": 184,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "lethal",
+    "reach:grave:bounce",
+    "legal:grave:bounce",
+    "normal_reach:grave:bounce",
+    "normal_legal:grave:bounce",
+    "reach:lock:continuous"
+   ]
+  },
+  "hand_ge_reach:5:value:followup": {
+   "implied_by_count": 31,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_legal:5:value:followup": {
+   "implied_by_count": 31,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:value:followup",
+    "legal:value:followup",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4"
+   ]
+  },
+  "hand_ge_reach:5:value:next_turn": {
+   "implied_by_count": 96,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_legal:5:value:next_turn": {
+   "implied_by_count": 96,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_reach:5:value:recycle": {
+   "implied_by_count": 96,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_legal:5:value:recycle": {
+   "implied_by_count": 96,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "reach:lock:continuous",
+    "reach:value:followup",
+    "legal:value:followup",
+    "total_ge:value:followup:2",
+    "legal_ge:value:followup:2",
+    "reach:value:next_turn"
+   ]
+  },
+  "hand_ge_beh_equal": {
+   "implied_by_count": 8,
+   "examples_broader": [
+    "expand",
+    "normal_unused",
+    "hand_ge:1",
+    "hand_ge:2",
+    "hand_ge:3",
+    "hand_ge:4",
+    "hand_ge:5",
+    "beh_total_ge:1"
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "g": 0,
+   "condition": "expand",
+   "class": "A_process_state",
+   "reason": "template has depth>0 (any action)",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16356,
+   "n_vectors_positive_L": 16356,
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 1,
+   "condition": "normal_unused",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": "unused",
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 2,
+   "condition": "lethal",
+   "class": "F_win_condition",
+   "reason": "attack>=8000 terminal flag",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 3,
+   "condition": "reach:grave:bounce",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "grave:bounce",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 4,
+   "condition": "legal:grave:bounce",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 5,
+   "condition": "normal_reach:grave:bounce",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "grave:bounce",
+   "n_vectors_positive": 9162,
+   "n_vectors_positive_L": 9162,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 6,
+   "condition": "normal_legal:grave:bounce",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 7,
+   "condition": "reach:lock:continuous",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "lock:continuous",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 8,
+   "condition": "legal:lock:continuous",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 9,
+   "condition": "normal_reach:lock:continuous",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "lock:continuous",
+   "n_vectors_positive": 12076,
+   "n_vectors_positive_L": 12076,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 10,
+   "condition": "normal_legal:lock:continuous",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 11,
+   "condition": "reach:protect:destroy",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "protect:destroy",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 12,
+   "condition": "legal:protect:destroy",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 13,
+   "condition": "normal_reach:protect:destroy",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "protect:destroy",
+   "n_vectors_positive": 9068,
+   "n_vectors_positive_L": 9068,
+   "max_U": 0.17289455235004425,
+   "max_L": 0.17289455235004425,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 14,
+   "condition": "normal_legal:protect:destroy",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 15,
+   "condition": "reach:value:followup",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15691,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 16,
+   "condition": "legal:value:followup",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15347,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 17,
+   "condition": "normal_reach:value:followup",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:followup",
+   "n_vectors_positive": 12141,
+   "n_vectors_positive_L": 11421,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 18,
+   "condition": "normal_legal:value:followup",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:followup",
+   "n_vectors_positive": 12141,
+   "n_vectors_positive_L": 11421,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 19,
+   "condition": "total_ge:value:followup:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup:2",
+   "n_vectors_positive": 15401,
+   "n_vectors_positive_L": 14374,
+   "max_U": 0.8839132785797119,
+   "max_L": 0.8485702276229858,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 20,
+   "condition": "total_ge:value:followup:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup:3",
+   "n_vectors_positive": 11177,
+   "n_vectors_positive_L": 7890,
+   "max_U": 0.7410593628883362,
+   "max_L": 0.31449922919273376,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 21,
+   "condition": "total_ge:value:followup:4",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup:4",
+   "n_vectors_positive": 5760,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.03957398608326912,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 22,
+   "condition": "legal_ge:value:followup:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup:2",
+   "n_vectors_positive": 14594,
+   "n_vectors_positive_L": 11963,
+   "max_U": 0.8441523313522339,
+   "max_L": 0.622218906879425,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 23,
+   "condition": "legal_ge:value:followup:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup:3",
+   "n_vectors_positive": 10031,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.34228307008743286,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 24,
+   "condition": "reach:value:next_turn",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 25,
+   "condition": "legal:value:next_turn",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 26,
+   "condition": "normal_reach:value:next_turn",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:next_turn",
+   "n_vectors_positive": 12195,
+   "n_vectors_positive_L": 12195,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 27,
+   "condition": "normal_legal:value:next_turn",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:next_turn",
+   "n_vectors_positive": 12195,
+   "n_vectors_positive_L": 12195,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 28,
+   "condition": "total_ge:value:next_turn:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn:2",
+   "n_vectors_positive": 14782,
+   "n_vectors_positive_L": 14782,
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 29,
+   "condition": "total_ge:value:next_turn:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn:3",
+   "n_vectors_positive": 9144,
+   "n_vectors_positive_L": 9144,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 30,
+   "condition": "legal_ge:value:next_turn:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn:2",
+   "n_vectors_positive": 14782,
+   "n_vectors_positive_L": 14782,
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 31,
+   "condition": "legal_ge:value:next_turn:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn:3",
+   "n_vectors_positive": 9144,
+   "n_vectors_positive_L": 9144,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 32,
+   "condition": "reach:value:recycle",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 33,
+   "condition": "legal:value:recycle",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 34,
+   "condition": "normal_reach:value:recycle",
+   "class": "E_conditional_ability",
+   "reason": "capability tag appears in terminal profile",
+   "source_tag_or_card": "value:recycle",
+   "n_vectors_positive": 12195,
+   "n_vectors_positive_L": 12195,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 35,
+   "condition": "normal_legal:value:recycle",
+   "class": "D_legal_now",
+   "reason": "capability legal in current terminal state",
+   "source_tag_or_card": "value:recycle",
+   "n_vectors_positive": 12195,
+   "n_vectors_positive_L": 12195,
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 36,
+   "condition": "total_ge:value:recycle:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:recycle:2",
+   "n_vectors_positive": 14782,
+   "n_vectors_positive_L": 14782,
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 37,
+   "condition": "total_ge:value:recycle:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:recycle:3",
+   "n_vectors_positive": 9144,
+   "n_vectors_positive_L": 9144,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 38,
+   "condition": "legal_ge:value:recycle:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:recycle:2",
+   "n_vectors_positive": 14782,
+   "n_vectors_positive_L": 14782,
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 39,
+   "condition": "legal_ge:value:recycle:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:recycle:3",
+   "n_vectors_positive": 9144,
+   "n_vectors_positive_L": 9144,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 40,
+   "condition": "joint_reach:grave:bounce+lock:continuous",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+lock:continuous",
+   "n_vectors_positive": 12072,
+   "n_vectors_positive_L": 12072,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 41,
+   "condition": "joint_legal:grave:bounce+lock:continuous",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 42,
+   "condition": "joint_reach:grave:bounce+protect:destroy",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+protect:destroy",
+   "n_vectors_positive": 9015,
+   "n_vectors_positive_L": 9015,
+   "max_U": 0.28357407450675964,
+   "max_L": 0.28357407450675964,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 43,
+   "condition": "joint_legal:grave:bounce+protect:destroy",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 44,
+   "condition": "joint_reach:grave:bounce+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:followup",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 45,
+   "condition": "joint_legal:grave:bounce+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:followup",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 46,
+   "condition": "joint_reach:grave:bounce+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:next_turn",
+   "n_vectors_positive": 12089,
+   "n_vectors_positive_L": 12089,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 47,
+   "condition": "joint_legal:grave:bounce+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:next_turn",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 48,
+   "condition": "joint_reach:grave:bounce+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:recycle",
+   "n_vectors_positive": 12089,
+   "n_vectors_positive_L": 12089,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 49,
+   "condition": "joint_legal:grave:bounce+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave:bounce+value:recycle",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 50,
+   "condition": "joint_reach:lock:continuous+protect:destroy",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+protect:destroy",
+   "n_vectors_positive": 11191,
+   "n_vectors_positive_L": 11191,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 51,
+   "condition": "joint_legal:lock:continuous+protect:destroy",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 52,
+   "condition": "joint_reach:lock:continuous+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:followup",
+   "n_vectors_positive": 15742,
+   "n_vectors_positive_L": 15550,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 53,
+   "condition": "joint_legal:lock:continuous+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:followup",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 54,
+   "condition": "joint_reach:lock:continuous+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:next_turn",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 55,
+   "condition": "joint_legal:lock:continuous+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:next_turn",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 56,
+   "condition": "joint_reach:lock:continuous+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:recycle",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 57,
+   "condition": "joint_legal:lock:continuous+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock:continuous+value:recycle",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 58,
+   "condition": "joint_reach:protect:destroy+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:followup",
+   "n_vectors_positive": 12204,
+   "n_vectors_positive_L": 11111,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 59,
+   "condition": "joint_legal:protect:destroy+value:followup",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:followup",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 60,
+   "condition": "joint_reach:protect:destroy+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:next_turn",
+   "n_vectors_positive": 11686,
+   "n_vectors_positive_L": 11686,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 61,
+   "condition": "joint_legal:protect:destroy+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:next_turn",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 62,
+   "condition": "joint_reach:protect:destroy+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:recycle",
+   "n_vectors_positive": 11686,
+   "n_vectors_positive_L": 11686,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 63,
+   "condition": "joint_legal:protect:destroy+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect:destroy+value:recycle",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 64,
+   "condition": "joint_reach:value:followup+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup+value:next_turn",
+   "n_vectors_positive": 15839,
+   "n_vectors_positive_L": 15221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 65,
+   "condition": "joint_legal:value:followup+value:next_turn",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup+value:next_turn",
+   "n_vectors_positive": 15677,
+   "n_vectors_positive_L": 14432,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 66,
+   "condition": "joint_reach:value:followup+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup+value:recycle",
+   "n_vectors_positive": 15839,
+   "n_vectors_positive_L": 15221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 67,
+   "condition": "joint_legal:value:followup+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:followup+value:recycle",
+   "n_vectors_positive": 15677,
+   "n_vectors_positive_L": 14432,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 68,
+   "condition": "joint_reach:value:next_turn+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn+value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 69,
+   "condition": "joint_legal:value:next_turn+value:recycle",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value:next_turn+value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 70,
+   "condition": "hand_ge:1",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 71,
+   "condition": "hand_ge:2",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 72,
+   "condition": "hand_ge:3",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 73,
+   "condition": "hand_ge:4",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 74,
+   "condition": "hand_ge:5",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16384,
+   "n_vectors_positive_L": 16384,
+   "max_U": 1.0,
+   "max_L": 1.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 75,
+   "condition": "field_ge:1",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16343,
+   "n_vectors_positive_L": 16343,
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 76,
+   "condition": "field_ge:2",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16104,
+   "n_vectors_positive_L": 16104,
+   "max_U": 0.9266285300254822,
+   "max_L": 0.9266285300254822,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 77,
+   "condition": "field_ge:3",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 15686,
+   "n_vectors_positive_L": 15686,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 78,
+   "condition": "field_ge:4",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 13601,
+   "n_vectors_positive_L": 13601,
+   "max_U": 0.38286465406417847,
+   "max_L": 0.38286465406417847,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 79,
+   "condition": "field_ge:5",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 6228,
+   "n_vectors_positive_L": 6228,
+   "max_U": 0.0010714154923334718,
+   "max_L": 0.0010714154923334718,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 80,
+   "condition": "grave_lf_ge:1",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 16272,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 81,
+   "condition": "grave_lf_ge:2",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16151,
+   "n_vectors_positive_L": 16151,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 82,
+   "condition": "grave_lf_ge:3",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 15660,
+   "n_vectors_positive_L": 15660,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 83,
+   "condition": "grave_lf_ge:4",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 14190,
+   "n_vectors_positive_L": 14190,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 84,
+   "condition": "grave_lf_ge:5",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 11700,
+   "n_vectors_positive_L": 11700,
+   "max_U": 0.7948809266090393,
+   "max_L": 0.7948809266090393,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 85,
+   "condition": "grave_lf_ge:6",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 10416,
+   "n_vectors_positive_L": 10416,
+   "max_U": 0.641942024230957,
+   "max_L": 0.641942024230957,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 86,
+   "condition": "grave_lf_ge:7",
+   "class": "B_intermediate_resource",
+   "reason": "retained resource or zone count",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 6768,
+   "n_vectors_positive_L": 6768,
+   "max_U": 0.05979866534471512,
+   "max_L": 0.05979866534471512,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 87,
+   "condition": "beh_legal_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "legal_ge:1",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 88,
+   "condition": "beh_legal_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "legal_ge:2",
+   "n_vectors_positive": 15812,
+   "n_vectors_positive_L": 15179,
+   "max_U": 0.8662417531013489,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 89,
+   "condition": "beh_legal_ge:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "legal_ge:3",
+   "n_vectors_positive": 13127,
+   "n_vectors_positive_L": 11376,
+   "max_U": 0.5874274969100952,
+   "max_L": 0.2969781458377838,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 90,
+   "condition": "beh_legal_ge:4",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "legal_ge:4",
+   "n_vectors_positive": 8952,
+   "n_vectors_positive_L": 8892,
+   "max_U": 0.29668179154396057,
+   "max_L": 0.2966681122779846,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 91,
+   "condition": "beh_conditional_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "conditional_ge:1",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 92,
+   "condition": "beh_conditional_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "conditional_ge:2",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 93,
+   "condition": "beh_static_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "static_ge:1",
+   "n_vectors_positive": 16144,
+   "n_vectors_positive_L": 16144,
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 94,
+   "condition": "beh_static_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "static_ge:2",
+   "n_vectors_positive": 11191,
+   "n_vectors_positive_L": 11191,
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 95,
+   "condition": "beh_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:1",
+   "n_vectors_positive": 16356,
+   "n_vectors_positive_L": 16218,
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 96,
+   "condition": "beh_total_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:2",
+   "n_vectors_positive": 16134,
+   "n_vectors_positive_L": 16098,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 97,
+   "condition": "beh_total_ge:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:3",
+   "n_vectors_positive": 15852,
+   "n_vectors_positive_L": 15800,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 98,
+   "condition": "beh_total_ge:4",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:4",
+   "n_vectors_positive": 15155,
+   "n_vectors_positive_L": 15031,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 99,
+   "condition": "beh_total_ge:5",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:5",
+   "n_vectors_positive": 13491,
+   "n_vectors_positive_L": 13392,
+   "max_U": 0.821803092956543,
+   "max_L": 0.821803092956543,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 100,
+   "condition": "beh_total_ge:6",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:6",
+   "n_vectors_positive": 10961,
+   "n_vectors_positive_L": 10672,
+   "max_U": 0.3869907259941101,
+   "max_L": 0.36972954869270325,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 101,
+   "condition": "beh_total_ge:7",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:7",
+   "n_vectors_positive": 6204,
+   "n_vectors_positive_L": 6204,
+   "max_U": 0.26814112067222595,
+   "max_L": 0.26814112067222595,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 102,
+   "condition": "beh_total_ge:8",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "total_ge:8",
+   "n_vectors_positive": 3240,
+   "n_vectors_positive_L": 3240,
+   "max_U": 0.04193565994501114,
+   "max_L": 0.04193565994501114,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 103,
+   "condition": "cat_grave_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "grave_total_ge:1",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 104,
+   "condition": "cat_lock_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "lock_total_ge:1",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 105,
+   "condition": "cat_protect_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "protect_total_ge:1",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 106,
+   "condition": "cat_value_legal_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_legal_ge:1",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 107,
+   "condition": "cat_value_legal_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_legal_ge:2",
+   "n_vectors_positive": 15812,
+   "n_vectors_positive_L": 15179,
+   "max_U": 0.8662417531013489,
+   "max_L": 0.8262209296226501,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 108,
+   "condition": "cat_value_legal_ge:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_legal_ge:3",
+   "n_vectors_positive": 13127,
+   "n_vectors_positive_L": 11376,
+   "max_U": 0.5874274969100952,
+   "max_L": 0.2969781458377838,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 109,
+   "condition": "cat_value_legal_ge:4",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_legal_ge:4",
+   "n_vectors_positive": 8952,
+   "n_vectors_positive_L": 8892,
+   "max_U": 0.29668179154396057,
+   "max_L": 0.2966681122779846,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 110,
+   "condition": "cat_value_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_total_ge:1",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 16125,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 111,
+   "condition": "cat_value_total_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_total_ge:2",
+   "n_vectors_positive": 15974,
+   "n_vectors_positive_L": 15679,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 112,
+   "condition": "cat_value_total_ge:3",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_total_ge:3",
+   "n_vectors_positive": 13586,
+   "n_vectors_positive_L": 13023,
+   "max_U": 0.821803092956543,
+   "max_L": 0.821803092956543,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 113,
+   "condition": "cat_value_total_ge:4",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_total_ge:4",
+   "n_vectors_positive": 11508,
+   "n_vectors_positive_L": 10008,
+   "max_U": 0.3233349621295929,
+   "max_L": 0.2968277037143707,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 114,
+   "condition": "cat_value_total_ge:5",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "value_total_ge:5",
+   "n_vectors_positive": 4536,
+   "n_vectors_positive_L": 4536,
+   "max_U": 0.26777181029319763,
+   "max_L": 0.26777181029319763,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 115,
+   "condition": "cat_disruption_total_ge:1",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "disruption_total_ge:1",
+   "n_vectors_positive": 16071,
+   "n_vectors_positive_L": 16071,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 116,
+   "condition": "cat_disruption_total_ge:2",
+   "class": "D_counted_metric",
+   "reason": "count/threshold/joint metric of tags",
+   "source_tag_or_card": "disruption_total_ge:2",
+   "n_vectors_positive": 12072,
+   "n_vectors_positive_L": 12072,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 117,
+   "condition": "hand_ge_reach:1:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:grave:bounce",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 118,
+   "condition": "hand_ge_legal:1:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 119,
+   "condition": "hand_ge_reach:1:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:lock:continuous",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 120,
+   "condition": "hand_ge_legal:1:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 121,
+   "condition": "hand_ge_reach:1:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:protect:destroy",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 122,
+   "condition": "hand_ge_legal:1:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 123,
+   "condition": "hand_ge_reach:1:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15691,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 124,
+   "condition": "hand_ge_legal:1:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15347,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 125,
+   "condition": "hand_ge_reach:1:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 126,
+   "condition": "hand_ge_legal:1:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 127,
+   "condition": "hand_ge_reach:1:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 128,
+   "condition": "hand_ge_legal:1:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "1:value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 129,
+   "condition": "hand_ge_reach:2:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:grave:bounce",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 130,
+   "condition": "hand_ge_legal:2:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 131,
+   "condition": "hand_ge_reach:2:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:lock:continuous",
+   "n_vectors_positive": 16024,
+   "n_vectors_positive_L": 16024,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 132,
+   "condition": "hand_ge_legal:2:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 133,
+   "condition": "hand_ge_reach:2:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:protect:destroy",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 134,
+   "condition": "hand_ge_legal:2:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 135,
+   "condition": "hand_ge_reach:2:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15691,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 136,
+   "condition": "hand_ge_legal:2:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15347,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 137,
+   "condition": "hand_ge_reach:2:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 138,
+   "condition": "hand_ge_legal:2:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:next_turn",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 139,
+   "condition": "hand_ge_reach:2:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 140,
+   "condition": "hand_ge_legal:2:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "2:value:recycle",
+   "n_vectors_positive": 16087,
+   "n_vectors_positive_L": 16087,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 141,
+   "condition": "hand_ge_reach:3:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:grave:bounce",
+   "n_vectors_positive": 12221,
+   "n_vectors_positive_L": 12221,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 142,
+   "condition": "hand_ge_legal:3:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 143,
+   "condition": "hand_ge_reach:3:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:lock:continuous",
+   "n_vectors_positive": 16001,
+   "n_vectors_positive_L": 16001,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 144,
+   "condition": "hand_ge_legal:3:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 145,
+   "condition": "hand_ge_reach:3:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:protect:destroy",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 146,
+   "condition": "hand_ge_legal:3:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 147,
+   "condition": "hand_ge_reach:3:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15691,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 148,
+   "condition": "hand_ge_legal:3:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15347,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 149,
+   "condition": "hand_ge_reach:3:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:next_turn",
+   "n_vectors_positive": 16082,
+   "n_vectors_positive_L": 16082,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 150,
+   "condition": "hand_ge_legal:3:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:next_turn",
+   "n_vectors_positive": 16082,
+   "n_vectors_positive_L": 16082,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 151,
+   "condition": "hand_ge_reach:3:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:recycle",
+   "n_vectors_positive": 16082,
+   "n_vectors_positive_L": 16082,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 152,
+   "condition": "hand_ge_legal:3:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "3:value:recycle",
+   "n_vectors_positive": 16082,
+   "n_vectors_positive_L": 16082,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 153,
+   "condition": "hand_ge_reach:4:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:grave:bounce",
+   "n_vectors_positive": 12020,
+   "n_vectors_positive_L": 12020,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 154,
+   "condition": "hand_ge_legal:4:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 155,
+   "condition": "hand_ge_reach:4:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:lock:continuous",
+   "n_vectors_positive": 15453,
+   "n_vectors_positive_L": 15453,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 156,
+   "condition": "hand_ge_legal:4:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 157,
+   "condition": "hand_ge_reach:4:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:protect:destroy",
+   "n_vectors_positive": 12288,
+   "n_vectors_positive_L": 12288,
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 158,
+   "condition": "hand_ge_legal:4:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 159,
+   "condition": "hand_ge_reach:4:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 15092,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 160,
+   "condition": "hand_ge_legal:4:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:followup",
+   "n_vectors_positive": 16272,
+   "n_vectors_positive_L": 14664,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 161,
+   "condition": "hand_ge_reach:4:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:next_turn",
+   "n_vectors_positive": 14292,
+   "n_vectors_positive_L": 14292,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 162,
+   "condition": "hand_ge_legal:4:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:next_turn",
+   "n_vectors_positive": 14292,
+   "n_vectors_positive_L": 14292,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 163,
+   "condition": "hand_ge_reach:4:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:recycle",
+   "n_vectors_positive": 14292,
+   "n_vectors_positive_L": 14292,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 164,
+   "condition": "hand_ge_legal:4:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "4:value:recycle",
+   "n_vectors_positive": 14292,
+   "n_vectors_positive_L": 14292,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 165,
+   "condition": "hand_ge_reach:5:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:grave:bounce",
+   "n_vectors_positive": 8064,
+   "n_vectors_positive_L": 8064,
+   "max_U": 0.7003410458564758,
+   "max_L": 0.7003410458564758,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 166,
+   "condition": "hand_ge_legal:5:grave:bounce",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:grave:bounce",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 167,
+   "condition": "hand_ge_reach:5:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:lock:continuous",
+   "n_vectors_positive": 10664,
+   "n_vectors_positive_L": 10664,
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 168,
+   "condition": "hand_ge_legal:5:lock:continuous",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:lock:continuous",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 169,
+   "condition": "hand_ge_reach:5:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 170,
+   "condition": "hand_ge_legal:5:protect:destroy",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:protect:destroy",
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 171,
+   "condition": "hand_ge_reach:5:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:followup",
+   "n_vectors_positive": 12626,
+   "n_vectors_positive_L": 10776,
+   "max_U": 0.919256329536438,
+   "max_L": 0.7005006074905396,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 172,
+   "condition": "hand_ge_legal:5:value:followup",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:followup",
+   "n_vectors_positive": 12626,
+   "n_vectors_positive_L": 9198,
+   "max_U": 0.919256329536438,
+   "max_L": 0.26892074942588806,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 173,
+   "condition": "hand_ge_reach:5:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:next_turn",
+   "n_vectors_positive": 8508,
+   "n_vectors_positive_L": 8508,
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 174,
+   "condition": "hand_ge_legal:5:value:next_turn",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:next_turn",
+   "n_vectors_positive": 8508,
+   "n_vectors_positive_L": 8508,
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 175,
+   "condition": "hand_ge_reach:5:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:recycle",
+   "n_vectors_positive": 8508,
+   "n_vectors_positive_L": 8508,
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 176,
+   "condition": "hand_ge_legal:5:value:recycle",
+   "class": "C_realized_resource_dep",
+   "reason": "hand-size conditioned capability",
+   "source_tag_or_card": "5:value:recycle",
+   "n_vectors_positive": 8508,
+   "n_vectors_positive_L": 8508,
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 177,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 178,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 179,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 180,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 181,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 182,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 183,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 0,
+   "n_vectors_positive_L": 0,
+   "max_U": 0.0,
+   "max_L": 0.0,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  },
+  {
+   "g": 184,
+   "condition": "hand_ge_beh_equal",
+   "class": "G_uncertain_or_meta",
+   "reason": "derived/meta condition needing review",
+   "source_tag_or_card": null,
+   "n_vectors_positive": 16356,
+   "n_vectors_positive_L": 16218,
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946,
+   "depends_on_opponent": false,
+   "note": "class is syntactic/structural; no utility weights assigned"
+  }
+ ],
+ "downgrade_notes": [
+  "expand is classified A and downgraded to debug statistic",
+  "reach/normal_reach/legal families include repeated metrics; exact-equivalent pairs are listed for no-weight dedupe",
+  "dead conditions (never positive over all 16384 vectors) can be dropped from optimization masks without changing ordering",
+  "no cross-class value ranking is introduced"
+ ]
+}

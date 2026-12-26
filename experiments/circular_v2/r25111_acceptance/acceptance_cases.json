@@ -1,0 +1,63 @@
+{
+  "frozen": true,
+  "note": "External acceptance cases H1-H7, kept read-only; production search must not import this directory.",
+  "sources": [
+    "Yu-Gi-Oh Neuron Fiendsmith guide (player deck explanation)",
+    "note.com/jaay_after_dark Fiendsmith Labrynth",
+    "masterduelmeta.com/articles/guides/unchained-guide-luna",
+    "oldyugiohblog.com/blog-entry-demnsmith.html",
+    "official yugioh-card database card pages (ids 20196,20240,8092,20225,20226,20214,20215,20490,13081)"
+  ],
+  "cases": {
+    "H1": {
+      "title": "Engraver one card -> two level-6 Fiend monsters",
+      "required_start": [60764609],
+      "expected_summon_used": false,
+      "expected_field": ["2 level-6 Fiend monsters", "uses two distinct Engraver entities"],
+      "notes": "Discard Engraver search Tract; Tract search Lurrie discard; Lurrie self special; link Sequence; Sequence release special second Engraver; grave Engraver shuffle Lurrie revive self."
+    },
+    "H2": {
+      "title": "Engraver one card -> D/D/D Wave High King Caesar",
+      "required_start": [60764609],
+      "expected_field": ["D/D/D Wave High King Caesar with 2 materials"],
+      "expected_capability": ["negate a special summon effect once paying 1 material", "second legal window using second material", "third attempt impossible without material"],
+      "notes": "Continued from H1; must verify real ocgcore prompts twice."
+    },
+    "H3": {
+      "title": "Engraver one card -> He-He Emperor equipped with Grande Sequence",
+      "required_start": [60764609],
+      "expected_capability": ["equipped Link-2 Grande Sequence", "targeting protection", "negate two face-up cards same turn", "second activation limited", "equip removal changes scope"],
+      "notes": "Tract grave fusion effect; Lacrima revive grave Engraver; link Grande Sequence; fusion He-He Emperor using grave materials; equip to He-He Emperor."
+    },
+    "H4": {
+      "title": "Tract one card -> He-He Emperor",
+      "required_start": [98567237],
+      "expected_capability": ["keep normal summon", "He-He Emperor equipped with Grande Sequence"],
+      "notes": "Tract search Lurrie discard; routes per public derivation; engine may refute any step."
+    },
+    "H5": {
+      "title": "Lurrie one card route",
+      "required_start": [97651498],
+      "expected_summon_used": true,
+      "expected_capability": ["check whether single normal summon + single card reaches H4-type terminal"],
+      "notes": "Normal summon Lurrie, link Sequence, attempt H4 continuation."
+    },
+    "H6": {
+      "title": "Lacrima one card route",
+      "required_start": [28803166],
+      "expected_summon_used": true,
+      "expected_capability": ["check rank-6 access", "check Grande Sequence", "check material choices continuing"],
+      "notes": "Normal summon Lacrima; send Engraver; link Sequence; special second Engraver; revive via grave Engraver."
+    },
+    "H7": {
+      "title": "Fiendsmith into Unchained cross-archetype line",
+      "required_start": [98567237],
+      "expected_capability": ["Air Absorber sends Unchained Soul of Disaster? (Sabara) to grave", "Sabara effect sets Unchained trap", "link Unchained Soul Lord of Yama", "Yama search Unchained", "trap destruction trigger", "cross-theme continuation"],
+      "notes": "Verify generic cross-archetype discovery and whether model can see grave trigger and set-card destruction resource."
+    },
+    "H8": {
+      "title": "Perturbation and holdout conditions",
+      "expected": "forbid component; reduce copies; pre-draw search targets; forbid normal summon; add Light Fiend; change extra zone; replace material; add legal interference; change slot budget; solver must replan without memorized order"
+    }
+  }
+}
