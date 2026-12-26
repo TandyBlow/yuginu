@@ -88,9 +88,6 @@ def apply_action_formal(st, pool, cid, act, src, opts, pending_idx=None,
         for ns, st2 in apply_moves_full(s0, pool, cid, act, src, step, opts,
                                         cref):
             if typ & (C.TYPE_SPELL | C.TYPE_TRAP):
-                if ns["hand"].get(cid, 0) > 0:
-                    ST.consume(ns, "hand", cid, 1)
-                    ns["szone"][cid] += 1
                 if ns["szone"].get(cid, 0) > 0 and not (typ & FW.CONT_STAY):
                     ST.consume(ns, "szone", cid, 1)
                     ns["grave"][cid] += 1

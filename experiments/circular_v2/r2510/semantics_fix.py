@@ -160,6 +160,26 @@ def _fix_other(a, cid):
                   if c.get("filter") else c for c in a.get("costs") or ()]
 
 
+from .semantics_costfix import _fix_costs
+
+
+def _fix_self_from(a):
+    # summon_self from MZONE while activated from hand is a no-op move
+    for m in a.get("moves") or ():
+        if m.get("op") == "summon_self" and "MZONE" in (m.get("from") or ()):
+            if "HAND" in (a.get("zones") or ()) and \
+                    "MZONE" not in (a.get("zones") or ()):
+                m["from"] = ["HAND"]
+    if "HAND" in (a.get("zones") or ()) and \
+            "那个效果无效" in (a.get("text") or "") and \
+            not any(m.get("op") in ("negate", "negate_target")
+                    for m in a.get("moves") or ()):
+        uns = list(a.get("unmodeled") or ())
+        if "negate_target" not in uns:
+            uns.append("negate_target")
+        a["unmodeled"] = uns
+
+
 @lru_cache(maxsize=20000)
 def _extra_locks(cid):
     return _fix_locks(C.meta(int(cid)).get("desc") or "")

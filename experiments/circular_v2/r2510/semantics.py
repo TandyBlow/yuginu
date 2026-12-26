@@ -9,9 +9,9 @@ from experiments.circular_v2.r255 import semantics as SM
 from .semantics_filter import (action_tag, brief, compact_action,
                                compact_filter, describe_filter, filter_match)
 from .semantics_fix import (_CIRC, _add_not_code, _effect_text,
-                            _extra_locks, _fix_field_only, _fix_locks,
-                            _fix_other, _fusion_effect_info, _merge_filters,
-                            _v2_effect)
+                            _extra_locks, _fix_costs, _fix_field_only,
+                            _fix_locks, _fix_other, _fix_self_from,
+                            _fusion_effect_info, _merge_filters, _v2_effect)
 
 
 @lru_cache(maxsize=256)
@@ -43,6 +43,8 @@ def _postprocess(cid, a):
     a["locks"] = _fix_locks(a.get("text") or "")
     _fix_field_only(a)
     _fix_other(a, int(cid))
+    _fix_costs(a, int(cid))
+    _fix_self_from(a)
     fus = _fusion_effect_info(cid, a)
     if fus:
         a["fusion"] = fus
