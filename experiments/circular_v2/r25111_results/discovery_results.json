@@ -1,0 +1,3065 @@
+{
+ "extra_pool": [
+  2463794,
+  49867899,
+  28143384,
+  46640168,
+  11464648,
+  79559912
+ ],
+ "singles": [
+  {
+   "label": "single_60764609",
+   "hand": [
+    60764609,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 913,
+    "visited": 1167,
+    "stop_reason": "depth",
+    "seconds": 1.77
+   },
+   "top": [
+    {
+     "route_id": "r25102-c681ddecdea5",
+     "depth": 10,
+     "steps": [
+      [
+       "activate",
+       60764609,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        98567237
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "2463794": 1,
+      "19000848": 1,
+      "28803166": 1,
+      "98567237": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "grave:bounce": 1,
+      "value:followup": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "pot:28803166:e3:GRAVE",
+      "tag:grave:bounce:28803166:e3",
+      "tag:value:followup:19000848:e2",
+      "tag:value:followup:28803166:e3",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.203,
+     "route_id": "r25102-c681ddecdea5"
+    }
+   ],
+   "seconds": 8.49
+  },
+  {
+   "label": "single_60764609_nonormal",
+   "hand": [
+    60764609,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 823,
+    "visited": 933,
+    "stop_reason": "depth",
+    "seconds": 0.92
+   },
+   "top": [
+    {
+     "route_id": "r25102-c681ddecdea5",
+     "depth": 10,
+     "steps": [
+      [
+       "activate",
+       60764609,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        98567237
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "2463794": 1,
+      "19000848": 1,
+      "28803166": 1,
+      "98567237": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "grave:bounce": 1,
+      "value:followup": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "pot:28803166:e3:GRAVE",
+      "tag:grave:bounce:28803166:e3",
+      "tag:value:followup:19000848:e2",
+      "tag:value:followup:28803166:e3",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.192,
+     "route_id": "r25102-c681ddecdea5"
+    }
+   ],
+   "seconds": 1.0
+  },
+  {
+   "label": "single_98567237",
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 315,
+    "visited": 335,
+    "stop_reason": "depth",
+    "seconds": 0.4
+   },
+   "top": [
+    {
+     "route_id": "r25102-1705c4463992",
+     "depth": 11,
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e2",
+       46640168,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       "revive"
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        46640168,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        46640168
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "2463794": 1,
+      "19000848": 1,
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "grave:bounce": 1,
+      "value:followup": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "pot:28803166:e3:GRAVE",
+      "tag:grave:bounce:28803166:e3",
+      "tag:value:followup:19000848:e2",
+      "tag:value:followup:28803166:e3",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.109,
+     "route_id": "r25102-1705c4463992"
+    }
+   ],
+   "seconds": 0.5
+  },
+  {
+   "label": "single_98567237_nonormal",
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 237,
+    "visited": 238,
+    "stop_reason": "depth",
+    "seconds": 0.22
+   },
+   "top": [
+    {
+     "route_id": "r25102-1705c4463992",
+     "depth": 11,
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e2",
+       46640168,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       "revive"
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        46640168,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        46640168
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "2463794": 1,
+      "19000848": 1,
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "grave:bounce": 1,
+      "value:followup": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "pot:28803166:e3:GRAVE",
+      "tag:grave:bounce:28803166:e3",
+      "tag:value:followup:19000848:e2",
+      "tag:value:followup:28803166:e3",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.191,
+     "route_id": "r25102-1705c4463992"
+    }
+   ],
+   "seconds": 0.26
+  },
+  {
+   "label": "single_97651498",
+   "hand": [
+    97651498,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 101,
+    "visited": 102,
+    "stop_reason": "depth",
+    "seconds": 0.09
+   },
+   "top": [
+    {
+     "route_id": "r25102-4dee749464dc",
+     "depth": 8,
+     "steps": [
+      [
+       "normal_summon",
+       97651498,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        97651498,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "19000848": 1,
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": true,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "tag:value:followup:19000848:e2",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.119,
+     "route_id": "r25102-4dee749464dc"
+    }
+   ],
+   "seconds": 0.11
+  },
+  {
+   "label": "single_97651498_nonormal",
+   "hand": [
+    97651498,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "EXHAUSTED_COMPLETE",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 0,
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "top": [],
+   "verifies": [],
+   "seconds": 0.0
+  },
+  {
+   "label": "single_28803166",
+   "hand": [
+    28803166,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 10,
+   "stats": {
+    "expanded": 180,
+    "visited": 182,
+    "stop_reason": "depth",
+    "seconds": 0.25
+   },
+   "top": [
+    {
+     "route_id": "r25102-2b32dff09da1",
+     "depth": 3,
+     "steps": [
+      [
+       "normal_summon",
+       28803166,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "2463794": 1
+     },
+     "szone": {},
+     "grave": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": true,
+     "legal_units": {
+      "value:followup": 2,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {},
+     "capacity_set": [
+      "move:action:2463794:e1",
+      "move:action:60764609:e3",
+      "pot:2463794:e1:MZONE",
+      "pot:60764609:e3:GRAVE",
+      "tag:value:followup:2463794:e1",
+      "tag:value:followup:60764609:e3",
+      "tag:value:next_turn:60764609:e3",
+      "tag:value:recycle:60764609:e3"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.109,
+     "route_id": "r25102-2b32dff09da1"
+    }
+   ],
+   "seconds": 0.27
+  },
+  {
+   "label": "single_28803166_nonormal",
+   "hand": [
+    28803166,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "EXHAUSTED_COMPLETE",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 0,
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "top": [],
+   "verifies": [],
+   "seconds": 0.0
+  },
+  {
+   "label": "single_96576187",
+   "hand": [
+    96576187,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 9,
+   "stats": {
+    "expanded": 101,
+    "visited": 102,
+    "stop_reason": "depth",
+    "seconds": 0.09
+   },
+   "top": [
+    {
+     "route_id": "r25102-b5ff9bdef3ce",
+     "depth": 8,
+     "steps": [
+      [
+       "normal_summon",
+       96576187,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        96576187
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        96576187,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "49867899": 1
+     },
+     "szone": {},
+     "grave": {
+      "19000848": 1,
+      "28803166": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": true,
+     "legal_units": {
+      "value:followup": 1,
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:trigger:19000848:e2",
+      "pot:19000848:e2:GRAVE",
+      "tag:value:followup:19000848:e2",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.187,
+     "route_id": "r25102-b5ff9bdef3ce"
+    }
+   ],
+   "seconds": 0.11
+  },
+  {
+   "label": "single_96576187_nonormal",
+   "hand": [
+    96576187,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "EXHAUSTED_COMPLETE",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 0,
+   "stats": {
+    "expanded": 1,
+    "visited": 1,
+    "stop_reason": "exhausted",
+    "seconds": 0.0
+   },
+   "top": [],
+   "verifies": [],
+   "seconds": 0.0
+  }
+ ],
+ "goals": [
+  {
+   "label": "H1_eng_2lvl6",
+   "hand": [
+    60764609,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 28,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 913,
+    "visited": 1167,
+    "stop_reason": "depth",
+    "seconds": 1.21
+   },
+   "top": [
+    {
+     "route_id": "r25102-06dc505e3269",
+     "depth": 13,
+     "steps": [
+      [
+       "activate",
+       60764609,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        98567237
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       19000848,
+       "e2",
+       null,
+       null,
+       null,
+       [
+        71593652
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       71593652,
+       "e1",
+       46640168,
+       null,
+       [
+        97651498,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e2",
+       null,
+       [
+        46640168
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "28143384": 1,
+      "46640168": 1
+     },
+     "szone": {
+      "49867899": 1
+     },
+     "grave": {
+      "19000848": 1,
+      "71593652": 1,
+      "98567237": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [
+      {
+       "equip": 49867899,
+       "target": 46640168,
+       "from": "FIELD"
+      }
+     ],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1,
+      "protect:target": 1
+     },
+     "capacity_set": [
+      "move:action:71593652:e2",
+      "move:action:98567237:e2",
+      "move:extra:xyz:79559912",
+      "pot:71593652:e2:GRAVE",
+      "pot:98567237:e2:GRAVE",
+      "tag:value:next_turn:71593652:e2",
+      "tag:value:recycle:71593652:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.116,
+     "route_id": "r25102-06dc505e3269"
+    }
+   ],
+   "seconds": 1.29
+  },
+  {
+   "label": "H2_eng_caesar",
+   "hand": [
+    60764609,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 25,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 913,
+    "visited": 1167,
+    "stop_reason": "depth",
+    "seconds": 1.16
+   },
+   "top": [
+    {
+     "route_id": "r25102-1355f1fbe364",
+     "depth": 13,
+     "steps": [
+      [
+       "activate",
+       60764609,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        98567237
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        60764609,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       19000848,
+       "e2",
+       null,
+       null,
+       null,
+       [
+        71593652
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       71593652,
+       "e1",
+       46640168,
+       null,
+       [
+        97651498,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "xyz_summon",
+       79559912,
+       null,
+       79559912,
+       null,
+       [
+        28143384,
+        46640168
+       ],
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "49867899": 1,
+      "79559912": 1
+     },
+     "szone": {},
+     "grave": {
+      "19000848": 1,
+      "71593652": 1,
+      "98567237": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "28143384": 1,
+      "46640168": 1,
+      "49867899": 1,
+      "79559912": 1
+     },
+     "equips": [],
+     "xyz_mats": {
+      "79559912": [
+       28143384,
+       46640168
+      ]
+     },
+     "normal_used": false,
+     "legal_units": {
+      "value:next_turn": 1,
+      "value:recycle": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "negate:activation": 1,
+      "negate:activation_destroy": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "move:action:71593652:e2",
+      "pot:71593652:e2:GRAVE",
+      "pot:79559912:e1:MZONE",
+      "tag:negate:activation:79559912:e1",
+      "tag:negate:activation_destroy:79559912:e1",
+      "tag:value:next_turn:71593652:e2",
+      "tag:value:recycle:71593652:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.109,
+     "route_id": "r25102-1355f1fbe364"
+    }
+   ],
+   "seconds": 1.25
+  },
+  {
+   "label": "H3_eng_desirae_equip",
+   "hand": [
+    60764609,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 4,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 913,
+    "visited": 1167,
+    "stop_reason": "depth",
+    "seconds": 1.17
+   },
+   "top": [
+    {
+     "route_id": "r25102-5d5a32d8a406",
+     "depth": 12,
+     "steps": [
+      [
+       "activate",
+       60764609,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        98567237
+       ],
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e2",
+       46640168,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       "revive"
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        46640168,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       11464648,
+       null,
+       [
+        46640168,
+        2463794
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e2",
+       null,
+       [
+        11464648
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "11464648": 1
+     },
+     "szone": {
+      "49867899": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 2
+     },
+     "extra_used": {
+      "2463794": 1,
+      "11464648": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [
+      {
+       "equip": 49867899,
+       "target": 11464648,
+       "from": "FIELD"
+      }
+     ],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {},
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1,
+      "protect:target": 1,
+      "protect:effect": 1
+     },
+     "capacity_set": [
+      "pot:11464648:e1:MZONE"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.11,
+     "route_id": "r25102-5d5a32d8a406"
+    }
+   ],
+   "seconds": 1.28
+  },
+  {
+   "label": "H4_tract_desirae_equip",
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 2,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 315,
+    "visited": 335,
+    "stop_reason": "depth",
+    "seconds": 0.36
+   },
+   "top": [
+    {
+     "route_id": "r25102-0e828d619db4",
+     "depth": 12,
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e2",
+       46640168,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       "to_hand"
+      ],
+      [
+       "normal_summon",
+       28803166,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        46640168,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       11464648,
+       null,
+       [
+        46640168,
+        2463794
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e2",
+       null,
+       [
+        11464648
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "11464648": 1
+     },
+     "szone": {
+      "49867899": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "11464648": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [
+      {
+       "equip": 49867899,
+       "target": 11464648,
+       "from": "FIELD"
+      }
+     ],
+     "xyz_mats": {},
+     "normal_used": true,
+     "legal_units": {},
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1,
+      "protect:target": 1,
+      "protect:effect": 1
+     },
+     "capacity_set": [
+      "pot:11464648:e1:MZONE"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.116,
+     "route_id": "r25102-0e828d619db4"
+    }
+   ],
+   "seconds": 0.39
+  },
+  {
+   "label": "H5_lurrie_desirae_equip",
+   "hand": [
+    97651498,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 0,
+   "stats": {
+    "expanded": 101,
+    "visited": 102,
+    "stop_reason": "depth",
+    "seconds": 0.16
+   },
+   "top": [],
+   "verifies": [],
+   "seconds": 0.17
+  },
+  {
+   "label": "H6_lacrima_caesar",
+   "hand": [
+    28803166,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 6,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 180,
+    "visited": 182,
+    "stop_reason": "depth",
+    "seconds": 0.15
+   },
+   "top": [
+    {
+     "route_id": "r25102-ec4d6bd1f0fc",
+     "depth": 9,
+     "steps": [
+      [
+       "normal_summon",
+       28803166,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       46640168,
+       null,
+       [
+        28803166,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       "revive"
+      ],
+      [
+       "xyz_summon",
+       79559912,
+       null,
+       79559912,
+       null,
+       [
+        46640168,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "49867899": 1,
+      "79559912": 1
+     },
+     "szone": {},
+     "grave": {},
+     "extra_used": {
+      "2463794": 1,
+      "46640168": 1,
+      "49867899": 1,
+      "79559912": 1
+     },
+     "equips": [],
+     "xyz_mats": {
+      "79559912": [
+       46640168,
+       60764609
+      ]
+     },
+     "normal_used": true,
+     "legal_units": {},
+     "static_units": null,
+     "cond_units": {
+      "negate:activation": 1,
+      "negate:activation_destroy": 1,
+      "lock:continuous": 1
+     },
+     "capacity_set": [
+      "pot:79559912:e1:MZONE",
+      "tag:negate:activation:79559912:e1",
+      "tag:negate:activation_destroy:79559912:e1"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.104,
+     "route_id": "r25102-ec4d6bd1f0fc"
+    }
+   ],
+   "seconds": 0.16
+  },
+  {
+   "label": "H6_lacrima_desirae_equip",
+   "hand": [
+    28803166,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": false,
+   "n_goal_states": 0,
+   "n_routes": 0,
+   "stats": {
+    "expanded": 180,
+    "visited": 182,
+    "stop_reason": "depth",
+    "seconds": 0.23
+   },
+   "top": [],
+   "verifies": [],
+   "seconds": 0.25
+  },
+  {
+   "label": "H7_tract_unchained",
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 655,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 851,
+    "visited": 1377,
+    "stop_reason": "depth",
+    "seconds": 1.24
+   },
+   "top": [
+    {
+     "route_id": "r25102-b927d2ac3898",
+     "depth": 11,
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       28143384,
+       null,
+       [
+        97651498,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28143384,
+       "e1",
+       null,
+       [
+        19000848
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       24269961,
+       null,
+       24269961,
+       null,
+       [
+        49867899,
+        28143384
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       24269961,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        41165831
+       ],
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "24269961": 1
+     },
+     "szone": {},
+     "grave": {
+      "19000848": 1,
+      "28143384": 1,
+      "28803166": 1,
+      "49867899": 1,
+      "98567237": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "24269961": 1,
+      "28143384": 1,
+      "49867899": 1
+     },
+     "equips": [],
+     "xyz_mats": {},
+     "normal_used": false,
+     "legal_units": {
+      "value:followup": 2,
+      "grave:send": 1,
+      "removal:destroy": 1
+     },
+     "static_units": null,
+     "cond_units": {
+      "value:followup": 2,
+      "value:next_turn": 1,
+      "value:recycle": 1,
+      "grave:bounce": 1
+     },
+     "capacity_set": [
+      "move:action:28143384:e2",
+      "move:action:41165831:e1",
+      "pot:19000848:e2:GRAVE",
+      "pot:28143384:e2:GRAVE",
+      "pot:28803166:e3:GRAVE",
+      "pot:41165831:e1:HAND",
+      "tag:grave:bounce:28803166:e3",
+      "tag:grave:send:41165831:e1",
+      "tag:removal:destroy:41165831:e1",
+      "tag:value:followup:19000848:e2",
+      "tag:value:followup:28143384:e2",
+      "tag:value:followup:28803166:e3",
+      "tag:value:followup:41165831:e1",
+      "tag:value:next_turn:19000848:e2",
+      "tag:value:recycle:19000848:e2"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.119,
+     "route_id": "r25102-b927d2ac3898"
+    }
+   ],
+   "seconds": 1.42
+  },
+  {
+   "label": "H7_tract_desirae_equip",
+   "hand": [
+    98567237,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "status": "DEPTH_BOUNDED",
+   "goal_met": true,
+   "n_goal_states": 2,
+   "n_routes": 2,
+   "stats": {
+    "expanded": 851,
+    "visited": 1377,
+    "stop_reason": "depth",
+    "seconds": 1.11
+   },
+   "top": [
+    {
+     "route_id": "r25102-7e9fae86840c",
+     "depth": 12,
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1",
+       null,
+       null,
+       null,
+       [
+        97651498
+       ],
+       [
+        97651498
+       ],
+       null
+      ],
+      [
+       "trigger",
+       97651498,
+       "e1",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       2463794,
+       null,
+       2463794,
+       null,
+       [
+        97651498
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       2463794,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       28803166,
+       "e1",
+       null,
+       [
+        60764609
+       ],
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       60764609,
+       "e3",
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       98567237,
+       "e2",
+       46640168,
+       null,
+       [
+        28803166,
+        60764609
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "trigger",
+       46640168,
+       "e1",
+       null,
+       [
+        28803166
+       ],
+       null,
+       null,
+       null,
+       "to_hand"
+      ],
+      [
+       "normal_summon",
+       28803166,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       "link_summon",
+       49867899,
+       null,
+       49867899,
+       null,
+       [
+        46640168,
+        28803166
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e1",
+       11464648,
+       null,
+       [
+        46640168,
+        2463794
+       ],
+       null,
+       null,
+       null
+      ],
+      [
+       "activate",
+       49867899,
+       "e2",
+       null,
+       [
+        11464648
+       ],
+       null,
+       null,
+       null,
+       null
+      ]
+     ],
+     "field": {
+      "11464648": 1
+     },
+     "szone": {
+      "49867899": 1
+     },
+     "grave": {
+      "28803166": 1,
+      "60764609": 1
+     },
+     "extra_used": {
+      "2463794": 1,
+      "11464648": 1,
+      "46640168": 1,
+      "49867899": 1
+     },
+     "equips": [
+      {
+       "equip": 49867899,
+       "target": 11464648,
+       "from": "FIELD"
+      }
+     ],
+     "xyz_mats": {},
+     "normal_used": true,
+     "legal_units": {},
+     "static_units": null,
+     "cond_units": {
+      "lock:continuous": 1,
+      "protect:target": 1,
+      "protect:effect": 1
+     },
+     "capacity_set": [
+      "pot:11464648:e1:MZONE"
+     ]
+    }
+   ],
+   "verifies": [
+    {
+     "ok": true,
+     "executed": true,
+     "zones_match": true,
+     "mismatch": null,
+     "seconds": 0.111,
+     "route_id": "r25102-7e9fae86840c"
+    }
+   ],
+   "seconds": 1.21
+  }
+ ],
+ "seconds": 20.61
+}

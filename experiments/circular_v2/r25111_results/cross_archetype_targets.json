@@ -1,0 +1,1948 @@
+{
+ "aerial_eater_filter": {
+  "type_groups": [
+   {
+    "mask": 1,
+    "names": [],
+    "all": false
+   }
+  ],
+  "race_groups": [
+   {
+    "names": [
+     "RACE_FIEND"
+    ],
+    "bits": 8
+   }
+  ],
+  "abilities": [
+   "IsAbleToGrave"
+  ]
+ },
+ "n_deck_fiends_matching": 732,
+ "n_with_grave_trigger_action": 66,
+ "n_compatible_on_deck_effect_send": 50,
+ "n_compatible_with_classified_tags": 38,
+ "targets": [
+  {
+   "cid": 78077209,
+   "name": "魔龙将 迪亚波利卡",
+   "level": 8,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：这张卡在手卡·墓地存在，「魔龙将 迪亚波利卡」以外的恶魔族怪兽被效果送去自己墓地的场合才能发动。这张卡特殊召唤。这个效果特殊召唤的这张卡从场上离开的场合除外。",
+     "hopt": "78077209",
+     "hopt_n": 1
+    },
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡被效果送去墓地的场合，以「魔龙将 迪亚波利卡」以外的自己墓地1只恶魔族怪兽为对象才能发动。那只怪兽加入手卡。",
+     "hopt": "78077209",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 2
+  },
+  {
+   "cid": 18175965,
+   "name": "守护者·戴思塞斯",
+   "level": 8,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    82
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e4",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：「守护者·艾托斯」被战斗·效果破坏送去自己墓地的场合才能发动。这张卡从手卡特殊召唤。",
+     "hopt": "18175965",
+     "hopt_n": 99
+    },
+    {
+     "eid": "e8",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "discard_effect",
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "④：这张卡从场上送去墓地的场合发动。把1张手卡送去墓地，这张卡从墓地特殊召唤。",
+     "hopt": "18175965",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 2
+  },
+  {
+   "cid": 2511,
+   "name": "白银之城的狂时钟",
+   "level": 1,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    382
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand",
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡在墓地存在的状态，为让自己把「白银之城的狂时钟」以外的「拉比林斯迷宫」卡的效果或者通常陷阱卡发动而让手卡的卡被送去墓地的场合才能发动。这张卡加入手卡或特殊召唤。",
+     "hopt": "2512",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 1035143,
+   "name": "暗黑栗子球",
+   "level": 1,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    164
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡被效果从手卡送去墓地的场合才能发动。从自己的卡组·墓地把1张「融合」加入手卡。",
+     "hopt": "1035143+1035143",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 19000848,
+   "name": "夜明之光 布幽",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "自己主要怪兽区域左端和右端的怪兽不会被效果破坏。\r\n「夜明之光 布幽」的以下效果1回合各能使用1次。\r\n这张卡在手卡存在的场合：可以以自己场上1只恶魔族效果怪兽为对象；那个效果无效，这张卡特殊召唤。\r\n这张卡被送去墓地的场合：可以从卡组把1",
+     "hopt": "19000848+19000848",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 26202165,
+   "name": "三眼怪",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "①：这张卡从场上送去墓地的场合发动。从卡组把1只攻击力1500以下的怪兽加入手卡。这个回合，自己不能把这个效果加入手卡的卡以及那些同名卡的效果发动。",
+     "hopt": "26202165",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 58616392,
+   "name": "魔犬 八鬼犬",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "这个卡名的效果1回合只能使用1次。\r\n①：这张卡从场上送去墓地的场合发动。从卡组把1只恶魔族·8星怪兽加入手卡。",
+     "hopt": "58616392",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 60990740,
+   "name": "绝对王 J革命",
+   "level": 1,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "quick",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "set_szone",
+      "send_to_grave"
+     ],
+     "tags": [
+      "grave:banish",
+      "grave:bounce",
+      "grave:send"
+     ],
+     "text": "这个卡名的①②的效果1回合各能使用1次。\r\n①：对方回合把墓地的这张卡除外才能发动。自己卡组最上面的卡翻开，那张卡是通常陷阱卡的场合，在自己场上盖放。不是的场合，那张卡送去墓地。这个效果盖放的卡在盖放的回合也能发动。\r\n②：这张卡被送去墓地",
+     "hopt": "60990740",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 61173621,
+   "name": "锋利小鬼·链子",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    195
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡从手卡·场上送去墓地的场合才能发动。从卡组把1张「魔玩具」卡加入手卡。",
+     "hopt": "61173621",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 75043725,
+   "name": "冥界的使者",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "当这张卡从场上被送去墓地时，各自从自己的卡组中选择1张3星以下的通常怪兽，相互确认之后分别加入手卡。",
+     "hopt": "75043725",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 82050203,
+   "name": "走溜溜天狗",
+   "level": 3,
+   "attr": 8,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "grave:send",
+      "removal:bounce",
+      "removal:send_grave"
+     ],
+     "text": "这张卡被对方的卡的效果送去墓地的场合，选择对方场上1张卡才能发动。选择的卡回到持有者手卡。",
+     "hopt": "82050203",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 98396890,
+   "name": "视界共鸣者",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    87
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡被送去墓地的场合才能发动。从卡组把有「红莲魔龙」的卡名记述的1张魔法·陷阱卡加入手卡。",
+     "hopt": "98396890+98396890",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 16226786,
+   "name": "深渊的暗杀者",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡从手卡送去墓地的场合，以「深渊的暗杀者」以外的自己墓地1只反转怪兽为对象发动。那只怪兽加入手卡。",
+     "hopt": "16226786",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 31374201,
+   "name": "海造贼-白胡子机关士",
+   "level": 4,
+   "attr": 2,
+   "race": 8,
+   "setcodes": [
+    319
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_deck"
+     ],
+     "tags": [
+      "lock:restriction",
+      "value:followup"
+     ],
+     "text": "②：这张卡从手卡·怪兽区域送去墓地的场合才能发动。从卡组把「海造贼-白胡子机关士」以外的1只「海造贼」怪兽特殊召唤。这个回合，自己不是「海造贼」怪兽不能特殊召唤。",
+     "hopt": "31374202",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 35618486,
+   "name": "侵入魔鬼的先锐",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    4106
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "destroy"
+     ],
+     "tags": [
+      "grave:send",
+      "removal:destroy"
+     ],
+     "text": "自己场上存在的这张卡被送去墓地时，选择场上表侧表示存在的1只仪式·融合·同调怪兽破坏。",
+     "hopt": "35618486",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 51993760,
+   "name": "抹杀之邪恶灵",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡在墓地存在，恶魔族·8星怪兽被送去自己墓地的场合才能发动。这张卡加入手卡。",
+     "hopt": "51993761",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 52823314,
+   "name": "由魔界到现世的巴士",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_deck"
+     ],
+     "tags": [
+      "grave:bounce",
+      "grave:send"
+     ],
+     "text": "这张卡被送去墓地时，选择「由魔界到现世的巴士」以外的自己或者对方的墓地1只怪兽回到持有者卡组。",
+     "hopt": "52823314",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 58551308,
+   "name": "暗黑使魔",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "grave:send",
+      "value:followup"
+     ],
+     "text": "反转：这张卡被送去墓地时，双方玩家选择各自墓地存在的1只怪兽，表侧攻击表示或者里侧守备表示特殊召唤。",
+     "hopt": "58551308",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 78905039,
+   "name": "响魔从 吹号三角兽",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡从场上送去墓地的场合，以持有和自己场上的怪兽的其中任意种相同种族·属性的自己墓地1只怪兽为对象才能发动。那只怪兽加入手卡。",
+     "hopt": "78905039+78905039",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 87988305,
+   "name": "怨念之邪恶灵",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：这张卡在墓地存在，恶魔族·8星怪兽被送去自己墓地的场合才能发动。这张卡加入手卡。",
+     "hopt": "87988306",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 12678601,
+   "name": "廷达魔三角之巨噬蠕虫",
+   "level": 5,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    267
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：这张卡从手卡·卡组送去墓地的场合，以「廷达魔三角之巨噬蠕虫」以外的自己墓地1只「廷达魔三角」怪兽为对象才能发动。那只怪兽里侧守备表示特殊召唤。",
+     "hopt": "12678601",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 20758643,
+   "name": "彼岸的恶鬼 格拉菲亚卡内",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_deck"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "20758643",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 35330871,
+   "name": "彼岸的鬼神 马拉布兰卡",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [
+      "grave:send"
+     ],
+     "text": "「善恶的彼岸」降临。这张卡不用仪式召唤不能特殊召唤。\r\n①：1回合1次，从手卡把1只「彼岸」怪兽送去墓地，以对方场上1只表侧表示怪兽为对象才能发动。那只对方怪兽的攻击力·守备力直到回合结束时下降因为这个效果发动而送去墓地的怪兽的各自数值。这",
+     "hopt": "35330871",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 35984222,
+   "name": "超魔神 本我",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self",
+      "destroy"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "这张卡被卡的效果破坏送去墓地的场合，下个回合的准备阶段时这张卡从墓地特殊召唤，这张卡以外的自己场上存在的怪兽全部破坏。只要这张卡在自己场上表侧表示存在，自己不能把怪兽通常召唤·反转召唤·特殊召唤。「超魔神 本我」在自己场上只能有1张表侧表示",
+     "hopt": "35984222",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 36553319,
+   "name": "彼岸的恶鬼 法尔法雷洛",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "banish"
+     ],
+     "tags": [
+      "removal:destroy"
+     ],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "36553319",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 48468330,
+   "name": "魔神童",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：这张卡从手卡·卡组送去墓地的场合才能发动。这张卡里侧守备表示特殊召唤。",
+     "hopt": "48468330",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 52918032,
+   "name": "莫忘阁楼怪",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    417
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "这个卡名的①②的效果1回合各能使用1次。\r\n①：这张卡召唤·特殊召唤的场合，以「莫忘阁楼怪」以外的自己墓地1张「莫忘」卡为对象才能发动。那张卡加入手卡。\r\n②：这张卡被「莫忘」怪兽的效果送去墓地的场合才能发动。这张卡特殊召唤。",
+     "hopt": "52918032+52918032",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 57143342,
+   "name": "彼岸的恶鬼 齐里亚托",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "57143342",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 59123937,
+   "name": "DD 恶妖提丰",
+   "level": 7,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    175
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1#2",
+     "kind": "ignition",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "banish",
+      "revive"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：这张卡被送去墓地的回合的自己主要阶段才能发动。8星以上的「DDD」融合怪兽卡决定的包含这张卡的融合素材怪兽从自己墓地除外，把那1只融合怪兽从额外卡组融合召唤。",
+     "hopt": "59123938",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 72657739,
+   "name": "怨念之杀人人偶",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1@regop",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "这张卡因永续魔法的效果从场上送去墓地的场合，自己的回合的准备阶段时从墓地特殊召唤。",
+     "hopt": "72657739",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 73213494,
+   "name": "彼岸的恶鬼 卡尔卡布里纳",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "removal:destroy"
+     ],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "73213494",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 76722334,
+   "name": "扭蛋魔壳",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "draw"
+     ],
+     "tags": [
+      "value:draw"
+     ],
+     "text": "①：这张卡被解放的场合才能发动。自己抽1张。",
+     "hopt": "76722334",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 78552773,
+   "name": "苏帕伊",
+   "level": 1,
+   "attr": 1,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_deck"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：这张卡被效果从场上送去墓地时才能发动。从卡组把1只「太阳之神官」特殊召唤。这个效果特殊召唤的怪兽攻击力变成2倍，这个回合的结束阶段回到持有者手卡。",
+     "hopt": "78552773",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 91250514,
+   "name": "绕舌怪",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "draw",
+      "banish"
+     ],
+     "tags": [
+      "value:draw"
+     ],
+     "text": "上级召唤的这张卡从场上送去墓地时，从自己卡组抽2张卡。这个效果发动的场合，这张卡从游戏中除外。",
+     "hopt": "91250514",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 91642007,
+   "name": "海造贼-黑翼水先人",
+   "level": 4,
+   "attr": 2,
+   "race": 8,
+   "setcodes": [
+    319
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "special_summon_other"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：这张卡从手卡·怪兽区域送去墓地的场合，以自己的魔法与陷阱区域1张「海造贼」怪兽卡为对象才能发动。那张卡守备表示特殊召唤。",
+     "hopt": "91642008",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 92039899,
+   "name": "恶魔骑兵",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：场上的这张卡被效果破坏送去墓地的场合，以「恶魔骑兵」以外的自己墓地1只「恶魔」怪兽为对象才能发动。那只怪兽特殊召唤。这个效果特殊召唤的怪兽在这个回合不能攻击。",
+     "hopt": "92039899",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 95718355,
+   "name": "再世之魔神 必密巴",
+   "level": 8,
+   "attr": 1,
+   "race": 8,
+   "setcodes": [
+    453,
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e5",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "grave:send"
+     ],
+     "text": "③：这张卡被送去墓地的对方回合的结束阶段才能发动。这张卡加入手卡。",
+     "hopt": "95718355+95718355",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 96576187,
+   "name": "光道恶魔 魏丝",
+   "level": 4,
+   "attr": 16,
+   "race": 8,
+   "setcodes": [
+    56,
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：这张卡从卡组送去墓地的场合，以「光道恶魔 魏丝」以外的自己墓地1只「光道」怪兽为对象才能发动。那只怪兽特殊召唤。",
+     "hopt": "96576187+96576187",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 9342162,
+   "name": "彼岸的恶鬼 卡尼亚佐",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "9342162",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 33334269,
+   "name": "DD 幽灵",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    175
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [],
+     "text": "①：这张卡被送去墓地的场合，以除「DD 幽灵」外的自己墓地1只「DD」怪兽或1张「契约书」卡为对象才能发动。那1张同名卡从卡组送去墓地。",
+     "hopt": "33334269",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 41165831,
+   "name": "破械神 萨巴拉",
+   "level": 6,
+   "attr": 4,
+   "race": 8,
+   "setcodes": [
+    4400
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "set_szone"
+     ],
+     "tags": [],
+     "text": "这个卡名的①②的效果1回合各能使用1次。\r\n①：这张卡在手卡存在的场合，自己·对方的主要阶段，以自己场上1只恶魔族怪兽或1张里侧表示卡为对象才能发动。那张卡破坏，这张卡特殊召唤。只要这个效果特殊召唤的这张卡在怪兽区域表侧表示存在，自己不是恶",
+     "hopt": "41165832",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 42382265,
+   "name": "DD 刻度测量员",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    175
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e5",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [],
+     "text": "③：这张卡被送去墓地的场合或者表侧加入额外卡组的场合，以自己场上1张「DD」灵摆怪兽卡为对象才能发动。那张卡回到手卡。",
+     "hopt": "42382265+42382265*3",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 46435376,
+   "name": "永火贤者",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    11
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [],
+     "text": "②：这张卡被送去墓地的场合才能发动。从卡组把1只「永火」怪兽送去墓地。这个效果在自己手卡是0张的场合才能发动和处理。",
+     "hopt": "46435377",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 57793869,
+   "name": "邪神 抹灭者",
+   "level": 10,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e6",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "destroy"
+     ],
+     "tags": [],
+     "text": "①：这张卡的攻击力·守备力变成对方场上的卡数量×1000。",
+     "hopt": "57793869",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 62957424,
+   "name": "彼岸的恶鬼 利比科克",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_from_hand"
+     ],
+     "tags": [],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "62957424",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 77360173,
+   "name": "同调克隆共鸣者",
+   "level": 1,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    23,
+    87
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [],
+     "text": "①：场上有同调怪兽存在的场合，这张卡可以从手卡特殊召唤。",
+     "hopt": "77360173",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 81035362,
+   "name": "魔犀族战士",
+   "level": 3,
+   "attr": 1,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [],
+     "text": "②：这张卡被送去墓地的场合才能发动。从卡组把「魔犀族战士」以外的1只恶魔族怪兽送去墓地。",
+     "hopt": "81035362",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 81992475,
+   "name": "彼岸的恶鬼 巴尔巴里恰",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    177
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "banish"
+     ],
+     "tags": [],
+     "text": "②：自己场上有「彼岸」怪兽以外的怪兽存在的场合这张卡破坏。",
+     "hopt": "81992475",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 84341431,
+   "name": "恶魔巨神",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "summon_from_hand"
+     ],
+     "tags": [],
+     "text": "②：这张卡被效果破坏送去墓地的场合才能发动。从手卡把1只「恶魔」怪兽特殊召唤。",
+     "hopt": "84341431",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 96305350,
+   "name": "黄金荣耀-卡丽船长",
+   "level": 3,
+   "attr": 2,
+   "race": 8,
+   "setcodes": [
+    402
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e4",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": true,
+     "why_not": null,
+     "ops": [
+      "banish"
+     ],
+     "tags": [],
+     "text": "③：这张卡被送去墓地的场合，以从额外卡组特殊召唤的自己场上1只「黄金荣耀」怪兽为对象才能发动。从自己墓地把最多3张「黄金荣耀」卡除外，作为对象的怪兽的攻击力上升除外数量×500。",
+     "hopt": "96305350+96305350*2",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 1
+  },
+  {
+   "cid": 40343749,
+   "name": "屋尘妖",
+   "level": 1,
+   "attr": 16,
+   "race": 8,
+   "setcodes": [
+    128
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "summon_deck"
+     ],
+     "tags": [
+      "grave:send",
+      "removal:destroy",
+      "removal:send_grave",
+      "value:followup"
+     ],
+     "text": "①：在场上的表侧表示的这张卡被对方的效果破坏送去墓地时或者在伤害步骤开始时是表侧表示的这张卡被和对方怪兽的战斗破坏送去墓地时才能发动。从手卡·卡组选「尘妖」怪兽任意数量在双方场上各相同数量特殊召唤。",
+     "hopt": "40343749",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 32146097,
+   "name": "DD 潘多拉",
+   "level": 5,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    175
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "draw"
+     ],
+     "tags": [
+      "grave:send",
+      "removal:destroy",
+      "value:draw"
+     ],
+     "text": "①：这张卡被战斗或者对方的效果破坏送去墓地时，自己场上没有卡存在的场合才能发动。自己从卡组抽2张。",
+     "hopt": "32146097",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 66540884,
+   "name": "诡计恶魔",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "①：这张卡被效果送去墓地的场合或者被战斗破坏送去墓地的场合才能发动。从卡组把「诡计恶魔」以外的1张「恶魔」卡加入手卡。",
+     "hopt": "66540884",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 66540885,
+   "name": "诡计恶魔",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "search"
+     ],
+     "tags": [
+      "value:followup",
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "①：这张卡被效果送去墓地的场合或者被战斗破坏送去墓地的场合才能发动。从卡组把「诡计恶魔」以外的1张「恶魔」卡加入手卡。",
+     "hopt": "66540884",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 31766317,
+   "name": "地狱女帝恶魔",
+   "level": 8,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "revive"
+     ],
+     "tags": [
+      "protect:replace",
+      "value:followup"
+     ],
+     "text": "这张卡以外的场上表侧表示存在的恶魔族·暗属性怪兽1只被破坏的场合，可以作为代替把自己墓地存在的1只恶魔族·暗属性怪兽从游戏中除外。此外，场上存在的这张卡被破坏送去墓地时，可以选择「地狱女帝恶魔」以外的自己墓地存在的1只恶魔族·暗属性·6星以",
+     "hopt": "31766317",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 84813516,
+   "name": "铁球魔神 戈逻工",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "③：怪兽区域的这张卡被战斗·效果破坏送去墓地的场合，以自己墓地1张卡为对象才能发动。掷1次骰子。6出现的场合，作为对象的卡加入手卡。",
+     "hopt": "84813518",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 94283662,
+   "name": "传送恶魔",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "to_hand"
+     ],
+     "tags": [
+      "value:next_turn",
+      "value:recycle"
+     ],
+     "text": "②：自己场上的这张卡被破坏送去墓地时，以除外的1只自己的暗属性怪兽为对象才能发动。那只怪兽加入手卡。",
+     "hopt": "94283662",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 95825679,
+   "name": "恶魔降临",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    69
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e4",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "summon_deck"
+     ],
+     "tags": [
+      "grave:send",
+      "value:followup"
+     ],
+     "text": "「与奈落的契约」降临。\r\n①：这张卡只要在怪兽区域存在，卡名当作「恶魔召唤」使用。\r\n②：场上的这张卡不会被和仪式怪兽以外的怪兽的战斗破坏，不会被仪式怪兽以外的怪兽的效果破坏。\r\n③：仪式召唤的这张卡被对方送去墓地的场合才能发动。从自己的手",
+     "hopt": "95825679",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 35699,
+   "name": "秘旋谍-龙卷风",
+   "level": 8,
+   "attr": 16,
+   "race": 8,
+   "setcodes": [
+    238
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "destroy",
+      "summon_deck"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "②：场上的这张卡被战斗·效果破坏送去墓地的场合发动。自己场上的卡全部破坏，从自己的手卡·卡组·墓地选1只「秘旋谍-花公子」特殊召唤。",
+     "hopt": "35699",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 12061457,
+   "name": "灵魂剪刀",
+   "level": 2,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "①：这张卡在墓地存在的状态，场上的怪兽被战斗·效果破坏送去墓地的场合才能发动。这张卡特殊召唤。这个效果特殊召唤的这张卡从场上离开的场合除外。",
+     "hopt": "12061457",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 51402908,
+   "name": "至尊太阳",
+   "level": 10,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "这张卡不用这张卡的效果不能特殊召唤。场上表侧表示存在的这张卡被破坏送去墓地的场合，下个回合的准备阶段时，可以丢弃1张手卡，这张卡从墓地特殊召唤。",
+     "hopt": "51402908",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 52085072,
+   "name": "绝望神 安提霍普",
+   "level": 12,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    127
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "hand_self_summon",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [
+      "protect:effect"
+     ],
+     "text": "这张卡不能通常召唤。把自己场上4只表侧表示的1星怪兽送去墓地的场合才能从手卡·墓地特殊召唤。\r\n①：只要这张卡在怪兽区域存在，其他的自己怪兽不能攻击。\r\n②：这张卡进行战斗的战斗步骤中1次，把自己墓地1只1星怪兽除外才能发动。这张卡直到那次",
+     "hopt": "52085072",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 55320758,
+   "name": "天上天下百鬼罗刹",
+   "level": 6,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    4268
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e4",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_material_or_cost",
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [
+      "grave:send"
+     ],
+     "text": "③：这张卡被送去墓地的场合，以场上1张卡为对象才能发动。那张卡作为自己场上1只「哥布林」超量怪兽的超量素材。",
+     "hopt": "55320758+55320758",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 55349375,
+   "name": "海造贼-蓝胡子海技士",
+   "level": 4,
+   "attr": 2,
+   "race": 8,
+   "setcodes": [
+    319
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e2",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_discard",
+     "ops": [
+      "draw"
+     ],
+     "tags": [
+      "value:draw"
+     ],
+     "text": "②：这张卡从手卡·怪兽区域送去墓地的场合，丢弃1张手卡才能发动。自己从卡组抽1张。",
+     "hopt": "55349376",
+     "hopt_n": 1
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 71341529,
+   "name": "永火骑士",
+   "level": 3,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [
+    11
+   ],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e1",
+     "kind": "trigger_optional",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "summon_self"
+     ],
+     "tags": [
+      "value:followup"
+     ],
+     "text": "场上存在的这张卡被破坏送去墓地时，可以丢弃2张手卡把这张卡从墓地特殊召唤。",
+     "hopt": "71341529",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  },
+  {
+   "cid": 64379430,
+   "name": "终焉之精灵",
+   "level": 4,
+   "attr": 32,
+   "race": 8,
+   "setcodes": [],
+   "in_extra": false,
+   "grave_actions": [
+    {
+     "eid": "e3",
+     "kind": "trigger_forced",
+     "compatible_deck_effect_send": false,
+     "why_not": "requires_destroy_or_battle",
+     "ops": [
+      "send_to_grave"
+     ],
+     "tags": [],
+     "text": "这张卡的攻击力·守备力变成从游戏中除外的暗属性怪兽数量×300的数值。这张卡被破坏送去墓地时，从游戏中除外的暗属性怪兽全部回到墓地。",
+     "hopt": "64379430",
+     "hopt_n": 99
+    }
+   ],
+   "n_compatible": 0
+  }
+ ]
+}
