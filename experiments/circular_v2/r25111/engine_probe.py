@@ -13,12 +13,16 @@ def run(args=None):
            for k, v in s.items()
            if v.get("engine_routes_checked") and
            v.get("engine_ok") != v.get("engine_routes_checked")}
+    total = sum((v.get("engine_routes_checked") or 0) for v in s.values())
+    failed = sum((v.get("engine_routes_checked") or 0) -
+                 (v.get("engine_ok") or 0) for v in s.values())
     out = {
+        "total_runs": len(base.get("jobs") or []),
+        "failed_runs": failed,
+        "checked_runs": total,
         "baseline_file": "r2511_results/engine_acceptance.json",
         "baseline_failed_decks": bad,
-        "baseline_failure_count": sum(
-            (v.get("engine_routes_checked") or 0) -
-            (v.get("engine_ok") or 0) for v in s.values()),
+        "baseline_failure_count": failed,
         "root_causes": [
             "46640168 e1 revive/to_hand branch selection (SELECT_OPTION intent)",
             "2463794 SetSPSummonOnce per-turn special summon limit",
