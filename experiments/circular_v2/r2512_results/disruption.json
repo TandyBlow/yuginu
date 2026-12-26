@@ -1,0 +1,1816 @@
+{
+ "traps": {
+  "ash": 14558127,
+  "veiler": 97268402,
+  "imperm": 10045474
+ },
+ "cases": {
+  "fiendsmith_1111_hand0011": {
+   "ash": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "self_idx": 1,
+      "step": {
+       "op": "trigger",
+       "card": 28803166,
+       "effect": "e1",
+       "targets": [
+        98567237
+       ]
+      }
+     },
+     {
+      "offer_index": 1,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "self_idx": 3,
+      "step": {
+       "op": "activate",
+       "card": 2463794,
+       "effect": "e1",
+       "targets": [
+        60764609
+       ]
+      }
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        28803166
+       ],
+       "szone": [],
+       "grave": [],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        98567237,
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 1,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        28803166,
+        98567237,
+        2463794
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   },
+   "veiler": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 1,
+      "step": {
+       "op": "trigger",
+       "card": 28803166,
+       "effect": "e1",
+       "targets": [
+        98567237
+       ]
+      }
+     },
+     {
+      "offer_index": 1,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 2,
+      "step": {
+       "op": "link_summon",
+       "card": 2463794,
+       "target": 2463794,
+       "materials": [
+        28803166
+       ]
+      }
+     },
+     {
+      "offer_index": 2,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 4,
+      "step": {
+       "op": "fusion_summon",
+       "card": 98567237,
+       "target": 46640168,
+       "materials": [
+        97651498,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 3,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 4,
+      "step": {
+       "op": "fusion_summon",
+       "card": 98567237,
+       "target": 46640168,
+       "materials": [
+        97651498,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 4,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 6,
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 97651498,
+         "zone": "GRAVE"
+        }
+       ]
+      }
+     },
+     {
+      "offer_index": 5,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 6,
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 97651498,
+         "zone": "GRAVE"
+        }
+       ]
+      }
+     },
+     {
+      "offer_index": 6,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 7,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 7,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 8,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 8,
+      "step": null
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        28803166
+       ],
+       "szone": [],
+       "grave": [],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [
+        28803166
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 1,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        28803166
+       ],
+       "szone": [],
+       "grave": [
+        98567237
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [
+        28803166
+       ],
+       "deck_remaining_codes": [
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 2,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        60764609
+       ],
+       "szone": [],
+       "grave": [
+        28803166,
+        98567237,
+        2463794
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [
+        60764609
+       ],
+       "deck_remaining_codes": [
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   },
+   "imperm": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 1,
+      "step": {
+       "op": "trigger",
+       "card": 28803166,
+       "effect": "e1",
+       "targets": [
+        98567237
+       ]
+      }
+     },
+     {
+      "offer_index": 1,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 2,
+      "step": {
+       "op": "link_summon",
+       "card": 2463794,
+       "target": 2463794,
+       "materials": [
+        28803166
+       ]
+      }
+     },
+     {
+      "offer_index": 2,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 4,
+      "step": {
+       "op": "fusion_summon",
+       "card": 98567237,
+       "target": 46640168,
+       "materials": [
+        97651498,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 3,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 4,
+      "step": {
+       "op": "fusion_summon",
+       "card": 98567237,
+       "target": 46640168,
+       "materials": [
+        97651498,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 4,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 6,
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 97651498,
+         "zone": "GRAVE"
+        }
+       ]
+      }
+     },
+     {
+      "offer_index": 5,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 6,
+      "step": {
+       "op": "activate",
+       "card": 60764609,
+       "effect": "e3",
+       "costs": [
+        {
+         "cid": 97651498,
+         "zone": "GRAVE"
+        }
+       ]
+      }
+     },
+     {
+      "offer_index": 6,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 7,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 7,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 7,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 8,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 8,
+      "step": null
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        28803166
+       ],
+       "szone": [],
+       "grave": [],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [
+        28803166
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 1,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        28803166
+       ],
+       "szone": [],
+       "grave": [
+        98567237
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_PLACE",
+       "player": 1,
+       "labels": [
+        "place:1/8/0",
+        "place:1/8/1",
+        "place:1/8/2",
+        "place:1/8/3",
+        "place:1/8/4"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 2,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        97651498,
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [
+        60764609
+       ],
+       "szone": [],
+       "grave": [
+        28803166,
+        98567237,
+        2463794
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_PLACE",
+       "player": 1,
+       "labels": [
+        "place:1/8/0",
+        "place:1/8/1",
+        "place:1/8/2",
+        "place:1/8/3",
+        "place:1/8/4"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512,
+        7225792,
+        7359741,
+        7526150,
+        7805359
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   }
+  },
+  "fiendsmith_3311_hand1111": {
+   "ash": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c14558127:d0:2:0",
+      "self_idx": 0,
+      "step": {
+       "op": "activate",
+       "card": 98567237,
+       "effect": "e1",
+       "search": [
+        60764609
+       ],
+       "discard": [
+        60764609
+       ]
+      }
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        60764609,
+        97651498,
+        28803166,
+        32864
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        98567237
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   },
+   "veiler": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 3,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 1,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 3,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 2,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 4,
+      "step": null
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498,
+        60764609
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [
+        46640168
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 1,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        60764609,
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [
+        46640168
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 2,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        79559912
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [
+        79559912
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   },
+   "imperm": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 3,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 1,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 3,
+      "step": {
+       "op": "xyz_summon",
+       "card": 79559912,
+       "target": 79559912,
+       "materials": [
+        46640168,
+        60764609
+       ]
+      }
+     },
+     {
+      "offer_index": 2,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 4,
+      "step": null
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498,
+        60764609
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [
+        46640168
+       ],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 1,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        60764609,
+        46640168
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_PLACE",
+       "player": 1,
+       "labels": [
+        "place:1/8/0",
+        "place:1/8/1",
+        "place:1/8/2",
+        "place:1/8/3",
+        "place:1/8/4"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     },
+     {
+      "offer_index": 2,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        28803166,
+        32864
+       ],
+       "mzone": [
+        79559912
+       ],
+       "szone": [],
+       "grave": [
+        60764609,
+        97651498
+       ],
+       "removed": [
+        98567237
+       ]
+      },
+      "post_prompt": {
+       "prompt": "SELECT_PLACE",
+       "player": 1,
+       "labels": [
+        "place:1/8/0",
+        "place:1/8/1",
+        "place:1/8/2",
+        "place:1/8/3",
+        "place:1/8/4"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        0,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        98567237,
+        98567237,
+        60764609,
+        487395,
+        549481,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941,
+        6400512
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": {
+     "reason": "route_finished"
+    }
+   }
+  },
+  "musket_normal_trap": {
+   "ash": {
+    "ok": true,
+    "offers": [],
+    "injections": [],
+    "mismatch": null
+   },
+   "veiler": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c97268402:d1556294432:2:0",
+      "self_idx": 1,
+      "step": {
+       "op": "activate",
+       "card": 20745268,
+       "effect": "e1",
+       "targets": [
+        89631139
+       ]
+      }
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        32841045,
+        20745268
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        32841045,
+        32841045,
+        20745268,
+        20745268,
+        5230799,
+        5230799,
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": null
+   },
+   "imperm": {
+    "ok": true,
+    "offers": [
+     {
+      "offer_index": 0,
+      "prompt": "SELECT_CHAIN",
+      "label": "chain:0:c10045474:d0:2:0",
+      "self_idx": 1,
+      "step": {
+       "op": "activate",
+       "card": 20745268,
+       "effect": "e1",
+       "targets": [
+        89631139
+       ]
+      }
+     }
+    ],
+    "injections": [
+     {
+      "offer_index": 0,
+      "ok": true,
+      "activated": true,
+      "post_zones": {
+       "hand": [
+        32864,
+        487395,
+        549481
+       ],
+       "mzone": [],
+       "szone": [],
+       "grave": [
+        32841045,
+        20745268
+       ],
+       "removed": []
+      },
+      "post_prompt": {
+       "prompt": "SELECT_CHAIN",
+       "player": 0,
+       "labels": [
+        "no_chain"
+       ]
+      },
+      "mismatch": null,
+      "post_meta": {
+       "turn": 1,
+       "phase": 4,
+       "normal_summon_activity": [
+        1,
+        0
+       ],
+       "disabled_mzone": [],
+       "deck_remaining_codes": [
+        32841045,
+        32841045,
+        20745268,
+        20745268,
+        5230799,
+        5230799,
+        60764609,
+        732302,
+        756652,
+        1184620,
+        1761063,
+        1784619,
+        2118022,
+        2311603,
+        2468169,
+        2483611,
+        2830619,
+        2906250,
+        2957055,
+        3134241,
+        3170832,
+        3573512,
+        3606209,
+        3732747,
+        4042268,
+        4148264,
+        4931562,
+        5053103,
+        5265750,
+        5388481,
+        5464695,
+        5628232,
+        5818798,
+        6103114,
+        6297941
+       ]
+      },
+      "core_errors": []
+     }
+    ],
+    "mismatch": null
+   }
+  }
+ },
+ "notes": "each scan and injection starts from the same initial hand; paid resources/used normal summon are never restored; post zones are captured directly from ocgcore"
+}

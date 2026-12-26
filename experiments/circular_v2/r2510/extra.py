@@ -117,6 +117,21 @@ def procedure_combos(pool, target, st, zones, cap=24):
                             return out
         return out
     if kind in ("fusion", "contact_fusion"):
+        if kind == "contact_fusion":
+            zones = ["FIELD", "SZONE", "HAND"]
+            ents = _avail_entities(st, zones, pool)
+            eqs = ((st.get("flags") or {}).get("equips") or [])
+            for e in ents:
+                cid = e.get("cid")
+                e["level"] = C.level(cid) if cid is not None else 0
+                e["is_link"] = bool(cid is not None and
+                                    (C.type_bits(cid) & C.TYPE_LINK))
+                if cid is not None and e.get("zone") == "field":
+                    e["equipped_with_monster"] = any(
+                        int(q.get("target")) == int(cid) and
+                        int(st["szone"].get(int(q.get("equip")), 0)) > 0 and
+                        C.is_monster(int(q.get("equip"))) for q in eqs)
+                e["ref"] = e
         parts = _enrich_fusion_parts(target, spec.get("parts") or [])
         if not parts:
             return []

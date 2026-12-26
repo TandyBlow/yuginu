@@ -56,6 +56,8 @@ def _postprocess(cid, a):
                       if z in ("HAND", "MZONE", "GRAVE", "ONFIELD")]
                 if "从手卡" in a["text"] and "HAND" not in zs:
                     zs = ["HAND"] + zs
+                if "墓地把这张卡" in a["text"] and "GRAVE" not in zs:
+                    zs.append("GRAVE")
                 m["op"] = "equip_self"
                 m["from"] = zs or ["MZONE", "GRAVE"]
                 m["to"] = ["SZONE"]

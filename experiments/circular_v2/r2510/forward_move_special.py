@@ -45,31 +45,44 @@ def special_moves(st, step, mv, pool, cid, act, opts):
                 return
         return
     if op in ("summon_deck", "revive", "special_summon_other"):
-        zone = "DECK" if op == "summon_deck" else (
-            "GRAVE" if "GRAVE" in frm else "DECK")
-        res = candidate_targets(pool, flt, st, opts, zone=zone,
-                                cap=opts.get("summon_cap", 8),
-                                monster_only=True)
-        for t in res["chosen"]:
-            if SPO.blocked(st, t):
-                continue
-            ns = ST.clone(st)
-            z = "deck" if zone == "DECK" else "grave"
-            if z == "deck":
-                ST.add_deck_req(ns, t, "summon_target",
-                                "%s 从卡组特殊召唤" % SM.brief(cid)["name"])
-            else:
-                if not ST.consume(ns, "grave", t, 1):
+        targets_zones = []
+        if op == "summon_deck":
+            if "DECK" in frm or not frm:
+                targets_zones.append(("DECK", "deck"))
+            if "HAND" in frm:
+                targets_zones.append(("HAND", "hand"))
+        else:
+            zone = "GRAVE" if "GRAVE" in frm else "DECK"
+            targets_zones.append((zone, "grave" if zone == "GRAVE" else "deck"))
+        for zone, z in targets_zones:
+            res = candidate_targets(pool, flt, st, opts, zone=zone,
+                                    cap=opts.get("summon_cap", 8),
+                                    monster_only=True)
+            for t in res["chosen"]:
+                if SPO.blocked(st, t):
                     continue
-            ns["field"][t] += 1
-            SPO.mark(ns, t)
-            st2 = dict(step)
-            st2["targets"] = list(step.get("targets") or []) + [t]
-            _add_event(ns, "SPSUMMON_SUCCESS", cid=t, frm=zone, to="FIELD",
-                       by_effect=True, source=cid)
-            _add_event(ns, "SUMMON_SUCCESS", cid=t, frm=zone, to="FIELD",
-                       by_effect=True, source=cid)
-            yield ns, st2
+                ns = ST.clone(st)
+                if z == "deck":
+                    ST.add_deck_req(ns, t, "summon_target",
+                                    "%s 从卡组特殊召唤" % SM.brief(cid)["name"])
+                elif z == "grave":
+                    if not ST.consume(ns, "grave", t, 1):
+                        continue
+                else:
+                    if not ST.consume(ns, "hand", t, 1):
+                        continue
+                ns["field"][t] += 1
+                SPO.mark(ns, t)
+                st2 = dict(step)
+                st2["targets"] = list(step.get("targets") or []) + [t]
+                if z == "hand":
+                    st2["target_zones"] = list(
+                        step.get("target_zones") or []) + ["HAND"]
+                _add_event(ns, "SPSUMMON_SUCCESS", cid=t, frm=zone, to="FIELD",
+                           by_effect=True, source=cid)
+                _add_event(ns, "SUMMON_SUCCESS", cid=t, frm=zone, to="FIELD",
+                           by_effect=True, source=cid)
+                yield ns, st2
         return
     if op == "draw":
         ns = ST.clone(st)

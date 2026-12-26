@@ -130,7 +130,7 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
         for z in zones:
             zn = ST.ZONE_NAMES.get(z, z.lower())
             if zn == "deck":
-                if kind == "send_to_grave":
+                if kind == "send_to_grave" and cnt == 1:
                     avail = opts.get("deck_avail")
                     cands = [c for c in pool.query(flt, zone="DECK")
                              if ST.count_matching(st, "grave", cid=c) == 0]
@@ -145,10 +145,15 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
                     for t in cands[:opts.get("cost_deck_choice_cap", 3)]:
                         choices.append({"deck_cid": t, "zone": "DECK"})
             else:
-                for ent in _pick_from_zone(st, pool, flt, zn, cid, act,
-                                           opts,
-                                           limit=opts.get("cost_pick_limit", 2)):
-                    choices.append({"ent": ent, "zone": zn})
+                ents = _pick_from_zone(st, pool, flt, zn, cid, act, opts,
+                                       limit=max(opts.get("cost_pick_limit", 2),
+                                                 cnt + 1))
+                if cnt > 1:
+                    for combo in itertools.combinations(ents, cnt):
+                        choices.append({"ents": list(combo), "zone": zn})
+                else:
+                    for ent in ents:
+                        choices.append({"ents": [ent], "zone": zn})
         for ch in choices[:opts.get("cost_choice_cap", 6)]:
             ns = ST.clone(st)
             if "deck_cid" in ch:
@@ -162,25 +167,32 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
                                      "by_effect": False,
                                      "source_cid": int(cid),
                                      "controller": "self"})
-            else:
-                ent = ch["ent"]
+                out.append((ns, [ref]))
+                continue
+            refs, ok = [], True
+            for ent in ch["ents"]:
                 if not _move_entity(ns, ent, dst):
-                    continue
+                    ok = False
+                    break
                 if ent["sym"]:
                     if dst in ("grave", "banished"):
                         _add_ent(ns, ent, dst)
                 elif dst in ("grave", "banished"):
                     ns[dst][int(ent["cid"])] += 1
-                ref = {"cid": ent.get("cid"), "zone": ent["zone"].upper(),
-                       "sym": ent["sym"],
-                       "slot": ent["entity"].get("slot") if ent["sym"] else None,
-                       "kind": kind}
-                ns["events"].append({"kind": "TO_GRAVE", "cid": ent.get("cid"),
+                refs.append({"cid": ent.get("cid"),
+                             "zone": ent["zone"].upper(),
+                             "sym": ent["sym"],
+                             "slot": ent["entity"].get("slot")
+                             if ent["sym"] else None,
+                             "kind": kind})
+                ns["events"].append({"kind": "TO_GRAVE",
+                                     "cid": ent.get("cid"),
                                      "from_zone": ent["zone"].upper(),
                                      "to_zone": "GRAVE", "by_effect": False,
                                      "source_cid": int(cid),
                                      "controller": "self"})
-            out.append((ns, [ref]))
+            if ok:
+                out.append((ns, refs))
         return out[:opts.get("cost_choice_cap", 6)]
     return []
 

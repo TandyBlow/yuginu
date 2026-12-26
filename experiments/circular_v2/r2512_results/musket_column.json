@@ -1,0 +1,399 @@
+{
+ "same_column": {
+  "ok": true,
+  "same_column": true,
+  "trace": [
+   {
+    "i": 0,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c2463794:64:0",
+     "reposition:c32841045:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c20745268:2:0:d0",
+    "note": "activate_trap"
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/0",
+    "note": "place_same"
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c32841045@p0:4:0",
+     "select:c89631139@p1:4:0"
+    ],
+    "choice": "select:c89631139@p1:4:0",
+    "note": "pick_opp_target"
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_EFFECTYN",
+    "self": true,
+    "labels": [
+     "yes:c32841045",
+     "no:c32841045"
+    ],
+    "choice": "yes:c32841045",
+    "note": "host_trigger"
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 10,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c32841045@p0:1:0",
+     "select:c32841045@p0:1:1",
+     "select:c5230799@p0:1:2",
+     "select:c5230799@p0:1:3"
+    ],
+    "choice": "select:c32841045@p0:1:0",
+    "note": "select_first"
+   },
+   {
+    "i": 11,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 12,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 13,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:0",
+     "summon:c487395:2:1",
+     "summon:c732302:2:2",
+     "summon:c549481:2:3",
+     "summon:c32841045:2:4",
+     "spsummon:c2463794:64:0",
+     "reposition:c32841045:4:0",
+     "mset:c32864:2:0",
+     "mset:c487395:2:1",
+     "mset:c732302:2:2",
+     "mset:c549481:2:3",
+     "mset:c32841045:2:4",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep",
+    "note": "idle_after"
+   }
+  ],
+  "trigger_offered": true,
+  "trigger_labels": [
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "labels": [
+     "yes:c32841045",
+     "no:c32841045"
+    ]
+   }
+  ],
+  "final": {
+   "hand": [
+    32864,
+    487395,
+    549481,
+    732302,
+    32841045
+   ],
+   "mzone": [
+    {
+     "code": 32841045,
+     "overlays": []
+    }
+   ],
+   "szone": [],
+   "grave": [
+    20745268
+   ],
+   "removed": [],
+   "extra": [
+    2463794,
+    49867899,
+    46640168,
+    82135803,
+    11464648,
+    79559912,
+    93860227
+   ]
+  },
+  "did": [
+   "trap"
+  ],
+  "core_errors": []
+ },
+ "off_column": {
+  "ok": true,
+  "same_column": false,
+  "trace": [
+   {
+    "i": 0,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c2463794:64:0",
+     "reposition:c32841045:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c20745268:2:0:d0",
+    "note": "activate_trap"
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/1",
+    "note": "place_off"
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c32841045@p0:4:0",
+     "select:c89631139@p1:4:0"
+    ],
+    "choice": "select:c89631139@p1:4:0",
+    "note": "pick_opp_target"
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:0",
+     "summon:c487395:2:1",
+     "summon:c549481:2:2",
+     "summon:c732302:2:3",
+     "spsummon:c2463794:64:0",
+     "reposition:c32841045:4:0",
+     "mset:c32864:2:0",
+     "mset:c487395:2:1",
+     "mset:c549481:2:2",
+     "mset:c732302:2:3",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep",
+    "note": "idle_after"
+   }
+  ],
+  "trigger_offered": false,
+  "trigger_labels": [],
+  "final": {
+   "hand": [
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "mzone": [
+    {
+     "code": 32841045,
+     "overlays": []
+    }
+   ],
+   "szone": [],
+   "grave": [
+    20745268
+   ],
+   "removed": [],
+   "extra": [
+    2463794,
+    49867899,
+    46640168,
+    82135803,
+    11464648,
+    79559912,
+    93860227
+   ]
+  },
+  "did": [
+   "trap"
+  ],
+  "core_errors": []
+ }
+}

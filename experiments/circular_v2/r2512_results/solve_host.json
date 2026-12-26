@@ -1,0 +1,45 @@
+{
+ "requests": [
+  {
+   "vector": "1111",
+   "proxy_cfg": {
+    "N": 14,
+    "I": 3,
+    "extra_cap": 3
+   },
+   "profile": {
+    "host": 0.900032,
+    "fs_solo": 0.402497,
+    "joint": 0.105775,
+    "any": 0.935405,
+    "bonus": 0.0,
+    "normal_preserved": 0.125,
+    "recover": 0.303881,
+    "disrupt1": 0.337551,
+    "disrupt2": 0.036437,
+    "slot_cost": 4.0
+   },
+   "component_legal_hands": [
+    "0000",
+    "0001",
+    "0010",
+    "0011",
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111"
+   ],
+   "deck_main_size": 40,
+   "extra_size": 12,
+   "note": "proxy rule model; real-card engine evidence lives in NECROQUIP_ENGINE_VALIDATION.md and MAGICAL_MUSKET_HOST.md"
+  }
+ ]
+}

@@ -1,0 +1,971 @@
+{
+ "scenarios": {
+  "engine_1_engraver_deck": {
+   "status_auto": "EXHAUSTED_COMPLETE",
+   "status_target": "EXHAUSTED_COMPLETE",
+   "n_states": 34,
+   "target_goal_met": true,
+   "targeted": {
+    "found": true,
+    "route_id": "r25102-2aa680847326",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous": {
+    "found": true,
+    "route_id": "r25102-2aa680847326",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous_normal_preserved": {
+    "found": false
+   }
+  },
+  "engraver_plus_tract_starter_hand": {
+   "status_auto": "EXHAUSTED_COMPLETE",
+   "status_target": "EXHAUSTED_COMPLETE",
+   "n_states": 34,
+   "target_goal_met": true,
+   "targeted": {
+    "found": true,
+    "route_id": "r25102-0869230f8207",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous": {
+    "found": true,
+    "route_id": "r25102-0869230f8207",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous_normal_preserved": {
+    "found": false
+   }
+  },
+  "engraver_in_hand": {
+   "status_auto": "EXHAUSTED_COMPLETE",
+   "status_target": "EXHAUSTED_COMPLETE",
+   "n_states": 34,
+   "target_goal_met": true,
+   "targeted": {
+    "found": true,
+    "route_id": "r25102-2bf50b95946f",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous": {
+    "found": true,
+    "route_id": "r25102-2bf50b95946f",
+    "steps": [
+     [
+      "normal_summon",
+      5230799,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       5230799
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous_normal_preserved": {
+    "found": false
+   }
+  },
+  "starter_special_summon": {
+   "status_auto": "BUDGET_EXHAUSTED",
+   "status_target": "BUDGET_EXHAUSTED",
+   "n_states": 7692,
+   "target_goal_met": true,
+   "targeted": {
+    "found": true,
+    "route_id": "r25102-3ad26c36dddc",
+    "steps": [
+     [
+      "normal_summon",
+      97651498,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       97651498
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous": {
+    "found": true,
+    "route_id": "r25102-3ad26c36dddc",
+    "steps": [
+     [
+      "normal_summon",
+      97651498,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       97651498
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": true,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   },
+   "autonomous_normal_preserved": {
+    "found": true,
+    "route_id": "r25102-a3e38cdc5fa1",
+    "steps": [
+     [
+      "activate",
+      98567237,
+      null
+     ],
+     [
+      "trigger",
+      97651498,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       97651498
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": false,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_normal_preserved",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": true,
+    "engine_mismatch": null,
+    "engine_zones": true,
+    "engine_diffs": {},
+    "engine_core_errors": []
+   }
+  },
+  "starter_grave_benefit": {
+   "status_auto": "BUDGET_EXHAUSTED",
+   "status_target": "BUDGET_EXHAUSTED",
+   "n_states": 6649,
+   "target_goal_met": true,
+   "targeted": {
+    "found": true,
+    "route_id": "r25102-5c418237e871",
+    "steps": [
+     [
+      "activate",
+      98567237,
+      null
+     ],
+     [
+      "activate",
+      72328962,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       72328962
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": false,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "effective_terminal_normal_preserved",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": false,
+    "engine_mismatch": null,
+    "engine_zones": false,
+    "engine_diffs": {
+     "hand": {
+      "model": {
+       "549481": 1
+      },
+      "engine": {
+       "487395": 1
+      }
+     },
+     "grave": {
+      "model": {
+       "32864": 1,
+       "487395": 1,
+       "72328962": 1,
+       "98567237": 1
+      },
+      "engine": {
+       "98567237": 1,
+       "72328962": 1,
+       "32864": 1,
+       "549481": 1
+      }
+     }
+    },
+    "engine_core_errors": []
+   },
+   "autonomous": {
+    "found": true,
+    "route_id": "r25102-5c418237e871",
+    "steps": [
+     [
+      "activate",
+      98567237,
+      null
+     ],
+     [
+      "activate",
+      72328962,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       72328962
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": false,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "effective_terminal_normal_preserved",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": false,
+    "engine_mismatch": null,
+    "engine_zones": false,
+    "engine_diffs": {
+     "hand": {
+      "model": {
+       "549481": 1
+      },
+      "engine": {
+       "487395": 1
+      }
+     },
+     "grave": {
+      "model": {
+       "32864": 1,
+       "487395": 1,
+       "72328962": 1,
+       "98567237": 1
+      },
+      "engine": {
+       "98567237": 1,
+       "72328962": 1,
+       "32864": 1,
+       "549481": 1
+      }
+     }
+    },
+    "engine_core_errors": []
+   },
+   "autonomous_normal_preserved": {
+    "found": true,
+    "route_id": "r25102-5c418237e871",
+    "steps": [
+     [
+      "activate",
+      98567237,
+      null
+     ],
+     [
+      "activate",
+      72328962,
+      null
+     ],
+     [
+      "link_summon",
+      2463794,
+      [
+       72328962
+      ]
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "activate",
+      2463794,
+      null
+     ],
+     [
+      "contact_fusion",
+      93860227,
+      [
+       60764609,
+       2463794
+      ]
+     ],
+     [
+      "activate",
+      60764609,
+      null
+     ],
+     [
+      "xyz_summon",
+      79559912,
+      [
+       93860227,
+       60764609
+      ]
+     ]
+    ],
+    "normal_used": false,
+    "caps": [
+     "caesar_1mat",
+     "caesar_2mat",
+     "caesar_field",
+     "caesar_two_negates",
+     "effective_terminal_any",
+     "effective_terminal_necroquip_caesar",
+     "effective_terminal_no_extra_hand_cost",
+     "effective_terminal_normal_preserved",
+     "necroquip_caesar",
+     "necroquip_line_used"
+    ],
+    "engine_ok": false,
+    "engine_mismatch": null,
+    "engine_zones": false,
+    "engine_diffs": {
+     "hand": {
+      "model": {
+       "549481": 1
+      },
+      "engine": {
+       "487395": 1
+      }
+     },
+     "grave": {
+      "model": {
+       "32864": 1,
+       "487395": 1,
+       "72328962": 1,
+       "98567237": 1
+      },
+      "engine": {
+       "98567237": 1,
+       "72328962": 1,
+       "32864": 1,
+       "549481": 1
+      }
+     }
+    },
+    "engine_core_errors": []
+   }
+  },
+  "necroquip_forbidden": {
+   "status_auto": "EXHAUSTED_COMPLETE",
+   "status_target": "EXHAUSTED_COMPLETE",
+   "n_states": 5,
+   "target_goal_met": false,
+   "targeted": {
+    "found": false
+   },
+   "autonomous": {
+    "found": false
+   },
+   "autonomous_normal_preserved": {
+    "found": false
+   }
+  }
+ },
+ "value_model": {
+  "rows": [
+   {
+    "starter_copies": 0,
+    "engraver_copies": 1,
+    "P_with_necroquip": 0.0,
+    "P_without_necroquip": 0.0
+   },
+   {
+    "starter_copies": 1,
+    "engraver_copies": 1,
+    "P_with_necroquip": 0.125,
+    "P_without_necroquip": 0.0
+   },
+   {
+    "starter_copies": 2,
+    "engraver_copies": 1,
+    "P_with_necroquip": 0.237179,
+    "P_without_necroquip": 0.0
+   },
+   {
+    "starter_copies": 3,
+    "engraver_copies": 1,
+    "P_with_necroquip": 0.337551,
+    "P_without_necroquip": 0.0
+   }
+  ],
+  "note": "hand 5 from 40 = s starters + 1 Engraver + fillers; route also works when Engraver is drawn (hand) because Requiem e1 summons from hand or deck"
+ }
+}

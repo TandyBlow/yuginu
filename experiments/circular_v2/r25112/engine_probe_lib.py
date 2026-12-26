@@ -45,10 +45,11 @@ def source_deck(hvec, variant="loose", filler="A"):
 
 
 def make_driver(deck, hand, opp_hand=(), opp_mzone=(), opp_szone=(),
-                seed=7, opp_deck=(CHAI,)):
+                seed=7, opp_deck=(CHAI,), mzone=(), szone=(), grave=()):
     EB._patch_choose()
     sp = EE.make_controlled_spec(
-        deck, list(hand), mzone=[], szone=[], grave=[],
+        deck, list(hand), mzone=list(mzone), szone=list(szone),
+        grave=list(grave),
         opp_hand=list(opp_hand), opp_mzone=list(opp_mzone),
         opp_szone=list(opp_szone), opp_deck=[CHAI] * 30,
         opp_extra=[], seed=seed)

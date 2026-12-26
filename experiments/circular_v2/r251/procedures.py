@@ -66,6 +66,38 @@ def _raw_filter(text):
     return f
 
 
+def _contact_part_flags(expr, funcs):
+    """Read filter-function predicates used by contact-fusion material checks."""
+    import json as _json
+    fn = None
+    if isinstance(expr, dict) and expr.get("node") == "Field":
+        obj = (expr.get("obj") or {}).get("id")
+        nm = expr.get("name")
+        if obj and nm:
+            fn = "%s.%s" % (obj, nm)
+        elif nm:
+            fn = nm
+    name = None
+    if fn is not None:
+        for k in (funcs or {}):
+            if k == fn or k.endswith("." + (fn.split(".")[-1])):
+                name = k
+                break
+    flags = {}
+    if name is None and isinstance(expr, dict):
+        raw = _json.dumps(expr, ensure_ascii=False)
+    else:
+        raw = _json.dumps((funcs or {}).get(name), ensure_ascii=False)
+    for ref in re.findall(r'"id": "s"\s*\}\s*,\s*"name": "([^"]+)"', raw):
+        raw += _json.dumps((funcs or {}).get("s." + ref), ensure_ascii=False)
+    if "GetEquipGroup" in raw and "TYPE_MONSTER" in raw:
+        flags["requires_equipped_monster"] = True
+    if ("GetOriginalType" in raw and "TYPE_MONSTER" in raw and
+            "RACE_FIEND" in raw):
+        flags["requires_original_monster_fiend"] = True
+    return flags
+
+
 def _parse_raw(cid, text):
     for m in re.finditer(r"aux\.(Add\w*(?:Procedure|Proc)\w*)\s*\(([^\n]*)\)", text):
         method, argtext = m.group(1), m.group(2)
@@ -108,6 +140,24 @@ def procedure(cid):
     if doc is not None:
         calls = _calls(doc)
         if calls:
+            contact = [c for c in calls
+                       if c[0] == "AddContactFusionProcedure"]
+            fun = [c for c in calls if c[0] == "AddFusionProcFunFun"]
+            if contact and fun:
+                method, args, span = fun[0]
+                spec = _parse_v2(method, args, funcs, aliases)
+                spec["kind"] = "contact_fusion"
+                for i, part in enumerate(spec.get("parts") or []):
+                    fl = _contact_part_flags(args[i + 1], funcs)
+                    part.update(fl)
+                cm, cargs, cspan = contact[0]
+                spec["locations"] = [
+                    "LOCATION_ONFIELD", "LOCATION_HAND"]
+                spec["method"] = "aux." + cm
+                spec["card"] = cid
+                spec["source"] = "v2_ast"
+                spec["unmodeled"] = []
+                return spec
             method, args, span = calls[0]
             spec = _parse_v2(method, args, funcs, aliases)
             spec.update({"card": cid, "method": "aux." + method,

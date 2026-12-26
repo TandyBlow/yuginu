@@ -67,10 +67,18 @@ def _enrich_fusion_parts(target, parts):
 def material_ok(pool, ent, part):
     codes = [int(c) for c in (part.get("codes") or ()) if c is not None]
     flt = part.get("filter")
+    if part.get("requires_equipped_monster") and not \
+            ent.get("equipped_with_monster"):
+        return False
     if ent.get("cid") is not None:
         cid = int(ent["cid"])
         if not C.is_monster(cid):
             return False
+        if part.get("requires_original_monster_fiend"):
+            if not (C.type_bits(cid) & C.TYPE_MONSTER):
+                return False
+            if int(C.meta(cid).get("race") or 0) != 8:
+                return False
         if codes and cid not in codes:
             return False
         if flt and not pool.matches(cid, flt):

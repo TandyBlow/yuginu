@@ -1,0 +1,1342 @@
+{
+ "terminals": [
+  {
+   "tid": "p0:r25102-3cc85cac4720",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 2,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 3
+   },
+   "costs": {
+    "extra_slots": 3,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-0ee61cc8a78e",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "no_extra_component_cost",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 2
+   },
+   "costs": {
+    "extra_slots": 2,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-69edd533e926",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 2,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-747377120d7e",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "no_extra_component_cost",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 2,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 1
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-f35683468375",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 3,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-cff9eec0d000",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 3,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-457d29cdb7cd",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 2,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-5c68cc7bf4a9",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "no_extra_component_cost",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 2,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-25a140345821",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "negate_two_at_once",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 4,
+    "field_bodies": 1,
+    "grave_resources": 0,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-9fa76618a608",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "negate_two_at_once",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 0,
+    "normal_used": true,
+    "extra_used_count": 3
+   },
+   "costs": {
+    "extra_slots": 3,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-f48ef7826268",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "negate_two_at_once",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-5f68ac3ebf72",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-f591a1ba94c5",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_summon_used",
+    "field_ge_1",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "no_extra_component_cost",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 2,
+    "grave_resources": 1,
+    "normal_used": true,
+    "extra_used_count": 4
+   },
+   "costs": {
+    "extra_slots": 4,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-12716c7475e7",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 2,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-eff9041f1677",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 2,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "p0:r25102-7a4d11e3bf2d",
+   "source": "p0 1111/0011",
+   "capabilities": [
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "lacrima_dump_used",
+    "lacrima_revive_or_hand_used",
+    "negate_two_at_once",
+    "no_extra_component_cost",
+    "protect_target",
+    "protection_any",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used"
+   ],
+   "resources": {
+    "hand_left": 3,
+    "field_bodies": 1,
+    "grave_resources": 2,
+    "normal_used": true,
+    "extra_used_count": 5
+   },
+   "costs": {
+    "extra_slots": 5,
+    "component_cards": 2
+   },
+   "restrictions": [
+    "model_route"
+   ],
+   "evidence": "P0 cache"
+  },
+  {
+   "tid": "musket:keep_host",
+   "source": "musket_probe",
+   "capabilities": [
+    "disruption_any",
+    "host_ability",
+    "musket_hand_activation",
+    "musket_st_destroy_opp"
+   ],
+   "resources": {
+    "field_bodies": 1,
+    "hand_left": 4,
+    "normal_used": true,
+    "disruption_count": 1
+   },
+   "costs": {
+    "extra_slots": 0
+   },
+   "restrictions": [
+    "requires_musket_monster_on_field"
+   ],
+   "evidence": "real engine probe keep_host"
+  },
+  {
+   "tid": "musket:joint",
+   "source": "musket_probe",
+   "capabilities": [
+    "caesar_2mat",
+    "disruption_any",
+    "host_ability",
+    "musket_hand_activation",
+    "musket_st_destroy_opp",
+    "necroquip_line_used"
+   ],
+   "resources": {
+    "field_bodies": 2,
+    "hand_left": 4,
+    "normal_used": true,
+    "disruption_count": 1,
+    "grave_resources": 2
+   },
+   "costs": {
+    "extra_slots": 3,
+    "light_fiend_bodies": 2
+   },
+   "restrictions": [
+    "musket_host_stays",
+    "requires_another_light_fiend"
+   ],
+   "evidence": "real engine probe keep_host_joint_line"
+  },
+  {
+   "tid": "musket:consume_host",
+   "source": "musket_probe",
+   "capabilities": [
+    "fiendsmith_link",
+    "requiem_on_field"
+   ],
+   "resources": {
+    "field_bodies": 1,
+    "hand_left": 5,
+    "normal_used": true,
+    "disruption_count": 0
+   },
+   "costs": {
+    "extra_slots": 1,
+    "light_fiend_bodies": 1
+   },
+   "restrictions": [
+    "lost_musket_hand_activation"
+   ],
+   "evidence": "real engine probe after_consuming_host"
+  },
+  {
+   "tid": "necroquip:caesar",
+   "source": "necroquip_solver",
+   "capabilities": [
+    "caesar_2mat",
+    "disruption_any",
+    "necroquip_caesar",
+    "necroquip_line_used",
+    "next_turn_resource",
+    "protection_any"
+   ],
+   "resources": {
+    "field_bodies": 1,
+    "hand_left": 5,
+    "normal_used": true,
+    "disruption_count": 1
+   },
+   "costs": {
+    "extra_slots": 3
+   },
+   "restrictions": [
+    "necroquip_required"
+   ],
+   "evidence": "real engine route"
+  }
+ ],
+ "pareto_front": [
+  "p0:r25102-3cc85cac4720",
+  "p0:r25102-0ee61cc8a78e",
+  "p0:r25102-69edd533e926",
+  "p0:r25102-747377120d7e",
+  "p0:r25102-f35683468375",
+  "p0:r25102-cff9eec0d000",
+  "p0:r25102-457d29cdb7cd",
+  "p0:r25102-5c68cc7bf4a9",
+  "p0:r25102-25a140345821",
+  "p0:r25102-9fa76618a608",
+  "p0:r25102-f48ef7826268",
+  "p0:r25102-5f68ac3ebf72",
+  "p0:r25102-f591a1ba94c5",
+  "p0:r25102-12716c7475e7",
+  "p0:r25102-eff9041f1677",
+  "musket:keep_host",
+  "musket:joint",
+  "musket:consume_host",
+  "necroquip:caesar"
+ ],
+ "conditions": {
+  "host_expansion": [
+   "musket:keep_host",
+   "musket:joint"
+  ],
+  "fiendsmith_expansion": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "both_in_same_duel": [
+   "musket:joint"
+  ],
+  "host_plus_musket_st": [
+   "musket:keep_host",
+   "musket:joint"
+  ],
+  "fiendsmith_plus_musket_condition": [
+   "musket:joint"
+  ],
+  "preserve_normal_summon": [],
+  "preserve_handtrap": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "musket:keep_host",
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "at_least_one_independent_interruption": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "musket:keep_host",
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "at_least_two_independent_interruptions": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7"
+  ],
+  "protection_plus_disruption": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "necroquip:caesar"
+  ],
+  "recovery_after_disruption": [],
+  "next_turn_grind": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "necroquip:caesar"
+  ],
+  "cap:caesar_1mat": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7"
+  ],
+  "cap:caesar_2mat": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7",
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "cap:caesar_field": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7"
+  ],
+  "cap:caesar_two_negates": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7"
+  ],
+  "cap:desirae_equip_seq": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:desirae_equipped_any": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:desirae_field": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:desirae_negate_any": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:desirae_negate_two": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:disruption_any": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "musket:keep_host",
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "cap:disruption_two_independent": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-12716c7475e7"
+  ],
+  "cap:effective_terminal_any": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:effective_terminal_no_extra_hand_cost": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:engraver_grave_revive_used": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:enter_requiem": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:expand": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:extra_monster_in_grave": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:extra_summon_used": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:field_ge_1": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:fiendsmith_link": [
+   "musket:consume_host"
+  ],
+  "cap:grave_usable_resource": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677"
+  ],
+  "cap:has_zone_action": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-eff9041f1677"
+  ],
+  "cap:host_ability": [
+   "musket:keep_host",
+   "musket:joint"
+  ],
+  "cap:lacrima_dump_used": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:lacrima_revive_or_hand_used": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:musket_hand_activation": [
+   "musket:keep_host",
+   "musket:joint"
+  ],
+  "cap:musket_st_destroy_opp": [
+   "musket:keep_host",
+   "musket:joint"
+  ],
+  "cap:necroquip_caesar": [
+   "necroquip:caesar"
+  ],
+  "cap:necroquip_line_used": [
+   "musket:joint",
+   "necroquip:caesar"
+  ],
+  "cap:negate_two_at_once": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:next_turn_resource": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "necroquip:caesar"
+  ],
+  "cap:no_extra_component_cost": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:protect_effect": [
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-f591a1ba94c5"
+  ],
+  "cap:protect_target": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:protection_any": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d",
+   "necroquip:caesar"
+  ],
+  "cap:requiem_on_field": [
+   "musket:consume_host"
+  ],
+  "cap:rextremende_equipped": [
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-f591a1ba94c5"
+  ],
+  "cap:rextremende_field": [
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-f591a1ba94c5"
+  ],
+  "cap:rextremende_immune": [
+   "p0:r25102-747377120d7e",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-f591a1ba94c5"
+  ],
+  "cap:seq_grave_fusion_used": [
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ],
+  "cap:tract_grave_fusion_used": [
+   "p0:r25102-3cc85cac4720",
+   "p0:r25102-0ee61cc8a78e",
+   "p0:r25102-69edd533e926",
+   "p0:r25102-747377120d7e",
+   "p0:r25102-f35683468375",
+   "p0:r25102-cff9eec0d000",
+   "p0:r25102-457d29cdb7cd",
+   "p0:r25102-5c68cc7bf4a9",
+   "p0:r25102-25a140345821",
+   "p0:r25102-9fa76618a608",
+   "p0:r25102-f48ef7826268",
+   "p0:r25102-5f68ac3ebf72",
+   "p0:r25102-f591a1ba94c5",
+   "p0:r25102-12716c7475e7",
+   "p0:r25102-eff9041f1677",
+   "p0:r25102-7a4d11e3bf2d"
+  ]
+ },
+ "condition_names": [
+  "at_least_one_independent_interruption",
+  "at_least_two_independent_interruptions",
+  "both_in_same_duel",
+  "fiendsmith_expansion",
+  "fiendsmith_plus_musket_condition",
+  "host_expansion",
+  "host_plus_musket_st",
+  "next_turn_grind",
+  "preserve_handtrap",
+  "preserve_normal_summon",
+  "protection_plus_disruption",
+  "recovery_after_disruption"
+ ]
+}

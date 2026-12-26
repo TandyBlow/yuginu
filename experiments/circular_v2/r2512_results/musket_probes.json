@@ -1,0 +1,1137 @@
+{
+ "hand_activation_keep_host": {
+  "ok": true,
+  "trace": [
+   {
+    "i": 0,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c2463794:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c20745268:2:0:d0",
+    "note": "activate_trap"
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/0",
+    "note": "place_same_column"
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c5230799@p0:4:0",
+     "select:c89631139@p1:4:0"
+    ],
+    "choice": "select:c89631139@p1:4:0",
+    "note": "pick_trap_target"
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:0",
+     "summon:c487395:2:1",
+     "summon:c549481:2:2",
+     "summon:c732302:2:3",
+     "spsummon:c2463794:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:0",
+     "mset:c487395:2:1",
+     "mset:c549481:2:2",
+     "mset:c732302:2:3",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep",
+    "note": "idle_stop"
+   }
+  ],
+  "final": {
+   "hand": [
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "mzone": [
+    {
+     "code": 5230799,
+     "overlays": []
+    }
+   ],
+   "szone": [],
+   "grave": [
+    20745268
+   ],
+   "removed": [],
+   "extra": [
+    2463794,
+    49867899,
+    46640168,
+    82135803,
+    11464648,
+    79559912,
+    93860227
+   ]
+  },
+  "offered_before": "activate:c20745268:2:0:d0",
+  "offered_after": null,
+  "activated": true,
+  "did": [
+   "trap_place",
+   "pick_trap_target"
+  ],
+  "core_errors": []
+ },
+ "hand_activation_after_consuming_host": {
+  "ok": true,
+  "trace": [
+   {
+    "i": 0,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c2463794:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "spsummon:c2463794:64:0",
+    "note": "link_requiem"
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_UNSELECT_CARD",
+    "self": true,
+    "labels": [
+     "unselect_pick:c5230799@p0:4:0:i0",
+     "cancel"
+    ],
+    "choice": "unselect_pick:c5230799@p0:4:0:i0",
+    "note": "pick_host_material"
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/5",
+     "place:0/4/6"
+    ],
+    "choice": "place:0/4/5",
+    "note": "place"
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c2463794:d39420704:4:5",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "chain_or_pass"
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c2463794:4:5:d39420704",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep",
+    "note": "stop_after_link"
+   }
+  ],
+  "final": {
+   "hand": [
+    20745268,
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "mzone": [
+    {
+     "code": 2463794,
+     "overlays": []
+    }
+   ],
+   "szone": [],
+   "grave": [
+    5230799
+   ],
+   "removed": [],
+   "extra": [
+    49867899,
+    46640168,
+    82135803,
+    11464648,
+    79559912,
+    93860227
+   ]
+  },
+  "offered_before": null,
+  "offered_after": null,
+  "activated": false,
+  "did": [
+   "link",
+   "link_mat",
+   "post_checked"
+  ],
+  "core_errors": []
+ },
+ "keep_host_joint_line": {
+  "ok": true,
+  "trace": [
+   {
+    "i": 0,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 1,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 2,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c2463794:64:0",
+     "spsummon:c49867899:64:1",
+     "reposition:c5230799:4:0",
+     "reposition:c97651498:4:1",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "spsummon:c2463794:64:0",
+    "note": "do_link"
+   },
+   {
+    "i": 3,
+    "prompt": "SELECT_UNSELECT_CARD",
+    "self": true,
+    "labels": [
+     "unselect_pick:c5230799@p0:4:0:i0",
+     "unselect_pick:c97651498@p0:4:1:i1",
+     "cancel"
+    ],
+    "choice": "unselect_pick:c97651498@p0:4:1:i1",
+    "note": "pick_c97651498"
+   },
+   {
+    "i": 4,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/5",
+     "place:0/4/6"
+    ],
+    "choice": "place:0/4/5",
+    "note": "place"
+   },
+   {
+    "i": 5,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 6,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 7,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "chain:1:c2463794:d39420704:4:5",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 8,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 9,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "activate:c2463794:4:5:d39420704",
+     "activate:c2463794:4:5:d39420705",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c2463794:4:5:d39420704",
+    "note": "do_e1"
+   },
+   {
+    "i": 10,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 11,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 12,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c60764609@p0:1:0"
+    ],
+    "choice": "select:c60764609@p0:1:0",
+    "note": "pick_engraver_deck"
+   },
+   {
+    "i": 13,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/1",
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4"
+    ],
+    "choice": "place:0/4/1",
+    "note": "place"
+   },
+   {
+    "i": 14,
+    "prompt": "SELECT_POSITION",
+    "self": true,
+    "labels": [
+     "position:1",
+     "position:4"
+    ],
+    "choice": "position:1",
+    "note": "select_position"
+   },
+   {
+    "i": 15,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 16,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 17,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "activate:c2463794:16:1:d39420705",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c2463794:16:1:d39420705",
+    "note": "do_e2"
+   },
+   {
+    "i": 18,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c5230799@p0:4:0",
+     "select:c60764609@p0:4:1"
+    ],
+    "choice": "select:c60764609@p0:4:1",
+    "note": "pick_engraver_equip"
+   },
+   {
+    "i": 19,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 20,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 21,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/0",
+    "note": "place"
+   },
+   {
+    "i": 22,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 23,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 24,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "spsummon:c93860227:64:5",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "activate:c60764609:4:1:d972233745",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "spsummon:c93860227:64:5",
+    "note": "do_necro"
+   },
+   {
+    "i": 25,
+    "prompt": "SELECT_UNSELECT_CARD",
+    "self": true,
+    "labels": [
+     "unselect_pick:c5230799@p0:4:0:i0",
+     "unselect_pick:c60764609@p0:4:1:i1",
+     "unselect_pick:c2463794@p0:8:0:i2",
+     "cancel"
+    ],
+    "choice": "unselect_pick:c60764609@p0:4:1:i1",
+    "note": "pick_c60764609"
+   },
+   {
+    "i": 26,
+    "prompt": "SELECT_UNSELECT_CARD",
+    "self": true,
+    "labels": [
+     "unselect_pick:c5230799@p0:4:0:i0",
+     "unselect_pick:c2463794@p0:8:0:i1",
+     "unselect_pick:c60764609@p0:4:1:i2",
+     "cancel"
+    ],
+    "choice": "unselect_pick:c2463794@p0:8:0:i1",
+    "note": "pick_c2463794"
+   },
+   {
+    "i": 27,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/1",
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4",
+     "place:0/4/5",
+     "place:0/4/6"
+    ],
+    "choice": "place:0/4/1",
+    "note": "place"
+   },
+   {
+    "i": 28,
+    "prompt": "SELECT_POSITION",
+    "self": true,
+    "labels": [
+     "position:1",
+     "position:4"
+    ],
+    "choice": "position:1",
+    "note": "select_position"
+   },
+   {
+    "i": 29,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 30,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 31,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 32,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 33,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "activate:c60764609:16:1:d972233746",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c60764609:16:1:d972233746",
+    "note": "do_e3"
+   },
+   {
+    "i": 34,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c2463794@p0:16:2",
+     "select:c97651498@p0:16:0"
+    ],
+    "choice": "select:c97651498@p0:16:0",
+    "note": "pick_revive_cost"
+   },
+   {
+    "i": 35,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 36,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 37,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4"
+    ],
+    "choice": "place:0/4/2",
+    "note": "place"
+   },
+   {
+    "i": 38,
+    "prompt": "SELECT_POSITION",
+    "self": true,
+    "labels": [
+     "position:1",
+     "position:4"
+    ],
+    "choice": "position:1",
+    "note": "select_position"
+   },
+   {
+    "i": 39,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 40,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 41,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "spsummon:c79559912:64:4",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "spsummon:c79559912:64:4",
+    "note": "do_xyz"
+   },
+   {
+    "i": 42,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c93860227@p0:4:1,c60764609@p0:4:2",
+     "cancel"
+    ],
+    "choice": "select:c93860227@p0:4:1,c60764609@p0:4:2",
+    "note": "pick_xyz_mats"
+   },
+   {
+    "i": 43,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/4/1",
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4",
+     "place:0/4/5",
+     "place:0/4/6"
+    ],
+    "choice": "place:0/4/1",
+    "note": "place"
+   },
+   {
+    "i": 44,
+    "prompt": "SELECT_POSITION",
+    "self": true,
+    "labels": [
+     "position:1",
+     "position:4"
+    ],
+    "choice": "position:1",
+    "note": "select_position"
+   },
+   {
+    "i": 45,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 46,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 47,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c20745268:d0:2:0",
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 48,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 49,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:1",
+     "summon:c487395:2:2",
+     "summon:c549481:2:3",
+     "summon:c732302:2:4",
+     "spsummon:c49867899:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:1",
+     "mset:c487395:2:2",
+     "mset:c549481:2:3",
+     "mset:c732302:2:4",
+     "sset:c20745268:2:0",
+     "activate:c20745268:2:0:d0",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c20745268:2:0:d0",
+    "note": "do_trap"
+   },
+   {
+    "i": 50,
+    "prompt": "SELECT_PLACE",
+    "self": true,
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/0",
+    "note": "place"
+   },
+   {
+    "i": 51,
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c5230799@p0:4:0",
+     "select:c79559912@p0:4:1",
+     "select:c89631139@p1:4:0"
+    ],
+    "choice": "select:c89631139@p1:4:0",
+    "note": "pick_trap_target"
+   },
+   {
+    "i": 52,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 53,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 54,
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "pass_chain"
+   },
+   {
+    "i": 55,
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain",
+    "note": "opp_pass"
+   },
+   {
+    "i": 56,
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "summon:c32864:2:0",
+     "summon:c487395:2:1",
+     "summon:c549481:2:2",
+     "summon:c732302:2:3",
+     "spsummon:c49867899:64:0",
+     "reposition:c5230799:4:0",
+     "mset:c32864:2:0",
+     "mset:c487395:2:1",
+     "mset:c549481:2:2",
+     "mset:c732302:2:3",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep",
+    "note": "idle_stop"
+   }
+  ],
+  "final": {
+   "hand": [
+    32864,
+    487395,
+    549481,
+    732302
+   ],
+   "mzone": [
+    {
+     "code": 79559912,
+     "overlays": [
+      60764609,
+      93860227
+     ]
+    },
+    {
+     "code": 5230799,
+     "overlays": []
+    }
+   ],
+   "szone": [],
+   "grave": [
+    20745268,
+    2463794
+   ],
+   "removed": [],
+   "extra": [
+    49867899,
+    46640168,
+    82135803,
+    11464648
+   ]
+  },
+  "did": [
+   "link",
+   "link_mat",
+   "e1",
+   "e1_pick",
+   "e2",
+   "e2_pick",
+   "place_any",
+   "necro",
+   "necro_mat",
+   "e3",
+   "e3_pick",
+   "xyz",
+   "xyz_pick",
+   "trap",
+   "trap_pick"
+  ],
+  "trap_offered": "activate:c20745268:2:0:d0",
+  "trap_used": true,
+  "core_errors": []
+ }
+}

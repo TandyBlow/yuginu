@@ -110,7 +110,7 @@ def choose(name, raw, st, is_self, self_st, opp_st):
     if name == "SELECT_POSITION":
         return PM.choose_first(raw, ("position:1", "position:0x1")) or raw[0], "position"
     if name == "SELECT_EFFECTYN":
-        target = step.get("target") or step.get("card") if step else None
+        target = (step.get("card") or step.get("target")) if step else None
         if target is not None and not st["started"]:
             c = PM.find_effectyn(raw, target, True)
             if c is not None:

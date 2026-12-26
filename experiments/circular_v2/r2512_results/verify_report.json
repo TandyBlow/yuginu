@@ -1,0 +1,245 @@
+{
+ "ydks": {
+  "musket_fiendsmith_1111.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_fiendsmith_2111.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_fiendsmith_3311.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_fiendsmith_engraver_only.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_pure_host.ydk": {
+   "main": 40,
+   "extra": 4,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_0000.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_1000.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_1100.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_1110.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_1111.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_2111.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_3110.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  },
+  "musket_rep_3311.ydk": {
+   "main": 40,
+   "extra": 11,
+   "max_copy": 3,
+   "ok": true
+  }
+ },
+ "probes": {
+  "necroquip_probes.json": {
+   "manual_main": {
+    "ok": true,
+    "core_errors": []
+   },
+   "manual_shuffle_requiem": {
+    "ok": true,
+    "core_errors": []
+   },
+   "negative_no_equip": {
+    "ok": true,
+    "core_errors": []
+   },
+   "hand_cost_trigger_equip": {
+    "ok": true,
+    "core_errors": []
+   },
+   "hand_cost_trigger_draw": {
+    "ok": true,
+    "core_errors": []
+   },
+   "grave_after_material": {
+    "ok": true,
+    "core_errors": []
+   }
+  },
+  "musket_probes.json": {
+   "hand_activation_keep_host": {
+    "ok": true,
+    "core_errors": []
+   },
+   "hand_activation_after_consuming_host": {
+    "ok": true,
+    "core_errors": []
+   },
+   "keep_host_joint_line": {
+    "ok": true,
+    "core_errors": []
+   }
+  },
+  "musket_column.json": {
+   "same_column": {
+    "ok": true,
+    "core_errors": []
+   },
+   "off_column": {
+    "ok": true,
+    "core_errors": []
+   }
+  },
+  "route_library": {
+   "n": 8,
+   "all_engine_ok": true
+  }
+ },
+ "artifacts": {
+  "R25112_VALIDATION_CORRECTED.md": {
+   "exists": true,
+   "bytes": 12752
+  },
+  "NECROQUIP_ENGINE_VALIDATION.md": {
+   "exists": true,
+   "bytes": 5436
+  },
+  "VIRTUAL_HOST_THRESHOLD.md": {
+   "exists": true,
+   "bytes": 21129
+  },
+  "MAGICAL_MUSKET_HOST.md": {
+   "exists": true,
+   "bytes": 13490
+  },
+  "RESOURCE_SHARING_REPORT.md": {
+   "exists": true,
+   "bytes": 5128
+  },
+  "SLOT_COMPETITION_REPORT.md": {
+   "exists": true,
+   "bytes": 8679
+  },
+  "HOST_COUNT_OPTIMIZATION.md": {
+   "exists": true,
+   "bytes": 6541
+  },
+  "ENGINE_ACCEPTANCE.md": {
+   "exists": true,
+   "bytes": 5901
+  },
+  "MAGICAL_MUSKET_FIENDSMITH_GUIDE_ZH.md": {
+   "exists": true,
+   "bytes": 4596
+  },
+  "ROUND2512_REPORT.md": {
+   "exists": true,
+   "bytes": 10861
+  },
+  "p0_validation_corrected.json": {
+   "exists": true,
+   "bytes": 887838
+  },
+  "necroquip_probes.json": {
+   "exists": true,
+   "bytes": 52705
+  },
+  "necroquip_solver.json": {
+   "exists": true,
+   "bytes": 17283
+  },
+  "musket_probes.json": {
+   "exists": true,
+   "bytes": 22225
+  },
+  "musket_column.json": {
+   "exists": true,
+   "bytes": 7382
+  },
+  "host_resources.json": {
+   "exists": true,
+   "bytes": 2967
+  },
+  "virtual_host.json": {
+   "exists": true,
+   "bytes": 311135
+  },
+  "threshold.json": {
+   "exists": true,
+   "bytes": 68056
+  },
+  "slot_competition.json": {
+   "exists": true,
+   "bytes": 62812
+  },
+  "joint_eval.json": {
+   "exists": true,
+   "bytes": 33226
+  },
+  "host_count_optimization.json": {
+   "exists": true,
+   "bytes": 374017
+  },
+  "acceptance_samples.json": {
+   "exists": true,
+   "bytes": 481721
+  },
+  "freeze_manifest.json": {
+   "exists": true,
+   "bytes": 6219
+  },
+  "route_library.json": {
+   "exists": true,
+   "bytes": 54387
+  },
+  "disruption.json": {
+   "exists": true,
+   "bytes": 34347
+  }
+ },
+ "replay_one": {
+  "ok": true,
+  "route_id": "r25102-3cc85cac4720"
+ },
+ "all_ok": true
+}

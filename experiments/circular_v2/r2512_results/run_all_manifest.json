@@ -1,0 +1,116 @@
+{
+ "force": false,
+ "steps": [
+  {
+   "step": "audit",
+   "returncode": 0,
+   "seconds": 35.38
+  },
+  {
+   "step": "necroquip_probe",
+   "returncode": 0,
+   "seconds": 2.45
+  },
+  {
+   "step": "necroquip",
+   "returncode": 0,
+   "seconds": 30.21
+  },
+  {
+   "step": "musket_probe",
+   "returncode": 0,
+   "seconds": 1.16
+  },
+  {
+   "step": "musket_column",
+   "returncode": 0,
+   "seconds": 0.95
+  },
+  {
+   "step": "musket_host",
+   "returncode": 0,
+   "seconds": 0.66
+  },
+  {
+   "step": "host_resources",
+   "returncode": 0,
+   "seconds": 1.17
+  },
+  {
+   "step": "virtual_host",
+   "returncode": 0,
+   "seconds": 4.76
+  },
+  {
+   "step": "threshold",
+   "returncode": 0,
+   "seconds": 0.09
+  },
+  {
+   "step": "threshold_report",
+   "returncode": 0,
+   "seconds": 0.14
+  },
+  {
+   "step": "musket_report",
+   "returncode": 0,
+   "seconds": 0.12
+  },
+  {
+   "step": "slot_cases",
+   "returncode": 0,
+   "seconds": 0.69
+  },
+  {
+   "step": "slot_report",
+   "returncode": 0,
+   "seconds": 0.1
+  },
+  {
+   "step": "joint_eval",
+   "returncode": 0,
+   "seconds": 0.13
+  },
+  {
+   "step": "optimize",
+   "returncode": 0,
+   "seconds": 4.02
+  },
+  {
+   "step": "optimize_report",
+   "returncode": 0,
+   "seconds": 0.11
+  },
+  {
+   "step": "disruption",
+   "returncode": 0,
+   "seconds": 3.7
+  },
+  {
+   "step": "acceptance",
+   "returncode": 0,
+   "seconds": 0.2
+  },
+  {
+   "step": "acceptance_report",
+   "returncode": 0,
+   "seconds": 0.14
+  },
+  {
+   "step": "guide",
+   "returncode": 0,
+   "seconds": 0.08
+  },
+  {
+   "step": "round_report",
+   "returncode": 0,
+   "seconds": 0.12
+  },
+  {
+   "step": "verify",
+   "returncode": 0,
+   "seconds": 1.01
+  }
+ ],
+ "all_ok": true
+}

@@ -65,6 +65,11 @@ def compile_steps(steps, hand0, self_hand_fn=None):
         for i, c in enumerate(mats):
             if i < len(mzs) and mzs[i] == "hand":
                 consume(c)
+        tgs = [int(x) for x in (st.get("targets") or ()) if x is not None]
+        tzs = [str(x).upper() for x in (st.get("target_zones") or ())]
+        for i, c in enumerate(tgs):
+            if i < len(tzs) and tzs[i] == "HAND":
+                consume(c)
         te = st.get("trigger_event") or {}
         if str(te.get("from_zone") or "").upper() == "HAND" and \
                 te.get("cid") is not None:
@@ -110,8 +115,8 @@ def _zones(st):
             for z in ("field", "grave", "banished", "szone")}
 def compact_steps(steps):
     keep = ("op", "card", "effect", "search", "discard", "targets",
-            "materials", "target", "material_zones", "source_zone",
-            "trigger_event", "costs", "or_op")
+            "materials", "target", "material_zones", "target_zones",
+            "source_zone", "trigger_event", "costs", "or_op")
     out = []
     for s in steps or ():
         d = {k: s[k] for k in keep if s.get(k) is not None}

@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from experiments.circular_v2.r251 import cards as C
 from experiments.circular_v2.r251 import procedures as PR
 
-from . import extra as EX, forward_moves as FM, semantics as SM, sp_once as SPO, state as ST
+from . import equip as EQ, extra as EX, forward_moves as FM, semantics as SM, sp_once as SPO, state as ST
 from .forward_rules import _snap
 
 
@@ -12,7 +12,8 @@ def _proc_groups(pool):
     g = getattr(pool, "_proc_groups", None)
     if g is not None:
         return g
-    g = {"xyz": defaultdict(list), "link": [], "synchro": []}
+    g = {"xyz": defaultdict(list), "link": [], "synchro": [],
+         "contact_fusion": []}
     for cid in pool.extra:
         spec = PR.procedure(cid)
         k = spec.get("kind")
@@ -22,6 +23,8 @@ def _proc_groups(pool):
             g["link"].append((cid, spec))
         elif k == "synchro":
             g["synchro"].append((cid, spec))
+        elif k == "contact_fusion":
+            g["contact_fusion"].append((cid, spec))
     setattr(pool, "_proc_groups", g)
     return g
 
@@ -147,6 +150,19 @@ def _extra_targets(pool, st, opts):
         stats["link_checked"] = stats.get("link_checked", 0) + 1
         for combo in EX.procedure_combos(pool, tgt, st, ["FIELD"], cap=1):
             out.append(("link", tgt, combo))
+    for tgt, spec in groups.get("contact_fusion") or ():
+        if extra_pool and tgt not in extra_pool:
+            continue
+        if not _left(tgt):
+            continue
+        if extra_avail is None and (
+                st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0):
+            continue
+        if EX.summon_blocked(tgt):
+            continue
+        for combo in EX.procedure_combos(pool, tgt, st,
+                                         ["FIELD", "SZONE", "HAND"], cap=1):
+            out.append(("contact_fusion", tgt, combo))
     return out
 
 
@@ -178,8 +194,11 @@ def _extra_apply(st, pool, kind, tgt, refs, opts):
             ns["grave"][cid] += 1
             FM._add_event(ns, "TO_GRAVE", cid=cid,
                           frm=str(r.get("zone") or "FIELD").upper(),
-                          to="GRAVE", by_effect=True, source=tgt,
-                          material=True)
+                          to="GRAVE", by_effect=kind != "contact_fusion",
+                          source=tgt, material=True,
+                          cost=(kind == "contact_fusion"))
+        if kind == "contact_fusion":
+            EQ.prune_equips(ns)
     ns["field"][int(tgt)] += 1
     SPO.mark(ns, tgt)
     ST.add_extra_req(ns, tgt, "extra_summon",
@@ -188,7 +207,9 @@ def _extra_apply(st, pool, kind, tgt, refs, opts):
                   by_effect=True, source=tgt)
     FM._add_event(ns, "SUMMON_SUCCESS", cid=tgt, frm="EXTRA", to="FIELD",
                   by_effect=True, source=tgt)
-    step = {"op": kind + "_summon", "card": int(tgt), "target": int(tgt),
+    step_op = "contact_fusion" if kind == "contact_fusion" \
+        else kind + "_summon"
+    step = {"op": step_op, "card": int(tgt), "target": int(tgt),
             "materials": mat_cids,
             "material_slots": [(r.get("sym") or {}).get("slot")
                                if r.get("sym") else None for r in refs]}

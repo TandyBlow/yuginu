@@ -1,0 +1,3327 @@
+{
+ "basic": {
+  "rows": [
+   {
+    "n": 0,
+    "h": 0,
+    "A": 0.04728817886712633,
+    "B": 0.035479811795601224,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 0,
+    "h": 1,
+    "A": 0.06808579834895623,
+    "B": 0.06808579834895623,
+    "C": 0.04542649937386778,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 0,
+    "h": 2,
+    "A": 0.08712660028449504,
+    "B": 0.09797753218805838,
+    "C": 0.08712660028449504,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   },
+   {
+    "n": 0,
+    "h": 3,
+    "A": 0.10451240714398613,
+    "B": 0.12531002662581603,
+    "C": 0.12531002662581603,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "B=C"
+    ]
+   },
+   {
+    "n": 0,
+    "h": 4,
+    "A": 0.12034200192094935,
+    "B": 0.1502337357600515,
+    "C": 0.16018042333831806,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 0,
+    "h": 5,
+    "A": 0.13471112813218084,
+    "B": 0.17289455447350183,
+    "C": 0.19193535640904064,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 0,
+    "h": 8,
+    "A": 0.16996753838859108,
+    "B": 0.22869022869022865,
+    "C": 0.2703918493392178,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 0,
+    "h": 12,
+    "A": 0.201806057069215,
+    "B": 0.27945708866761493,
+    "C": 0.34230586862165807,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 1,
+    "h": 0,
+    "A": 0.06808579834895623,
+    "B": 0.04542649937386778,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 1,
+    "h": 1,
+    "A": 0.09797753218805838,
+    "B": 0.08712660028449504,
+    "C": 0.05452061373114003,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 1,
+    "h": 2,
+    "A": 0.12531002662581603,
+    "B": 0.12531002662581603,
+    "C": 0.10451240714398613,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 1,
+    "h": 3,
+    "A": 0.1502337357600515,
+    "B": 0.16018042333831806,
+    "C": 0.1502337357600515,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   },
+   {
+    "n": 1,
+    "h": 4,
+    "A": 0.17289455447350183,
+    "B": 0.19193535640904064,
+    "C": 0.19193535640904064,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "B=C"
+    ]
+   },
+   {
+    "n": 1,
+    "h": 5,
+    "A": 0.1934338184338184,
+    "B": 0.22076631287157605,
+    "C": 0.2298604272288483,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 1,
+    "h": 8,
+    "A": 0.24366725024619756,
+    "B": 0.2915390086442718,
+    "C": 0.32329394171499437,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 1,
+    "h": 12,
+    "A": 0.2887198939830518,
+    "B": 0.3555199936778884,
+    "C": 0.408422086053665,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 2,
+    "h": 0,
+    "A": 0.08712660028449504,
+    "B": 0.05452061373114003,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 2,
+    "h": 1,
+    "A": 0.12531002662581603,
+    "B": 0.10451240714398613,
+    "C": 0.06281230623335887,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 2,
+    "h": 2,
+    "A": 0.16018042333831806,
+    "B": 0.1502337357600515,
+    "C": 0.12034200192094935,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 2,
+    "h": 3,
+    "A": 0.19193535640904064,
+    "B": 0.19193535640904064,
+    "C": 0.17289455447350183,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 2,
+    "h": 4,
+    "A": 0.22076631287157605,
+    "B": 0.2298604272288483,
+    "C": 0.22076631287157605,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   },
+   {
+    "n": 2,
+    "h": 5,
+    "A": 0.24685870080606925,
+    "B": 0.26424450766556035,
+    "C": 0.26424450766556035,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "B=C"
+    ]
+   },
+   {
+    "n": 2,
+    "h": 8,
+    "A": 0.31046734994103414,
+    "B": 0.3483924207608418,
+    "C": 0.37105323947429214,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 2,
+    "h": 12,
+    "A": 0.3671231960705645,
+    "B": 0.4239766081871345,
+    "C": 0.46778458620563884,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 0,
+    "A": 0.10451240714398613,
+    "B": 0.06281230623335887,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 1,
+    "A": 0.1502337357600515,
+    "B": 0.12034200192094935,
+    "C": 0.07035020850810325,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 2,
+    "A": 0.19193535640904064,
+    "B": 0.17289455447350183,
+    "C": 0.13471112813218084,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 3,
+    "A": 0.2298604272288483,
+    "B": 0.22076631287157605,
+    "C": 0.1934338184338184,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 4,
+    "A": 0.26424450766556035,
+    "B": 0.26424450766556035,
+    "C": 0.24685870080606925,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 3,
+    "h": 5,
+    "A": 0.29531555847345325,
+    "B": 0.3036072509756721,
+    "C": 0.29531555847345325,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   },
+   {
+    "n": 3,
+    "h": 8,
+    "A": 0.37081616028984454,
+    "B": 0.39964711675237996,
+    "C": 0.4140162429636114,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 3,
+    "h": 12,
+    "A": 0.43760106260106263,
+    "B": 0.4853603603603604,
+    "C": 0.5208766458766458,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 0,
+    "A": 0.12034200192094935,
+    "B": 0.07035020850810325,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 1,
+    "A": 0.17289455447350183,
+    "B": 0.13471112813218084,
+    "C": 0.07718143244459036,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 2,
+    "A": 0.22076631287157605,
+    "B": 0.1934338184338184,
+    "C": 0.14771248981775303,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 3,
+    "A": 0.26424450766556035,
+    "B": 0.24685870080606925,
+    "C": 0.21198830409356723,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 4,
+    "A": 0.3036072509756721,
+    "B": 0.29531555847345325,
+    "C": 0.2703918493392178,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 5,
+    "A": 0.3391235364919576,
+    "B": 0.3391235364919576,
+    "C": 0.32329394171499437,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 4,
+    "h": 8,
+    "A": 0.4251468067257541,
+    "B": 0.4456860706860707,
+    "C": 0.4525172946225578,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 4,
+    "h": 12,
+    "A": 0.5007173165067902,
+    "B": 0.5401849217638691,
+    "C": 0.5681633050054102,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 0,
+    "A": 0.13471112813218084,
+    "B": 0.07718143244459036,
+    "C": -5.551115123125783e-17,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 1,
+    "A": 0.1934338184338184,
+    "B": 0.14771248981775303,
+    "C": 0.0833515701936754,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 2,
+    "A": 0.24685870080606925,
+    "B": 0.21198830409356723,
+    "C": 0.1594357515410147,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 3,
+    "A": 0.29531555847345325,
+    "B": 0.2703918493392178,
+    "C": 0.2286902286902286,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 4,
+    "A": 0.3391235364919576,
+    "B": 0.32329394171499437,
+    "C": 0.29153900864427174,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 5,
+    "A": 0.3785911417490365,
+    "B": 0.37105323947429214,
+    "C": 0.34839242076084176,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 5,
+    "h": 8,
+    "A": 0.4738772172982699,
+    "B": 0.4868785789838421,
+    "C": 0.48687857898384207,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "B=C"
+    ]
+   },
+   {
+    "n": 5,
+    "h": 12,
+    "A": 0.5570145043829254,
+    "B": 0.58894420736526,
+    "C": 0.6100913666703139,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 0,
+    "A": 0.16996753838859113,
+    "B": 0.09388335704125172,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 1,
+    "A": 0.24366725024619762,
+    "B": 0.17939143597038332,
+    "C": 0.09832859174964437,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 2,
+    "A": 0.3104673499410342,
+    "B": 0.25704246756878324,
+    "C": 0.1877879904195694,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 3,
+    "A": 0.37081616028984454,
+    "B": 0.32733796549586014,
+    "C": 0.26893442025020964,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 4,
+    "A": 0.42514680672575417,
+    "B": 0.390762726289042,
+    "C": 0.34230586862165807,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 5,
+    "A": 0.47387721729827,
+    "B": 0.44778482936377667,
+    "C": 0.408422086053665,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 8,
+    "A": 0.5904183535762484,
+    "B": 0.5848652296020715,
+    "C": 0.5681633050054102,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 8,
+    "h": 12,
+    "A": 0.6900979927295717,
+    "B": 0.7034732100521573,
+    "C": 0.70791844476055,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 0,
+    "A": 0.201806057069215,
+    "B": 0.10885126016704967,
+    "C": -4.163336342344337e-17,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 1,
+    "A": 0.2887198939830518,
+    "B": 0.2075734641524116,
+    "C": 0.11154271680587466,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 2,
+    "A": 0.3671231960705645,
+    "B": 0.2968276981434876,
+    "C": 0.21260531786847575,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 3,
+    "A": 0.43760106260106263,
+    "B": 0.3772522522522523,
+    "C": 0.3038808038808038,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 4,
+    "A": 0.5007173165067902,
+    "B": 0.44946262051525215,
+    "C": 0.3860378597220702,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 5,
+    "A": 0.5570145043829254,
+    "B": 0.5140515008936062,
+    "C": 0.4597208544576965,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 8,
+    "A": 0.6900979927295716,
+    "B": 0.6676742532005691,
+    "C": 0.6360044254781096,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   },
+   {
+    "n": 12,
+    "h": 12,
+    "A": 0.8012668538984329,
+    "B": 0.7977714556661926,
+    "C": 0.7872487872487872,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "cond_AC": true,
+    "cond_ABC": true,
+    "ties": []
+   }
+  ],
+  "ac_mismatches": [],
+  "abc_mismatches": [],
+  "ties": [
+   {
+    "n": 0,
+    "h": 1,
+    "A": 0.06808579834895623,
+    "B": 0.06808579834895623,
+    "C": 0.04542649937386778,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 0,
+    "h": 2,
+    "A": 0.08712660028449504,
+    "B": 0.09797753218805838,
+    "C": 0.08712660028449504,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   },
+   {
+    "n": 1,
+    "h": 2,
+    "A": 0.12531002662581603,
+    "B": 0.12531002662581603,
+    "C": 0.10451240714398613,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "cond_AC": true,
+    "cond_ABC": false,
+    "ties": [
+     "A=B"
+    ]
+   },
+   {
+    "n": 1,
+    "h": 4,
+    "A": 0.17289455447350183,
+    "B": 0.19193535640904064,
+    "C": 0.19193535640904064,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "B=C"
+    ]
+   },
+   {
+    "n": 2,
+    "h": 4,
+    "A": 0.22076631287157605,
+    "B": 0.2298604272288483,
+    "C": 0.22076631287157605,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "cond_AC": false,
+    "cond_ABC": false,
+    "ties": [
+     "A=C"
+    ]
+   }
+  ],
+  "ac_checked": 431,
+  "ac_mismatch_count": 0,
+  "abc_mismatch_count": 0
+ },
+ "relaxations": {
+  "R1_unequal_entries": [
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 1,
+      "dead": 1,
+      "interf": 2
+     },
+     "B": {
+      "free": 1,
+      "dead": 2,
+      "interf": 1
+     },
+     "C": {
+      "free": 2,
+      "dead": 2,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.024628879892037787,
+     "B": 0.01282051282051282,
+     "C": 0.0
+    },
+    "A": 0.024628879892037787,
+    "B": 0.01282051282051282,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 2,
+      "dead": 1,
+      "interf": 3
+     },
+     "B": {
+      "free": 2,
+      "dead": 2,
+      "interf": 2
+     },
+     "C": {
+      "free": 3,
+      "dead": 2,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.06808579834895626,
+     "B": 0.04728817886712622,
+     "C": 0.035479811795601265
+    },
+    "A": 0.06808579834895626,
+    "B": 0.04728817886712622,
+    "C": 0.035479811795601265,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 3,
+      "dead": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 3,
+      "dead": 2,
+      "interf": 3
+     },
+     "C": {
+      "free": 4,
+      "dead": 2,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.12531002662581608,
+     "B": 0.09797753218805853,
+     "C": 0.087126600284495
+    },
+    "A": 0.12531002662581608,
+    "B": 0.09797753218805853,
+    "C": 0.087126600284495,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 4,
+      "dead": 1,
+      "interf": 5
+     },
+     "B": {
+      "free": 4,
+      "dead": 2,
+      "interf": 4
+     },
+     "C": {
+      "free": 5,
+      "dead": 2,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.1919353564090406,
+     "B": 0.16018042333831797,
+     "C": 0.15023373576005156
+    },
+    "A": 0.1919353564090406,
+    "B": 0.16018042333831797,
+    "C": 0.15023373576005156,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 5,
+      "dead": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 5,
+      "dead": 2,
+      "interf": 3
+     },
+     "C": {
+      "free": 6,
+      "dead": 2,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.1919353564090406,
+     "B": 0.15023373576005156,
+     "C": 0.12034200192094929
+    },
+    "A": 0.1919353564090406,
+    "B": 0.15023373576005156,
+    "C": 0.12034200192094929,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 3,
+      "dead": 1,
+      "interf": 6
+     },
+     "B": {
+      "free": 3,
+      "dead": 2,
+      "interf": 5
+     },
+     "C": {
+      "free": 4,
+      "dead": 2,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.17289455447350188,
+     "B": 0.15023373576005158,
+     "C": 0.16018042333831797
+    },
+    "A": 0.17289455447350188,
+    "B": 0.15023373576005158,
+    "C": 0.16018042333831797,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 6,
+      "dead": 1,
+      "interf": 8
+     },
+     "B": {
+      "free": 6,
+      "dead": 2,
+      "interf": 7
+     },
+     "C": {
+      "free": 7,
+      "dead": 2,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.3710532394742921,
+     "B": 0.3391235364919575,
+     "C": 0.3391235364919576
+    },
+    "A": 0.3710532394742921,
+    "B": 0.3391235364919575,
+    "C": 0.3391235364919576,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "F search names collapse to one functional entry (A+B still one starter); C gains only +1 functional entry",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 7,
+      "dead": 1,
+      "interf": 7
+     },
+     "B": {
+      "free": 7,
+      "dead": 2,
+      "interf": 6
+     },
+     "C": {
+      "free": 8,
+      "dead": 2,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.3785911417490365,
+     "B": 0.3391235364919576,
+     "C": 0.3232939417149944
+    },
+    "A": 0.3785911417490365,
+    "B": 0.3391235364919576,
+    "C": 0.3232939417149944,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   }
+  ],
+  "R2_normal_competition": [
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 0,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 2
+     },
+     "B": {
+      "free": 0,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 1
+     },
+     "C": {
+      "free": 0,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.02265929897508845,
+     "B": 0.021701863807126964,
+     "C": 0.0
+    },
+    "A": 0.02265929897508845,
+    "B": 0.021701863807126964,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 1,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 3
+     },
+     "B": {
+      "free": 1,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 2
+     },
+     "C": {
+      "free": 1,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.07446565999197581,
+     "B": 0.07180459812038759,
+     "C": 0.04919697024960183
+    },
+    "A": 0.07446565999197581,
+    "B": 0.07180459812038759,
+    "C": 0.04919697024960183,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 2,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 2,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 2,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.1378265917739602,
+     "B": 0.13376281139439034,
+     "C": 0.11060655797497906
+    },
+    "A": 0.1378265917739602,
+    "B": 0.13376281139439034,
+    "C": 0.11060655797497906,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 3,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 5
+     },
+     "B": {
+      "free": 3,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 4
+     },
+     "C": {
+      "free": 3,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.2086980705401759,
+     "B": 0.20351120351120355,
+     "C": 0.18013458802932483
+    },
+    "A": 0.2086980705401759,
+    "B": 0.20351120351120355,
+    "C": 0.18013458802932483,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 4,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 4,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 4,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.21784233626338897,
+     "B": 0.19521951100898474,
+     "C": 0.15496164180374714
+    },
+    "A": 0.21784233626338897,
+    "B": 0.19521951100898474,
+    "C": 0.15496164180374714,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 2,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 6
+     },
+     "B": {
+      "free": 2,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 5
+     },
+     "C": {
+      "free": 2,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.18121512200459572,
+     "B": 0.19336391046917364,
+     "C": 0.18662083135767352
+    },
+    "A": 0.18121512200459572,
+    "B": 0.19336391046917364,
+    "C": 0.18662083135767352,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 5,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 8
+     },
+     "B": {
+      "free": 5,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 7
+     },
+     "C": {
+      "free": 5,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.38868068473331646,
+     "B": 0.3885895004316058,
+     "C": 0.3724498790288266
+    },
+    "A": 0.38868068473331646,
+    "B": 0.3885895004316058,
+    "C": 0.3724498790288266,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "one normal summon shared by normal-only entries and normal-only interference; both need distinct normal or a free alternative",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 6,
+      "normal_entry": 1,
+      "normal_interf": 1,
+      "interf": 7
+     },
+     "B": {
+      "free": 6,
+      "normal_entry": 2,
+      "normal_interf": 1,
+      "interf": 6
+     },
+     "C": {
+      "free": 6,
+      "normal_entry": 3,
+      "normal_interf": 1,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.4031425149846202,
+     "B": 0.38938888280993555,
+     "C": 0.36010960353065635
+    },
+    "A": 0.4031425149846202,
+    "B": 0.38938888280993555,
+    "C": 0.36010960353065635,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   }
+  ],
+  "R3_overlap_interference_starter": [
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 0,
+      "both": 1,
+      "interf": 1
+     },
+     "B": {
+      "free": 0,
+      "both": 1,
+      "interf": 1
+     },
+     "C": {
+      "free": 1,
+      "both": 1,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.125,
+     "B": 0.125,
+     "C": 0.125
+    },
+    "A": 0.125,
+    "B": 0.125,
+    "C": 0.125,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 1,
+      "both": 1,
+      "interf": 2
+     },
+     "B": {
+      "free": 1,
+      "both": 1,
+      "interf": 2
+     },
+     "C": {
+      "free": 2,
+      "both": 1,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.14765929897508845,
+     "B": 0.14765929897508845,
+     "C": 0.14765929897508848
+    },
+    "A": 0.14765929897508845,
+    "B": 0.14765929897508845,
+    "C": 0.14765929897508848,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 2,
+      "both": 1,
+      "interf": 3
+     },
+     "B": {
+      "free": 2,
+      "both": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 3,
+      "both": 1,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.1874977203924572,
+     "B": 0.1874977203924572,
+     "C": 0.18749772039245724
+    },
+    "A": 0.1874977203924572,
+    "B": 0.1874977203924572,
+    "C": 0.18749772039245724,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 3,
+      "both": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 3,
+      "both": 1,
+      "interf": 4
+     },
+     "C": {
+      "free": 4,
+      "both": 1,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.23975392396445028,
+     "B": 0.23975392396445028,
+     "C": 0.23975392396445028
+    },
+    "A": 0.23975392396445028,
+    "B": 0.23975392396445028,
+    "C": 0.23975392396445028,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 4,
+      "both": 1,
+      "interf": 3
+     },
+     "B": {
+      "free": 4,
+      "both": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 5,
+      "both": 1,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.23975392396445028,
+     "B": 0.23975392396445028,
+     "C": 0.2207131220289115
+    },
+    "A": 0.23975392396445028,
+    "B": 0.23975392396445028,
+    "C": 0.2207131220289115,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [
+     "A=B"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 2,
+      "both": 1,
+      "interf": 5
+     },
+     "B": {
+      "free": 2,
+      "both": 1,
+      "interf": 5
+     },
+     "C": {
+      "free": 3,
+      "both": 1,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.2207131220289115,
+     "B": 0.2207131220289115,
+     "C": 0.23975392396445028
+    },
+    "A": 0.2207131220289115,
+    "B": 0.2207131220289115,
+    "C": 0.23975392396445028,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=B"
+    ],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 5,
+      "both": 1,
+      "interf": 7
+     },
+     "B": {
+      "free": 5,
+      "both": 1,
+      "interf": 7
+     },
+     "C": {
+      "free": 6,
+      "both": 1,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.39377332798385434,
+     "B": 0.39377332798385434,
+     "C": 0.40131123025859883
+    },
+    "A": 0.39377332798385434,
+    "B": 0.39377332798385434,
+    "C": 0.40131123025859883,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=B"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": false
+   },
+   {
+    "model": "one card counts simultaneously as entry and interference (two-axis overlap)",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 6,
+      "both": 1,
+      "interf": 6
+     },
+     "B": {
+      "free": 6,
+      "both": 1,
+      "interf": 6
+     },
+     "C": {
+      "free": 7,
+      "both": 1,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.40131123025859883,
+     "B": 0.40131123025859883,
+     "C": 0.3937733279838543
+    },
+    "A": 0.40131123025859883,
+    "B": 0.40131123025859883,
+    "C": 0.3937733279838543,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [
+     "A=B"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   }
+  ],
+  "R4_two_starter_same_name": [
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 0,
+      "grp2": 1,
+      "interf": 2
+     },
+     "B": {
+      "free": 0,
+      "grp2": 2,
+      "interf": 1
+     },
+     "C": {
+      "free": 0,
+      "grp2": 3,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 1,
+      "grp2": 1,
+      "interf": 3
+     },
+     "B": {
+      "free": 1,
+      "grp2": 2,
+      "interf": 2
+     },
+     "C": {
+      "free": 1,
+      "grp2": 3,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.012820512820512822,
+     "B": 0.024628879892037787,
+     "C": 0.03547981179560127
+    },
+    "A": 0.012820512820512822,
+    "B": 0.024628879892037787,
+    "C": 0.03547981179560127,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 2,
+      "grp2": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 2,
+      "grp2": 2,
+      "interf": 3
+     },
+     "C": {
+      "free": 2,
+      "grp2": 3,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.024628879892037787,
+     "B": 0.047288178867126246,
+     "C": 0.06808579834895627
+    },
+    "A": 0.024628879892037787,
+    "B": 0.047288178867126246,
+    "C": 0.06808579834895627,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 3,
+      "grp2": 1,
+      "interf": 5
+     },
+     "B": {
+      "free": 3,
+      "grp2": 2,
+      "interf": 4
+     },
+     "C": {
+      "free": 3,
+      "grp2": 3,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.03547981179560128,
+     "B": 0.06808579834895626,
+     "C": 0.0979775321880585
+    },
+    "A": 0.03547981179560128,
+    "B": 0.06808579834895626,
+    "C": 0.0979775321880585,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 4,
+      "grp2": 1,
+      "interf": 4
+     },
+     "B": {
+      "free": 4,
+      "grp2": 2,
+      "interf": 3
+     },
+     "C": {
+      "free": 4,
+      "grp2": 3,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.04542649937386779,
+     "B": 0.08712660028449501,
+     "C": 0.1253100266258161
+    },
+    "A": 0.04542649937386779,
+    "B": 0.08712660028449501,
+    "C": 0.1253100266258161,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 2,
+      "grp2": 1,
+      "interf": 6
+     },
+     "B": {
+      "free": 2,
+      "grp2": 2,
+      "interf": 5
+     },
+     "C": {
+      "free": 2,
+      "grp2": 3,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.02462887989203779,
+     "B": 0.04728817886712624,
+     "C": 0.06808579834895627
+    },
+    "A": 0.02462887989203779,
+    "B": 0.04728817886712624,
+    "C": 0.06808579834895627,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 5,
+      "grp2": 1,
+      "interf": 8
+     },
+     "B": {
+      "free": 5,
+      "grp2": 2,
+      "interf": 7
+     },
+     "C": {
+      "free": 5,
+      "grp2": 3,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.05452061373114004,
+     "B": 0.1045124071439861,
+     "C": 0.15023373576005153
+    },
+    "A": 0.05452061373114004,
+    "B": 0.1045124071439861,
+    "C": 0.15023373576005153,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": false
+   },
+   {
+    "model": "two-card starter requirement / same-name conflict: need host group and second group",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 6,
+      "grp2": 1,
+      "interf": 7
+     },
+     "B": {
+      "free": 6,
+      "grp2": 2,
+      "interf": 6
+     },
+     "C": {
+      "free": 6,
+      "grp2": 3,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.06281230623335886,
+     "B": 0.12034200192094925,
+     "C": 0.17289455447350183
+    },
+    "A": 0.06281230623335886,
+    "B": 0.12034200192094925,
+    "C": 0.17289455447350183,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   }
+  ],
+  "R5_search_target_drawn": [
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 0,
+      "interf": 2
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 0,
+      "interf": 1
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 0,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 1,
+      "interf": 3
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 1,
+      "interf": 2
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 1,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.005588077956499009,
+     "B": 0.00558807795649901,
+     "C": 0.003726398463240568
+    },
+    "A": 0.005588077956499009,
+    "B": 0.00558807795649901,
+    "C": 0.003726398463240568,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [
+     "A=B"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 2,
+      "interf": 4
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 2,
+      "interf": 3
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 2,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.017385806859491065,
+     "B": 0.01823838008048534,
+     "C": 0.015628989313199837
+    },
+    "A": 0.017385806859491065,
+    "B": 0.01823838008048534,
+    "C": 0.015628989313199837,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 3,
+      "interf": 5
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 3,
+      "interf": 4
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 3,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.03645852330062857,
+     "B": 0.03881715723820986,
+     "C": 0.03635974030710874
+    },
+    "A": 0.03645852330062857,
+    "B": 0.03881715723820986,
+    "C": 0.03635974030710874,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 4,
+      "interf": 4
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 4,
+      "interf": 3
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 4,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.04485659748817643,
+     "B": 0.043152970784549716,
+     "C": 0.03512115354220616
+    },
+    "A": 0.04485659748817643,
+    "B": 0.043152970784549716,
+    "C": 0.03512115354220616,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 2,
+      "interf": 6
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 2,
+      "interf": 5
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 2,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.024598485124800912,
+     "B": 0.028662265504370767,
+     "C": 0.02946468735942419
+    },
+    "A": 0.024598485124800912,
+    "B": 0.028662265504370767,
+    "C": 0.02946468735942419,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 5,
+      "interf": 8
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 5,
+      "interf": 7
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 5,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.1084789242683979,
+     "B": 0.11819005240057874,
+     "C": 0.12127512127512129
+    },
+    "A": 0.1084789242683979,
+    "B": 0.11819005240057874,
+    "C": 0.12127512127512129,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": false
+   },
+   {
+    "model": "two resources needed; B searches the single A target, but if A was drawn early all extra B copies are dead and B cannot supply a second resource",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "A": 1,
+      "B": 1,
+      "free": 6,
+      "interf": 7
+     },
+     "B": {
+      "A": 1,
+      "B": 2,
+      "free": 6,
+      "interf": 6
+     },
+     "C": {
+      "A": 1,
+      "B": 3,
+      "free": 6,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.12657292920450816,
+     "B": 0.13204398730714514,
+     "C": 0.1297020704915442
+    },
+    "A": 0.12657292920450816,
+    "B": 0.13204398730714514,
+    "C": 0.1297020704915442,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   }
+  ],
+  "R6_stay_host": [
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 0,
+      "stay": 0,
+      "interf": 2
+     },
+     "B": {
+      "free": 0,
+      "stay": 1,
+      "interf": 1
+     },
+     "C": {
+      "free": 1,
+      "stay": 2,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.0,
+     "B": 0.0,
+     "C": 0.0
+    },
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [
+     "A=C",
+     "A=B",
+     "B=C"
+    ],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 1,
+      "stay": 0,
+      "interf": 3
+     },
+     "B": {
+      "free": 1,
+      "stay": 1,
+      "interf": 2
+     },
+     "C": {
+      "free": 2,
+      "stay": 2,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.0,
+     "B": 0.001969580916949338,
+     "C": 0.005639749060801693
+    },
+    "A": 0.0,
+    "B": 0.001969580916949338,
+    "C": 0.005639749060801693,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 2,
+      "stay": 0,
+      "interf": 4
+     },
+     "B": {
+      "free": 2,
+      "stay": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 3,
+      "stay": 2,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.0037263984632405684,
+     "B": 0.008302330670751722,
+     "C": 0.017583372846530734
+    },
+    "A": 0.0037263984632405684,
+    "B": 0.008302330670751722,
+    "C": 0.017583372846530734,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 3,
+      "stay": 0,
+      "interf": 5
+     },
+     "B": {
+      "free": 3,
+      "stay": 1,
+      "interf": 4
+     },
+     "C": {
+      "free": 4,
+      "stay": 2,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.013069749911855175,
+     "B": 0.020698836488310172,
+     "C": 0.03692964219280008
+    },
+    "A": 0.013069749911855175,
+    "B": 0.020698836488310172,
+    "C": 0.03692964219280008,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 4,
+      "stay": 0,
+      "interf": 4
+     },
+     "B": {
+      "free": 4,
+      "stay": 1,
+      "interf": 3
+     },
+     "C": {
+      "free": 5,
+      "stay": 2,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.020698836488310172,
+     "B": 0.0256151900888743,
+     "C": 0.03412724465356044
+    },
+    "A": 0.020698836488310172,
+    "B": 0.0256151900888743,
+    "C": 0.03412724465356044,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 2,
+      "stay": 0,
+      "interf": 6
+     },
+     "B": {
+      "free": 2,
+      "stay": 1,
+      "interf": 5
+     },
+     "C": {
+      "free": 3,
+      "stay": 2,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.005282610545768441,
+     "B": 0.013069749911855175,
+     "C": 0.03316069105542789
+    },
+    "A": 0.005282610545768441,
+    "B": 0.013069749911855175,
+    "C": 0.03316069105542789,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 5,
+      "stay": 0,
+      "interf": 8
+     },
+     "B": {
+      "free": 5,
+      "stay": 1,
+      "interf": 7
+     },
+     "C": {
+      "free": 6,
+      "stay": 2,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.05878347983611141,
+     "B": 0.07627566838093157,
+     "C": 0.1156156156156156
+    },
+    "A": 0.05878347983611141,
+    "B": 0.07627566838093157,
+    "C": 0.1156156156156156,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": false
+   },
+   {
+    "model": "L host consumed as material loses host ability; joint terminal needs another body to stay",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 6,
+      "stay": 0,
+      "interf": 7
+     },
+     "B": {
+      "free": 6,
+      "stay": 1,
+      "interf": 6
+     },
+     "C": {
+      "free": 7,
+      "stay": 2,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.07627566838093154,
+     "B": 0.09050953787795891,
+     "C": 0.12250610934821463
+    },
+    "A": 0.07627566838093154,
+    "B": 0.09050953787795891,
+    "C": 0.12250610934821463,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   }
+  ],
+  "R7_extra_capacity_low": [
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 2,
+      "interf": 2
+     },
+     "B": {
+      "free": 2,
+      "interf": 1
+     },
+     "C": {
+      "free": 3,
+      "interf": 0
+     }
+    },
+    "prob": {
+     "A": 0.2371794871794872,
+     "B": 0.125,
+     "C": 0.0
+    },
+    "A": 0.2371794871794872,
+    "B": 0.125,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 3,
+      "interf": 3
+     },
+     "B": {
+      "free": 3,
+      "interf": 2
+     },
+     "C": {
+      "free": 4,
+      "interf": 1
+     }
+    },
+    "prob": {
+     "A": 0.33755060728744934,
+     "B": 0.2371794871794872,
+     "C": 0.125
+    },
+    "A": 0.33755060728744934,
+    "B": 0.2371794871794872,
+    "C": 0.125,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 4,
+      "interf": 4
+     },
+     "B": {
+      "free": 4,
+      "interf": 3
+     },
+     "C": {
+      "free": 5,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.4270707954918482,
+     "B": 0.33755060728744946,
+     "C": 0.2371794871794872
+    },
+    "A": 0.4270707954918482,
+    "B": 0.33755060728744946,
+    "C": 0.2371794871794872,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 5,
+      "interf": 5
+     },
+     "B": {
+      "free": 5,
+      "interf": 4
+     },
+     "C": {
+      "free": 6,
+      "interf": 3
+     }
+    },
+    "prob": {
+     "A": 0.5066442961179805,
+     "B": 0.4270707954918482,
+     "C": 0.33755060728744946
+    },
+    "A": 0.5066442961179805,
+    "B": 0.4270707954918482,
+    "C": 0.33755060728744946,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 6,
+      "interf": 4
+     },
+     "B": {
+      "free": 6,
+      "interf": 3
+     },
+     "C": {
+      "free": 7,
+      "interf": 2
+     }
+    },
+    "prob": {
+     "A": 0.4270707954918481,
+     "B": 0.33755060728744946,
+     "C": 0.2371794871794872
+    },
+    "A": 0.4270707954918481,
+    "B": 0.33755060728744946,
+    "C": 0.2371794871794872,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 4,
+      "interf": 6
+     },
+     "B": {
+      "free": 4,
+      "interf": 5
+     },
+     "C": {
+      "free": 5,
+      "interf": 4
+     }
+    },
+    "prob": {
+     "A": 0.5771236823868402,
+     "B": 0.5066442961179806,
+     "C": 0.4270707954918482
+    },
+    "A": 0.5771236823868402,
+    "B": 0.5066442961179806,
+    "C": 0.4270707954918482,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 7,
+      "interf": 8
+     },
+     "B": {
+      "free": 7,
+      "interf": 7
+     },
+     "C": {
+      "free": 8,
+      "interf": 6
+     }
+    },
+    "prob": {
+     "A": 0.6939611676453781,
+     "B": 0.6393113761534814,
+     "C": 0.5771236823868403
+    },
+    "A": 0.6939611676453781,
+    "B": 0.6393113761534814,
+    "C": 0.5771236823868403,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "extra deck capacity=2: one F slot becomes unusable, so C's 4th slot is not a functional entry",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 8,
+      "interf": 7
+     },
+     "B": {
+      "free": 8,
+      "interf": 6
+     },
+     "C": {
+      "free": 9,
+      "interf": 5
+     }
+    },
+    "prob": {
+     "A": 0.6393113761534814,
+     "B": 0.5771236823868403,
+     "C": 0.5066442961179802
+    },
+    "A": 0.6393113761534814,
+    "B": 0.5771236823868403,
+    "C": 0.5066442961179802,
+    "A_gt_C": true,
+    "A_gt_BC": true,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": false
+   }
+  ],
+  "R8_rebuild_after_disrupt": [
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 0,
+    "h": 0,
+    "counts": {
+     "A": {
+      "free": 1,
+      "interf": 2,
+      "backup": 1
+     },
+     "B": {
+      "free": 1,
+      "interf": 1,
+      "backup": 2
+     },
+     "C": {
+      "free": 1,
+      "interf": 0,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.001969580916949338,
+     "B": 0.002927016084910822,
+     "C": 0.0
+    },
+    "A": 0.001969580916949338,
+    "B": 0.002927016084910822,
+    "C": 0.0,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 1,
+    "h": 1,
+    "counts": {
+     "A": {
+      "free": 2,
+      "interf": 3,
+      "backup": 1
+     },
+     "B": {
+      "free": 2,
+      "interf": 2,
+      "backup": 2
+     },
+     "C": {
+      "free": 2,
+      "interf": 1,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.008302330670751722,
+     "B": 0.010963392542339908,
+     "C": 0.009050041944778786
+    },
+    "A": 0.008302330670751722,
+    "B": 0.010963392542339908,
+    "C": 0.009050041944778786,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 2,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 3,
+      "interf": 4,
+      "backup": 1
+     },
+     "B": {
+      "free": 3,
+      "interf": 3,
+      "backup": 2
+     },
+     "C": {
+      "free": 3,
+      "interf": 2,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.020698836488310172,
+     "B": 0.025615190088874303,
+     "C": 0.025364433259170104
+    },
+    "A": 0.020698836488310172,
+    "B": 0.025615190088874303,
+    "C": 0.025364433259170104,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 3,
+    "h": 3,
+    "counts": {
+     "A": {
+      "free": 4,
+      "interf": 5,
+      "backup": 1
+     },
+     "B": {
+      "free": 4,
+      "interf": 4,
+      "backup": 2
+     },
+     "C": {
+      "free": 4,
+      "interf": 3,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.040235073129809965,
+     "B": 0.047780574096363555,
+     "C": 0.04965897071160229
+    },
+    "A": 0.040235073129809965,
+    "B": 0.047780574096363555,
+    "C": 0.04965897071160229,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 4,
+    "h": 2,
+    "counts": {
+     "A": {
+      "free": 5,
+      "interf": 4,
+      "backup": 1
+     },
+     "B": {
+      "free": 5,
+      "interf": 3,
+      "backup": 2
+     },
+     "C": {
+      "free": 5,
+      "interf": 2,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.04778057409636357,
+     "B": 0.049658970711602295,
+     "C": 0.04370159633317528
+    },
+    "A": 0.04778057409636357,
+    "B": 0.049658970711602295,
+    "C": 0.04370159633317528,
+    "A_gt_C": true,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": false,
+    "flips_ABC": true
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 2,
+    "h": 4,
+    "counts": {
+     "A": {
+      "free": 3,
+      "interf": 6,
+      "backup": 1
+     },
+     "B": {
+      "free": 3,
+      "interf": 5,
+      "backup": 2
+     },
+     "C": {
+      "free": 3,
+      "interf": 4,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.02927927927927928,
+     "B": 0.04023507312980997,
+     "C": 0.04778057409636356
+    },
+    "A": 0.02927927927927928,
+    "B": 0.04023507312980997,
+    "C": 0.04778057409636356,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": false,
+    "basic_cond_ABC": false,
+    "flips_AC": false,
+    "flips_ABC": false
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 5,
+    "h": 6,
+    "counts": {
+     "A": {
+      "free": 6,
+      "interf": 8,
+      "backup": 1
+     },
+     "B": {
+      "free": 6,
+      "interf": 7,
+      "backup": 2
+     },
+     "C": {
+      "free": 6,
+      "interf": 6,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.11327521853837644,
+     "B": 0.1306154332470122,
+     "C": 0.14230222124958966
+    },
+    "A": 0.11327521853837644,
+    "B": 0.1306154332470122,
+    "C": 0.14230222124958966,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": false,
+    "flips_AC": true,
+    "flips_ABC": false
+   },
+   {
+    "model": "after disruption the plan needs two independent resources (starter + rebuild/backup)",
+    "n": 6,
+    "h": 5,
+    "counts": {
+     "A": {
+      "free": 7,
+      "interf": 7,
+      "backup": 1
+     },
+     "B": {
+      "free": 7,
+      "interf": 6,
+      "backup": 2
+     },
+     "C": {
+      "free": 7,
+      "interf": 5,
+      "backup": 3
+     }
+    },
+    "prob": {
+     "A": 0.1306154332470122,
+     "B": 0.14230222124958966,
+     "C": 0.14657876499981762
+    },
+    "A": 0.1306154332470122,
+    "B": 0.14230222124958966,
+    "C": 0.14657876499981762,
+    "A_gt_C": false,
+    "A_gt_BC": false,
+    "ties": [],
+    "basic_cond_AC": true,
+    "basic_cond_ABC": true,
+    "flips_AC": true,
+    "flips_ABC": true
+   }
+  ]
+ }
+}
