@@ -43,7 +43,15 @@ def _extra_targets(pool, st, opts):
     if not field:
         return []
     extra_pool = opts.get("extra_pool")
+    extra_avail = opts.get("extra_avail")
     blocked = any(l.get("kind") == "turn_no_ss" for l in st["locks"])
+
+    def _left(tgt):
+        if extra_avail is None:
+            return True
+        n = extra_avail.get(tgt, extra_avail.get(str(tgt), 0))
+        return int(n) > int(st["extra_req"].get(tgt, 0))
+
     if blocked:
         return []
     stats = st["flags"].setdefault("extra_stats", {})
@@ -56,7 +64,10 @@ def _extra_targets(pool, st, opts):
         for tgt, spec in targets:
             if extra_pool and tgt not in extra_pool:
                 continue
-            if st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0:
+            if not _left(tgt):
+                continue
+            if extra_avail is None and (
+                    st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0):
                 continue
             if EX.summon_blocked(tgt):
                 continue
@@ -80,7 +91,10 @@ def _extra_targets(pool, st, opts):
     for tgt, spec in groups["synchro"]:
         if extra_pool and tgt not in extra_pool:
             continue
-        if st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0:
+        if not _left(tgt):
+            continue
+        if extra_avail is None and (
+                st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0):
             continue
         if EX.summon_blocked(tgt):
             continue
@@ -95,7 +109,10 @@ def _extra_targets(pool, st, opts):
     for tgt, spec in groups["link"]:
         if extra_pool and tgt not in extra_pool:
             continue
-        if st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0:
+        if not _left(tgt):
+            continue
+        if extra_avail is None and (
+                st["extra_req"].get(tgt, 0) > 0 or st["field"].get(tgt, 0) > 0):
             continue
         if EX.summon_blocked(tgt):
             continue

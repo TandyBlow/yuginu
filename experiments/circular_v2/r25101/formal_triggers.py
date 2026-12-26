@@ -1,6 +1,19 @@
 """Structured trigger matching and pending-trigger windows (P4)."""
+from functools import lru_cache
+
 from experiments.circular_v2.r25101 import events as EVM
 from experiments.circular_v2.r2510 import forward_rules as FR
+
+_MARKERS = ("的场合", "时，", "时：", "时才能", "时发动", "时也可以", "时，可以")
+
+
+@lru_cache(maxsize=8192)
+def trigger_clause(txt):
+    """Restrict trigger matching to trigger-marker lines of a card."""
+    lines = [ln.strip() for ln in (txt or "").replace("\r", "\n").split("\n")
+             if ln.strip()]
+    picked = [ln for ln in lines if any(m in ln for m in _MARKERS)]
+    return "\n".join(picked) if picked else (txt or "")
 
 
 def event_matches(st, cid, act, ev, is_last=True):
@@ -10,7 +23,7 @@ def event_matches(st, cid, act, ev, is_last=True):
             (k == "SPSUMMON_SUCCESS" and "SUMMON_SUCCESS" in kinds) or
             (k == "NORMAL_SUMMONED" and "SUMMON_SUCCESS" in kinds)):
         return False
-    txt = act.get("text") or ""
+    txt = trigger_clause(act.get("text") or "")
     if k in ("TO_GRAVE", "DESTROYED"):
         if "丢弃" in txt:
             if not ev.get("discard"):

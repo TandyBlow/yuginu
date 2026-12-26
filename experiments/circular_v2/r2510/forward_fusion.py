@@ -13,6 +13,11 @@ def fusion_apply(st, step, pool, cid, act, opts):
     targets = [t for t in targets
                if (not opts.get("extra_pool") or t in opts["extra_pool"]) and
                not EX.summon_blocked(t)]
+    extra_avail = opts.get("extra_avail")
+    if extra_avail is not None:
+        targets = [t for t in targets
+                   if int(extra_avail.get(t, extra_avail.get(str(t), 0))) >
+                   int(st["extra_req"].get(t, 0))]
     targets.sort(key=lambda t: (-useful_score(pool, t), t))
     cap = opts.get("fusion_target_cap", 20)
     result_cap = opts.get("fusion_result_cap", 32)

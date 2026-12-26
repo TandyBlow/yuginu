@@ -9,11 +9,31 @@ SUMMON_KINDS = {"SUMMON_SUCCESS", "SPSUMMON_SUCCESS", "FLIP_SUMMON_SUCCESS",
 CONT_STAY = 0x20000 | 0x40000 | 0x80000
 
 
-def _deck_has(pool, flt, opts, zone="DECK"):
+def _deck_has(pool, flt, opts, zone="DECK", st=None):
     if zone == "DECK":
+        avail = opts.get("deck_avail")
+        if avail is not None and st is not None:
+            used = st.get("deck_req") or {}
+            cands = [c for c in pool.query(flt or {}, zone="DECK")
+                     if int(avail.get(c, avail.get(str(c), 0))) >
+                     int(used.get(c, 0))]
+            return bool(cands)
         return bool(pool.query(flt or {}, zone="DECK", cap=1))
     if opts.get("extra_pool"):
+        avail = opts.get("extra_avail")
+        if avail is not None and st is not None:
+            used = st.get("extra_req") or {}
+            return any(
+                pool.matches(c, flt or {}) and
+                int(avail.get(c, avail.get(str(c), 0))) > int(used.get(c, 0))
+                for c in opts["extra_pool"])
         return any(pool.matches(c, flt or {}) for c in opts["extra_pool"])
+    avail = opts.get("extra_avail")
+    if avail is not None and st is not None:
+        used = st.get("extra_req") or {}
+        cands = [c for c in pool.query(flt or {}, zone="EXTRA")
+                 if int(avail.get(c, avail.get(str(c), 0))) > int(used.get(c, 0))]
+        return bool(cands)
     return bool(pool.query(flt or {}, zone="EXTRA", cap=1))
 
 
@@ -26,10 +46,10 @@ def clause_ok(st, pool, cid, act, cl, opts):
     cnt = 0
     for z in zones:
         if z == "DECK":
-            if _deck_has(pool, flt, opts, "DECK"):
+            if _deck_has(pool, flt, opts, "DECK", st=st):
                 cnt = max(cnt, mn)
         elif z == "EXTRA":
-            if _deck_has(pool, flt, opts, "EXTRA"):
+            if _deck_has(pool, flt, opts, "EXTRA", st=st):
                 cnt = max(cnt, mn)
         else:
             zn = ST.ZONE_NAMES.get(z)

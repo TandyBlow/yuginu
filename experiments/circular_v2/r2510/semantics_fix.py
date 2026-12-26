@@ -65,11 +65,13 @@ def _fusion_effect_info(cid, a):
             g.get("mask") & 0x40 for g in flt.get("type_groups") or ())):
         return None
     desc = C.meta(cid).get("desc") or ""
-    if "墓地的怪兽作为融合素材" in desc or "墓地的怪兽作为融合" in desc:
+    clauses = [c for c in re.split(r"[。\n；;]", desc) if c.strip()]
+    if any("墓地的" in c and ("作为融合素材" in c or "作为融合材料" in c)
+           for c in clauses):
         zones = ["GRAVE"]
-    elif "手卡·场上的怪兽" in desc or "手卡·场上" in desc:
+    elif any("手卡·场上" in c and "融合素材" in c for c in clauses):
         zones = ["HAND", "FIELD"]
-    elif "场上的怪兽作为融合素材" in desc:
+    elif any("场上的怪兽作为融合素材" in c for c in clauses):
         zones = ["FIELD"]
     else:
         zones = ["HAND", "FIELD"]

@@ -52,9 +52,11 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
         return []
     if kind == "discard":
         z = "hand"
-        got = _pick_from_zone(st, pool, flt, "HAND", cid, act, opts, limit=4)
+        got = _pick_from_zone(st, pool, flt, "HAND", cid, act, opts,
+                              limit=opts.get("cost_pick_limit", 4))
         # concrete cards are consumed; each option yields one discard
-        for ent in got[:max(1, min(4, len(got)))]:
+        disc_cap = opts.get("cost_discard_cap", 4)
+        for ent in got[:max(1, min(disc_cap, len(got)))]:
             ns = ST.clone(st)
             if not _move_entity(ns, ent, "grave"):
                 continue
@@ -86,7 +88,7 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
                                          "controller": "self", "discard": True})
                     out.append((ns, [{"cid": None, "zone": "HAND", "sym": True,
                                       "slot": sid, "kind": "discard"}]))
-        return out[:8]
+        return out[:opts.get("cost_choice_cap", 8)]
     if kind in ("send_to_grave", "banish", "release", "return_to_deck"):
         dst = {"send_to_grave": "grave", "banish": "banished",
                "release": "grave", "return_to_deck": "deck"}[kind]
@@ -112,17 +114,25 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
             zn = ST.ZONE_NAMES.get(z, z.lower())
             if zn == "deck":
                 if kind == "send_to_grave":
+                    avail = opts.get("deck_avail")
                     cands = [c for c in pool.query(flt, zone="DECK")
-                             if ST.count_matching(st, "grave", cid=c) == 0][:4]
+                             if ST.count_matching(st, "grave", cid=c) == 0]
+                    if avail is not None:
+                        used = st.get("deck_req") or {}
+                        cands = [c for c in cands
+                                 if int(avail.get(c, avail.get(str(c), 0))) >
+                                 int(used.get(c, 0))]
+                    cands = cands[:opts.get("cost_deck_cap", 4)]
                     cands.sort(key=lambda c: (0 if pool.feat(c)["gy_actions"]
                                               else 1, c))
-                    for t in cands[:3]:
+                    for t in cands[:opts.get("cost_deck_choice_cap", 3)]:
                         choices.append({"deck_cid": t, "zone": "DECK"})
             else:
                 for ent in _pick_from_zone(st, pool, flt, zn, cid, act,
-                                           opts, limit=2):
+                                           opts,
+                                           limit=opts.get("cost_pick_limit", 2)):
                     choices.append({"ent": ent, "zone": zn})
-        for ch in choices[:6]:
+        for ch in choices[:opts.get("cost_choice_cap", 6)]:
             ns = ST.clone(st)
             if "deck_cid" in ch:
                 t = int(ch["deck_cid"])
@@ -154,7 +164,7 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
                                      "source_cid": int(cid),
                                      "controller": "self"})
             out.append((ns, [ref]))
-        return out[:6]
+        return out[:opts.get("cost_choice_cap", 6)]
     return []
 
 
@@ -163,17 +173,18 @@ def cost_options(st, pool, cid, act, src_zone, opts):
     costs = act.get("costs") or []
     if not costs:
         return [(st, [])]
+    cap = int(opts.get("cost_option_cap", 12))
     frontier = [(st, [])]
     for cost in costs:
         nxt = []
         for s, refs in frontier:
             for ns, nrefs in _pay_one(s, pool, cid, act, src_zone, cost, opts):
                 nxt.append((ns, refs + nrefs))
-                if len(nxt) >= 12:
+                if len(nxt) >= cap:
                     break
-            if len(nxt) >= 12:
+            if len(nxt) >= cap:
                 break
         frontier = nxt
         if not frontier:
             return []
-    return frontier[:12]
+    return frontier[:cap]
