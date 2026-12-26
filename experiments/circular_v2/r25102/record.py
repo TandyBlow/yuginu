@@ -107,6 +107,8 @@ def record_route(pool, st, hand0, deck, opts, target=None, experiment="",
         "locks": st.get("locks") or [],
         "equips": [dict(e) for e in
                    ((st.get("flags") or {}).get("equips") or [])],
+        "xyz_mats": {str(k): [int(x) for x in v] for k, v in
+                     ((st.get("flags") or {}).get("xyz_mats") or {}).items()},
         "depth": len(steps),
         "resource_ledger": HS.ledger(st),
         "usage": usage_of_steps(steps, hand0),

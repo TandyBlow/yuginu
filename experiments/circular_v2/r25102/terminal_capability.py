@@ -32,7 +32,9 @@ def state_from_route(route):
         locks=route.get("locks") or [],
         deck_used=route.get("deck_used") or {},
         extra_used=route.get("extra_used") or {},
-        sp_used=route.get("sp_used") or {})
+        sp_used=route.get("sp_used") or {},
+        equips=route.get("equips") or [],
+        xyz_mats=route.get("xyz_mats") or {})
 
 
 def profile_state(pool, deck, hand, route, opts_base, tag, route_id):

@@ -96,7 +96,7 @@ def ledger(st):
 
 def from_snapshot(zones, hopt=None, normal_used=False, locks=None,
                   deck_used=None, extra_used=None, hand_override=None,
-                  sp_used=None):
+                  sp_used=None, equips=None, xyz_mats=None):
     """Build abstract state from an engine zone snapshot."""
     st = ST.new_state()
     st["turn"] = 1
@@ -113,6 +113,11 @@ def from_snapshot(zones, hopt=None, normal_used=False, locks=None,
         st["hopt"][str(k)] = int(v)
     for k, v in (sp_used or {}).items():
         st["sp_used"][int(k)] = int(v)
+    if equips:
+        st["flags"]["equips"] = [dict(e) for e in equips]
+    if xyz_mats:
+        st["flags"]["xyz_mats"] = {str(k): [int(x) for x in v]
+                                   for k, v in xyz_mats.items()}
     for lk in locks or ():
         st["locks"].append(dict(lk) if isinstance(lk, dict)
                            else {"kind": str(lk), "source": None})

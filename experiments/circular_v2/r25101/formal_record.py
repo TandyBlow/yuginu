@@ -26,7 +26,8 @@ def step_view(pool, s):
             out[k] = s[k]
     if s.get("costs"):
         out["costs"] = [{"cid": c.get("cid"), "name": _nm(c.get("cid")),
-                         "zone": c.get("zone"), "slot": c.get("slot")}
+                         "zone": c.get("zone"), "slot": c.get("slot"),
+                         "kind": c.get("kind")}
                         for c in s["costs"]]
     return out
 

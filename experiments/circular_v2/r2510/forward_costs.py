@@ -47,8 +47,25 @@ def _pay_one(st, pool, cid, act, src_zone, cost, opts):
         out.append((ns, [{"kind": "pay_lp", "amount": 2000 * cnt}]))
         return out
     if kind == "detach":
-        return []
-    if kind in ("remove_counter", "select_matching"):
+        mats = (st.get("flags") or {}).get("xyz_mats") or {}
+        have = list(mats.get(str(int(cid))) or ())
+        if len(have) < cnt:
+            return []
+        ns = ST.clone(st)
+        take, rest = have[:cnt], have[cnt:]
+        nm = ns["flags"].setdefault("xyz_mats", {})
+        if rest:
+            nm[str(int(cid))] = rest
+        else:
+            nm.pop(str(int(cid)), None)
+        refs = []
+        for mc in take:
+            ns["grave"][int(mc)] += 1
+            refs.append({"cid": int(mc), "zone": "MZONE", "self": False,
+                         "kind": "detach"})
+        out.append((ns, refs))
+        return out
+    if kind == "remove_counter" or kind == "select_matching":
         return []
     if kind == "discard":
         z = "hand"

@@ -205,8 +205,10 @@ def potential_effects(pool, st, opts):
     o = dict(opts)
     o["allow_external"] = True
     out = []
+    pend_keys = set()
     for p in st.get("pending") or ():
         cid = int(p["cid"])
+        pend_keys.add((cid, p.get("eid")))
         act = next((a for a in pool.actions(cid)
                     if a.get("eid") == p.get("eid")), None)
         if act is None:
@@ -214,11 +216,14 @@ def potential_effects(pool, st, opts):
         src = FR._src_zones(st, cid, act)
         if src:
             out.append((cid, act, src[0], "pending"))
-    cards = set(st["hand"]) | set(st["field"]) | set(st["grave"]) | \
-        set(st["banished"]) | set(st["szone"])
+    cards = set(st["hand"]) | set(st["field"]) | set(st["grave"]) |         set(st["banished"]) | set(st["szone"])
     for cid in sorted(cards):
         for act in pool.actions(cid):
-            if act.get("tkind") is not None:
+            if (int(cid), act.get("eid")) in pend_keys:
+                continue
+            if act.get("tkind") == "unsupported_trigger":
+                continue
+            if "@" in str(act.get("eid") or ""):
                 continue
             if not act.get("moves") and not act.get("fusion"):
                 continue
@@ -236,8 +241,10 @@ def potential_effects(pool, st, opts):
                 continue
             if act.get("fusion") and not _fusion_ok(st, pool, act, o):
                 continue
-            status = "window_conditional" if act.get("external") else \
-                "legal_now"
+            if act.get("tkind") is not None or act.get("external"):
+                status = "window_conditional"
+            else:
+                status = "legal_now"
             out.append((int(cid), act, src, status))
     return out
 
@@ -338,9 +345,22 @@ def _effect_row(pool, cid, act, src, legal_keys, st, opts, status=None):
         "unmodeled": list(act.get("unmodeled") or ()),
         "costs": [{"kind": c.get("kind"), "self": bool(c.get("self"))}
                   for c in act.get("costs") or ()],
+        "capacity": _capacity(st, cid, act),
         "conditional": False,
     }
     return row
+
+
+def _capacity(st, cid, act):
+    """Max activations allowed by detach-style material costs; None if n/a."""
+    caps = []
+    for c in act.get("costs") or ():
+        if c.get("kind") == "detach":
+            mats = ((st.get("flags") or {}).get("xyz_mats") or {}).get(
+                str(int(cid))) or []
+            n = max(1, int(c.get("count") or 1))
+            caps.append(len(mats) // n)
+    return min(caps) if caps else None
 
 
 def terminal_profile(pool, st, opts, include_potential=True):
@@ -380,6 +400,7 @@ def terminal_profile(pool, st, opts, include_potential=True):
                 "status": r.get("status"),
                 "requires_opponent_window": r["requires_opponent_window"],
                 "target_count": r["target_count"],
+                "capacity": r.get("capacity"),
                 "conditional": bool(r.get("conditional"))})
     comp = {}
     beh = {}

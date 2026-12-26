@@ -72,6 +72,10 @@ def build_state(template, hand_override=None, hand_extra=None):
     st["flags"]["snapshot"] = True
     if template.get("equips"):
         st["flags"]["equips"] = [dict(e) for e in template["equips"]]
+    if template.get("xyz_mats"):
+        st["flags"]["xyz_mats"] = {
+            str(k): [int(x) for x in v]
+            for k, v in template["xyz_mats"].items()}
     return st
 
 
@@ -108,6 +112,7 @@ def _cache_key(template, mode, presence):
         tuple(sorted((int(k), int(v)) for k, v in
                      (template.get("sp_used") or {}).items())),
         repr(template.get("equips") or []),
+        repr(sorted((template.get("xyz_mats") or {}).items())),
         bool(template.get("normal_used")),
         repr(template.get("locks") or []),
         tuple(sorted((str(k), int(v)) for k, v in

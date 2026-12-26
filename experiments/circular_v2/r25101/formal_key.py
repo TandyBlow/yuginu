@@ -51,6 +51,8 @@ def gameplay_key(st):
     parts.append(tuple(sorted(fl.get("tokens") or [])))
     parts.append(tuple(sorted((int(k), int(v))
                               for k, v in (fl.get("overlay") or {}).items())))
+    parts.append(tuple(sorted((str(k), tuple(int(x) for x in v))
+                              for k, v in (fl.get("xyz_mats") or {}).items())))
     parts.append(int(fl.get("draws", 0)))
     parts.append(int(fl.get("lp_paid", 0)))
     return repr(parts)

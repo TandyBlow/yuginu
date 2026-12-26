@@ -45,7 +45,20 @@ def match_zone(st, zone, cid, flt):
     return filter_match(cid, flt)
 
 
+def prune_overlay(st):
+    mats = (st.get("flags") or {}).get("xyz_mats")
+    if not mats:
+        return st
+    for key in list(mats):
+        if int(st["field"].get(int(key), 0)) > 0:
+            continue
+        for mc in mats.pop(key) or ():
+            st["grave"][int(mc)] += 1
+    return st
+
+
 def prune_equips(st):
+    prune_overlay(st)
     eqs = (st.get("flags") or {}).get("equips")
     if not eqs:
         return st

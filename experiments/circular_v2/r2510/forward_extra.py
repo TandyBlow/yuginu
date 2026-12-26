@@ -165,6 +165,8 @@ def _extra_apply(st, pool, kind, tgt, refs, opts):
             if r.get("cid") is not None:
                 ov[int(r["cid"])] += 1
         ns["flags"]["overlay"] = dict(ov)
+        ns["flags"].setdefault("xyz_mats", {})[str(int(tgt))] = [
+            int(r["cid"]) for r in refs if r.get("cid") is not None]
     else:
         for r in refs:
             cid = r.get("cid")

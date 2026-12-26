@@ -110,6 +110,8 @@ def compile_template(st, hand, extra_used, self_hand_fn=None):
                     if int(v) > 0},
         "equips": [dict(e) for e in
                    ((st.get("flags") or {}).get("equips") or [])],
+        "xyz_mats": {str(k): [int(x) for x in v] for k, v in
+                     ((st.get("flags") or {}).get("xyz_mats") or {}).items()},
         "zones": zones,
         "hand_add": {str(int(k)): int(v) for k, v in sorted(add.items())
                      if int(v) > 0},

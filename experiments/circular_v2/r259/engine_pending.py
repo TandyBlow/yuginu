@@ -14,7 +14,8 @@ def pending(step):
         for m in step.get("materials") or ():
             out.append({"kind": "material", "cid": int(m)})
     for cost in step.get("costs") or ():
-        if cost.get("cid") is not None:
+        if cost.get("cid") is not None and \
+                cost.get("kind") not in ("detach",):
             out.append({"kind": "cost", "cid": int(cost["cid"]),
                         "zone": ZONE.get(str(cost.get("zone") or "").upper())})
     for t in step.get("targets") or ():

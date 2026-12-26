@@ -16,8 +16,8 @@ def apply_moves_full(st, pool, cid, act, src_zone, step, opts, cost_refs):
     step["source_zone"] = src_zone
     if cost_refs:
         step["costs"] = [{"cid": r.get("cid"), "zone": r.get("zone"),
-                          "slot": r.get("slot")} for r in cost_refs
-                         if not r.get("self")]
+                          "slot": r.get("slot"), "kind": r.get("kind")}
+                         for r in cost_refs if not r.get("self")]
     if act.get("fusion"):
         return [(EQ.prune_equips(s), sp)
                 for s, sp in FF.fusion_apply(st, step, pool, cid, act, opts)]
