@@ -1,0 +1,1133 @@
+{
+ "summary": {
+  "strict_base": {
+   "n_vectors": 256,
+   "n_hands": 106,
+   "n_caps": 43,
+   "variant": "base",
+   "n_groups": 12403,
+   "caps": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "effective_terminal_normal_preserved",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_component_cost",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_fusion_field",
+    "lacrima_revive_or_hand_used",
+    "lurrie_self_summon_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_effective_terminal",
+    "no_extra_component_cost",
+    "normal_unused",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "rextremende_summon_mill_used",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used",
+    "two_lvl6_fiends",
+    "two_terminal_types"
+   ],
+   "mean_effective_terminal": 0.3372344007880604,
+   "top": {
+    "expand": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5219330658783785,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_lvl6_fiends": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "enter_requiem": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.4868307012889662,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "extra_summon_used": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.4868307012889662,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_2mat": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_two_negates": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_field": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_equip_seq": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3190920373023581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_negate_two": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3190920373023581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "rextremende_immune": {
+     "max": 0.6639402560455198,
+     "min": 0.0,
+     "mean": 0.20121807267160885,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_two_independent": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "protection_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3433552004686874,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3372344007880604,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_normal_preserved": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.17879432126965017,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "effective_terminal_no_extra_hand_cost": {
+     "max": 0.6484298063245435,
+     "min": 0.0,
+     "mean": 0.23230763341783078,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_terminal_types": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3190920373023581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "no_effective_terminal": {
+     "max": 1.0,
+     "min": 0.14935988620199148,
+     "mean": 0.6627655992119397,
+     "argmax_vec": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "normal_unused": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.27678223635768867,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "next_turn_resource": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.46965430962655474,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   },
+   "seconds": 2.91
+  },
+  "strict_loose": {
+   "n_vectors": 256,
+   "n_hands": 106,
+   "n_caps": 43,
+   "variant": "loose",
+   "n_groups": 12403,
+   "caps": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "effective_terminal_normal_preserved",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_component_cost",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_fusion_field",
+    "lacrima_revive_or_hand_used",
+    "lurrie_self_summon_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_effective_terminal",
+    "no_extra_component_cost",
+    "normal_unused",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "rextremende_summon_mill_used",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used",
+    "two_lvl6_fiends",
+    "two_terminal_types"
+   ],
+   "mean_effective_terminal": 0.3372344007880604,
+   "top": {
+    "expand": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5219330658783785,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_lvl6_fiends": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.33059047273171455,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "enter_requiem": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.4868307012889662,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "extra_summon_used": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.4868307012889662,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_2mat": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3290809035566437,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_two_negates": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3290809035566437,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_field": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.31981936271101574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_equip_seq": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3190920373023581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_negate_two": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3190920373023581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "rextremende_immune": {
+     "max": 0.6639402560455198,
+     "min": 0.0,
+     "mean": 0.20121807267160885,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3290809035566437,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_two_independent": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3290809035566437,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "protection_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3433749392579574,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3372344007880604,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_normal_preserved": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.17879432126965017,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "effective_terminal_no_extra_hand_cost": {
+     "max": 0.6484298063245435,
+     "min": 0.0,
+     "mean": 0.23230763341783078,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_terminal_types": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3283535781479861,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "no_effective_terminal": {
+     "max": 1.0,
+     "min": 0.14935988620199148,
+     "mean": 0.6627655992119397,
+     "argmax_vec": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "normal_unused": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.27678223635768867,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "next_turn_resource": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.46965430962655474,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   },
+   "seconds": 5.46
+  },
+  "cost_only_base": {
+   "n_vectors": 256,
+   "n_hands": 106,
+   "n_caps": 43,
+   "variant": "base",
+   "n_groups": 13898,
+   "caps": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "effective_terminal_normal_preserved",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_component_cost",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_fusion_field",
+    "lacrima_revive_or_hand_used",
+    "lurrie_self_summon_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_effective_terminal",
+    "no_extra_component_cost",
+    "normal_unused",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "rextremende_summon_mill_used",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used",
+    "two_lvl6_fiends",
+    "two_terminal_types"
+   ],
+   "mean_effective_terminal": 0.34813286013429934,
+   "top": {
+    "expand": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5219330658783785,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_lvl6_fiends": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "enter_requiem": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5088711521174515,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "extra_summon_used": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5088711521174515,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_2mat": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_two_negates": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_field": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_equip_seq": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3329496646982256,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_negate_two": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3329496646982256,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "rextremende_immune": {
+     "max": 0.6639402560455198,
+     "min": 0.0,
+     "mean": 0.19567882818294002,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_two_independent": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "protection_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3585706309801705,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.34813286013429934,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_normal_preserved": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.18224451915858164,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "effective_terminal_no_extra_hand_cost": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3481313285229815,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_terminal_types": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3329496646982256,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "no_effective_terminal": {
+     "max": 1.0,
+     "min": 0.14935988620199148,
+     "mean": 0.6518671398657007,
+     "argmax_vec": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "normal_unused": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.27678223635768867,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "next_turn_resource": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.48811753974685723,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   },
+   "seconds": 8.6
+  },
+  "cost_only_loose": {
+   "n_vectors": 256,
+   "n_hands": 106,
+   "n_caps": 43,
+   "variant": "loose",
+   "n_groups": 13898,
+   "caps": [
+    "caesar_1mat",
+    "caesar_2mat",
+    "caesar_field",
+    "caesar_two_negates",
+    "desirae_equip_seq",
+    "desirae_equipped_any",
+    "desirae_field",
+    "desirae_negate_any",
+    "desirae_negate_two",
+    "disruption_any",
+    "disruption_two_independent",
+    "effective_terminal_any",
+    "effective_terminal_no_extra_hand_cost",
+    "effective_terminal_normal_preserved",
+    "engraver_grave_revive_used",
+    "enter_requiem",
+    "expand",
+    "extra_component_cost",
+    "extra_monster_in_grave",
+    "extra_summon_used",
+    "field_ge_1",
+    "grave_usable_resource",
+    "has_zone_action",
+    "lacrima_dump_used",
+    "lacrima_fusion_field",
+    "lacrima_revive_or_hand_used",
+    "lurrie_self_summon_used",
+    "negate_two_at_once",
+    "next_turn_resource",
+    "no_effective_terminal",
+    "no_extra_component_cost",
+    "normal_unused",
+    "protect_effect",
+    "protect_target",
+    "protection_any",
+    "rextremende_equipped",
+    "rextremende_field",
+    "rextremende_immune",
+    "rextremende_summon_mill_used",
+    "seq_grave_fusion_used",
+    "tract_grave_fusion_used",
+    "two_lvl6_fiends",
+    "two_terminal_types"
+   ],
+   "mean_effective_terminal": 0.34819844634297764,
+   "top": {
+    "expand": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5219330658783785,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_lvl6_fiends": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3419604843330173,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "enter_requiem": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5088711521174515,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "extra_summon_used": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.5088711521174515,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_2mat": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3366594350866555,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "caesar_two_negates": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3366594350866555,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_field": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3357671587009581,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_equip_seq": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3329496646982256,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "desirae_negate_two": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3329496646982256,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "rextremende_immune": {
+     "max": 0.6639402560455198,
+     "min": 0.0,
+     "mean": 0.19567882818294002,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3366594350866555,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "disruption_two_independent": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3366594350866555,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "protection_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.36025850820772704,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_any": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.34819844634297764,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "effective_terminal_normal_preserved": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.1823136731905235,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "effective_terminal_no_extra_hand_cost": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3481313285229815,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "two_terminal_types": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.3337763548752447,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    },
+    "no_effective_terminal": {
+     "max": 1.0,
+     "min": 0.14935988620199148,
+     "mean": 0.6518015536570224,
+     "argmax_vec": [
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "normal_unused": {
+     "max": 0.5771236823868411,
+     "min": 0.0,
+     "mean": 0.27678223635768867,
+     "argmax_vec": [
+      3,
+      3,
+      1,
+      2
+     ]
+    },
+    "next_turn_resource": {
+     "max": 0.8506401137980092,
+     "min": 0.0,
+     "mean": 0.48811753974685723,
+     "argmax_vec": [
+      3,
+      3,
+      3,
+      3
+     ]
+    }
+   },
+   "seconds": 11.09
+  }
+ },
+ "seconds": 11.15,
+ "validation": {
+  "brute": 106,
+  "generating_function": 106,
+  "by_total": {
+   "0": 1,
+   "1": 4,
+   "2": 10,
+   "3": 20,
+   "4": 31,
+   "5": 40
+  },
+  "n_vectors": 256,
+  "weight_sum_ok": true,
+  "c40_5": 658008,
+  "total_weight_min": 658008,
+  "total_weight_max": 658008
+ },
+ "definitions": {
+  "effective_terminal_any": "caesar_2mat OR desirae_negate_two OR rextremende_immune",
+  "no_effective_terminal": "complement within model-reachable routes for (X,H)",
+  "P_model": "discovered virtual-route templates (upper model reachability)",
+  "P_verified": "routes with real-ocgcore evidence verified (lower bound; monotone deck assumption)",
+  "P_dead": "mass with hand solver EXHAUSTED_COMPLETE and no feasible template reaching cap"
+ }
+}

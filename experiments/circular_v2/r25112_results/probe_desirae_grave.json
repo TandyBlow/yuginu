@@ -1,0 +1,443 @@
+{
+ "insufficient_grave_resource": {
+  "route_id": "r25102-f5e1731b8585",
+  "trace": [
+   {
+    "prompt": "SELECT_PLACE",
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/0"
+   },
+   {
+    "prompt": "SELECT_OPTION",
+    "labels": [
+     "option:1568720992",
+     "option:1568720993"
+    ],
+    "choice": "option:1568720993"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c82135803@p0:4:0",
+     "select:c49867899@p0:4:5"
+    ],
+    "choice": "select:c82135803@p0:4:0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c14558127@p1:4:0"
+    ],
+    "choice": "select:c14558127@p1:4:0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "labels": [
+     "place:0/4/0",
+     "place:0/4/1",
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4"
+    ],
+    "choice": "place:0/4/0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   }
+  ],
+  "grave_trigger_offered": false,
+  "grave_trigger_used": false,
+  "replay_ok": true,
+  "enemy_controller_offered": true,
+  "events": [
+   {
+    "kind": "move",
+    "code": 98045062,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_activate",
+    "code": 98045062,
+    "desc_code": 0,
+    "controller": 0,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 82135803,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 14558127,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_solved",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 98045062,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_end",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   }
+  ],
+  "self_mzone": [
+   {
+    "code": 49867899,
+    "disabled": false,
+    "overlays": [],
+    "position": 1
+   },
+   {
+    "code": 14558127,
+    "disabled": false,
+    "overlays": [],
+    "position": 1
+   }
+  ],
+  "opp_mzone": [],
+  "self_zone": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [
+    49867899,
+    14558127
+   ],
+   "szone": [],
+   "grave": [
+    98045062,
+    98567237,
+    82135803
+   ],
+   "removed": []
+  },
+  "opp_zone": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [],
+   "szone": [],
+   "grave": [],
+   "removed": []
+  },
+  "core_errors": []
+ },
+ "sufficient_grave_resource": {
+  "route_id": "r25102-25113c4cdb86",
+  "trace": [
+   {
+    "prompt": "SELECT_PLACE",
+    "labels": [
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ],
+    "choice": "place:0/8/1"
+   },
+   {
+    "prompt": "SELECT_OPTION",
+    "labels": [
+     "option:1568720992",
+     "option:1568720993"
+    ],
+    "choice": "option:1568720993"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c82135803@p0:4:0"
+    ],
+    "choice": "select:c82135803@p0:4:0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c14558127@p1:4:0"
+    ],
+    "choice": "select:c14558127@p1:4:0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "labels": [
+     "place:0/4/0",
+     "place:0/4/1",
+     "place:0/4/2",
+     "place:0/4/3",
+     "place:0/4/4"
+    ],
+    "choice": "place:0/4/0"
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "choice": "yes:c82135803"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c49867899@p0:16:2"
+    ],
+    "choice": "select:c49867899@p0:16:2"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "labels": [
+     "select:c14558127@p0:4:0"
+    ],
+    "choice": "select:c14558127@p0:4:0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   }
+  ],
+  "grave_trigger_offered": true,
+  "grave_trigger_used": true,
+  "replay_ok": true,
+  "enemy_controller_offered": true,
+  "events": [
+   {
+    "kind": "move",
+    "code": 98045062,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_activate",
+    "code": 98045062,
+    "desc_code": 0,
+    "controller": 0,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 82135803,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 49867899,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 14558127,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_solved",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 98045062,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_end",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_activate",
+    "code": 82135803,
+    "desc_code": 82135803,
+    "controller": 0,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 49867899,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "move",
+    "code": 14558127,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_solved",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   },
+   {
+    "kind": "chain_end",
+    "code": null,
+    "desc_code": null,
+    "controller": null,
+    "value": null
+   }
+  ],
+  "self_mzone": [],
+  "opp_mzone": [],
+  "self_zone": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [],
+   "szone": [],
+   "grave": [
+    98045062,
+    98567237,
+    82135803
+   ],
+   "removed": []
+  },
+  "opp_zone": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [],
+   "szone": [],
+   "grave": [
+    14558127
+   ],
+   "removed": []
+  },
+  "core_errors": []
+ },
+ "summary": {
+  "insufficient_offered": false,
+  "insufficient_used": false,
+  "sufficient_offered": true,
+  "sufficient_used": true,
+  "sufficient_events": [
+   "move",
+   "chain_activate",
+   "move",
+   "move",
+   "move",
+   "chain_solved",
+   "move",
+   "chain_end",
+   "chain_activate",
+   "move",
+   "move",
+   "chain_solved",
+   "chain_end"
+  ],
+  "sufficient_self_szone_after": [],
+  "sufficient_opp_mzone_after": []
+ }
+}

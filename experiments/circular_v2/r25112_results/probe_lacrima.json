@@ -1,0 +1,202 @@
+{
+ "trigger_revive": {
+  "mode": "revive",
+  "route_id": "r25102-4f32df385a71",
+  "replay_ok": true,
+  "reason": null,
+  "engraver_in_hand": false,
+  "engraver_on_field": true,
+  "lacrima_on_field": true,
+  "final_self": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [
+    60764609,
+    46640168
+   ],
+   "szone": [],
+   "grave": [
+    2463794
+   ],
+   "removed": [
+    98567237
+   ]
+  },
+  "core_errors": []
+ },
+ "trigger_to_hand": {
+  "mode": "to_hand",
+  "route_id": "r25102-4f32df385a71",
+  "replay_ok": true,
+  "reason": null,
+  "engraver_in_hand": true,
+  "engraver_on_field": false,
+  "lacrima_on_field": true,
+  "final_self": {
+   "hand": [
+    60764609,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [
+    46640168
+   ],
+   "szone": [],
+   "grave": [
+    2463794
+   ],
+   "removed": [
+    98567237
+   ]
+  },
+  "core_errors": []
+ },
+ "static_opp_atk_minus_600": {
+  "route_id": "r25102-a5657eecb27d",
+  "replay_ok": true,
+  "opp_atk_before": 3000,
+  "opp_atk_after": 2400,
+  "own_atk_after": 2400,
+  "delta": -600,
+  "core_errors": []
+ },
+ "grave_burn_recycle": {
+  "route_id": "r25102-a5657eecb27d",
+  "trace": [
+   {
+    "prompt": "SELECT_PLACE",
+    "choice": "place:0/8/0",
+    "labels": [
+     "place:0/8/0",
+     "place:0/8/1",
+     "place:0/8/2",
+     "place:0/8/3",
+     "place:0/8/4"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_EFFECTYN",
+    "choice": "yes:c46640168"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "choice": "select:c2463794@p0:16:1",
+    "labels": [
+     "select:c2463794@p0:16:1",
+     "select:c60764609@p0:16:0"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   }
+  ],
+  "replay_ok": true,
+  "lp_before": [
+   8000,
+   8000
+  ],
+  "grave_before": [
+   60764609,
+   2463794
+  ],
+  "dark_hole_offered": true,
+  "trigger_offered": true,
+  "return_target_labels": [
+   "select:c2463794@p0:16:1",
+   "select:c60764609@p0:16:0"
+  ],
+  "return_target": "select:c2463794@p0:16:1",
+  "lp_after": [
+   8000,
+   6800
+  ],
+  "final_self": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [],
+   "szone": [],
+   "grave": [
+    60764609,
+    53129443,
+    46640168
+   ],
+   "removed": [
+    98567237
+   ]
+  },
+  "final_opp": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [],
+   "szone": [],
+   "grave": [
+    89631139
+   ],
+   "removed": []
+  },
+  "core_errors": []
+ },
+ "summary": {
+  "revive_field": true,
+  "to_hand": true,
+  "opp_atk_before": 3000,
+  "opp_atk_after": 2400,
+  "atk_delta": -600,
+  "burn_delta": -1200,
+  "recycle_target": "select:c2463794@p0:16:1",
+  "lacrima_in_grave_after": true
+ }
+}

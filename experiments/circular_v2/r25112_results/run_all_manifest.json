@@ -1,0 +1,74 @@
+{
+ "tag": "main",
+ "filler": "A",
+ "seconds": 54.58,
+ "stages": [
+  {
+   "stage": "identity",
+   "seconds": 0.1
+  },
+  {
+   "stage": "route_lib_strict",
+   "seconds": 0.68
+  },
+  {
+   "stage": "route_lib_cost_only",
+   "seconds": 0.7
+  },
+  {
+   "stage": "verify",
+   "seconds": 1.12
+  },
+  {
+   "stage": "enumerate_counts",
+   "seconds": 11.19
+  },
+  {
+   "stage": "probe_caesar",
+   "seconds": 0.86
+  },
+  {
+   "stage": "probe_desirae",
+   "seconds": 0.56
+  },
+  {
+   "stage": "probe_desirae_grave",
+   "seconds": 0.29
+  },
+  {
+   "stage": "probe_rex",
+   "seconds": 0.82
+  },
+  {
+   "stage": "probe_lacrima",
+   "seconds": 0.53
+  },
+  {
+   "stage": "budget",
+   "seconds": 0.48
+  },
+  {
+   "stage": "copy_analysis",
+   "seconds": 6.26
+  },
+  {
+   "stage": "replacement",
+   "seconds": 6.8
+  },
+  {
+   "stage": "bounds",
+   "seconds": 1.65
+  },
+  {
+   "stage": "filler_check",
+   "seconds": 22.56
+  }
+ ],
+ "commands": [
+  "python -m experiments.circular_v2.r25112.run_all",
+  "python -m experiments.circular_v2.r25112.enumerate_counts",
+  "python -m experiments.circular_v2.r25112.verify",
+  "python -m experiments.circular_v2.r25112.explain --counts 1,1,1,1"
+ ],
+ "force": false
+}

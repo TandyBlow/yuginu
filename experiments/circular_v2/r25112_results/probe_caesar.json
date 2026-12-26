@@ -1,0 +1,729 @@
+{
+ "route_id": "r25102-98257fb5ab17",
+ "negate_sequence": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "ev0": 50,
+    "chain_offers": [
+     {
+      "prompt": "SELECT_CHAIN",
+      "caesar_offered": true,
+      "labels": [
+       "chain:0:c79559912:d1272958592:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "caesar_offered": false,
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "caesar_used": true,
+    "detached": [
+     "select:c60764609@p0:132:0",
+     "select:c60764609@p0:132:0"
+    ],
+    "events": [
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_activate",
+      "code": 83764718,
+      "desc_code": 0,
+      "controller": 1,
+      "value": null
+     },
+     {
+      "kind": "chain_activate",
+      "code": 79559912,
+      "desc_code": 79559912,
+      "controller": 0,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 60764609,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_negated",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_solved",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_end",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     }
+    ],
+    "negated": true
+   },
+   {
+    "attempt": 2,
+    "ev0": 58,
+    "chain_offers": [
+     {
+      "prompt": "SELECT_CHAIN",
+      "caesar_offered": true,
+      "labels": [
+       "chain:0:c79559912:d1272958592:4:0",
+       "no_chain"
+      ]
+     },
+     {
+      "prompt": "SELECT_CHAIN",
+      "caesar_offered": false,
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "caesar_used": true,
+    "detached": [
+     "select:c60764609@p0:132:0"
+    ],
+    "events": [
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_activate",
+      "code": 83764718,
+      "desc_code": 0,
+      "controller": 1,
+      "value": null
+     },
+     {
+      "kind": "chain_activate",
+      "code": 79559912,
+      "desc_code": 79559912,
+      "controller": 0,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 60764609,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_negated",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_solved",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_end",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     }
+    ],
+    "negated": true
+   },
+   {
+    "attempt": 3,
+    "ev0": 66,
+    "chain_offers": [
+     {
+      "prompt": "SELECT_CHAIN",
+      "caesar_offered": false,
+      "labels": [
+       "no_chain"
+      ]
+     }
+    ],
+    "caesar_used": false,
+    "detached": null,
+    "events": [
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_activate",
+      "code": 83764718,
+      "desc_code": 0,
+      "controller": 1,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 60764609,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "spsummoning",
+      "code": 60764609,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "spsummoned",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_solved",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "move",
+      "code": 83764718,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     },
+     {
+      "kind": "chain_end",
+      "code": null,
+      "desc_code": null,
+      "controller": null,
+      "value": null
+     }
+    ],
+    "negated": false
+   }
+  ],
+  "trace": [
+   {
+    "prompt": "SELECT_IDLECMD",
+    "self": true,
+    "labels": [
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "to_ep"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "self": false,
+    "labels": [
+     "sset:c83764718:2:0",
+     "sset:c83764718:2:1",
+     "sset:c83764718:2:2",
+     "activate:c83764718:2:0:d0",
+     "activate:c83764718:2:1:d0",
+     "activate:c83764718:2:2:d0",
+     "to_bp",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c83764718:2:0:d0"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "self": false,
+    "labels": [
+     "place:1/8/0",
+     "place:1/8/1",
+     "place:1/8/2",
+     "place:1/8/3",
+     "place:1/8/4"
+    ],
+    "choice": "place:1/8/0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "self": false,
+    "labels": [
+     "select:c97651498@p0:16:1"
+    ],
+    "choice": "select:c97651498@p0:16:1"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c79559912:d1272958592:4:0",
+     "no_chain"
+    ],
+    "choice": "chain:0:c79559912:d1272958592:4:0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c60764609@p0:132:0",
+     "select:c60764609@p0:132:0"
+    ],
+    "choice": "select:c60764609@p0:132:0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "self": false,
+    "labels": [
+     "sset:c83764718:2:0",
+     "sset:c83764718:2:1",
+     "activate:c83764718:2:0:d0",
+     "activate:c83764718:2:1:d0",
+     "to_bp",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c83764718:2:0:d0"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "self": false,
+    "labels": [
+     "place:1/8/0",
+     "place:1/8/1",
+     "place:1/8/2",
+     "place:1/8/3",
+     "place:1/8/4"
+    ],
+    "choice": "place:1/8/0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "self": false,
+    "labels": [
+     "select:c60764609@p0:16:2",
+     "select:c97651498@p0:16:1"
+    ],
+    "choice": "select:c60764609@p0:16:2"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "chain:0:c79559912:d1272958592:4:0",
+     "no_chain"
+    ],
+    "choice": "chain:0:c79559912:d1272958592:4:0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "self": true,
+    "labels": [
+     "select:c60764609@p0:132:0"
+    ],
+    "choice": "select:c60764609@p0:132:0"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "self": false,
+    "labels": [
+     "sset:c83764718:2:0",
+     "activate:c83764718:2:0:d0",
+     "to_bp",
+     "to_ep",
+     "shuffle_hand"
+    ],
+    "choice": "activate:c83764718:2:0:d0"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "self": false,
+    "labels": [
+     "place:1/8/0",
+     "place:1/8/1",
+     "place:1/8/2",
+     "place:1/8/3",
+     "place:1/8/4"
+    ],
+    "choice": "place:1/8/0"
+   },
+   {
+    "prompt": "SELECT_CARD",
+    "self": false,
+    "labels": [
+     "select:c60764609@p0:16:3",
+     "select:c60764609@p0:16:2",
+     "select:c97651498@p0:16:1"
+    ],
+    "choice": "select:c60764609@p0:16:3"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "self": false,
+    "labels": [
+     "place:1/4/0",
+     "place:1/4/1",
+     "place:1/4/2",
+     "place:1/4/3",
+     "place:1/4/4"
+    ],
+    "choice": "place:1/4/0"
+   },
+   {
+    "prompt": "SELECT_POSITION",
+    "self": false,
+    "labels": [
+     "position:1",
+     "position:4"
+    ],
+    "choice": "position:1"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "labels": [
+     "no_chain"
+    ],
+    "choice": "no_chain"
+   }
+  ],
+  "overlay_counts": [
+   2,
+   1,
+   0,
+   0
+  ],
+  "replay_ok": true,
+  "overlays_after_summon": [
+   60764609,
+   60764609
+  ],
+  "stopped": "third_reborn_resolved",
+  "final_overlays": [],
+  "final_zones": {
+   "hand": [
+    89631139,
+    89631139,
+    89631139,
+    89631139
+   ],
+   "mzone": [
+    79559912
+   ],
+   "szone": [],
+   "grave": [
+    98567237,
+    60764609,
+    97651498
+   ],
+   "removed": []
+  },
+  "core_errors": []
+ },
+ "dark_hole": {
+  "trace": [
+   {
+    "prompt": "SELECT_IDLECMD",
+    "choice": "to_ep"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "choice": "no_chain",
+    "labels": [
+     "no_chain"
+    ]
+   },
+   {
+    "prompt": "SELECT_IDLECMD",
+    "choice": "activate:c53129443:2:0:d0"
+   },
+   {
+    "prompt": "SELECT_PLACE",
+    "self": false,
+    "choice": "place:1/8/0",
+    "labels": [
+     "place:1/8/0",
+     "place:1/8/1",
+     "place:1/8/2",
+     "place:1/8/3",
+     "place:1/8/4"
+    ]
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": false,
+    "choice": "no_chain"
+   },
+   {
+    "prompt": "SELECT_CHAIN",
+    "self": true,
+    "choice": "no_chain"
+   }
+  ],
+  "replay_ok": true,
+  "stopped": "hole_resolved",
+  "hole": {
+   "ev0": 50,
+   "chain_offers": [
+    {
+     "self": true,
+     "prompt": "SELECT_CHAIN",
+     "caesar_offered": false,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "self": false,
+     "prompt": "SELECT_CHAIN",
+     "caesar_offered": false,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "self": false,
+     "prompt": "SELECT_CHAIN",
+     "caesar_offered": false,
+     "labels": [
+      "no_chain"
+     ]
+    },
+    {
+     "self": true,
+     "prompt": "SELECT_CHAIN",
+     "caesar_offered": false,
+     "labels": [
+      "no_chain"
+     ]
+    }
+   ],
+   "events": [
+    {
+     "kind": "move",
+     "code": 53129443,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "chain_activate",
+     "code": 53129443,
+     "desc_code": 0,
+     "controller": 1,
+     "value": null
+    },
+    {
+     "kind": "move",
+     "code": 79559912,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "move",
+     "code": 60764609,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "move",
+     "code": 60764609,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "chain_solved",
+     "code": null,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "move",
+     "code": 53129443,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    },
+    {
+     "kind": "chain_end",
+     "code": null,
+     "desc_code": null,
+     "controller": null,
+     "value": null
+    }
+   ]
+  },
+  "error": "NameError:name '_caesar_overlays' is not defined"
+ },
+ "summary": {
+  "attempts": 3,
+  "negated_flags": [
+   true,
+   true,
+   false
+  ],
+  "offered_flags": [
+   true,
+   true,
+   false
+  ],
+  "overlay_counts": [
+   2,
+   1,
+   0,
+   0
+  ],
+  "dark_hole_caesar_offered": false,
+  "caesar_destroyed_by_dark_hole": true
+ }
+}
