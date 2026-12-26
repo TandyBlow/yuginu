@@ -1,0 +1,983 @@
+{
+ "experiment": "D_joint_engine",
+ "seed": 259,
+ "pool": "mixed_500",
+ "pool_discovery": {
+  "discover": {
+   "pool": "mixed_500",
+   "starts": 32,
+   "plans_checked": 78,
+   "n_candidates": 47,
+   "n_skipped_starter": 6,
+   "n_tried": 32,
+   "n_verified": 9,
+   "n_failed": 23,
+   "elapsed_s": 75.4
+  },
+  "extra": [
+   {
+    "target": 77894049,
+    "kind": "xyz",
+    "material_sets": 3,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   }
+  ],
+  "extra_attempts": 0
+ },
+ "n_tactics": 9,
+ "composed_verified": [
+  {
+   "a": "t259-196558706a43",
+   "b": "t259-7663470f2a31",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 98567237,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": true,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": false,
+     "c9": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 9
+  },
+  {
+   "a": "t259-5e66958731f3",
+   "b": "t259-7663470f2a31",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 98567237,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": true,
+     "c9": true,
+     "c10": false,
+     "c11": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 11
+  },
+  {
+   "a": "t259-7663470f2a31",
+   "b": "t259-dd3e8285119a",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 27780618,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": true,
+     "c5": false,
+     "c6": false,
+     "c7": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 7
+  },
+  {
+   "a": "t259-95a20996c70e",
+   "b": "t259-7663470f2a31",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 98567237,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": true,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": false,
+     "c9": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 9
+  },
+  {
+   "a": "t259-97c3159d29e1",
+   "b": "t259-7663470f2a31",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 98567237,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": true,
+     "c5": true,
+     "c6": false,
+     "c7": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 7
+  },
+  {
+   "a": "t259-a49f9e9f74b4",
+   "b": "t259-7663470f2a31",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    27780618,
+    98567237
+   ],
+   "kinds": [
+    "B_cost_use",
+    "C_event",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 98567237,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": true,
+     "c9": true,
+     "c10": false,
+     "c11": true
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 11
+  },
+  {
+   "a": "t259-196558706a43",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": true,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": false,
+     "c9": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 9
+  },
+  {
+   "a": "t259-5e66958731f3",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": true,
+     "c9": true,
+     "c10": false,
+     "c11": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 11
+  },
+  {
+   "a": "t259-95a20996c70e",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": false,
+     "c4": true,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": false,
+     "c9": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 9
+  },
+  {
+   "a": "t259-97c3159d29e1",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": true,
+     "c5": true,
+     "c6": false,
+     "c7": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 7
+  },
+  {
+   "a": "t259-a49f9e9f74b4",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": true,
+     "c3": true,
+     "c4": false,
+     "c5": true,
+     "c6": true,
+     "c7": true,
+     "c8": true,
+     "c9": true,
+     "c10": false,
+     "c11": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 11
+  },
+  {
+   "a": "t259-dd3e8285119a",
+   "b": "t259-8be3b7dd19fc",
+   "kind": "same_hand",
+   "order": [
+    0,
+    1
+   ],
+   "hand": [
+    572850,
+    27780618,
+    64612053
+   ],
+   "kinds": [
+    "C_event",
+    "D_identity",
+    "G_lock_ok"
+   ],
+   "evidence": "S5",
+   "counterfactual": {
+    "confirmed": true,
+    "twin": 549481,
+    "replaced": 572850,
+    "cf_ok": false,
+    "cf_mismatch": "plan_step_not_offered",
+    "cf_checks": {
+     "c1": true,
+     "c2": false,
+     "c3": true,
+     "c4": true,
+     "c5": true,
+     "c6": false,
+     "c7": false
+    }
+   },
+   "checks_all_true": true,
+   "checks_n": 7
+  }
+ ],
+ "composed_failed": 0,
+ "composed_skipped": 15,
+ "verified_by_kind": {
+  "same_hand": 12
+ },
+ "triples_found": [],
+ "n_triples_checked": 84,
+ "foolish_loop": {
+  "n_verified": 4,
+  "loops": [
+   {
+    "id": "t259-720fef259535",
+    "evidence": "S4",
+    "steps": [
+     [
+      "activate",
+      81439173,
+      "e1"
+     ],
+     [
+      "trigger",
+      30328508,
+      "e2"
+     ],
+     [
+      "trigger",
+      4939890,
+      "e2"
+     ]
+    ],
+    "outcomes": [
+     [
+      "send_to_grave",
+      30328508
+     ],
+     [
+      "send_to_grave",
+      4939890
+     ],
+     [
+      "search",
+      30328508
+     ]
+    ],
+    "engine_ok": true,
+    "pattern": "A(81439173)->B(30328508)->A(searches 30328508 back)"
+   },
+   {
+    "id": "t259-b34be22c9e01",
+    "evidence": "S4",
+    "steps": [
+     [
+      "activate",
+      81439173,
+      "e1"
+     ],
+     [
+      "trigger",
+      4939890,
+      "e2"
+     ],
+     [
+      "normal_summon",
+      30328508,
+      null
+     ]
+    ],
+    "outcomes": [
+     [
+      "send_to_grave",
+      4939890
+     ],
+     [
+      "search",
+      30328508
+     ],
+     [
+      "normal_summon",
+      30328508
+     ]
+    ],
+    "engine_ok": true,
+    "pattern": "A(81439173)->B(30328508)->A(searches 30328508 back)"
+   },
+   {
+    "id": "t259-e40f9f49c845",
+    "evidence": "S4",
+    "steps": [
+     [
+      "activate",
+      81439173,
+      "e1"
+     ],
+     [
+      "trigger",
+      30328508,
+      "e2"
+     ],
+     [
+      "trigger",
+      4939890,
+      "e2"
+     ],
+     [
+      "normal_summon",
+      30328508,
+      null
+     ]
+    ],
+    "outcomes": [
+     [
+      "send_to_grave",
+      30328508
+     ],
+     [
+      "send_to_grave",
+      4939890
+     ],
+     [
+      "search",
+      30328508
+     ],
+     [
+      "normal_summon",
+      30328508
+     ]
+    ],
+    "engine_ok": true,
+    "pattern": "A(81439173)->B(30328508)->A(searches 30328508 back)"
+   }
+  ]
+ },
+ "shared_material_extra": {
+  "ok": true,
+  "targets": [
+   {
+    "target": 85692042,
+    "kind": "xyz",
+    "material_sets": 45,
+    "attempts": 5,
+    "ok": 5,
+    "fail": 0
+   }
+  ],
+  "n_attempts": 5,
+  "verified": [
+   {
+    "target": 85692042,
+    "target_name": "块斩机 算子达朗贝尔",
+    "materials": [
+     17946349,
+     27182739
+    ],
+    "hand": [
+     17946349,
+     27182739
+    ],
+    "steps": [
+     [
+      "normal_summon",
+      null,
+      null
+     ],
+     [
+      "activate",
+      null,
+      null
+     ],
+     [
+      "xyz_summon",
+      85692042,
+      [
+       17946349,
+       27182739
+      ]
+     ]
+    ],
+    "engine_ok": true,
+    "checks": {
+     "target_field": true
+    }
+   },
+   {
+    "target": 85692042,
+    "target_name": "块斩机 算子达朗贝尔",
+    "materials": [
+     16360142,
+     3723262
+    ],
+    "hand": [
+     3723262,
+     16360142
+    ],
+    "steps": [
+     [
+      "normal_summon",
+      null,
+      null
+     ],
+     [
+      "activate",
+      null,
+      null
+     ],
+     [
+      "xyz_summon",
+      85692042,
+      [
+       16360142,
+       3723262
+      ]
+     ]
+    ],
+    "engine_ok": true,
+    "checks": {
+     "target_field": true
+    }
+   },
+   {
+    "target": 85692042,
+    "target_name": "块斩机 算子达朗贝尔",
+    "materials": [
+     16360142,
+     27182739
+    ],
+    "hand": [
+     16360142,
+     27182739
+    ],
+    "steps": [
+     [
+      "normal_summon",
+      null,
+      null
+     ],
+     [
+      "activate",
+      null,
+      null
+     ],
+     [
+      "xyz_summon",
+      85692042,
+      [
+       16360142,
+       27182739
+      ]
+     ]
+    ],
+    "engine_ok": true,
+    "checks": {
+     "target_field": true
+    }
+   },
+   {
+    "target": 85692042,
+    "target_name": "块斩机 算子达朗贝尔",
+    "materials": [
+     3723262,
+     27182739
+    ],
+    "hand": [
+     3723262,
+     27182739
+    ],
+    "steps": [
+     [
+      "normal_summon",
+      null,
+      null
+     ],
+     [
+      "activate",
+      null,
+      null
+     ],
+     [
+      "xyz_summon",
+      85692042,
+      [
+       3723262,
+       27182739
+      ]
+     ]
+    ],
+    "engine_ok": true,
+    "checks": {
+     "target_field": true
+    }
+   },
+   {
+    "target": 85692042,
+    "target_name": "块斩机 算子达朗贝尔",
+    "materials": [
+     20455229,
+     27182739
+    ],
+    "hand": [
+     20455229,
+     27182739
+    ],
+    "steps": [
+     [
+      "normal_summon",
+      null,
+      null
+     ],
+     [
+      "activate",
+      null,
+      null
+     ],
+     [
+      "xyz_summon",
+      85692042,
+      [
+       20455229,
+       27182739
+      ]
+     ]
+    ],
+    "engine_ok": true,
+    "checks": {
+     "target_field": true
+    }
+   }
+  ]
+ },
+ "relay_probe": {
+  "engine_verification": true,
+  "checks": {
+   "a_negated": true,
+   "a_card_sent_to_grave": true,
+   "b_activated": true,
+   "b_summoned": true,
+   "b_sent_cost": true
+  },
+  "trace_n": 24,
+  "events_brief": [
+   {
+    "kind": "move",
+    "code": 32807846,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 0
+   },
+   {
+    "kind": "chain_activate",
+    "code": 32807846,
+    "controller": 0,
+    "desc_code": 0
+   },
+   {
+    "kind": "pos_change",
+    "code": 41420027
+   },
+   {
+    "kind": "chain_activate",
+    "code": 41420027,
+    "controller": 1,
+    "desc_code": 0
+   },
+   {
+    "kind": "pay_lp",
+    "player": 1,
+    "amount": 4000
+   },
+   {
+    "kind": "chain_negated"
+   },
+   {
+    "kind": "move",
+    "code": 32807846,
+    "from": {
+     "player": 0,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 65
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "move",
+    "code": 41420027,
+    "from": {
+     "player": 1,
+     "location": 8,
+     "sequence": 0,
+     "position": 5
+    },
+    "to": {
+     "player": 1,
+     "location": 16,
+     "sequence": 0,
+     "position": 5
+    },
+    "reason": 1024
+   },
+   {
+    "kind": "chain_end"
+   },
+   {
+    "kind": "chain_activate",
+    "code": 36521307,
+    "controller": 0,
+    "desc_code": 36521307
+   },
+   {
+    "kind": "move",
+    "code": 16360142,
+    "from": {
+     "player": 0,
+     "location": 1,
+     "sequence": 34,
+     "position": 8
+    },
+    "to": {
+     "player": 0,
+     "location": 16,
+     "sequence": 1,
+     "position": 5
+    },
+    "reason": 128
+   },
+   {
+    "kind": "move",
+    "code": 36521307,
+    "from": {
+     "player": 0,
+     "location": 2,
+     "sequence": 0,
+     "position": 10
+    },
+    "to": {
+     "player": 0,
+     "location": 4,
+     "sequence": 0,
+     "position": 1
+    },
+    "reason": 2048
+   },
+   {
+    "kind": "spsummoning",
+    "code": 36521307
+   },
+   {
+    "kind": "spsummoned"
+   },
+   {
+    "kind": "chain_solved"
+   },
+   {
+    "kind": "chain_end"
+   }
+  ],
+  "preloaded": "opp 神之宣告 set on field"
+ },
+ "elapsed_s": 84.01
+}

@@ -1,0 +1,64 @@
+[
+ {
+  "id": "d1_witch_route",
+  "starter": 36458063,
+  "slots": {
+   "H": [
+    {
+     "k": "named",
+     "cid": 36458063,
+     "zone": "HAND",
+     "source_cid": 36458063
+    },
+    {
+     "k": "named",
+     "cid": 78700060,
+     "zone": "HAND",
+     "source_cid": 78700060
+    },
+    {
+     "k": "named",
+     "cid": 7672244,
+     "zone": "HAND",
+     "source_cid": 7672244
+    },
+    {
+     "k": "named",
+     "cid": 423585,
+     "zone": "HAND",
+     "source_cid": 423585
+    }
+   ],
+   "D": [],
+   "E": []
+  },
+  "slots_info": {
+   "required_main": {
+    "36458063": 1,
+    "78700060": 1,
+    "7672244": 1,
+    "423585": 1
+   },
+   "required_extra": {}
+  },
+  "plan": {
+   "steps": [],
+   "outcomes": [],
+   "hand_init": [
+    36458063,
+    78700060,
+    7672244,
+    423585
+   ]
+  },
+  "evidence": "S4_preloaded",
+  "P": {
+   "opponent_play_required": true,
+   "external": [
+    {
+     "kind": "preloaded_opponent_negator_trap"
+    }
+   ]
+  }
+ }
+]

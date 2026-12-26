@@ -1,0 +1,1890 @@
+{
+ "experiment": "A_known_cold_rediscovery",
+ "seed": 259,
+ "cases": [
+  {
+   "case": "foolish_gy",
+   "target": 81439173,
+   "note": null,
+   "target_name": "愚蠢的埋葬",
+   "pool_size": {
+    "pool": "case_foolish_gy",
+    "main": 7,
+    "extra": 2,
+    "proc_kinds": {
+     "fusion": 2
+    },
+    "n_immediate_actions": 3,
+    "n_hand_self_special": 1,
+    "n_normal_summonable": 3,
+    "n_gy_triggers": 3,
+    "n_search_actions": 1,
+    "n_events": 5,
+    "n_ops": 9
+   },
+   "stats": {
+    "pool": "case_foolish_gy",
+    "starts": 2,
+    "plans_checked": 4,
+    "n_candidates": 4,
+    "n_skipped_starter": 0,
+    "n_tried": 4,
+    "n_verified": 4,
+    "n_failed": 0,
+    "elapsed_s": 2.22
+   },
+   "n_verified": 4,
+   "n_expected_matches": 4,
+   "rediscovered": true,
+   "matches": [
+    {
+     "id": "t259-720fef259535",
+     "evidence": "S4",
+     "starter": 81439173,
+     "matched_expected": [
+      4939890,
+      30328508
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       30328508,
+       "e2"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ]
+     ],
+     "hand": [
+      81439173
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-844887b94d31",
+     "evidence": "S4",
+     "starter": 81439173,
+     "matched_expected": [
+      4939890,
+      30328508
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ]
+     ],
+     "hand": [
+      81439173
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-b34be22c9e01",
+     "evidence": "S4",
+     "starter": 81439173,
+     "matched_expected": [
+      4939890,
+      30328508
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ],
+      [
+       "normal_summon",
+       30328508,
+       null
+      ]
+     ],
+     "hand": [
+      81439173
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-e40f9f49c845",
+     "evidence": "S4",
+     "starter": 81439173,
+     "matched_expected": [
+      4939890,
+      30328508
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       30328508,
+       "e2"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ],
+      [
+       "normal_summon",
+       30328508,
+       null
+      ]
+     ],
+     "hand": [
+      81439173
+     ],
+     "external": []
+    }
+   ],
+   "verified_summary": [
+    {
+     "id": "t259-720fef259535",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       30328508,
+       "e2"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-844887b94d31",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-b34be22c9e01",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ],
+      [
+       "normal_summon",
+       30328508,
+       null
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-e40f9f49c845",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "trigger",
+       30328508,
+       "e2"
+      ],
+      [
+       "trigger",
+       4939890,
+       "e2"
+      ],
+      [
+       "normal_summon",
+       30328508,
+       null
+      ]
+     ],
+     "external": []
+    }
+   ],
+   "elapsed_s": 2.36,
+   "answer_label_used": false
+  },
+  {
+   "case": "rescue_ace",
+   "target": 37617348,
+   "note": null,
+   "target_name": "救援ACE队 消防栓",
+   "pool_size": {
+    "pool": "case_rescue_ace",
+    "main": 8,
+    "extra": 2,
+    "proc_kinds": {
+     "fusion": 2
+    },
+    "n_immediate_actions": 5,
+    "n_hand_self_special": 2,
+    "n_normal_summonable": 3,
+    "n_gy_triggers": 1,
+    "n_search_actions": 1,
+    "n_events": 7,
+    "n_ops": 11
+   },
+   "stats": {
+    "pool": "case_rescue_ace",
+    "starts": 3,
+    "plans_checked": 19,
+    "n_candidates": 11,
+    "n_skipped_starter": 7,
+    "n_tried": 11,
+    "n_verified": 7,
+    "n_failed": 4,
+    "elapsed_s": 2.29
+   },
+   "n_verified": 7,
+   "n_expected_matches": 7,
+   "rediscovered": true,
+   "matches": [
+    {
+     "id": "t259-0410f14c5eff",
+     "evidence": "S4",
+     "starter": 38339996,
+     "matched_expected": [
+      37495766,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ]
+     ],
+     "hand": [
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-e4db5b7099b2",
+     "evidence": "S4",
+     "starter": 38339996,
+     "matched_expected": [
+      37495766,
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-a337603b3768",
+     "evidence": "S4",
+     "starter": 38339996,
+     "matched_expected": [
+      37495766,
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ]
+     ],
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-a337603b3768",
+     "evidence": "S4",
+     "starter": 38339996,
+     "matched_expected": [
+      37495766,
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e2"
+      ]
+     ],
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-2b77d6aa8701",
+     "evidence": "S4",
+     "starter": 37617348,
+     "matched_expected": [
+      37495766,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ]
+     ],
+     "hand": [
+      37617348,
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-aa0d182290a9",
+     "evidence": "S4",
+     "starter": 37617348,
+     "matched_expected": [
+      37495766,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ],
+      [
+       "normal_summon",
+       37617348,
+       null
+      ]
+     ],
+     "hand": [
+      37617348,
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-0b6846cfd44d",
+     "evidence": "S4",
+     "starter": 54562327,
+     "matched_expected": [
+      37495766,
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "hand": [
+      54562327,
+      38339996,
+      64612053
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    }
+   ],
+   "verified_summary": [
+    {
+     "id": "t259-0410f14c5eff",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-e4db5b7099b2",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-a337603b3768",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-a337603b3768",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e2"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-2b77d6aa8701",
+     "evidence": "S4",
+     "starter": 37617348,
+     "hand": [
+      37617348,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-aa0d182290a9",
+     "evidence": "S4",
+     "starter": 37617348,
+     "hand": [
+      37617348,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ],
+      [
+       "normal_summon",
+       37617348,
+       null
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    },
+    {
+     "id": "t259-0b6846cfd44d",
+     "evidence": "S4",
+     "starter": 54562327,
+     "hand": [
+      54562327,
+      38339996,
+      64612053
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e1"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    }
+   ],
+   "elapsed_s": 2.33,
+   "answer_label_used": false
+  },
+  {
+   "case": "icebarrier",
+   "target": 70703416,
+   "note": null,
+   "target_name": "冰结界的霜精",
+   "pool_size": {
+    "pool": "case_icebarrier",
+    "main": 18,
+    "extra": 12,
+    "proc_kinds": {
+     "synchro": 11,
+     "synchro_mix": 1
+    },
+    "n_immediate_actions": 12,
+    "n_hand_self_special": 2,
+    "n_normal_summonable": 13,
+    "n_gy_triggers": 1,
+    "n_search_actions": 2,
+    "n_events": 7,
+    "n_ops": 12
+   },
+   "stats": {
+    "pool": "case_icebarrier",
+    "starts": 9,
+    "plans_checked": 22,
+    "n_candidates": 16,
+    "n_skipped_starter": 0,
+    "n_tried": 16,
+    "n_verified": 7,
+    "n_failed": 9,
+    "elapsed_s": 7.2
+   },
+   "n_verified": 7,
+   "n_expected_matches": 4,
+   "rediscovered": true,
+   "matches": [
+    {
+     "id": "t259-0e48e918078c",
+     "evidence": "S4",
+     "starter": 70703416,
+     "matched_expected": [
+      9396662
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ],
+      [
+       "activate",
+       44308317,
+       "e2"
+      ]
+     ],
+     "hand": [
+      70703416
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-45831f82113d",
+     "evidence": "S4",
+     "starter": 70703416,
+     "matched_expected": [
+      9396662
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ],
+      [
+       "activate",
+       32991027,
+       "e1"
+      ]
+     ],
+     "hand": [
+      70703416
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-e71b980dc27b",
+     "evidence": "S4",
+     "starter": 84206435,
+     "matched_expected": [
+      9396662
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ]
+     ],
+     "hand": [
+      84206435
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-f17ca36b6037",
+     "evidence": "S4",
+     "starter": 70703416,
+     "matched_expected": [
+      9396662
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ]
+     ],
+     "hand": [
+      70703416
+     ],
+     "external": []
+    }
+   ],
+   "verified_summary": [
+    {
+     "id": "t259-0e48e918078c",
+     "evidence": "S4",
+     "starter": 70703416,
+     "hand": [
+      70703416
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ],
+      [
+       "activate",
+       44308317,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-45831f82113d",
+     "evidence": "S4",
+     "starter": 70703416,
+     "hand": [
+      70703416
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ],
+      [
+       "activate",
+       32991027,
+       "e1"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-e71b980dc27b",
+     "evidence": "S4",
+     "starter": 84206435,
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-f17ca36b6037",
+     "evidence": "S4",
+     "starter": 70703416,
+     "hand": [
+      70703416
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ],
+      [
+       "trigger",
+       9396662,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-cb8d7331616c",
+     "evidence": "S4",
+     "starter": 84206435,
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       70703416,
+       null
+      ],
+      [
+       "activate",
+       70703416,
+       "e3"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-fb4412f0d256",
+     "evidence": "S4",
+     "starter": 84206435,
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       50032342,
+       null
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-e0f098a39291",
+     "evidence": "S4",
+     "starter": 84206435,
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ]
+     ],
+     "external": []
+    }
+   ],
+   "elapsed_s": 7.59,
+   "answer_label_used": false
+  },
+  {
+   "case": "zhanji",
+   "target": 36521307,
+   "note": null,
+   "target_name": "斩机 圆武",
+   "pool_size": {
+    "pool": "case_zhanji",
+    "main": 25,
+    "extra": 14,
+    "proc_kinds": {
+     "xyz": 2,
+     "link": 10,
+     "synchro": 1,
+     "fusion": 1
+    },
+    "n_immediate_actions": 12,
+    "n_hand_self_special": 5,
+    "n_normal_summonable": 16,
+    "n_gy_triggers": 2,
+    "n_search_actions": 5,
+    "n_events": 7,
+    "n_ops": 10
+   },
+   "stats": {
+    "pool": "case_zhanji",
+    "starts": 5,
+    "plans_checked": 16,
+    "n_candidates": 16,
+    "n_skipped_starter": 0,
+    "n_tried": 16,
+    "n_verified": 5,
+    "n_failed": 11,
+    "elapsed_s": 8.21
+   },
+   "n_verified": 5,
+   "n_expected_matches": 5,
+   "rediscovered": true,
+   "matches": [
+    {
+     "id": "t259-6ebd9ab00a40",
+     "evidence": "S4",
+     "starter": 36521307,
+     "matched_expected": [
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       36521307,
+       "e1"
+      ]
+     ],
+     "hand": [
+      36521307
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-4e3cf177d65c",
+     "evidence": "S4",
+     "starter": 57160136,
+     "matched_expected": [
+      16360142,
+      27182739
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ],
+      [
+       "activate",
+       27182739,
+       "e1"
+      ],
+      [
+       "trigger",
+       36521307,
+       "e2"
+      ]
+     ],
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-f31420d2a789",
+     "evidence": "S4",
+     "starter": 57160136,
+     "matched_expected": [
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ]
+     ],
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-2b2610d4acad",
+     "evidence": "S4",
+     "starter": 57160136,
+     "matched_expected": [
+      16360142,
+      27182739
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ],
+      [
+       "activate",
+       27182739,
+       "e1"
+      ]
+     ],
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-8c14e88bb4d9",
+     "evidence": "S4",
+     "starter": 57160136,
+     "matched_expected": [
+      16360142,
+      17946349
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       17946349,
+       null
+      ],
+      [
+       "trigger",
+       17946349,
+       "e1"
+      ]
+     ],
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "external": []
+    }
+   ],
+   "verified_summary": [
+    {
+     "id": "t259-6ebd9ab00a40",
+     "evidence": "S4",
+     "starter": 36521307,
+     "hand": [
+      36521307
+     ],
+     "steps": [
+      [
+       "activate",
+       36521307,
+       "e1"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-4e3cf177d65c",
+     "evidence": "S4",
+     "starter": 57160136,
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ],
+      [
+       "activate",
+       27182739,
+       "e1"
+      ],
+      [
+       "trigger",
+       36521307,
+       "e2"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-f31420d2a789",
+     "evidence": "S4",
+     "starter": 57160136,
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-2b2610d4acad",
+     "evidence": "S4",
+     "starter": 57160136,
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "activate",
+       36521307,
+       "e1"
+      ],
+      [
+       "activate",
+       27182739,
+       "e1"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-8c14e88bb4d9",
+     "evidence": "S4",
+     "starter": 57160136,
+     "hand": [
+      57160136,
+      16360142
+     ],
+     "steps": [
+      [
+       "activate",
+       57160136,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       17946349,
+       null
+      ],
+      [
+       "trigger",
+       17946349,
+       "e1"
+      ]
+     ],
+     "external": []
+    }
+   ],
+   "elapsed_s": 8.59,
+   "answer_label_used": false
+  },
+  {
+   "case": "yaosheng_jushen",
+   "target": 12375297,
+   "note": null,
+   "target_name": "耀圣诗之狱神精",
+   "pool_size": {
+    "pool": "case_yaosheng_jushen",
+    "main": 20,
+    "extra": 14,
+    "proc_kinds": {
+     "synchro": 12,
+     "synchro_mix": 2
+    },
+    "n_immediate_actions": 12,
+    "n_hand_self_special": 1,
+    "n_normal_summonable": 9,
+    "n_gy_triggers": 3,
+    "n_search_actions": 6,
+    "n_events": 12,
+    "n_ops": 11
+   },
+   "stats": {
+    "pool": "case_yaosheng_jushen",
+    "starts": 9,
+    "plans_checked": 23,
+    "n_candidates": 9,
+    "n_skipped_starter": 0,
+    "n_tried": 9,
+    "n_verified": 3,
+    "n_failed": 6,
+    "elapsed_s": 7.19
+   },
+   "n_verified": 3,
+   "n_expected_matches": 1,
+   "rediscovered": true,
+   "matches": [
+    {
+     "id": "t259-1fd80ce5ae48",
+     "evidence": "S4",
+     "starter": 81439173,
+     "matched_expected": [
+      59581480
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "activate",
+       9742784,
+       "e2"
+      ]
+     ],
+     "hand": [
+      81439173,
+      59581480
+     ],
+     "external": []
+    }
+   ],
+   "verified_summary": [
+    {
+     "id": "t259-d64c17c15759",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-ecf461e6bb45",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173,
+      70088809
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "activate",
+       97556336,
+       "e3"
+      ]
+     ],
+     "external": []
+    },
+    {
+     "id": "t259-1fd80ce5ae48",
+     "evidence": "S4",
+     "starter": 81439173,
+     "hand": [
+      81439173,
+      59581480
+     ],
+     "steps": [
+      [
+       "activate",
+       81439173,
+       "e1"
+      ],
+      [
+       "activate",
+       9742784,
+       "e2"
+      ]
+     ],
+     "external": []
+    }
+   ],
+   "elapsed_s": 7.45,
+   "answer_label_used": false
+  },
+  {
+   "case": "vs_attribute",
+   "target": 14558127,
+   "note": "VS quick effects reveal an attribute via select_matching HAND cost with empty filter; attribute constraint is unmodeled in r255 semantics, so generic discovery cannot represent it.",
+   "target_name": "灰流丽",
+   "pool_size": {
+    "pool": "case_vs_attribute",
+    "main": 25,
+    "extra": 14,
+    "proc_kinds": {
+     "xyz": 11,
+     "link": 3
+    },
+    "n_immediate_actions": 13,
+    "n_hand_self_special": 6,
+    "n_normal_summonable": 8,
+    "n_gy_triggers": 0,
+    "n_search_actions": 6,
+    "n_events": 10,
+    "n_ops": 13
+   },
+   "stats": {
+    "pool": "case_vs_attribute",
+    "starts": 4,
+    "plans_checked": 15,
+    "n_candidates": 7,
+    "n_skipped_starter": 4,
+    "n_tried": 7,
+    "n_verified": 6,
+    "n_failed": 1,
+    "elapsed_s": 7.46
+   },
+   "n_verified": 6,
+   "n_expected_matches": 0,
+   "rediscovered": false,
+   "matches": [],
+   "verified_summary": [
+    {
+     "id": "t259-69e00aaa53e9",
+     "evidence": "S4",
+     "starter": 28642461,
+     "hand": [
+      28642461,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-eb2580d8f2bf",
+     "evidence": "S4",
+     "starter": 14558127,
+     "hand": [
+      14558127,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-339713d77c59",
+     "evidence": "S4",
+     "starter": 60883493,
+     "hand": [
+      60883493,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-049232327938",
+     "evidence": "S4",
+     "starter": 54562327,
+     "hand": [
+      54562327,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-0e8e8b3aebf0",
+     "evidence": "S4",
+     "starter": 14558127,
+     "hand": [
+      14558127,
+      38339996
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       14558127,
+       null
+      ],
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "trigger",
+       64612053,
+       "e3"
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      },
+      {
+       "kind": "opp_add_to_hand",
+       "card": 64612053,
+       "eid": "e3"
+      }
+     ]
+    },
+    {
+     "id": "t259-07c3ece96593",
+     "evidence": "S4",
+     "starter": 14558127,
+     "hand": [
+      14558127,
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "normal_summon",
+       14558127,
+       null
+      ]
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ]
+    }
+   ],
+   "elapsed_s": 7.84,
+   "answer_label_used": false
+  },
+  {
+   "case": "witch_strike",
+   "target": 36458063,
+   "note": null,
+   "target_name": "魔女的一击",
+   "pool_size": {
+    "pool": "case_witch_strike",
+    "main": 16,
+    "extra": 2,
+    "proc_kinds": {
+     "fusion": 2
+    },
+    "n_immediate_actions": 8,
+    "n_hand_self_special": 3,
+    "n_normal_summonable": 7,
+    "n_gy_triggers": 1,
+    "n_search_actions": 2,
+    "n_events": 15,
+    "n_ops": 8
+   },
+   "stats": {
+    "pool": "case_witch_strike",
+    "starts": 2,
+    "plans_checked": 0,
+    "n_candidates": 0,
+    "n_skipped_starter": 0,
+    "n_tried": 0,
+    "n_verified": 0,
+    "n_failed": 0,
+    "elapsed_s": 2.9
+   },
+   "n_verified": 0,
+   "n_expected_matches": 0,
+   "rediscovered": false,
+   "matches": [],
+   "verified_summary": [],
+   "elapsed_s": 2.91,
+   "answer_label_used": false
+  }
+ ],
+ "witch_preloaded_probes": {
+  "activation_negated": {
+   "engine_verification": true,
+   "checks": {
+    "chain_negated_event": true,
+    "witch_offered": true,
+    "witch_activated": true,
+    "opp_hand_destroyed": true,
+    "no_opp_hand_before": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "classification": [
+    "negation_event",
+    "trigger_condition",
+    "preloaded"
+   ],
+   "note": "preloaded Witch + opponent negator; reported separately"
+  },
+  "doomcaliber_gift": {
+   "engine_verification": true,
+   "checks": {
+    "chain_negated_event": true,
+    "witch_offered": true,
+    "witch_activated": true,
+    "opp_hand_destroyed": true,
+    "no_opp_hand_before": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "classification": [
+    "negative_effect_use",
+    "trigger_condition",
+    "preloaded"
+   ],
+   "note": "preloaded Witch + opponent negator; reported separately"
+  }
+ },
+ "summary": {
+  "n_cases": 7,
+  "n_rediscovered": 5,
+  "n_verified_total": 32,
+  "witch_probes_ok": 2
+ }
+}

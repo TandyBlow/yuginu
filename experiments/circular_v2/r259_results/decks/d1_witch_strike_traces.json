@@ -1,0 +1,24 @@
+{
+ "probes": {
+  "activation_negated": {
+   "checks": {
+    "chain_negated_event": true,
+    "witch_offered": true,
+    "witch_activated": true,
+    "opp_hand_destroyed": true,
+    "no_opp_hand_before": true
+   },
+   "trace_n": 14
+  },
+  "doomcaliber_gift": {
+   "checks": {
+    "chain_negated_event": true,
+    "witch_offered": true,
+    "witch_activated": true,
+    "opp_hand_destroyed": true,
+    "no_opp_hand_before": true
+   },
+   "trace_n": 24
+  }
+ }
+}

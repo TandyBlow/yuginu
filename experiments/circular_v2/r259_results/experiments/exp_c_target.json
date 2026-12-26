@@ -1,0 +1,692 @@
+{
+ "experiment": "C_fixed_targets",
+ "seed": 259,
+ "rows": [
+  {
+   "name": "witch_strike",
+   "target": 36458063,
+   "target_name": "魔女的一击",
+   "pool": "all",
+   "pool_size": {
+    "pool": "all",
+    "main": 1197,
+    "extra": 603,
+    "proc_kinds": {
+     "contact_fusion": 17,
+     "synchro": 133,
+     "fusion": 116,
+     "link": 131,
+     "xyz": 159,
+     "none": 27,
+     "complex_AddFusionProcShaddoll": 2,
+     "complex_AddFusionProcCodeFunRep": 3,
+     "complex_AddFusionProcMix": 3,
+     "synchro_mix": 9,
+     "complex_AddFusionProcFunFunRep": 2,
+     "ritual": 1
+    },
+    "n_immediate_actions": 661,
+    "n_hand_self_special": 71,
+    "n_normal_summonable": 496,
+    "n_gy_triggers": 115,
+    "n_search_actions": 127,
+    "n_events": 48,
+    "n_ops": 15
+   },
+   "stats": {
+    "pool": "all",
+    "starts": 17,
+    "plans_checked": 0,
+    "n_candidates": 0,
+    "n_skipped_starter": 0,
+    "n_tried": 0,
+    "n_verified": 0,
+    "n_failed": 0,
+    "elapsed_s": 50.79
+   },
+   "n_enablers": 16,
+   "enablers": [
+    {
+     "cid": 17228908,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 2625939,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 19642774,
+     "op": "summon_from_hand"
+    },
+    {
+     "cid": 28642461,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 79544790,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 6325660,
+     "op": "summon_from_hand"
+    },
+    {
+     "cid": 86346363,
+     "op": "revive"
+    },
+    {
+     "cid": 11913700,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 60883493,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 897409,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 9396662,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 44308317,
+     "op": "special_summon_other"
+    }
+   ],
+   "n_verified": 0,
+   "partner_cards": [],
+   "partners": [],
+   "elapsed_s": 68.15,
+   "generic_discovery_note": "generic own-turn planner has no opponent-negation event model; verified separately with preloaded scripted probes",
+   "preloaded_probes": {
+    "activation_negated": {
+     "engine_verification": true,
+     "checks": {
+      "chain_negated_event": true,
+      "witch_offered": true,
+      "witch_activated": true,
+      "opp_hand_destroyed": true,
+      "no_opp_hand_before": true
+     }
+    },
+    "doomcaliber_gift": {
+     "engine_verification": true,
+     "checks": {
+      "chain_negated_event": true,
+      "witch_offered": true,
+      "witch_activated": true,
+      "opp_hand_destroyed": true,
+      "no_opp_hand_before": true
+     }
+    }
+   }
+  },
+  {
+   "name": "zhanji_maru",
+   "target": 36521307,
+   "target_name": "斩机 圆武",
+   "pool": "all",
+   "pool_size": {
+    "pool": "all",
+    "main": 1197,
+    "extra": 603,
+    "proc_kinds": {
+     "contact_fusion": 17,
+     "synchro": 133,
+     "fusion": 116,
+     "link": 131,
+     "xyz": 159,
+     "none": 27,
+     "complex_AddFusionProcShaddoll": 2,
+     "complex_AddFusionProcCodeFunRep": 3,
+     "complex_AddFusionProcMix": 3,
+     "synchro_mix": 9,
+     "complex_AddFusionProcFunFunRep": 2,
+     "ritual": 1
+    },
+    "n_immediate_actions": 661,
+    "n_hand_self_special": 71,
+    "n_normal_summonable": 496,
+    "n_gy_triggers": 115,
+    "n_search_actions": 127,
+    "n_events": 48,
+    "n_ops": 15
+   },
+   "stats": {
+    "pool": "all",
+    "starts": 17,
+    "plans_checked": 16,
+    "n_candidates": 13,
+    "n_skipped_starter": 0,
+    "n_tried": 12,
+    "n_verified": 2,
+    "n_failed": 10,
+    "elapsed_s": 28.66
+   },
+   "n_enablers": 16,
+   "enablers": [
+    {
+     "cid": 10705656,
+     "op": "summon_from_hand"
+    },
+    {
+     "cid": 42429678,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 44459942,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 60018643,
+     "op": "search"
+    },
+    {
+     "cid": 11827244,
+     "op": "revive"
+    },
+    {
+     "cid": 16494704,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 91269402,
+     "op": "search"
+    },
+    {
+     "cid": 89558743,
+     "op": "search"
+    },
+    {
+     "cid": 8964854,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 17008760,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 1799464,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 14957440,
+     "op": "special_summon_other"
+    }
+   ],
+   "n_verified": 2,
+   "partner_cards": [
+    {
+     "cid": 42429678,
+     "name": "抖抖妖@火灵天星"
+    },
+    {
+     "cid": 66102515,
+     "name": "连接栗栗@火灵天星"
+    }
+   ],
+   "partners": [
+    {
+     "id": "t259-ad5d1a36569f",
+     "evidence": "S4",
+     "starter": 42429678,
+     "hand": [
+      42429678
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       42429678,
+       null
+      ],
+      [
+       "trigger",
+       42429678,
+       "e1"
+      ]
+     ],
+     "used_cards": [
+      42429678,
+      66102515
+     ],
+     "external": [],
+     "counterfactual": null
+    },
+    {
+     "id": "t259-ed52ddb34026",
+     "evidence": "S4",
+     "starter": 42429678,
+     "hand": [
+      42429678
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       42429678,
+       null
+      ],
+      [
+       "trigger",
+       42429678,
+       "e2"
+      ]
+     ],
+     "used_cards": [
+      42429678,
+      66102515
+     ],
+     "external": [],
+     "counterfactual": null
+    }
+   ],
+   "elapsed_s": 28.8
+  },
+  {
+   "name": "icebarrier_kagami",
+   "target": 9396662,
+   "target_name": "冰结界的镜魔师",
+   "pool": "all",
+   "pool_size": {
+    "pool": "all",
+    "main": 1197,
+    "extra": 603,
+    "proc_kinds": {
+     "contact_fusion": 17,
+     "synchro": 133,
+     "fusion": 116,
+     "link": 131,
+     "xyz": 159,
+     "none": 27,
+     "complex_AddFusionProcShaddoll": 2,
+     "complex_AddFusionProcCodeFunRep": 3,
+     "complex_AddFusionProcMix": 3,
+     "synchro_mix": 9,
+     "complex_AddFusionProcFunFunRep": 2,
+     "ritual": 1
+    },
+    "n_immediate_actions": 661,
+    "n_hand_self_special": 71,
+    "n_normal_summonable": 496,
+    "n_gy_triggers": 115,
+    "n_search_actions": 127,
+    "n_events": 48,
+    "n_ops": 15
+   },
+   "stats": {
+    "pool": "all",
+    "starts": 17,
+    "plans_checked": 20,
+    "n_candidates": 9,
+    "n_skipped_starter": 0,
+    "n_tried": 9,
+    "n_verified": 0,
+    "n_failed": 9,
+    "elapsed_s": 8.75
+   },
+   "n_enablers": 16,
+   "enablers": [
+    {
+     "cid": 7473735,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 60883493,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 83764718,
+     "op": "revive"
+    },
+    {
+     "cid": 11481610,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 897409,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 50088247,
+     "op": "revive"
+    },
+    {
+     "cid": 1984618,
+     "op": "send_to_grave"
+    },
+    {
+     "cid": 58577036,
+     "op": "summon_deck"
+    },
+    {
+     "cid": 65037172,
+     "op": "revive"
+    },
+    {
+     "cid": 6133894,
+     "op": "send_to_grave"
+    },
+    {
+     "cid": 42461852,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 30748475,
+     "op": "send_to_grave"
+    }
+   ],
+   "n_verified": 0,
+   "partner_cards": [],
+   "partners": [],
+   "elapsed_s": 9.01
+  },
+  {
+   "name": "rescue_pulse",
+   "target": 38339996,
+   "target_name": "救援ACE队 脉冲灭火员",
+   "pool": "all",
+   "pool_size": {
+    "pool": "all",
+    "main": 1197,
+    "extra": 603,
+    "proc_kinds": {
+     "contact_fusion": 17,
+     "synchro": 133,
+     "fusion": 116,
+     "link": 131,
+     "xyz": 159,
+     "none": 27,
+     "complex_AddFusionProcShaddoll": 2,
+     "complex_AddFusionProcCodeFunRep": 3,
+     "complex_AddFusionProcMix": 3,
+     "synchro_mix": 9,
+     "complex_AddFusionProcFunFunRep": 2,
+     "ritual": 1
+    },
+    "n_immediate_actions": 661,
+    "n_hand_self_special": 71,
+    "n_normal_summonable": 496,
+    "n_gy_triggers": 115,
+    "n_search_actions": 127,
+    "n_events": 48,
+    "n_ops": 15
+   },
+   "stats": {
+    "pool": "all",
+    "starts": 17,
+    "plans_checked": 130,
+    "n_candidates": 39,
+    "n_skipped_starter": 79,
+    "n_tried": 12,
+    "n_verified": 3,
+    "n_failed": 9,
+    "elapsed_s": 8.33
+   },
+   "n_enablers": 16,
+   "enablers": [
+    {
+     "cid": 9622164,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 2971446,
+     "op": "search"
+    },
+    {
+     "cid": 6172122,
+     "op": "summon_deck"
+    },
+    {
+     "cid": 572850,
+     "op": "revive"
+    },
+    {
+     "cid": 62849088,
+     "op": "summon_from_hand"
+    },
+    {
+     "cid": 1225009,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 16832845,
+     "op": "revive"
+    },
+    {
+     "cid": 11024707,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 13556444,
+     "op": "revive"
+    },
+    {
+     "cid": 13935001,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 15758127,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 83764718,
+     "op": "revive"
+    }
+   ],
+   "n_verified": 3,
+   "partner_cards": [
+    {
+     "cid": 37617348,
+     "name": "救援ACE队 消防栓"
+    }
+   ],
+   "partners": [
+    {
+     "id": "t259-16152b95e7f3",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ],
+      [
+       "normal_summon",
+       38339996,
+       null
+      ]
+     ],
+     "used_cards": [
+      37617348,
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ],
+     "counterfactual": null
+    },
+    {
+     "id": "t259-4a9147b7eec8",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ],
+      [
+       "normal_summon",
+       38339996,
+       null
+      ],
+      [
+       "activate",
+       38339996,
+       "e1"
+      ]
+     ],
+     "used_cards": [
+      37617348,
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ],
+     "counterfactual": null
+    },
+    {
+     "id": "t259-34f520535fc1",
+     "evidence": "S4",
+     "starter": 38339996,
+     "hand": [
+      38339996
+     ],
+     "steps": [
+      [
+       "trigger",
+       38339996,
+       "e2"
+      ],
+      [
+       "activate",
+       37617348,
+       "e5"
+      ]
+     ],
+     "used_cards": [
+      37617348,
+      38339996
+     ],
+     "external": [
+      {
+       "kind": "opp_monster_effect_on_field",
+       "card": 38339996,
+       "eid": "e2"
+      }
+     ],
+     "counterfactual": null
+    }
+   ],
+   "elapsed_s": 8.58
+  },
+  {
+   "name": "heldout_random",
+   "target": 14531242,
+   "target_name": "红色独眼巨人",
+   "pool": "heldout",
+   "pool_size": {
+    "pool": "heldout",
+    "main": 235,
+    "extra": 25,
+    "proc_kinds": {
+     "link": 5,
+     "synchro": 9,
+     "fusion": 7,
+     "complex_AddFusionProcFunFunRep": 1,
+     "none": 2,
+     "xyz": 1
+    },
+    "n_immediate_actions": 121,
+    "n_hand_self_special": 13,
+    "n_normal_summonable": 101,
+    "n_gy_triggers": 18,
+    "n_search_actions": 20,
+    "n_events": 27,
+    "n_ops": 15
+   },
+   "stats": {
+    "pool": "heldout",
+    "starts": 17,
+    "plans_checked": 14,
+    "n_candidates": 9,
+    "n_skipped_starter": 0,
+    "n_tried": 9,
+    "n_verified": 0,
+    "n_failed": 9,
+    "elapsed_s": 23.91
+   },
+   "n_enablers": 16,
+   "enablers": [
+    {
+     "cid": 17000165,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 6203182,
+     "op": "revive"
+    },
+    {
+     "cid": 89558743,
+     "op": "search"
+    },
+    {
+     "cid": 83764718,
+     "op": "revive"
+    },
+    {
+     "cid": 75047173,
+     "op": "revive"
+    },
+    {
+     "cid": 5186893,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 66699781,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 15216188,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 17197110,
+     "op": "special_summon_other"
+    },
+    {
+     "cid": 45906428,
+     "op": "revive"
+    },
+    {
+     "cid": 58577036,
+     "op": "summon_deck"
+    },
+    {
+     "cid": 66290900,
+     "op": "revive"
+    }
+   ],
+   "n_verified": 0,
+   "partner_cards": [],
+   "partners": [],
+   "elapsed_s": 23.93
+  }
+ ]
+}

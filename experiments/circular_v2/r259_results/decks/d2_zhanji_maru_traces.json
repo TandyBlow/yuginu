@@ -1,0 +1,676 @@
+{
+ "tactics": [
+  {
+   "id": "t259-ad5d1a36569f",
+   "ok": true,
+   "hand": [
+    42429678,
+    3723262,
+    74920585,
+    4928565,
+    38339996
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "summon:c42429678:2:0",
+     "start_normal_summon"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "yes:c42429678",
+     "effectyn_yes"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c66102515@p0:1:0",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-b7893b63de31",
+   "ok": true,
+   "hand": [
+    57160136,
+    24521325,
+    3723262,
+    83764718,
+    4928565
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "activate:c57160136:2:0:d0",
+     "start_activate"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/8/0",
+     "place"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c24521325@p0:2:0",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c43583400@p0:1:10",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "summon:c43583400:2:2",
+     "start_normal_summon"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-b33d43fa8685",
+   "ok": true,
+   "hand": [
+    37961969,
+    3723262,
+    74920585,
+    4928565,
+    42429678
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass_wait_opp"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c85087012:4:0:d1361392192",
+     "start_activate"
+    ],
+    [
+     "ANNOUNCE_NUMBER",
+     "number_option:0:3",
+     "option"
+    ],
+    [
+     "SELECT_CHAIN",
+     "chain:0:c37961969:d607391504:2:0",
+     "chain_start"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-512f7c0229dc",
+   "ok": true,
+   "hand": [
+    83764718,
+    38339996,
+    3723262,
+    74920585,
+    4928565
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass_wait_opp"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c85087012:4:0:d1361392192",
+     "start_activate"
+    ],
+    [
+     "ANNOUNCE_NUMBER",
+     "number_option:0:3",
+     "option"
+    ],
+    [
+     "SELECT_CHAIN",
+     "chain:0:c38339996:d613439937:2:1",
+     "chain_start"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c64612053@p0:1:2",
+     "pending_card"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c32807846:2:0:d0",
+     "start_activate"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:1/8/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c16605586@p1:1:3",
+     "pending_card"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "yes:c64612053",
+     "effectyn_yes"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c83764718@p0:2:4",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-7bdcaa7ff2c2",
+   "ok": true,
+   "hand": [
+    9251497,
+    38339996,
+    3723262,
+    83764718,
+    4928565
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass_wait_opp"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c85087012:4:0:d1361392192",
+     "start_activate"
+    ],
+    [
+     "ANNOUNCE_NUMBER",
+     "number_option:0:3",
+     "option"
+    ],
+    [
+     "SELECT_CHAIN",
+     "chain:0:c38339996:d613439937:2:1",
+     "chain_start"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c64612053@p0:1:2",
+     "pending_card"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c32807846:2:0:d0",
+     "start_activate"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:1/8/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c16605586@p1:1:3",
+     "pending_card"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "yes:c64612053",
+     "effectyn_yes"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c9251497@p0:2:4",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "mismatch": null
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    "t259-ad5d1a36569f",
+    "t259-b7893b63de31"
+   ],
+   "ok": false,
+   "kind": null,
+   "hand": null,
+   "attempts": []
+  },
+  {
+   "pair": [
+    "t259-ad5d1a36569f",
+    "t259-512f7c0229dc"
+   ],
+   "ok": true,
+   "kind": "same_hand",
+   "hand": [
+    38339996,
+    42429678,
+    83764718,
+    3723262,
+    83764718
+   ],
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      38339996,
+      42429678,
+      83764718,
+      3723262,
+      83764718
+     ],
+     "ok": true,
+     "mismatch": null,
+     "checks_ok": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    "t259-ad5d1a36569f",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "ok": true,
+   "kind": "same_hand",
+   "hand": [
+    9251497,
+    38339996,
+    42429678,
+    3723262,
+    83764718
+   ],
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      9251497,
+      38339996,
+      42429678,
+      3723262,
+      83764718
+     ],
+     "ok": true,
+     "mismatch": null,
+     "checks_ok": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    "t259-b7893b63de31",
+    "t259-512f7c0229dc"
+   ],
+   "ok": true,
+   "kind": "same_hand",
+   "hand": [
+    24521325,
+    38339996,
+    57160136,
+    83764718,
+    3723262
+   ],
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      24521325,
+      38339996,
+      57160136,
+      83764718,
+      3723262
+     ],
+     "ok": true,
+     "mismatch": null,
+     "checks_ok": true
+    }
+   ]
+  }
+ ]
+}

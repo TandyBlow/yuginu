@@ -1,0 +1,280 @@
+{
+ "deck": "d1_witch_strike",
+ "pool": "case_witch_strike",
+ "target": 36458063,
+ "variant": "witch_preloaded_route",
+ "tactics": [
+  "d1_witch_route"
+ ],
+ "baseline": {
+  "p_combo": 0.0039,
+  "p_one_card": 0.0,
+  "p_multi_line": 0.0,
+  "p_brick": 0.0309,
+  "p_utility": 0.0,
+  "p_dup_hopt": 0.1429,
+  "n_active_tactics": 1
+ },
+ "n_hands": 200,
+ "hand_class_counts": {
+  "starter_no_line": 194,
+  "brick": 6
+ },
+ "natural_200": {
+  "n_hands": 200,
+  "counts": {
+   "starter_no_line": 191,
+   "brick": 8,
+   "static_line_unverified": 1
+  },
+  "probabilities": {
+   "starter_no_line": 0.955,
+   "brick": 0.04,
+   "static_line_unverified": 0.005
+  },
+  "unknown_unverified_hands": 1,
+  "note": "static classification on natural 5-card hands; engine replay done on key routes, not all 200 hands"
+ },
+ "cf_delete_component": [
+  {
+   "removed": "d1_witch_route",
+   "result": {
+    "ok": false,
+    "reason": "no_tactics_left"
+   }
+  }
+ ],
+ "cf_disable_dependency": [],
+ "cf_no_cross_theme": {
+  "ok": true,
+  "metrics": {
+   "p_combo": 0.0039,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.013,
+   "p_dup_hopt": 0.1429
+  },
+  "core": [
+   "d1_witch_route"
+  ],
+  "main_counts": {
+   "423585": 3,
+   "3019642": 3,
+   "3376703": 2,
+   "7672244": 3,
+   "16360142": 3,
+   "32807846": 2,
+   "36458063": 3,
+   "36521307": 3,
+   "40605147": 2,
+   "41420027": 2,
+   "43340443": 2,
+   "54562327": 2,
+   "56161953": 3,
+   "71278040": 2,
+   "78700060": 3,
+   "94145021": 2
+  }
+ },
+ "cf_vanilla_identity": {
+  "metrics": {
+   "p_combo": 0.0,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.1227,
+   "p_utility": 0.0,
+   "p_dup_hopt": 0.0,
+   "n_active_tactics": 1
+  },
+  "note": "named tactic cards replaced by no-effect normal twin of same count; base card identity kept as body"
+ },
+ "cf_no_link_extra": {
+  "removed_links": [],
+  "metrics": {
+   "p_combo": 0.0039,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.0309,
+   "p_utility": 0.0,
+   "p_dup_hopt": 0.1429,
+   "n_active_tactics": 1
+  }
+ },
+ "cf_copies_sweep": {
+  "card": 36458063,
+  "name": "魔女的一击",
+  "rows": [
+   {
+    "copies": 0,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0066,
+      "p_dup_hopt": 0.0724
+     },
+     "core": [
+      "d1_witch_route"
+     ],
+     "main_counts": {
+      "423585": 3,
+      "3019642": 3,
+      "3376703": 3,
+      "7672244": 1,
+      "16360142": 3,
+      "32807846": 2,
+      "36458063": 0,
+      "36521307": 3,
+      "40605147": 3,
+      "41420027": 2,
+      "43340443": 3,
+      "54562327": 2,
+      "56161953": 3,
+      "71278040": 3,
+      "78700060": 3,
+      "94145021": 3
+     }
+    }
+   },
+   {
+    "copies": 1,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0014,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0066,
+      "p_dup_hopt": 0.1079
+     },
+     "core": [
+      "d1_witch_route"
+     ],
+     "main_counts": {
+      "423585": 3,
+      "3019642": 3,
+      "3376703": 3,
+      "7672244": 3,
+      "16360142": 3,
+      "32807846": 2,
+      "36458063": 1,
+      "36521307": 3,
+      "40605147": 2,
+      "41420027": 2,
+      "43340443": 2,
+      "54562327": 2,
+      "56161953": 3,
+      "71278040": 2,
+      "78700060": 3,
+      "94145021": 3
+     }
+    }
+   },
+   {
+    "copies": 2,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0027,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0094,
+      "p_dup_hopt": 0.1202
+     },
+     "core": [
+      "d1_witch_route"
+     ],
+     "main_counts": {
+      "423585": 3,
+      "3019642": 3,
+      "3376703": 3,
+      "7672244": 3,
+      "16360142": 3,
+      "32807846": 2,
+      "36458063": 2,
+      "36521307": 3,
+      "40605147": 2,
+      "41420027": 2,
+      "43340443": 2,
+      "54562327": 2,
+      "56161953": 3,
+      "71278040": 2,
+      "78700060": 3,
+      "94145021": 2
+     }
+    }
+   },
+   {
+    "copies": 3,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0039,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.013,
+      "p_dup_hopt": 0.1429
+     },
+     "core": [
+      "d1_witch_route"
+     ],
+     "main_counts": {
+      "423585": 3,
+      "3019642": 3,
+      "3376703": 2,
+      "7672244": 3,
+      "16360142": 3,
+      "32807846": 2,
+      "36458063": 3,
+      "36521307": 3,
+      "40605147": 2,
+      "41420027": 2,
+      "43340443": 2,
+      "54562327": 2,
+      "56161953": 3,
+      "71278040": 2,
+      "78700060": 3,
+      "94145021": 2
+     }
+    }
+   }
+  ]
+ },
+ "cf_multi_vs_single": {
+  "d1_witch_route": {
+   "ok": true,
+   "metrics": {
+    "p_combo": 0.0039,
+    "p_one_card": 0.0,
+    "p_multi_line": 0.0,
+    "p_brick": 0.013,
+    "p_dup_hopt": 0.1429
+   },
+   "core": [
+    "d1_witch_route"
+   ],
+   "main_counts": {
+    "423585": 3,
+    "3019642": 3,
+    "3376703": 2,
+    "7672244": 3,
+    "16360142": 3,
+    "32807846": 2,
+    "36458063": 3,
+    "36521307": 3,
+    "40605147": 2,
+    "41420027": 2,
+    "43340443": 2,
+    "54562327": 2,
+    "56161953": 3,
+    "71278040": 2,
+    "78700060": 3,
+    "94145021": 2
+   }
+  }
+ },
+ "cf_shared_resources": {},
+ "elapsed_s": 0.79
+}

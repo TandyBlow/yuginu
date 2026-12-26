@@ -1,0 +1,74 @@
+{
+ "tactics": [
+  {
+   "id": "t259-72a12dcd2129",
+   "ok": true,
+   "hand": [
+    572850,
+    82176812,
+    6400512,
+    92248362,
+    11793047
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "activate:c572850:2:0:d9165600",
+     "start_activate"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c82176812@p0:2:0",
+     "pending_card"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "no:c9396662",
+     "effectyn_no"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true
+   },
+   "mismatch": null
+  }
+ ],
+ "pairs": []
+}

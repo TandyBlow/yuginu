@@ -1,0 +1,300 @@
+{
+ "deck": "d4_mixed200_free",
+ "pool": "mixed_200",
+ "target": null,
+ "variant": "primary",
+ "tactics": [
+  "t259-72a12dcd2129"
+ ],
+ "baseline": {
+  "p_combo": 0.098,
+  "p_one_card": 0.0,
+  "p_multi_line": 0.0,
+  "p_brick": 0.0007,
+  "p_utility": 0.0,
+  "p_dup_hopt": 0.0364,
+  "n_active_tactics": 1
+ },
+ "n_hands": 200,
+ "hand_class_counts": {
+  "starter_no_line": 181,
+  "engine_verified_line": 19
+ },
+ "natural_200": {
+  "n_hands": 200,
+  "counts": {
+   "starter_no_line": 184,
+   "engine_verified_line": 16
+  },
+  "probabilities": {
+   "starter_no_line": 0.92,
+   "engine_verified_line": 0.08
+  },
+  "unknown_unverified_hands": 0,
+  "note": "static classification on natural 5-card hands; engine replay done on key routes, not all 200 hands"
+ },
+ "cf_delete_component": [
+  {
+   "removed": "t259-72a12dcd2129",
+   "result": {
+    "ok": false,
+    "reason": "no_tactics_left"
+   }
+  }
+ ],
+ "cf_disable_dependency": [],
+ "cf_no_cross_theme": {
+  "ok": true,
+  "metrics": {
+   "p_combo": 0.098,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.0007,
+   "p_dup_hopt": 0.0364
+  },
+  "core": [
+   "t259-72a12dcd2129"
+  ],
+  "main_counts": {
+   "572850": 3,
+   "2483611": 2,
+   "9396662": 2,
+   "14536035": 2,
+   "16360142": 2,
+   "17441953": 2,
+   "18165869": 2,
+   "18294799": 2,
+   "21727231": 2,
+   "23950192": 2,
+   "30118811": 3,
+   "32991027": 2,
+   "59481082": 2,
+   "60303688": 2,
+   "73956664": 1,
+   "82176812": 3,
+   "84192580": 2,
+   "90311614": 2,
+   "92248362": 2
+  }
+ },
+ "cf_vanilla_identity": {
+  "metrics": {
+   "p_combo": 0.0,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.003,
+   "p_utility": 0.0,
+   "p_dup_hopt": 0.0,
+   "n_active_tactics": 1
+  },
+  "note": "named tactic cards replaced by no-effect normal twin of same count; base card identity kept as body"
+ },
+ "cf_no_link_extra": {
+  "removed_links": [],
+  "metrics": {
+   "p_combo": 0.098,
+   "p_one_card": 0.0,
+   "p_multi_line": 0.0,
+   "p_brick": 0.0007,
+   "p_utility": 0.0,
+   "p_dup_hopt": 0.0364,
+   "n_active_tactics": 1
+  }
+ },
+ "cf_copies_sweep": {
+  "card": 82176812,
+  "name": "魔装战士 水龟",
+  "rows": [
+   {
+    "copies": 0,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0001,
+      "p_dup_hopt": 0.0
+     },
+     "core": [
+      "t259-72a12dcd2129"
+     ],
+     "main_counts": {
+      "572850": 1,
+      "2483611": 2,
+      "9396662": 2,
+      "14536035": 2,
+      "16360142": 2,
+      "17441953": 2,
+      "18165869": 2,
+      "18294799": 2,
+      "18426196": 1,
+      "21727231": 2,
+      "23950192": 2,
+      "27204311": 2,
+      "30118811": 3,
+      "32991027": 2,
+      "59481082": 2,
+      "60303688": 2,
+      "73956664": 3,
+      "82176812": 0,
+      "84192580": 2,
+      "90311614": 2,
+      "92248362": 2
+     }
+    }
+   },
+   {
+    "copies": 1,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0355,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0002,
+      "p_dup_hopt": 0.0364
+     },
+     "core": [
+      "t259-72a12dcd2129"
+     ],
+     "main_counts": {
+      "572850": 3,
+      "2483611": 2,
+      "9396662": 2,
+      "14536035": 2,
+      "16360142": 2,
+      "17441953": 2,
+      "18165869": 2,
+      "18294799": 2,
+      "18426196": 1,
+      "21727231": 2,
+      "23950192": 2,
+      "27204311": 2,
+      "30118811": 0,
+      "32991027": 2,
+      "59481082": 2,
+      "60303688": 2,
+      "73956664": 3,
+      "82176812": 1,
+      "84192580": 2,
+      "90311614": 2,
+      "92248362": 2
+     }
+    }
+   },
+   {
+    "copies": 2,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.0681,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0004,
+      "p_dup_hopt": 0.0364
+     },
+     "core": [
+      "t259-72a12dcd2129"
+     ],
+     "main_counts": {
+      "572850": 3,
+      "2483611": 2,
+      "9396662": 2,
+      "14536035": 2,
+      "16360142": 2,
+      "17441953": 2,
+      "18165869": 2,
+      "18294799": 2,
+      "21727231": 2,
+      "23950192": 2,
+      "30118811": 3,
+      "32991027": 2,
+      "59481082": 2,
+      "60303688": 2,
+      "73956664": 3,
+      "82176812": 2,
+      "84192580": 1,
+      "90311614": 2,
+      "92248362": 2
+     }
+    }
+   },
+   {
+    "copies": 3,
+    "result": {
+     "ok": true,
+     "metrics": {
+      "p_combo": 0.098,
+      "p_one_card": 0.0,
+      "p_multi_line": 0.0,
+      "p_brick": 0.0007,
+      "p_dup_hopt": 0.0364
+     },
+     "core": [
+      "t259-72a12dcd2129"
+     ],
+     "main_counts": {
+      "572850": 3,
+      "2483611": 2,
+      "9396662": 2,
+      "14536035": 2,
+      "16360142": 2,
+      "17441953": 2,
+      "18165869": 2,
+      "18294799": 2,
+      "21727231": 2,
+      "23950192": 2,
+      "30118811": 3,
+      "32991027": 2,
+      "59481082": 2,
+      "60303688": 2,
+      "73956664": 1,
+      "82176812": 3,
+      "84192580": 2,
+      "90311614": 2,
+      "92248362": 2
+     }
+    }
+   }
+  ]
+ },
+ "cf_multi_vs_single": {
+  "t259-72a12dcd2129": {
+   "ok": true,
+   "metrics": {
+    "p_combo": 0.098,
+    "p_one_card": 0.0,
+    "p_multi_line": 0.0,
+    "p_brick": 0.0007,
+    "p_dup_hopt": 0.0364
+   },
+   "core": [
+    "t259-72a12dcd2129"
+   ],
+   "main_counts": {
+    "572850": 3,
+    "2483611": 2,
+    "9396662": 2,
+    "14536035": 2,
+    "16360142": 2,
+    "17441953": 2,
+    "18165869": 2,
+    "18294799": 2,
+    "21727231": 2,
+    "23950192": 2,
+    "30118811": 3,
+    "32991027": 2,
+    "59481082": 2,
+    "60303688": 2,
+    "73956664": 1,
+    "82176812": 3,
+    "84192580": 2,
+    "90311614": 2,
+    "92248362": 2
+   }
+  }
+ },
+ "cf_shared_resources": {},
+ "elapsed_s": 0.82
+}

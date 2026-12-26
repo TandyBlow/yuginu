@@ -1,0 +1,232 @@
+{
+ "probes": {
+  "ash_on_foolish": {
+   "name": "r259_ht_ash_foolish",
+   "engine_verification": true,
+   "checks": {
+    "chain_disabled": true,
+    "foolish_in_grave": true,
+    "target_not_sent": true,
+    "ash_sent_to_grave": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "events": [
+    [
+     "move",
+     81439173
+    ],
+    [
+     "chain_activate",
+     81439173
+    ],
+    [
+     "chain_activate",
+     14558127
+    ],
+    [
+     "move",
+     14558127
+    ],
+    [
+     "chain_disabled",
+     null
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "move",
+     81439173
+    ],
+    [
+     "chain_end",
+     null
+    ]
+   ],
+   "preloaded": null
+  },
+  "maxx_c_self_special": {
+   "name": "r259_ht_maxx_c_spsummon",
+   "engine_verification": true,
+   "checks": {
+    "chain_activate_g": true,
+    "self_spsummoned": true,
+    "opp_drew": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "events": [
+    [
+     "chain_activate",
+     27182739
+    ],
+    [
+     "chain_activate",
+     23434538
+    ],
+    [
+     "move",
+     23434538
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "move",
+     27182739
+    ],
+    [
+     "spsummoning",
+     27182739
+    ],
+    [
+     "spsummoned",
+     null
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "draw",
+     null
+    ],
+    [
+     "chain_end",
+     null
+    ]
+   ],
+   "preloaded": null
+  },
+  "veiler_on_field": {
+   "name": "r259_ht_veiler_field",
+   "engine_verification": true,
+   "checks": {
+    "chain_disabled": true,
+    "search_not_resolved": true,
+    "monster_effect_activated": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "events": [
+    [
+     "move",
+     70703416
+    ],
+    [
+     "summoning",
+     70703416
+    ],
+    [
+     "summoned",
+     null
+    ],
+    [
+     "chain_activate",
+     70703416
+    ],
+    [
+     "chain_activate",
+     97268402
+    ],
+    [
+     "move",
+     97268402
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "chain_disabled",
+     null
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "chain_end",
+     null
+    ]
+   ],
+   "preloaded": null
+  },
+  "imperm_on_field": {
+   "name": "r259_ht_imperm_field",
+   "engine_verification": true,
+   "checks": {
+    "chain_disabled": true,
+    "search_not_resolved": true,
+    "monster_effect_activated": true
+   },
+   "ok": true,
+   "unused_script": [],
+   "events": [
+    [
+     "move",
+     70703416
+    ],
+    [
+     "summoning",
+     70703416
+    ],
+    [
+     "summoned",
+     null
+    ],
+    [
+     "chain_activate",
+     70703416
+    ],
+    [
+     "pos_change",
+     10045474
+    ],
+    [
+     "chain_activate",
+     10045474
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "chain_disabled",
+     null
+    ],
+    [
+     "chain_solved",
+     null
+    ],
+    [
+     "move",
+     10045474
+    ],
+    [
+     "chain_end",
+     null
+    ]
+   ],
+   "preloaded": "opp 无限泡影 set on field"
+  },
+  "droll_untested": {
+   "name": "小丑与锁鸟",
+   "tested": false,
+   "reason": "triggers after a search resolves; needs a two-step scripted probe not implemented this round; classified by text only"
+  },
+  "nibiru_untested": {
+   "name": "原始生命态 尼比鲁",
+   "tested": false,
+   "reason": "requires 5 own summons in one turn; no scripted probe this round; classified by text only"
+  }
+ },
+ "decks": []
+}

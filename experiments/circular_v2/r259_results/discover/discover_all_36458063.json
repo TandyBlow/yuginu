@@ -1,0 +1,197 @@
+{
+ "schema": "r259_discover_v1",
+ "ok": true,
+ "pool": "all",
+ "target": 36458063,
+ "target_ref": "魔女的一击",
+ "seed": 259,
+ "stats": {
+  "target": {
+   "pool": "all",
+   "starts": 25,
+   "plans_checked": 0,
+   "n_candidates": 0,
+   "n_skipped_starter": 0,
+   "n_tried": 0,
+   "n_verified": 0,
+   "n_failed": 0,
+   "elapsed_s": 47.47
+  },
+  "target_cid": 36458063,
+  "enablers": [
+   {
+    "cid": 17228908,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 2625939,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 19642774,
+    "op": "summon_from_hand"
+   },
+   {
+    "cid": 28642461,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 79544790,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 6325660,
+    "op": "summon_from_hand"
+   },
+   {
+    "cid": 86346363,
+    "op": "revive"
+   },
+   {
+    "cid": 11913700,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 60883493,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 897409,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 9396662,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 44308317,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 4545683,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 54562327,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 11024707,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 5186893,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 16909657,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 7473735,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 15758127,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 46518210,
+    "op": "revive"
+   },
+   {
+    "cid": 48452496,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 12289247,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 8964854,
+    "op": "special_summon_other"
+   },
+   {
+    "cid": 14470845,
+    "op": "special_summon_other"
+   }
+  ],
+  "extra": [
+   {
+    "target": 78693036,
+    "kind": "synchro",
+    "material_sets": 160,
+    "attempts": 4,
+    "ok": 0,
+    "fail": 4
+   },
+   {
+    "target": 45819647,
+    "kind": "link",
+    "material_sets": 160,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 15248594,
+    "kind": "synchro",
+    "material_sets": 160,
+    "attempts": 2,
+    "ok": 1,
+    "fail": 1
+   },
+   {
+    "target": 9910360,
+    "kind": "fusion",
+    "material_sets": 160,
+    "attempts": 2,
+    "ok": 0,
+    "fail": 2
+   }
+  ],
+  "extra_attempts": 8
+ },
+ "n_verified": 1,
+ "n_failed": 0,
+ "tactics": [
+  {
+   "id": "t259-ad79b6524fdd",
+   "evidence": "S4",
+   "starter": 71007216,
+   "starter_name": "风魔女-玻璃铃",
+   "hand": [
+    71007216,
+    80965043
+   ],
+   "steps": [
+    [
+     "normal_summon",
+     71007216,
+     null
+    ],
+    [
+     "activate",
+     80965043,
+     "e1"
+    ],
+    [
+     "synchro_summon",
+     null,
+     null
+    ]
+   ],
+   "required_main": {
+    "71007216": 1,
+    "80965043": 1
+   },
+   "required_extra": {
+    "15248594": 1
+   },
+   "external": [],
+   "extra_target": 15248594,
+   "engine_ok": true
+  }
+ ],
+ "failed": []
+}

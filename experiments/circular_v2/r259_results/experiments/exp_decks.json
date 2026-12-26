@@ -1,0 +1,1047 @@
+{
+ "experiment": "P8_decks",
+ "seed": 259,
+ "decks": {
+  "D1": {
+   "ok": true,
+   "name": "d1_witch_strike",
+   "variant": "witch_preloaded_route",
+   "pool": "case_witch_strike",
+   "target": 36458063,
+   "reason": null,
+   "main": [
+    423585,
+    423585,
+    423585,
+    3019642,
+    3019642,
+    3376703,
+    3376703,
+    3376703,
+    7672244,
+    7672244,
+    7672244,
+    16360142,
+    16360142,
+    32807846,
+    32807846,
+    32807846,
+    36458063,
+    36458063,
+    36458063,
+    36521307,
+    36521307,
+    40605147,
+    40605147,
+    40605147,
+    41420027,
+    41420027,
+    43340443,
+    43340443,
+    54562327,
+    54562327,
+    56161953,
+    56161953,
+    71278040,
+    71278040,
+    71278040,
+    78700060,
+    78700060,
+    78700060,
+    94145021,
+    94145021
+   ],
+   "extra": [],
+   "core_tactics": [
+    "d1_witch_route"
+   ],
+   "metrics": {
+    "p_combo": 0.0039,
+    "p_one_card": 0.0,
+    "p_multi_line": 0.0,
+    "p_brick": 0.0309,
+    "p_utility": 0.0,
+    "p_dup_hopt": 0.1429
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "starter_no_line": 194,
+     "brick": 6
+    },
+    "probabilities": {
+     "starter_no_line": 0.97,
+     "brick": 0.03
+    }
+   },
+   "tactic_verification": [
+    [
+     "probe_activation_negated",
+     true,
+     null
+    ],
+    [
+     "probe_doomcaliber_gift",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d1_witch_strike_traces.json"
+   },
+   "notes": [
+    "通用己方回合规划器无法表示对手无效事件，目标发现返回 0 条；本卡组路线由 4 张指定牌（魔女的一击/死灵骑士/紫烟的间者/召唤僧）构成，真实引擎证据为预载初态探针（魔女已盖放+对手已设神之宣告；或魔女已盖放+我方场上死灵骑士），非自然起手单回合完整验证。",
+    "四卡齐上手概率极低（见精确起手概率）；这是当前技术的明确瓶颈，不是可用竞技卡组。"
+   ],
+   "elapsed_s": 0
+  },
+  "D2": {
+   "ok": true,
+   "name": "d2_zhanji_maru",
+   "variant": "primary",
+   "pool": "mixed_500",
+   "target": 36521307,
+   "reason": null,
+   "main": [
+    572850,
+    572850,
+    3723262,
+    3723262,
+    4928565,
+    4928565,
+    9251497,
+    9251497,
+    9251497,
+    14146794,
+    14146794,
+    15808381,
+    15808381,
+    16020923,
+    16020923,
+    16360142,
+    16360142,
+    24521325,
+    30118811,
+    30118811,
+    34010534,
+    34010534,
+    37495766,
+    37495766,
+    37617348,
+    37617348,
+    37961969,
+    38339996,
+    42429678,
+    42429678,
+    42429678,
+    43583400,
+    43583400,
+    57160136,
+    64612053,
+    66102515,
+    74920585,
+    83764718,
+    83764718,
+    83764718
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-ad5d1a36569f",
+    "t259-b7893b63de31",
+    "t259-b33d43fa8685",
+    "t259-512f7c0229dc",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "metrics": {
+    "p_combo": 0.5123,
+    "p_one_card": 0.4271,
+    "p_multi_line": 0.0973,
+    "p_brick": 0.0,
+    "p_utility": 0.2372,
+    "p_dup_hopt": 0.8758
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "engine_verified_line": 119,
+     "usable_utility_only": 21,
+     "starter_no_line": 60
+    },
+    "probabilities": {
+     "engine_verified_line": 0.595,
+     "usable_utility_only": 0.105,
+     "starter_no_line": 0.3
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-ad5d1a36569f",
+     true,
+     null
+    ],
+    [
+     "t259-b7893b63de31",
+     true,
+     null
+    ],
+    [
+     "t259-b33d43fa8685",
+     true,
+     null
+    ],
+    [
+     "t259-512f7c0229dc",
+     true,
+     null
+    ],
+    [
+     "t259-7bdcaa7ff2c2",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-b7893b63de31"
+     ],
+     false,
+     null
+    ],
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-512f7c0229dc"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-7bdcaa7ff2c2"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-b7893b63de31",
+      "t259-512f7c0229dc"
+     ],
+     true,
+     "same_hand"
+    ]
+   ],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 5.06
+  },
+  "D2_alt": {
+   "ok": true,
+   "name": "d2_zhanji_maru_alt",
+   "variant": "alternate",
+   "pool": "mixed_500",
+   "target": 36521307,
+   "reason": null,
+   "main": [
+    3723262,
+    3723262,
+    7925734,
+    7925734,
+    9251497,
+    9251497,
+    9251497,
+    14146794,
+    14146794,
+    15808381,
+    15808381,
+    16020923,
+    16020923,
+    16360142,
+    16360142,
+    24521325,
+    24521325,
+    30118811,
+    30118811,
+    34010534,
+    34010534,
+    37495766,
+    37617348,
+    37617348,
+    38339996,
+    42429678,
+    42429678,
+    42429678,
+    43583400,
+    43839002,
+    43839002,
+    57160136,
+    57160136,
+    57160136,
+    57357130,
+    57357130,
+    64612053,
+    66102515,
+    76353872,
+    76353872
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-ed52ddb34026",
+    "t259-b378ada4c920",
+    "t259-4665dc3e24f5"
+   ],
+   "metrics": {
+    "p_combo": 0.5239,
+    "p_one_card": 0.3376,
+    "p_multi_line": 0.0829,
+    "p_brick": 0.0,
+    "p_utility": 0.0,
+    "p_dup_hopt": 0.9443
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "engine_verified_line": 124,
+     "starter_no_line": 76
+    },
+    "probabilities": {
+     "engine_verified_line": 0.62,
+     "starter_no_line": 0.38
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-ed52ddb34026",
+     true,
+     null
+    ],
+    [
+     "t259-b378ada4c920",
+     true,
+     null
+    ],
+    [
+     "t259-4665dc3e24f5",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [
+    [
+     [
+      "t259-ed52ddb34026",
+      "t259-b378ada4c920"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-b378ada4c920",
+      "t259-4665dc3e24f5"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-ed52ddb34026",
+      "t259-4665dc3e24f5"
+     ],
+     true,
+     "same_hand"
+    ]
+   ],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d2_zhanji_maru_alt_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 2.03
+  },
+  "D3": {
+   "ok": true,
+   "name": "d3_icebarrier_kagami",
+   "variant": "primary",
+   "pool": "mixed_500",
+   "target": 9396662,
+   "reason": null,
+   "main": [
+    572850,
+    572850,
+    3723262,
+    3723262,
+    4928565,
+    4928565,
+    8608979,
+    14146794,
+    14146794,
+    15808381,
+    15808381,
+    16020923,
+    16020923,
+    16360142,
+    16360142,
+    16404809,
+    16404809,
+    16404809,
+    30118811,
+    30118811,
+    37495766,
+    37495766,
+    37617348,
+    37617348,
+    37961969,
+    37961969,
+    37961969,
+    38339996,
+    42429678,
+    42429678,
+    42429678,
+    45906428,
+    45906428,
+    45906428,
+    64612053,
+    65037172,
+    66102515,
+    81439173,
+    86784733,
+    86784733
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-ad5d1a36569f",
+    "t259-ffac34ef7e66",
+    "t259-ad4cdec727f8",
+    "t259-8457040a5068",
+    "t259-c9d01002d812",
+    "t259-c6ef7b4b167e"
+   ],
+   "metrics": {
+    "p_combo": 0.4875,
+    "p_one_card": 0.4271,
+    "p_multi_line": 0.0772,
+    "p_brick": 0.0,
+    "p_utility": 0.2372,
+    "p_dup_hopt": 0.1429
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "engine_verified_line": 56,
+     "usable_utility_only": 22,
+     "starter_resource_or_semantic": 59,
+     "starter_no_line": 63
+    },
+    "probabilities": {
+     "engine_verified_line": 0.28,
+     "usable_utility_only": 0.11,
+     "starter_resource_or_semantic": 0.295,
+     "starter_no_line": 0.315
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-ad5d1a36569f",
+     false,
+     "step_not_executed"
+    ],
+    [
+     "t259-ffac34ef7e66",
+     true,
+     null
+    ],
+    [
+     "t259-ad4cdec727f8",
+     true,
+     null
+    ],
+    [
+     "t259-8457040a5068",
+     true,
+     null
+    ],
+    [
+     "t259-c9d01002d812",
+     true,
+     null
+    ],
+    [
+     "t259-c6ef7b4b167e",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-ad4cdec727f8"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-c6ef7b4b167e"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-c9d01002d812"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-ad5d1a36569f",
+      "t259-8457040a5068"
+     ],
+     false,
+     null
+    ]
+   ],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d3_icebarrier_kagami_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 8.83
+  },
+  "D4": {
+   "ok": true,
+   "name": "d4_mixed200_free",
+   "variant": "primary",
+   "pool": "mixed_200",
+   "target": null,
+   "reason": null,
+   "main": [
+    572850,
+    572850,
+    572850,
+    2483611,
+    2483611,
+    9396662,
+    9396662,
+    14536035,
+    14536035,
+    16360142,
+    16360142,
+    17441953,
+    17441953,
+    18165869,
+    18165869,
+    18294799,
+    18294799,
+    21727231,
+    21727231,
+    23950192,
+    23950192,
+    30118811,
+    30118811,
+    30118811,
+    32991027,
+    32991027,
+    59481082,
+    59481082,
+    60303688,
+    60303688,
+    73956664,
+    82176812,
+    82176812,
+    82176812,
+    84192580,
+    84192580,
+    90311614,
+    90311614,
+    92248362,
+    92248362
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-72a12dcd2129"
+   ],
+   "metrics": {
+    "p_combo": 0.098,
+    "p_one_card": 0.0,
+    "p_multi_line": 0.0,
+    "p_brick": 0.0007,
+    "p_utility": 0.0,
+    "p_dup_hopt": 0.0364
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "starter_no_line": 181,
+     "engine_verified_line": 19
+    },
+    "probabilities": {
+     "starter_no_line": 0.905,
+     "engine_verified_line": 0.095
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-72a12dcd2129",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d4_mixed200_free_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 0.21
+  },
+  "D4_alt": {
+   "ok": false,
+   "name": "d4_mixed200_free_alt",
+   "variant": "alternate",
+   "pool": "mixed_200",
+   "target": null,
+   "reason": "no_legal_recipe",
+   "main": null,
+   "extra": null,
+   "core_tactics": null,
+   "metrics": null,
+   "hand_classes": null,
+   "tactic_verification": [],
+   "pair_verification": [],
+   "outputs": null,
+   "notes": null,
+   "elapsed_s": null
+  },
+  "D5": {
+   "ok": true,
+   "name": "d5_cross_theme",
+   "variant": "primary",
+   "pool": "mixed_500",
+   "target": null,
+   "reason": null,
+   "main": [
+    9251497,
+    9251497,
+    9251497,
+    9491461,
+    9491461,
+    13090893,
+    13090893,
+    16360142,
+    16360142,
+    22617205,
+    22617205,
+    23166823,
+    23166823,
+    27182739,
+    27182739,
+    28803166,
+    28803166,
+    35561352,
+    35561352,
+    36521307,
+    36521307,
+    37495766,
+    37617348,
+    37617348,
+    38339996,
+    38339996,
+    38339996,
+    57357130,
+    57357130,
+    60303688,
+    60764609,
+    60764609,
+    64612053,
+    64612053,
+    64612053,
+    96576187,
+    96576187,
+    98567237,
+    98567237,
+    98567237
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-7663470f2a31",
+    "t259-4665dc3e24f5"
+   ],
+   "metrics": {
+    "p_combo": 0.3526,
+    "p_one_card": 0.3376,
+    "p_multi_line": 0.0038,
+    "p_brick": 0.0019,
+    "p_utility": 0.0,
+    "p_dup_hopt": 0.1429
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "engine_verified_line": 74,
+     "starter_no_line": 125,
+     "brick": 1
+    },
+    "probabilities": {
+     "engine_verified_line": 0.37,
+     "starter_no_line": 0.625,
+     "brick": 0.005
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-7663470f2a31",
+     true,
+     null
+    ],
+    [
+     "t259-4665dc3e24f5",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [
+    [
+     [
+      "t259-7663470f2a31",
+      "t259-4665dc3e24f5"
+     ],
+     true,
+     "same_hand"
+    ]
+   ],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d5_cross_theme_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 1.41,
+   "pair": {
+    "a": "t259-7663470f2a31",
+    "b": "t259-4665dc3e24f5",
+    "kinds": [
+     "C_event",
+     "G_lock_ok"
+    ],
+    "fset_verdict": "no_gain"
+   }
+  },
+  "D6": {
+   "ok": true,
+   "name": "d6_singleton",
+   "variant": "primary",
+   "pool": "mixed_200",
+   "target": null,
+   "reason": null,
+   "main": [
+    572850,
+    1225009,
+    2483611,
+    6400512,
+    9396662,
+    11609969,
+    11793047,
+    14536035,
+    16360142,
+    16719140,
+    17441953,
+    18165869,
+    18294799,
+    18426196,
+    18482591,
+    18940725,
+    21727231,
+    23950192,
+    24508238,
+    27204311,
+    28642461,
+    32991027,
+    38339996,
+    41165831,
+    44877690,
+    50032342,
+    59481082,
+    60303688,
+    62015408,
+    67750322,
+    69680031,
+    73956664,
+    75730490,
+    82176812,
+    84192580,
+    90311614,
+    91073013,
+    92248362,
+    95679145,
+    97556336
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-72a12dcd2129"
+   ],
+   "metrics": {
+    "p_combo": 0.0128,
+    "p_one_card": 0.0,
+    "p_multi_line": 0.0,
+    "p_brick": 0.0002,
+    "p_utility": 0.2372,
+    "p_dup_hopt": 0.0
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "starter_no_line": 144,
+     "usable_utility_only": 52,
+     "engine_verified_line": 4
+    },
+    "probabilities": {
+     "starter_no_line": 0.72,
+     "usable_utility_only": 0.26,
+     "engine_verified_line": 0.02
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-72a12dcd2129",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d6_singleton_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 0.12
+  },
+  "D7": {
+   "ok": true,
+   "name": "d7_utility",
+   "variant": "utility",
+   "pool": "mixed_500",
+   "target": null,
+   "reason": null,
+   "main": [
+    572850,
+    572850,
+    572850,
+    4928565,
+    4928565,
+    9251497,
+    9251497,
+    9251497,
+    9491461,
+    9491461,
+    16240772,
+    22617205,
+    22617205,
+    28803166,
+    28803166,
+    37495766,
+    37495766,
+    37617348,
+    37617348,
+    37961969,
+    37961969,
+    38339996,
+    60303688,
+    60303688,
+    60764609,
+    60764609,
+    64612053,
+    72270339,
+    73956664,
+    73956664,
+    74920585,
+    74920585,
+    80845034,
+    80845034,
+    80845034,
+    96576187,
+    96576187,
+    98567237,
+    98567237,
+    98567237
+   ],
+   "extra": [],
+   "core_tactics": [
+    "t259-da6975ad5c03",
+    "t259-7663470f2a31",
+    "t259-8be3b7dd19fc",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "metrics": {
+    "p_combo": 0.5873,
+    "p_one_card": 0.5771,
+    "p_multi_line": 0.1149,
+    "p_brick": 0.0066,
+    "p_utility": 0.2372,
+    "p_dup_hopt": 0.1429
+   },
+   "hand_classes": {
+    "n_hands": 200,
+    "counts": {
+     "engine_verified_line": 85,
+     "starter_resource_or_semantic": 46,
+     "starter_no_line": 55,
+     "usable_utility_only": 14
+    },
+    "probabilities": {
+     "engine_verified_line": 0.425,
+     "starter_resource_or_semantic": 0.23,
+     "starter_no_line": 0.275,
+     "usable_utility_only": 0.07
+    }
+   },
+   "tactic_verification": [
+    [
+     "t259-da6975ad5c03",
+     false,
+     "plan_step_not_offered"
+    ],
+    [
+     "t259-7663470f2a31",
+     true,
+     null
+    ],
+    [
+     "t259-8be3b7dd19fc",
+     true,
+     null
+    ],
+    [
+     "t259-7bdcaa7ff2c2",
+     true,
+     null
+    ]
+   ],
+   "pair_verification": [
+    [
+     [
+      "t259-8be3b7dd19fc",
+      "t259-7bdcaa7ff2c2"
+     ],
+     false,
+     null
+    ],
+    [
+     [
+      "t259-7663470f2a31",
+      "t259-7bdcaa7ff2c2"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-da6975ad5c03",
+      "t259-7bdcaa7ff2c2"
+     ],
+     true,
+     "same_hand"
+    ],
+    [
+     [
+      "t259-7663470f2a31",
+      "t259-8be3b7dd19fc"
+     ],
+     false,
+     null
+    ]
+   ],
+   "outputs": {
+    "ydk": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility.ydk",
+    "txt": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility.txt",
+    "md": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility.md",
+    "json": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility.json",
+    "tactics": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility_tactics.json",
+    "traces": "D:\\others\\yuginu\\build\\circular-v2-solver\\experiments\\circular_v2\\r259_results\\decks\\d7_utility_traces.json"
+   },
+   "notes": null,
+   "elapsed_s": 5.33
+  }
+ },
+ "summary": {
+  "ok_decks": [
+   "D1",
+   "D2",
+   "D2_alt",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7"
+  ],
+  "n_ok": 8,
+  "n_distinct_40card_main": 8,
+  "distinct_groups": [
+   [
+    "D1"
+   ],
+   [
+    "D2"
+   ],
+   [
+    "D2_alt"
+   ],
+   [
+    "D3"
+   ],
+   [
+    "D4"
+   ],
+   [
+    "D5"
+   ],
+   [
+    "D6"
+   ],
+   [
+    "D7"
+   ]
+  ],
+  "elapsed_s": 146.82
+ }
+}

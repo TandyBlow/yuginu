@@ -1,0 +1,435 @@
+{
+ "tactics": [
+  {
+   "id": "t259-da6975ad5c03",
+   "ok": false,
+   "hand": [
+    80845034,
+    572850,
+    96576187,
+    9251497,
+    72270339
+   ],
+   "trace": [],
+   "checks": {
+    "c1": false,
+    "c2": true,
+    "c3": false
+   },
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-7663470f2a31",
+   "ok": true,
+   "hand": [
+    98567237,
+    572850,
+    96576187,
+    9251497,
+    72270339
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "activate:c98567237:2:0:d1577075792",
+     "start_activate"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/8/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c22617205@p0:1:3",
+     "pending_card"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c22617205@p0:2:3",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-8be3b7dd19fc",
+   "ok": true,
+   "hand": [
+    572850,
+    64612053,
+    4928565,
+    98567237,
+    9251497
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "activate:c572850:2:0:d9165600",
+     "start_activate"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c64612053@p0:2:0",
+     "pending_card"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "no:c4928565",
+     "effectyn_no"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true
+   },
+   "mismatch": null
+  },
+  {
+   "id": "t259-7bdcaa7ff2c2",
+   "ok": true,
+   "hand": [
+    9251497,
+    38339996,
+    572850,
+    98567237,
+    9251497
+   ],
+   "trace": [
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass_wait_opp"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c85087012:4:0:d1361392192",
+     "start_activate"
+    ],
+    [
+     "ANNOUNCE_NUMBER",
+     "number_option:0:3",
+     "option"
+    ],
+    [
+     "SELECT_CHAIN",
+     "chain:0:c38339996:d613439937:2:1",
+     "chain_start"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c64612053@p0:1:2",
+     "pending_card"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:0/4/0",
+     "place"
+    ],
+    [
+     "SELECT_POSITION",
+     "position:1",
+     "position"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "activate:c32807846:2:0:d0",
+     "start_activate"
+    ],
+    [
+     "SELECT_PLACE",
+     "place:1/8/0",
+     "place"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c16605586@p1:1:3",
+     "pending_card"
+    ],
+    [
+     "SELECT_EFFECTYN",
+     "yes:c64612053",
+     "effectyn_yes"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CARD",
+     "select:c9251497@p0:2:2",
+     "pending_card"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ],
+    [
+     "SELECT_CHAIN",
+     "no_chain",
+     "chain_pass"
+    ],
+    [
+     "SELECT_IDLECMD",
+     "to_ep",
+     "idle_pass"
+    ]
+   ],
+   "checks": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "mismatch": null
+  }
+ ],
+ "pairs": [
+  {
+   "pair": [
+    "t259-8be3b7dd19fc",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "ok": false,
+   "kind": null,
+   "hand": null,
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "skipped": "main_missing:64612053"
+    }
+   ]
+  },
+  {
+   "pair": [
+    "t259-7663470f2a31",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "ok": true,
+   "kind": "same_hand",
+   "hand": [
+    9251497,
+    38339996,
+    98567237,
+    572850,
+    98567237
+   ],
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      9251497,
+      38339996,
+      98567237,
+      572850,
+      98567237
+     ],
+     "ok": true,
+     "mismatch": null,
+     "checks_ok": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    "t259-da6975ad5c03",
+    "t259-7bdcaa7ff2c2"
+   ],
+   "ok": true,
+   "kind": "same_hand",
+   "hand": [
+    9251497,
+    38339996,
+    80845034,
+    572850,
+    98567237
+   ],
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      9251497,
+      38339996,
+      80845034,
+      572850,
+      98567237
+     ],
+     "ok": true,
+     "mismatch": null,
+     "checks_ok": true
+    }
+   ]
+  },
+  {
+   "pair": [
+    "t259-7663470f2a31",
+    "t259-8be3b7dd19fc"
+   ],
+   "ok": false,
+   "kind": null,
+   "hand": null,
+   "attempts": [
+    {
+     "kind": "same_hand",
+     "order": [
+      0,
+      1
+     ],
+     "hand": [
+      572850,
+      64612053,
+      98567237,
+      4928565,
+      98567237
+     ],
+     "ok": false,
+     "mismatch": null,
+     "checks_ok": false
+    },
+    {
+     "kind": "same_hand",
+     "order": [
+      1,
+      0
+     ],
+     "hand": [
+      572850,
+      64612053,
+      98567237,
+      4928565,
+      98567237
+     ],
+     "ok": false,
+     "mismatch": null,
+     "checks_ok": false
+    }
+   ]
+  }
+ ]
+}

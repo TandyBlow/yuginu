@@ -1,0 +1,374 @@
+{
+ "experiment": "E_unknown_heldout",
+ "seed": 259,
+ "freeze": {
+  "pool": "heldout",
+  "pool_file_sha256": "2e610eec232ead3539a4484bdad9e6ebbb178f02123838cbbc1098628e50ab7f",
+  "pool_sha256_field": "5d06233aa2f45da8407519e7c7b74bfd807b263bee7c4c120b10a36d5cda7c49",
+  "seed": 259,
+  "budget": {
+   "max_starts": 16,
+   "max_plans": 6,
+   "max_verify": 12,
+   "time_limit": 60.0,
+   "extra_max_verify": 4
+  },
+  "frozen_before_discovery": true
+ },
+ "discovery_stats": {
+  "discover": {
+   "pool": "heldout",
+   "starts": 16,
+   "plans_checked": 51,
+   "n_candidates": 32,
+   "n_skipped_starter": 0,
+   "n_tried": 12,
+   "n_verified": 6,
+   "n_failed": 6,
+   "elapsed_s": 42.32
+  },
+  "extra": [
+   {
+    "target": 60461804,
+    "kind": "fusion",
+    "material_sets": 0,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 50954680,
+    "kind": "synchro",
+    "material_sets": 0,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 14577226,
+    "kind": "synchro",
+    "material_sets": 160,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 46759931,
+    "kind": "fusion",
+    "material_sets": 24,
+    "attempts": 4,
+    "ok": 0,
+    "fail": 4
+   }
+  ],
+  "extra_attempts": 4
+ },
+ "n_verified": 6,
+ "n_failed": 6,
+ "novelty_counts": {
+  "unclassified_unknown": 6
+ },
+ "rows": [
+  {
+   "id": "t259-95a20996c70e",
+   "evidence": "S4",
+   "starter": 27780618,
+   "starter_name": "幻影英雄 仿生人",
+   "steps": [
+    [
+     "normal_summon",
+     27780618,
+     null
+    ],
+    [
+     "trigger",
+     27780618,
+     "e1"
+    ],
+    [
+     "trigger",
+     50720316,
+     "e2"
+    ]
+   ],
+   "required_main": {
+    "27780618": 2,
+    "50720316": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_conflict",
+    "G_lock_ok"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     27780618,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  },
+  {
+   "id": "t259-5e66958731f3",
+   "evidence": "S4",
+   "starter": 27780618,
+   "starter_name": "幻影英雄 仿生人",
+   "steps": [
+    [
+     "normal_summon",
+     27780618,
+     null
+    ],
+    [
+     "trigger",
+     27780618,
+     "e1"
+    ],
+    [
+     "trigger",
+     50720316,
+     "e2"
+    ],
+    [
+     "activate",
+     14124483,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "27780618": 1,
+    "50720316": 1,
+    "14124483": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_conflict",
+    "G_lock_ok",
+    "J_utility_reuse"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     14124483,
+     27780618,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  },
+  {
+   "id": "t259-60ba72aa53e5",
+   "evidence": "S4",
+   "starter": 27780618,
+   "starter_name": "幻影英雄 仿生人",
+   "steps": [
+    [
+     "normal_summon",
+     27780618,
+     null
+    ],
+    [
+     "trigger",
+     27780618,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "27780618": 1,
+    "50720316": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_conflict",
+    "G_lock_ok"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     27780618,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  },
+  {
+   "id": "t259-7d2f8ae608e1",
+   "evidence": "S4",
+   "starter": 27780618,
+   "starter_name": "幻影英雄 仿生人",
+   "steps": [
+    [
+     "normal_summon",
+     27780618,
+     null
+    ],
+    [
+     "trigger",
+     27780618,
+     "e2"
+    ]
+   ],
+   "required_main": {
+    "27780618": 1,
+    "50720316": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_conflict",
+    "G_lock_ok"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     27780618,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  },
+  {
+   "id": "t259-e538af7efd7e",
+   "evidence": "S4",
+   "starter": 27780618,
+   "starter_name": "幻影英雄 仿生人",
+   "steps": [
+    [
+     "normal_summon",
+     27780618,
+     null
+    ],
+    [
+     "trigger",
+     27780618,
+     "e1"
+    ],
+    [
+     "trigger",
+     50720316,
+     "e2"
+    ],
+    [
+     "activate",
+     18094166,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "27780618": 1,
+    "50720316": 2,
+    "18094166": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_conflict",
+    "G_lock_ok",
+    "J_utility_reuse"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     18094166,
+     27780618,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  },
+  {
+   "id": "t259-99f21c20d70f",
+   "evidence": "S4",
+   "starter": 18094166,
+   "starter_name": "幻影英雄 独善人",
+   "steps": [
+    [
+     "activate",
+     18094166,
+     "e1"
+    ],
+    [
+     "trigger",
+     50720316,
+     "e2"
+    ]
+   ],
+   "required_main": {
+    "18094166": 2,
+    "50720316": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "relations": [
+    "A_supply",
+    "B_cost_use",
+    "C_event",
+    "D_identity",
+    "E_route_switch",
+    "G_lock_ok",
+    "J_utility_reuse"
+   ],
+   "novelty": {
+    "label": "unclassified_unknown",
+    "cards": [
+     18094166,
+     50720316
+    ],
+    "new_to_project_history": [],
+    "known_starter": false,
+    "community_unknown": "unverified",
+    "note": "community novelty cannot be verified offline; only project-internal novelty is classified"
+   }
+  }
+ ],
+ "notes": [
+  "heldout pool excludes hero/speedroid deck cards from working pools; frozen before discovery",
+  "novelty is classified against pre-R25.9 project inventory; claims of community novelty are not made",
+  "unknown/failed samples are kept in discovery failure list"
+ ],
+ "elapsed_s": 43.9
+}

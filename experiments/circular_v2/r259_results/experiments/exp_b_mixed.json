@@ -1,0 +1,1402 @@
+{
+ "experiment": "B_mixed_pools",
+ "seed": 259,
+ "rows": [
+  {
+   "pool": "mixed_50",
+   "size": 50,
+   "main": 41,
+   "extra": 9,
+   "index_s": 0.36,
+   "budget": {
+    "max_starts": 12,
+    "max_plans": 6,
+    "max_verify": 12,
+    "max_universe": 48,
+    "time_limit": 75.0,
+    "extra_max_verify": 4
+   },
+   "discovery": {
+    "discover": {
+     "pool": "mixed_50",
+     "starts": 12,
+     "plans_checked": 3,
+     "n_candidates": 3,
+     "n_skipped_starter": 0,
+     "n_tried": 3,
+     "n_verified": 0,
+     "n_failed": 3,
+     "elapsed_s": 12.52
+    },
+    "extra": [
+     {
+      "target": 93084621,
+      "kind": "link",
+      "material_sets": 160,
+      "attempts": 4,
+      "ok": 0,
+      "fail": 4
+     }
+    ],
+    "extra_attempts": 4
+   },
+   "elapsed_s": 13.34,
+   "composition_s": 0.0,
+   "n_tactics": 0,
+   "n_failed": 3,
+   "n_unique_starters": 0,
+   "n_extra_deck_tactics": 0,
+   "n_opponent_dependent": 0,
+   "engine_pass_rate": 0.0,
+   "relation_pair_counts": {},
+   "fset_verdict_counts": {},
+   "n_pairs_analyzed": 0,
+   "tactics": [],
+   "pairs_top": []
+  },
+  {
+   "pool": "mixed_100",
+   "size": 100,
+   "main": 82,
+   "extra": 18,
+   "index_s": 0.55,
+   "budget": {
+    "max_starts": 12,
+    "max_plans": 6,
+    "max_verify": 12,
+    "max_universe": 48,
+    "time_limit": 75.0,
+    "extra_max_verify": 4
+   },
+   "discovery": {
+    "discover": {
+     "pool": "mixed_100",
+     "starts": 12,
+     "plans_checked": 43,
+     "n_candidates": 34,
+     "n_skipped_starter": 0,
+     "n_tried": 12,
+     "n_verified": 8,
+     "n_failed": 4,
+     "elapsed_s": 16.68
+    },
+    "extra": [
+     {
+      "target": 39138610,
+      "kind": "link",
+      "material_sets": 160,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 28168628,
+      "kind": "link",
+      "material_sets": 0,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 27315304,
+      "kind": "synchro",
+      "material_sets": 160,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 27420823,
+      "kind": "xyz",
+      "material_sets": 0,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 6840573,
+      "kind": "fusion",
+      "material_sets": 160,
+      "attempts": 4,
+      "ok": 0,
+      "fail": 4
+     }
+    ],
+    "extra_attempts": 4
+   },
+   "elapsed_s": 17.7,
+   "composition_s": 0.01,
+   "n_tactics": 8,
+   "n_failed": 4,
+   "n_unique_starters": 3,
+   "n_extra_deck_tactics": 0,
+   "n_opponent_dependent": 0,
+   "engine_pass_rate": 0.6666666666666666,
+   "relation_pair_counts": {
+    "D_identity": 7,
+    "G_lock_conflict": 10,
+    "G_lock_ok": 18
+   },
+   "fset_verdict_counts": {
+    "no_gain": 25,
+    "independent_strong": 3
+   },
+   "n_pairs_analyzed": 28,
+   "tactics": [
+    {
+     "id": "t259-d79cf503c016",
+     "evidence": "S4",
+     "starter": 84206435,
+     "starter_name": "冰结界的纹章",
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       44877690,
+       null
+      ]
+     ],
+     "required_main": {
+      "84206435": 1,
+      "44877690": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-ea7c9d4651ef",
+     "evidence": "S4",
+     "starter": 84206435,
+     "starter_name": "冰结界的纹章",
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "84206435": 1,
+      "50032342": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-04af4648f53e",
+     "evidence": "S4",
+     "starter": 32807846,
+     "starter_name": "增援",
+     "hand": [
+      32807846
+     ],
+     "steps": [
+      [
+       "activate",
+       32807846,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       29302858,
+       null
+      ]
+     ],
+     "required_main": {
+      "32807846": 1,
+      "29302858": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-c233a784f919",
+     "evidence": "S4",
+     "starter": 94886282,
+     "starter_name": "光之援军",
+     "hand": [
+      94886282
+     ],
+     "steps": [
+      [
+       "activate",
+       94886282,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "94886282": 1,
+      "59481082": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-5592802f7013",
+     "evidence": "S4",
+     "starter": 32807846,
+     "starter_name": "增援",
+     "hand": [
+      32807846
+     ],
+     "steps": [
+      [
+       "activate",
+       32807846,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "32807846": 1,
+      "29302858": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-fb4412f0d256",
+     "evidence": "S4",
+     "starter": 84206435,
+     "starter_name": "冰结界的纹章",
+     "hand": [
+      84206435
+     ],
+     "steps": [
+      [
+       "activate",
+       84206435,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       50032342,
+       null
+      ]
+     ],
+     "required_main": {
+      "84206435": 1,
+      "50032342": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-084b096205ac",
+     "evidence": "S4",
+     "starter": 94886282,
+     "starter_name": "光之援军",
+     "hand": [
+      94886282
+     ],
+     "steps": [
+      [
+       "activate",
+       94886282,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       59481082,
+       null
+      ]
+     ],
+     "required_main": {
+      "94886282": 1,
+      "59481082": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-88f0e9fda814",
+     "evidence": "S4",
+     "starter": 32807846,
+     "starter_name": "增援",
+     "hand": [
+      32807846
+     ],
+     "steps": [
+      [
+       "activate",
+       32807846,
+       "e1"
+      ],
+      [
+       "normal_summon",
+       91215724,
+       null
+      ]
+     ],
+     "required_main": {
+      "32807846": 1,
+      "91215724": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    }
+   ],
+   "pairs_top": [
+    {
+     "a": "t259-04af4648f53e",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-d79cf503c016",
+     "b": "t259-fb4412f0d256",
+     "kinds": [
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-04af4648f53e",
+     "b": "t259-084b096205ac",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-04af4648f53e",
+     "b": "t259-5592802f7013",
+     "kinds": [
+      "D_identity",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-04af4648f53e",
+     "b": "t259-fb4412f0d256",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-084b096205ac",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5592802f7013",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "D_identity",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-c233a784f919",
+     "b": "t259-084b096205ac",
+     "kinds": [
+      "D_identity",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-d79cf503c016",
+     "b": "t259-04af4648f53e",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-d79cf503c016",
+     "b": "t259-084b096205ac",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-d79cf503c016",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-d79cf503c016",
+     "b": "t259-ea7c9d4651ef",
+     "kinds": [
+      "D_identity",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-ea7c9d4651ef",
+     "b": "t259-fb4412f0d256",
+     "kinds": [
+      "D_identity",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-fb4412f0d256",
+     "b": "t259-084b096205ac",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-fb4412f0d256",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-04af4648f53e",
+     "b": "t259-c233a784f919",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5592802f7013",
+     "b": "t259-084b096205ac",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5592802f7013",
+     "b": "t259-fb4412f0d256",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-c233a784f919",
+     "b": "t259-5592802f7013",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-c233a784f919",
+     "b": "t259-88f0e9fda814",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "no_gain",
+     "fset_new_payoff": []
+    }
+   ]
+  },
+  {
+   "pool": "mixed_200",
+   "size": 200,
+   "main": 164,
+   "extra": 36,
+   "index_s": 1.03,
+   "budget": {
+    "max_starts": 24,
+    "max_plans": 6,
+    "max_verify": 28,
+    "max_universe": 48,
+    "time_limit": 150.0,
+    "extra_max_verify": 5
+   },
+   "discovery": {
+    "discover": {
+     "pool": "mixed_200",
+     "starts": 24,
+     "plans_checked": 52,
+     "n_candidates": 32,
+     "n_skipped_starter": 0,
+     "n_tried": 28,
+     "n_verified": 1,
+     "n_failed": 27,
+     "elapsed_s": 33.44
+    },
+    "extra": [
+     {
+      "target": 52687916,
+      "kind": "synchro",
+      "material_sets": 160,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 61374414,
+      "kind": "xyz",
+      "material_sets": 4,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 9839945,
+      "kind": "link",
+      "material_sets": 160,
+      "attempts": 5,
+      "ok": 0,
+      "fail": 5
+     }
+    ],
+    "extra_attempts": 5
+   },
+   "elapsed_s": 35.17,
+   "composition_s": 0.0,
+   "n_tactics": 1,
+   "n_failed": 27,
+   "n_unique_starters": 1,
+   "n_extra_deck_tactics": 0,
+   "n_opponent_dependent": 0,
+   "engine_pass_rate": 0.03571428571428571,
+   "relation_pair_counts": {},
+   "fset_verdict_counts": {},
+   "n_pairs_analyzed": 0,
+   "tactics": [
+    {
+     "id": "t259-72a12dcd2129",
+     "evidence": "S4",
+     "starter": 572850,
+     "starter_name": "珠泪哀歌族·塞壬人鱼",
+     "hand": [
+      572850,
+      82176812
+     ],
+     "steps": [
+      [
+       "activate",
+       572850,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "572850": 1,
+      "82176812": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    }
+   ],
+   "pairs_top": []
+  },
+  {
+   "pool": "mixed_500",
+   "size": 500,
+   "main": 410,
+   "extra": 90,
+   "index_s": 1.86,
+   "budget": {
+    "max_starts": 32,
+    "max_plans": 6,
+    "max_verify": 32,
+    "max_universe": 48,
+    "time_limit": 150.0,
+    "extra_max_verify": 6
+   },
+   "discovery": {
+    "discover": {
+     "pool": "mixed_500",
+     "starts": 32,
+     "plans_checked": 78,
+     "n_candidates": 47,
+     "n_skipped_starter": 6,
+     "n_tried": 32,
+     "n_verified": 9,
+     "n_failed": 23,
+     "elapsed_s": 54.77
+    },
+    "extra": [
+     {
+      "target": 77894049,
+      "kind": "xyz",
+      "material_sets": 3,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 18969888,
+      "kind": "synchro",
+      "material_sets": 0,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 42302563,
+      "kind": "synchro",
+      "material_sets": 160,
+      "attempts": 6,
+      "ok": 0,
+      "fail": 6
+     }
+    ],
+    "extra_attempts": 6
+   },
+   "elapsed_s": 57.72,
+   "composition_s": 0.01,
+   "n_tactics": 9,
+   "n_failed": 23,
+   "n_unique_starters": 4,
+   "n_extra_deck_tactics": 0,
+   "n_opponent_dependent": 0,
+   "engine_pass_rate": 0.28125,
+   "relation_pair_counts": {
+    "B_cost_use": 6,
+    "C_event": 31,
+    "G_lock_ok": 21,
+    "D_identity": 21,
+    "G_lock_conflict": 15,
+    "J_utility_reuse": 1
+   },
+   "fset_verdict_counts": {
+    "independent_strong": 36
+   },
+   "n_pairs_analyzed": 36,
+   "tactics": [
+    {
+     "id": "t259-5e66958731f3",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e1"
+      ],
+      [
+       "trigger",
+       50720316,
+       "e2"
+      ],
+      [
+       "activate",
+       14124483,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "27780618": 1,
+      "50720316": 1,
+      "14124483": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-95a20996c70e",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e1"
+      ],
+      [
+       "trigger",
+       50720316,
+       "e2"
+      ]
+     ],
+     "required_main": {
+      "27780618": 2,
+      "50720316": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-a49f9e9f74b4",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e2"
+      ],
+      [
+       "trigger",
+       50720316,
+       "e2"
+      ],
+      [
+       "activate",
+       14124483,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "27780618": 1,
+      "50720316": 1,
+      "14124483": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-196558706a43",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e2"
+      ],
+      [
+       "trigger",
+       50720316,
+       "e2"
+      ]
+     ],
+     "required_main": {
+      "27780618": 2,
+      "50720316": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-97c3159d29e1",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "27780618": 1,
+      "16605586": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-7663470f2a31",
+     "evidence": "S4",
+     "starter": 98567237,
+     "starter_name": "刻魔的咏圣",
+     "hand": [
+      98567237
+     ],
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "98567237": 1,
+      "22617205": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-da6975ad5c03",
+     "evidence": "S4",
+     "starter": 80845034,
+     "starter_name": "“罪宝狩猎之恶魔”",
+     "hand": [
+      80845034
+     ],
+     "steps": [
+      [
+       "activate",
+       80845034,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "80845034": 1,
+      "72270339": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-dd3e8285119a",
+     "evidence": "S4",
+     "starter": 27780618,
+     "starter_name": "幻影英雄 仿生人",
+     "hand": [
+      27780618
+     ],
+     "steps": [
+      [
+       "normal_summon",
+       27780618,
+       null
+      ],
+      [
+       "trigger",
+       27780618,
+       "e2"
+      ]
+     ],
+     "required_main": {
+      "27780618": 1,
+      "16605586": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-8be3b7dd19fc",
+     "evidence": "S4",
+     "starter": 572850,
+     "starter_name": "珠泪哀歌族·塞壬人鱼",
+     "hand": [
+      572850,
+      64612053
+     ],
+     "steps": [
+      [
+       "activate",
+       572850,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "572850": 1,
+      "64612053": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    }
+   ],
+   "pairs_top": [
+    {
+     "a": "t259-196558706a43",
+     "b": "t259-7663470f2a31",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-7663470f2a31",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-7663470f2a31",
+     "b": "t259-dd3e8285119a",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-95a20996c70e",
+     "b": "t259-7663470f2a31",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-97c3159d29e1",
+     "b": "t259-7663470f2a31",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-a49f9e9f74b4",
+     "b": "t259-7663470f2a31",
+     "kinds": [
+      "B_cost_use",
+      "C_event",
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-a49f9e9f74b4",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict",
+      "J_utility_reuse"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-196558706a43",
+     "b": "t259-97c3159d29e1",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-196558706a43",
+     "b": "t259-dd3e8285119a",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-196558706a43",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-95a20996c70e",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-97c3159d29e1",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-5e66958731f3",
+     "b": "t259-dd3e8285119a",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-95a20996c70e",
+     "b": "t259-196558706a43",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-95a20996c70e",
+     "b": "t259-97c3159d29e1",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-95a20996c70e",
+     "b": "t259-a49f9e9f74b4",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-95a20996c70e",
+     "b": "t259-dd3e8285119a",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-97c3159d29e1",
+     "b": "t259-dd3e8285119a",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-a49f9e9f74b4",
+     "b": "t259-196558706a43",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    },
+    {
+     "a": "t259-a49f9e9f74b4",
+     "b": "t259-97c3159d29e1",
+     "kinds": [
+      "C_event",
+      "D_identity",
+      "G_lock_conflict"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    }
+   ]
+  },
+  {
+   "pool": "mixed_1000",
+   "size": 1000,
+   "main": 820,
+   "extra": 180,
+   "index_s": 2.79,
+   "budget": {
+    "max_starts": 32,
+    "max_plans": 6,
+    "max_verify": 32,
+    "max_universe": 48,
+    "time_limit": 150.0,
+    "extra_max_verify": 6
+   },
+   "discovery": {
+    "discover": {
+     "pool": "mixed_1000",
+     "starts": 32,
+     "plans_checked": 54,
+     "n_candidates": 49,
+     "n_skipped_starter": 0,
+     "n_tried": 32,
+     "n_verified": 2,
+     "n_failed": 30,
+     "elapsed_s": 30.76
+    },
+    "extra": [
+     {
+      "target": 15844566,
+      "kind": "link",
+      "material_sets": 160,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 80532587,
+      "kind": "contact_fusion",
+      "material_sets": 0,
+      "attempts": 0,
+      "ok": 0,
+      "fail": 0
+     },
+     {
+      "target": 8198620,
+      "kind": "fusion",
+      "material_sets": 22,
+      "attempts": 6,
+      "ok": 0,
+      "fail": 6
+     }
+    ],
+    "extra_attempts": 6
+   },
+   "elapsed_s": 34.49,
+   "composition_s": 0.0,
+   "n_tactics": 2,
+   "n_failed": 30,
+   "n_unique_starters": 2,
+   "n_extra_deck_tactics": 0,
+   "n_opponent_dependent": 0,
+   "engine_pass_rate": 0.0625,
+   "relation_pair_counts": {
+    "G_lock_ok": 1
+   },
+   "fset_verdict_counts": {
+    "independent_strong": 1
+   },
+   "n_pairs_analyzed": 1,
+   "tactics": [
+    {
+     "id": "t259-aa35469a41a6",
+     "evidence": "S4",
+     "starter": 98567237,
+     "starter_name": "刻魔的咏圣",
+     "hand": [
+      98567237
+     ],
+     "steps": [
+      [
+       "activate",
+       98567237,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "98567237": 1,
+      "28803166": 2
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    },
+    {
+     "id": "t259-e0d16746d76b",
+     "evidence": "S4",
+     "starter": 572850,
+     "starter_name": "珠泪哀歌族·塞壬人鱼",
+     "hand": [
+      572850,
+      44161893
+     ],
+     "steps": [
+      [
+       "activate",
+       572850,
+       "e1"
+      ]
+     ],
+     "required_main": {
+      "572850": 1,
+      "44161893": 1
+     },
+     "required_extra": {},
+     "external": [],
+     "extra_target": null
+    }
+   ],
+   "pairs_top": [
+    {
+     "a": "t259-aa35469a41a6",
+     "b": "t259-e0d16746d76b",
+     "kinds": [
+      "G_lock_ok"
+     ],
+     "fset_verdict": "independent_strong",
+     "fset_new_payoff": []
+    }
+   ]
+  }
+ ],
+ "isolation": [
+  {
+   "pool": "mixed_50",
+   "size": 50,
+   "main": 41,
+   "extra": 9,
+   "extra_keys": [],
+   "overlap": [],
+   "extra_in_main": [],
+   "main_in_extra": [],
+   "sha_ok": true,
+   "ok": true
+  },
+  {
+   "pool": "mixed_100",
+   "size": 100,
+   "main": 82,
+   "extra": 18,
+   "extra_keys": [],
+   "overlap": [],
+   "extra_in_main": [],
+   "main_in_extra": [],
+   "sha_ok": true,
+   "ok": true
+  },
+  {
+   "pool": "mixed_200",
+   "size": 200,
+   "main": 164,
+   "extra": 36,
+   "extra_keys": [],
+   "overlap": [],
+   "extra_in_main": [],
+   "main_in_extra": [],
+   "sha_ok": true,
+   "ok": true
+  },
+  {
+   "pool": "mixed_500",
+   "size": 500,
+   "main": 410,
+   "extra": 90,
+   "extra_keys": [],
+   "overlap": [],
+   "extra_in_main": [],
+   "main_in_extra": [],
+   "sha_ok": true,
+   "ok": true
+  },
+  {
+   "pool": "mixed_1000",
+   "size": 1000,
+   "main": 820,
+   "extra": 180,
+   "extra_keys": [],
+   "overlap": [],
+   "extra_in_main": [],
+   "main_in_extra": [],
+   "sha_ok": true,
+   "ok": true
+  }
+ ]
+}

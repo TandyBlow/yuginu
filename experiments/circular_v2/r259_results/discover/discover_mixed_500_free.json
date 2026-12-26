@@ -1,0 +1,366 @@
+{
+ "schema": "r259_discover_v1",
+ "ok": true,
+ "pool": "mixed_500",
+ "target": null,
+ "target_ref": null,
+ "seed": 259,
+ "stats": {
+  "discover": {
+   "pool": "mixed_500",
+   "starts": 24,
+   "plans_checked": 44,
+   "n_candidates": 29,
+   "n_skipped_starter": 6,
+   "n_tried": 24,
+   "n_verified": 6,
+   "n_failed": 18,
+   "elapsed_s": 63.52
+  },
+  "extra": [
+   {
+    "target": 77894049,
+    "kind": "xyz",
+    "material_sets": 3,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 18969888,
+    "kind": "synchro",
+    "material_sets": 0,
+    "attempts": 0,
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "target": 42302563,
+    "kind": "synchro",
+    "material_sets": 160,
+    "attempts": 6,
+    "ok": 0,
+    "fail": 6
+   },
+   {
+    "target": 40673853,
+    "kind": "xyz",
+    "material_sets": 6,
+    "attempts": 2,
+    "ok": 0,
+    "fail": 2
+   }
+  ],
+  "extra_attempts": 8
+ },
+ "n_verified": 6,
+ "n_failed": 18,
+ "tactics": [
+  {
+   "id": "t259-7663470f2a31",
+   "evidence": "S4",
+   "starter": 98567237,
+   "starter_name": "刻魔的咏圣",
+   "hand": [
+    98567237
+   ],
+   "steps": [
+    [
+     "activate",
+     98567237,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "98567237": 1,
+    "22617205": 2
+   },
+   "required_extra": {},
+   "external": [],
+   "extra_target": null,
+   "engine_ok": true
+  },
+  {
+   "id": "t259-da6975ad5c03",
+   "evidence": "S4",
+   "starter": 80845034,
+   "starter_name": "“罪宝狩猎之恶魔”",
+   "hand": [
+    80845034
+   ],
+   "steps": [
+    [
+     "activate",
+     80845034,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "80845034": 1,
+    "72270339": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "extra_target": null,
+   "engine_ok": true
+  },
+  {
+   "id": "t259-8be3b7dd19fc",
+   "evidence": "S4",
+   "starter": 572850,
+   "starter_name": "珠泪哀歌族·塞壬人鱼",
+   "hand": [
+    572850,
+    64612053
+   ],
+   "steps": [
+    [
+     "activate",
+     572850,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "572850": 1,
+    "64612053": 1
+   },
+   "required_extra": {},
+   "external": [],
+   "extra_target": null,
+   "engine_ok": true
+  },
+  {
+   "id": "t259-7bdcaa7ff2c2",
+   "evidence": "S4",
+   "starter": 9251497,
+   "starter_name": "救金鱼",
+   "hand": [
+    9251497,
+    38339996
+   ],
+   "steps": [
+    [
+     "trigger",
+     38339996,
+     "e2"
+    ],
+    [
+     "trigger",
+     64612053,
+     "e3"
+    ]
+   ],
+   "required_main": {
+    "9251497": 1,
+    "38339996": 1,
+    "64612053": 1
+   },
+   "required_extra": {},
+   "external": [
+    {
+     "kind": "opp_monster_effect_on_field",
+     "card": 38339996,
+     "eid": "e2"
+    },
+    {
+     "kind": "opp_add_to_hand",
+     "card": 64612053,
+     "eid": "e3"
+    }
+   ],
+   "extra_target": null,
+   "engine_ok": true
+  },
+  {
+   "id": "t259-f869f1172587",
+   "evidence": "S4",
+   "starter": 572850,
+   "starter_name": "珠泪哀歌族·塞壬人鱼",
+   "hand": [
+    572850,
+    64612053,
+    38339996
+   ],
+   "steps": [
+    [
+     "activate",
+     572850,
+     "e1"
+    ],
+    [
+     "trigger",
+     38339996,
+     "e2"
+    ],
+    [
+     "activate",
+     37617348,
+     "e5"
+    ],
+    [
+     "normal_summon",
+     38339996,
+     null
+    ]
+   ],
+   "required_main": {
+    "572850": 1,
+    "64612053": 1,
+    "38339996": 2,
+    "37617348": 1
+   },
+   "required_extra": {},
+   "external": [
+    {
+     "kind": "opp_monster_effect_on_field",
+     "card": 38339996,
+     "eid": "e2"
+    }
+   ],
+   "extra_target": null,
+   "engine_ok": true
+  },
+  {
+   "id": "t259-00bbdd8caca9",
+   "evidence": "S4",
+   "starter": 572850,
+   "starter_name": "珠泪哀歌族·塞壬人鱼",
+   "hand": [
+    572850,
+    64612053,
+    38339996
+   ],
+   "steps": [
+    [
+     "activate",
+     572850,
+     "e1"
+    ],
+    [
+     "trigger",
+     38339996,
+     "e2"
+    ],
+    [
+     "activate",
+     37617348,
+     "e5"
+    ],
+    [
+     "activate",
+     37495766,
+     "e1"
+    ]
+   ],
+   "required_main": {
+    "572850": 1,
+    "64612053": 1,
+    "38339996": 1,
+    "37617348": 1,
+    "37495766": 1
+   },
+   "required_extra": {},
+   "external": [
+    {
+     "kind": "opp_monster_effect_on_field",
+     "card": 38339996,
+     "eid": "e2"
+    }
+   ],
+   "extra_target": null,
+   "engine_ok": true
+  }
+ ],
+ "failed": [
+  {
+   "id": "t259-6d4aad5a0f3e",
+   "starter": 7925734,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-7490eadd8a3e",
+   "starter": 7925734,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-7df72ef0281f",
+   "starter": 7925734,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-be8388d7cea4",
+   "starter": 7925734,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-c3b8a78427a6",
+   "starter": 7925734,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-82e95ca8017d",
+   "starter": 7925734,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-b04e82772b70",
+   "starter": 80845034,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-22eb5322397d",
+   "starter": 13090893,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-40948ba04201",
+   "starter": 80845034,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-2679b85874d5",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-2f054afc4015",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-223d18436ec7",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-60ebd3b1ab30",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-ca81492350b9",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-af289f7479b9",
+   "starter": 79015062,
+   "mismatch": "plan_step_not_offered"
+  },
+  {
+   "id": "t259-ff2ddd38a57a",
+   "starter": 80845034,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-4bd6506c6131",
+   "starter": 80845034,
+   "mismatch": "step_not_executed"
+  },
+  {
+   "id": "t259-9bff6ecc84a0",
+   "starter": 80845034,
+   "mismatch": "step_not_executed"
+  }
+ ]
+}
