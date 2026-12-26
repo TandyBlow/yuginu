@@ -1,0 +1,2750 @@
+{
+ "n_vectors": 16384,
+ "n_conditions": 185,
+ "slot_sweep": [
+  {
+   "B": 0,
+   "n_le_B": 1,
+   "n_exact_B": 1,
+   "expand_U_gt0_le_B": 0,
+   "expand_U_ge05_le_B": 0,
+   "expand_L_gt0_le_B": 0,
+   "top_expand_U": 0.0
+  },
+  {
+   "B": 1,
+   "n_le_B": 8,
+   "n_exact_B": 7,
+   "expand_U_gt0_le_B": 4,
+   "expand_U_ge05_le_B": 0,
+   "expand_L_gt0_le_B": 4,
+   "top_expand_U": 0.125
+  },
+  {
+   "B": 2,
+   "n_le_B": 36,
+   "n_exact_B": 28,
+   "expand_U_gt0_le_B": 27,
+   "expand_U_ge05_le_B": 0,
+   "expand_L_gt0_le_B": 27,
+   "top_expand_U": 0.2371794879436493
+  },
+  {
+   "B": 3,
+   "n_le_B": 120,
+   "n_exact_B": 84,
+   "expand_U_gt0_le_B": 104,
+   "expand_U_ge05_le_B": 0,
+   "expand_L_gt0_le_B": 104,
+   "top_expand_U": 0.3375506103038788
+  },
+  {
+   "B": 4,
+   "n_le_B": 323,
+   "n_exact_B": 203,
+   "expand_U_gt0_le_B": 301,
+   "expand_U_ge05_le_B": 0,
+   "expand_L_gt0_le_B": 301,
+   "top_expand_U": 0.4270707964897156
+  },
+  {
+   "B": 5,
+   "n_le_B": 736,
+   "n_exact_B": 413,
+   "expand_U_gt0_le_B": 710,
+   "expand_U_ge05_le_B": 152,
+   "expand_L_gt0_le_B": 710,
+   "top_expand_U": 0.5066443085670471
+  },
+  {
+   "B": 6,
+   "n_le_B": 1464,
+   "n_exact_B": 728,
+   "expand_U_gt0_le_B": 1436,
+   "expand_U_ge05_le_B": 588,
+   "expand_L_gt0_le_B": 1436,
+   "top_expand_U": 0.5771237015724182
+  },
+  {
+   "B": 7,
+   "n_le_B": 2592,
+   "n_exact_B": 1128,
+   "expand_U_gt0_le_B": 2564,
+   "expand_U_ge05_le_B": 1449,
+   "expand_L_gt0_le_B": 2564,
+   "top_expand_U": 0.6393113732337952
+  },
+  {
+   "B": 8,
+   "n_le_B": 4146,
+   "n_exact_B": 1554,
+   "expand_U_gt0_le_B": 4118,
+   "expand_U_ge05_le_B": 2856,
+   "expand_L_gt0_le_B": 4118,
+   "top_expand_U": 0.6939611434936523
+  },
+  {
+   "B": 9,
+   "n_le_B": 6064,
+   "n_exact_B": 1918,
+   "expand_U_gt0_le_B": 6036,
+   "expand_U_ge05_le_B": 4691,
+   "expand_L_gt0_le_B": 6036,
+   "top_expand_U": 0.7417797446250916
+  },
+  {
+   "B": 10,
+   "n_le_B": 8192,
+   "n_exact_B": 2128,
+   "expand_U_gt0_le_B": 8164,
+   "expand_U_ge05_le_B": 6788,
+   "expand_L_gt0_le_B": 8164,
+   "top_expand_U": 0.7834281921386719
+  },
+  {
+   "B": 11,
+   "n_le_B": 10320,
+   "n_exact_B": 2128,
+   "expand_U_gt0_le_B": 10292,
+   "expand_U_ge05_le_B": 8916,
+   "expand_L_gt0_le_B": 10292,
+   "top_expand_U": 0.8195234537124634
+  },
+  {
+   "B": 12,
+   "n_le_B": 12238,
+   "n_exact_B": 1918,
+   "expand_U_gt0_le_B": 12210,
+   "expand_U_ge05_le_B": 10834,
+   "expand_L_gt0_le_B": 12210,
+   "top_expand_U": 0.8506401181221008
+  },
+  {
+   "B": 13,
+   "n_le_B": 13792,
+   "n_exact_B": 1554,
+   "expand_U_gt0_le_B": 13764,
+   "expand_U_ge05_le_B": 12388,
+   "expand_L_gt0_le_B": 13764,
+   "top_expand_U": 0.8773115277290344
+  },
+  {
+   "B": 14,
+   "n_le_B": 14920,
+   "n_exact_B": 1128,
+   "expand_U_gt0_le_B": 14892,
+   "expand_U_ge05_le_B": 13516,
+   "expand_L_gt0_le_B": 14892,
+   "top_expand_U": 0.9000316262245178
+  },
+  {
+   "B": 15,
+   "n_le_B": 15648,
+   "n_exact_B": 728,
+   "expand_U_gt0_le_B": 15620,
+   "expand_U_ge05_le_B": 14244,
+   "expand_L_gt0_le_B": 15620,
+   "top_expand_U": 0.919256329536438
+  },
+  {
+   "B": 16,
+   "n_le_B": 16061,
+   "n_exact_B": 413,
+   "expand_U_gt0_le_B": 16033,
+   "expand_U_ge05_le_B": 14657,
+   "expand_L_gt0_le_B": 16033,
+   "top_expand_U": 0.9354050159454346
+  },
+  {
+   "B": 17,
+   "n_le_B": 16264,
+   "n_exact_B": 203,
+   "expand_U_gt0_le_B": 16236,
+   "expand_U_ge05_le_B": 14860,
+   "expand_L_gt0_le_B": 16236,
+   "top_expand_U": 0.9488623142242432
+  },
+  {
+   "B": 18,
+   "n_le_B": 16348,
+   "n_exact_B": 84,
+   "expand_U_gt0_le_B": 16320,
+   "expand_U_ge05_le_B": 14944,
+   "expand_L_gt0_le_B": 16320,
+   "top_expand_U": 0.959979236125946
+  },
+  {
+   "B": 19,
+   "n_le_B": 16376,
+   "n_exact_B": 28,
+   "expand_U_gt0_le_B": 16348,
+   "expand_U_ge05_le_B": 14972,
+   "expand_L_gt0_le_B": 16348,
+   "top_expand_U": 0.959979236125946
+  },
+  {
+   "B": 20,
+   "n_le_B": 16383,
+   "n_exact_B": 7,
+   "expand_U_gt0_le_B": 16355,
+   "expand_U_ge05_le_B": 14979,
+   "expand_L_gt0_le_B": 16355,
+   "top_expand_U": 0.959979236125946
+  },
+  {
+   "B": 21,
+   "n_le_B": 16384,
+   "n_exact_B": 1,
+   "expand_U_gt0_le_B": 16356,
+   "expand_U_ge05_le_B": 14980,
+   "expand_L_gt0_le_B": 16356,
+   "top_expand_U": 0.959979236125946
+  }
+ ],
+ "condition_argmax": {
+  "expand": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946
+  },
+  "normal_unused": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "lethal": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "reach:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "legal:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "normal_reach:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "normal_legal:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "reach:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "legal:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "normal_reach:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "normal_legal:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "reach:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "legal:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "normal_reach:protect:destroy": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    1,
+    3,
+    0
+   ],
+   "max_U": 0.17289455235004425,
+   "max_L": 0.17289455235004425
+  },
+  "normal_legal:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "reach:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "legal:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "normal_reach:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.3648283779621124
+  },
+  "normal_legal:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.3648283779621124
+  },
+  "total_ge:value:followup:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8839132785797119,
+   "max_L": 0.8485702276229858
+  },
+  "total_ge:value:followup:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.7410593628883362,
+   "max_L": 0.31449922919273376
+  },
+  "total_ge:value:followup:4": {
+   "argmax_vec": [
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.03957398608326912,
+   "max_L": 0.0
+  },
+  "legal_ge:value:followup:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8441523313522339,
+   "max_L": 0.622218906879425
+  },
+  "legal_ge:value:followup:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.34228307008743286,
+   "max_L": 0.0
+  },
+  "reach:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "legal:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "normal_reach:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "normal_legal:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "total_ge:value:next_turn:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501
+  },
+  "total_ge:value:next_turn:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "legal_ge:value:next_turn:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501
+  },
+  "legal_ge:value:next_turn:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "reach:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "legal:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "normal_reach:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "normal_legal:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   "max_U": 0.5771237015724182,
+   "max_L": 0.5771237015724182
+  },
+  "total_ge:value:recycle:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501
+  },
+  "total_ge:value:recycle:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "legal_ge:value:recycle:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8262209296226501,
+   "max_L": 0.8262209296226501
+  },
+  "legal_ge:value:recycle:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "joint_reach:grave:bounce+lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:grave:bounce+lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:grave:bounce+protect:destroy": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.28357407450675964,
+   "max_L": 0.28357407450675964
+  },
+  "joint_legal:grave:bounce+protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:grave:bounce+value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:grave:bounce+value:followup": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:grave:bounce+value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:grave:bounce+value:next_turn": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:grave:bounce+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:grave:bounce+value:recycle": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:lock:continuous+protect:destroy": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "joint_legal:lock:continuous+protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:lock:continuous+value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:lock:continuous+value:followup": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:lock:continuous+value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:lock:continuous+value:next_turn": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:lock:continuous+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:lock:continuous+value:recycle": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:protect:destroy+value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "joint_legal:protect:destroy+value:followup": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:protect:destroy+value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "joint_legal:protect:destroy+value:next_turn": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:protect:destroy+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "joint_legal:protect:destroy+value:recycle": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "joint_reach:value:followup+value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:value:followup+value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_reach:value:followup+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:value:followup+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_reach:value:next_turn+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "joint_legal:value:next_turn+value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge:1": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "hand_ge:2": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "hand_ge:3": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "hand_ge:4": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "hand_ge:5": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 1.0,
+   "max_L": 1.0
+  },
+  "field_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946
+  },
+  "field_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.9266285300254822,
+   "max_L": 0.9266285300254822
+  },
+  "field_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "field_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.38286465406417847,
+   "max_L": 0.38286465406417847
+  },
+  "field_ge:5": {
+   "argmax_vec": [
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.0010714154923334718,
+   "max_L": 0.0010714154923334718
+  },
+  "grave_lf_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "grave_lf_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "grave_lf_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "grave_lf_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "grave_lf_ge:5": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.7948809266090393,
+   "max_L": 0.7948809266090393
+  },
+  "grave_lf_ge:6": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.641942024230957,
+   "max_L": 0.641942024230957
+  },
+  "grave_lf_ge:7": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.05979866534471512,
+   "max_L": 0.05979866534471512
+  },
+  "beh_legal_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_legal_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8662417531013489,
+   "max_L": 0.8262209296226501
+  },
+  "beh_legal_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.5874274969100952,
+   "max_L": 0.2969781458377838
+  },
+  "beh_legal_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.29668179154396057,
+   "max_L": 0.2966681122779846
+  },
+  "beh_conditional_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_conditional_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_static_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946
+  },
+  "beh_static_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.2968277037143707,
+   "max_L": 0.2968277037143707
+  },
+  "beh_total_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946
+  },
+  "beh_total_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_total_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_total_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "beh_total_ge:5": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.821803092956543,
+   "max_L": 0.821803092956543
+  },
+  "beh_total_ge:6": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.3869907259941101,
+   "max_L": 0.36972954869270325
+  },
+  "beh_total_ge:7": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.26814112067222595,
+   "max_L": 0.26814112067222595
+  },
+  "beh_total_ge:8": {
+   "argmax_vec": [
+    3,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.04193565994501114,
+   "max_L": 0.04193565994501114
+  },
+  "cat_grave_total_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_lock_total_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_protect_total_ge:1": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "cat_value_legal_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_value_legal_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.8662417531013489,
+   "max_L": 0.8262209296226501
+  },
+  "cat_value_legal_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.5874274969100952,
+   "max_L": 0.2969781458377838
+  },
+  "cat_value_legal_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.29668179154396057,
+   "max_L": 0.2966681122779846
+  },
+  "cat_value_total_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_value_total_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_value_total_ge:3": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.821803092956543,
+   "max_L": 0.821803092956543
+  },
+  "cat_value_total_ge:4": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.3233349621295929,
+   "max_L": 0.2968277037143707
+  },
+  "cat_value_total_ge:5": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.26777181029319763,
+   "max_L": 0.26777181029319763
+  },
+  "cat_disruption_total_ge:1": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "cat_disruption_total_ge:2": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:1:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:1:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:1:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:1:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:1:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "hand_ge_legal:1:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:1:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:1:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:1:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:1:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:1:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:1:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:2:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:2:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:2:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:2:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:2:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "hand_ge_legal:2:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:2:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:2:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:2:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:2:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:2:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:2:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:3:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:3:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:3:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:3:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:3:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "hand_ge_legal:3:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:3:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:3:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:3:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:3:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:3:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:3:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:4:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:4:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:4:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:4:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:4:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   "max_U": 0.3375506103038788,
+   "max_L": 0.3375506103038788
+  },
+  "hand_ge_legal:4:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:4:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:4:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:4:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:4:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:4:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:4:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_reach:5:grave:bounce": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   "max_U": 0.7003410458564758,
+   "max_L": 0.7003410458564758
+  },
+  "hand_ge_legal:5:grave:bounce": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:5:lock:continuous": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.919256329536438
+  },
+  "hand_ge_legal:5:lock:continuous": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:5:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_legal:5:protect:destroy": {
+   "argmax_vec": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_U": 0.0,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:5:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.5765127539634705
+  },
+  "hand_ge_legal:5:value:followup": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   "max_U": 0.919256329536438,
+   "max_L": 0.0
+  },
+  "hand_ge_reach:5:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504
+  },
+  "hand_ge_legal:5:value:next_turn": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504
+  },
+  "hand_ge_reach:5:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504
+  },
+  "hand_ge_legal:5:value:recycle": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "max_U": 0.6993699073791504,
+   "max_L": 0.6993699073791504
+  },
+  "hand_ge_beh_equal": {
+   "argmax_vec": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   "max_U": 0.959979236125946,
+   "max_L": 0.959979236125946
+  }
+ },
+ "champions": {
+  "n_champion_vectors": 14,
+  "vectors": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    0
+   ],
+   [
+    3,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    0,
+    0,
+    3,
+    3,
+    3
+   ],
+   [
+    3,
+    3,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    3,
+    1,
+    0,
+    1,
+    3,
+    0
+   ],
+   [
+    3,
+    3,
+    1,
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    0
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    0,
+    3
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    3
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ]
+  ],
+  "sure_dominance_pairs": 19,
+  "dominance_edges": {
+   "1": [
+    0
+   ],
+   "2": [
+    0,
+    1
+   ],
+   "3": [
+    0,
+    1
+   ],
+   "4": [
+    0,
+    1
+   ],
+   "5": [
+    0
+   ],
+   "6": [
+    0,
+    1
+   ],
+   "7": [
+    0
+   ],
+   "8": [
+    0
+   ],
+   "9": [
+    0
+   ],
+   "10": [
+    0
+   ],
+   "11": [
+    0
+   ],
+   "12": [
+    0,
+    1
+   ],
+   "13": [
+    0,
+    1
+   ]
+  }
+ },
+ "greedy_coverage": {
+  "vec": [
+   2,
+   1,
+   1,
+   0,
+   1,
+   2,
+   1
+  ],
+  "slots": 8,
+  "n_conditions_ge_thresh": 137,
+  "increments": [
+   2,
+   5,
+   1,
+   0,
+   4,
+   0,
+   6,
+   5
+  ]
+ },
+ "interactions_summary": {
+  "rows": 42,
+  "max_complementarity_U": {
+   "base": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "i": "A_duanzao",
+   "j": "B_yongsheng",
+   "n_pos_U": 21,
+   "n_neg_U": 0,
+   "max_abs_U": 0.22435897588729858,
+   "n_pos_L": 2,
+   "n_neg_L": 0,
+   "max_abs_L": 0.22435897588729858,
+   "example_g": "expand",
+   "example_I_U": 0.22435897588729858
+  }
+ },
+ "notes": [
+  "sure dominance = L_A(g) >= U_B(g) on every condition g; ambiguous partial order kept, no weighted score",
+  "greedy comparator objective = count of conditions with P_U>=0.5 (unweighted set count; comparator only, not used for choice)"
+ ]
+}

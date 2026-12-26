@@ -1,0 +1,48 @@
+{
+ "steps": [
+  {
+   "step": "routes",
+   "skipped": "exists route_lib_strict.json"
+  },
+  {
+   "step": "eval",
+   "skipped": "exists route_profiles_strict.json"
+  },
+  {
+   "step": "audit",
+   "seconds": 9.02,
+   "exit": 0
+  },
+  {
+   "step": "prune",
+   "skipped": "exists route_profiles_strict.json"
+  },
+  {
+   "step": "enumerate",
+   "skipped": "exists route_pruned_strict.json"
+  },
+  {
+   "step": "optimize",
+   "seconds": 3.62,
+   "exit": 0
+  },
+  {
+   "step": "contribution",
+   "seconds": 1.47,
+   "exit": 0
+  },
+  {
+   "step": "prob",
+   "seconds": 0.52,
+   "exit": 0
+  },
+  {
+   "step": "verify",
+   "skipped": "exists engine_acceptance.json"
+  },
+  {
+   "step": "reports",
+   "skipped": "exists engine_acceptance.json"
+  }
+ ]
+}

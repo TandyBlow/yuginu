@@ -1,0 +1,970 @@
+{
+ "summary": {
+  "n_vectors": 16384,
+  "n_conditions": 185,
+  "n_templates_used": 37335,
+  "seconds_load": 0.34,
+  "seconds_model_init": 2.05,
+  "seconds_evaluate": 57.81,
+  "sum_violations_U_lt_L": 0,
+  "prob_min": 0.0,
+  "prob_max": 1.0000000000000064,
+  "solver_time": 57.80823731422424,
+  "conditions_any_positive": 143,
+  "zero_vector_U": 1.0,
+  "all_max_slots": 21,
+  "expand": {
+   "vectors_U_gt0": 16356,
+   "vectors_U_ge05": 14980,
+   "vectors_U_ge09": 792,
+   "vectors_L_gt0": 16356,
+   "by_slot": {
+    "0": {
+     "total": 1,
+     "U_gt0": 0,
+     "U_ge05": 0
+    },
+    "1": {
+     "total": 7,
+     "U_gt0": 4,
+     "U_ge05": 0
+    },
+    "2": {
+     "total": 28,
+     "U_gt0": 23,
+     "U_ge05": 0
+    },
+    "3": {
+     "total": 84,
+     "U_gt0": 77,
+     "U_ge05": 0
+    },
+    "4": {
+     "total": 203,
+     "U_gt0": 197,
+     "U_ge05": 0
+    },
+    "5": {
+     "total": 413,
+     "U_gt0": 409,
+     "U_ge05": 152
+    },
+    "6": {
+     "total": 728,
+     "U_gt0": 726,
+     "U_ge05": 436
+    },
+    "7": {
+     "total": 1128,
+     "U_gt0": 1128,
+     "U_ge05": 861
+    },
+    "8": {
+     "total": 1554,
+     "U_gt0": 1554,
+     "U_ge05": 1407
+    },
+    "9": {
+     "total": 1918,
+     "U_gt0": 1918,
+     "U_ge05": 1835
+    },
+    "10": {
+     "total": 2128,
+     "U_gt0": 2128,
+     "U_ge05": 2097
+    },
+    "11": {
+     "total": 2128,
+     "U_gt0": 2128,
+     "U_ge05": 2128
+    },
+    "12": {
+     "total": 1918,
+     "U_gt0": 1918,
+     "U_ge05": 1918
+    },
+    "13": {
+     "total": 1554,
+     "U_gt0": 1554,
+     "U_ge05": 1554
+    },
+    "14": {
+     "total": 1128,
+     "U_gt0": 1128,
+     "U_ge05": 1128
+    },
+    "15": {
+     "total": 728,
+     "U_gt0": 728,
+     "U_ge05": 728
+    },
+    "16": {
+     "total": 413,
+     "U_gt0": 413,
+     "U_ge05": 413
+    },
+    "17": {
+     "total": 203,
+     "U_gt0": 203,
+     "U_ge05": 203
+    },
+    "18": {
+     "total": 84,
+     "U_gt0": 84,
+     "U_ge05": 84
+    },
+    "19": {
+     "total": 28,
+     "U_gt0": 28,
+     "U_ge05": 28
+    },
+    "20": {
+     "total": 7,
+     "U_gt0": 7,
+     "U_ge05": 7
+    },
+    "21": {
+     "total": 1,
+     "U_gt0": 1,
+     "U_ge05": 1
+    }
+   }
+  },
+  "top_vectors": [
+   {
+    "vec": [
+     2,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000064,
+    "max_L": 1.0000000000000064,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     2,
+     3,
+     3,
+     3,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000064,
+    "max_L": 1.0000000000000064,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     3,
+     3,
+     3,
+     3,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000064,
+    "max_L": 1.0000000000000064,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     3,
+     2,
+     3,
+     3,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000062,
+    "max_L": 1.0000000000000062,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     2,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000062,
+    "max_L": 1.0000000000000062,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     2
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000062,
+    "max_L": 1.0000000000000062,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     3,
+     3,
+     2,
+     3,
+     3
+    ],
+    "slots": 20,
+    "max_U": 1.0000000000000062,
+    "max_L": 1.0000000000000062,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     2,
+     3,
+     1,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     2,
+     3,
+     3,
+     1,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     2,
+     3,
+     3,
+     1,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     2,
+     3,
+     1,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     2,
+     3,
+     1,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     2,
+     3,
+     1,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.0000000000000053,
+    "max_L": 1.0000000000000053,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     1,
+     3,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     2,
+     3,
+     2,
+     1,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     3,
+     2,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     2,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     2,
+     1,
+     3,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     2,
+     1,
+     3,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     1,
+     2,
+     3,
+     1,
+     2
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     3,
+     1,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     1,
+     2,
+     1,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     1,
+     1,
+     3,
+     1,
+     3,
+     3,
+     2
+    ],
+    "slots": 14,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 140,
+    "n_L_pos": 139
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     2,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     3,
+     1,
+     2
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     3,
+     2,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     2,
+     3,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     2,
+     3,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     2,
+     1,
+     3,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     1,
+     2,
+     3,
+     1,
+     2,
+     3,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 141,
+    "n_L_pos": 139
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     3,
+     2,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     2,
+     1,
+     3,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     1,
+     2,
+     2,
+     3,
+     1
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     1,
+     3,
+     1,
+     2,
+     3,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     3,
+     1,
+     2,
+     2,
+     1,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     1,
+     2,
+     3,
+     1,
+     3,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 141,
+    "n_L_pos": 139
+   },
+   {
+    "vec": [
+     2,
+     3,
+     2,
+     1,
+     1,
+     3,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     1,
+     3,
+     2
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     3,
+     2,
+     3,
+     1,
+     1,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   },
+   {
+    "vec": [
+     2,
+     3,
+     1,
+     3,
+     1,
+     2,
+     3
+    ],
+    "slots": 15,
+    "max_U": 1.000000000000005,
+    "max_L": 1.000000000000005,
+    "n_U_pos": 143,
+    "n_L_pos": 141
+   }
+  ],
+  "tag": "count_enumeration_strict",
+  "FILLER_NEED": 19
+ },
+ "conditions": [
+  "expand",
+  "normal_unused",
+  "lethal",
+  "reach:grave:bounce",
+  "legal:grave:bounce",
+  "normal_reach:grave:bounce",
+  "normal_legal:grave:bounce",
+  "reach:lock:continuous",
+  "legal:lock:continuous",
+  "normal_reach:lock:continuous",
+  "normal_legal:lock:continuous",
+  "reach:protect:destroy",
+  "legal:protect:destroy",
+  "normal_reach:protect:destroy",
+  "normal_legal:protect:destroy",
+  "reach:value:followup",
+  "legal:value:followup",
+  "normal_reach:value:followup",
+  "normal_legal:value:followup",
+  "total_ge:value:followup:2",
+  "total_ge:value:followup:3",
+  "total_ge:value:followup:4",
+  "legal_ge:value:followup:2",
+  "legal_ge:value:followup:3",
+  "reach:value:next_turn",
+  "legal:value:next_turn",
+  "normal_reach:value:next_turn",
+  "normal_legal:value:next_turn",
+  "total_ge:value:next_turn:2",
+  "total_ge:value:next_turn:3",
+  "legal_ge:value:next_turn:2",
+  "legal_ge:value:next_turn:3",
+  "reach:value:recycle",
+  "legal:value:recycle",
+  "normal_reach:value:recycle",
+  "normal_legal:value:recycle",
+  "total_ge:value:recycle:2",
+  "total_ge:value:recycle:3",
+  "legal_ge:value:recycle:2",
+  "legal_ge:value:recycle:3",
+  "joint_reach:grave:bounce+lock:continuous",
+  "joint_legal:grave:bounce+lock:continuous",
+  "joint_reach:grave:bounce+protect:destroy",
+  "joint_legal:grave:bounce+protect:destroy",
+  "joint_reach:grave:bounce+value:followup",
+  "joint_legal:grave:bounce+value:followup",
+  "joint_reach:grave:bounce+value:next_turn",
+  "joint_legal:grave:bounce+value:next_turn",
+  "joint_reach:grave:bounce+value:recycle",
+  "joint_legal:grave:bounce+value:recycle",
+  "joint_reach:lock:continuous+protect:destroy",
+  "joint_legal:lock:continuous+protect:destroy",
+  "joint_reach:lock:continuous+value:followup",
+  "joint_legal:lock:continuous+value:followup",
+  "joint_reach:lock:continuous+value:next_turn",
+  "joint_legal:lock:continuous+value:next_turn",
+  "joint_reach:lock:continuous+value:recycle",
+  "joint_legal:lock:continuous+value:recycle",
+  "joint_reach:protect:destroy+value:followup",
+  "joint_legal:protect:destroy+value:followup",
+  "joint_reach:protect:destroy+value:next_turn",
+  "joint_legal:protect:destroy+value:next_turn",
+  "joint_reach:protect:destroy+value:recycle",
+  "joint_legal:protect:destroy+value:recycle",
+  "joint_reach:value:followup+value:next_turn",
+  "joint_legal:value:followup+value:next_turn",
+  "joint_reach:value:followup+value:recycle",
+  "joint_legal:value:followup+value:recycle",
+  "joint_reach:value:next_turn+value:recycle",
+  "joint_legal:value:next_turn+value:recycle",
+  "hand_ge:1",
+  "hand_ge:2",
+  "hand_ge:3",
+  "hand_ge:4",
+  "hand_ge:5",
+  "field_ge:1",
+  "field_ge:2",
+  "field_ge:3",
+  "field_ge:4",
+  "field_ge:5",
+  "grave_lf_ge:1",
+  "grave_lf_ge:2",
+  "grave_lf_ge:3",
+  "grave_lf_ge:4",
+  "grave_lf_ge:5",
+  "grave_lf_ge:6",
+  "grave_lf_ge:7",
+  "beh_legal_ge:1",
+  "beh_legal_ge:2",
+  "beh_legal_ge:3",
+  "beh_legal_ge:4",
+  "beh_conditional_ge:1",
+  "beh_conditional_ge:2",
+  "beh_static_ge:1",
+  "beh_static_ge:2",
+  "beh_total_ge:1",
+  "beh_total_ge:2",
+  "beh_total_ge:3",
+  "beh_total_ge:4",
+  "beh_total_ge:5",
+  "beh_total_ge:6",
+  "beh_total_ge:7",
+  "beh_total_ge:8",
+  "cat_grave_total_ge:1",
+  "cat_lock_total_ge:1",
+  "cat_protect_total_ge:1",
+  "cat_value_legal_ge:1",
+  "cat_value_legal_ge:2",
+  "cat_value_legal_ge:3",
+  "cat_value_legal_ge:4",
+  "cat_value_total_ge:1",
+  "cat_value_total_ge:2",
+  "cat_value_total_ge:3",
+  "cat_value_total_ge:4",
+  "cat_value_total_ge:5",
+  "cat_disruption_total_ge:1",
+  "cat_disruption_total_ge:2",
+  "hand_ge_reach:1:grave:bounce",
+  "hand_ge_legal:1:grave:bounce",
+  "hand_ge_reach:1:lock:continuous",
+  "hand_ge_legal:1:lock:continuous",
+  "hand_ge_reach:1:protect:destroy",
+  "hand_ge_legal:1:protect:destroy",
+  "hand_ge_reach:1:value:followup",
+  "hand_ge_legal:1:value:followup",
+  "hand_ge_reach:1:value:next_turn",
+  "hand_ge_legal:1:value:next_turn",
+  "hand_ge_reach:1:value:recycle",
+  "hand_ge_legal:1:value:recycle",
+  "hand_ge_reach:2:grave:bounce",
+  "hand_ge_legal:2:grave:bounce",
+  "hand_ge_reach:2:lock:continuous",
+  "hand_ge_legal:2:lock:continuous",
+  "hand_ge_reach:2:protect:destroy",
+  "hand_ge_legal:2:protect:destroy",
+  "hand_ge_reach:2:value:followup",
+  "hand_ge_legal:2:value:followup",
+  "hand_ge_reach:2:value:next_turn",
+  "hand_ge_legal:2:value:next_turn",
+  "hand_ge_reach:2:value:recycle",
+  "hand_ge_legal:2:value:recycle",
+  "hand_ge_reach:3:grave:bounce",
+  "hand_ge_legal:3:grave:bounce",
+  "hand_ge_reach:3:lock:continuous",
+  "hand_ge_legal:3:lock:continuous",
+  "hand_ge_reach:3:protect:destroy",
+  "hand_ge_legal:3:protect:destroy",
+  "hand_ge_reach:3:value:followup",
+  "hand_ge_legal:3:value:followup",
+  "hand_ge_reach:3:value:next_turn",
+  "hand_ge_legal:3:value:next_turn",
+  "hand_ge_reach:3:value:recycle",
+  "hand_ge_legal:3:value:recycle",
+  "hand_ge_reach:4:grave:bounce",
+  "hand_ge_legal:4:grave:bounce",
+  "hand_ge_reach:4:lock:continuous",
+  "hand_ge_legal:4:lock:continuous",
+  "hand_ge_reach:4:protect:destroy",
+  "hand_ge_legal:4:protect:destroy",
+  "hand_ge_reach:4:value:followup",
+  "hand_ge_legal:4:value:followup",
+  "hand_ge_reach:4:value:next_turn",
+  "hand_ge_legal:4:value:next_turn",
+  "hand_ge_reach:4:value:recycle",
+  "hand_ge_legal:4:value:recycle",
+  "hand_ge_reach:5:grave:bounce",
+  "hand_ge_legal:5:grave:bounce",
+  "hand_ge_reach:5:lock:continuous",
+  "hand_ge_legal:5:lock:continuous",
+  "hand_ge_reach:5:protect:destroy",
+  "hand_ge_legal:5:protect:destroy",
+  "hand_ge_reach:5:value:followup",
+  "hand_ge_legal:5:value:followup",
+  "hand_ge_reach:5:value:next_turn",
+  "hand_ge_legal:5:value:next_turn",
+  "hand_ge_reach:5:value:recycle",
+  "hand_ge_legal:5:value:recycle",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal",
+  "hand_ge_beh_equal"
+ ],
+ "technique_levels": {
+  "all_16384_vectors": "compiled-template exact hypergeometric DP bounds L/U",
+  "not_verified_here": "real-engine replay of each vector requires solver/engine pass (verify.py)"
+ }
+}

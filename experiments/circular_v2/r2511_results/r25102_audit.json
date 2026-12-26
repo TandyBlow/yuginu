@@ -1,0 +1,82 @@
+{
+ "frozen_files_untouched_except_new_results_dir": true,
+ "merged_peak_audit": {
+  "configs_with_unrealizable_peak_pair": 57,
+  "peak_pairs_without_joint_route": 444,
+  "example": {
+   "hand": "A_one_keisheng",
+   "config": "B_lurrie_only",
+   "tag_a": "value:next_turn",
+   "tag_b": "grave:banish",
+   "max_a": 1,
+   "max_b": 1,
+   "route_ids": [
+    "r25102-fd2cd7043a7c",
+    "r25102-5259daf580b0",
+    "r25102-a779e61c4710",
+    "r25102-e945373cc774"
+   ]
+  }
+ },
+ "relations_audit": {
+  "A_dominates_B=False": 10,
+  "B_dominates_A=False": 7,
+  "B_dominates_A=True": 3,
+  "incomparable=False": 3,
+  "incomparable=True": 7
+ },
+ "count_prep_route_requirement_bug": {
+  "input_steps": [
+   {
+    "op": "activate",
+    "card": 98567237
+   },
+   {
+    "op": "normal_summon",
+    "card": 60764609
+   }
+  ],
+  "deck_req": {
+   "98567237": 1,
+   "60764609": 1
+  },
+  "bug": "step 'card' (hand/field source) is counted as deck copies"
+ },
+ "count_prep_non_monotonic_entries": 14,
+ "p0_audit_script_targets": "r25102/p0_audit.py loads R2510_OUT and R25101_OUT (R25.10.1), not R25.10.2 artifacts",
+ "route_compare_mixed_inert_mode": "compare_routes.make_jobs sets cost_only for B_* hands and strict for all others; frozen results compare across modes",
+ "route_compare_inert_scope": "base_opts marks only hand filler cids inert; no forbid_deck_cids/forbid_extra_cids; r2511 passes both to ban deck/extra fillers",
+ "route_selection_bias": "hand_search._route_score = field*100 + hand*10 + min(grave,9); solve_hand._select_routes sorts by this score",
+ "semantics_fixes": {
+  "buyou_e1_move_from": [
+   "HAND"
+  ],
+  "buyou_e1_unmodeled": [
+   "negate_target"
+  ],
+  "wei_e1_cost": {
+   "kind": "return_to_deck",
+   "zones": [
+    "HAND"
+   ],
+   "self": false,
+   "filter": {
+    "setcards": [
+     56
+    ]
+   },
+   "count": 1
+  }
+ },
+ "r2511_route_lib": {
+  "mode": "strict",
+  "n_templates": 319228,
+  "invalid_states": 0,
+  "status_counts": {
+   "EXHAUSTED_COMPLETE": 14,
+   "DEPTH_BOUNDED": 4,
+   "BUDGET_EXHAUSTED": 717
+  },
+  "seconds": 119.83
+ }
+}
